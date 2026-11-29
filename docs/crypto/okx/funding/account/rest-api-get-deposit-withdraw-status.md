@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#funding-account-rest-api-get-deposit-withdraw-status
 anchor_id: funding-account-rest-api-get-deposit-withdraw-status
 api_type: REST
-updated_at: 2026-11-28 18:57:30.973648
+updated_at: 2026-11-29 18:59:28.434747
 ---
 
 # Get deposit withdraw status

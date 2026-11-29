@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/smp
 api_type: Starbase
-updated_at: 2026-11-28 18:58:41.931074
+updated_at: 2026-11-29 19:00:33.488155
 ---
 
 # Self Match Prevention (SMP)

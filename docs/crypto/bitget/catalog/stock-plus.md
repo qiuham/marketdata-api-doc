@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/stock-plus
 api_type: REST
-updated_at: 2026-11-28 19:00:34.107183
+updated_at: 2026-11-29 19:02:36.776078
 ---
 
 # Stock+

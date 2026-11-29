@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/basics/callAnotherApp
 api_type: Guide
-updated_at: 2026-11-28 18:46:38.889747
+updated_at: 2026-11-29 18:48:55.749411
 ---
 
 # bn.callAnotherApp

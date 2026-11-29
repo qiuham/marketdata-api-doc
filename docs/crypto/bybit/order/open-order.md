@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/order/open-order
 api_type: Trading
-updated_at: 2026-11-28 18:49:50.984390
+updated_at: 2026-11-29 18:51:57.380461
 ---
 
 # Get Open & Closed Orders

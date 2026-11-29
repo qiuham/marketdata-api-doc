@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-get_last_settlements_by_instrument
 api_type: JSON-RPC
-updated_at: 2026-11-28 18:58:45.142972
+updated_at: 2026-11-29 19:00:35.291737
 ---
 
 # public/get_last_settlements_by_instrument

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-copy-trading-get-copy-settings
 anchor_id: order-book-trading-copy-trading-get-copy-settings
 api_type: API
-updated_at: 2026-11-28 18:57:27.525578
+updated_at: 2026-11-29 18:59:23.527080
 ---
 
 # GET / Copy settings

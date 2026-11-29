@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/agent/en
 api_type: REST
-updated_at: 2026-11-28 18:54:59.994092
+updated_at: 2026-11-29 18:56:42.575056
 ---
 
 # Gate for AI Developer Guide

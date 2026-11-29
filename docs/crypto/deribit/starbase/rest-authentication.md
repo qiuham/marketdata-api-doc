@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/rest-authentication
 api_type: Starbase
-updated_at: 2026-11-28 18:58:41.669143
+updated_at: 2026-11-29 19:00:33.263953
 ---
 
 # REST Order Gateway Authentication

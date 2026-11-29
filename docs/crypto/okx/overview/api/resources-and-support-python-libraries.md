@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#overview-api-resources-and-support-python-libraries
 anchor_id: overview-api-resources-and-support-python-libraries
 api_type: API
-updated_at: 2026-11-28 18:57:22.574876
+updated_at: 2026-11-29 18:59:16.332694
 ---
 
 # Python libraries

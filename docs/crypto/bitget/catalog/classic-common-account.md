@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/classic-common-account
 api_type: REST
-updated_at: 2026-11-28 19:00:17.050711
+updated_at: 2026-11-29 19:02:13.763341
 ---
 
 # Classic Assets API

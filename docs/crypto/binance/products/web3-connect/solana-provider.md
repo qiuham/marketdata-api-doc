@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/web3-connect/solana-provider
 api_type: Guide
-updated_at: 2026-11-28 18:27:26.878188
+updated_at: 2026-11-29 18:27:56.168997
 ---
 
 # Solana Provider

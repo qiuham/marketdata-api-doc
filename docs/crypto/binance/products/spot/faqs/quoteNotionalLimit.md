@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/faqs/quoteNotionalLimit
 api_type: Guide
-updated_at: 2026-11-28 18:35:15.833335
+updated_at: 2026-11-29 18:36:38.945048
 ---
 
 # Using quoteNotionalLimit

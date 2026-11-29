@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#overview-transaction-timeouts
 anchor_id: overview-transaction-timeouts
 api_type: API
-updated_at: 2026-11-28 18:57:22.729395
+updated_at: 2026-11-29 18:59:16.526188
 ---
 
 # Transaction Timeouts

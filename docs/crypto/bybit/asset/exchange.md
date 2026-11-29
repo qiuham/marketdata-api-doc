@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/exchange
 api_type: REST
-updated_at: 2026-11-28 18:48:08.642141
+updated_at: 2026-11-29 18:50:25.675255
 ---
 
 # Get Coin Exchange Records

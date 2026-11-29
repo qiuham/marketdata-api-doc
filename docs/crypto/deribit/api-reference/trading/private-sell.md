@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/trading/private-sell
 api_type: JSON-RPC
-updated_at: 2026-11-28 18:58:47.139440
+updated_at: 2026-11-29 19:00:36.271844
 ---
 
 # private/sell

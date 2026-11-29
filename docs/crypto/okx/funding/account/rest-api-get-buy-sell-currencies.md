@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#funding-account-rest-api-get-buy-sell-currencies
 anchor_id: funding-account-rest-api-get-buy-sell-currencies
 api_type: REST
-updated_at: 2026-11-28 18:57:31.113384
+updated_at: 2026-11-29 18:59:28.629208
 ---
 
 # Get buy/sell currencies

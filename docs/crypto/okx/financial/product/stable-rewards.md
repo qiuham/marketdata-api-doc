@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#financial-product-stable-rewards
 anchor_id: financial-product-stable-rewards
 api_type: API
-updated_at: 2026-11-28 18:57:31.802370
+updated_at: 2026-11-29 18:59:29.722134
 ---
 
 # Stable Rewards

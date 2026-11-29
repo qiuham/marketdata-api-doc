@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/TextArea
 api_type: Guide
-updated_at: 2026-11-28 18:40:43.923622
+updated_at: 2026-11-29 18:42:32.703085
 ---
 
 # textarea

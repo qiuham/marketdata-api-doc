@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/introduction
 api_type: Guide
-updated_at: 2026-11-28 18:26:41.909559
+updated_at: 2026-11-29 18:27:08.716626
 ---
 
 # Binance Developer Documentation

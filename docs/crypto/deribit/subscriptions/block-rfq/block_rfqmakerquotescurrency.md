@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/block-rfq/block_rfqmakerquotescurrency
 api_type: WebSocket
-updated_at: 2026-11-28 18:58:39.767625
+updated_at: 2026-11-29 19:00:32.379853
 ---
 
 # block_rfq.maker.quotes.(currency)

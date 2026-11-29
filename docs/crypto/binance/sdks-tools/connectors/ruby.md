@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/sdks-tools/connectors/ruby
 api_type: Guide
-updated_at: 2026-11-28 18:27:02.217478
+updated_at: 2026-11-29 18:27:30.152099
 ---
 
 # Ruby

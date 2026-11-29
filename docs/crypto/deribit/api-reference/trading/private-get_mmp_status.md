@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/trading/private-get_mmp_status
 api_type: JSON-RPC
-updated_at: 2026-11-28 18:58:46.466990
+updated_at: 2026-11-29 19:00:35.933884
 ---
 
 # private/get_mmp_status

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/device/startCompass
 api_type: Guide
-updated_at: 2026-11-28 18:45:15.834903
+updated_at: 2026-11-29 18:47:26.343801
 ---
 
 # bn.startCompass

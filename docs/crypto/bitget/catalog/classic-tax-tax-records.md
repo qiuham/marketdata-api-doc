@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/classic-tax-tax-records
 api_type: REST
-updated_at: 2026-11-28 19:00:29.051406
+updated_at: 2026-11-29 19:02:29.594078
 ---
 
 # Classic Tax API

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/onchainpay-x402/change-log
 api_type: Changelog
-updated_at: 2026-11-28 18:29:36.915623
+updated_at: 2026-11-29 18:30:16.230363
 ---
 
 # Change Log

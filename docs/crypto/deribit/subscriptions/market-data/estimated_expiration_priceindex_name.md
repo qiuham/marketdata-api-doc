@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/market-data/estimated_expiration_priceindex_name
 api_type: WebSocket
-updated_at: 2026-11-28 18:58:38.961705
+updated_at: 2026-11-29 19:00:31.884227
 ---
 
 # estimated_expiration_price.(index_name)

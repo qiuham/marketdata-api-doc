@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/speed-bumps
 api_type: Starbase
-updated_at: 2026-11-28 18:58:41.896342
+updated_at: 2026-11-29 19:00:33.466097
 ---
 
 # Speed Bumps

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#spread-trading-introduction-basic-concepts
 anchor_id: spread-trading-introduction-basic-concepts
 api_type: API
-updated_at: 2026-11-28 18:57:28.790248
+updated_at: 2026-11-29 18:59:25.373952
 ---
 
 # Basic Concepts

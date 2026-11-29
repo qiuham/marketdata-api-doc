@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en
 api_type: REST
-updated_at: 2026-11-28 18:55:08.681996
+updated_at: 2026-11-29 18:56:52.382192
 ---
 
 # Gate API v4.106.187

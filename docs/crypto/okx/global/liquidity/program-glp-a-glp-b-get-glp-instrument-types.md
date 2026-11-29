@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#global-liquidity-program-glp-a-glp-b-get-glp-instrument-types
 anchor_id: global-liquidity-program-glp-a-glp-b-get-glp-instrument-types
 api_type: API
-updated_at: 2026-11-28 18:57:22.873208
+updated_at: 2026-11-29 18:59:16.731012
 ---
 
 # Get GLP instrument types

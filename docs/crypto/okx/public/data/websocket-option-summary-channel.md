@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data-websocket-option-summary-channel
 anchor_id: public-data-websocket-option-summary-channel
 api_type: WebSocket
-updated_at: 2026-11-28 18:57:30.126354
+updated_at: 2026-11-29 18:59:27.284478
 ---
 
 # Option summary channel

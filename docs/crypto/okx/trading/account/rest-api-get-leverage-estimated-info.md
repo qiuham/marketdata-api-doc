@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-get-leverage-estimated-info
 anchor_id: trading-account-rest-api-get-leverage-estimated-info
 api_type: REST
-updated_at: 2026-11-28 18:57:23.977668
+updated_at: 2026-11-29 18:59:18.151767
 ---
 
 # Get leverage estimated info

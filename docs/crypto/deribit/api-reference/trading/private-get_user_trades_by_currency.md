@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/trading/private-get_user_trades_by_currency
 api_type: JSON-RPC
-updated_at: 2026-11-28 18:58:46.851514
+updated_at: 2026-11-29 19:00:36.503527
 ---
 
 # private/get_user_trades_by_currency

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/withdraw/withdraw-address
 api_type: REST
-updated_at: 2026-11-28 18:48:18.750349
+updated_at: 2026-11-29 18:50:34.036281
 ---
 
 # Get Withdrawal Address List

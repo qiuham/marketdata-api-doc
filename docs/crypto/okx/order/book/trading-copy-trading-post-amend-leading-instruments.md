@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-copy-trading-post-amend-leading-instruments
 anchor_id: order-book-trading-copy-trading-post-amend-leading-instruments
 api_type: API
-updated_at: 2026-11-28 18:57:27.443178
+updated_at: 2026-11-29 18:59:23.419796
 ---
 
 # POST / Amend leading instruments

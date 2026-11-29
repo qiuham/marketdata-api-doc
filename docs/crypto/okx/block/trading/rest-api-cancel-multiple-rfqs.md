@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#block-trading-rest-api-cancel-multiple-rfqs
 anchor_id: block-trading-rest-api-cancel-multiple-rfqs
 api_type: REST
-updated_at: 2026-11-28 18:57:28.325976
+updated_at: 2026-11-29 18:59:24.686516
 ---
 
 # Cancel multiple RFQs

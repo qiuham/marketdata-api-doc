@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/caas/market-data-streams
 api_type: WebSocket
-updated_at: 2026-11-28 18:32:23.798350
+updated_at: 2026-11-29 18:33:24.713631
 ---
 
 # Market Data Streams

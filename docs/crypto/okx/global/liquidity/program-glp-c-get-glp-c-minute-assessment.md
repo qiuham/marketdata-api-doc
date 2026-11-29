@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#global-liquidity-program-glp-c-get-glp-c-minute-assessment
 anchor_id: global-liquidity-program-glp-c-get-glp-c-minute-assessment
 api_type: API
-updated_at: 2026-11-28 18:57:22.974007
+updated_at: 2026-11-29 18:59:16.871477
 ---
 
 # Get GLP-C minute assessment

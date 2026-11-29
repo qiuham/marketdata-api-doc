@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-order-refund-query
 api_type: Guide
-updated_at: 2026-11-28 18:33:39.156524
+updated_at: 2026-11-29 18:34:48.436472
 ---
 
 # Query Refund

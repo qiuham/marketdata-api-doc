@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/stock-options/introduction
 api_type: Guide
-updated_at: 2026-11-28 18:28:32.110435
+updated_at: 2026-11-29 18:29:05.823639
 ---
 
 # Introduction

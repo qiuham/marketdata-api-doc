@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/referral/referral-campaign-rewards
 api_type: REST
-updated_at: 2026-11-28 18:50:06.296564
+updated_at: 2026-11-29 18:52:11.329722
 ---
 
 # Get Referral Campaign Rewards
