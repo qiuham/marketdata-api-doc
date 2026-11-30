@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/bot/spot-grid/get-detail
 api_type: REST
-updated_at: 2026-11-29 18:50:39.831757
+updated_at: 2026-11-30 18:51:35.373991
 ---
 
 # Get Grid Bot Detail

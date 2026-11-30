@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-grid-trading
 anchor_id: order-book-trading-grid-trading
 api_type: API
-updated_at: 2026-11-29 18:59:21.955687
+updated_at: 2026-11-30 19:02:01.517346
 ---
 
 # Grid Trading

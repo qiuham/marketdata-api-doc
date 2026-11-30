@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/bot/dca/close
 api_type: REST
-updated_at: 2026-11-29 18:50:34.156303
+updated_at: 2026-11-30 18:51:28.882895
 ---
 
 # Close DCA Bot

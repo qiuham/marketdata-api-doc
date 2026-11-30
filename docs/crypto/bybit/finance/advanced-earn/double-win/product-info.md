@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/double-win/product-info
 api_type: REST
-updated_at: 2026-11-29 18:51:02.218379
+updated_at: 2026-11-30 18:52:02.184041
 ---
 
 # Get Product Info

@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/settlement/create-prime-settlement-batch'
-updated_at: 2026-11-29
+updated_at: 2026-11-30
 ---
 
 # Create Prime Settlement Batch
@@ -224,6 +224,18 @@ components:
               format: int64
               description: Number of trades in the batch.
               example: 5
+            settlement_due_at:
+              type: integer
+              format: int64
+              nullable: true
+              description: >
+                Unix timestamp in milliseconds by which the batch must be
+                settled. Late settlement fees may apply to amounts still
+                unsettled after this time, as set out in your agreement. Set
+                when the batch is confirmed and does not change. `null` until
+                the batch is confirmed, or when no settlement deadline applies
+                to the batch.
+              example: 1700086400000
             asset_kind:
               type: string
               description: |
@@ -299,6 +311,12 @@ components:
           type: string
           description: Net amount of the asset to be settled.
           example: '1.5'
+        remaining_amount:
+          type: string
+          description: >
+            Amount of the leg still to be settled, after any settlements already
+            applied. `"0"` when the leg is fully settled.
+          example: '1.5'
         direction:
           type: string
           description: |
@@ -337,6 +355,7 @@ components:
         - status
         - asset
         - amount
+        - remaining_amount
         - direction
         - can_settle
   responses:

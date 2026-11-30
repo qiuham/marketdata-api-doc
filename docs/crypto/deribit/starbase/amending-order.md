@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/amending-order
 api_type: Starbase
-updated_at: 2026-11-29 19:00:33.182888
+updated_at: 2026-11-30 19:03:25.463793
 ---
 
 # Amending an Order
@@ -65,7 +65,7 @@ The table below outlines the content of field 7 (flags) of `AmendOrderRequest`.
 | Bit number (from last to first) | Name | Description |
 | - | - | - |
 | 1 | postOnly | Enables post-only that amends the order to the best bid/ask if the edit would make it immediately executable. The amended price is then validated against price limits. Mutually exclusive with `postOnlyReject`. |
-| 2 | postOnlyReject | Enables post-only that rejects the edit if it would make the order immediately executable. The original order remains in the book unchanged. Mutually exclusive with `postOnly`. |
+| 2 | postOnlyReject | Enables post-only that rejects the edit if it would make the order immediately executable. Mutually exclusive with `postOnly`. |
 | 3 | Reserved for future use | |
 | 4 | Reserved for future use | |
 | 5 | Reserved for future use | |

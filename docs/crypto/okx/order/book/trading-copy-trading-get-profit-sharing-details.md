@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-copy-trading-get-profit-sharing-details
 anchor_id: order-book-trading-copy-trading-get-profit-sharing-details
 api_type: API
-updated_at: 2026-11-29 18:59:23.431307
+updated_at: 2026-11-30 19:02:02.556548
 ---
 
 # GET / Profit sharing details

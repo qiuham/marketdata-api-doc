@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#global-liquidity-program-deprecated-get-glp-historical-performance
 anchor_id: global-liquidity-program-deprecated-get-glp-historical-performance
 api_type: API
-updated_at: 2026-11-29 18:59:16.957649
+updated_at: 2026-11-30 19:01:58.172709
 ---
 
 # Get GLP historical performance

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/new-crypto-loan/fixed/repay-collateral
 api_type: REST
-updated_at: 2026-11-29 18:51:48.396856
+updated_at: 2026-11-30 18:52:54.831515
 ---
 
 # Collateral Repayment

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data-websocket-open-interest-channel
 anchor_id: public-data-websocket-open-interest-channel
 api_type: WebSocket
-updated_at: 2026-11-29 18:59:27.228156
+updated_at: 2026-11-30 19:02:05.348079
 ---
 
 # Open interest channel

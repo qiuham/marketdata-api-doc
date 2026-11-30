@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/algo/error-code
 api_type: Guide
-updated_at: 2026-11-29 18:35:46.211533
+updated_at: 2026-11-30 18:37:45.097091
 ---
 
 # Error Codes

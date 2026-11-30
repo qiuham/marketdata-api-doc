@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/reject
 api_type: FIX
-updated_at: 2026-11-29 19:00:32.472121
+updated_at: 2026-11-30 19:03:24.281440
 ---
 
 # Reject(3) (Production FIX API)

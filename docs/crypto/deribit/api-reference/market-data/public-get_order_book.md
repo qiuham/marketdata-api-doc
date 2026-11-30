@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-get_order_book
 api_type: JSON-RPC
-updated_at: 2026-11-29 19:00:35.351034
+updated_at: 2026-11-30 19:03:30.596658
 ---
 
 # public/get_order_book
@@ -10,6 +10,8 @@ updated_at: 2026-11-29 19:00:35.351034
 > Retrieves the order book (bids and asks) for a given instrument, along with other market values such as best bid/ask prices, last trade price, mark price, and index price.
 
 The order book depth can be controlled using the `depth` parameter, which accepts values from 1 to 10000. The response includes price levels sorted by price (bids descending, asks ascending).
+
+**Rate limit:** `public/ticker`, `public/get_order_book` and `public/get_order_book_by_instrument_id` share one rate limit of 1 request per second, with a burst of 5 requests, across all three methods combined. Authenticated requests are counted per sub-account, and non-authenticated requests per IP address. This limit applies in addition to the default non-matching engine limit. Requests over the limit fail with `too_many_requests` (code `10028`). For real-time data, subscribe to `ticker.{instrument_name}.{interval}` or `book.{instrument_name}.{interval}` instead of polling. See [Rate Limits](https://docs.deribit.com/articles/rate-limits).
 
 [Try in API console](https://test.deribit.com/api_console?method=%2Fpublic%2Fget_order_book)
 
@@ -74,6 +76,18 @@ paths:
         The order book depth can be controlled using the `depth` parameter,
         which accepts values from 1 to 10000. The response includes price levels
         sorted by price (bids descending, asks ascending).
+
+
+        **Rate limit:** `public/ticker`, `public/get_order_book` and
+        `public/get_order_book_by_instrument_id` share one rate limit of 1
+        request per second, with a burst of 5 requests, across all three methods
+        combined. Authenticated requests are counted per sub-account, and
+        non-authenticated requests per IP address. This limit applies in
+        addition to the default non-matching engine limit. Requests over the
+        limit fail with `too_many_requests` (code `10028`). For real-time data,
+        subscribe to `ticker.{instrument_name}.{interval}` or
+        `book.{instrument_name}.{interval}` instead of polling. See [Rate
+        Limits](https://docs.deribit.com/articles/rate-limits).
 
 
         [Try in API
@@ -660,8 +674,8 @@ components:
 
 ## Related topics
 
+- [public/get_order_book_by_instrument_id](https://docs.deribit.com/api-reference/market-data/public-get_order_book_by_instrument_id.md)
 - [JSON-RPC API Changelog](https://docs.deribit.com/changelogs/jsonrpc.md)
 - [Market Data Collection](https://docs.deribit.com/articles/market-data-collection-best-practices.md)
+- [public/ticker](https://docs.deribit.com/api-reference/market-data/public-ticker.md)
 - [Rate Limits](https://docs.deribit.com/articles/rate-limits.md)
-- [API Usage Policy](https://docs.deribit.com/articles/api-usage-policy.md)
-- [Quickstart Guide](https://docs.deribit.com/articles/deribit-quickstart.md)

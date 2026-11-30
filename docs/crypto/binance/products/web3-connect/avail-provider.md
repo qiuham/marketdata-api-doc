@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/web3-connect/avail-provider
 api_type: Guide
-updated_at: 2026-11-29 18:28:05.715736
+updated_at: 2026-11-30 18:30:50.860526
 ---
 
 # Avail Provider

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/wallet/private-get_ctn_id
 api_type: JSON-RPC
-updated_at: 2026-11-29 19:00:36.586491
+updated_at: 2026-11-30 19:03:33.545320
 ---
 
 # private/get_ctn_id

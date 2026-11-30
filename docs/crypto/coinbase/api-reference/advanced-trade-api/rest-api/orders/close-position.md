@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/orders/close-position
 api_type: Trading
-updated_at: 2026-11-29 18:56:13.252971
+updated_at: 2026-11-30 18:58:53.267656
 ---
 
 # Close Position

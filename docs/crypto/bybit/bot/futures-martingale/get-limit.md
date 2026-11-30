@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/bot/futures-martingale/get-limit
 api_type: REST
-updated_at: 2026-11-29 18:50:39.644607
+updated_at: 2026-11-30 18:51:35.066417
 ---
 
 # Get Bot Parameter Limit

@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/fix/rfq-messages'
-updated_at: 2026-11-29
+updated_at: 2026-11-30
 ---
 
 # RFQ
@@ -166,6 +166,17 @@ A child RFQ of an RFQ batch arrives as an ordinary QuoteRequest, with no tag
 naming its batch, and can be quoted like any RFQ. See
 [RFQ batch children](https://docs.kalshi.com/getting_started/rfqs.md#rfq-batch-children) for how such a
 quote differs.
+
+### Sharding
+
+A market maker can split RFQ notifications across KalshiRFQ sessions. Log each
+session on with the same `ShardFactor<21037>`, from 1 to 100, and its own
+`ShardKey<21038>`, from 0 to `ShardFactor` minus 1. Each session then receives
+only the RFQs on its shard, split by market ticker exactly as the WebSocket
+`communications` channel splits them with `shard_factor` and `shard_key`, so one
+split can span FIX and WebSocket connections. The QuoteRequestReject (35=AG)
+sent when an RFQ closes follows the RFQ. Messages about your own quotes still go
+to the session that sent the quote.
 
 ## QuoteRequestAck (35=b)
 

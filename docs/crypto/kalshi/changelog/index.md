@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/changelog/index'
-updated_at: 2026-11-29
+updated_at: 2026-11-30
 ---
 
 # API Changelog
@@ -26,6 +26,43 @@ Predictions and Margin exchanges. Use the entry tags to filter by API
 surface (`REST`, `WebSocket`, `FIX`) or exchange (`Predictions`, `Margin`).
 FIX API changes, previously tracked on a separate page, now live here under
 the `FIX` tag.
+
+**December 3, 2026**
+
+`GET /multivariate_event_collections` and `GET /multivariate_event_collections/{collection_ticker}`
+always return `false` for the deprecated `is_ordered` field. You can submit combo legs in any order.
+
+**December 3, 2026**
+
+* `POST /communications/quotes` returns `400` `invalid_parameters` when
+  `yes_bid` or `no_bid` doesn't parse or is \$1 or more, or when both are
+  zero, with the reason in `details`.
+  Previously `code` was built from the reason and changed with the value
+  sent (for example `invalid_yes_bid:_invalid_dollar_precision:_-1`).
+* An invalid `cursor` on `GET /events`, `GET /portfolio/positions`,
+  `GET /communications/rfqs`, `GET /communications/quotes`,
+  `GET /communications/rfq_batches`, `GET /milestones` and
+  `GET /multivariate_event_collections` still returns `400` `bad_request`,
+  and now has `details: "invalid cursor"`.
+* These `400` `bad_request` responses also carry the reason in `details`:
+  * `GET /events`: an unknown `status`, or a `limit` outside 0 to 200.
+  * `GET /events/{event_ticker}`: `exclude_markets` and
+    `with_nested_markets` both set.
+  * `GET /portfolio/positions`: an unknown `count_filter`,
+    `settlement_status` or `sort_by`.
+
+Other rejections on these endpoints are as before.
+
+HTTP statuses are unchanged.
+
+**December 3, 2026**
+
+KalshiRFQ sessions can now split RFQ notifications between them. Log each
+session on with the same `ShardFactor<21037>`, from 1 to 100, and its own
+`ShardKey<21038>`, and it receives only the RFQs on its shard, split by market
+ticker the way `shard_factor` and `shard_key` split the WebSocket
+`communications` channel. Messages about your own quotes still go to the
+session that sent the quote. See [Sharding](https://docs.kalshi.com/fix/rfq-messages.md#sharding).
 
 **December 3, 2026**
 

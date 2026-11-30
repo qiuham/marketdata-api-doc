@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/common/sapi/contact-us
 api_type: Guide
-updated_at: 2026-11-29 18:41:49.646921
+updated_at: 2026-11-30 18:43:18.175882
 ---
 
 # Contact Us

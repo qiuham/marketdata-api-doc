@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/market-data/realtime-data'
-updated_at: 2026-11-29
+updated_at: 2026-11-30
 ---
 
 # Real-Time Data
@@ -1114,63 +1114,114 @@ Status values vary by sport and are case-sensitive:
 
 ## Reference Prices
 
-Stream crypto, equity, and time-weighted average reference prices through Polymarket. Authenticate, select the symbols you need, and process historical prices and live updates.
+Use reference prices to show live prices for crypto, stocks, and other assets alongside related markets.
 
 > [!NOTE]
 >
-> Reference price subscriptions require authentication.
-> Existing RTDS integrations should follow the [migration
+> If you use RTDS for price feeds, follow the [RTDS migration
 > guide](https://docs.polymarket.com/migrate/rtds-to-polybolt.md).
+
+### Providers
+
+Choose a provider for each subscription.
+
+| Provider | Feeds |
+| - | - |
+| Chainlink | Crypto spot, supported equity spot, and all 60-second TWAP feeds |
+| Pyth | Supported crypto and equity spot feeds |
+| Binance | Crypto prices, mostly spot. The `hypeusd` feed uses Binance's `HYPEUSDT` perpetual contract. |
+
+If your chosen provider doesn't serve a symbol, the subscription falls back to that symbol's default provider. See [Supported Symbols](https://docs.polymarket.com/api-reference/live-data/overview.md#supported-symbols) for feed availability and default providers. Check the source reported with spot prices, including after reconnecting.
+
+### Chainlink Feeds
+
+Use Chainlink prices to inform trading decisions in markets that reference those prices.
+
+To use Chainlink feeds through PolyBolt, create Data Streams credentials in the [Chainlink app](https://app.chain.link/). Keep a note of the value labeled **Username**. You'll need it wherever a **Chainlink API key** is required. Use of Chainlink data is subject to the Chainlink Data Streams Terms of Service.
 
 > [!WARNING]
 >
-> Every reference price subscription must
-> name its provider, and subscriptions served by Chainlink require your
-> Chainlink API key. See the [PolyBolt
-> overview](https://docs.polymarket.com/api-reference/live-data/overview.md#send-your-chainlink-api-key) for
-> the key.
+> Treat your Chainlink API key as sensitive. Store it on trusted infrastructure
+> and keep it out of client-side code and public configuration.
 
-Use lowercase symbols. See the [PolyBolt overview](https://docs.polymarket.com/api-reference/live-data/overview.md#supported-symbols) for crypto and TWAP lists, and the equity catalog below for equity symbols.
-
-### Historical Snapshot
-
-Each new subscription provides a snapshot of the preceding two minutes of prices and live updates. Seed local state from the snapshot, then apply the latest price. Applications that only need live prices can ignore the snapshot.
+If you're a builder displaying Chainlink prices to end users, connect to PolyBolt from your backend using your Chainlink API key. Deliver prices only to *signed-in users* of your own app over an authenticated WebSocket.
 
 ### Crypto Prices
 
-Stream crypto reference prices in USD to keep prices current alongside related markets.
+Stream crypto reference prices in USD to keep prices current alongside related markets. Each new subscription starts with a snapshot of up to two minutes of recent prices, followed by live updates.
 
 > [tab] TypeScript
 >
-> Call `client.subscribe` with an authenticated `SecureClient` from `@polymarket/client` 0.11.0 or later, and name the provider with `provider`. See [Wallet Integrations](https://docs.polymarket.com/getting-started/typescript.md#wallet-integrations) to create the client.
+> **1. Subscribe**
 >
-> ```ts theme={null}
+> Call `client.subscribe` with an [authenticated `SecureClient`](https://docs.polymarket.com/getting-started/typescript#wallet-integrations) and choose a provider.
+>
+> ```ts Pyth theme={null}
 > import { PriceProvider } from "@polymarket/client";
 >
 > const stream = await client.subscribe([
 >   {
 >     topic: "prices.crypto",
->     symbols: ["btcusd", "ethusd"],
+>     symbols: ["btcusd"],
 >     provider: PriceProvider.Pyth,
 >   },
 > ]);
+> ```
 >
+> ```ts Binance theme={null}
+> import { PriceProvider } from "@polymarket/client";
+>
+> const stream = await client.subscribe([
+>   {
+>     topic: "prices.crypto",
+>     symbols: ["btcusd"],
+>     provider: PriceProvider.Binance,
+>   },
+> ]);
+> ```
+>
+> ```ts Chainlink theme={null}
+> import { PriceProvider } from "@polymarket/client";
+>
+> const stream = await client.subscribe([
+>   {
+>     topic: "prices.crypto",
+>     symbols: ["btcusd"],
+>     provider: PriceProvider.Chainlink,
+>     providerApiKey: "<chainlink_api_key>",
+>   },
+> ]);
+> ```
+>
+> **2. Loop Through the Stream**
+>
+> Read the initial snapshot and live updates from the stream.
+>
+> ```ts theme={null}
 > try {
 >   for await (const event of stream) {
->     // event: CryptoPriceEvent
->     if (event.type === "subscribe") {
->       const history = event.payload.data;
->       // Seed local state from the snapshot.
->     } else {
->       const price = event.payload.value;
->       const observedAt = event.payload.timestamp;
->       // Apply the latest price.
+>     switch (event.type) {
+>       case "subscribe": {
+>         const history = event.payload.data;
+>         // Use the initial snapshot to populate your chart.
+>         break;
+>       }
+>       case "update": {
+>         const price = event.payload.value; // Decimal string, for example "78794.15450441".
+>         const observedAt = event.payload.timestamp;
+>         // Update your chart with the new price and its timestamp.
+>         break;
+>       }
+>       default:
+>         continue;
 >     }
 >   }
 > } finally {
 >   await stream.close();
 > }
 > ```
+>
+> The `subscribe` event provides the initial snapshot in `payload.data`. Each `update` event provides the new price as a decimal string in `payload.value`. Timestamps are numbers representing milliseconds since the Unix epoch.
 >
 > > [accordion] Output: CryptoPriceEvent
 > >
@@ -1216,7 +1267,7 @@ Stream crypto reference prices in USD to keep prices current alongside related m
 > >     "seq": 1,
 > >     "payload": {
 > >       "symbol": "btcusd",
-> >       "source": "chainlink",
+> >       "source": "pyth",
 > >       "data": [
 > >         {
 > >           "timestamp": 1788886057000,
@@ -1240,36 +1291,69 @@ Stream crypto reference prices in USD to keep prices current alongside related m
 > >     "seq": 5,
 > >     "payload": {
 > >       "symbol": "btcusd",
-> >       "source": "chainlink",
+> >       "source": "pyth",
 > >       "timestamp": 1788886177000,
 > >       "value": "78794.15450441"
 > >     }
 > >   }
 > > ]
 > > ```
->
-> For live prices only, skip events whose `type` is `"subscribe"`.
 
 > [tab] Python
 >
-> Call `client.subscribe` with an authenticated `AsyncSecureClient` from `polymarket-client` 0.11.0 or later. Complete [Secure Client setup](https://docs.polymarket.com/getting-started/python.md#secure-client) first, and run this example inside an async function.
+> **1. Subscribe**
 >
-> ```python theme={null}
+> Inside an async function, call `client.subscribe` with an [authenticated `AsyncSecureClient`](https://docs.polymarket.com/getting-started/python#secure-client) and choose a provider.
+>
+> ```python Pyth theme={null}
 > from polymarket.streams import CryptoPriceSpec
 >
-> async with await client.subscribe(
->     CryptoPriceSpec(symbols=["btcusd", "ethusd"], provider="pyth")
-> ) as stream:
->     async for event in stream:
->         # event: CryptoPriceEvent
->         if event.type == "subscribe":
->             history = event.payload.data
->             # Seed local state from the snapshot.
->         else:
->             price = event.payload.value
->             observed_at = event.payload.timestamp
->             # Apply the latest price.
+> stream = await client.subscribe(
+>     CryptoPriceSpec(symbols=["btcusd"], provider="pyth")
+> )
 > ```
+>
+> ```python Binance theme={null}
+> from polymarket.streams import CryptoPriceSpec
+>
+> stream = await client.subscribe(
+>     CryptoPriceSpec(symbols=["btcusd"], provider="binance")
+> )
+> ```
+>
+> ```python Chainlink theme={null}
+> from polymarket.streams import CryptoPriceSpec
+>
+> stream = await client.subscribe(
+>     CryptoPriceSpec(
+>         symbols=["btcusd"],
+>         provider="chainlink",
+>         provider_api_key="<chainlink_api_key>",
+>     )
+> )
+> ```
+>
+> **2. Loop Through the Stream**
+>
+> Read the initial snapshot and live updates from the stream.
+>
+> ```python theme={null}
+> async with stream:
+>     async for event in stream:
+>         match event.type:
+>             case "subscribe":
+>                 history = event.payload.data
+>                 # Use the initial snapshot to populate your chart.
+>             case "update":
+>                 # For example, Decimal("78794.15450441").
+>                 price = event.payload.value
+>                 observed_at = event.payload.timestamp
+>                 # Update your chart with the new price and its timestamp.
+>             case _:
+>                 continue
+> ```
+>
+> The `subscribe` event provides the initial snapshot in `payload.data`. Each `update` event provides the new price as a `Decimal` in `payload.value`. Timestamps are UTC `datetime` objects.
 >
 > > [accordion] Output: CryptoPriceEvent
 > >
@@ -1322,57 +1406,50 @@ Stream crypto reference prices in USD to keep prices current alongside related m
 > >     "timestamp": "2026-09-08T16:49:37Z",
 > >     "value": "78794.15450441",
 > >     "symbol": "btcusd",
-> >     "source": "chainlink"
+> >     "source": "pyth"
 > >   }
 > > }
 > > ```
->
-> Values are `Decimal`, and timestamps are UTC `datetime` objects.
->
-> For live prices only, skip events whose `type` is `"subscribe"`.
 
 > [tab] API
 >
-> Connect to PolyBolt and authenticate before subscribing to crypto prices.
+> Connect to PolyBolt to stream BTC/USD prices.
 >
-> **1. Connect**
+> **1. Connect and Authenticate**
 >
-> Open a WebSocket connection to:
+> Open a WebSocket connection to `wss://ws-live-v2.polymarket.com/ws`.
+> Send your [CLOB API credentials](https://docs.polymarket.com/getting-started/api.md#authentication) in the
+> first frame. Choose the auth frame for the provider you plan to use.
 >
-> ```text theme={null}
-> wss://ws-live-v2.polymarket.com/ws
-> ```
->
-> **2. Authenticate**
->
-> Send your [CLOB API credentials](https://docs.polymarket.com/getting-started/api.md#authentication) on the open connection:
->
-> ```json theme={null}
+> ```json Pyth and Binance theme={null}
 > {
 >   "op": "auth",
 >   "rid": "a1",
 >   "auth": {
->     "apiKey": "<api key>",
->     "secret": "<api secret>",
->     "passphrase": "<api passphrase>"
+>     "apiKey": "<clob_api_key>",
+>     "secret": "<clob_api_secret>",
+>     "passphrase": "<clob_api_passphrase>"
 >   }
 > }
 > ```
 >
-> **3. Wait for Authentication**
->
-> Wait for the server to confirm authentication before sending a subscription:
->
-> ```json theme={null}
+> ```json Chainlink theme={null}
 > {
->   "op": "authed",
->   "rid": "a1"
+>   "op": "auth",
+>   "rid": "a1",
+>   "auth": {
+>     "apiKey": "<clob_api_key>",
+>     "secret": "<clob_api_secret>",
+>     "passphrase": "<clob_api_passphrase>"
+>   },
+>   "chainlink_api_key": "<chainlink_api_key>"
 > }
 > ```
 >
-> **4. Subscribe to Crypto Prices**
+> **2. Subscribe to Crypto Prices**
 >
-> Send this frame on the authenticated connection to subscribe to BTC/USD:
+> Wait for the `authed` response, then send a subscription frame. This example
+> uses Pyth. Set `provider` to `binance` or `chainlink` to choose another provider.
 >
 > ```json theme={null}
 > {
@@ -1389,36 +1466,122 @@ Stream crypto reference prices in USD to keep prices current alongside related m
 >   ]
 > }
 > ```
+>
+> **3. Read the Initial Snapshot**
+>
+> After the `subscribed` acknowledgement, the first price data frame has
+> `snapshot: true`. Use the recent prices in `payload.data` to populate your
+> chart.
+>
+> ```json theme={null}
+> {
+>   "v": 1,
+>   "channel": "price.crypto",
+>   "seq": 1,
+>   "ts": 1788973000000,
+>   "snapshot": true,
+>   "payload": {
+>     "symbol": "btcusd",
+>     "source": "pyth",
+>     "data": [
+>       {
+>         "timestamp": 1788972880000,
+>         "value": 64123.5,
+>         "full_accuracy_value": "64123.50000000"
+>       },
+>       {
+>         "timestamp": 1788972881000,
+>         "value": 64125.1,
+>         "full_accuracy_value": "64125.10000000"
+>       }
+>     ]
+>   }
+> }
+> ```
+>
+> Use `full_accuracy_value` for the exact decimal price in snapshot points
+> and live updates.
+>
+> **4. Read Live Updates**
+>
+> Each live update carries the latest price and its timestamp in `payload`.
+>
+> ```json theme={null}
+> {
+>   "v": 1,
+>   "channel": "price.crypto",
+>   "seq": 2,
+>   "ts": 1788973001000,
+>   "payload": {
+>     "symbol": "btcusd",
+>     "value": 64126.0,
+>     "full_accuracy_value": "64126.00000000",
+>     "timestamp": 1788973001000,
+>     "source": "pyth"
+>   }
+> }
+> ```
 
 ### Equity Prices
 
-Stream reference prices for stocks, ETFs, forex pairs, precious metals, and commodities.
+Stream reference prices for stocks, ETFs, forex pairs, precious metals, and commodities. Each new subscription starts with a snapshot of recent prices, typically covering up to two minutes, followed by live updates.
 
 > [tab] TypeScript
 >
-> Call `client.subscribe` to subscribe to the `prices.equity` topic, your chosen symbols and a `provider` with an authenticated `SecureClient`. Import `PriceProvider` from `@polymarket/client`.
+> **1. Subscribe**
 >
-> ```ts theme={null}
+> Call `client.subscribe` with an [authenticated `SecureClient`](https://docs.polymarket.com/getting-started/typescript#wallet-integrations) and choose a provider.
+>
+> ```ts Pyth theme={null}
+> import { PriceProvider } from "@polymarket/client";
+>
 > const stream = await client.subscribe([
 >   { topic: "prices.equity", symbol: "aapl", provider: PriceProvider.Pyth },
 > ]);
+> ```
 >
+> ```ts Chainlink theme={null}
+> import { PriceProvider } from "@polymarket/client";
+>
+> const stream = await client.subscribe([
+>   {
+>     topic: "prices.equity",
+>     symbol: "eurusd",
+>     provider: PriceProvider.Chainlink,
+>     providerApiKey: "<chainlink_api_key>",
+>   },
+> ]);
+> ```
+>
+> **2. Loop Through the Stream**
+>
+> Read the initial snapshot and live updates from the stream.
+>
+> ```ts theme={null}
 > try {
 >   for await (const event of stream) {
->     // event: EquityPriceEvent
->     if (event.type === "subscribe") {
->       const history = event.payload.data;
->       // Seed local state from the snapshot.
->     } else {
->       const price = event.payload.value;
->       const observedAt = event.payload.timestamp;
->       // Apply the latest price.
+>     switch (event.type) {
+>       case "subscribe": {
+>         const history = event.payload.data;
+>         // Use the initial snapshot to populate your chart.
+>         break;
+>       }
+>       case "update": {
+>         const price = event.payload.value; // Decimal string, for example "316.1".
+>         const observedAt = event.payload.timestamp;
+>         // Update your chart with the new price and its timestamp.
+>         break;
+>       }
+>       default:
+>         continue;
 >     }
 >   }
 > } finally {
 >   await stream.close();
 > }
 > ```
+>
+> The `subscribe` event provides the initial snapshot in `payload.data`. Each `update` event provides the new price as a decimal string in `payload.value`. Timestamps are numbers representing milliseconds since the Unix epoch.
 >
 > > [accordion] Output: EquityPriceEvent
 > >
@@ -1498,29 +1661,56 @@ Stream reference prices for stocks, ETFs, forex pairs, precious metals, and comm
 > >   }
 > > ]
 > > ```
->
-> For live prices only, skip events whose `type` is `"subscribe"`.
 
 > [tab] Python
 >
-> Call `client.subscribe` to subscribe to the `prices.equity` topic and your chosen symbols with an authenticated `AsyncSecureClient`.
+> **1. Subscribe**
 >
-> ```python theme={null}
+> Inside an async function, call `client.subscribe` with an [authenticated `AsyncSecureClient`](https://docs.polymarket.com/getting-started/python#secure-client) and choose a provider.
+>
+> ```python Pyth theme={null}
 > from polymarket.streams import EquityPriceSpec
 >
-> async with await client.subscribe(
+> stream = await client.subscribe(
 >     EquityPriceSpec(symbol="aapl", provider="pyth")
-> ) as stream:
->     async for event in stream:
->         # event: EquityPriceEvent
->         if event.type == "subscribe":
->             history = event.payload.data
->             # Seed local state from the snapshot.
->         else:
->             price = event.payload.value
->             observed_at = event.payload.timestamp
->             # Apply the latest price.
+> )
 > ```
+>
+> ```python Chainlink theme={null}
+> from polymarket.streams import EquityPriceSpec
+>
+> stream = await client.subscribe(
+>     EquityPriceSpec(
+>         symbol="eurusd",
+>         provider="chainlink",
+>         provider_api_key="<chainlink_api_key>",
+>     )
+> )
+> ```
+>
+> **2. Loop Through the Stream**
+>
+> Read the initial snapshot and live updates from the stream.
+>
+> ```python theme={null}
+> async with stream:
+>     async for event in stream:
+>         match event.type:
+>             case "subscribe":
+>                 history = event.payload.data
+>                 # Use the initial snapshot to populate your chart.
+>             case "update":
+>                 # For example, Decimal("316.1").
+>                 price = event.payload.value
+>                 observed_at = event.payload.timestamp
+>                 # Update your chart with the new price and its timestamp.
+>             case _:
+>                 continue
+> ```
+>
+> The `subscribe` event provides the initial snapshot in `payload.data`. Each `update` event provides the new price as a `Decimal` in `payload.value`. Timestamps are UTC `datetime` objects.
+>
+> For live updates only, set `types=["update"]`. Omit `types` or pass an empty list to receive history and updates. Updates may include `received_at` and `is_carried_forward`.
 >
 > > [accordion] Output: EquityPriceEvent
 > >
@@ -1580,14 +1770,47 @@ Stream reference prices for stocks, ETFs, forex pairs, precious metals, and comm
 > >   }
 > > }
 > > ```
->
-> Values are `Decimal`, and timestamps are UTC `datetime` objects.
->
-> For live updates only, set `types=["update"]`. Omit `types` or pass an empty list to receive history and updates. Updates may include `received_at` and `is_carried_forward`.
 
 > [tab] API
 >
-> Reuse the authenticated connection from the [Crypto Prices](#crypto-prices) API example and send this frame to subscribe to AAPL:
+> Connect to PolyBolt to stream equity prices.
+>
+> **1. Connect and Authenticate**
+>
+> Open a WebSocket connection to `wss://ws-live-v2.polymarket.com/ws`.
+> Send your [CLOB API credentials](https://docs.polymarket.com/getting-started/api.md#authentication) in the
+> first frame. Choose the auth frame for the provider you plan to use.
+>
+> ```json Pyth theme={null}
+> {
+>   "op": "auth",
+>   "rid": "a1",
+>   "auth": {
+>     "apiKey": "<clob_api_key>",
+>     "secret": "<clob_api_secret>",
+>     "passphrase": "<clob_api_passphrase>"
+>   }
+> }
+> ```
+>
+> ```json Chainlink theme={null}
+> {
+>   "op": "auth",
+>   "rid": "a1",
+>   "auth": {
+>     "apiKey": "<clob_api_key>",
+>     "secret": "<clob_api_secret>",
+>     "passphrase": "<clob_api_passphrase>"
+>   },
+>   "chainlink_api_key": "<chainlink_api_key>"
+> }
+> ```
+>
+> **2. Subscribe to Equity Prices**
+>
+> Wait for the `authed` response, then send a subscription frame. This example
+> requests AAPL from Pyth. For a Chainlink example, set `symbol` to `eurusd`
+> and `provider` to `chainlink`.
 >
 > ```json theme={null}
 > {
@@ -1604,16 +1827,62 @@ Stream reference prices for stocks, ETFs, forex pairs, precious metals, and comm
 >   ]
 > }
 > ```
-
-#### Supported Equity Symbols
-
-| Asset class | Supported symbols |
-| - | - |
-| Stocks | `aapl`, `tsla`, `msft`, `googl`, `amzn`, `meta`, `nvda`, `nflx`, `pltr`, `open`, `rklb`, `abnb`, `coin`, `hood`, `spcx`, `intc`, `mstr`, `crcl`, `mu` |
-| ETFs | `qqq`, `spy`, `ewy`, `vxx` |
-| Forex | `eurusd`, `gbpusd`, `usdcad`, `usdjpy`, `usdkrw`, `usdchf`, `usdmxn`, `usdzar`, `usdbrl`, `usdnok`, `usdsek`, `usdtry`, `dxy` |
-| Precious metals | `xauusd`, `xagusd` |
-| Commodities | `cll`, `hn`, `cc3m` |
+>
+> **3. Read the Initial Snapshot**
+>
+> After the `subscribed` acknowledgement, the first price data frame has
+> `snapshot: true`. Use the recent prices in `payload.data` to populate your
+> chart.
+>
+> ```json theme={null}
+> {
+>   "v": 1,
+>   "channel": "price.equity",
+>   "seq": 1,
+>   "ts": 1788886176400,
+>   "snapshot": true,
+>   "payload": {
+>     "data": [
+>       {
+>         "full_accuracy_value": "316.11",
+>         "timestamp": 1788886056800,
+>         "value": 316.11
+>       },
+>       {
+>         "full_accuracy_value": "316.11",
+>         "timestamp": 1788886057000,
+>         "value": 316.11
+>       }
+>     ],
+>     "symbol": "aapl",
+>     "source": "pyth"
+>   }
+> }
+> ```
+>
+> Use `full_accuracy_value` for the exact decimal price in snapshot points
+> and live updates.
+>
+> **4. Read Live Updates**
+>
+> Each live update carries the latest price and its timestamp in `payload`.
+>
+> ```json theme={null}
+> {
+>   "v": 1,
+>   "channel": "price.equity",
+>   "seq": 2,
+>   "ts": 1788886176600,
+>   "payload": {
+>     "full_accuracy_value": "316.1",
+>     "received_at": 1788886176600,
+>     "symbol": "aapl",
+>     "source": "pyth",
+>     "timestamp": 1788886176600,
+>     "value": 316.1
+>   }
+> }
+> ```
 
 #### Read the Market Status
 
@@ -1769,42 +2038,60 @@ During market hours, prices can update up to five times per second for each feed
 
 ### TWAP Prices
 
-A time-weighted average price (TWAP) represents an asset's price across a lookback window. Stream Chainlink-computed crypto TWAPs with a fixed 60-second window through Polymarket. TWAP prices are served by Chainlink only, so pin `chainlink`; they also require your Chainlink API key.
+Stream time-weighted average prices (TWAPs) for crypto assets. Each new subscription starts with a snapshot of up to two minutes of recent TWAP values, followed by live updates. Each value represents a 60-second average.
 
-> [!NOTE]
->
-> Request a Chainlink API Key using [this form](https://institutional.polymarket.com/request-chainlink-api-key).
+Chainlink serves all TWAP feeds. See [Chainlink Feeds](#chainlink-feeds) to set up your API key.
 
 > [tab] TypeScript
 >
-> Call `client.subscribe` to subscribe to the `prices.crypto.twap` topic, your chosen symbols and the Chainlink provider with an authenticated `SecureClient`. Import `PriceProvider` from `@polymarket/client`.
+> **1. Subscribe**
+>
+> Call `client.subscribe` with an [authenticated `SecureClient`](https://docs.polymarket.com/getting-started/typescript#wallet-integrations) to subscribe to the BTC/USD TWAP.
 >
 > ```ts theme={null}
+> import { PriceProvider } from "@polymarket/client";
+>
 > const stream = await client.subscribe([
 >   {
 >     topic: "prices.crypto.twap",
 >     symbols: ["btcusd"],
 >     provider: PriceProvider.Chainlink,
->     providerApiKey: "<chainlink api key>",
+>     providerApiKey: "<chainlink_api_key>",
 >   },
 > ]);
+> ```
 >
+> **2. Loop Through the Stream**
+>
+> Read the initial snapshot and live updates from the stream.
+>
+> ```ts theme={null}
 > try {
 >   for await (const event of stream) {
->     // event: CryptoTwapPriceEvent
->     if (event.type === "subscribe") {
->       const history = event.payload.data;
->       // Seed local state from the snapshot.
->     } else {
->       const price = event.payload.value;
->       const observedAt = event.payload.timestamp;
->       // Apply the latest price.
+>     switch (event.type) {
+>       case "subscribe": {
+>         const history = event.payload.data;
+>         // Use the initial snapshot to populate your chart.
+>         break;
+>       }
+>       case "update": {
+>         const price = event.payload.value; // Decimal string, for example "78803.715261094101516288".
+>         const observedAt = event.payload.timestamp;
+>         // Update your chart with the new price and its timestamp.
+>         break;
+>       }
+>       default:
+>         continue;
 >     }
 >   }
 > } finally {
 >   await stream.close();
 > }
 > ```
+>
+> The `subscribe` event provides an initial snapshot in `payload.data`. Each `update` event provides the new price as a decimal string in `payload.value`.
+>
+> Use a canonical symbol such as `btcusd`. The returned `windowSeconds: 60` describes the lookback period, not the update interval. Use `payload.timestamp` to check price freshness.
 >
 > > [accordion] Output: CryptoTwapPriceEvent
 > >
@@ -1879,31 +2166,44 @@ A time-weighted average price (TWAP) represents an asset's price across a lookba
 > >   }
 > > ]
 > > ```
->
-> For live prices only, skip events whose `type` is `"subscribe"`. `payload.value` is already an exact decimal string. No E18 conversion is needed.
->
-> Use a canonical symbol such as `btcusd`. The returned `windowSeconds: 60` describes the lookback period, not the update interval. Use `payload.timestamp` to check price freshness.
 
 > [tab] Python
 >
-> Call `client.subscribe` to subscribe to the `prices.crypto.twap` topic and your chosen symbols with an authenticated `AsyncSecureClient`.
+> **1. Subscribe**
+>
+> Inside an async function, call `client.subscribe` with an [authenticated `AsyncSecureClient`](https://docs.polymarket.com/getting-started/python#secure-client) to subscribe to the BTC/USD TWAP.
 >
 > ```python theme={null}
 > from polymarket.streams import CryptoTwapPriceSpec
 >
-> async with await client.subscribe(
->     CryptoTwapPriceSpec(symbols=["btcusd"], provider="chainlink", provider_api_key="<chainlink api key>")
-> ) as stream:
->     async for event in stream:
->         # event: CryptoTwapPriceEvent
->         if event.type == "subscribe":
->             history = event.payload.data
->             # Seed local state from the snapshot.
->         else:
->             price = event.payload.value
->             observed_at = event.payload.timestamp
->             # Apply the latest price.
+> stream = await client.subscribe(
+>     CryptoTwapPriceSpec(symbols=["btcusd"], provider="chainlink", provider_api_key="<chainlink_api_key>")
+> )
 > ```
+>
+> **2. Loop Through the Stream**
+>
+> Read the initial snapshot and live updates from the stream.
+>
+> ```python theme={null}
+> async with stream:
+>     async for event in stream:
+>         match event.type:
+>             case "subscribe":
+>                 history = event.payload.data
+>                 # Use the initial snapshot to populate your chart.
+>             case "update":
+>                 # For example, Decimal("78803.715261094101516288").
+>                 price = event.payload.value
+>                 observed_at = event.payload.timestamp
+>                 # Update your chart with the new price and its timestamp.
+>             case _:
+>                 continue
+> ```
+>
+> The `subscribe` event provides an initial snapshot in `payload.data`. Each `update` event provides the new price as a `Decimal` in `payload.value`. Timestamps are UTC `datetime` objects.
+>
+> `payload.window_seconds` is always `60` and describes the lookback window. Use `payload.timestamp` to check price freshness.
 >
 > > [accordion] Output: CryptoTwapPriceEvent
 > >
@@ -1958,14 +2258,35 @@ A time-weighted average price (TWAP) represents an asset's price across a lookba
 > >   }
 > > }
 > > ```
->
-> Values are `Decimal`, and timestamps are UTC `datetime` objects.
->
-> `payload.window_seconds` is always `60` and describes the lookback window. Use `payload.value` directly without E18 scaling, and use `payload.timestamp` to check freshness.
 
 > [tab] API
 >
-> Reuse the authenticated connection from the [Crypto Prices](#crypto-prices) API example and send this frame to subscribe to the 60-second BTC/USD TWAP:
+> Connect to PolyBolt to subscribe to the 60-second BTC/USD TWAP.
+>
+> **1. Connect and Authenticate**
+>
+> Open a WebSocket connection to `wss://ws-live-v2.polymarket.com/ws`. Send
+> your CLOB API credentials and your Chainlink API key in the first frame.
+>
+> ```json theme={null}
+> {
+>   "op": "auth",
+>   "rid": "a1",
+>   "auth": {
+>     "apiKey": "<clob_api_key>",
+>     "secret": "<clob_api_secret>",
+>     "passphrase": "<clob_api_passphrase>"
+>   },
+>   "chainlink_api_key": "<chainlink_api_key>"
+> }
+> ```
+>
+> If you already authenticated without `chainlink_api_key`, open a new
+> connection and send this frame there.
+>
+> **2. Subscribe to the BTC/USD TWAP**
+>
+> Wait for the `authed` response, then send the subscription frame.
 >
 > ```json theme={null}
 > {
@@ -1981,6 +2302,63 @@ A time-weighted average price (TWAP) represents an asset's price across a lookba
 >       }
 >     }
 >   ]
+> }
+> ```
+>
+> **3. Read the Initial Snapshot**
+>
+> After the `subscribed` acknowledgement, the first price data frame has
+> `snapshot: true`. Use the recent TWAP values in `payload.data` to populate
+> your chart.
+>
+> ```json theme={null}
+> {
+>   "v": 1,
+>   "channel": "price.crypto.twap",
+>   "seq": 2,
+>   "ts": 1788886175000,
+>   "snapshot": true,
+>   "payload": {
+>     "symbol": "btcusd",
+>     "source": "chainlink",
+>     "window_seconds": 60,
+>     "data": [
+>       {
+>         "timestamp": 1788886057000,
+>         "value": 78788.52564290879,
+>         "full_accuracy_value": "78788.525642908795142144"
+>       },
+>       {
+>         "timestamp": 1788886058000,
+>         "value": 78788.78657993881,
+>         "full_accuracy_value": "78788.786579938813673472"
+>       }
+>     ]
+>   }
+> }
+> ```
+>
+> Use `full_accuracy_value` for the exact decimal price in both the snapshot
+> points and updates. Price timestamps are in Unix milliseconds.
+>
+> **4. Read Live Updates**
+>
+> Each update carries the latest TWAP and its timestamp in `payload`.
+>
+> ```json theme={null}
+> {
+>   "v": 1,
+>   "channel": "price.crypto.twap",
+>   "seq": 3,
+>   "ts": 1788886177000,
+>   "payload": {
+>     "symbol": "btcusd",
+>     "source": "chainlink",
+>     "timestamp": 1788886177000,
+>     "window_seconds": 60,
+>     "value": 78803.7152610941,
+>     "full_accuracy_value": "78803.715261094101516288"
+>   }
 > }
 > ```
 
@@ -2100,19 +2478,6 @@ A time-weighted average price (TWAP) represents an asset's price across a lookba
 > >   }
 > > ]
 > > ```
-
-## Reference Price Providers
-
-Provider availability depends on the symbol and feed. Use this table when choosing a reference-price source.
-
-| Provider | Feeds | Quirks |
-| - | - | - |
-| Chainlink | Crypto spot, supported equity spot, and 60-second TWAP | Default wherever it serves the symbol. Requires your Chainlink API key. TWAP feeds are Chainlink-only. Equity products can trade around the clock, so their market status can differ from exchange-session feeds. |
-| Pyth | Supported crypto and equity spot symbols | Availability varies by symbol. A requested provider that cannot serve the symbol falls back to its default provider. |
-| Binance | Crypto spot only | Uses canonical symbols such as `btcusd` for USDT spot closes. Not available for equity or TWAP feeds. |
-| Massive | Equity spot | Can appear as the served source, but cannot be requested explicitly. Its exchange-session market status can differ from continuous-hours products. |
-
-A provider preference may be ignored when provider selection is disabled. Check the source returned with snapshots and live updates, including after reconnecting, rather than assuming the requested provider was selected.
 
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

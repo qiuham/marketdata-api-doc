@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/error-code/common-error-handling
 api_type: Error Code
-updated_at: 2026-11-29 19:01:40.123814
+updated_at: 2026-11-30 19:04:34.517463
 ---
 
 # Common Error Handling
@@ -81,6 +81,11 @@ This coin cannot be transferred into the unified account. No workaround is avail
 ### 25150 — The leverage for this contract cannot exceed \{0\}x
 
 Sub-accounts belonging to a newly registered user are capped at 5x maximum leverage for the first 7 days after registration. The restriction is lifted automatically once the 7-day period ends — no action is required.
+
+<a id="err-25153"></a>
+### 25153 — Max open position exceeds the limit due to risk control
+
+A UID-level or platform-level open interest (OI) limit has been triggered. While the limit is in effect, you can only reduce positions and cannot add to them. Query your current limit via [Get OI Limit](/docs/catalog/account/risk-position#get-oi-limit).
 
 <a id="err-25212"></a>
 ### 25212 — Duplicate clientOid
@@ -354,6 +359,11 @@ When placing a strategy order for take-profit/stop-loss (`type=tpsl`), `marginMo
 ### 25150 — 您在该合约上的杠杆不能超过\{0\}x，请调整杠杆
 
 新注册用户的子账户在注册后 7 天内，最大杠杆会被限制为 5 倍；7 天后该限制会自动解除，无需手动操作。
+
+<a id="err-25153"></a>
+### 25153 — 因风控限制，当前最大可开仓超限
+
+触发 UID 维度或平台维度的 OI 限仓后，用户将只能减仓，不允许再加仓。可通过[获取OI限仓](/zh-CN/docs/catalog/account/risk-position#get-oi-limit)接口查询当前限制。
 
 <a id="err-25212"></a>
 ### 25212 — 重复的 clientOid

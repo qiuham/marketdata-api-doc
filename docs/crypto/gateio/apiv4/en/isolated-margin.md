@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/isolated-margin
 api_type: REST
-updated_at: 2026-11-29 18:57:10.738699
+updated_at: 2026-11-30 18:59:48.382090
 ---
 
 # Isolated-Margin

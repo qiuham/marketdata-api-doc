@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/user/userchangesinstrument_nameinterval
 api_type: WebSocket
-updated_at: 2026-11-29 19:00:32.216744
+updated_at: 2026-11-30 19:03:23.697585
 ---
 
 # user.changes.(instrument_name).(interval)
@@ -2203,4 +2203,4 @@ securitySchemes: []
 - [JSON-RPC API Changelog](https://docs.deribit.com/changelogs/jsonrpc.md)
 - [trades.(instrument_name).(interval) ](https://docs.deribit.com/subscriptions/trades/tradesinstrument_nameinterval.md)
 - [user.orders.(instrument_name).(interval) ](https://docs.deribit.com/subscriptions/user/userordersinstrument_nameinterval.md)
-- [user.trades.(instrument_name).(interval) ](https://docs.deribit.com/subscriptions/user/usertradesinstrument_nameinterval.md)
+- [ticker.(instrument_name).(interval) ](https://docs.deribit.com/subscriptions/market-data/tickerinstrument_nameinterval.md)

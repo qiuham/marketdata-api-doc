@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/project-configuration
 api_type: Guide
-updated_at: 2026-11-29 18:38:19.200070
+updated_at: 2026-11-30 18:40:03.965024
 ---
 
 # Project Configuration File

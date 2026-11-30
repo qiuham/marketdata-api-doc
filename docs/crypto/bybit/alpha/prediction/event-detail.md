@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/alpha/prediction/event-detail
 api_type: REST
-updated_at: 2026-11-29 18:50:07.903186
+updated_at: 2026-11-30 18:50:58.287615
 ---
 
 # Get Event Detail

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/convert-small-balance/exchange-history
 api_type: REST
-updated_at: 2026-11-29 18:50:20.253159
+updated_at: 2026-11-30 18:51:12.737741
 ---
 
 # Get Exchange History

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/spread/trade/trade-history
 api_type: Trading
-updated_at: 2026-11-29 18:52:37.577408
+updated_at: 2026-11-30 18:53:49.983196
 ---
 
 # Get Trade History

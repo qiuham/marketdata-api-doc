@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-get-bills-details-since-2021
 anchor_id: trading-account-rest-api-get-bills-details-since-2021
 api_type: REST
-updated_at: 2026-11-29 18:59:18.029972
+updated_at: 2026-11-30 19:01:58.895669
 ---
 
 # Get bills details (since 2021)

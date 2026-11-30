@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/settlement/settle-prime-settlement-batch-asset'
-updated_at: 2026-11-29
+updated_at: 2026-11-30
 ---
 
 # Settle Prime Settlement Batch Asset
@@ -207,6 +207,12 @@ components:
           type: string
           description: Net amount of the asset to be settled.
           example: '1.5'
+        remaining_amount:
+          type: string
+          description: >
+            Amount of the leg still to be settled, after any settlements already
+            applied. `"0"` when the leg is fully settled.
+          example: '1.5'
         direction:
           type: string
           description: |
@@ -245,6 +251,7 @@ components:
         - status
         - asset
         - amount
+        - remaining_amount
         - direction
         - can_settle
     Error:

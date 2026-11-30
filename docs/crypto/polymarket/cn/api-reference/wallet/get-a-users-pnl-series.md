@@ -10,12 +10,19 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/api-reference/wallet/get-a-users-pnl-series'
-updated_at: 2026-11-29
+updated_at: 2026-11-30
 ---
 
 # 获取用户盈亏曲线
 
 > Complete cumulative native-PnL atoms and compositions.
+
+When `user` is the active wallet of a Polymarket account that owns other
+wallets, the series describes the person: each point adds every wallet's
+newest observation at or before it, so PnL made on a former wallet keeps
+counting after the user moves to a new one, and the final point equals
+`/v2/user-stats` `all_time_pnl`. A field one wallet does not cover is
+`null` on the point. Any other wallet reads alone.
 
 
 

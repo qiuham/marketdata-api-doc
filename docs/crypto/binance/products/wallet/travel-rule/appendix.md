@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/wallet/travel-rule/appendix
 api_type: Guide
-updated_at: 2026-11-29 18:36:03.665586
+updated_at: 2026-11-30 18:38:06.402540
 ---
 
 # Appendix

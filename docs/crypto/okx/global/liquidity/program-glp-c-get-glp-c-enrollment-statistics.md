@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#global-liquidity-program-glp-c-get-glp-c-enrollment-statistics
 anchor_id: global-liquidity-program-glp-c-get-glp-c-enrollment-statistics
 api_type: API
-updated_at: 2026-11-29 18:59:16.856156
+updated_at: 2026-11-30 19:01:58.092907
 ---
 
 # Get GLP-C enrollment statistics

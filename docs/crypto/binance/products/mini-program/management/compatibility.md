@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/management/compatibility
 api_type: Guide
-updated_at: 2026-11-29 18:38:10.437632
+updated_at: 2026-11-30 18:39:55.908401
 ---
 
 # Multiple Versions Compatible Solution

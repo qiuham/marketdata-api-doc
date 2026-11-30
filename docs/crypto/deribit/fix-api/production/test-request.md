@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/test-request
 api_type: FIX
-updated_at: 2026-11-29 19:00:32.457262
+updated_at: 2026-11-30 19:03:24.306357
 ---
 
 # Test Request(1) (Production FIX API)

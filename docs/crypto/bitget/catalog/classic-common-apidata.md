@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/classic-common-apidata
 api_type: REST
-updated_at: 2026-11-29 19:02:14.154894
+updated_at: 2026-11-30 19:05:08.154380
 ---
 
 # Classic Trading Insights API

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-grid-trading-post-spot-grid-withdraw-income
 anchor_id: order-book-trading-grid-trading-post-spot-grid-withdraw-income
 api_type: API
-updated_at: 2026-11-29 18:59:22.156162
+updated_at: 2026-11-30 19:02:01.664554
 ---
 
 # POST / Spot grid withdraw income

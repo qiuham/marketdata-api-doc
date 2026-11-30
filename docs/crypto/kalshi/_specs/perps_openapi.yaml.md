@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/perps_openapi.yaml'
-updated_at: 2026-11-29
+updated_at: 2026-11-30
 ---
 
 # perps_openapi.yaml
@@ -3532,7 +3532,10 @@ components:
           description: Total number of contracts resting at the best ask price, as a fixed-point count string. Zero when there is no ask. Omitted when market stats are unavailable.
         settlement_mark_price:
           $ref: '#/components/schemas/TickerPrice'
-          description: Mark price used for settlement and funding.
+          description: >
+            Running estimate of the settlement mark price, refreshed every few seconds.
+            The mark applied at each 12:00 PM and 4:00 PM ET settlement is computed separately at that time and can differ from this estimate.
+            Clearing members can read the applied marks from [`GET /margin/settlement_prices`](/api-reference/get-settlement-prices).
         liquidation_mark_price:
           $ref: '#/components/schemas/TickerPrice'
           description: Mark price used for liquidation.

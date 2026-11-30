@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/openapi.yaml'
-updated_at: 2026-11-29
+updated_at: 2026-11-30
 ---
 
 # openapi.yaml
@@ -11522,7 +11522,8 @@ components:
           description: '[DEPRECATED - Use associated_events instead] A list of events associated with the collection. Markets in these events can be passed as inputs to the Create endpoint.'
         is_ordered:
           type: boolean
-          description: Whether the collection is ordered. If true, the order of markets passed into Create affects the output. If false, the order does not matter.
+          deprecated: true
+          description: Legacy field. Always false.
         is_single_market_per_event:
           type: boolean
           description: '[DEPRECATED - Use associated_events instead] Whether the collection accepts multiple markets from the same event passed into Create.'

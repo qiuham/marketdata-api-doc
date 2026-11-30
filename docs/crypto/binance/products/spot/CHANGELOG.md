@@ -2,12 +2,23 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/CHANGELOG
 api_type: Changelog
-updated_at: 2026-11-29 18:29:36.806119
+updated_at: 2026-11-30 18:32:03.297071
 ---
 
 # CHANGELOG for Binance's API
 
-**Last Updated: 2026-11-24**
+**Last Updated: 2026-11-30**
+
+### 2026-11-30
+
+The following will occur on **2026-12-15 at approximately 07:00 UTC**.
+
+- The update speed of the below SBE Market Data Streams will be changed **from 20ms to 10ms**:
+  - SBE Market Data Streams:
+    [Diff Depth Streams](/products/spot/sbe-market-data-streams#diff-depth-streams)
+  - FIX SBE: [MarketDataIncrementalDepth](/products/spot/fix-api#marketdataincrementaldepth)
+
+---
 
 ### 2026-11-24
 
@@ -3490,7 +3501,17 @@ USER DATA STREAM
 
 # 更新日志
 
-**最近更新：2026-11-24**
+**最近更新：2026-11-30**
+
+### 2026-11-30
+
+以下事项将于 **2026年12月15日 大约07:00 UTC** 发生。
+
+- 以下SBE 市场数据流中的更新速度将从 **20毫秒调整为10毫秒**。
+  - SBE 市场数据流: [增量深度信息](/products/spot/sbe-market-data-streams#diff-depth-streams)
+  - FIX SBE: [市场数据增量深度](/products/spot/fix-api#marketdataincrementaldepth)
+
+---
 
 ### 2026-11-24
 

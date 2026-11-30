@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/multivariate/get-multivariate-event-collections'
-updated_at: 2026-11-29
+updated_at: 2026-11-30
 ---
 
 # Get Multivariate Event Collections
@@ -216,10 +216,8 @@ components:
             passed as inputs to the Create endpoint.
         is_ordered:
           type: boolean
-          description: >-
-            Whether the collection is ordered. If true, the order of markets
-            passed into Create affects the output. If false, the order does not
-            matter.
+          deprecated: true
+          description: Legacy field. Always false.
         is_single_market_per_event:
           type: boolean
           description: >-

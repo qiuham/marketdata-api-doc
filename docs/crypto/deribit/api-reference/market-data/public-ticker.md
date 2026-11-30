@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-ticker
 api_type: JSON-RPC
-updated_at: 2026-11-29 19:00:35.460763
+updated_at: 2026-11-30 19:03:30.822878
 ---
 
 # public/ticker
@@ -12,6 +12,8 @@ updated_at: 2026-11-29 19:00:35.460763
 This is a lightweight method for getting current market data for a single instrument. For real-time updates, consider using WebSocket subscriptions to ticker channels.
 
 **Note:** `stats.volume` equals `volume_realtime` plus `volume_delayed`; `volume_delayed` covers Block RFQ trades with delayed publication and is reported 8 hours late. Trades with delayed publication do not affect `last_price` or the 24-hour `high`, `low` and `price_change`. `open_interest` is always reported with an 8-hour delay, regardless of trade type (on-screen, Block Trade or Block RFQ). For spot instruments routed to Coinbase Exchange, `volume_notional`, `volume_usd` and their `_realtime`/`_delayed` breakdowns are omitted from `stats`.
+
+**Rate limit:** `public/ticker`, `public/get_order_book` and `public/get_order_book_by_instrument_id` share one rate limit of 1 request per second, with a burst of 5 requests, across all three methods combined. Authenticated requests are counted per sub-account, and non-authenticated requests per IP address. This limit applies in addition to the default non-matching engine limit. Requests over the limit fail with `too_many_requests` (code `10028`). For real-time data, subscribe to `ticker.{instrument_name}.{interval}` or `book.{instrument_name}.{interval}` instead of polling. See [Rate Limits](https://docs.deribit.com/articles/rate-limits).
 
 **📖 Related Articles:** 
 - [Spot Trading: Deribit and Coinbase-Routed Instruments](https://docs.deribit.com/articles/spot-trading-venues)
@@ -91,6 +93,18 @@ paths:
         trade type (on-screen, Block Trade or Block RFQ). For spot instruments
         routed to Coinbase Exchange, `volume_notional`, `volume_usd` and their
         `_realtime`/`_delayed` breakdowns are omitted from `stats`.
+
+
+        **Rate limit:** `public/ticker`, `public/get_order_book` and
+        `public/get_order_book_by_instrument_id` share one rate limit of 1
+        request per second, with a burst of 5 requests, across all three methods
+        combined. Authenticated requests are counted per sub-account, and
+        non-authenticated requests per IP address. This limit applies in
+        addition to the default non-matching engine limit. Requests over the
+        limit fail with `too_many_requests` (code `10028`). For real-time data,
+        subscribe to `ticker.{instrument_name}.{interval}` or
+        `book.{instrument_name}.{interval}` instead of polling. See [Rate
+        Limits](https://docs.deribit.com/articles/rate-limits).
 
 
         **📖 Related Articles:** 
@@ -672,7 +686,7 @@ components:
 ## Related topics
 
 - [JSON-RPC API Changelog](https://docs.deribit.com/changelogs/jsonrpc.md)
+- [public/get_order_book](https://docs.deribit.com/api-reference/market-data/public-get_order_book.md)
+- [public/get_order_book_by_instrument_id](https://docs.deribit.com/api-reference/market-data/public-get_order_book_by_instrument_id.md)
 - [Spot Trading: Deribit and Coinbase-Routed Instruments](https://docs.deribit.com/articles/spot-trading-venues.md)
-- [Coinbase International Exchange API Migration](https://docs.deribit.com/articles/intx-api-migration.md)
 - [Rate Limits](https://docs.deribit.com/articles/rate-limits.md)
-- [API Usage Policy](https://docs.deribit.com/articles/api-usage-policy.md)

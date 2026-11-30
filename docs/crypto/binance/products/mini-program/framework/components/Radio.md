@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/Radio
 api_type: Guide
-updated_at: 2026-11-29 18:42:57.518344
+updated_at: 2026-11-30 18:44:20.267340
 ---
 
 # radio

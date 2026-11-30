@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/market-data/tickerinstrument_nameinterval
 api_type: WebSocket
-updated_at: 2026-11-29 19:00:31.816732
+updated_at: 2026-11-30 19:03:22.815912
 ---
 
 # ticker.(instrument_name).(interval)
@@ -20,6 +20,8 @@ This subscription delivers key market metrics including:
 - **Futures-specific data:** Interest value and delivery price
 
 The `interval` parameter controls the frequency of updates: `raw` (finest granularity - events aggregated over a 1 millisecond interval, authorized users only), `100ms` (aggregated every 100 milliseconds), or `agg2` (aggregated every 2 seconds).
+
+**Note:** The 1 millisecond value for `raw` describes how events are aggregated, not how often messages are sent. Ticker updates for an instrument are sent at most once every 100 ms, including on the `raw` interval. A change of the best bid or best ask, or of the instrument state, is still sent immediately. Other ticker changes within the 100 ms window are not sent separately. They are included in the next ticker update for the instrument.
 
 This is the recommended method for real-time market data updates, as it provides efficient push-based notifications instead of requiring polling.
 
@@ -66,6 +68,14 @@ description: >
   granularity - events aggregated over a 1 millisecond interval, authorized
   users only), `100ms` (aggregated every 100 milliseconds), or `agg2`
   (aggregated every 2 seconds).
+
+
+  **Note:** The 1 millisecond value for `raw` describes how events are
+  aggregated, not how often messages are sent. Ticker updates for an instrument
+  are sent at most once every 100 ms, including on the `raw` interval. A change
+  of the best bid or best ask, or of the instrument state, is still sent
+  immediately. Other ticker changes within the 100 ms window are not sent
+  separately. They are included in the next ticker update for the instrument.
 
 
   This is the recommended method for real-time market data updates, as it
@@ -1246,7 +1256,7 @@ securitySchemes: []
 ## Related topics
 
 - [Notifications](https://docs.deribit.com/articles/notifications.md)
+- [public/ticker](https://docs.deribit.com/api-reference/market-data/public-ticker.md)
 - [Options Data Collection](https://docs.deribit.com/articles/options-data-collection-best-practices.md)
 - [JSON-RPC API Changelog](https://docs.deribit.com/changelogs/jsonrpc.md)
-- [Spot Trading: Deribit and Coinbase-Routed Instruments](https://docs.deribit.com/articles/spot-trading-venues.md)
-- [public/get_book_summary_by_currency](https://docs.deribit.com/api-reference/market-data/public-get_book_summary_by_currency.md)
+- [public/get_order_book_by_instrument_id](https://docs.deribit.com/api-reference/market-data/public-get_order_book_by_instrument_id.md)

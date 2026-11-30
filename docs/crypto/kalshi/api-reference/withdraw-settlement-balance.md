@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/withdraw-settlement-balance'
-updated_at: 2026-11-29
+updated_at: 2026-11-30
 ---
 
 # Withdraw Settlement Balance

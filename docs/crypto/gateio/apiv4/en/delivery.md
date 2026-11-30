@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/delivery
 api_type: Trading
-updated_at: 2026-11-29 18:57:02.482353
+updated_at: 2026-11-30 18:59:41.493077
 ---
 
 # Delivery

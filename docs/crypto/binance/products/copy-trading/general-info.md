@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/copy-trading/general-info
 api_type: Guide
-updated_at: 2026-11-29 18:32:52.148648
+updated_at: 2026-11-30 18:35:06.275361
 ---
 
 # General Info

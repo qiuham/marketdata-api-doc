@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#global-liquidity-program-glp-a-glp-b-get-glp-v2-overview
 anchor_id: global-liquidity-program-glp-a-glp-b-get-glp-v2-overview
 api_type: API
-updated_at: 2026-11-29 18:59:16.744689
+updated_at: 2026-11-30 19:01:58.004274
 ---
 
 # Get GLP v2 overview

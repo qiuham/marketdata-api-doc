@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/earn/easy-onchain/yield-history
 api_type: REST
-updated_at: 2026-11-29 18:51:16.297576
+updated_at: 2026-11-30 18:52:17.981335
 ---
 
 # Get Yield History

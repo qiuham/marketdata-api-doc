@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/account/trade-info-for-analysis
 api_type: Account
-updated_at: 2026-11-29 18:50:02.142253
+updated_at: 2026-11-30 18:50:52.145860
 ---
 
 # Get Trade Info For Analysis

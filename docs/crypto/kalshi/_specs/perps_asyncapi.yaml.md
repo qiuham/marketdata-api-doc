@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/perps_asyncapi.yaml'
-updated_at: 2026-11-29
+updated_at: 2026-11-30
 ---
 
 # perps_asyncapi.yaml
@@ -110,7 +110,8 @@ channels:
     address: /
     title: Connection Keep-Alive
     description: |
-      Kalshi sends Ping frames every 10 seconds with body `heartbeat`.
+      Kalshi sends a Ping frame (`0x9`) with body `heartbeat` after 10 seconds without sending a data message (a JSON text frame) on the connection.
+      Every data message Kalshi sends, and each heartbeat Ping, restarts that 10 seconds, so a connection that is receiving data can go a long time without a Ping.
       Clients should respond with Pong frames.
     messages:
       incomingPing:
@@ -195,7 +196,14 @@ channels:
       price, top-of-book size, volume, open-interest, and optional reference/mark prices.
 
       Messages are coalesced to at most one per market per second (latest value wins
-      within the window).
+      within the window). Funding rate and `settlement_mark_price` refreshes do not send a
+      message on their own; the market's next message carries them.
+
+      Set `send_initial_snapshot` on `subscribe`, or on `update_subscription` with `add_markets`,
+      to get the current values, when available, of each market in that command's `market_ticker`
+      or `market_tickers`. A subscription that names no markets covers every market but gets no
+      initial snapshot. Seed it from `GET /margin/markets`, which has every ticker value except
+      `funding_rate` and `last_trade_size_fp`.
 
       Requirements:
       - no additional channel-level auth beyond the authenticated WebSocket connection
@@ -896,7 +904,7 @@ components:
               minItems: 1
             send_initial_snapshot:
               type: boolean
-              description: Sends an initial snapshot for ticker subscriptions.
+              description: Sends an initial snapshot, when available, for each market named in `market_ticker` or `market_tickers` on ticker subscriptions. A ticker subscription that names no markets gets none.
               default: false
             skip_ticker_ack:
               type: boolean
@@ -1388,13 +1396,20 @@ components:
               type: string
               description: Total notional value of one sided open interest in dollars.
             reference_price:
-              description: Underlying reference index value scaled to one contract, when available (CF Benchmarks for crypto perps; Pyth for metals, commodities, and other Pyth-indexed perps). ts_ms is the index source timestamp.
+              description: Underlying reference price scaled to one contract, from the market's underlying price source, when available. ts_ms is the source timestamp.
               allOf:
                 - $ref: '#/components/schemas/tickerPrice'
             settlement_mark_price:
-              $ref: '#/components/schemas/tickerPrice'
+              description: |
+                Running estimate of the settlement mark price, refreshed every few seconds.
+                The mark applied at each 12:00 PM and 4:00 PM ET settlement is computed separately at that time and can differ from this estimate.
+                Clearing members can read the applied marks from [`GET /margin/settlement_prices`](/api-reference/get-settlement-prices).
+              allOf:
+                - $ref: '#/components/schemas/tickerPrice'
             liquidation_mark_price:
-              $ref: '#/components/schemas/tickerPrice'
+              description: Last published mark price used for margin and liquidation. ts_ms is when it was published.
+              allOf:
+                - $ref: '#/components/schemas/tickerPrice'
             funding_rate:
               $ref: '#/components/schemas/fundingRate'
             ts_ms:

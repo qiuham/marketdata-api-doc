@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/error-code/restapi
 api_type: Error Code
-updated_at: 2026-11-29 19:01:40.252119
+updated_at: 2026-11-30 19:04:35.584920
 ---
 
 # REST API Error Code
@@ -36,6 +36,7 @@ updated_at: 2026-11-29 19:01:40.252119
 | 25114      | There are modification orders in progress.                                                                                                                  |
 | 25116      | Exceeded the currency lending account limit                                                                                                                 |
 | [25150](./common-error-handling#err-25150)      | The leverage for this contract cannot exceed {0}x. Please adjust your leverage.                                        |
+| [25153](./common-error-handling#err-25153)      | Due to risk control restrictions, your current maximum position size has exceeded the limit. Please cancel orders and reduce positions, then try again later. |
 | 25200      | {0} validation error                                                                                                                                        |
 | 25201      | Currency does not exist                                                                                                                                     |
 | 25202      | Insufficient balance                                                                                                                                        |
@@ -155,9 +156,11 @@ updated_at: 2026-11-29 19:01:40.252119
 | 40017      | Parameter verification failed {0}                                                                                                                           |
 | [40034](./common-error-handling#err-40034)      | Parameter {0} does not exist                                                                                                                                |
 | 40042      | The account is an ins loan sub-account and is subject to business restrictions. For more details, please contact customer service.                          |
+| 40092      | This service is currently unavailable due to applicable regulatory requirements or account eligibility conditions. If you have any questions, please contact customer support for assistance. Thank you for your understanding. |
 | 40304      | clientOid or clientOrderId length cannot greater than 50                                                                                                    |
 | 40500      | Order requests for the symbol are too frequent. Please try again later.
 | [40725](./common-error-handling#err-40725)      | service return an error                                                                                                                                     |
+| 40938      | Your account can only withdraw to addresses in the address book.                                                                                            |
 | 43117      | Exceeded Max. transferable quantity                                                                                                                         |
 | 95001      | The current user is undergoing forced liquidation.                                                                                                          |
 | 95002      | The sub-account has contract positions and cannot be added.                                                                                                 |
@@ -245,6 +248,7 @@ updated_at: 2026-11-29 19:01:40.252119
 | 25113 | 存在在途的取消订单                                           |
 | 25114 | 存在在途的改单                                             |
 | 25116 | 超出币种个人借贷限额                                          |
+| [25153](./common-error-handling#err-25153) | 因风控限制，您当前最大可开仓超限，请撤单和减仓操作，稍后重试                      |
 | 25200 | 参数校验异常{0}                                           |
 | 25201 | 币种不存在                                               |
 | 25202 | 余额不足                                                |
@@ -357,8 +361,10 @@ updated_at: 2026-11-29 19:01:40.252119
 | [25110](./common-error-handling#err-25110) | 该币种不支持转入统一账户                                        |
 | 25622 | 机构借贷子账户抵押品设置必须为全部币种模式                               |
 | 40042 | 账户为机构子账户，业务受限，详情请联系客服                               |
+| 40092 | 由于相关监管规定或账户资格条件要求，该服务目前不可用。如有任何问题，请联系客服获取帮助。感谢您的理解。 |
 | 40304 | clientOid 或 clientOrderId 的长度不能大于 50 个字符                 |
 | 40500 | 当前交易对下单请求过于集中，请稍后重试
+| 40938 | 您的账户只能提现到地址簿地址                                      |
 | 43117 | 超过最大可转出数量                                           |
 | 95001 | 当前用户强平中                                             |
 | 95002 | 子账户有合约持仓，不支持添加                                      |

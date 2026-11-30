@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/api-reference/wallet/list-positions-for-a-user-or-market'
-updated_at: 2026-11-29
+updated_at: 2026-11-30
 ---
 
 # 获取用户或市场的仓位
@@ -26,6 +26,11 @@ user and applies `condition` as a narrowing filter.
 settled-but-unredeemed winner still holds its tokens, so it is an open
 position whose condition resolved. `REDEEMABLE` narrows to that subset, and
 each row echoes its own `status`.
+
+When `user` is the active wallet of a Polymarket account that owns other
+wallets, `status=CLOSED` returns every wallet's closed positions; each
+row's `proxy_wallet` names the wallet it belongs to. `OPEN` and
+`REDEEMABLE` read the requested wallet.
 
 Resume contract: a `next_cursor` binds the `status`/`sortBy`/`sortDirection`
 the walk started with. To follow it, send `cursor` together with the same

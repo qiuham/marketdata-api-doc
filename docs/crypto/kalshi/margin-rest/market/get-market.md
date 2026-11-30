@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/margin-rest/market/get-market'
-updated_at: 2026-11-29
+updated_at: 2026-11-30
 ---
 
 # Get Market
@@ -251,7 +251,12 @@ components:
             market stats are unavailable.
         settlement_mark_price:
           $ref: '#/components/schemas/TickerPrice'
-          description: Mark price used for settlement and funding.
+          description: >
+            Running estimate of the settlement mark price, refreshed every few
+            seconds. The mark applied at each 12:00 PM and 4:00 PM ET settlement
+            is computed separately at that time and can differ from this
+            estimate. Clearing members can read the applied marks from [`GET
+            /margin/settlement_prices`](/api-reference/get-settlement-prices).
         liquidation_mark_price:
           $ref: '#/components/schemas/TickerPrice'
           description: Mark price used for liquidation.

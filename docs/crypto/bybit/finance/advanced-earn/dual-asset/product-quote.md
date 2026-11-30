@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/dual-asset/product-quote
 api_type: REST
-updated_at: 2026-11-29 18:51:04.034353
+updated_at: 2026-11-30 18:52:04.199112
 ---
 
 # Get Product Quote

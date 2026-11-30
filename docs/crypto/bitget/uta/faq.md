@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/faq
 api_type: Guide
-updated_at: 2026-11-29 19:01:41.336457
+updated_at: 2026-11-30 19:04:36.687209
 ---
 
 # FAQ

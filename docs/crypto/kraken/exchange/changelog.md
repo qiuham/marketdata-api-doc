@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/changelog'
-updated_at: 2026-11-29
+updated_at: 2026-11-30
 ---
 
 # Release notes
@@ -18,6 +18,10 @@ updated_at: 2026-11-29
 > A history of changes to Kraken's Exchange APIs
 
 ## 2026
+
+### 30 November 2026 — Derivatives
+
+* Announced [Maker Protection](https://docs.kraken.com/exchange/guides/futures/maker-protection.md) Phase 4: 23 further markets added on 3 December 2026 at 08:00 UTC. See the guide for the full list, and read `makerProtectionMillis` on `/instruments` for the live set
 
 ### 26 November 2026 — Spot REST v1
 

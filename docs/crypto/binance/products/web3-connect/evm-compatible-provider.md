@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/web3-connect/evm-compatible-provider
 api_type: Guide
-updated_at: 2026-11-29 18:28:00.272835
+updated_at: 2026-11-30 18:30:45.235231
 ---
 
 # EVM-Compatible Provider

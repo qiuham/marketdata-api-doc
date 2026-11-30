@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/storage/removeStorageSync
 api_type: Guide
-updated_at: 2026-11-29 18:44:22.223191
+updated_at: 2026-11-30 18:45:29.400241
 ---
 
 # bn.removeStorageSync

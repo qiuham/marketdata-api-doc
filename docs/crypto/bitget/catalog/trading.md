@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/trading
 api_type: REST
-updated_at: 2026-11-29 19:02:38.448206
+updated_at: 2026-11-30 19:05:33.516152
 ---
 
 # Trading
@@ -1956,7 +1956,7 @@ Operation ID: `utaStrategyGetUnfilledStrategyOrders`
 | data[].posSide | string |  | Position side<br><br>`long`/`short` |
 | data[].status | string |  | Strategy order status<br><br>`pending` Waiting to be executed<br><br>`success` Executed<br><br>`failed` Execution failed<br><br>`cancelled` Cancelled<br><br>`submitting` Submitting |
 | data[].marginMode | string |  | Margin mode<br/>`crossed` Cross margin<br/>`isolated` Isolated margin<br/>If not provided, defaults to cross margin<br/>Available only for futures |
-| data[].type | string |  | Strategy Type<br><br>`tpsl` Take-Profit and Stop-Loss<br><br>`trigger` Trigger Order<br><br>`oco` OCO<br><br>`trailing_stop` Trailing Stop<br><br>`iceberg` Iceberg<br><br>`twap` TWAP |
+| data[].type | string |  | Strategy Type<br><br>`tpsl` Take-Profit and Stop-Loss<br><br>`trigger` Trigger Order<br><br>`oco` OCO<br><br>`trailing_stop` Trailing Stop<br><br>`iceberg` Iceberg<br><br>`twap` TWAP<br><br>Defaults to `tpsl` |
 | data[].createdTime | string |  | Order created timestamp<br><br>A Unix millisecond timestamp |
 | data[].updatedTime | string |  | Order update timestamp<br><br>A Unix millisecond timestamp |
 
@@ -4709,7 +4709,7 @@ Operation ID: `utaStrategyGetUnfilledStrategyOrders`
 | data[].posSide | string |  | 交易方向<br><br>`long` 多仓<br><br>`short` 空仓 |
 | data[].status | string |  | 策略订单状态<br><br>`pending` 等待执行<br><br>`success` 已执行<br><br>`failed` 执行失败<br><br>`cancelled` 已撤销<br><br>`submitting` 下单中 |
 | data[].marginMode | string |  | 保证金模式<br/>`crossed` 全仓<br/>`isolated` 逐仓<br/>不传默认为全仓<br/>仅适用于合约 |
-| data[].type | string |  | 策略类型<br><br>`tpsl`止盈止损<br><br>`trigger`计划委托<br><br>`oco` OCO<br><br>`trailing_stop`追踪委托<br><br>`iceberg`冰山委托<br><br>`twap`分时委托 |
+| data[].type | string |  | 策略类型<br><br>`tpsl`止盈止损<br><br>`trigger`计划委托<br><br>`oco` OCO<br><br>`trailing_stop`追踪委托<br><br>`iceberg`冰山委托<br><br>`twap`分时委托<br><br>默认值为`tpsl` |
 | data[].createdTime | string |  | 订单创建时间<br><br>Unix毫秒时间戳，例如1690196141868 |
 | data[].updatedTime | string |  | 订单更新时间<br><br>Unix毫秒时间戳，例如1690196141868 |
 

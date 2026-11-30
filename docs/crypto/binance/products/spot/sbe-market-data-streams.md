@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/sbe-market-data-streams
 api_type: WebSocket
-updated_at: 2026-11-29 18:29:26.117223
+updated_at: 2026-11-30 18:31:52.713283
 ---
 
 # SBE Market Data Streams
@@ -128,7 +128,7 @@ local order book.
 
 **Stream Name**: \<symbol\>@depth
 
-**Update Speed:** 20ms
+**Update Speed:** 10ms
 
 ### Partial Book Depth Streams
 
@@ -247,7 +247,7 @@ T2），则会丢弃时间 T1 的事件，系统只会发送时间 T2 的事件�
 
 **Stream 名称**: \<symbol\>@depth
 
-**更新速度:** 20ms
+**更新速度:** 10ms
 
 ### 有限档深度信息
 

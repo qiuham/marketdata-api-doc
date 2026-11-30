@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/static-template
 api_type: Guide
-updated_at: 2026-11-29 18:38:12.101396
+updated_at: 2026-11-30 18:39:57.209849
 ---
 
 # Render Template Earlier

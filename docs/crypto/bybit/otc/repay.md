@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/otc/repay
 api_type: REST
-updated_at: 2026-11-29 18:52:02.527852
+updated_at: 2026-11-30 18:53:10.301731
 ---
 
 # Repay

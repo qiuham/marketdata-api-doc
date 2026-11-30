@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/changelogs/jsonrpc
 api_type: Changelog
-updated_at: 2026-11-29 19:00:31.662819
+updated_at: 2026-11-30 19:03:22.566180
 ---
 
 # JSON-RPC API Changelog
@@ -77,13 +77,17 @@ Merged notifications could already occur during periods of very high load. Clien
 
 **Lower rate limit for ticker and order book methods**
 
-A new shared rate limit of **5 requests per second, with a burst of 25**, applies to these methods combined:
+> [!NOTE]
+>
+> Corrected on 30 November 2026: the limit in production is **1 request per second, with a burst of 5**. This entry previously stated 5 requests per second with a burst of 25.
+
+A new shared rate limit of **1 request per second, with a burst of 5**, applies to these methods combined:
 
 * [public/ticker](https://docs.deribit.com/api-reference/market-data/public-ticker.md)
 * [public/get\_order\_book](https://docs.deribit.com/api-reference/market-data/public-get_order_book.md)
 * [public/get\_order\_book\_by\_instrument\_id](https://docs.deribit.com/api-reference/market-data/public-get_order_book_by_instrument_id.md)
 
-Until now, these methods were limited only by the default non-matching engine limit of 20 requests per second, with a burst of 100, shared with all other non-matching engine requests. That limit still applies, so every call to these methods counts against both. Requests over the limit fail with `too_many_requests` (code `10028`). See [Rate Limits](https://docs.deribit.com/articles/rate-limits.md).
+Until now, these methods were limited only by the default non-matching engine limit of 20 requests per second, with a burst of 100, shared with all other non-matching engine requests. That limit still applies, so every call to these methods counts against both. Authenticated requests are counted per sub-account, and non-authenticated requests per IP address. Requests over the limit fail with `too_many_requests` (code `10028`). See [Rate Limits](https://docs.deribit.com/articles/rate-limits.md).
 
 > [!WARNING]
 >

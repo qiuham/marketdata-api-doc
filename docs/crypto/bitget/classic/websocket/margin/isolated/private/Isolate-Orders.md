@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/classic/websocket/margin/isolated/private/Isolate-Orders
 api_type: WebSocket
-updated_at: 2026-11-29 19:01:16.949794
+updated_at: 2026-11-30 19:04:12.307954
 ---
 
 # Isolated-Margin Orders Channel

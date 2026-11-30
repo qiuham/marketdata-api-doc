@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/guides/futures/maker-protection'
-updated_at: 2026-11-29
+updated_at: 2026-11-30
 ---
 
 # Maker Protection
@@ -27,7 +27,7 @@ On a market with Maker Protection, any placement or edit that would take liquidi
 | :- | :- |
 | **Window** | 20 ms at launch, published per market as `makerProtectionMillis`. Never more than 100 ms |
 | **Applies to** | Selected Derivatives (Futures) markets. Spot is unaffected |
-| **Live from** | 24 September 2026 (Phase 1), 8 October 2026 (Phase 2), 29 October 2026 08:00 UTC (Phase 3) |
+| **Live from** | 24 September 2026 (Phase 1), 8 October 2026 (Phase 2), 29 October 2026 08:00 UTC (Phase 3), 3 December 2026 08:00 UTC (Phase 4) |
 | **Exempt** | Orders and edits that would rest, post-only orders, all cancellations, accepting an RFQ offer, in-account auction bids, block trades and other off-book flow |
 | **Protocols** | Identical behaviour on REST, WebSocket, and FIX |
 | **Clients** | Applied per market to every client equally — there are no per-account exemptions |
@@ -77,6 +77,12 @@ The ten most liquid linear perpetual markets are excluded at every phase, so tha
 > These 51 markets were added on 29 October 2026 at 08:00 UTC. This list is a point-in-time record; query `makerProtectionMillis` for the current set.
 >
 > `PF_AAPLXUSD` · `PF_AMZNXUSD` · `PF_APEUSD` · `PF_BOMEUSD` · `PF_CHZUSD` · `PF_COINXUSD` · `PF_COMPUSD` · `PF_CRCLXUSD` · `PF_DEXEUSD` · `PF_DYDXUSD` · `PF_EGLDUSD` · `PF_EIGENUSD` · `PF_ENSUSD` · `PF_ETHFIUSD` · `PF_FLOWUSD` · `PF_GLDXUSD` · `PF_GOOGLXUSD` · `PF_GRASSUSD` · `PF_GRTUSD` · `PF_HOODXUSD` · `PF_JASMYUSD` · `PF_JUPUSD` · `PF_KASUSD` · `PF_LPTUSD` · `PF_MANAUSD` · `PF_METAXUSD` · `PF_MONUSD` · `PF_MOODENGUSD` · `PF_MSTRXUSD` · `PF_MUBARAKUSD` · `PF_NIGHTUSD` · `PF_NVDAXUSD` · `PF_ORDIUSD` · `PF_PENDLEUSD` · `PF_POPCATUSD` · `PF_QQQXUSD` · `PF_RIVERUSD` · `PF_RUNEUSD` · `PF_SNXUSD` · `PF_SPCXXUSD` · `PF_SPXUSD` · `PF_SPYXUSD` · `PF_STRKUSD` · `PF_STXUSD` · `PF_SUSHIUSD` · `PF_TSLAXUSD` · `PF_TURBOUSD` · `PF_WLFIUSD` · `PF_XPLUSD` · `PF_ZKUSD` · `PF_ZROUSD`
+
+> [accordion] Phase 4 markets — 3 December 2026
+>
+> These 23 markets are added on 3 December 2026 at 08:00 UTC. This list is a point-in-time record; query `makerProtectionMillis` for the current set.
+>
+> `PF_APTUSD` · `PF_AXSUSD` · `PF_BONKUSD` · `PF_CRVUSD` · `PF_DASHUSD` · `PF_ENAUSD` · `PF_EURUSD` · `PF_FARTCOINUSD` · `PF_FETUSD` · `PF_FLOKIUSD` · `PF_INJUSD` · `PF_JTOUSD` · `PF_PYTHUSD` · `PF_RENDERUSD` · `PF_SANDUSD` · `PF_SEIUSD` · `PF_SHIBUSD` · `PF_TIAUSD` · `PF_TRUMPUSD` · `PF_USDCUSD` · `PF_WLDUSD` · `PF_XTZUSD` · `PF_ZENUSD`
 
 ## What is and isn't delayed
 

@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/futures/schedule-futures-sweep
 api_type: REST
-updated_at: 2026-11-29 18:56:13.086258
+updated_at: 2026-11-30 18:58:52.857068
 ---
 
 # Schedule US Derivatives Sweep

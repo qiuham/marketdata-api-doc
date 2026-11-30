@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/FlutterImage
 api_type: Guide
-updated_at: 2026-11-29 18:43:32.351166
+updated_at: 2026-11-30 18:44:49.333241
 ---
 
 # Image

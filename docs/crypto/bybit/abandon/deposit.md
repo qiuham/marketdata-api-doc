@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/abandon/deposit
 api_type: REST
-updated_at: 2026-11-29 18:49:50.689462
+updated_at: 2026-11-30 18:50:38.728796
 ---
 
 # Deposit Funds

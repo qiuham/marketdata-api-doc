@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#block-trading-rest-api-create-quote
 anchor_id: block-trading-rest-api-create-quote
 api_type: REST
-updated_at: 2026-11-29 18:59:24.791352
+updated_at: 2026-11-30 19:02:03.550616
 ---
 
 # Create Quote

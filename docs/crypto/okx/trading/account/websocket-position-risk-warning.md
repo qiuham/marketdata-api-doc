@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-websocket-position-risk-warning
 anchor_id: trading-account-websocket-position-risk-warning
 api_type: WebSocket
-updated_at: 2026-11-29 18:59:18.996442
+updated_at: 2026-11-30 19:01:59.490533
 ---
 
 # Position risk warning

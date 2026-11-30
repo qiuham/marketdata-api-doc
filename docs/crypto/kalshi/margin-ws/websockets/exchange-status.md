@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/margin-ws/websockets/exchange-status'
-updated_at: 2026-11-29
+updated_at: 2026-11-30
 ---
 
 # Exchange Status
@@ -132,7 +132,7 @@ operations:
             type:
               type: string
               const: exchange_status
-              x-parser-schema-id: <anonymous-schema-135>
+              x-parser-schema-id: <anonymous-schema-137>
             sid:
               type: integer
               description: >-
@@ -158,22 +158,22 @@ operations:
                   description: >-
                     False while the exchange is paused and accepts no state
                     changes. Present on exchange status messages.
-                  x-parser-schema-id: <anonymous-schema-137>
+                  x-parser-schema-id: <anonymous-schema-139>
                 trading_active:
                   type: boolean
                   description: >-
                     False while trading is paused exchange-wide; trading is open
                     only while both this and `exchange_active` are true. Present
                     on trading messages.
-                  x-parser-schema-id: <anonymous-schema-138>
+                  x-parser-schema-id: <anonymous-schema-140>
                 ts_ms:
                   type: integer
                   format: int64
                   description: >-
                     Unix timestamp in milliseconds when the exchange published
                     the change.
-                  x-parser-schema-id: <anonymous-schema-139>
-              x-parser-schema-id: <anonymous-schema-136>
+                  x-parser-schema-id: <anonymous-schema-141>
+              x-parser-schema-id: <anonymous-schema-138>
             sending_ts_ms:
               type: integer
               format: int64

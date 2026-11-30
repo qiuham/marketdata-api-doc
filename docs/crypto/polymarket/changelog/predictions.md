@@ -10,12 +10,27 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/changelog/predictions'
-updated_at: 2026-11-29
+updated_at: 2026-11-30
 ---
 
 # Predictions Changelog
 
 > Important changes to Polymarket prediction markets, including the CLOB, APIs, web application, and mobile applications.
+
+**Nov 30, 2026**
+
+CLOB WebSocket v2: 24-hour connection lifetime
+
+CLOB WebSocket v2 connections now have a maximum lifetime of 24 hours. This
+applies to the market and user channels at
+`wss://ws-subscriptions-clob.polymarket.com/beta/ws/market` and
+`wss://ws-subscriptions-clob.polymarket.com/beta/ws/user`. The server closes any
+connection that reaches the 24-hour mark.
+
+* **Reconnect automatically:** Handle disconnects by reconnecting and
+  resubscribing.
+* **Keep continuous coverage:** Keep more than one connection open and stagger
+  them, so one is always live while another reconnects.
 
 **Nov 25, 2026**
 
@@ -75,9 +90,7 @@ PolyBolt: Chainlink API keys and required providers
 
 * From November 30, 2026 at 00:00 UTC, price subscriptions require an explicit provider. Subscriptions served by Chainlink, including TWAP, also require your Chainlink API key. See [PolyBolt authentication](https://docs.polymarket.com/api-reference/live-data/overview.md#send-your-chainlink-api-key).
 
-> [!NOTE]
->
-> Request a Chainlink API Key using [this form](https://institutional.polymarket.com/request-chainlink-api-key).
+To use Chainlink feeds through PolyBolt, create Data Streams credentials in the [Chainlink app](https://app.chain.link/). Keep a note of the value labeled **Username**. You'll need it wherever a **Chainlink API key** is required. Use of Chainlink data is subject to the Chainlink Data Streams Terms of Service.
 
 **Nov 12, 2026**
 

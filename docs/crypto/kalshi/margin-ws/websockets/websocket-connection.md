@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/margin-ws/websockets/websocket-connection'
-updated_at: 2026-11-29
+updated_at: 2026-11-30
 ---
 
 # WebSocket Connection
@@ -116,7 +116,11 @@ operations:
                         required: false
                   - name: send_initial_snapshot
                     type: boolean
-                    description: Sends an initial snapshot for ticker subscriptions.
+                    description: >-
+                      Sends an initial snapshot, when available, for each market
+                      named in `market_ticker` or `market_tickers` on ticker
+                      subscriptions. A ticker subscription that names no markets
+                      gets none.
                     required: false
                   - name: skip_ticker_ack
                     type: boolean
@@ -222,7 +226,11 @@ operations:
                   x-parser-schema-id: <anonymous-schema-6>
                 send_initial_snapshot:
                   type: boolean
-                  description: Sends an initial snapshot for ticker subscriptions.
+                  description: >-
+                    Sends an initial snapshot, when available, for each market
+                    named in `market_ticker` or `market_tickers` on ticker
+                    subscriptions. A ticker subscription that names no markets
+                    gets none.
                   default: false
                   x-parser-schema-id: <anonymous-schema-7>
                 skip_ticker_ack:

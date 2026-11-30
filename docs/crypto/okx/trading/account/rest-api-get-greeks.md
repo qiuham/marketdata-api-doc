@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-get-greeks
 anchor_id: trading-account-rest-api-get-greeks
 api_type: REST
-updated_at: 2026-11-29 18:59:18.458310
+updated_at: 2026-11-30 19:01:59.145496
 ---
 
 # Get Greeks

@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/api-reference/live-data/overview'
-updated_at: 2026-11-29
+updated_at: 2026-11-30
 ---
 
 # PolyBolt WebSocket
@@ -82,9 +82,7 @@ Wait for the server to confirm authentication:
 
 Subscriptions served by Chainlink, including TWAP, require your Chainlink API key in addition to CLOB API credentials.
 
-> [!NOTE]
->
-> Request a Chainlink API Key using [this form](https://institutional.polymarket.com/request-chainlink-api-key).
+To use Chainlink feeds through PolyBolt, create Data Streams credentials in the [Chainlink app](https://app.chain.link/). Keep a note of the value labeled **Username**. You'll need it wherever a **Chainlink API key** is required. Use of Chainlink data is subject to the Chainlink Data Streams Terms of Service.
 
 > [tab] TypeScript
 >

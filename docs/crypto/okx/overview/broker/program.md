@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#overview-broker-program
 anchor_id: overview-broker-program
 api_type: API
-updated_at: 2026-11-29 18:59:16.592775
+updated_at: 2026-11-30 19:01:57.895056
 ---
 
 # Broker Program

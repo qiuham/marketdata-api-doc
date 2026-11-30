@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN/withdrawal
 api_type: Account
-updated_at: 2026-11-29 18:58:22.925324
+updated_at: 2026-11-30 19:00:55.026593
 ---
 
 # Withdrawal

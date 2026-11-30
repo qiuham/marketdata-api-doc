@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/orders/cancel-order
 api_type: Trading
-updated_at: 2026-11-29 18:56:13.208054
+updated_at: 2026-11-30 18:58:53.027236
 ---
 
 # Cancel Orders
@@ -208,6 +208,7 @@ Example:
     
     
     ["0000-00000", "1111-11111"]
+    
 
 #### Response
 
