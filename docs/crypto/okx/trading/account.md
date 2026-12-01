@@ -3,13 +3,13 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account
 anchor_id: trading-account
 api_type: API
-updated_at: 2026-11-30 19:01:58.500453
+updated_at: 2026-12-01 19:09:23.227734
 ---
 
 # Trading Account
 
-The API endpoints of `Account` require authentication.  
-  
+The API endpoints of `Account` require authentication.
+
 ## REST API
 
 ### Get instruments
@@ -5862,6 +5862,67 @@ action | String | Auto earn operation action
 ~~`amend`~~ (Deprecated)  
 apr | String | ~~Minimum lending APR~~ (Deprecated)  
   
+### Get auto earn info
+
+Retrieve the currencies that support auto earn, with the current auto earn APR and the auto earn quota of each currency. The APR is returned whether or not auto earn is turned on for the currency.
+
+#### Rate limit: 5 requests per 2 seconds
+
+#### Rate limit rule: User ID
+
+#### HTTP Request
+
+`GET /api/v5/account/auto-earn-info`
+
+> Request example
+    
+    
+    GET /api/v5/account/auto-earn-info?ccy=USDT
+    
+
+#### Request parameters
+
+**Parameter** | **Type** | **Required** | **Description**  
+---|---|---|---  
+ccy | String | No | Currency, e.g. `BTC`  
+Returns all currencies that support auto earn if not specified  
+earnType | String | No | Auto earn type  
+`0`: auto earn (auto lend, auto staking)   
+`1`: auto earn (USDG earn)  
+The default value is `0`  
+  
+> Response example
+    
+    
+    {
+       "code":"0",
+       "msg":"",
+       "data":[
+          {
+             "ccy":"USDT",
+             "earnType":"0",
+             "earnApr":"0.0227",
+             "earnQuota":"5000000"
+          }
+       ]
+    }
+    
+    
+
+#### Response parameters
+
+**Parameter** | **Type** | **Description**  
+---|---|---  
+ccy | String | Currency, e.g. `BTC`  
+earnType | String | Auto earn type  
+`0`: auto earn (auto lend, auto staking)   
+`1`: auto earn (USDG earn)  
+earnApr | String | Current auto earn APR, e.g. `0.0315` represents `3.15%`  
+earnQuota | String | Auto earn quota of the master account, in `ccy`  
+The master account and sub-accounts share the same quota.  
+`""` if no upper limit  
+If the specified `ccy` does not support the specified `earnType`, an empty array is returned. 
+
 ### Set settle currency
 
 Only applicable to USD-margined contract.
@@ -6046,6 +6107,76 @@ Applicable when type is `isolated_pending_orders`/`pending_orders_options`
 > posList | Array of strings | Unmatched position list, position ID  
 Applicable when type is `isolated_margin`/`isolated_contract`/`positions_options`  
   
+### Get Liquidity Booster budget
+
+Retrieve the budget of the current month for each Liquidity Booster program the master account is enrolled in. Each program has its own budget pool shared by all enrolled accounts; `budgetRemaining` is the pool balance, not an amount reserved for the requesting account.
+
+Only programs whose enrollment has taken effect are returned. If the account has no effective enrollment, an empty array is returned. Only master account API keys are supported.
+
+#### Rate limit: 10 requests per 2 seconds
+
+#### Rate limit rule: User ID
+
+#### HTTP Request
+
+`GET /api/v5/account/liquidity-booster-budget`
+
+> Request example
+    
+    
+    GET /api/v5/account/liquidity-booster-budget
+    
+
+#### Request parameters
+
+None
+
+> Response example
+    
+    
+    {
+        "code": "0",
+        "msg": "",
+        "data": [
+            {
+                "programId": "x_perps_spot",
+                "programName": "X-Perps & Spot Booster",
+                "month": "2026-12",
+                "ccy": "USDT",
+                "budgetTotal": "500000",
+                "budgetRemaining": "300000",
+                "uTime": "1796054400000"
+            },
+            {
+                "programId": "tradfi",
+                "programName": "TradFi Booster",
+                "month": "2026-12",
+                "ccy": "USDT",
+                "budgetTotal": "500000",
+                "budgetRemaining": "450000",
+                "uTime": "1796054400000"
+            }
+        ]
+    }
+    
+
+#### Response parameters
+
+**Parameter** | **Type** | **Description**  
+---|---|---  
+programId | String | Program ID  
+`x_perps_spot`: X-Perps & Spot Booster  
+`tradfi`: TradFi Booster  
+programName | String | Program name, for display only. Use `programId` to identify the program.  
+month | String | The month the budget applies to, in `YYYY-MM` format, UTC+8  
+ccy | String | Budget currency, e.g. `USDT`  
+budgetTotal | String | Total budget of the program for the month  
+budgetRemaining | String | Remaining budget of the program for the month, shared by all enrolled accounts  
+`0` means the budget is used up  
+uTime | String | The time the budget data was last calculated, Unix timestamp format in milliseconds, e.g. `1597026383085`  
+The budget data is updated hourly. Use `uTime` to check when it was last calculated.  
+Sub-account API keys return error code `50030`. 
+
 ### Adjust demo account balance
 
 **This endpoint is only applicable to the demo trading environment.**
@@ -7815,8 +7946,8 @@ The account greeks data is sent on event basis and regular basis
 
 # 交易账户
 
-`账户`功能模块下的API接口需要身份验证。  
-  
+`账户`功能模块下的API接口需要身份验证。
+
 ## REST API 
 
 ### 获取交易产品基础信息 
@@ -13686,6 +13817,67 @@ action | Boolean | 自动赚币操作类型
 ~~`amend`~~ （已弃用）  
 apr | String | ~~最低年化收益率~~ （已弃用）  
   
+### 获取自动赚币信息 
+
+获取支持自动赚币的币种，以及各币种当前的自动赚币年化收益率和自动赚币额度。无论该币种是否已开启自动赚币，都会返回年化收益率。
+
+#### 限速：5次/2s
+
+#### 限速规则：User ID
+
+#### HTTP请求
+
+`GET /api/v5/account/auto-earn-info`
+
+> 请求示例
+    
+    
+    GET /api/v5/account/auto-earn-info?ccy=USDT
+    
+
+#### 请求参数
+
+**参数名** | **类型** | **是否必须** | **描述**  
+---|---|---|---  
+ccy | String | 否 | 币种，如 `BTC`  
+不填写时，返回所有支持自动赚币的币种  
+earnType | String | 否 | 自动赚币类型  
+`0`: 自动赚币 (自动出借、自动质押)   
+`1`: 自动赚币（USDG 赚币）  
+默认值为 `0`  
+  
+> 返回结果
+    
+    
+    {
+       "code":"0",
+       "msg":"",
+       "data":[
+          {
+             "ccy":"USDT",
+             "earnType":"0",
+             "earnApr":"0.0227",
+             "earnQuota":"5000000"
+          }
+       ]
+    }
+    
+    
+
+#### 返回参数
+
+**参数名** | **类型** | **描述**  
+---|---|---  
+ccy | String | 币种，如 `BTC`  
+earnType | String | 自动赚币类型  
+`0`: 自动赚币 (自动出借、自动质押)   
+`1`: 自动赚币（USDG 赚币）  
+earnApr | String | 当前自动赚币年化收益率，如 `0.0315` 代表 `3.15%`  
+earnQuota | String | 母账户的自动赚币额度，单位为 `ccy`  
+母账户与子账户共享同一额度。  
+无上限时返回 `""`  
+如果指定的 `ccy` 不支持指定的 `earnType`，返回空数组。 
+
 ### 设置结算币种 
 
 仅适用于 USD 本位合约。
@@ -13870,6 +14062,76 @@ unmatchedInfoCheck | Array of objects | 包含不匹配信息对象的列表
 > posList | Array of strings | 不匹配仓位列表，返回仓位ID  
 在type为`isolated_margin`/`isolated_contract`/`positions_options`时适用  
   
+### 获取 Liquidity Booster 预算 
+
+获取母账户已报名的各个 Liquidity Booster 子计划的本月预算。每个子计划有独立的预算池，由所有已报名账户共用；`budgetRemaining` 为预算池余额，不是为请求账户预留的额度。
+
+仅返回报名已生效的子计划。账户无已生效报名时，返回空数组。仅支持母账户 API key。
+
+#### 限速：10次/2s
+
+#### 限速规则：User ID
+
+#### HTTP请求
+
+`GET /api/v5/account/liquidity-booster-budget`
+
+> 请求示例
+    
+    
+    GET /api/v5/account/liquidity-booster-budget
+    
+
+#### 请求参数
+
+无
+
+> 返回结果
+    
+    
+    {
+        "code": "0",
+        "msg": "",
+        "data": [
+            {
+                "programId": "x_perps_spot",
+                "programName": "X-Perps & Spot Booster",
+                "month": "2026-12",
+                "ccy": "USDT",
+                "budgetTotal": "500000",
+                "budgetRemaining": "300000",
+                "uTime": "1796054400000"
+            },
+            {
+                "programId": "tradfi",
+                "programName": "TradFi Booster",
+                "month": "2026-12",
+                "ccy": "USDT",
+                "budgetTotal": "500000",
+                "budgetRemaining": "450000",
+                "uTime": "1796054400000"
+            }
+        ]
+    }
+    
+
+#### 返回参数
+
+**参数名** | **类型** | **描述**  
+---|---|---  
+programId | String | 子计划 ID  
+`x_perps_spot`：X-Perps & Spot Booster  
+`tradfi`：TradFi Booster  
+programName | String | 子计划名称，仅用于展示。请使用 `programId` 识别子计划。  
+month | String | 预算所属月份，格式为 `YYYY-MM`，以 UTC+8 为准  
+ccy | String | 预算币种，如 `USDT`  
+budgetTotal | String | 该子计划当月预算总额  
+budgetRemaining | String | 该子计划当月剩余预算，由所有已报名账户共用  
+`0` 表示预算已用完  
+uTime | String | 预算数据的最近核算时间，Unix时间戳的毫秒数格式，如 `1597026383085`  
+预算数据每小时更新一次，可通过 `uTime` 查看最近核算时间。  
+使用子账户 API key 请求时，返回错误码 `50030`。 
+
 ### 调整模拟盘余额 
 
 **此接口仅适用于模拟交易环境。**

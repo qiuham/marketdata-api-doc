@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/basics/addPhoneRepeatCalendar
 api_type: Guide
-updated_at: 2026-11-30 18:49:57.495994
+updated_at: 2026-12-01 18:56:38.011282
 ---
 
 # bn.addPhoneRepeatCalendar

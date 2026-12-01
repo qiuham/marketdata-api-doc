@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-get_funding_chart_data
 api_type: JSON-RPC
-updated_at: 2026-11-30 19:03:29.984097
+updated_at: 2026-12-01 19:10:50.180956
 ---
 
 # public/get_funding_chart_data

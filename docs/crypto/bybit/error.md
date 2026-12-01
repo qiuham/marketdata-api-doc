@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/error
 api_type: REST
-updated_at: 2026-11-30 18:51:51.877484
+updated_at: 2026-12-01 18:58:36.398592
 ---
 
 # Error Codes
@@ -173,14 +173,6 @@ Code| Description
 110107| Restrictions on ins Loan; leverage exceeding the limit for inverse contracts is not allowed.  
 110108| Allowable range: 1 to 10000 tick size  
 110109| Allowable range: 0.01% to 10%  
-110110| Spread trading is not available in isolated margin trading mode  
-110111| To access spread trading, upgrade to the latest version of UTA  
-110112| Spread trading is not available for Copy Trading  
-110113| Spread trading is not available in hedge mode  
-110114| You have a Spread trading order in progress. Please try again later  
-110115| The cancellation of a combo single-leg order can only be done by canceling the combo order  
-110116| The entry price of a single leg, derived from the combo order price, exceeds the limit price  
-110117| The modification of a combo single-leg order can only be done by modifying the combo order  
 110118| Unable to retrieve a pruce of the market order due to low liquidity  
 110119| Order failed. RPI orders are restricted to approved market makers only  
 110120| Order price cannot be smaller than xxxx, the price limitation  
@@ -195,7 +187,6 @@ Code| Description
 110136| Event Futures are currently available for trading via OpenAPI to whitelisted accounts only. Your account does not have the required access at this time.  
 110137| This Event Futures contract has entered the reduce-only window before settlement. New orders and order modifications are temporarily suspended.  
 170346| Settle coin is not a collateral coin, cannot trade  
-170360| symbol[XXXX] cannot trade. Used for spread trading in particular when collateral is not turned on  
 181017| OrderStatus must be final status  
 182100| Compulsory closing of positions, no repayment allowed  
 182101| Failed repayment, insufficient collateral balance  
@@ -1018,15 +1009,6 @@ Code| Description
 110107| Restrictions on ins Loan; leverage exceeding the limit for inverse contracts is not allowed 槓桿超過限定  
 110108| Allowable range: 1 to 10000 tick size  
 110109| Allowable range: 0.01% to 10%  
-110110| Spread trading is not available in isolated margin trading mode 價差交易不支持逐倉模式  
-110111| To access spread trading, upgrade to the latest version of UTA 價差交易僅支持UTA2.0  
-110112| Spread trading is not available for Copy Trading 帶單不支持價差交易  
-110113| Spread trading is not available in hedge mode 價差交易不支持雙向持倉模式  
-110114| You have a Spread trading order in progress. Please try again later 不能操作在途狀態的組合訂單  
-110115| The cancellation of a combo single-leg order can only be done by canceling the combo order 組合單腿訂單只能被組合訂單撤銷  
-110116| The entry price of a single leg, derived from the combo order price, exceeds the limit price 組合單腿訂單價格超過單腿業務訂單價格區間  
-110117| The modification of a combo single-leg order can only be done by modifying the combo order 組合單腿訂單只能組合訂單修改  
-110118| Unable to retrieve a pruce of the market order due to low liquidity 組合合約沒有盤口，無法定市價  
 110119| Order failed. RPI orders are restricted to approved market makers only  
 110120| Order price cannot be smaller than xxxx, the price limitation  
 110121| Order price cannot be higher than xxxx, the price limitation  

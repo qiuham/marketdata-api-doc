@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/order/order-list
 api_type: Trading
-updated_at: 2026-11-30 18:53:06.370029
+updated_at: 2026-12-01 19:00:20.492632
 ---
 
 # Get Order History

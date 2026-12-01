@@ -10,12 +10,14 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/account-data/get-ledgers-info'
-updated_at: 2026-11-30
+updated_at: 2026-12-01
 ---
 
 # Get Ledgers Info
 
 > Retrieve information about ledger entries. 50 results are returned at a time, the most recent by default. Set `with_cursor` to page through results with `cursor`.
+
+`count` in the response is not the total number of matching ledger entries. To read all results, use cursor pagination: set `with_cursor` and pass each `cursor.next` as `cursor` until the response has no `cursor.next`. If you still use offset pagination (`ofs`, deprecated), stop at the first page with fewer than 50 entries.
 
 Pass `account_id` to retrieve ledger entries for a specific wallet. Omit it to use the authenticated user's default wallet. Use [List Wallet Accounts](/api-reference/account-data/list-wallet-accounts) to obtain wallet account IDs.
 
@@ -161,6 +163,13 @@ paths:
         Retrieve information about ledger entries. 50 results are returned at a
         time, the most recent by default. Set `with_cursor` to page through
         results with `cursor`.
+
+
+        `count` in the response is not the total number of matching ledger
+        entries. To read all results, use cursor pagination: set `with_cursor`
+        and pass each `cursor.next` as `cursor` until the response has no
+        `cursor.next`. If you still use offset pagination (`ofs`, deprecated),
+        stop at the first page with fewer than 50 entries.
 
 
         Pass `account_id` to retrieve ledger entries for a specific wallet. Omit
@@ -322,8 +331,9 @@ components:
               ofs:
                 description: >-
                   Result offset for pagination. Deprecated, use `with_cursor`
-                  and `cursor` instead. Must be absent or `0` when `with_cursor`
-                  is `true`.
+                  and `cursor` instead. Offset pagination will be removed in a
+                  future release, with separate notice. Must be absent or `0`
+                  when `with_cursor` is `true`.
                 type: integer
                 deprecated: true
               with_cursor:
@@ -331,8 +341,7 @@ components:
                   Use cursor-based pagination instead of `ofs`. Each page holds
                   up to 50 ledger entries, and the response includes
                   `cursor.next` when more entries are available. `start` and
-                  `end` still narrow the range. Skips the count query, so
-                  `count` is returned as `null`.
+                  `end` still narrow the range. `count` is returned as `null`.
                 type: boolean
                 default: false
               cursor:
@@ -342,12 +351,12 @@ components:
                 type: string
               without_count:
                 description: >-
-                  If true, does not retrieve count of ledger entries (`count` is
-                  returned as `null`). Request can be noticeably faster for
-                  users with many ledger entries as this avoids an extra
-                  database query.
+                  Deprecated. No longer makes the request faster. If `true`,
+                  `count` is returned as `null`, as it is when `with_cursor` is
+                  `true`.
                 type: boolean
                 default: false
+                deprecated: true
               rebase_multiplier:
                 $ref: '#/components/schemas/rebase_multiplier'
             example:
@@ -370,9 +379,29 @@ components:
                 $ref: '#/components/schemas/ledger'
                 x-additionalPropertiesName: ledger_id
             count:
-              description: >-
-                Amount of available ledger info matching criteria. `null` when
-                `without_count` or `with_cursor` is `true`.
+              description: >
+                `count` is not the total number of matching ledger entries. Do
+                not use it to plan requests ahead, for example to work out the
+                number of pages, fetch pages in parallel, show progress or
+                display a total.
+
+
+                * On a page with fewer than 50 entries, `count` is `ofs` plus
+                the number of entries returned. This is the exact total, unless
+                `ofs` was already past the last entry.
+
+                * On a full page, `count` is `250000`. Once `ofs` plus the
+                entries returned reaches `250000`, it is one more than that sum.
+
+                * `count` is `null` when `without_count` or `with_cursor` is
+                `true`.
+
+
+                To read all matching entries, use cursor pagination with
+                `with_cursor` and `cursor.next`. With offset pagination (`ofs`,
+                deprecated), stop at the first page with fewer than 50 entries.
+                Requesting one page at a time until `ofs` reaches `count` also
+                still works.
               type: integer
               nullable: true
             cursor:

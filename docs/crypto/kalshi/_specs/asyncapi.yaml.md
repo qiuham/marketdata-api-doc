@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/asyncapi.yaml'
-updated_at: 2026-11-30
+updated_at: 2026-12-01
 ---
 
 # asyncapi.yaml
@@ -28,7 +28,11 @@ info:
     This API provides multiple channels of information over a single connection. After establishing
     a WebSocket connection, clients can subscribe to specific channels and markets of interest.
 
-    All messages are encoded in JSON format and the communication is asynchronous.
+    The default connection uses JSON. The optional `kalshi.predictions.sbe.v1` subprotocol
+    delivers binary order book, trade, ticker, fill, user order, position, order group, RFQ, CF Benchmarks and Pyth updates.
+    Commands and responses to commands use JSON text on SBE connections, with requested
+    order book snapshots delivered in binary. See [Binary Predictions WebSocket data](https://docs.kalshi.com/websockets/binary-data)
+    for the XML schema and connection examples.
 
     ## Error Codes Reference
 
@@ -189,7 +193,7 @@ channels:
     description: |
       WebSocket control frames for connection management.
 
-      Kalshi sends a Ping frame (`0x9`) with body `heartbeat` after 10 seconds without sending a data message (a JSON text frame) on the connection.
+      Kalshi sends a Ping frame (`0x9`) with body `heartbeat` after 10 seconds without sending a data message (text or binary) on the connection.
       Every data message Kalshi sends, and each heartbeat Ping, restarts that 10 seconds, so a connection that is receiving data can go a long time without a Ping.
       Pong frames Kalshi sends in reply to your Pings do not restart it.
       Do not treat a missing Ping as a dead connection; treat the connection as idle only when neither messages nor Pings arrive.
@@ -2510,6 +2514,7 @@ components:
               target_cost_dollars: "100.0000"
               created_ts: "2024-12-01T10:00:00Z"
               mve_collection_ticker: "KXMVE-24DEC"
+              allowed_leg_misses: 0
               mve_selected_legs:
                 - event_ticker: "KXEVENTA-24DEC"
                   market_ticker: "KXEVENTA-24DEC-YES"
@@ -2657,6 +2662,7 @@ components:
               id: "rfq_batch_123"
               creator_id: "43fc3733603f4830a8c3b2986011a5f78d67b03b473dbfd3a3847abd85b63a51"
               created_ts: "2024-12-01T10:00:00Z"
+              allowed_leg_misses: 0
               legs:
                 - event_ticker: "KXEVENTA-24DEC"
                   market_ticker: "KXEVENTA-24DEC-YES"
@@ -4417,8 +4423,8 @@ components:
             position_fp:
               type: string
               description: Fixed-point net position (2 decimals)
-              x-rust-type: common::types::Position
-              x-rust-serialize-with: ws::dto::serde_money::serialize_position_fixed_point_count
+              x-rust-type: i64
+              x-rust-serialize-with: ws::dto::serde_money::serialize_centicount_fixed_point_count
             position_cost_dollars:
               type: string
               description: Current cost basis of the position as a fixed-point dollar string
@@ -4592,16 +4598,22 @@ components:
               enum: ["taker_at_cross", "maker"]
             created_time:
               type: [string, "null"]
+              x-rust-type: common::types::Timestamp
+              x-rust-serialize-with: crate::wire::serialize_optional_order_time
               deprecated: true
               description: Deprecated - Order creation time in RFC3339 format, truncated to milliseconds. Use created_ts_ms instead.
               format: date-time
             last_update_time:
               type: string
+              x-rust-type: common::types::Timestamp
+              x-rust-serialize-with: crate::wire::serialize_optional_order_time
               deprecated: true
               description: Deprecated - Last update time in RFC3339 format, truncated to milliseconds. Use last_updated_ts_ms instead.
               format: date-time
             expiration_time:
               type: string
+              x-rust-type: common::types::Timestamp
+              x-rust-serialize-with: crate::wire::serialize_optional_order_time
               deprecated: true
               description: Deprecated - Order expiration time in RFC3339 format, truncated to milliseconds. Use expiration_ts_ms instead.
               format: date-time
@@ -4646,6 +4658,7 @@ components:
               description: Unique identifier for the RFQ
             creator_id:
               type: string
+              x-rust-type: crate::wire::PublicCommunicationsId
               description: Public communications ID of the RFQ creator (pseudonymous). When obscure_creator_id is enabled, other users receive the shared placeholder "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" (SHA-256 of empty input). The creator sees their normal ID.
             market_ticker:
               type: string
@@ -4661,15 +4674,25 @@ components:
             target_cost_dollars:
               type: string
               description: Target cost in dollars (optional)
-              x-rust-type: common::types::Value
-              x-rust-serialize-with: ws::dto::serde_money::serialize_option_value_dollars
+              x-rust-type: crate::wire::CenticentDollars
             created_ts:
               type: string
+              x-rust-type: crate::wire::RfqTimestamp
               description: Timestamp when the RFQ was created
               format: date-time
             mve_collection_ticker:
               type: string
               description: Multivariate event collection ticker. Omitted for non-MVE RFQs.
+            allowed_leg_misses:
+              type: integer
+              minimum: 0
+              description: >-
+                For an RFQ on a combo (`mve_collection_ticker` is set), the number of
+                selected legs that may lose while the combo still pays Yes. `0` is a
+                standard combo, in which every selected leg must win. A quote on a
+                combo whose value is above `0` must state the same value. Omitted for
+                non-MVE RFQs, and for a combo whose rule could not be read: do not
+                treat a combo without it as standard.
             mve_selected_legs:
               type: array
               minItems: 1
@@ -4729,6 +4752,7 @@ components:
               description: Unique identifier for the RFQ
             creator_id:
               type: string
+              x-rust-type: crate::wire::PublicCommunicationsId
               description: Public communications ID of the RFQ creator (pseudonymous). When obscure_creator_id is enabled, other users receive the shared placeholder "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" (SHA-256 of empty input). The creator sees their normal ID.
             market_ticker:
               type: string
@@ -4744,10 +4768,10 @@ components:
             target_cost_dollars:
               type: string
               description: Target cost in dollars (optional)
-              x-rust-type: common::types::Value
-              x-rust-serialize-with: ws::dto::serde_money::serialize_option_value_dollars
+              x-rust-type: crate::wire::CenticentDollars
             deleted_ts:
               type: string
+              x-rust-type: crate::wire::RfqTimestamp
               description: Timestamp when the RFQ was deleted
               format: date-time
             rfq_batch_id:
@@ -4779,9 +4803,11 @@ components:
               description: Identifier of the RFQ this quote is for
             quote_creator_id:
               type: string
+              x-rust-type: crate::wire::PublicCommunicationsId
               description: Public communications ID of the quote creator (anonymized)
             rfq_creator_id:
               type: string
+              x-rust-type: crate::wire::PublicCommunicationsId
               description: Public communications ID of the RFQ creator (pseudonymous). When obscure_creator_id is enabled, other users receive the shared placeholder "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" (SHA-256 of empty input). The creator sees their normal ID. On a quote on a child RFQ of an RFQ batch, always the placeholder.
             market_ticker:
               type: string
@@ -4812,10 +4838,10 @@ components:
             rfq_target_cost_dollars:
               type: string
               description: Target cost from the RFQ in dollars (optional)
-              x-rust-type: common::types::Value
-              x-rust-serialize-with: ws::dto::serde_money::serialize_option_value_dollars
+              x-rust-type: crate::wire::CenticentDollars
             created_ts:
               type: string
+              x-rust-type: crate::wire::RfqTimestamp
               description: Timestamp when the quote was created
               format: date-time
             subaccount:
@@ -4849,9 +4875,11 @@ components:
               description: Identifier of the RFQ this quote is for
             quote_creator_id:
               type: string
+              x-rust-type: crate::wire::PublicCommunicationsId
               description: Public communications ID of the quote creator (anonymized)
             rfq_creator_id:
               type: string
+              x-rust-type: crate::wire::PublicCommunicationsId
               description: Public communications ID of the RFQ creator (pseudonymous). When obscure_creator_id is enabled, other users receive the shared placeholder "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" (SHA-256 of empty input). The creator sees their normal ID. On a quote on a child RFQ of an RFQ batch, always the placeholder.
             market_ticker:
               type: string
@@ -4891,8 +4919,7 @@ components:
             rfq_target_cost_dollars:
               type: string
               description: Target cost from the RFQ in dollars (optional)
-              x-rust-type: common::types::Value
-              x-rust-serialize-with: ws::dto::serde_money::serialize_option_value_dollars
+              x-rust-type: crate::wire::CenticentDollars
             subaccount:
               type: integer
               description: |
@@ -4924,9 +4951,11 @@ components:
               description: Identifier of the RFQ this quote was for
             quote_creator_id:
               type: string
+              x-rust-type: crate::wire::PublicCommunicationsId
               description: Anonymized identifier for the quote creator
             rfq_creator_id:
               type: string
+              x-rust-type: crate::wire::PublicCommunicationsId
               description: Anonymized identifier for the RFQ creator
             order_id:
               type: string
@@ -4939,6 +4968,7 @@ components:
               description: Market ticker for the executed quote
             executed_ts:
               type: string
+              x-rust-type: crate::wire::RfqTimestamp
               description: Timestamp when the quote was executed and orders were placed
               format: date-time
             subaccount:
@@ -4973,11 +5003,22 @@ components:
               description: Unique identifier for the RFQ batch
             creator_id:
               type: string
+              x-rust-type: crate::wire::PublicCommunicationsId
               description: Public communications ID of the batch creator (pseudonymous). When obscure_creator_id is enabled, other users receive the shared placeholder "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" (SHA-256 of empty input). The creator sees their normal ID.
             created_ts:
               type: string
+              x-rust-type: crate::wire::RfqTimestamp
               description: Timestamp when the RFQ batch was created
               format: date-time
+            allowed_leg_misses:
+              type: integer
+              minimum: 0
+              description: >-
+                The number of selected legs that may lose while each child combo still
+                pays Yes; every child of a batch shares one value. `0` is a standard
+                combo. A batch quote must state the same value when it is above `0`.
+                Omitted when the rule could not be read: do not treat the batch's
+                combos as standard then.
             legs:
               type: array
               description: Distinct legs across the batch's combos, each listed once
@@ -5024,8 +5065,7 @@ components:
                   target_cost_dollars:
                     type: string
                     description: Target cost in dollars (optional)
-                    x-rust-type: common::types::Value
-                    x-rust-serialize-with: ws::dto::serde_money::serialize_option_value_dollars
+                    x-rust-type: crate::wire::CenticentDollars
                   mve_collection_ticker:
                     type: string
                     description: Multivariate event collection ticker (optional)
@@ -5057,6 +5097,7 @@ components:
               description: Unique identifier for the RFQ batch
             creator_id:
               type: string
+              x-rust-type: crate::wire::PublicCommunicationsId
               description: Public communications ID of the batch creator, obscured as in rfq_batch_created
             rfq_ids:
               type: array
@@ -5065,6 +5106,7 @@ components:
                 type: string
             deleted_ts:
               type: string
+              x-rust-type: crate::wire::RfqTimestamp
               description: Timestamp when the RFQ batch closed
               format: date-time
         sending_ts_ms:
@@ -5093,9 +5135,11 @@ components:
               description: Identifier of the RFQ batch this batch quote prices
             quote_creator_id:
               type: string
+              x-rust-type: crate::wire::PublicCommunicationsId
               description: Your public communications ID as the batch quote creator
             created_ts:
               type: string
+              x-rust-type: crate::wire::RfqTimestamp
               description: Timestamp when the batch quote was created
               format: date-time
             quotes:
@@ -5140,8 +5184,7 @@ components:
                   rfq_target_cost_dollars:
                     type: string
                     description: Target cost from the child RFQ in dollars (optional)
-                    x-rust-type: common::types::Value
-                    x-rust-serialize-with: ws::dto::serde_money::serialize_option_value_dollars
+                    x-rust-type: crate::wire::CenticentDollars
             subaccount:
               type: integer
               description: |
@@ -5178,6 +5221,7 @@ components:
               description: Increases with every snapshot of this batch. Apply a snapshot only if its version is greater than the last one you applied.
             updated_ts:
               type: string
+              x-rust-type: crate::wire::RfqTimestamp
               description: Timestamp when a best bid last changed
               format: date-time
             yes_complete:
@@ -5230,8 +5274,7 @@ components:
                   rfq_target_cost_dollars:
                     type: string
                     description: Target cost from the child RFQ in dollars (optional)
-                    x-rust-type: common::types::Value
-                    x-rust-serialize-with: ws::dto::serde_money::serialize_option_value_dollars
+                    x-rust-type: crate::wire::CenticentDollars
             subaccount:
               type: integer
               description: |
@@ -5263,9 +5306,11 @@ components:
               description: Identifier of the RFQ batch
             quote_creator_id:
               type: string
+              x-rust-type: crate::wire::PublicCommunicationsId
               description: Your public communications ID as the batch quote creator
             rfq_creator_id:
               type: string
+              x-rust-type: crate::wire::PublicCommunicationsId
               description: Public communications ID of the RFQ batch creator, obscured as in quote_accepted
             accepted_side:
               type: string
@@ -5273,6 +5318,7 @@ components:
               enum: ["yes", "no"]
             accepted_ts:
               type: string
+              x-rust-type: crate::wire::RfqTimestamp
               description: Timestamp when the RFQ batch was accepted
               format: date-time
             quotes:
@@ -5322,8 +5368,7 @@ components:
                   rfq_target_cost_dollars:
                     type: string
                     description: Target cost from the child RFQ in dollars (optional)
-                    x-rust-type: common::types::Value
-                    x-rust-serialize-with: ws::dto::serde_money::serialize_option_value_dollars
+                    x-rust-type: crate::wire::CenticentDollars
             subaccount:
               type: integer
               description: |
@@ -5355,6 +5400,7 @@ components:
               description: The client_batch_id you gave when creating the batch. Omitted when none was given.
             rfq_creator_id:
               type: string
+              x-rust-type: crate::wire::PublicCommunicationsId
               description: Your public communications ID as the RFQ batch creator
             executed_rfq_ids:
               type: array
@@ -5368,6 +5414,7 @@ components:
                 type: string
             executed_ts:
               type: string
+              x-rust-type: crate::wire::RfqTimestamp
               description: Timestamp when the last child finished
               format: date-time
             close_reason:
@@ -5404,6 +5451,7 @@ components:
               description: Identifier of the RFQ batch
             rfq_creator_id:
               type: string
+              x-rust-type: crate::wire::PublicCommunicationsId
               description: Public communications ID of the RFQ batch creator. When the creator obscured their ID, it is revealed only if at least one of your children executed.
             executed_rfq_ids:
               type: array
@@ -5417,6 +5465,7 @@ components:
                 type: string
             executed_ts:
               type: string
+              x-rust-type: crate::wire::RfqTimestamp
               description: Timestamp when the last child of the batch finished
               format: date-time
             close_reason:

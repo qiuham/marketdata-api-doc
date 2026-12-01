@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/margin-ws/websockets/exchange-status'
-updated_at: 2026-11-30
+updated_at: 2026-12-01
 ---
 
 # Exchange Status
@@ -21,6 +21,10 @@ Both flags mean the same as in `GET /trade-api/v2/margin/exchange/status`,
 and trading is open exchange-wide only while both are true. A message can repeat the current
 value. Per-market halts and trading-hours closes are sent on `market_lifecycle_v2`, not on this
 channel; a market is open only while both channels show it open.
+
+There is no snapshot: after subscribing, read `GET /trade-api/v2/margin/exchange/status` for
+the current values, and do both again after every reconnect. A message received after
+subscribing supersedes that response for the flag it carries.
 
 
 
@@ -46,6 +50,15 @@ description: >
   `market_lifecycle_v2`, not on this
 
   channel; a market is open only while both channels show it open.
+
+
+  There is no snapshot: after subscribing, read `GET
+  /trade-api/v2/margin/exchange/status` for
+
+  the current values, and do both again after every reconnect. A message
+  received after
+
+  subscribing supersedes that response for the flag it carries.
 servers:
   - id: production
     protocol: wss

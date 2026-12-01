@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/portfolio-account/core-concepts
 api_type: Guide
-updated_at: 2026-11-30 18:32:27.004986
+updated_at: 2026-12-01 18:39:02.107367
 ---
 
 # Core Concepts

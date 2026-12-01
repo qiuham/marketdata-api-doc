@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#overview-websocket-subscribe
 anchor_id: overview-websocket-subscribe
 api_type: WebSocket
-updated_at: 2026-11-30 19:01:57.777954
+updated_at: 2026-12-01 19:09:22.674281
 ---
 
 # Subscribe

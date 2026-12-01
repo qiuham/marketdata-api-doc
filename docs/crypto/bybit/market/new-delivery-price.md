@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/market/new-delivery-price
 api_type: Market Data
-updated_at: 2026-11-30 18:52:44.992145
+updated_at: 2026-12-01 18:59:56.965762
 ---
 
 # Get New Delivery Price
@@ -37,7 +37,7 @@ Parameter| Type| Comments
 category| string| Product type  
 list| array| Object  
 > deliveryPrice| string| Delivery price  
-> deliveryTime| string| Delivery timestamp (ms)  
+> deliveryTime| string| Represents the settlement date. The time component is always set to `00:00:00 UTC` as a placeholder.  
   
 * * *
 
@@ -330,7 +330,7 @@ settleCoin| false| string| 結算貨幣，僅限大寫。默認：`USDT`。
 category| string| 產品類型  
 list| array| Object  
 > deliveryPrice| string| 交割價格  
-> deliveryTime| string| 交割時間戳 (毫秒)  
+> deliveryTime| string| 僅代表結算日，總是到00:00:00 UTC，不表示結算時間點  
   
 * * *
 

@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/margin-rest/market/get-markets'
-updated_at: 2026-11-30
+updated_at: 2026-12-01
 ---
 
 # Get Markets
@@ -134,6 +134,12 @@ components:
           type: string
         title:
           type: string
+        expiration_ts:
+          type: string
+          format: date-time
+          description: >-
+            Scheduled expiration time in RFC 3339 format. Omitted for markets
+            without an expiration.
         market_version:
           type: integer
           format: int32
@@ -227,6 +233,16 @@ components:
         volume_24h:
           $ref: '#/components/schemas/FixedPointCount'
           description: One sided trade volume in the last 24 hours.
+        taker_long_volume_24h:
+          $ref: '#/components/schemas/FixedPointCount'
+          description: >-
+            Number of contracts traded in the last 24 hours where the taker was
+            the buyer.
+        taker_short_volume_24h:
+          $ref: '#/components/schemas/FixedPointCount'
+          description: >-
+            Number of contracts traded in the last 24 hours where the taker was
+            the seller.
         volume_24h_notional_value_dollars:
           $ref: '#/components/schemas/FixedPointDollars'
           description: >-

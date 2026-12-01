@@ -10,13 +10,14 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/margin-ws/websockets/websocket-connection'
-updated_at: 2026-11-30
+updated_at: 2026-12-01
 ---
 
 # WebSocket Connection
 
 > Main WebSocket connection endpoint.
-Authentication is required during the WebSocket handshake.
+Authentication is required during the WebSocket handshake. Clients requesting binary data
+should verify the HTTP 101 response echoes `Sec-WebSocket-Protocol: kalshi.margin.sbe.v1`.
 
 
 
@@ -26,9 +27,14 @@ Authentication is required during the WebSocket handshake.
 ````yaml perps_asyncapi.yaml root
 id: root
 title: WebSocket Connection
-description: |
+description: >
   Main WebSocket connection endpoint.
-  Authentication is required during the WebSocket handshake.
+
+  Authentication is required during the WebSocket handshake. Clients requesting
+  binary data
+
+  should verify the HTTP 101 response echoes `Sec-WebSocket-Protocol:
+  kalshi.margin.sbe.v1`.
 servers:
   - id: production
     protocol: wss

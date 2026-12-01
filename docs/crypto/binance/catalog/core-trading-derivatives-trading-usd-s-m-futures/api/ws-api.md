@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/ws-api
 api_type: WebSocket API
-updated_at: 2026-11-30 18:50:12.232866
+updated_at: 2026-12-01 18:56:52.506776
 ---
 
 # Futures (USDⓈ-M) WebSocket API

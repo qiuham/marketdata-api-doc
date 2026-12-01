@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/PickerViewColumn
 api_type: Guide
-updated_at: 2026-11-30 18:44:21.767879
+updated_at: 2026-12-01 18:51:00.704682
 ---
 
 # picker-view

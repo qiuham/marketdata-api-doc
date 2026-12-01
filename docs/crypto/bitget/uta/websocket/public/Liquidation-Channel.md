@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/websocket/public/Liquidation-Channel
 api_type: WebSocket
-updated_at: 2026-11-30 19:04:53.111227
+updated_at: 2026-12-01 19:12:12.223094
 ---
 
 # Liquidation Channel

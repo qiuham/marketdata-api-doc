@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/sdks-tools/tools/binance-cli
 api_type: Guide
-updated_at: 2026-11-30 18:30:07.033883
+updated_at: 2026-12-01 18:36:33.199480
 ---
 
 # Binance CLI

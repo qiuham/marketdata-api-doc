@@ -3,13 +3,13 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-set-settle-currency
 anchor_id: trading-account-rest-api-set-settle-currency
 api_type: REST
-updated_at: 2026-11-30 19:01:59.288554
+updated_at: 2026-12-01 19:09:24.001122
 ---
 
 # Set settle currency
 
-Only applicable to USD-margined contract.  
-  
+Only applicable to USD-margined contract.
+
 #### Rate limit: 20 times per 2 seconds
 
 #### Rate limit rule: User ID
@@ -59,8 +59,8 @@ settleCcy | String | USD-margined contract settle currency
 
 # 设置结算币种
 
-仅适用于 USD 本位合约。  
-  
+仅适用于 USD 本位合约。
+
 #### 限速：20 次/2 秒
 
 #### 限速规则：User ID

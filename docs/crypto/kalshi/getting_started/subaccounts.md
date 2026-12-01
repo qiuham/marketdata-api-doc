@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/getting_started/subaccounts'
-updated_at: 2026-11-30
+updated_at: 2026-12-01
 ---
 
 # Subaccounts
@@ -49,6 +49,9 @@ transferring between subaccounts needs `write::transfer`. See
 | - | - |
 | `0` | Primary subaccount (the default account) |
 | `1`–`63` | User-managed numbered subaccounts |
+
+The Predictions and Perps accounts each have their own subaccounts, created
+and funded separately. See [Balances and Transfers](https://docs.kalshi.com/getting_started/balances.md).
 
 ## Transfers
 

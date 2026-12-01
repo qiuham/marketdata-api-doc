@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/classic-contract-position
 api_type: REST
-updated_at: 2026-11-30 19:05:12.120065
+updated_at: 2026-12-01 19:12:30.897964
 ---
 
 # Classic Contract Position API

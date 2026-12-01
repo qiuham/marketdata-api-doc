@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/margin-ws/websockets/user-fills'
-updated_at: 2026-11-30
+updated_at: 2026-12-01
 ---
 
 # User Fills
@@ -227,13 +227,12 @@ operations:
                   x-parser-schema-id: <anonymous-schema-112>
                 fee_cost:
                   type: string
-                  x-rust-type: common::types::Value
-                  x-rust-serialize-with: ws::dto::serde_money::serialize_value_dollars
+                  x-rust-type: crate::wire::CenticentDollars
                   x-parser-schema-id: <anonymous-schema-113>
                 post_position:
                   type: string
-                  x-rust-type: common::types::Position
-                  x-rust-serialize-with: ws::dto::serde_money::serialize_position_fixed_point_count
+                  x-rust-type: i64
+                  x-rust-serialize-with: ws::dto::serde_money::serialize_centicount_fixed_point_count
                   x-parser-schema-id: <anonymous-schema-114>
                 subaccount:
                   type: integer

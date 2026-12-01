@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/ws/connect
 api_type: REST
-updated_at: 2026-11-30 18:54:37.343398
+updated_at: 2026-12-01 19:01:17.536209
 ---
 
 # Connect
@@ -23,7 +23,6 @@ Market| WebSocket URL
 Spot| `wss://stream.bybit.com/v5/public/spot`  
 USDT/USDC perpetual & USDT Futures| `wss://stream.bybit.com/v5/public/linear`  
 Inverse contract| `wss://stream.bybit.com/v5/public/inverse`  
-Spread trading| `wss://stream.bybit.com/v5/public/spread`  
 RFQ| `wss://stream.bybit.com/v5/public/rfq`  
 USDT/USDC Options| `wss://stream.bybit.com/v5/public/option`  
 Event Trading| `wss://stream.bybit.com/v5/public/event`  
@@ -43,7 +42,6 @@ Market| WebSocket URL
 Spot| `wss://stream-testnet.bybit.com/v5/public/spot`  
 USDT/USDC perpetual & USDT Futures| `wss://stream-testnet.bybit.com/v5/public/linear`  
 Inverse contract| `wss://stream-testnet.bybit.com/v5/public/inverse`  
-Spread trading| `wss://stream-testnet.bybit.com/v5/public/spread`  
 RFQ| `wss://stream-testnet.bybit.com/v5/public/rfq`  
 USDT/USDC Options| `wss://stream-testnet.bybit.com/v5/public/option`  
 Event Trading| `wss://stream-testnet.bybit.com/v5/public/event`  
@@ -56,7 +54,7 @@ Connection| WebSocket URL
 [Order Entry](/docs/v5/websocket/trade/guideline)| `wss://stream-testnet.bybit.com/v5/trade`  
 [GET System Status](/docs/v5/websocket/system/system-status)| `wss://stream-testnet.bybit.com/v5/public/misc/status`  
   
-**Notes:** Event Trading is currently available to market makers (MM) only; public access may be considered in the future. Order Entry does not support Spread trading.
+**Notes:** Event Trading is currently available to market makers (MM) only; public access may be considered in the future.
 
 Regional mainnet hostnames
 
@@ -176,7 +174,6 @@ Regardless of Perpetual, Futures, Options or Spot, for one public connection, yo
 
   * Spot can input up to **10 args for each subscription** request sent to one connection
   * Options can input up to 2000 args for a single connection
-  * No args limit for Futures & Spread connections
 
 
 
@@ -193,7 +190,7 @@ Regardless of Perpetual, Futures, Options or Spot, for one public connection, yo
 
   * Spot
   * Linear/Inverse
-  * Option/Spread
+  * Option
 
 
     
@@ -294,7 +291,7 @@ You can dynamically subscribe and unsubscribe from topics without unsubscribing 
   * Private
   * Public Spot
   * Linear/Inverse
-  * Option/Spread
+  * Option
 
 
     
@@ -360,7 +357,6 @@ You can dynamically subscribe and unsubscribe from topics without unsubscribing 
 現貨| `wss://stream.bybit.com/v5/public/spot`  
 USDT、USDC 永續及 USDT 交割| `wss://stream.bybit.com/v5/public/linear`  
 反向合約| `wss://stream.bybit.com/v5/public/inverse`  
-價差交易| `wss://stream.bybit.com/v5/public/spread`  
 RFQ| `wss://stream.bybit.com/v5/public/rfq`  
 期權| `wss://stream.bybit.com/v5/public/option`  
 事件合約| `wss://stream.bybit.com/v5/public/event`  
@@ -380,7 +376,6 @@ RFQ| `wss://stream.bybit.com/v5/public/rfq`
 現貨| `wss://stream-testnet.bybit.com/v5/public/spot`  
 USDT 和 USDC 永續| `wss://stream-testnet.bybit.com/v5/public/linear`  
 反向合約| `wss://stream-testnet.bybit.com/v5/public/inverse`  
-價差交易| `wss://stream-testnet.bybit.com/v5/public/spread`  
 RFQ| `wss://stream-testnet.bybit.com/v5/public/rfq`  
 期權| `wss://stream-testnet.bybit.com/v5/public/option`  
 事件合約| `wss://stream-testnet.bybit.com/v5/public/event`  
@@ -393,7 +388,7 @@ RFQ| `wss://stream-testnet.bybit.com/v5/public/rfq`
 [WebSocket 交易](/docs/zh-TW/v5/websocket/trade/guideline)| `wss://stream-testnet.bybit.com/v5/trade`  
 [取得系統狀態](/docs/zh-TW/v5/websocket/system/system-status)| `wss://stream-testnet.bybit.com/v5/public/misc/status`  
   
-**備註：** 事件合約目前僅對做市商（MM）開放，未來可能考慮向公眾開放。WebSocket 交易不支援價差交易。
+**備註：** 事件合約目前僅對做市商（MM）開放，未來可能考慮向公眾開放。
 
 地區主網域名
 
@@ -511,7 +506,7 @@ RFQ| `wss://stream-testnet.bybit.com/v5/public/rfq`
 
   * 現貨每次向單一連接僅能發送不超過10個參數的訂閱請求
   * 期權單個連接，至多訂閱2000個args
-  * 期貨、價差交易單個連接沒有args限制
+  * 期貨單個連接沒有args限制
 
 
 

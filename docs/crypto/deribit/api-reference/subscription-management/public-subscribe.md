@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/subscription-management/public-subscribe
 api_type: JSON-RPC
-updated_at: 2026-11-30 19:03:31.181683
+updated_at: 2026-12-01 19:10:51.420027
 ---
 
 # public/subscribe

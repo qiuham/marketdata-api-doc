@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/withdraw
 api_type: REST
-updated_at: 2026-11-30 18:51:26.789816
+updated_at: 2026-12-01 18:58:10.558164
 ---
 
 # Withdraw

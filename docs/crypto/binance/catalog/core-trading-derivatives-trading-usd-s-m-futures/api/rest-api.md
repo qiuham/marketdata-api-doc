@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api
 api_type: REST
-updated_at: 2026-11-30 18:50:11.491978
+updated_at: 2026-12-01 18:56:52.003054
 ---
 
 # Futures (USDⓈ-M) REST API

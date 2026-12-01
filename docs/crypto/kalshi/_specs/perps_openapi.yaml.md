@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/perps_openapi.yaml'
-updated_at: 2026-11-30
+updated_at: 2026-12-01
 ---
 
 # perps_openapi.yaml
@@ -1563,7 +1563,7 @@ paths:
     post:
       operationId: IntraExchangeInstanceTransfer
       summary: Intra Account Transfer
-      description: "Endpoint for transferring funds within the same account. Transfers out of the margin balance are refused with HTTP 403 and error code `permission_denied` (details: `margin withdrawals are temporarily disabled during settlement and funding`) from shortly before each scheduled settlement or funding run until that run has been processed, and while a cash corporate action is being processed. The details text is the same in each case. Retry with a backoff until the transfer is accepted."
+      description: "Endpoint for transferring funds between your Predictions and Perps accounts. It is not available to FCM members or self-clearing members. Transfers out of the margin balance are refused with HTTP 403 and error code `permission_denied` (details: `margin withdrawals are temporarily disabled during settlement and funding`) from shortly before each scheduled settlement or funding run until that run has been processed, and while a cash corporate action is being processed. The details text is the same in each case. Retry with a backoff until the transfer is accepted."
       tags:
         - portfolio
       security:
@@ -3438,6 +3438,10 @@ components:
           type: string
         title:
           type: string
+        expiration_ts:
+          type: string
+          format: date-time
+          description: Scheduled expiration time in RFC 3339 format. Omitted for markets without an expiration.
         market_version:
           type: integer
           format: int32
@@ -3515,6 +3519,12 @@ components:
         volume_24h:
           $ref: '#/components/schemas/FixedPointCount'
           description: One sided trade volume in the last 24 hours.
+        taker_long_volume_24h:
+          $ref: '#/components/schemas/FixedPointCount'
+          description: Number of contracts traded in the last 24 hours where the taker was the buyer.
+        taker_short_volume_24h:
+          $ref: '#/components/schemas/FixedPointCount'
+          description: Number of contracts traded in the last 24 hours where the taker was the seller.
         volume_24h_notional_value_dollars:
           $ref: '#/components/schemas/FixedPointDollars'
           description: Total notional value of one sided trade volume in the last 24 hours in dollars.

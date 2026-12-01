@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data-rest-api-get-corporate-actions
 anchor_id: public-data-rest-api-get-corporate-actions
 api_type: REST
-updated_at: 2026-11-30 19:02:04.879150
+updated_at: 2026-12-01 19:09:29.337362
 ---
 
 # Get corporate actions

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-dca-trading-post-place-dca-algo-order
 anchor_id: order-book-trading-dca-trading-post-place-dca-algo-order
 api_type: API
-updated_at: 2026-11-30 19:02:01.867813
+updated_at: 2026-12-01 19:09:26.493020
 ---
 
 # POST / Place dca algo order

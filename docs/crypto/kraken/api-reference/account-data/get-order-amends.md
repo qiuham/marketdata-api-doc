@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/account-data/get-order-amends'
-updated_at: 2026-11-30
+updated_at: 2026-12-01
 ---
 
 # Get Order Amends
@@ -187,19 +187,19 @@ paths:
                           order_qty: '0.01000000'
                           remaining_qty: '0.01000000'
                           limit_price: '61032.8'
-                          timestamp: 1724158070287558000
+                          timestamp: 1724158070287
                         - amend_id: TF6VAW-VUWMX-6SXTCH
                           amend_type: user
                           order_qty: '0.01000000'
                           remaining_qty: '0.01000000'
                           limit_price: '61032.7'
-                          timestamp: 1724158076936755700
+                          timestamp: 1724158076936
                         - amend_id: TUMY4K-E4MPE-CSL2N3
                           amend_type: user
                           order_qty: '0.01000000'
                           remaining_qty: '0.01000000'
                           limit_price: '61032.6'
-                          timestamp: 1724158214879660000
+                          timestamp: 1724158214879
                       count: 3
 components:
   parameters:
@@ -289,7 +289,10 @@ components:
                       liquidity.
                     type: boolean
                   timestamp:
-                    description: The UNIX timestamp for the amend transaction.
+                    description: >-
+                      The UNIX timestamp of the amend transaction, in
+                      milliseconds. For the `original` entry, this is the time
+                      the order was placed.
                     type: integer
     nonce:
       description: Nonce used in construction of `API-Sign` header

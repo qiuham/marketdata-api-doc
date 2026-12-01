@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/connect-prime/change-log
 api_type: Changelog
-updated_at: 2026-11-30 18:35:23.043615
+updated_at: 2026-12-01 18:42:04.953475
 ---
 
 # Change Log

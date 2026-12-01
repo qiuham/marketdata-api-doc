@@ -10,12 +10,12 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/margin-ws/websockets/connection-keep-alive'
-updated_at: 2026-11-30
+updated_at: 2026-12-01
 ---
 
 # Connection Keep-Alive
 
-> Kalshi sends a Ping frame (`0x9`) with body `heartbeat` after 10 seconds without sending a data message (a JSON text frame) on the connection.
+> Kalshi sends a Ping frame (`0x9`) with body `heartbeat` after 10 seconds without sending a text or binary data message on the connection.
 Every data message Kalshi sends, and each heartbeat Ping, restarts that 10 seconds, so a connection that is receiving data can go a long time without a Ping.
 Clients should respond with Pong frames.
 
@@ -29,7 +29,7 @@ id: control_frames
 title: Connection Keep-Alive
 description: >
   Kalshi sends a Ping frame (`0x9`) with body `heartbeat` after 10 seconds
-  without sending a data message (a JSON text frame) on the connection.
+  without sending a text or binary data message on the connection.
 
   Every data message Kalshi sends, and each heartbeat Ping, restarts that 10
   seconds, so a connection that is receiving data can go a long time without a

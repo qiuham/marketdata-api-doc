@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/account-data/get-account-balance'
-updated_at: 2026-11-30
+updated_at: 2026-12-01
 ---
 
 # Get Account Balance
@@ -205,6 +205,14 @@ paths:
                   $ref: '#/components/schemas/nonce'
                 rebase_multiplier:
                   $ref: '#/components/schemas/rebase_multiplier'
+                assetVersion:
+                  description: >-
+                    Set to `1` to key balances by Kraken's display names (`BTC`,
+                    `USD`) instead of the internal names (`XXBT`, `ZUSD`). Omit
+                    it to keep the internal names.
+                  type: integer
+                  enum:
+                    - 1
               required:
                 - nonce
       responses:

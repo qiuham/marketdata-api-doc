@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-statistics
 anchor_id: trading-statistics
 api_type: API
-updated_at: 2026-11-30 19:02:05.536838
+updated_at: 2026-12-01 19:09:29.915627
 ---
 
 # Trading Statistics

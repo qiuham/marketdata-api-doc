@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api
 api_type: REST
-updated_at: 2026-11-30 18:50:17.246770
+updated_at: 2026-12-01 18:56:56.731782
 ---
 
 # Margin REST API

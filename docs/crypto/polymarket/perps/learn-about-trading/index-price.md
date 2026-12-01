@@ -10,16 +10,17 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/perps/learn-about-trading/index-price'
-updated_at: 2026-11-30
+updated_at: 2026-12-01
 ---
 
 # Index Price
 
 > How the Index Price is computed for Perps
 
-Index Price is Polymarket's estimate of the underlying asset's fair value. It is
-computed from external price feeds, aggregated to resist stale or anomalous
-inputs, and published every 200 milliseconds per market.
+Index Price is Polymarket's estimate of the underlying asset's fair value,
+published every 200 milliseconds per market. Most markets use external price
+feeds, aggregated to resist stale or anomalous inputs. Markets without a reliable
+external price use [Internal Pricing](https://docs.polymarket.com/perps/learn-about-trading/internal-pricing.md).
 
 ## Feed Sources
 

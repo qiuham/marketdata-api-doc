@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/account/wallet-balance
 api_type: Account
-updated_at: 2026-11-30 18:50:52.335615
+updated_at: 2026-12-01 18:57:33.196631
 ---
 
 # Get Wallet Balance

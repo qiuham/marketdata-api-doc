@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/trading/private-cancel_all_by_instrument
 api_type: JSON-RPC
-updated_at: 2026-11-30 19:03:31.754992
+updated_at: 2026-12-01 19:10:51.937985
 ---
 
 # private/cancel_all_by_instrument

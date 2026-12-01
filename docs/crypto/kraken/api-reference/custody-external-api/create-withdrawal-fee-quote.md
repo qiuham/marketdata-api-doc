@@ -10,12 +10,12 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/custody-external-api/create-withdrawal-fee-quote'
-updated_at: 2026-11-30
+updated_at: 2026-12-01
 ---
 
 # Create withdrawal fee quote
 
-> Generates a fee quote for a hypothetical withdrawal from the specified vault. Callers supply the asset and amount they intend to withdraw and receive back a `fee_quote_id` along with a set of fee tiers, each describing the fee charged at a given priority level. The returned `fee_quote_id` can then be passed as `fee_quote_id` on a `request_withdrawal` instruction to `POST /v0/insto/custody/tasks` to submit the actual withdrawal. Quotes are advisory and expire after a short window.
+> Generates a fee quote for a hypothetical withdrawal from the specified vault. Callers supply the asset and amount they intend to withdraw and receive back a set of fee tiers, each describing the fee charged at a given priority level, and a `fee_quote_id` for crypto assets. The returned `fee_quote_id` can then be passed as `fee_quote_id` on a `request_withdrawal` instruction to `POST /v0/insto/custody/tasks` to submit the actual withdrawal. A quote for a whitelisted bank destination returns a zero fee for every tier and no `fee_quote_id`. Quotes are advisory and expire after a short window.
 
 **Rate limit:** 200 requests per 30 seconds per IP.
 
@@ -44,12 +44,13 @@ paths:
       description: >-
         Generates a fee quote for a hypothetical withdrawal from the specified
         vault. Callers supply the asset and amount they intend to withdraw and
-        receive back a `fee_quote_id` along with a set of fee tiers, each
-        describing the fee charged at a given priority level. The returned
-        `fee_quote_id` can then be passed as `fee_quote_id` on a
+        receive back a set of fee tiers, each describing the fee charged at a
+        given priority level, and a `fee_quote_id` for crypto assets. The
+        returned `fee_quote_id` can then be passed as `fee_quote_id` on a
         `request_withdrawal` instruction to `POST /v0/insto/custody/tasks` to
-        submit the actual withdrawal. Quotes are advisory and expire after a
-        short window.
+        submit the actual withdrawal. A quote for a whitelisted bank destination
+        returns a zero fee for every tier and no `fee_quote_id`. Quotes are
+        advisory and expire after a short window.
 
 
         **Rate limit:** 200 requests per 30 seconds per IP.
@@ -100,7 +101,9 @@ paths:
                   description: >-
                     Optional name of a previously whitelisted destination
                     address. When supplied, the quote is scoped to that address;
-                    some networks vary the fee by destination.
+                    some networks vary the fee by destination. Required to quote
+                    a withdrawal to a whitelisted bank destination; without it
+                    the quote is priced as a crypto withdrawal.
                   example: My BTC Wallet
               required:
                 - asset
@@ -110,10 +113,12 @@ paths:
       responses:
         '200':
           description: >-
-            Fee quote generated successfully. The returned `fee_quote_id` can be
-            passed as `fee_quote_id` on a `request_withdrawal` instruction to
-            `POST /v0/insto/custody/tasks` to submit the withdrawal with one of
-            the listed fee tiers.
+            Fee quote generated successfully. When present, the returned
+            `fee_quote_id` can be passed as `fee_quote_id` on a
+            `request_withdrawal` instruction to `POST /v0/insto/custody/tasks`
+            to submit the withdrawal with one of the listed fee tiers. A quote
+            for a whitelisted bank destination has no `fee_quote_id` and lists a
+            zero fee for every tier.
           content:
             application/json:
               schema:
@@ -124,7 +129,10 @@ paths:
                     description: >-
                       Identifier of the generated fee quote. Pass this value as
                       `fee_quote_id` when submitting the matching withdrawal. A
-                      `Q`-prefixed 14-char base32 string.
+                      `Q`-prefixed 14-char base32 string. Always present for
+                      crypto assets. Absent when the `address_name` destination
+                      is a whitelisted bank destination, which returns a zero
+                      fee; submit that withdrawal without a `fee_quote_id`.
                     example: QABCDEF234567A
                   asset:
                     type: string
@@ -177,7 +185,6 @@ paths:
                         - fee_asset_class
                         - fee_amount
                 required:
-                  - fee_quote_id
                   - asset
                   - asset_class
                   - fees

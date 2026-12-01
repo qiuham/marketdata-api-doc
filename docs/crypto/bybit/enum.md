@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/enum
 api_type: REST
-updated_at: 2026-11-30 18:51:50.009934
+updated_at: 2026-12-01 18:58:34.501089
 ---
 
 # Enums Definitions
@@ -161,7 +161,6 @@ updated_at: 2026-11-30 18:51:50.009934
 ### createType
 
   * `CreateByUser`
-  * `CreateByFutureSpread` Spread order
   * `CreateByAdminClosing`
   * `CreateBySettle` USDC Futures delivery; position closed as a result of the delisting of a contract. This is recorded as a [trade](/docs/v5/order/execution) but not an [order](/docs/v5/order/order-list).
   * `CreateByStopOrder` Futures conditional order
@@ -202,7 +201,6 @@ updated_at: 2026-11-30 18:51:50.009934
   * `Settle` Inverse futures settlement
   * `BlockTrade`
   * `MovePosition`
-  * `FutureSpread` Spread leg execution
   * `ForwardSplitSettle` Forward stock split settlement and closure of the entire existing position, followed by opening a new position
   * `ForwardSplitOpen` Forward stock split position opening after the existing position is settled and closed
   * `ReverseSplitSettle` Reverse stock split settlement and closure of the entire existing position, followed by opening a new position
@@ -436,7 +434,6 @@ updated_at: 2026-11-30 18:51:50.009934
   * `CancelByTpSlTsClear` TP/SL order cancelled when the position is cleared
   * `CancelBySmp` cancelled by [SMP](https://bybit-exchange.github.io/docs/v5/smp)
   * `CancelByDCP` cancelled by DCP triggering
-  * `CancelByRebalance` Spread trading: the order price of a single leg order is outside the limit price range.
   * `CancelByOCOTpCanceledBySlTriggered` The take profit order was canceled due to the triggering of the stop loss
   * `CancelByOCOSlCanceledByTpTriggered` The stop loss order was canceled due to the triggering of the take profit
 
@@ -892,7 +889,6 @@ The types of USDT Futures contracts offered by Bybit include: Weekly, Bi-Weekly,
   * `1` Futures
   * `2` Spot
   * `3` Option
-  * `4` Spread
 
 
 
@@ -1719,7 +1715,6 @@ ban_tag_value| description
   * `CancelByTpSlTsClear` 止盈止損訂單因倉位被平而取消
   * `CancelBySmp`
   * `CancelByDCP`
-  * `CancelByRebalance` 價差交易特有
   * `CancelByOCOTpCanceledBySlTriggered` 止盈訂單因止損觸發而被取消
   * `CancelByOCOSlCanceledByTpTriggered` 止損訂單因止盈觸發而被取消
 
@@ -2173,7 +2168,6 @@ Bybit提供的USDC交割合約類型包括: 週報、雙週報、三週報、月
   * `1` 期貨
   * `2` 現貨
   * `3` 期權
-  * `4` 價差交易
 
 
 

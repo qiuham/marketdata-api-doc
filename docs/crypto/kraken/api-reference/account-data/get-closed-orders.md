@@ -10,12 +10,14 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/account-data/get-closed-orders'
-updated_at: 2026-11-30
+updated_at: 2026-12-01
 ---
 
 # Get Closed Orders
 
 > Retrieve information about orders that have been closed (filled or cancelled). 50 results are returned at a time, the most recent by default.
+
+`count` in the response is not the total number of matching orders. To read all results, use cursor pagination: set `with_cursor` and pass each `cursor.next` as `cursor` until the response has no `cursor.next`. If you still use offset pagination (`ofs`, deprecated), stop at the first page with fewer than 50 orders.
 
 **Note:** If an order's tx ID is given for `start` or `end` time, the order's opening time (`opentm`) is used
 
@@ -159,6 +161,13 @@ paths:
         default.
 
 
+        `count` in the response is not the total number of matching orders. To
+        read all results, use cursor pagination: set `with_cursor` and pass each
+        `cursor.next` as `cursor` until the response has no `cursor.next`. If
+        you still use offset pagination (`ofs`, deprecated), stop at the first
+        page with fewer than 50 orders.
+
+
         **Note:** If an order's tx ID is given for `start` or `end` time, the
         order's opening time (`opentm`) is used
 
@@ -285,8 +294,9 @@ components:
               ofs:
                 description: >-
                   Result offset for pagination. Deprecated, use `with_cursor`
-                  and `cursor` instead. Must be absent or `0` when `with_cursor`
-                  is `true`.
+                  and `cursor` instead. Offset pagination will be removed in a
+                  future release, with separate notice. Must be absent or `0`
+                  when `with_cursor` is `true`.
                 type: integer
                 deprecated: true
               with_cursor:
@@ -327,12 +337,12 @@ components:
                 default: true
               without_count:
                 description: >-
-                  If true, does not retrieve the count of closed orders (`count`
-                  is returned as `0`, as it is when `with_cursor` is `true`).
-                  Request can be noticeably faster for users with many closed
-                  orders as this avoids an extra database query.
+                  Deprecated. No longer makes the request faster. If `true`,
+                  `count` is returned as `0`, as it is when `with_cursor` is
+                  `true`.
                 type: boolean
                 default: false
+                deprecated: true
               rebase_multiplier:
                 $ref: '#/components/schemas/rebase_multiplier'
             example:
@@ -357,9 +367,29 @@ components:
                 $ref: '#/components/schemas/closed'
                 x-additionalPropertiesName: txid
             count:
-              description: >-
-                Amount of available order info matching criteria. `0` is
-                returned when `without_count` or `with_cursor` is `true`.
+              description: >
+                `count` is not the total number of matching orders. Do not use
+                it to plan requests ahead, for example to work out the number of
+                pages, fetch pages in parallel, show progress or display a
+                total.
+
+
+                * On a page with fewer than 50 orders, `count` is `ofs` plus the
+                number of orders returned. This is the exact total, unless `ofs`
+                was already past the last order.
+
+                * On a full page, `count` is `250000`. Once `ofs` plus the
+                orders returned reaches `250000`, it is one more than that sum.
+
+                * `count` is `0` when `without_count` or `with_cursor` is
+                `true`.
+
+
+                To read all matching orders, use cursor pagination with
+                `with_cursor` and `cursor.next`. With offset pagination (`ofs`,
+                deprecated), stop at the first page with fewer than 50 orders.
+                Requesting one page at a time until `ofs` reaches `count` also
+                still works.
               type: integer
             cursor:
               $ref: '#/components/schemas/cursor'
@@ -525,6 +555,17 @@ components:
         reduce_only:
           description: Indicates a reduce-only order. Only present if `true`.
           type: boolean
+        strategy_id:
+          description: >-
+            ID of the strategy that placed the order, for child orders of a
+            strategy created with `AddStrategy`. Only present for strategy
+            orders.
+          type: string
+        strategy_type:
+          description: >-
+            Type of the strategy that placed the order, for example `twap`. Only
+            present for strategy orders.
+          type: string
         trigger:
           description: >
             Price signal used to trigger "stop-loss" "take-profit"

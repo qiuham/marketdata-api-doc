@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/classic/demo-trading/rest-api
 api_type: Guide
-updated_at: 2026-11-30 19:03:54.645493
+updated_at: 2026-12-01 19:11:14.407142
 ---
 
 # Demo Trading (REST API)

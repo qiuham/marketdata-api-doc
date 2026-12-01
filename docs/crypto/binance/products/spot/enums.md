@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/enums
 api_type: Guide
-updated_at: 2026-11-30 18:32:00.078412
+updated_at: 2026-12-01 18:38:42.707544
 ---
 
 # ENUM Definitions

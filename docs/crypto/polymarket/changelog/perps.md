@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/changelog/perps'
-updated_at: 2026-11-30
+updated_at: 2026-12-01
 ---
 
 # Perps Changelog
@@ -18,6 +18,74 @@ updated_at: 2026-11-30
 > Recent changes to the Polymarket Perps API and platform
 
 Notable changes to the Polymarket Perps API.
+
+**Dec 1, 2026**
+
+New mark price calculation, definite expired creates, and account restriction errors
+
+No endpoints or required request fields are removed. Review anything that
+assumes a fixed mark/index band or recomputes the mark locally, and handle the
+new account restriction errors and `account_restricted` order status before
+they are enabled.
+
+**Changed**
+
+* **Mark price calculation.** The mark now combines impact prices from the book,
+  recent trades, and a smoothed book-versus-index basis. The allowed band around
+  the index widens when two-sided depth stays on the book and narrows when it
+  thins. The existing mark fields carry the result, so PnL, margin, and
+  liquidation levels can move differently than before. The new calculation is on
+  by default.
+* **`OPENAI-USD` index.** The index moves from Binance's perpetual mark price to
+  Binance's index price. USDT prices are still converted to USDC with a depeg
+  guard. Expect a small level shift in the `OPENAI-USD` index at the upgrade.
+* **Expired creates.** When a create request provably missed its `exp` deadline
+  without being accepted, it now returns HTTP `400` `command expired` about one
+  second after `exp`, instead of an indeterminate `500`. No order exists for that
+  request. Other create timeouts can still be indeterminate; reconcile those
+  before retrying.
+* **History end timestamp.** A row whose timestamp equals `end_timestamp` is now
+  included even if it happened partway through that millisecond. When paging
+  backward by timestamp, reuse the oldest timestamp and de-duplicate by ID;
+  subtracting a millisecond can skip rows. Cursors, where offered, are
+  unchanged.
+* **Funding during post-only periods.** While a market is post-only, its book no
+  longer adds funding-premium samples; sampling resumes when post-only ends.
+  Funding is not forced to zero: earlier samples and the interest component
+  still count.
+* **Thin-book recovery on internally priced markets.** On markets priced from
+  the Polymarket order book, which new listings may be, a thin-book hold no
+  longer times out while the market is post-only. Accounts with no position in
+  that market can place post-only GTC or GTD quotes to rebuild depth during the
+  hold. Ordinary margin checks apply.
+
+**Added**
+
+* **`pool_share` competition award kind.** Appears only when such a competition
+  is published. For these competitions, use each entry's `prize`; the prize
+  table is empty and there is no score or prize-zone threshold. Accept the new
+  value in enum decoders.
+* **Account restriction errors.** `account_reduce_only` refuses orders that
+  open exposure, and `account_blocked` refuses all new orders. Orders canceled
+  by a restriction show the status `account_restricted`. Cancels, withdrawals,
+  and transfers keep working. These ship switched off, but handle the codes and
+  status now.
+* **Per-wallet taker cap error.** Crossing orders over a wallet's taker cap
+  return `taker_cap_exceeded`. Post-only, reduce-only, and TP/SL exits are
+  exempt. The cap ships switched off.
+
+**Clarified**
+
+* New error identifiers are documented on [Errors](https://docs.polymarket.com/perps/errors.md).
+
+**Rollout**
+
+Maintenance starts Tuesday, December 1 at 6:00 AM ET (11:00 UTC) and is expected
+to take about 30–40 minutes. The exchange is cancel-only during the upgrade:
+cancels keep working, new orders are rejected, and resting orders stay on the
+book. API and WebSocket servers restart during the window, so connections drop.
+Reconnect with backoff, resubscribe, and re-read your open orders and positions
+before quoting again.
 
 **Nov 25, 2026**
 

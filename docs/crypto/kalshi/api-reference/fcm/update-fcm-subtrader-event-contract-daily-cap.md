@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/fcm/update-fcm-subtrader-event-contract-daily-cap'
-updated_at: 2026-11-30
+updated_at: 2026-12-01
 ---
 
 # Update FCM Subtrader Event Contract Daily Cap

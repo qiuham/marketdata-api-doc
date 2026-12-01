@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#overview-rest-authentication
 anchor_id: overview-rest-authentication
 api_type: REST
-updated_at: 2026-11-30 19:01:57.705253
+updated_at: 2026-12-01 19:09:22.609600
 ---
 
 # REST Authentication

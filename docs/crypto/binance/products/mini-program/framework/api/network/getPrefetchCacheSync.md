@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/network/getPrefetchCacheSync
 api_type: Guide
-updated_at: 2026-11-30 18:46:38.223960
+updated_at: 2026-12-01 18:53:18.596893
 ---
 
 # bn.getPrefetchCacheSync

@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/openapi.yaml'
-updated_at: 2026-11-30
+updated_at: 2026-12-01
 ---
 
 # openapi.yaml
@@ -1773,7 +1773,7 @@ paths:
       operationId: IntraExchangeInstanceTransfer
       summary: Intra Account Transfer
       description: |
-        Transfers funds within the same account.
+        Transfers your funds between exchange shards, or between your Predictions and Perps accounts. Transfers between the Predictions and Perps accounts are not available to FCM members or self-clearing members.
 
         Subaccount-restricted API keys can only transfer between `event_contract` exchange indices, with `source_subaccount` and `destination_subaccount` both set to the key's subaccount.
 
@@ -3103,7 +3103,7 @@ paths:
         '404':
           $ref: '#/components/responses/NotFoundError'
         '409':
-          $ref: '#/components/responses/ConflictError'
+          $ref: '#/components/responses/CreateQuoteConflict'
         '500':
           $ref: '#/components/responses/InternalServerError'
 
@@ -3311,6 +3311,8 @@ paths:
           $ref: '#/components/responses/BadRequestError'
         '401':
           $ref: '#/components/responses/UnauthorizedError'
+        '409':
+          $ref: '#/components/responses/CreateQuoteConflict'
         '500':
           $ref: '#/components/responses/InternalServerError'
 
@@ -5940,6 +5942,18 @@ components:
             $ref: '#/components/schemas/ErrorResponse'
     ForbiddenError:
       description: Forbidden - insufficient permissions
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    CreateQuoteConflict:
+      description: The quote conflicts with the RFQ state or quoting is restricted for the maker.
+      headers:
+        X-Retry-After:
+          description: For a temporary quote_timed_out restriction, the remaining delay before retrying, rounded up to whole seconds.
+          schema:
+            type: integer
+            minimum: 0
       content:
         application/json:
           schema:
@@ -9884,6 +9898,17 @@ components:
             $ref: '#/components/schemas/MveSelectedLeg'
           description: Selected legs for the MVE collection
           x-go-type-skip-optional-pointer: true
+        allowed_leg_misses:
+          type: integer
+          minimum: 0
+          description: >-
+            For an RFQ on a combo (`mve_collection_ticker` is set), the number of selected legs that may lose
+            while the combo still pays Yes. `0` is a standard combo, in which every selected leg must win. With
+            `1`, a combo of N legs pays Yes when at least N-1 legs win. The value is a property of the
+            collection and never changes. Present on every combo RFQ and omitted otherwise, except for a combo
+            whose collection no longer exists: its rule is unknown, the field is omitted, and quotes on it are
+            refused. Price a combo from this value, not from the collection ticker's name, and do not treat a
+            combo without it as standard.
         rest_remainder:
           type: boolean
           description: Whether to rest the remainder of the RFQ after execution
@@ -10178,6 +10203,14 @@ components:
         subaccount:
           type: integer
           description: Optional subaccount number to place the quote under (0 for primary, 1-63 for subaccounts)
+        allowed_leg_misses:
+          type: integer
+          minimum: 0
+          description: >-
+            The `allowed_leg_misses` of the RFQ, as you priced it. Required when that value is above `0`: a quote on a
+            combo that allows leg misses is rejected with `allowed_leg_misses_required` unless it states the
+            same value, and with `allowed_leg_misses_mismatch` if it states another. Optional otherwise; `0`
+            and omitting it mean the same.
 
     CreateQuoteResponse:
       type: object
@@ -10505,6 +10538,14 @@ components:
         subaccount:
           type: integer
           description: Optional subaccount number to place the batch quote under (0 for primary, 1-63 for subaccounts)
+        allowed_leg_misses:
+          type: integer
+          minimum: 0
+          description: >-
+            The `allowed_leg_misses` of the batch's child RFQs, as you priced it. Required when that value is above `0`: a quote on a
+            combo that allows leg misses is rejected with `allowed_leg_misses_required` unless it states the
+            same value, and with `allowed_leg_misses_mismatch` if it states another. Optional otherwise; `0`
+            and omitting it mean the same.
 
     CreateRFQBatchQuoteResponse:
       type: object
@@ -13162,6 +13203,15 @@ components:
           items:
             $ref: '#/components/schemas/MveSelectedLeg'
           x-go-type-skip-optional-pointer: true
+        allowed_leg_misses:
+          type: integer
+          minimum: 0
+          description: >-
+            For a combo market (`mve_collection_ticker` is set), the number of selected legs that may lose
+            while the market still resolves Yes. `0` is a standard combo, in which every selected leg must win.
+            The value is a property of the collection and never changes. Present on every combo market and
+            omitted otherwise, except for a combo whose collection no longer exists: its rule is unknown and
+            the field is omitted. Do not treat a combo without it as standard.
         primary_participant_key:
           type: string
           nullable: true

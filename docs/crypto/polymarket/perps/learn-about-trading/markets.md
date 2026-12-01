@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/perps/learn-about-trading/markets'
-updated_at: 2026-11-30
+updated_at: 2026-12-01
 ---
 
 # Markets
@@ -43,8 +43,9 @@ Each instrument also includes details that shape how it trades:
 
 ## Price Feeds
 
-Each market tracks an underlying market through external price feeds. Those
-feeds drive the [Index Price](https://docs.polymarket.com/perps/learn-about-trading/index-price.md), and the Index Price helps anchor the [Mark Price](https://docs.polymarket.com/perps/learn-about-trading/mark-price.md).
+Markets use external price feeds or [Internal Pricing](https://docs.polymarket.com/perps/learn-about-trading/internal-pricing.md)
+to determine the [Index Price](https://docs.polymarket.com/perps/learn-about-trading/index-price.md), which helps
+anchor the [Mark Price](https://docs.polymarket.com/perps/learn-about-trading/mark-price.md).
 
 ## Asset Specifications
 

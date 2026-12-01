@@ -10,12 +10,14 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/account-data/get-trades-history'
-updated_at: 2026-11-30
+updated_at: 2026-12-01
 ---
 
 # Get Trades History
 
 > Retrieve information about trades/fills. By default, the most recent trades are returned.
+
+`count` in the response is not the total number of matching trades. To read all results, use cursor pagination: set `with_cursor` and pass each `cursor.next` as `cursor` until the response has no `cursor.next`. If you still use offset pagination (`ofs`, deprecated), stop at the first page with fewer trades than `limit`.
 * Unless otherwise stated, costs, fees, prices, and volumes are specified with the precision for the asset pair (`pair_decimals` and `lot_decimals`), not the individual assets' precision (`decimals`).
 
 **API Key Permissions Required:** `Orders and trades - Query closed orders & trades`
@@ -156,6 +158,13 @@ paths:
         Retrieve information about trades/fills. By default, the most recent
         trades are returned.
 
+
+        `count` in the response is not the total number of matching trades. To
+        read all results, use cursor pagination: set `with_cursor` and pass each
+        `cursor.next` as `cursor` until the response has no `cursor.next`. If
+        you still use offset pagination (`ofs`, deprecated), stop at the first
+        page with fewer trades than `limit`.
+
         * Unless otherwise stated, costs, fees, prices, and volumes are
         specified with the precision for the asset pair (`pair_decimals` and
         `lot_decimals`), not the individual assets' precision (`decimals`).
@@ -259,17 +268,19 @@ components:
               ofs:
                 description: >-
                   Result offset for pagination. Deprecated, use `with_cursor`
-                  and `cursor` instead. Must be absent or `0` when `with_cursor`
-                  is `true`.
+                  and `cursor` instead. Offset pagination will be removed in a
+                  future release, with separate notice. Must be absent or `0`
+                  when `with_cursor` is `true`.
                 type: integer
                 deprecated: true
               without_count:
                 description: >-
-                  If true, does not retrieve count of trades. Request can be
-                  noticeably faster for users with many trades as this avoids an
-                  extra database query.
+                  Deprecated. No longer makes the request faster. If `true`,
+                  `count` is returned as `0`, as it is when `with_cursor` is
+                  `true`.
                 type: boolean
                 default: false
+                deprecated: true
               consolidate_taker:
                 description: >-
                   Whether or not to consolidate trades by individual taker
@@ -278,12 +289,14 @@ components:
                 default: true
               ledgers:
                 description: >
-                  Whether or not to include related ledger ids for given trade
+                  Whether or not to include related ledger ids for given trade.
+                  Deprecated, do not rely on this parameter.
 
                   <br><sub><sup>Note that setting this to true will slow request
                   performance</sub></sup>
                 type: boolean
                 default: false
+                deprecated: true
               rebase_multiplier:
                 $ref: '#/components/schemas/rebase_multiplier'
               aclass:
@@ -356,9 +369,27 @@ components:
       type: object
       properties:
         count:
-          description: >-
-            Amount of available trades matching criteria. `0` is returned when
-            `without_count` or `with_cursor` is `true`.
+          description: >
+            `count` is not the total number of matching trades. Do not use it to
+            plan requests ahead, for example to work out the number of pages,
+            fetch pages in parallel, show progress or display a total.
+
+
+            * On a page with fewer trades than `limit` (default `50`), `count`
+            is `ofs` plus the number of trades returned. This is the exact
+            total, unless `ofs` was already past the last trade.
+
+            * On a full page, `count` is `150000`. Once `ofs` plus the trades
+            returned reaches `150000`, it is one more than that sum.
+
+            * `count` is `0` when `without_count` or `with_cursor` is `true`.
+
+
+            To read all matching trades, use cursor pagination with
+            `with_cursor` and `cursor.next`. With offset pagination (`ofs`,
+            deprecated), stop at the first page with fewer trades than `limit`.
+            Requesting one page at a time until `ofs` reaches `count` also still
+            works.
           type: integer
         trades:
           description: Trade info

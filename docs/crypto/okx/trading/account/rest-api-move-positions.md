@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-move-positions
 anchor_id: trading-account-rest-api-move-positions
 api_type: REST
-updated_at: 2026-11-30 19:01:59.261054
+updated_at: 2026-12-01 19:09:23.968179
 ---
 
 # Move positions

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/connect-prime/introduction
 api_type: Guide
-updated_at: 2026-11-30 18:35:20.029886
+updated_at: 2026-12-01 18:42:02.321175
 ---
 
 # Institutional Embedded Buy/Sell Solution

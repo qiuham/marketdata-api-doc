@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-signal-bot-trading-post-place-sub-order
 anchor_id: order-book-trading-signal-bot-trading-post-place-sub-order
 api_type: API
-updated_at: 2026-11-30 19:02:02.175361
+updated_at: 2026-12-01 19:09:26.785012
 ---
 
 # POST / Place sub order

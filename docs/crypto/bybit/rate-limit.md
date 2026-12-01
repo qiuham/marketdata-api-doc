@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/rate-limit
 api_type: REST
-updated_at: 2026-11-30 18:53:18.312072
+updated_at: 2026-12-01 19:00:32.350845
 ---
 
 # Rate Limit Rules
@@ -246,19 +246,6 @@ GET| [Get Fixed-Rate Borrow Contract Info](/docs/v5/spot-margin-uta/fixedborrow-
 GET| [Get Liability Info](/docs/v5/spot-margin-uta/liability)| 5 req/s| N  
 GET| [Query Fixed-Rate Borrow Penalty Interest](/docs/v5/spot-margin-uta/fixedborrow-interest-accrued)| 5 req/s| N  
 POST| [Cancel Fixed-Rate Borrow Order](/docs/v5/spot-margin-uta/fixedborrow-order-cancel)| 1 req/s| N  
-  
-#### Spread Trading
-
-Method| Path| Limit| Upgradable  
----|---|---|---  
-POST| [Create Order](/docs/v5/spread/trade/create-order)| 20 req/s| N  
-POST| [Amend Order](/docs/v5/spread/trade/amend-order)| 20 req/s| N  
-POST| [Cancel Order](/docs/v5/spread/trade/cancel-order)| 20 req/s| N  
-POST| [Cancel All Orders](/docs/v5/spread/trade/cancel-all)| 5 req/s| N  
-GET| [Get Open Orders](/docs/v5/spread/trade/open-order)| 50 req/s| N  
-GET| [Get Order History](/docs/v5/spread/trade/order-history)| 50 req/s| N  
-GET| [Get Trade History](/docs/v5/spread/trade/trade-history)| 50 req/s| N  
-GET| [Get Max Qty](/docs/v5/spread/trade/max-qty)| 50 req/s| N  
   
 #### RFQ
 
@@ -549,19 +536,6 @@ GET| [查詢固定利率借款合約信息](/docs/zh-TW/v5/spot-margin-uta/fixed
 GET| [查詢負債信息](/docs/zh-TW/v5/spot-margin-uta/liability)| 5 req/s| N  
 GET| [查詢固定利率借款罰息](/docs/zh-TW/v5/spot-margin-uta/fixedborrow-interest-accrued)| 5 req/s| N  
 POST| [取消固定利率借款訂單](/docs/zh-TW/v5/spot-margin-uta/fixedborrow-order-cancel)| 1 req/s| N  
-  
-#### 價差交易
-
-請求方式| 路徑| 頻率| 是否可提頻  
----|---|---|---  
-POST| [創建價差委托單](/docs/zh-TW/v5/spread/trade/create-order)| 20 req/s| N  
-POST| [修改價差委託單](/docs/zh-TW/v5/spread/trade/amend-order)| 20 req/s| N  
-POST| [撤銷價差委託單](/docs/zh-TW/v5/spread/trade/cancel-order)| 20 req/s| N  
-POST| [價差-全部撤單](/docs/zh-TW/v5/spread/trade/cancel-all)| 5 req/s| N  
-GET| [查詢價差活動單](/docs/zh-TW/v5/spread/trade/open-order)| 50 req/s| N  
-GET| [查詢價差訂單歷史](/docs/zh-TW/v5/spread/trade/order-history)| 50 req/s| N  
-GET| [查詢價差成交歷史](/docs/zh-TW/v5/spread/trade/trade-history)| 50 req/s| N  
-GET| [查詢最大下單數量](/docs/zh-TW/v5/spread/trade/max-qty)| 50 req/s| N  
   
 #### RFQ
 

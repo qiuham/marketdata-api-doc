@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-trade-post-close-positions
 anchor_id: order-book-trading-trade-post-close-positions
 api_type: API
-updated_at: 2026-11-30 19:02:00.772516
+updated_at: 2026-12-01 19:09:25.435717
 ---
 
 # POST / Close positions

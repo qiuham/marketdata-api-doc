@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-get-maximum-order-quantity
 anchor_id: trading-account-rest-api-get-maximum-order-quantity
 api_type: REST
-updated_at: 2026-11-30 19:01:58.944582
+updated_at: 2026-12-01 19:09:23.660865
 ---
 
 # Get maximum order quantity

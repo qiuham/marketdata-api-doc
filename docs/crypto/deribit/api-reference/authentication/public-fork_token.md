@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/authentication/public-fork_token
 api_type: JSON-RPC
-updated_at: 2026-11-30 19:03:26.493059
+updated_at: 2026-12-01 19:10:46.293366
 ---
 
 # public/fork_token

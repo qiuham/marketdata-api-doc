@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/vip-and-institutional-vip-service/api/rest-api
 api_type: REST
-updated_at: 2026-11-30 18:50:24.497988
+updated_at: 2026-12-01 18:57:04.129899
 ---
 
 # VIP Service REST API
@@ -29,6 +29,7 @@ Query VIP account configuration, fee tiers, rate limits, and commission settings
 - `GET /sapi/v1/vip/vip-portal/futures/ip-whitelists` — Query Futures IP Whitelists
 - `POST /sapi/v1/vip/vip-portal/futures/ip-whitelists` — Add Futures IP Whitelists
 - `DELETE /sapi/v1/vip/vip-portal/futures/ip-whitelists` — Remove Futures IP Whitelists
+- `GET /sapi/v1/compliance/notice/detail` — Query Compliance Notice Detail
 - `GET /sapi/v1/vip/vip-portal/futures/rate-limits/ips` — Query Futures IP Rate Limits
 - `GET /sapi/v1/vip/vip-portal/futures/rate-limits/ips/pages` — Query Futures IP Rate Limits With Pagination
 - `GET /sapi/v1/vip/vip-portal/futures/rate-limits/orders` — Query Futures USER ORDER Rate Limits
@@ -133,6 +134,102 @@ Operation ID: `removeFuturesIpWhitelists`
 | status | string |  | 例: `OK` |
 | type | string |  | 例: `GENERAL` |
 | code | string |  | 例: `000000000` |
+
+## Query Compliance Notice Detail（查询合规通知详情）
+
+`GET /sapi/v1/compliance/notice/detail`
+
+Query Compliance Notice Detail
+
+- Query the notice text of one type that the calling user currently has
+- If the user has several notices of the same type, the most restrictive one is returned
+- The user is identified by the API key / signature; there is no `userId` parameter
+- `type` is case-insensitive
+
+**Notice types**
+
+| type | Meaning | Possible notices |
+| --- | --- | --- |
+| offboard | Account offboarding | `200004745` offboarded, `200004744` offboarding pending withdraw |
+| rfi | Request for information | `200004746` RFI in progress |
+| wom | Withdraw Only Mode | `200004747` WOM |
+
+When a type has more than one possible notice, the more restrictive one is returned, in this order: `200004745` > `200004744` > `200004746` > `200004747`. For the same notice code, the case with the latest creation time wins.
+
+**Notice codes**
+
+| errorCode | type | Description |
+| --- | --- | --- |
+| 200004745 | offboard | Access to services has been removed (offboarded) |
+| 200004744 | offboard | Offboarding in progress; close positions and withdraw funds before the deadline |
+| 200004746 | rfi | A pending RFI; respond before the deadline |
+| 200004747 | wom | Deposit and trade functions are temporarily suspended (Withdraw Only Mode) |
+
+`errorMsg` for `200004744` and `200004746` contains the deadline in the format `dd-MMM-yy, HH:mm:ss (UTC)` (e.g. `17-Nov-26, 10:30:00 (UTC)`). If the notice has no deadline, the `by <deadline>` part is omitted.
+
+**Errors**
+
+| HTTP | code | Description |
+| --- | --- | --- |
+| 400 | -1102 | `type` is missing or not one of `offboard`, `rfi`, `wom` |
+
+查询合规通知详情
+
+- 查询当前调用用户所拥有的指定类型的通知文本
+- 如果用户存在多条同类型通知，则返回限制最严格的一条
+- 用户通过 API Key / 签名识别，没有 `userId` 参数
+- `type` 不区分大小写
+
+**通知类型**
+
+| type | 含义 | 可能的通知 |
+| --- | --- | --- |
+| offboard | 账户清退 | `200004745` 已清退，`200004744` 清退中（待提现） |
+| rfi | 信息征询（RFI） | `200004746` RFI 进行中 |
+| wom | 仅提现模式（WOM） | `200004747` WOM |
+
+当某一类型存在多种可能的通知时，返回限制更严格的一条，优先级为：`200004745` > `200004744` > `200004746` > `200004747`。同一通知码下，取创建时间最新的一条。
+
+**通知码**
+
+| errorCode | type | 描述 |
+| --- | --- | --- |
+| 200004745 | offboard | 已被移除服务访问权限（已清退） |
+| 200004744 | offboard | 清退进行中；请在截止时间前平仓并提取资金 |
+| 200004746 | rfi | 存在待处理的 RFI；请在截止时间前回复 |
+| 200004747 | wom | 充值和交易功能已被暂时停用（仅提现模式） |
+
+`200004744` 和 `200004746` 的 `errorMsg` 中包含截止时间，格式为 `dd-MMM-yy, HH:mm:ss (UTC)`（例如 `17-Nov-26, 10:30:00 (UTC)`）。如果该通知没有截止时间，则省略 `by <deadline>` 部分。
+
+**错误**
+
+| HTTP | code | 描述 |
+| --- | --- | --- |
+| 400 | -1102 | `type` 缺失，或不是 `offboard`、`rfi`、`wom` 之一 |
+
+Operation ID: `queryComplianceNoticeDetail`
+
+### 参数
+
+| 名称 | 位置 | 类型 | 必填 | 说明 |
+|---|---|---|---|---|
+| type | query | string | 是 | Notice type, case-insensitive<br>通知类型，不区分大小写<br>枚举: `offboard`, `rfi`, `wom`<br>例: `offboard` |
+| recvWindow | query | integer (int64) |  | 例: `5000` |
+| timestamp | query | integer (int64) | 是 | Unix timestamp in milliseconds used to sign the request. The value must reflect the current client time and<br>is validated by the server for signed endpoints.<br>用于请求签名的 Unix 时间戳，单位为毫秒. 该值必须反映客户端当前时间，并会在签名接口中由服务器进行校验.<br>例: `1770736694138` |
+
+### 响应 200：Compliance Notice Detail / 合规通知详情
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| errorCode | integer (int32) |  | Notice code. `null` if the user has no notice of this type<br>通知码。如果用户没有该类型的通知，则为 `null`<br>例: `200004744` |
+| errorMsg | string |  | Notice text. `null` if the user has no notice of this type<br>通知文本。如果用户没有该类型的通知，则为 `null`<br>例: `As per our Terms of Use, please be advised that we have removed your access to our services. Please close or redeem all existing open positions and withdraw all funds. Any remaining open positions thereafter will be closed progressively before your account is closed by 17-Nov-26, 10:30:00 (UTC). Please refer to the email sent to your registered email address or Binance account for details.` |
+
+```json
+{
+  "errorCode": 200004744,
+  "errorMsg": "As per our Terms of Use, please be advised that we have removed your access to our services. Please close or redeem all existing open positions and withdraw all funds. Any remaining open positions thereafter will be closed progressively before your account is closed by 17-Nov-26, 10:30:00 (UTC). Please refer to the email sent to your registered email address or Binance account for details."
+}
+```
 
 ## Query Futures IP Rate Limits（查询期货IP速率限制）
 

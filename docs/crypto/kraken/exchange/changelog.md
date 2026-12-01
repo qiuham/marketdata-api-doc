@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/changelog'
-updated_at: 2026-11-30
+updated_at: 2026-12-01
 ---
 
 # Release notes
@@ -19,9 +19,31 @@ updated_at: 2026-11-30
 
 ## 2026
 
+### 30 November 2026 — Spot REST v1
+
+* Added optional unified account margin fields to [`TradeBalance`](https://docs.kraken.com/api-reference/account-data/get-trade-balance): `cl` (credit line and FlexLine borrowing), `upl` (combined spot margin and cross-margin derivatives unrealized P\&L, excluding isolated derivatives), `lmr` (total liquidation margin requirement), `lml` (`(equity / lmr) * 100`, omitted when `lmr` is zero) and `lmr_by_product` (`spot_margin`, `credit_line`, `flexline` and `derivatives`)
+* `n`, `c` and `v` remain spot margin only. Because `upl` already includes `n`, do not add `n` and `upl` when reconstructing equity (`e = tb - cl + upl`). `ml` and `lml` are computed from USD values so they do not change with the requested `asset`. Non-unified account responses are unchanged
+
 ### 30 November 2026 — Derivatives
 
 * Announced [Maker Protection](https://docs.kraken.com/exchange/guides/futures/maker-protection.md) Phase 4: 23 further markets added on 3 December 2026 at 08:00 UTC. See the guide for the full list, and read `makerProtectionMillis` on `/instruments` for the live set
+
+### 1 December 2026 — Spot REST v1
+
+* Added `strategy_id` and `strategy_type` to order info in `OpenOrders`, `ClosedOrders` and `QueryOrders`. They are present on orders placed by a strategy, such as a TWAP created with `AddStrategy`
+* Documented the `aclass` filter on `OpenOrders` and the `assetVersion` parameter on `Balance`. `assetVersion=1` keys balances by display names (`BTC`, `USD`)
+* **DEPRECATED** the `ledgers` parameter on `TradesHistory`
+* Corrected the `OrderAmends` `timestamp` field: it is a Unix timestamp in milliseconds
+
+### 27 November 2026 — Spot REST v1
+
+* `ClosedOrders`, `TradesHistory` and `Ledgers` no longer compute a total of matching results for `count`. The change is live in production
+* On a short page (fewer results than the page size), `count` is the exact total: `ofs` plus the results returned. On a full page, `count` is `250000` for `ClosedOrders` and `Ledgers` and `150000` for `TradesHistory`. Once `ofs` plus the results returned reaches that figure, `count` is one more than that sum. These are the values a timed-out count already returned
+* `count` is `0` on `ClosedOrders` and `TradesHistory`, and `null` on `Ledgers`, when `without_count` or `with_cursor` is `true`
+* Requesting one page at a time until `ofs` reaches `count` still works. Do not use `count` from the first response to plan ahead, for example to work out the number of pages, fetch pages in parallel, show progress or display a total
+* Use cursor pagination (`with_cursor=true`) to page through results. All three endpoints support it. If you still use offset pagination, stop at the first short or empty page
+* **DEPRECATED** `without_count` on `ClosedOrders`, `TradesHistory` and `Ledgers`. It no longer makes requests faster
+* Offset pagination (`ofs`) stays deprecated and will be removed in a future release, with separate notice
 
 ### 26 November 2026 — Spot REST v1
 

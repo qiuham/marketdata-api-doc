@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/storage/getStorageInfoSync
 api_type: Guide
-updated_at: 2026-11-30 18:45:33.320259
+updated_at: 2026-12-01 18:52:18.895043
 ---
 
 # bn.getStorageInfoSync

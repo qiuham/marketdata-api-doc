@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/websocket/public/kline
 api_type: WebSocket
-updated_at: 2026-11-30 18:54:33.751679
+updated_at: 2026-12-01 19:01:14.131973
 ---
 
 # Kline

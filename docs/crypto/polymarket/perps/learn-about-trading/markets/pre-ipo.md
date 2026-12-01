@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/perps/learn-about-trading/markets/pre-ipo'
-updated_at: 2026-11-30
+updated_at: 2026-12-01
 ---
 
 # Pre-IPO Perps: Asset Specifications
@@ -34,7 +34,7 @@ Each market moves through three stages:
 
 | Stage | How it is priced | Price source |
 | - | - | - |
-| **Launch to rebase** | On company valuation, where \$1 of price equals \$1B of fully diluted valuation. | A third-party pre-IPO valuation oracle. |
+| **Launch to rebase** | On company valuation, where \$1 of price equals \$1B of fully diluted valuation. | A third-party pre-IPO valuation oracle or [internal pricing](https://docs.polymarket.com/perps/learn-about-trading/internal-pricing.md). |
 | **Rebase to IPO** | Per share, where one contract references one share. | Pyth’s per-share feed for the company. |
 | **After the IPO** | On the listed share price. | The same Pyth feed, with the exchange price as its leading input. |
 
@@ -47,10 +47,11 @@ The specifications below cover each market before and after its rebase.
 | Market | Status | Description | Quote Unit | Collateral | Trading Hours | Price / Size Precision | Oracle | Oracle Bounds | Funding | Margin Mode | Max Leverage | Maint. Margin | Listing Event | Listing Date | Rebase | No-IPO Resolution Date |
 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
 | **OPENAI** (`OPENAI-USD`) | Planned listing: Nov 28, 2026 | OPENAI references the pre-IPO valuation of OpenAI Group PBC. OpenAI develops AI models and ChatGPT. | USD valuation units (\$1 of price = \$1B of implied valuation) | pUSD | 24/7 | 0.1 price tick; 0.00001 size step; \$10 min notional | Binance `OPENAIUSDT` pre-IPO mark, 1-second source stream, converted USDT→USDC using Pyth USDT/USD ÷ USDC/USD. | Binance source limits: 0.01–3,500; Binance mark cap: ±1%/s. | Standard non-crypto (0.5 scale) against the Index; hourly, ±4%/hr cap | Cross & Isolated | 10x to \$500K; 5x to \$1M; 3x to \$3M; 2x to \$5M; 1x above \$5M | 5% | US exchange listing (likely Nasdaq or NYSE) | Expected in 2027 | To be announced following release of the final S-1 ahead of the IPO | — |
+| **DATABRICKS** (`DATABRICKS-USD`) | Planned listing: Dec 1, 2026 | DATABRICKS references the pre-IPO valuation of Databricks, Inc. Databricks is an American data and AI company founded in 2013 and headquartered in San Francisco, California | USD valuation units (\$1 of price = \$1B of implied valuation) | pUSD | 24/7 | 0.01 tick; 0.0001 size step; \$10 min notional | Internal EMA orderbook price. See [Internal Pricing](https://docs.polymarket.com/perps/learn-about-trading/internal-pricing.md). | Internal pricing, no external feed. The Mark stays within ±1% of the Index and moves at most 1% per 30 s. The Index moves at most 1% per 30 s. If either side of the book can't fill \$2.5k within a 2% impact spread, the Index holds its last value. | Standard non-crypto (0.5 scale) against the Index; hourly, ±4%/hr cap | Isolated Only | 3x | 16.67% | US exchange listing (likely Nasdaq or NYSE) | Expected in 2027 | Expected in 2027 | — |
 
 ## Pre-IPO Pricing
 
-Until its rebase, a market is priced as follows.
+For markets using an external pre-IPO oracle, pricing works as follows until the rebase. Markets without an external feed use [Internal Pricing](https://docs.polymarket.com/perps/learn-about-trading/internal-pricing.md).
 
 | Component | How It Works |
 | - | - |

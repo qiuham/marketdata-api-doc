@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data
 anchor_id: public-data
 api_type: API
-updated_at: 2026-11-30 19:02:04.672797
+updated_at: 2026-12-01 19:09:29.165170
 ---
 
 # Public Data
@@ -1901,7 +1901,7 @@ uly | Array | Underlying
   
 ### Get security fund
 
-Get security fund balance information
+Get security fund balance information. Returns records from the last 30 days.
 
 #### Rate Limit: 10 requests per 2 seconds
 
@@ -1914,7 +1914,7 @@ Get security fund balance information
 > Request Example
     
     
-    GET /api/v5/public/insurance-fund?instType=SWAP&uly=BTC-USD
+    GET /api/v5/public/insurance-fund?instType=SWAP&instFamily=BTC-USD
     
     
     
@@ -1928,7 +1928,7 @@ Get security fund balance information
     # Get security fund balance information
     result = publicDataAPI.get_insurance_fund(
         instType="SWAP",
-        uly="BTC-USD"
+        instFamily="BTC-USD"
     )
     print(result)
     
@@ -1945,9 +1945,8 @@ instType | String | Yes | Instrument type
 type | String | No | Type  
 `liquidation_balance_deposit`  
 `bankruptcy_loss`  
-~~`platform_revenue`~~(Deprecated, returns empty values. To be removed in a future update)   
-~~`adl`~~(Deprecated, returns empty values. To be removed in a future update)   
-The default is `all type`  
+`rebalance`  
+Returns all types if not specified  
 instFamily | String | Conditional | Instrument family  
 Required for `FUTURES`/`SWAP`/`OPTION`  
 ccy | String | Conditional | Currency, only applicable to `MARGIN`  
@@ -1964,12 +1963,9 @@ limit | String | No | Number of results per request. The maximum is `100`; The d
             {
                 "details": [
                     {
-                        "adlType": "",
                         "amt": "1343.1308",
                         "balance": "1369179138.7489",
                         "ccy": "ETH",
-                        "maxBal": "",
-                        "maxBalTs": "",
                         "ts": "1704883083000",
                         "type": "liquidation_balance_deposit"
                     }
@@ -1993,28 +1989,15 @@ Applicable to `FUTURES`/`SWAP`/`OPTION`
 instType | String | Instrument type  
 details | Array of objects | security fund data  
 > balance | String | The balance of security fund  
-> amt | String | The change in the balance of security fund   
-Applicable when type is `liquidation_balance_deposit` or `bankruptcy_loss`  
+> amt | String | The change in the balance of security fund  
+For `rebalance`, the net transfer amount of the day, with its sign  
 > ccy | String | The currency of security fund  
 > type | String | The type of security fund  
 `liquidation_balance_deposit`  
 `bankruptcy_loss`  
-~~`platform_revenue`~~(Deprecated, returns empty values)  
-~~`adl`~~(Deprecated, returns empty values)  
-> maxBal | String | ~~Maximum security fund balance in the past eight hours  
-Only applicable when type is `adl`~~(Deprecated, returns empty values)  
-> maxBalTs | String | ~~Timestamp when security fund balance reached maximum in the past eight hours, Unix timestamp format in milliseconds, e.g.`1597026383085`   
-Only applicable when type is `adl`~~(Deprecated, returns empty values)  
-> decRate | String | ~~Real-time security fund decline rate (compare balance and maxBal)  
-Only applicable when type is `adl`~~(Deprecated)  
-> adlType | String | ~~ADL related events  
-`rate_adl_start`: ADL begins due to high security fund decline rate   
-`bal_adl_start`: ADL begins due to security fund balance falling   
-`pos_adl_start`：ADL begins due to the volume of liquidation orders falls to a certain level (only applicable to premarket symbols)   
-`adl_end`: ADL ends   
-Only applicable when type is `adl`~~(Deprecated, returns empty values)  
+`rebalance`: fund transfers between the security fund and other platform accounts  
 > ts | String | The update timestamp of security fund. Unix timestamp format in milliseconds, e.g. `1597026383085`  
-The `regular_update` type has been removed. The `adl` and `platform_revenue` types are deprecated and currently return empty values; they will be removed in a future update. The `amt` field presents the difference in security fund balance when the `type` is `liquidation_balance_deposit` or `bankruptcy_loss`, which is generated once per day around 08:00 am (UTC). 
+Data is retained for the last 30 days. The `amt` of `liquidation_balance_deposit` and `bankruptcy_loss` records is generated once per day around 08:00 am (UTC). `rebalance` records are aggregated per day; days with a zero net amount are not returned. 
 
 ### Unit convert
 
@@ -7383,7 +7366,7 @@ uly | Array of strings | 标的指数 如：BTC-USDT
   
 ### 获取风险保证金余额 
 
-通过该接口获取系统风险保证金余额信息
+通过该接口获取系统风险保证金余额信息，返回最近30天的记录。
 
 #### 限速：10次/2s
 
@@ -7396,7 +7379,7 @@ uly | Array of strings | 标的指数 如：BTC-USDT
 > 请求示例
     
     
-    GET /api/v5/public/insurance-fund?instType=SWAP&uly=BTC-USD
+    GET /api/v5/public/insurance-fund?instType=SWAP&instFamily=BTC-USD
     
     
     
@@ -7410,7 +7393,7 @@ uly | Array of strings | 标的指数 如：BTC-USDT
     # 获取风险保证金余额
     result = publicDataAPI.get_insurance_fund(
         instType="SWAP",
-        uly="BTC-USD"
+        instFamily="BTC-USD"
     )
     print(result)
     
@@ -7427,8 +7410,7 @@ instType | String | 是 | 产品类型
 type | String | 否 | 风险保证金类型  
 `liquidation_balance_deposit`：强平注入   
 `bankruptcy_loss`：穿仓亏损   
-~~`platform_revenue`：平台收入注入~~（已弃用，返回空值。将在后续更新中删除）   
-~~`adl`：自动减仓历史数据~~（已弃用，返回空值。将在后续更新中删除）   
+`rebalance`：资金调整   
 默认返回全部类型  
 instFamily | String | 可选 | 交易品种  
 `交割`/`永续`/`期权`情况下，`instFamily`必传  
@@ -7446,12 +7428,9 @@ limit | String | 否 | 分页返回的结果集数量，最大为100，不填默
             {
                 "details": [
                     {
-                        "adlType": "",
                         "amt": "1343.1308",
                         "balance": "1369179138.7489",
                         "ccy": "ETH",
-                        "maxBal": "",
-                        "maxBalTs": "",
                         "ts": "1704883083000",
                         "type": "liquidation_balance_deposit"
                     }
@@ -7475,28 +7454,15 @@ instFamily | String | 交易品种
 instType | String | 产品类型  
 details | Array of objects | 风险保证金详情  
 > balance | String | 风险保证金总量  
-> amt | String | 风险保证金更新数量   
-在type为`liquidation_balance_deposit`或`bankruptcy_loss`时适用  
+> amt | String | 风险保证金更新数量  
+type为`rebalance`时，为当日划转净额，保留正负号  
 > ccy | String | 风险保证金总量对应的币种  
 > type | String | 风险保证金类型  
 `liquidation_balance_deposit`：强平注入  
 `bankruptcy_loss`：穿仓亏损  
-~~`platform_revenue`：平台收入注入~~（已弃用，返回空值）  
-~~`adl`：自动减仓历史数据~~（已弃用，返回空值）  
-> maxBal | String | ~~过去八小时内的风险保证金余额最大值  
-仅在type为`adl`时适用~~（已弃用，返回空值）  
-> maxBalTs | String | ~~过去八小时内风险保证金余额最大值对应的时间戳，Unix时间戳的毫秒数格式，如`1597026383085`   
-仅在type为`adl`时适用~~（已弃用，返回空值）  
-> decRate | String | ~~风险保证金实时下降率（balance与maxBal相比较）  
-仅在type为`adl`时适用~~（已弃用）  
-> adlType | String | ~~关于自动减仓的事件  
-`rate_adl_start`：由于风险保证金下降率过高造成的自动减仓开始   
-`bal_adl_start`：由于风险保证金余额下降过高造成的自动减仓开始   
-`pos_adl_start`：由于强平单的规模积累到一定程度的自动减仓开始（仅适用于盘前交易市场）  
-`adl_end`：自动减仓结束   
-仅在type为`adl`时适用~~（已弃用，返回空值）  
+`rebalance`：资金调整，风险保证金与平台其他账户之间的资金划转  
 > ts | String | 风险保证金更新时间，Unix时间戳的毫秒数格式，如 `1597026383085`  
-`regular_update` 类型已被删除。`adl` 和 `platform_revenue` 类型已弃用，当前返回空值；将在后续更新中删除。`amt` 字段用于展示 type 为 `liquidation_balance_deposit` 或 `bankruptcy_loss` 时的风险保证金余额差值，数据一天产生一次，每天下午4点左右（UTC 8）更新。 
+数据保留最近30天。type 为 `liquidation_balance_deposit` 或 `bankruptcy_loss` 时，`amt` 数据一天产生一次，每天下午4点左右（UTC+8）更新。`rebalance` 记录按日汇总，当日净额为0时不返回。 
 
 ### 张币转换 
 

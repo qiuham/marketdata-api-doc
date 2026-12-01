@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/account-data/query-orders-info'
-updated_at: 2026-11-30
+updated_at: 2026-12-01
 ---
 
 # Query Orders Info
@@ -449,6 +449,17 @@ components:
         reduce_only:
           description: Indicates a reduce-only order. Only present if `true`.
           type: boolean
+        strategy_id:
+          description: >-
+            ID of the strategy that placed the order, for child orders of a
+            strategy created with `AddStrategy`. Only present for strategy
+            orders.
+          type: string
+        strategy_type:
+          description: >-
+            Type of the strategy that placed the order, for example `twap`. Only
+            present for strategy orders.
+          type: string
         trigger:
           description: >
             Price signal used to trigger "stop-loss" "take-profit"
@@ -632,6 +643,17 @@ components:
         reduce_only:
           description: Indicates a reduce-only order. Only present if `true`.
           type: boolean
+        strategy_id:
+          description: >-
+            ID of the strategy that placed the order, for child orders of a
+            strategy created with `AddStrategy`. Only present for strategy
+            orders.
+          type: string
+        strategy_type:
+          description: >-
+            Type of the strategy that placed the order, for example `twap`. Only
+            present for strategy orders.
+          type: string
         trigger:
           description: >
             Price signal used to trigger "stop-loss" "take-profit"

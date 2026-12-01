@@ -10,12 +10,12 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/margin-rest/portfolio/intra-account-transfer'
-updated_at: 2026-11-30
+updated_at: 2026-12-01
 ---
 
 # Intra Account Transfer
 
-> Endpoint for transferring funds within the same account. Transfers out of the margin balance are refused with HTTP 403 and error code `permission_denied` (details: `margin withdrawals are temporarily disabled during settlement and funding`) from shortly before each scheduled settlement or funding run until that run has been processed, and while a cash corporate action is being processed. The details text is the same in each case. Retry with a backoff until the transfer is accepted.
+> Endpoint for transferring funds between your Predictions and Perps accounts. It is not available to FCM members or self-clearing members. Transfers out of the margin balance are refused with HTTP 403 and error code `permission_denied` (details: `margin withdrawals are temporarily disabled during settlement and funding`) from shortly before each scheduled settlement or funding run until that run has been processed, and while a cash corporate action is being processed. The details text is the same in each case. Retry with a backoff until the transfer is accepted.
 
 
 
@@ -65,9 +65,10 @@ paths:
         - portfolio
       summary: Intra Account Transfer
       description: >-
-        Endpoint for transferring funds within the same account. Transfers out
-        of the margin balance are refused with HTTP 403 and error code
-        `permission_denied` (details: `margin withdrawals are temporarily
+        Endpoint for transferring funds between your Predictions and Perps
+        accounts. It is not available to FCM members or self-clearing members.
+        Transfers out of the margin balance are refused with HTTP 403 and error
+        code `permission_denied` (details: `margin withdrawals are temporarily
         disabled during settlement and funding`) from shortly before each
         scheduled settlement or funding run until that run has been processed,
         and while a cash corporate action is being processed. The details text

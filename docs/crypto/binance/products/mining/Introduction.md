@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mining/Introduction
 api_type: Guide
-updated_at: 2026-11-30 18:33:01.669498
+updated_at: 2026-12-01 18:39:36.918757
 ---
 
 # Introduction

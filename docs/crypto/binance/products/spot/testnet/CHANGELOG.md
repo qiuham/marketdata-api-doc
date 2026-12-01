@@ -2,15 +2,25 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/testnet/CHANGELOG
 api_type: Changelog
-updated_at: 2026-11-30 18:38:24.259496
+updated_at: 2026-12-01 18:45:01.931815
 ---
 
 # CHANGELOG for Binance SPOT Testnet
 
-**Last Updated: 2026-11-24**
+**Last Updated: 2026-12-02**
 
 **Note:** All features here will only apply to the [SPOT Testnet](https://testnet.binance.vision/).
 This is not always synced with the live exchange.
+
+### 2026-12-02
+
+#### Data reset
+
+All data on the Spot Test Network will be deleted today according to the periodic reset procedure.
+See [General Info](/products/spot/testnet/general-info#all-my-data-has-disappeared-what-happened)
+for more details.
+
+---
 
 ### 2026-11-24
 
@@ -1980,10 +1990,20 @@ User Data Stream:
 
 # CHANGELOG for Binance SPOT Testnet
 
-**Last Updated: 2026-11-24**
+**Last Updated: 2026-12-02**
 
 **Note:** All features here will only apply to the [SPOT Testnet](https://testnet.binance.vision/).
 This is not always synced with the live exchange.
+
+### 2026-12-02
+
+#### Data reset
+
+All data on the Spot Test Network will be deleted today according to the periodic reset procedure.
+See [General Info](/products/spot/testnet/general-info#all-my-data-has-disappeared-what-happened)
+for more details.
+
+---
 
 ### 2026-11-24
 

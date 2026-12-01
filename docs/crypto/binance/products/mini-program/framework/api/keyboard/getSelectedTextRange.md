@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/keyboard/getSelectedTextRange
 api_type: Guide
-updated_at: 2026-11-30 18:47:27.819539
+updated_at: 2026-12-01 18:55:36.456146
 ---
 
 # bn.getSelectedTextRange

@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/account-data/query-trades-info'
-updated_at: 2026-11-30
+updated_at: 2026-12-01
 ---
 
 # Query Trades Info
@@ -176,9 +176,7 @@ paths:
                     additionalProperties:
                       $ref: '#/components/schemas/trade-2'
                   error:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/error'
+                    $ref: '#/components/schemas/error'
                 example:
                   error: []
                   result:

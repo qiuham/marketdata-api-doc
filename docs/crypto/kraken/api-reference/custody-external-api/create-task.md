@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/custody-external-api/create-task'
-updated_at: 2026-11-30
+updated_at: 2026-12-01
 ---
 
 # Create task
@@ -211,8 +211,12 @@ paths:
                             type: string
                             description: >-
                               Identifier of the withdrawal fee quote to charge
-                              the fee against. Optional; omit for a quote-less
-                              withdrawal.
+                              the fee against. Required for crypto withdrawals;
+                              a withdrawal without one is refused. Omit it for a
+                              withdrawal to a whitelisted bank destination,
+                              which has no quote; set `fee_amount` to `0` and
+                              `fee_asset` / `fee_asset_class` to the withdrawn
+                              asset.
                             example: QABCDEF234567A
                           comment:
                             type: string

@@ -10,12 +10,14 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/account-data/get-trade-balance'
-updated_at: 2026-11-30
+updated_at: 2026-12-01
 ---
 
 # Get Trade Balance
 
 > Retrieve a summary of collateral balances, margin position valuations, equity and margin level.
+
+For unified accounts, the response also includes `cl`, `upl`, `lmr`, `lml` and `lmr_by_product`. Monetary fields are valued in the requested `asset` (default `ZUSD`), while `ml` and `lml` are computed from USD values so they do not change with `asset`.
 
 **API Key Permissions Required:** `Orders and trades - Query open orders & trades`
 
@@ -156,6 +158,12 @@ paths:
         equity and margin level.
 
 
+        For unified accounts, the response also includes `cl`, `upl`, `lmr`,
+        `lml` and `lmr_by_product`. Monetary fields are valued in the requested
+        `asset` (default `ZUSD`), while `ml` and `lml` are computed from USD
+        values so they do not change with `asset`.
+
+
         **API Key Permissions Required:** `Orders and trades - Query open orders
         & trades`
       operationId: getTradeBalance
@@ -170,18 +178,48 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/balance-4'
-                example:
-                  error: []
-                  result:
-                    eb: '1101.3425'
-                    tb: '392.2264'
-                    m: '7.0354'
-                    'n': '-10.0232'
-                    c: '21.1063'
-                    v: '31.1297'
-                    e: '382.2032'
-                    mf: '375.1678'
-                    ml: '5432.57'
+              examples:
+                standardAccount:
+                  summary: Standard (non-unified) account
+                  value:
+                    error: []
+                    result:
+                      eb: '1101.3425'
+                      tb: '392.2264'
+                      m: '7.0354'
+                      uv: '0.0000'
+                      'n': '-10.0232'
+                      c: '21.1063'
+                      v: '31.1297'
+                      e: '382.2032'
+                      mf: '375.1678'
+                      mfo: '375.1678'
+                      ml: '5432.57'
+                unifiedAccount:
+                  summary: Unified account
+                  value:
+                    error: []
+                    result:
+                      eb: '13046.2541'
+                      tb: '13046.2541'
+                      m: '940.6739'
+                      uv: '0.0000'
+                      'n': '0.0000'
+                      c: '0.0000'
+                      v: '0.0000'
+                      e: '9963.0586'
+                      mf: '9022.3847'
+                      mfo: '9022.3847'
+                      ml: '1059.14'
+                      cl: '2962.6955'
+                      upl: '-120.5000'
+                      lmr: '396.2696'
+                      lml: '2514.21'
+                      lmr_by_product:
+                        spot_margin: '0.0000'
+                        credit_line: '296.2696'
+                        flexline: '0.0000'
+                        derivatives: '100.0000'
 components:
   parameters:
     account_id:
@@ -270,19 +308,22 @@ components:
           type: string
           example: '0.0000'
         'n':
-          description: Unrealized net profit/loss of open positions
+          description: Unrealized net profit/loss of open spot margin positions
           type: string
           example: '0.0000'
         c:
-          description: Cost basis of open positions
+          description: Cost basis of open spot margin positions
           type: string
           example: '0.0000'
         v:
-          description: Current floating valuation of open positions
+          description: Current floating valuation of open spot margin positions
           type: string
           example: '0.0000'
         e:
-          description: 'Equity: `trade balance + unrealized net profit/loss`'
+          description: >-
+            Equity: `trade balance + unrealized net profit/loss` (`trade balance
+            - credit liability + unified unrealized profit/loss` for unified
+            accounts)
           type: string
           example: '3224744.0162'
         mf:
@@ -299,15 +340,72 @@ components:
           example: '3224744.0162'
         ml:
           description: >-
-            Margin level: `(equity / initial margin) * 100`. Only present when
-            margin positions are open.
+            Margin level: `(equity / initial margin) * 100`. Present when margin
+            positions are open (for unified accounts, whenever initial margin is
+            positive across any product, computed from USD values)
           type: string
           nullable: true
-          example: '0.0000'
+          example: '5432.57'
         uv:
           description: 'Unexecuted value: Value of unfilled and partially filled orders'
           type: string
           example: '0.0000'
+        cl:
+          description: >-
+            Credit liability: outstanding credit line and FlexLine borrowing
+            (present only for unified accounts)
+          type: string
+          example: '2962.6955'
+        upl:
+          description: >-
+            Unified unrealized profit/loss: combined unrealized profit/loss
+            across spot margin (`n`) and cross-margin derivatives, excluding
+            isolated derivatives. Already includes `n`, so do not add `n` and
+            `upl` when calculating equity (present only for unified accounts)
+          type: string
+          example: '-120.5000'
+        lmr:
+          description: >-
+            Liquidation margin requirement: total liquidation margin requirement
+            across all products (present only for unified accounts)
+          type: string
+          example: '396.2696'
+        lml:
+          description: >-
+            Liquidation margin level: `(equity / liquidation margin) * 100`,
+            computed from USD values (present only for unified accounts when
+            `lmr` is positive)
+          type: string
+          example: '2514.21'
+        lmr_by_product:
+          description: >-
+            Breakdown of liquidation margin requirements by product (present
+            only for unified accounts)
+          type: object
+          required:
+            - spot_margin
+            - credit_line
+            - flexline
+            - derivatives
+          properties:
+            spot_margin:
+              description: >-
+                Liquidation margin requirement for open leveraged spot margin
+                positions
+              type: string
+              example: '0.0000'
+            credit_line:
+              description: Liquidation margin requirement for credit line facilities
+              type: string
+              example: '296.2696'
+            flexline:
+              description: Liquidation margin requirement for FlexLine loans
+              type: string
+              example: '0.0000'
+            derivatives:
+              description: Maintenance margin requirement for open derivatives positions
+              type: string
+              example: '100.0000'
     error:
       type: array
       items:

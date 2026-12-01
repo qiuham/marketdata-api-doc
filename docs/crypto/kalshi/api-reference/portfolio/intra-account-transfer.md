@@ -10,12 +10,12 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/portfolio/intra-account-transfer'
-updated_at: 2026-11-30
+updated_at: 2026-12-01
 ---
 
 # Intra Account Transfer
 
-> Transfers funds within the same account.
+> Transfers your funds between exchange shards, or between your Predictions and Perps accounts. Transfers between the Predictions and Perps accounts are not available to FCM members or self-clearing members.
 
 Subaccount-restricted API keys can only transfer between `event_contract` exchange indices, with `source_subaccount` and `destination_subaccount` both set to the key's subaccount.
 
@@ -88,7 +88,10 @@ paths:
         - portfolio
       summary: Intra Account Transfer
       description: >
-        Transfers funds within the same account.
+        Transfers your funds between exchange shards, or between your
+        Predictions and Perps accounts. Transfers between the Predictions and
+        Perps accounts are not available to FCM members or self-clearing
+        members.
 
 
         Subaccount-restricted API keys can only transfer between

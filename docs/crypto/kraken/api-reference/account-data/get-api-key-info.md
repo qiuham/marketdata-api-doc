@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/account-data/get-api-key-info'
-updated_at: 2026-11-30
+updated_at: 2026-12-01
 ---
 
 # Get API Key Info
@@ -197,9 +197,10 @@ paths:
                         type: string
                         description: Current nonce value for the API key
                       nonce_window:
-                        type: integer
-                        format: int64
-                        description: Custom nonce window value (0 if not configured)
+                        type: string
+                        description: >-
+                          Custom nonce window value, returned as a string ("0"
+                          if not configured)
                       permissions:
                         type: array
                         items:
@@ -280,6 +281,14 @@ paths:
                         description: >-
                           Unix timestamp of when the API key was last used (null
                           if never used)
+                      signing_alg:
+                        type: string
+                        description: >-
+                          Request signing scheme the API key is bound to. `v_1`
+                          is nonce-based signing, which uses the `API-Key` and
+                          `API-Sign` headers and a `nonce` in the request, as
+                          described in Spot REST Authentication. Spot API keys
+                          return `v_1`.
                   error:
                     $ref: '#/components/schemas/error'
                 example:
@@ -288,7 +297,7 @@ paths:
                     api_key_name: my-api-key
                     api_key: 4/SDrDBcOOPnm3nPlNfEMMJDeRcIVqPz+QhRxIodyZbI9po/aVRiHsgX
                     nonce: '1772627060997'
-                    nonce_window: 0
+                    nonce_window: '0'
                     permissions:
                       - query-funds
                       - withdraw-funds
@@ -302,6 +311,7 @@ paths:
                     modified_time: '1772543095'
                     ip_allowlist: []
                     last_used: '1772627061'
+                    signing_alg: v_1
 components:
   schemas:
     nonce:

@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/perps_asyncapi.yaml'
-updated_at: 2026-11-30
+updated_at: 2026-12-01
 ---
 
 # perps_asyncapi.yaml
@@ -24,6 +24,10 @@ info:
   version: 2.0.0
   description: |
     WebSocket API for receiving real-time market data notifications and updates on Kalshi perps markets.
+
+    JSON is the default. Offer `kalshi.margin.sbe.v1` to receive binary data for order books,
+    trades, tickers, fills, user orders and order-group updates. Commands and control responses
+    use JSON text. See [Binary Margin WebSocket data](/margin-ws/websockets/binary-data).
 
     Supported channels:
     - `orderbook_delta`
@@ -78,7 +82,8 @@ channels:
     title: WebSocket Connection
     description: |
       Main WebSocket connection endpoint.
-      Authentication is required during the WebSocket handshake.
+      Authentication is required during the WebSocket handshake. Clients requesting binary data
+      should verify the HTTP 101 response echoes `Sec-WebSocket-Protocol: kalshi.margin.sbe.v1`.
     bindings:
       ws:
         method: GET
@@ -110,7 +115,7 @@ channels:
     address: /
     title: Connection Keep-Alive
     description: |
-      Kalshi sends a Ping frame (`0x9`) with body `heartbeat` after 10 seconds without sending a data message (a JSON text frame) on the connection.
+      Kalshi sends a Ping frame (`0x9`) with body `heartbeat` after 10 seconds without sending a text or binary data message on the connection.
       Every data message Kalshi sends, and each heartbeat Ping, restarts that 10 seconds, so a connection that is receiving data can go a long time without a Ping.
       Clients should respond with Pong frames.
     messages:
@@ -280,6 +285,10 @@ channels:
       and trading is open exchange-wide only while both are true. A message can repeat the current
       value. Per-market halts and trading-hours closes are sent on `market_lifecycle_v2`, not on this
       channel; a market is open only while both channels show it open.
+
+      There is no snapshot: after subscribing, read `GET /trade-api/v2/margin/exchange/status` for
+      the current values, and do both again after every reconnect. A message received after
+      subscribing supersedes that response for the flag it carries.
     messages:
       exchangeStatus:
         $ref: '#/components/messages/exchangeStatus'
@@ -1500,12 +1509,11 @@ components:
               x-rust-serialize-with: ws::dto::serde_money::serialize_amount_fixed_point_count
             fee_cost:
               type: string
-              x-rust-type: common::types::Value
-              x-rust-serialize-with: ws::dto::serde_money::serialize_value_dollars
+              x-rust-type: crate::wire::CenticentDollars
             post_position:
               type: string
-              x-rust-type: common::types::Position
-              x-rust-serialize-with: ws::dto::serde_money::serialize_position_fixed_point_count
+              x-rust-type: i64
+              x-rust-serialize-with: ws::dto::serde_money::serialize_centicount_fixed_point_count
             subaccount:
               type: integer
             subaccount_type:

@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/margin-rest/fees/get-fee-tier-rates'
-updated_at: 2026-11-30
+updated_at: 2026-12-01
 ---
 
 # Get Fee Tier Rates

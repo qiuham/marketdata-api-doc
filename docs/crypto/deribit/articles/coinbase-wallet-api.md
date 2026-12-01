@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/coinbase-wallet-api
 api_type: Guide
-updated_at: 2026-11-30 19:03:22.217932
+updated_at: 2026-12-01 19:10:39.873407
 ---
 
 # Coinbase Wallet API

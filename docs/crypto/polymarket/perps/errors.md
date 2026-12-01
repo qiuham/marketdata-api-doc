@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/perps/errors'
-updated_at: 2026-11-30
+updated_at: 2026-12-01
 ---
 
 # Errors
@@ -149,6 +149,20 @@ reduce-only orders, TP/SL triggers, cancels, and withdrawals keep working.
 When self-exclusion starts, the account's opening orders are canceled with the
 order status `self_excluded`.
 
+## Account Restriction Errors
+
+These errors are returned only after the matching restriction or cap is turned
+on. Cancels, withdrawals, and transfers keep working.
+
+| Error | Condition |
+| - | - |
+| `account_reduce_only` | The account is restricted to reduce-only trading and the order would open exposure. |
+| `account_blocked` | The account is blocked from placing new orders. |
+| `taker_cap_exceeded` | A crossing order exceeds the wallet's taker cap. Post-only, reduce-only, and TP/SL exits are exempt. |
+
+Orders canceled by an account restriction show the order status
+`account_restricted`.
+
 ## Order Placement Errors
 
 | Error | Condition |
@@ -168,6 +182,11 @@ order status `self_excluded`.
 | `quantity exceeds allowed decimal places` | Too many decimal places in quantity |
 | `quantity exceeds allowed significant figures` | More than 5 significant figures in quantity |
 | `command expired` | `exp` is at or before the current server time |
+
+When a create request provably missed its `exp` deadline without being
+accepted, it returns `400` `command expired` about one second after `exp`. No
+order exists for that request. Other create timeouts can still be
+indeterminate; reconcile those before retrying.
 
 An `exp` more than 5 seconds ahead is not an error: the server clamps the
 command-processing deadline to 5 seconds from arrival. Earlier versions

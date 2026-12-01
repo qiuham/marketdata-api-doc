@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/SwiperItem
 api_type: Guide
-updated_at: 2026-11-30 18:44:00.731323
+updated_at: 2026-12-01 18:50:40.328170
 ---
 
 # SwiperSlide

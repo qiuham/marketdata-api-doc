@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/perpetuals/get-portfolio-balances
 api_type: Account
-updated_at: 2026-11-30 18:58:53.965526
+updated_at: 2026-12-01 19:05:07.243771
 ---
 
 # Get Portfolios Balances

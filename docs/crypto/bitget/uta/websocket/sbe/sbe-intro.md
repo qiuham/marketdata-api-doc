@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/websocket/sbe/sbe-intro
 api_type: SBE
-updated_at: 2026-11-30 19:05:00.565288
+updated_at: 2026-12-01 19:12:19.627174
 ---
 
 # SBE Introduction

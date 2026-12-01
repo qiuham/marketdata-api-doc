@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#financial-product-flexible-loan-post-maximum-loan-amount
 anchor_id: financial-product-flexible-loan-post-maximum-loan-amount
 api_type: API
-updated_at: 2026-11-30 19:02:07.359619
+updated_at: 2026-12-01 19:09:31.591530
 ---
 
 # POST / Maximum loan amount

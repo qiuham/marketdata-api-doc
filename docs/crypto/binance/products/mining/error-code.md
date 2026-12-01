@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mining/error-code
 api_type: Guide
-updated_at: 2026-11-30 18:32:58.875958
+updated_at: 2026-12-01 18:39:34.299595
 ---
 
 # Error Codes

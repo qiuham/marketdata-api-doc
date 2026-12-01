@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/market/delivery-price
 api_type: Market Data
-updated_at: 2026-11-30 18:52:40.636348
+updated_at: 2026-12-01 18:59:52.546664
 ---
 
 # Get Delivery Price

@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/convert/create-convert-quote
 api_type: Trading
-updated_at: 2026-11-30 18:58:52.077176
+updated_at: 2026-12-01 19:05:05.588494
 ---
 
 # Create Convert Quote
@@ -409,7 +409,35 @@ Create a convert quote with a specified source account, target account, and amou
             "six_digit_bin": "<string>",
             "last_four": "<string>",
             "eight_digit_bin": "<string>",
-            "card_sub_brand": "<string>",
+            "card_sub_brand": "<string>"Convert
+    
+    # Create Convert Quote
+    
+    Create a convert quote with a specified source account, target account, and amount. Convert is applicable for USDC-USD, PYUSD-USD, EURC-EUR conversion, and PYUSD-USDC conversion
+    
+    POST
+    
+    /
+    
+    api
+    
+    /
+    
+    v3
+    
+    /
+    
+    brokerage
+    
+    /
+    
+    convert
+    
+    /
+    
+    quote
+    
+    ,
             "card_brand": "<string>",
             "obfuscated_pan": "<string>",
             "bin_info": {
@@ -1321,95 +1349,7 @@ Create a convert quote with a specified source account, target account, and amou
           },
           "jpmorgan_kinexys": {
             "account_number": "<string>",
-            "bic": "<string>"
-          },
-          "sic": {
-            "legal_name": "<string>",
-            "iban": "<string>",
-            "swift": "<string>",
-            "customer_payment_address1": "<string>",
-            "customer_payment_address2": "<string>",
-            "customer_payment_address3": "<string>",
-            "bank_name": "<string>",
-            "bank_address1": "<string>",
-            "bank_address2": "<string>",
-            "bank_address3": "<string>",
-            "bank_country_code": "<string>"
-          },
-          "spei": {
-            "account_number": "<string>",
-            "customer_name": "<string>"
-          }
-        },
-        "target": {
-          "type": "INVALID",
-          "network": "<string>",
-          "payment_method_id": "<string>",
-          "payment_method_uuid": "<string>",
-          "payment_method_type_string": "<string>",
-          "blockchain_address": {
-            "address": "<string>",
-            "destination_tag": "<string>"
-          },
-          "coinbase_account": {
-            "account_id": "<string>"
-          },
-          "blockchain_transaction": {
-            "hsh": "<string>",
-            "height": 123,
-            "normalized_hash": "<string>"
-          },
-          "fedwire": {
-            "routing_number": "<string>",
-            "account_holder": {
-              "legal_name": "<string>",
-              "account_number": "<string>",
-              "address": {
-                "lines": [
-                  "<string>"
-                ],
-                "country_code": "<string>",
-                "city": "<string>",
-                "state": "<string>",
-                "postal_code": "<string>"
-              }
-            },
-            "bank": {
-              "name": "<string>",
-              "address": {
-                "lines": [
-                  "<string>"
-                ],
-                "country_code": "<string>",
-                "city": "<string>",
-                "state": "<string>",
-                "postal_code": Convert
-    
-    # Create Convert Quote
-    
-    Create a convert quote with a specified source account, target account, and amount. Convert is applicable for USDC-USD, PYUSD-USD, EURC-EUR conversion, and PYUSD-USDC conversion
-    
-    POST
-    
-    /
-    
-    api
-    
-    /
-    
-    v3
-    
-    /
-    
-    brokerage
-    
-    /
-    
-    convert
-    
-    /
-    
-    quote
+            "bic": "
     
     Create Convert Quote
     
@@ -1807,7 +1747,82 @@ Create a convert quote with a specified source account, target account, and amou
               "address_postal_code_check": "STRIPE_CARD_CHECK_STATUS_UNKNOWN",
               "cvc_check": "STRIPE_CARD_CHECK_STATUS_UNKNOWN"
             },
-            "six_digit_bin": "<string>"<string>"
+            "six_digit_bin": "<string>",
+            "last_four": "<string>",
+            "eight_digit_bin": "<string>",
+            "card_sub_brand": "<string>",
+            "card_brand": "<string>",
+            "obfuscated_pan": "<string>",
+            "bin_info": {
+              "match_found": true,
+              "type": "UNKNOWN",
+              "issuer": "<string>",
+              "issuer_country_code": "<string>",
+              "prepaid": true,
+              "corporate": true,
+              <string>"
+          },
+          "sic": {
+            "legal_name": "<string>",
+            "iban": "<string>",
+            "swift": "<string>",
+            "customer_payment_address1": "<string>",
+            "customer_payment_address2": "<string>",
+            "customer_payment_address3": "<string>",
+            "bank_name": "<string>",
+            "bank_address1": "<string>",
+            "bank_address2": "<string>",
+            "bank_address3": "<string>",
+            "bank_country_code": "<string>"
+          },
+          "spei": {
+            "account_number": "<string>",
+            "customer_name": "<string>"
+          }
+        },
+        "target": {
+          "type": "INVALID",
+          "network": "<string>",
+          "payment_method_id": "<string>",
+          "payment_method_uuid": "<string>",
+          "payment_method_type_string": "<string>",
+          "blockchain_address": {
+            "address": "<string>",
+            "destination_tag": "<string>"
+          },
+          "coinbase_account": {
+            "account_id": "<string>"
+          },
+          "blockchain_transaction": {
+            "hsh": "<string>",
+            "height": 123,
+            "normalized_hash": "<string>"
+          },
+          "fedwire": {
+            "routing_number": "<string>",
+            "account_holder": {
+              "legal_name": "<string>",
+              "account_number": "<string>",
+              "address": {
+                "lines": [
+                  "<string>"
+                ],
+                "country_code": "<string>",
+                "city": "<string>",
+                "state": "<string>",
+                "postal_code": "<string>"
+              }
+            },
+            "bank": {
+              "name": "<string>",
+              "address": {
+                "lines": [
+                  "<string>"
+                ],
+                "country_code": "<string>",
+                "city": "<string>",
+                "state": "<string>",
+                "postal_code": "<string>"
               },
               "identifier": "<string>",
               "type": "CHIPS_IDENTIFIER",
@@ -2201,72 +2216,7 @@ Create a convert quote with a specified source account, target account, and amou
             "currency": "<string>"
           },
           "dapp_wallet_account": {
-            "user_uuid": "<string>",
-            "network": "<string>",
-            "cohort_id": "<string>",
-            "signing_backend": "<string>",
-            "currency": "<string>"
-          },
-          "google_pay": {
-            "braintree": {
-              "nonce": "<string>",
-              "correlation_id": "<string>"
-            },
-            "google_pay": {
-              "nonce": "<string>",
-              "correlation_id": "<string>",
-              "version": "<string>"
-            },
-            "user_id": "<string>",
-            "postal_code": "<string>",
-            "customer_name": "<string>",
-            "address": {
-              "address1": "<string>",
-              "address2": "<string>",
-              "city": "<string>",
-              "state": "<string>",
-              "postal_code": "<string>",
-              "country": "<string>",
-              "uuid": "<string>",
-              "id": "<string>"
-            },
-            "six_digit_bin": "<string>",
-            "last_four": "<string>",
-            "issuing_country": "<string>",
-            "issuing_bank": "<string>",
-            "product_id": "<string>",
-            "customer_dob": "<string>",
-            "billing_address_id": "<string>",
-            "currency": "<string>",
-            "scheme": "UNKNOWN",
-            "prepaid": "UNCERTAIN",
-            "debit": "UNCERTAIN"
-          },
-          "dapp_wallet_blockchain_address": {
-            "network": "<string>",
-            "address": "<string>",
-            "cohort_id": "<string>",
-            "user_uuid": "<string>",
-            "pool": "<string>"
-          },
-          "zaakpay_mobikwik": {
-            "phone_number": "<string>"
-          },
-          "deneb_upi": {
-            "vpa_id"",
-            "last_four": "<string>",
-            "eight_digit_bin": "<string>",
-            "card_sub_brand": "<string>",
-            "card_brand": "<string>",
-            "obfuscated_pan": "<string>",
-            "bin_info": {
-              "match_found": true,
-              "type": "UNKNOWN",
-              "issuer": "<string>",
-              "issuer_country_code": "<string>",
-              "prepaid": true,
-              "corporate": true,
-              "consumer": true,
+            "user_uuid""consumer": true,
               "visa": {
                 "oct_supported": true,
                 "fast_funds_supported": true
@@ -2666,7 +2616,91 @@ Create a convert quote with a specified source account, target account, and amou
               "plaid_info": "<string>",
               "plaid_account_id": "<string>",
               "plaid_test_account": true,
-              ": "<string>",
+              "plaid_link_account": true,
+              "plaid_link_bank_name": "<string>",
+              "balance": {
+                "amount": "<string>",
+                "currency": "<string>"
+              },
+              "balance_updated_at": "<string>",
+              "plaid_name_check": true,
+              "plaid_public_token": "<string>",
+              "account_number_mask": "<string>",
+              "plaid_persistent_account_id": "<string>",
+              "is_tokenized_account_number": true,
+              "is_plaid_supported": true
+            },
+            "stripe_verification_info": {
+              "stripe_response": "<string>",
+              "stripe_info": "<string>",
+              "stripe_financial_connections_id": "<string>",
+              "stripe_payment_method_id": "<string>",
+              "stripe_test_account": true,
+              "stripe_link_account": true,
+              "stripe_link_bank_name": "<string>",
+              "stripe_institution_id": "<string>",
+              "balance": {
+                "amount": "<string>",
+                "currency": "<string>"
+              },
+              "balance_updated_at": "<string>",
+              "stripe_name_check": true
+            }
+          },
+          "identity_contract_call": {
+            "network: "<string>",
+            "network": "<string>",
+            "cohort_id": "<string>",
+            "signing_backend": "<string>",
+            "currency": "<string>"
+          },
+          "google_pay": {
+            "braintree": {
+              "nonce": "<string>",
+              "correlation_id": "<string>"
+            },
+            "google_pay": {
+              "nonce": "<string>",
+              "correlation_id": "<string>",
+              "version": "<string>"
+            },
+            "user_id": "<string>",
+            "postal_code": "<string>",
+            "customer_name": "<string>",
+            "address": {
+              "address1": "<string>",
+              "address2": "<string>",
+              "city": "<string>",
+              "state": "<string>",
+              "postal_code": "<string>",
+              "country": "<string>",
+              "uuid": "<string>",
+              "id": "<string>"
+            },
+            "six_digit_bin": "<string>",
+            "last_four": "<string>",
+            "issuing_country": "<string>",
+            "issuing_bank": "<string>",
+            "product_id": "<string>",
+            "customer_dob": "<string>",
+            "billing_address_id": "<string>",
+            "currency": "<string>",
+            "scheme": "UNKNOWN",
+            "prepaid": "UNCERTAIN",
+            "debit": "UNCERTAIN"
+          },
+          "dapp_wallet_blockchain_address": {
+            "network": "<string>",
+            "address": "<string>",
+            "cohort_id": "<string>",
+            "user_uuid": "<string>",
+            "pool": "<string>"
+          },
+          "zaakpay_mobikwik": {
+            "phone_number": "<string>"
+          },
+          "deneb_upi": {
+            "vpa_id": "<string>",
             "customer_first_name": "<string>",
             "customer_last_name": "<string>",
             "email": "<string>",
@@ -3069,110 +3103,7 @@ Create a convert quote with a specified source account, target account, and amou
             "value": "<string>"
           },
           "phone_number": {
-            "value": "<string>"
-          },
-          "vendor_payment": {
-            "vendor_name": "<string>",
-            "vendor_payment_id": "<string>"
-          },
-          "ctn": {
-            "id": "<string>"
-          },
-          "bancomat_pay": {
-            "customer_name": "<string>",
-            "account": {
-              "phone_number": "<string>"
-            }
-          },
-          "hot_wallet": {
-            "network": "<string>",
-            "address": "<string>"
-          },
-          "nova_account": {
-            "network": "<string>",
-            "nova_account_id": "<string>",
-            "pool_name": "<string>",
-            "account_idempotency_key": "<string>"
-          },
-          "magic_spend_blockchain_address": {
-            "address": "<string>",
-            "destination_tag": "<string>"
-          },
-          "transfer_pointer": {
-            "idem": "<string>"
-          },
-          "eft": {
-            "account": {
-              "account_name": "<string>",
-              "account_phone_number": "<string>",
-              "account_email": "<string>",
-              "institution_number": "<string>",
-              "transit_number": "<string>",
-              "account_number": "<string>",
-              "provider_id": "<string>",
-              "provider_name": "<string>",
-              "trustly_account_token_status": "TRUSTLY_TOKEN_STATUS_UNSPECIFIED",
-              "account_type": "<string>"
-            }
-          },
-          "wallace_account": {
-            "wallace_account_id": "<string>",
-            "pool_name": "<string>"
-          },
-          "manual": {
-            "settlement_bank_name": "<string>",
-            "settlement_account_number": "<string>",
-            "reference": "<string>"
-          },
-          "argentine_bank_account": {
-            "tax_id": "<string>",
-            "cbu": "<string>"
-          },
-          "representment": {
-            "currency": "<string>"
-          },
-          "banking_circle_now": {
-            "iban": "<string>",
-            "currency": "<string>",
-            "customer_payment_name": "<string>"
-          },
-          "trustly": {
-            "country": "<string>",
-            "iban": "<string>",
-            "account_holder": "<string>",
-            "bank_code": "<plaid_link_account": true,
-              "plaid_link_bank_name": "<string>",
-              "balance": {
-                "amount": "<string>",
-                "currency": "<string>"
-              },
-              "balance_updated_at": "<string>",
-              "plaid_name_check": true,
-              "plaid_public_token": "<string>",
-              "account_number_mask": "<string>",
-              "plaid_persistent_account_id": "<string>",
-              "is_tokenized_account_number": true,
-              "is_plaid_supported": true
-            },
-            "stripe_verification_info": {
-              "stripe_response": "<string>",
-              "stripe_info": "<string>",
-              "stripe_financial_connections_id": "<string>",
-              "stripe_payment_method_id": "<string>",
-              "stripe_test_account": true,
-              "stripe_link_account": true,
-              "stripe_link_bank_name": "<string>",
-              "stripe_institution_id": "<string>",
-              "balance": {
-                "amount": "<string>",
-                "currency": "<string>"
-              },
-              "balance_updated_at": "<string>",
-              "stripe_name_check": true
-            }
-          },
-          "identity_contract_call": {
-            "network": "<string>",
+            "value": "<string>",
             "address": "<string>"
           },
           "deneb_imps": {
@@ -3614,20 +3545,78 @@ Create a convert quote with a specified source account, target account, and amou
             "billing_address_id": "<string>",
             "scheme": "UNKNOWN",
             "prepaid": "UNCERTAIN",
-            "debit": "UNCERTAIN"
+            "debit": "": "<string>"
           },
-          "cad_wire": {
-            "account_number": "<string>",
-            "customer_payment_name": "<string>",
-            "account_address": "<string>",
-            "institution_number": "<string>",
-            "transit_number": "<string>",
-            "bank_address1": "<string>",
-            "institution_name": "<string>"
+          "vendor_payment": {
+            "vendor_name": "<string>",
+            "vendor_payment_id": "<string>"
           },
-          "wab_intra_bank": {
-            "account_id": "<string>",
-            "customer_name": "string>",
+          "ctn": {
+            "id": "<string>"
+          },
+          "bancomat_pay": {
+            "customer_name": "<string>",
+            "account": {
+              "phone_number": "<string>"
+            }
+          },
+          "hot_wallet": {
+            "network": "<string>",
+            "address": "<string>"
+          },
+          "nova_account": {
+            "network": "<string>",
+            "nova_account_id": "<string>",
+            "pool_name": "<string>",
+            "account_idempotency_key": "<string>"
+          },
+          "magic_spend_blockchain_address": {
+            "address": "<string>",
+            "destination_tag": "<string>"
+          },
+          "transfer_pointer": {
+            "idem": "<string>"
+          },
+          "eft": {
+            "account": {
+              "account_name": "<string>",
+              "account_phone_number": "<string>",
+              "account_email": "<string>",
+              "institution_number": "<string>",
+              "transit_number": "<string>",
+              "account_number": "<string>",
+              "provider_id": "<string>",
+              "provider_name": "<string>",
+              "trustly_account_token_status": "TRUSTLY_TOKEN_STATUS_UNSPECIFIED",
+              "account_type": "<string>"
+            }
+          },
+          "wallace_account": {
+            "wallace_account_id": "<string>",
+            "pool_name": "<string>"
+          },
+          "manual": {
+            "settlement_bank_name": "<string>",
+            "settlement_account_number": "<string>",
+            "reference": "<string>"
+          },
+          "argentine_bank_account": {
+            "tax_id": "<string>",
+            "cbu": "<string>"
+          },
+          "representment": {
+            "currency": "<string>"
+          },
+          "banking_circle_now": {
+            "iban": "<string>",
+            "currency": "<string>",
+            "customer_payment_name": "<string>"
+          },
+          "trustly": {
+            "country": "<string>",
+            "iban": "<string>",
+            "account_holder": "<string>",
+            "bank_code": "<string>",
             "account_number": "<string>",
             "partial_account_number": "<string>",
             "bank_name": "<string>",

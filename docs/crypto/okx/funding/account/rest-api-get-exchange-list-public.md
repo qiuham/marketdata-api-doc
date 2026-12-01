@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#funding-account-rest-api-get-exchange-list-public
 anchor_id: funding-account-rest-api-get-exchange-list-public
 api_type: REST
-updated_at: 2026-11-30 19:02:06.204221
+updated_at: 2026-12-01 19:09:30.549883
 ---
 
 # Get exchange list (public)

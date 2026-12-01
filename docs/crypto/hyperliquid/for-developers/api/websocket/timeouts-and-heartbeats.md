@@ -10,7 +10,7 @@ provider_name: Hyperliquid
 product: api
 product_id: hyperliquid
 source_url: 'https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/websocket/timeouts-and-heartbeats'
-updated_at: 2026-11-30
+updated_at: 2026-12-01
 ---
 
 # Timeouts and heartbeats
