@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/custody-external-api/create-withdrawal-fee-quote'
-updated_at: 2026-12-01
+updated_at: 2026-12-02
 ---
 
 # Create withdrawal fee quote

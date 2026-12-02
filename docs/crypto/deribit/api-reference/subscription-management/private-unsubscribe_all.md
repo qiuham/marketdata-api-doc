@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/subscription-management/private-unsubscribe_all
 api_type: JSON-RPC
-updated_at: 2026-12-01 19:10:51.372798
+updated_at: 2026-12-02 19:12:15.182443
 ---
 
 # private/unsubscribe_all

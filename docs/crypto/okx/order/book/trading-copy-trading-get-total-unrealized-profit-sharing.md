@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-copy-trading-get-total-unrealized-profit-sharing
 anchor_id: order-book-trading-copy-trading-get-total-unrealized-profit-sharing
 api_type: API
-updated_at: 2026-12-01 19:09:27.170047
+updated_at: 2026-12-02 19:11:01.053559
 ---
 
 # GET / Total unrealized profit sharing

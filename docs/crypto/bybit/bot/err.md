@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/bot/err
 api_type: REST
-updated_at: 2026-12-01 18:58:13.377693
+updated_at: 2026-12-02 19:01:51.909918
 ---
 
 # Bot Error Codes

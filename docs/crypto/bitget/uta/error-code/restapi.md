@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/error-code/restapi
 api_type: Error Code
-updated_at: 2026-12-01 19:11:54.710517
+updated_at: 2026-12-02 19:13:28.828506
 ---
 
 # REST API Error Code
@@ -162,6 +162,20 @@ updated_at: 2026-12-01 19:11:54.710517
 | [40725](./common-error-handling#err-40725)      | service return an error                                                                                                                                     |
 | 40938      | Your account can only withdraw to addresses in the address book.                                                                                            |
 | 43117      | Exceeded Max. transferable quantity                                                                                                                         |
+| 49310      | The current account is not a custody user |
+| 49311      | The current account has no permission to call this API |
+| 49312      | No permission to query this custody channel |
+| 49313      | Invalid custody channel parameter |
+| 49314      | startTime and endTime must be passed together |
+| 49315      | The query time span cannot exceed 90 days |
+| 49316      | Only data within the last 6 months can be queried |
+| 49317      | Only the main account can call this API |
+| 49318      | The current custody configuration type does not support creating custody sub-accounts |
+| 49319      | This custody channel is not enabled |
+| 49320      | No management sub-account has been created for this custody channel |
+| 49321      | This custody channel has not been bound yet |
+| 49322      | The username must contain only lowercase letters and cannot exceed 20 characters |
+| 49323      | Creating API Keys via API is not supported for custody management sub-accounts |
 | 95001      | The current user is undergoing forced liquidation.                                                                                                          |
 | 95002      | The sub-account has contract positions and cannot be added.                                                                                                 |
 | 95003      | he sub-account UID you entered does not exist.                                                                                                              |
@@ -366,6 +380,20 @@ updated_at: 2026-12-01 19:11:54.710517
 | 40500 | 当前交易对下单请求过于集中，请稍后重试
 | 40938 | 您的账户只能提现到地址簿地址                                      |
 | 43117 | 超过最大可转出数量                                           |
+| 49310 | 当前账户不是资金托管用户 |
+| 49311 | 当前账户无权限调用该接口 |
+| 49312 | 无权限查询该资金托管渠道 |
+| 49313 | 资金托管渠道参数错误 |
+| 49314 | startTime 与 endTime 需同时传入 |
+| 49315 | 查询时间跨度不能超过 90 天 |
+| 49316 | 仅支持查询近 6 个月数据 |
+| 49317 | 仅母账户可调用此接口 |
+| 49318 | 当前资金托管配置类型不支持创建资金托管子账户 |
+| 49319 | 该资金托管渠道未开通 |
+| 49320 | 该资金托管渠道尚未创建管理子账户 |
+| 49321 | 该资金托管渠道尚未完成绑定 |
+| 49322 | 用户名只能是小写字母且不能超过 20 个字符 |
+| 49323 | 资金托管管理子账户不支持通过 API 创建 API Key |
 | 95001 | 当前用户强平中                                             |
 | 95002 | 子账户有合约持仓，不支持添加                                      |
 | 95003 | 您输入的子账户UID不存在                                       |

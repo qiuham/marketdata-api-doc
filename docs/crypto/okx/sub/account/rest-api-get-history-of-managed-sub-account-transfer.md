@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#sub-account-rest-api-get-history-of-managed-sub-account-transfer
 anchor_id: sub-account-rest-api-get-history-of-managed-sub-account-transfer
 api_type: REST
-updated_at: 2026-12-01 19:09:30.973905
+updated_at: 2026-12-02 19:11:04.542400
 ---
 
 # Get history of managed sub-account transfer

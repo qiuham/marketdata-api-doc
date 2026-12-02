@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/openapi.yaml'
-updated_at: 2026-12-01
+updated_at: 2026-12-02
 ---
 
 # openapi.yaml
@@ -21,7 +21,7 @@ Source: https://docs.kalshi.com/openapi.yaml
 openapi: 3.0.0
 info:
   title: Kalshi Trade API Manual Endpoints
-  version: 3.38.0
+  version: 3.39.0
   description: Manually defined OpenAPI spec for endpoints being migrated to spec-first approach
 
 servers:
@@ -4243,7 +4243,7 @@ paths:
       operationId: CreateWeatherPointMarket
       summary: Create Weather Point Market
       description: |
-        Returns the on-request weather market for a location, time window and
+        Returns the weather cover market for a location, time window and
         threshold, creating it if it doesn't exist yet. The same request always
         returns the same market, so call this before sending an RFQ for a
         market you haven't seen. `created` tells you whether the market is new.
@@ -4339,7 +4339,7 @@ paths:
       operationId: GetWeatherPointAvailability
       summary: Get Weather Point Market Availability
       description: |
-        Returns which on-request weather markets can be created: whether
+        Returns which weather cover markets can be created: whether
         creation is on, the NOAA MRMS domains a location may lie in, and the
         domains each offered variable may use. A variable missing from
         `variables` can't be created. `max_window_days` and
@@ -4367,7 +4367,7 @@ paths:
       operationId: CreateConcertCancellationMarket
       summary: Create Concert Cancellation Market
       description: |
-        Returns the on-request market on whether a concert is called off,
+        Returns the cover market on whether a concert is called off,
         creating it if it doesn't exist yet. A market is defined by the show
         (`jambase_event_id`), the date it is scheduled for and the `cover`:
         `postponed`, `cancelled` or `either`. The same request always returns
@@ -4452,7 +4452,7 @@ paths:
       operationId: GetConcertCancellationAvailability
       summary: Get Concert Cancellation Market Availability
       description: |
-        Returns which on-request concert markets are offered: whether they
+        Returns which concert cover markets are offered: whether they
         are listed, the covers offered, how far ahead a show may be
         scheduled, and the metros whose concerts
         `GET /concert_cancellation_markets/concerts` lists. A cover missing
@@ -4633,7 +4633,7 @@ paths:
       x-excluded: true
       summary: Create Flight Disruption Market
       description: |
-        Returns the on-request market on whether a flight is canceled or
+        Returns the cover market on whether a flight is canceled or
         delayed, creating it if it doesn't exist yet. A market is defined by
         the flight (`carrier`, `flight_number`, `departure_airport`,
         `arrival_airport` and `scheduled_date`), the `cover` (`cancelled`,
@@ -4720,7 +4720,7 @@ paths:
       x-excluded: true
       summary: Get Flight Disruption Market Availability
       description: |
-        Returns which on-request flight markets can be created: whether
+        Returns which flight cover markets can be created: whether
         creation is on, the covers and delay bases offered, the delay
         thresholds a market may use, how soon and how far ahead a flight may
         be scheduled, and the countries it may depart from. A cover missing
@@ -5025,6 +5025,23 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/GetIncentiveSchedulesResponse'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /dlp_programs:
+    get:
+      operationId: GetDlpPrograms
+      summary: Get DLP Programs
+      description: ' The public listing of the Designated Liquidity Provider (DLP) program, the one behind the DLP Rewards page: the programs taking bids, with their incentive period, the number of DLPs sought and when bidding closes; and the programs whose DLPs are selected and whose incentive period has not ended, with how many were selected. It carries no rates, makers or quoting requirements. It lists every program, in every category: the DLP Rewards page also leaves out the categories a visitor''s website restriction blocks, and this endpoint does not, as `GET /incentive_programs` does not.'
+      tags:
+        - incentive-programs
+      responses:
+        '200':
+          description: DLP programs retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetDlpProgramsResponse'
         '500':
           $ref: '#/components/responses/InternalServerError'
 
@@ -7857,7 +7874,11 @@ components:
         portfolio_value:
           type: integer
           format: int64
-          description: Member's portfolio value in cents for the requested account and exchange index. It includes all exchange indexes when `exchange_index` is omitted.
+          deprecated: true
+          description: "DEPRECATED: Member's portfolio value in cents, rounded down to a whole cent, for the requested account and exchange index. It includes all exchange indexes when `exchange_index` is omitted. Use `portfolio_value_dollars` instead."
+        portfolio_value_dollars:
+          $ref: '#/components/schemas/FixedPointDollars'
+          description: Member's portfolio value as a fixed-point dollar string for the requested account and exchange index. It includes all exchange indexes when `exchange_index` is omitted.
         updated_ts:
           type: integer
           format: int64
@@ -8139,7 +8160,11 @@ components:
           description: Total cost basis of all NO contracts in fixed-point dollars.
         revenue:
           type: integer
-          description: Total revenue earned from this settlement in cents (winning contracts pay out 100 cents each).
+          deprecated: true
+          description: 'DEPRECATED: Total revenue earned from this settlement in cents, rounded down to a whole cent. Use `revenue_dollars` instead.'
+        revenue_dollars:
+          $ref: '#/components/schemas/FixedPointDollars'
+          description: Total payout for this position after any settlement rounding fee, in fixed-point dollars. Exact where `revenue` drops a fraction of a cent. Always returned; not listed as required so that a client generated from this spec still reads responses from a server that predates the field.
         settled_time:
           type: string
           format: date-time
@@ -8151,7 +8176,13 @@ components:
         value:
           type: integer
           nullable: true
-          description: Payout of a single yes contract in cents.
+          deprecated: true
+          description: 'DEPRECATED: Payout of a single yes contract in cents, rounded down to a whole cent. Use `value_dollars` instead.'
+        value_dollars:
+          $ref: '#/components/schemas/FixedPointDollars'
+          nullable: true
+          x-omitempty: true
+          description: Exact payout of a single yes contract in fixed-point dollars. A scalar market can pay a fraction of a cent, which `value` drops. Omitted, like `value`, when the market has no recorded settlement value, which is not the same as a payout of `"0.0000"`.
 
     GetPortfolioRestingOrderTotalValueResponse:
       type: object
@@ -8161,7 +8192,11 @@ components:
       properties:
         total_resting_order_value:
           type: integer
-          description: Total value of resting orders in cents
+          deprecated: true
+          description: 'DEPRECATED: Total value of resting orders in cents, rounded down to a whole cent. Use `total_resting_order_value_dollars` instead.'
+        total_resting_order_value_dollars:
+          $ref: '#/components/schemas/FixedPointDollars'
+          description: Total value of resting orders as a fixed-point dollar string.
         resting_order_value_breakdown:
           type: array
           items:
@@ -8809,6 +8844,102 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/IncentiveSchedule'
+
+    GetDlpProgramsResponse:
+      type: object
+      required:
+        - bidding_periods
+        - incentivized_series
+      properties:
+        bidding_periods:
+          type: array
+          description: Programs whose round is taking bids now.
+          items:
+            $ref: '#/components/schemas/DlpBiddingProgram'
+        incentivized_series:
+          type: array
+          description: Programs whose DLPs are selected and whose incentive period has not ended.
+          items:
+            $ref: '#/components/schemas/DlpIncentivizedProgram'
+
+    DlpBiddingProgram:
+      type: object
+      required:
+        - id
+        - category
+        - title
+        - series_tickers
+        - period_start
+        - period_end
+        - target_dlps
+        - closes_ts
+      properties:
+        id:
+          type: string
+          description: The program's id.
+        category:
+          type: string
+          description: The program's category, as the DLP program's caps table names it.
+        title:
+          type: string
+        series_tickers:
+          type: array
+          description: The series the program covers.
+          items:
+            type: string
+        period_start:
+          type: string
+          format: date-time
+          description: When the incentive period starts.
+        period_end:
+          type: string
+          format: date-time
+          description: When the incentive period ends.
+        target_dlps:
+          type: integer
+          format: int32
+          description: How many DLPs the program seeks.
+        closes_ts:
+          type: string
+          format: date-time
+          description: When bidding closes.
+
+    DlpIncentivizedProgram:
+      type: object
+      required:
+        - id
+        - category
+        - title
+        - series_tickers
+        - period_start
+        - period_end
+        - selected_dlps
+      properties:
+        id:
+          type: string
+          description: The program's id.
+        category:
+          type: string
+          description: The program's category, as the DLP program's caps table names it.
+        title:
+          type: string
+        series_tickers:
+          type: array
+          description: The series the program covers.
+          items:
+            type: string
+        period_start:
+          type: string
+          format: date-time
+          description: When the incentive period starts.
+        period_end:
+          type: string
+          format: date-time
+          description: When the incentive period ends.
+        selected_dlps:
+          type: integer
+          format: int32
+          description: How many DLPs were selected.
 
     IncentiveSchedule:
       type: object

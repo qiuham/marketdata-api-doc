@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/account
 api_type: REST
-updated_at: 2026-12-01 19:12:20.786021
+updated_at: 2026-12-02 19:13:58.856751
 ---
 
 # Account
@@ -2000,6 +2000,8 @@ Operation ID: `subAccountsGetSubAccountList`
 | data.list[].accountMode | string |  | Account Mode<br><br>`CLASSIC` Classic Account Mode<br><br>`UNIFIED` Unified Account Mode |
 | data.list[].type | string |  | Account Type<br><br>`normal` Regular Sub-account<br><br>`virtual` Virtual Sub-account<br><br>`custodian` Custodial Trading Sub-Account<br><br>`fund_management` Custodial Sub-Account<br><br>`agent` Agent Sub-account<br><br>`other` Other |
 | data.list[].note | string |  | Note |
+| data.list[].custodyChannel | string |  | Custody channel; empty for non-custody sub-accounts<br><br>`copper` Copper<br><br>`oasis` Oasis<br><br>`sinohope` SINOHOPE<br><br>`fireblocks` Fireblocks<br><br>`osl` OSL |
+| data.list[].isCustodyManaged | boolean |  | Whether it is a custody management sub-account; `false` for non-custody sub-accounts |
 | data.list[].createdTime | string |  | Creation Time, Unix Millisecond Timestamp |
 | data.list[].updatedTime | string |  | Last Modified Time, Unix Millisecond Timestamp |
 | data.hasNext | boolean |  | Is there more data on the next page |
@@ -2019,6 +2021,8 @@ Operation ID: `subAccountsGetSubAccountList`
         "accountMode": "CLASSIC",
         "type": "virtual",
         "note": "xxxx",
+        "custodyChannel": "copper",
+        "isCustodyManaged": false,
         "createdTime": "1740129303268",
         "updatedTime": "1740129303268"
       },
@@ -2029,6 +2033,8 @@ Operation ID: `subAccountsGetSubAccountList`
         "accountMode": "UNIFIED",
         "type": "virtual",
         "note": "xxx",
+        "custodyChannel": "",
+        "isCustodyManaged": false,
         "createdTime": "1740211445018",
         "updatedTime": "1740211445018"
       },
@@ -2039,6 +2045,8 @@ Operation ID: `subAccountsGetSubAccountList`
         "accountMode": "UNIFIED",
         "type": "virtual",
         "note": "xxx",
+        "custodyChannel": "",
+        "isCustodyManaged": false,
         "createdTime": "1740131800692",
         "updatedTime": "1740212129476"
       }
@@ -5467,6 +5475,8 @@ Operation ID: `subAccountsGetSubAccountList`
 | data.list[].accountMode | string |  | 账户模式<br><br>`CLASSIC` 经典账户模式<br><br>`UNIFIED` 统一账户模式 |
 | data.list[].type | string |  | 账户类型<br><br>`normal` 普通子账户<br><br>`virtual` 虚拟子账户<br><br>`custodian` 交易托管子账户<br><br>`fund_management` 资金托管子账户<br><br>`agent` Agent子账户<br><br>`other` 其他 |
 | data.list[].note | string |  | 备注 |
+| data.list[].custodyChannel | string |  | 资金托管渠道；非资金托管子账户返回空<br><br>`copper` Copper<br><br>`oasis` Oasis<br><br>`sinohope` SINOHOPE<br><br>`fireblocks` Fireblocks<br><br>`osl` OSL |
+| data.list[].isCustodyManaged | boolean |  | 是否为资金托管管理子账户；非资金托管子账户返回 `false` |
 | data.list[].createdTime | string |  | 子账户创建时间，Unix毫秒时间戳 |
 | data.list[].updatedTime | string |  | 子账户修改时间，Unix毫秒时间戳 |
 | data.hasNext | boolean |  | 是否还有下一页数据 |
@@ -5486,6 +5496,8 @@ Operation ID: `subAccountsGetSubAccountList`
         "accountMode": "CLASSIC",
         "type": "virtual",
         "note": "xxxx",
+        "custodyChannel": "copper",
+        "isCustodyManaged": false,
         "createdTime": "1740129303268",
         "updatedTime": "1740129303268"
       },
@@ -5496,6 +5508,8 @@ Operation ID: `subAccountsGetSubAccountList`
         "accountMode": "UNIFIED",
         "type": "virtual",
         "note": "xxx",
+        "custodyChannel": "",
+        "isCustodyManaged": false,
         "createdTime": "1740211445018",
         "updatedTime": "1740211445018"
       },
@@ -5506,6 +5520,8 @@ Operation ID: `subAccountsGetSubAccountList`
         "accountMode": "UNIFIED",
         "type": "virtual",
         "note": "xxx",
+        "custodyChannel": "",
+        "isCustodyManaged": false,
         "createdTime": "1740131800692",
         "updatedTime": "1740212129476"
       }

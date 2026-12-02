@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/c2c/error-code
 api_type: Guide
-updated_at: 2026-12-01 18:42:27.267570
+updated_at: 2026-12-02 18:44:35.964274
 ---
 
 # Error Codes

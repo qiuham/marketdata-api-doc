@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/get-obligation-settlement-details'
-updated_at: 2026-12-01
+updated_at: 2026-12-02
 ---
 
 # Get Obligation Settlement Details

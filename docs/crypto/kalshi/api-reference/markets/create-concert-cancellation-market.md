@@ -10,12 +10,12 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/markets/create-concert-cancellation-market'
-updated_at: 2026-12-01
+updated_at: 2026-12-02
 ---
 
 # Create Concert Cancellation Market
 
-> Returns the on-request market on whether a concert is called off,
+> Returns the cover market on whether a concert is called off,
 creating it if it doesn't exist yet. A market is defined by the show
 (`jambase_event_id`), the date it is scheduled for and the `cover`:
 `postponed`, `cancelled` or `either`. The same request always returns
@@ -69,7 +69,7 @@ Errors carry the specific reason in `details`:
 openapi: 3.0.0
 info:
   title: Kalshi Trade API Manual Endpoints
-  version: 3.38.0
+  version: 3.39.0
   description: >-
     Manually defined OpenAPI spec for endpoints being migrated to spec-first
     approach
@@ -121,7 +121,7 @@ paths:
         - markets
       summary: Create Concert Cancellation Market
       description: >
-        Returns the on-request market on whether a concert is called off,
+        Returns the cover market on whether a concert is called off,
 
         creating it if it doesn't exist yet. A market is defined by the show
 

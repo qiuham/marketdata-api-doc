@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/currency-parameter
 api_type: Guide
-updated_at: 2026-12-01 19:10:39.562703
+updated_at: 2026-12-02 19:12:07.674881
 ---
 
 # Using the currency Parameter

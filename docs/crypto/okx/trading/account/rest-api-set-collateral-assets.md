@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-set-collateral-assets
 anchor_id: trading-account-rest-api-set-collateral-assets
 api_type: REST
-updated_at: 2026-12-01 19:09:23.923564
+updated_at: 2026-12-02 19:10:58.143769
 ---
 
 # Set collateral assets

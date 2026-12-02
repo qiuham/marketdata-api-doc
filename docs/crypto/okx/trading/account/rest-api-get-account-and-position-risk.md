@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-get-account-and-position-risk
 anchor_id: trading-account-rest-api-get-account-and-position-risk
 api_type: REST
-updated_at: 2026-12-01 19:09:23.567244
+updated_at: 2026-12-02 19:10:57.790357
 ---
 
 # Get account and position risk

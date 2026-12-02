@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/websockets/communications'
-updated_at: 2026-12-01
+updated_at: 2026-12-02
 ---
 
 # Communications
@@ -257,7 +257,7 @@ operations:
             type:
               type: string
               const: rfq_created
-              x-parser-schema-id: <anonymous-schema-215>
+              x-parser-schema-id: <anonymous-schema-231>
             sid: &ref_0
               type: integer
               description: >-
@@ -284,7 +284,7 @@ operations:
                 id:
                   type: string
                   description: Unique identifier for the RFQ
-                  x-parser-schema-id: <anonymous-schema-217>
+                  x-parser-schema-id: <anonymous-schema-233>
                 creator_id:
                   type: string
                   x-rust-type: crate::wire::PublicCommunicationsId
@@ -294,39 +294,39 @@ operations:
                     shared placeholder
                     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
                     (SHA-256 of empty input). The creator sees their normal ID.
-                  x-parser-schema-id: <anonymous-schema-218>
+                  x-parser-schema-id: <anonymous-schema-234>
                 market_ticker:
                   type: string
                   description: Market ticker for the RFQ
-                  x-parser-schema-id: <anonymous-schema-219>
+                  x-parser-schema-id: <anonymous-schema-235>
                 event_ticker:
                   type: string
                   description: Event ticker (optional)
-                  x-parser-schema-id: <anonymous-schema-220>
+                  x-parser-schema-id: <anonymous-schema-236>
                 contracts_fp:
                   type: string
                   description: Fixed-point contracts requested (2 decimals) (optional)
                   x-rust-type: i64
                   x-rust-serialize-with: >-
                     ws::dto::serde_money::serialize_optional_centicount_fixed_point_count
-                  x-parser-schema-id: <anonymous-schema-221>
+                  x-parser-schema-id: <anonymous-schema-237>
                 target_cost_dollars:
                   type: string
                   description: Target cost in dollars (optional)
                   x-rust-type: crate::wire::CenticentDollars
-                  x-parser-schema-id: <anonymous-schema-222>
+                  x-parser-schema-id: <anonymous-schema-238>
                 created_ts:
                   type: string
                   x-rust-type: crate::wire::RfqTimestamp
                   description: Timestamp when the RFQ was created
                   format: date-time
-                  x-parser-schema-id: <anonymous-schema-223>
+                  x-parser-schema-id: <anonymous-schema-239>
                 mve_collection_ticker:
                   type: string
                   description: >-
                     Multivariate event collection ticker. Omitted for non-MVE
                     RFQs.
-                  x-parser-schema-id: <anonymous-schema-224>
+                  x-parser-schema-id: <anonymous-schema-240>
                 allowed_leg_misses:
                   type: integer
                   minimum: 0
@@ -338,7 +338,7 @@ operations:
                     must state the same value. Omitted for non-MVE RFQs, and for
                     a combo whose rule could not be read: do not treat a combo
                     without it as standard.
-                  x-parser-schema-id: <anonymous-schema-225>
+                  x-parser-schema-id: <anonymous-schema-241>
                 mve_selected_legs:
                   type: array
                   minItems: 1
@@ -355,18 +355,18 @@ operations:
                       event_ticker:
                         type: string
                         description: Event ticker for the selected leg
-                        x-parser-schema-id: <anonymous-schema-228>
+                        x-parser-schema-id: <anonymous-schema-244>
                       market_ticker:
                         type: string
                         description: Market ticker for the selected leg
-                        x-parser-schema-id: <anonymous-schema-229>
+                        x-parser-schema-id: <anonymous-schema-245>
                       side:
                         type: string
                         enum:
                           - 'yes'
                           - 'no'
                         description: Side selected for the leg
-                        x-parser-schema-id: <anonymous-schema-230>
+                        x-parser-schema-id: <anonymous-schema-246>
                       yes_settlement_value_dollars:
                         type: string
                         description: >-
@@ -374,9 +374,9 @@ operations:
                           Omitted when unavailable.
                         x-rust-type: common::types::Price
                         x-rust-serialize-with: ws::dto::serde_money::serialize_option_price_dollars
-                        x-parser-schema-id: <anonymous-schema-231>
-                    x-parser-schema-id: <anonymous-schema-227>
-                  x-parser-schema-id: <anonymous-schema-226>
+                        x-parser-schema-id: <anonymous-schema-247>
+                    x-parser-schema-id: <anonymous-schema-243>
+                  x-parser-schema-id: <anonymous-schema-242>
                 rfq_batch_id:
                   type: string
                   description: >-
@@ -391,8 +391,8 @@ operations:
                     confirming it lapses with the same penalty as cancelling;
                     and `rfq_creator_id` on its quote messages is the shared
                     placeholder.
-                  x-parser-schema-id: <anonymous-schema-232>
-              x-parser-schema-id: <anonymous-schema-216>
+                  x-parser-schema-id: <anonymous-schema-248>
+              x-parser-schema-id: <anonymous-schema-232>
             sending_ts_ms: &ref_2
               type: integer
               format: int64
@@ -519,7 +519,7 @@ operations:
             type:
               type: string
               const: rfq_deleted
-              x-parser-schema-id: <anonymous-schema-233>
+              x-parser-schema-id: <anonymous-schema-249>
             sid: *ref_0
             seq: *ref_1
             msg:
@@ -533,7 +533,7 @@ operations:
                 id:
                   type: string
                   description: Unique identifier for the RFQ
-                  x-parser-schema-id: <anonymous-schema-235>
+                  x-parser-schema-id: <anonymous-schema-251>
                 creator_id:
                   type: string
                   x-rust-type: crate::wire::PublicCommunicationsId
@@ -543,40 +543,40 @@ operations:
                     shared placeholder
                     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
                     (SHA-256 of empty input). The creator sees their normal ID.
-                  x-parser-schema-id: <anonymous-schema-236>
+                  x-parser-schema-id: <anonymous-schema-252>
                 market_ticker:
                   type: string
                   description: Market ticker for the RFQ
-                  x-parser-schema-id: <anonymous-schema-237>
+                  x-parser-schema-id: <anonymous-schema-253>
                 event_ticker:
                   type: string
                   description: Event ticker (optional)
-                  x-parser-schema-id: <anonymous-schema-238>
+                  x-parser-schema-id: <anonymous-schema-254>
                 contracts_fp:
                   type: string
                   description: Fixed-point contracts requested (2 decimals) (optional)
                   x-rust-type: i64
                   x-rust-serialize-with: >-
                     ws::dto::serde_money::serialize_optional_centicount_fixed_point_count
-                  x-parser-schema-id: <anonymous-schema-239>
+                  x-parser-schema-id: <anonymous-schema-255>
                 target_cost_dollars:
                   type: string
                   description: Target cost in dollars (optional)
                   x-rust-type: crate::wire::CenticentDollars
-                  x-parser-schema-id: <anonymous-schema-240>
+                  x-parser-schema-id: <anonymous-schema-256>
                 deleted_ts:
                   type: string
                   x-rust-type: crate::wire::RfqTimestamp
                   description: Timestamp when the RFQ was deleted
                   format: date-time
-                  x-parser-schema-id: <anonymous-schema-241>
+                  x-parser-schema-id: <anonymous-schema-257>
                 rfq_batch_id:
                   type: string
                   description: >-
                     Identifier of the RFQ batch this RFQ is a child of, which
                     closed with it. Omitted for an RFQ outside a batch.
-                  x-parser-schema-id: <anonymous-schema-242>
-              x-parser-schema-id: <anonymous-schema-234>
+                  x-parser-schema-id: <anonymous-schema-258>
+              x-parser-schema-id: <anonymous-schema-250>
             sending_ts_ms: *ref_2
           x-parser-schema-id: rfqDeletedPayload
         title: RFQ Deleted
@@ -720,7 +720,7 @@ operations:
             type:
               type: string
               const: quote_created
-              x-parser-schema-id: <anonymous-schema-243>
+              x-parser-schema-id: <anonymous-schema-259>
             sid: *ref_0
             seq: *ref_1
             msg:
@@ -738,16 +738,16 @@ operations:
                 quote_id:
                   type: string
                   description: Unique identifier for the quote
-                  x-parser-schema-id: <anonymous-schema-245>
+                  x-parser-schema-id: <anonymous-schema-261>
                 rfq_id:
                   type: string
                   description: Identifier of the RFQ this quote is for
-                  x-parser-schema-id: <anonymous-schema-246>
+                  x-parser-schema-id: <anonymous-schema-262>
                 quote_creator_id:
                   type: string
                   x-rust-type: crate::wire::PublicCommunicationsId
                   description: Public communications ID of the quote creator (anonymized)
-                  x-parser-schema-id: <anonymous-schema-247>
+                  x-parser-schema-id: <anonymous-schema-263>
                 rfq_creator_id:
                   type: string
                   x-rust-type: crate::wire::PublicCommunicationsId
@@ -759,52 +759,52 @@ operations:
                     (SHA-256 of empty input). The creator sees their normal ID.
                     On a quote on a child RFQ of an RFQ batch, always the
                     placeholder.
-                  x-parser-schema-id: <anonymous-schema-248>
+                  x-parser-schema-id: <anonymous-schema-264>
                 market_ticker:
                   type: string
                   description: Market ticker for the quote
-                  x-parser-schema-id: <anonymous-schema-249>
+                  x-parser-schema-id: <anonymous-schema-265>
                 event_ticker:
                   type: string
                   description: Event ticker (optional)
-                  x-parser-schema-id: <anonymous-schema-250>
+                  x-parser-schema-id: <anonymous-schema-266>
                 yes_bid_dollars:
                   type: string
                   description: Yes side bid price in dollars
                   x-rust-type: common::types::Price
                   x-rust-serialize-with: ws::dto::serde_money::serialize_price_dollars
-                  x-parser-schema-id: <anonymous-schema-251>
+                  x-parser-schema-id: <anonymous-schema-267>
                 no_bid_dollars:
                   type: string
                   description: No side bid price in dollars
                   x-rust-type: common::types::Price
                   x-rust-serialize-with: ws::dto::serde_money::serialize_price_dollars
-                  x-parser-schema-id: <anonymous-schema-252>
+                  x-parser-schema-id: <anonymous-schema-268>
                 yes_contracts_offered_fp:
                   type: string
                   description: Fixed-point yes contracts offered (2 decimals) (optional)
                   x-rust-type: i64
                   x-rust-serialize-with: >-
                     ws::dto::serde_money::serialize_optional_centicount_fixed_point_count
-                  x-parser-schema-id: <anonymous-schema-253>
+                  x-parser-schema-id: <anonymous-schema-269>
                 no_contracts_offered_fp:
                   type: string
                   description: Fixed-point no contracts offered (2 decimals) (optional)
                   x-rust-type: i64
                   x-rust-serialize-with: >-
                     ws::dto::serde_money::serialize_optional_centicount_fixed_point_count
-                  x-parser-schema-id: <anonymous-schema-254>
+                  x-parser-schema-id: <anonymous-schema-270>
                 rfq_target_cost_dollars:
                   type: string
                   description: Target cost from the RFQ in dollars (optional)
                   x-rust-type: crate::wire::CenticentDollars
-                  x-parser-schema-id: <anonymous-schema-255>
+                  x-parser-schema-id: <anonymous-schema-271>
                 created_ts:
                   type: string
                   x-rust-type: crate::wire::RfqTimestamp
                   description: Timestamp when the quote was created
                   format: date-time
-                  x-parser-schema-id: <anonymous-schema-256>
+                  x-parser-schema-id: <anonymous-schema-272>
                 subaccount:
                   type: integer
                   description: >
@@ -813,8 +813,8 @@ operations:
 
                     Contains your own subaccount number; the counterparty's
                     subaccount is never shared.
-                  x-parser-schema-id: <anonymous-schema-257>
-              x-parser-schema-id: <anonymous-schema-244>
+                  x-parser-schema-id: <anonymous-schema-273>
+              x-parser-schema-id: <anonymous-schema-260>
             sending_ts_ms: *ref_2
           x-parser-schema-id: quoteCreatedPayload
         title: Quote Created
@@ -973,7 +973,7 @@ operations:
             type:
               type: string
               const: quote_accepted
-              x-parser-schema-id: <anonymous-schema-258>
+              x-parser-schema-id: <anonymous-schema-274>
             sid: *ref_0
             seq: *ref_1
             msg:
@@ -992,16 +992,16 @@ operations:
                   description: >-
                     Unique identifier of the quote that executes. It can differ
                     from the quote the RFQ creator named
-                  x-parser-schema-id: <anonymous-schema-260>
+                  x-parser-schema-id: <anonymous-schema-276>
                 rfq_id:
                   type: string
                   description: Identifier of the RFQ this quote is for
-                  x-parser-schema-id: <anonymous-schema-261>
+                  x-parser-schema-id: <anonymous-schema-277>
                 quote_creator_id:
                   type: string
                   x-rust-type: crate::wire::PublicCommunicationsId
                   description: Public communications ID of the quote creator (anonymized)
-                  x-parser-schema-id: <anonymous-schema-262>
+                  x-parser-schema-id: <anonymous-schema-278>
                 rfq_creator_id:
                   type: string
                   x-rust-type: crate::wire::PublicCommunicationsId
@@ -1013,60 +1013,60 @@ operations:
                     (SHA-256 of empty input). The creator sees their normal ID.
                     On a quote on a child RFQ of an RFQ batch, always the
                     placeholder.
-                  x-parser-schema-id: <anonymous-schema-263>
+                  x-parser-schema-id: <anonymous-schema-279>
                 market_ticker:
                   type: string
                   description: Market ticker for the quote
-                  x-parser-schema-id: <anonymous-schema-264>
+                  x-parser-schema-id: <anonymous-schema-280>
                 event_ticker:
                   type: string
                   description: Event ticker (optional)
-                  x-parser-schema-id: <anonymous-schema-265>
+                  x-parser-schema-id: <anonymous-schema-281>
                 yes_bid_dollars:
                   type: string
                   description: Yes side bid price in dollars
                   x-rust-type: common::types::Price
                   x-rust-serialize-with: ws::dto::serde_money::serialize_price_dollars
-                  x-parser-schema-id: <anonymous-schema-266>
+                  x-parser-schema-id: <anonymous-schema-282>
                 no_bid_dollars:
                   type: string
                   description: No side bid price in dollars
                   x-rust-type: common::types::Price
                   x-rust-serialize-with: ws::dto::serde_money::serialize_price_dollars
-                  x-parser-schema-id: <anonymous-schema-267>
+                  x-parser-schema-id: <anonymous-schema-283>
                 accepted_side:
                   type: string
                   description: Which side was accepted (yes/no) (optional)
                   enum:
                     - 'yes'
                     - 'no'
-                  x-parser-schema-id: <anonymous-schema-268>
+                  x-parser-schema-id: <anonymous-schema-284>
                 contracts_accepted_fp:
                   type: string
                   description: Fixed-point contracts accepted (2 decimals) (optional)
                   x-rust-type: i64
                   x-rust-serialize-with: >-
                     ws::dto::serde_money::serialize_optional_centicount_fixed_point_count
-                  x-parser-schema-id: <anonymous-schema-269>
+                  x-parser-schema-id: <anonymous-schema-285>
                 yes_contracts_offered_fp:
                   type: string
                   description: Fixed-point yes contracts offered (2 decimals) (optional)
                   x-rust-type: i64
                   x-rust-serialize-with: >-
                     ws::dto::serde_money::serialize_optional_centicount_fixed_point_count
-                  x-parser-schema-id: <anonymous-schema-270>
+                  x-parser-schema-id: <anonymous-schema-286>
                 no_contracts_offered_fp:
                   type: string
                   description: Fixed-point no contracts offered (2 decimals) (optional)
                   x-rust-type: i64
                   x-rust-serialize-with: >-
                     ws::dto::serde_money::serialize_optional_centicount_fixed_point_count
-                  x-parser-schema-id: <anonymous-schema-271>
+                  x-parser-schema-id: <anonymous-schema-287>
                 rfq_target_cost_dollars:
                   type: string
                   description: Target cost from the RFQ in dollars (optional)
                   x-rust-type: crate::wire::CenticentDollars
-                  x-parser-schema-id: <anonymous-schema-272>
+                  x-parser-schema-id: <anonymous-schema-288>
                 subaccount:
                   type: integer
                   description: >
@@ -1075,8 +1075,8 @@ operations:
 
                     Contains your own subaccount number; the counterparty's
                     subaccount is never shared.
-                  x-parser-schema-id: <anonymous-schema-273>
-              x-parser-schema-id: <anonymous-schema-259>
+                  x-parser-schema-id: <anonymous-schema-289>
+              x-parser-schema-id: <anonymous-schema-275>
             sending_ts_ms: *ref_2
           x-parser-schema-id: quoteAcceptedPayload
         title: Quote Accepted
@@ -1218,7 +1218,7 @@ operations:
             type:
               type: string
               const: quote_executed
-              x-parser-schema-id: <anonymous-schema-274>
+              x-parser-schema-id: <anonymous-schema-290>
             sid: *ref_0
             seq: *ref_1
             msg:
@@ -1236,43 +1236,43 @@ operations:
                 quote_id:
                   type: string
                   description: Unique identifier for the quote that was executed
-                  x-parser-schema-id: <anonymous-schema-276>
+                  x-parser-schema-id: <anonymous-schema-292>
                 rfq_id:
                   type: string
                   description: Identifier of the RFQ this quote was for
-                  x-parser-schema-id: <anonymous-schema-277>
+                  x-parser-schema-id: <anonymous-schema-293>
                 quote_creator_id:
                   type: string
                   x-rust-type: crate::wire::PublicCommunicationsId
                   description: Anonymized identifier for the quote creator
-                  x-parser-schema-id: <anonymous-schema-278>
+                  x-parser-schema-id: <anonymous-schema-294>
                 rfq_creator_id:
                   type: string
                   x-rust-type: crate::wire::PublicCommunicationsId
                   description: Anonymized identifier for the RFQ creator
-                  x-parser-schema-id: <anonymous-schema-279>
+                  x-parser-schema-id: <anonymous-schema-295>
                 order_id:
                   type: string
                   description: >-
                     Your order ID resulting from the quote execution. Use this
                     to match with fill messages
-                  x-parser-schema-id: <anonymous-schema-280>
+                  x-parser-schema-id: <anonymous-schema-296>
                 client_order_id:
                   type: string
                   description: >-
                     Your client order ID for the executed order. Use this to
                     correlate with fill messages
-                  x-parser-schema-id: <anonymous-schema-281>
+                  x-parser-schema-id: <anonymous-schema-297>
                 market_ticker:
                   type: string
                   description: Market ticker for the executed quote
-                  x-parser-schema-id: <anonymous-schema-282>
+                  x-parser-schema-id: <anonymous-schema-298>
                 executed_ts:
                   type: string
                   x-rust-type: crate::wire::RfqTimestamp
                   description: Timestamp when the quote was executed and orders were placed
                   format: date-time
-                  x-parser-schema-id: <anonymous-schema-283>
+                  x-parser-schema-id: <anonymous-schema-299>
                 subaccount:
                   type: integer
                   description: >
@@ -1281,14 +1281,14 @@ operations:
 
                     Contains your own subaccount number; the counterparty's
                     subaccount is never shared.
-                  x-parser-schema-id: <anonymous-schema-284>
+                  x-parser-schema-id: <anonymous-schema-300>
                 rfq_batch_id:
                   type: string
                   description: >-
                     Identifier of the RFQ batch, when the quote is on a child
                     RFQ of an RFQ batch. Omitted otherwise.
-                  x-parser-schema-id: <anonymous-schema-285>
-              x-parser-schema-id: <anonymous-schema-275>
+                  x-parser-schema-id: <anonymous-schema-301>
+              x-parser-schema-id: <anonymous-schema-291>
             sending_ts_ms: *ref_2
           x-parser-schema-id: quoteExecutedPayload
         title: Quote Executed
@@ -1463,7 +1463,7 @@ operations:
             type:
               type: string
               const: rfq_batch_created
-              x-parser-schema-id: <anonymous-schema-286>
+              x-parser-schema-id: <anonymous-schema-302>
             sid: *ref_0
             seq: *ref_1
             msg:
@@ -1478,7 +1478,7 @@ operations:
                 id:
                   type: string
                   description: Unique identifier for the RFQ batch
-                  x-parser-schema-id: <anonymous-schema-288>
+                  x-parser-schema-id: <anonymous-schema-304>
                 creator_id:
                   type: string
                   x-rust-type: crate::wire::PublicCommunicationsId
@@ -1488,13 +1488,13 @@ operations:
                     users receive the shared placeholder
                     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
                     (SHA-256 of empty input). The creator sees their normal ID.
-                  x-parser-schema-id: <anonymous-schema-289>
+                  x-parser-schema-id: <anonymous-schema-305>
                 created_ts:
                   type: string
                   x-rust-type: crate::wire::RfqTimestamp
                   description: Timestamp when the RFQ batch was created
                   format: date-time
-                  x-parser-schema-id: <anonymous-schema-290>
+                  x-parser-schema-id: <anonymous-schema-306>
                 allowed_leg_misses:
                   type: integer
                   minimum: 0
@@ -1505,7 +1505,7 @@ operations:
                     same value when it is above `0`. Omitted when the rule could
                     not be read: do not treat the batch's combos as standard
                     then.
-                  x-parser-schema-id: <anonymous-schema-291>
+                  x-parser-schema-id: <anonymous-schema-307>
                 legs:
                   type: array
                   description: Distinct legs across the batch's combos, each listed once
@@ -1519,18 +1519,18 @@ operations:
                       event_ticker:
                         type: string
                         description: Event ticker for the leg
-                        x-parser-schema-id: <anonymous-schema-294>
+                        x-parser-schema-id: <anonymous-schema-310>
                       market_ticker:
                         type: string
                         description: Market ticker for the leg
-                        x-parser-schema-id: <anonymous-schema-295>
+                        x-parser-schema-id: <anonymous-schema-311>
                       side:
                         type: string
                         enum:
                           - 'yes'
                           - 'no'
                         description: Side selected for the leg
-                        x-parser-schema-id: <anonymous-schema-296>
+                        x-parser-schema-id: <anonymous-schema-312>
                       yes_settlement_value_dollars:
                         type: string
                         description: >-
@@ -1538,9 +1538,9 @@ operations:
                           when unavailable.
                         x-rust-type: common::types::Price
                         x-rust-serialize-with: ws::dto::serde_money::serialize_option_price_dollars
-                        x-parser-schema-id: <anonymous-schema-297>
-                    x-parser-schema-id: <anonymous-schema-293>
-                  x-parser-schema-id: <anonymous-schema-292>
+                        x-parser-schema-id: <anonymous-schema-313>
+                    x-parser-schema-id: <anonymous-schema-309>
+                  x-parser-schema-id: <anonymous-schema-308>
                 rfqs:
                   type: array
                   description: The child RFQs, in the order they were requested
@@ -1554,15 +1554,15 @@ operations:
                       id:
                         type: string
                         description: Unique identifier for the child RFQ
-                        x-parser-schema-id: <anonymous-schema-300>
+                        x-parser-schema-id: <anonymous-schema-316>
                       market_ticker:
                         type: string
                         description: Combo market ticker of the child RFQ
-                        x-parser-schema-id: <anonymous-schema-301>
+                        x-parser-schema-id: <anonymous-schema-317>
                       event_ticker:
                         type: string
                         description: Event ticker (optional)
-                        x-parser-schema-id: <anonymous-schema-302>
+                        x-parser-schema-id: <anonymous-schema-318>
                       contracts_fp:
                         type: string
                         description: >-
@@ -1571,26 +1571,26 @@ operations:
                         x-rust-type: i64
                         x-rust-serialize-with: >-
                           ws::dto::serde_money::serialize_optional_centicount_fixed_point_count
-                        x-parser-schema-id: <anonymous-schema-303>
+                        x-parser-schema-id: <anonymous-schema-319>
                       target_cost_dollars:
                         type: string
                         description: Target cost in dollars (optional)
                         x-rust-type: crate::wire::CenticentDollars
-                        x-parser-schema-id: <anonymous-schema-304>
+                        x-parser-schema-id: <anonymous-schema-320>
                       mve_collection_ticker:
                         type: string
                         description: Multivariate event collection ticker (optional)
-                        x-parser-schema-id: <anonymous-schema-305>
+                        x-parser-schema-id: <anonymous-schema-321>
                       leg_indices:
                         type: array
                         description: Indexes into legs of this combo's legs
                         items:
                           type: integer
-                          x-parser-schema-id: <anonymous-schema-307>
-                        x-parser-schema-id: <anonymous-schema-306>
-                    x-parser-schema-id: <anonymous-schema-299>
-                  x-parser-schema-id: <anonymous-schema-298>
-              x-parser-schema-id: <anonymous-schema-287>
+                          x-parser-schema-id: <anonymous-schema-323>
+                        x-parser-schema-id: <anonymous-schema-322>
+                    x-parser-schema-id: <anonymous-schema-315>
+                  x-parser-schema-id: <anonymous-schema-314>
+              x-parser-schema-id: <anonymous-schema-303>
             sending_ts_ms: *ref_2
           x-parser-schema-id: rfqBatchCreatedPayload
         title: RFQ Batch Created
@@ -1730,7 +1730,7 @@ operations:
             type:
               type: string
               const: rfq_batch_deleted
-              x-parser-schema-id: <anonymous-schema-308>
+              x-parser-schema-id: <anonymous-schema-324>
             sid: *ref_0
             seq: *ref_1
             msg:
@@ -1744,28 +1744,28 @@ operations:
                 id:
                   type: string
                   description: Unique identifier for the RFQ batch
-                  x-parser-schema-id: <anonymous-schema-310>
+                  x-parser-schema-id: <anonymous-schema-326>
                 creator_id:
                   type: string
                   x-rust-type: crate::wire::PublicCommunicationsId
                   description: >-
                     Public communications ID of the batch creator, obscured as
                     in rfq_batch_created
-                  x-parser-schema-id: <anonymous-schema-311>
+                  x-parser-schema-id: <anonymous-schema-327>
                 rfq_ids:
                   type: array
                   description: The child RFQs, which closed with the batch
                   items:
                     type: string
-                    x-parser-schema-id: <anonymous-schema-313>
-                  x-parser-schema-id: <anonymous-schema-312>
+                    x-parser-schema-id: <anonymous-schema-329>
+                  x-parser-schema-id: <anonymous-schema-328>
                 deleted_ts:
                   type: string
                   x-rust-type: crate::wire::RfqTimestamp
                   description: Timestamp when the RFQ batch closed
                   format: date-time
-                  x-parser-schema-id: <anonymous-schema-314>
-              x-parser-schema-id: <anonymous-schema-309>
+                  x-parser-schema-id: <anonymous-schema-330>
+              x-parser-schema-id: <anonymous-schema-325>
             sending_ts_ms: *ref_2
           x-parser-schema-id: rfqBatchDeletedPayload
         title: RFQ Batch Deleted
@@ -1914,7 +1914,7 @@ operations:
             type:
               type: string
               const: batch_quote_created
-              x-parser-schema-id: <anonymous-schema-315>
+              x-parser-schema-id: <anonymous-schema-331>
             sid: *ref_0
             seq: *ref_1
             msg:
@@ -1929,22 +1929,22 @@ operations:
                 batch_quote_id:
                   type: string
                   description: Unique identifier for the batch quote
-                  x-parser-schema-id: <anonymous-schema-317>
+                  x-parser-schema-id: <anonymous-schema-333>
                 rfq_batch_id:
                   type: string
                   description: Identifier of the RFQ batch this batch quote prices
-                  x-parser-schema-id: <anonymous-schema-318>
+                  x-parser-schema-id: <anonymous-schema-334>
                 quote_creator_id:
                   type: string
                   x-rust-type: crate::wire::PublicCommunicationsId
                   description: Your public communications ID as the batch quote creator
-                  x-parser-schema-id: <anonymous-schema-319>
+                  x-parser-schema-id: <anonymous-schema-335>
                 created_ts:
                   type: string
                   x-rust-type: crate::wire::RfqTimestamp
                   description: Timestamp when the batch quote was created
                   format: date-time
-                  x-parser-schema-id: <anonymous-schema-320>
+                  x-parser-schema-id: <anonymous-schema-336>
                 quotes:
                   type: array
                   description: One quote per child RFQ
@@ -1960,31 +1960,31 @@ operations:
                       quote_id:
                         type: string
                         description: Identifier the child quote keeps if it wins the child
-                        x-parser-schema-id: <anonymous-schema-323>
+                        x-parser-schema-id: <anonymous-schema-339>
                       rfq_id:
                         type: string
                         description: Identifier of the child RFQ
-                        x-parser-schema-id: <anonymous-schema-324>
+                        x-parser-schema-id: <anonymous-schema-340>
                       market_ticker:
                         type: string
                         description: Combo market ticker of the child RFQ
-                        x-parser-schema-id: <anonymous-schema-325>
+                        x-parser-schema-id: <anonymous-schema-341>
                       event_ticker:
                         type: string
                         description: Event ticker (optional)
-                        x-parser-schema-id: <anonymous-schema-326>
+                        x-parser-schema-id: <anonymous-schema-342>
                       yes_bid_dollars:
                         type: string
                         description: Yes side bid price in dollars
                         x-rust-type: common::types::Price
                         x-rust-serialize-with: ws::dto::serde_money::serialize_price_dollars
-                        x-parser-schema-id: <anonymous-schema-327>
+                        x-parser-schema-id: <anonymous-schema-343>
                       no_bid_dollars:
                         type: string
                         description: No side bid price in dollars
                         x-rust-type: common::types::Price
                         x-rust-serialize-with: ws::dto::serde_money::serialize_price_dollars
-                        x-parser-schema-id: <anonymous-schema-328>
+                        x-parser-schema-id: <anonymous-schema-344>
                       yes_contracts_offered_fp:
                         type: string
                         description: >-
@@ -1993,7 +1993,7 @@ operations:
                         x-rust-type: i64
                         x-rust-serialize-with: >-
                           ws::dto::serde_money::serialize_optional_centicount_fixed_point_count
-                        x-parser-schema-id: <anonymous-schema-329>
+                        x-parser-schema-id: <anonymous-schema-345>
                       no_contracts_offered_fp:
                         type: string
                         description: >-
@@ -2002,14 +2002,14 @@ operations:
                         x-rust-type: i64
                         x-rust-serialize-with: >-
                           ws::dto::serde_money::serialize_optional_centicount_fixed_point_count
-                        x-parser-schema-id: <anonymous-schema-330>
+                        x-parser-schema-id: <anonymous-schema-346>
                       rfq_target_cost_dollars:
                         type: string
                         description: Target cost from the child RFQ in dollars (optional)
                         x-rust-type: crate::wire::CenticentDollars
-                        x-parser-schema-id: <anonymous-schema-331>
-                    x-parser-schema-id: <anonymous-schema-322>
-                  x-parser-schema-id: <anonymous-schema-321>
+                        x-parser-schema-id: <anonymous-schema-347>
+                    x-parser-schema-id: <anonymous-schema-338>
+                  x-parser-schema-id: <anonymous-schema-337>
                 subaccount:
                   type: integer
                   description: >
@@ -2017,8 +2017,8 @@ operations:
                     subaccount.
 
                     Contains your own subaccount number.
-                  x-parser-schema-id: <anonymous-schema-332>
-              x-parser-schema-id: <anonymous-schema-316>
+                  x-parser-schema-id: <anonymous-schema-348>
+              x-parser-schema-id: <anonymous-schema-332>
             sending_ts_ms: *ref_2
           x-parser-schema-id: batchQuoteCreatedPayload
         title: Batch Quote Created
@@ -2215,7 +2215,7 @@ operations:
             type:
               type: string
               const: rfq_batch_best_quotes
-              x-parser-schema-id: <anonymous-schema-333>
+              x-parser-schema-id: <anonymous-schema-349>
             sid: *ref_0
             seq: *ref_1
             msg:
@@ -2231,13 +2231,13 @@ operations:
                 rfq_batch_id:
                   type: string
                   description: Identifier of your RFQ batch
-                  x-parser-schema-id: <anonymous-schema-335>
+                  x-parser-schema-id: <anonymous-schema-351>
                 client_batch_id:
                   type: string
                   description: >-
                     The client_batch_id you gave when creating the batch.
                     Omitted when none was given.
-                  x-parser-schema-id: <anonymous-schema-336>
+                  x-parser-schema-id: <anonymous-schema-352>
                 version:
                   type: integer
                   format: int64
@@ -2246,25 +2246,25 @@ operations:
                     Increases with every snapshot of this batch. Apply a
                     snapshot only if its version is greater than the last one
                     you applied.
-                  x-parser-schema-id: <anonymous-schema-337>
+                  x-parser-schema-id: <anonymous-schema-353>
                 updated_ts:
                   type: string
                   x-rust-type: crate::wire::RfqTimestamp
                   description: Timestamp when a best bid last changed
                   format: date-time
-                  x-parser-schema-id: <anonymous-schema-338>
+                  x-parser-schema-id: <anonymous-schema-354>
                 yes_complete:
                   type: boolean
                   description: >-
                     Whether every child has a yes bid, so the batch can be
                     accepted on the yes side
-                  x-parser-schema-id: <anonymous-schema-339>
+                  x-parser-schema-id: <anonymous-schema-355>
                 no_complete:
                   type: boolean
                   description: >-
                     Whether every child has a no bid, so the batch can be
                     accepted on the no side
-                  x-parser-schema-id: <anonymous-schema-340>
+                  x-parser-schema-id: <anonymous-schema-356>
                 rfqs:
                   type: array
                   description: >-
@@ -2279,15 +2279,15 @@ operations:
                       rfq_id:
                         type: string
                         description: Identifier of the child RFQ
-                        x-parser-schema-id: <anonymous-schema-343>
+                        x-parser-schema-id: <anonymous-schema-359>
                       market_ticker:
                         type: string
                         description: Combo market ticker of the child RFQ
-                        x-parser-schema-id: <anonymous-schema-344>
+                        x-parser-schema-id: <anonymous-schema-360>
                       event_ticker:
                         type: string
                         description: Event ticker (optional)
-                        x-parser-schema-id: <anonymous-schema-345>
+                        x-parser-schema-id: <anonymous-schema-361>
                       yes_bid_dollars:
                         type: string
                         description: >-
@@ -2295,7 +2295,7 @@ operations:
                           no maker bids yes on this child.
                         x-rust-type: common::types::Price
                         x-rust-serialize-with: ws::dto::serde_money::serialize_option_price_dollars
-                        x-parser-schema-id: <anonymous-schema-346>
+                        x-parser-schema-id: <anonymous-schema-362>
                       no_bid_dollars:
                         type: string
                         description: >-
@@ -2303,7 +2303,7 @@ operations:
                           maker bids no on this child.
                         x-rust-type: common::types::Price
                         x-rust-serialize-with: ws::dto::serde_money::serialize_option_price_dollars
-                        x-parser-schema-id: <anonymous-schema-347>
+                        x-parser-schema-id: <anonymous-schema-363>
                       contracts_fp:
                         type: string
                         description: >-
@@ -2313,7 +2313,7 @@ operations:
                         x-rust-type: i64
                         x-rust-serialize-with: >-
                           ws::dto::serde_money::serialize_optional_centicount_fixed_point_count
-                        x-parser-schema-id: <anonymous-schema-348>
+                        x-parser-schema-id: <anonymous-schema-364>
                       yes_contracts_offered_fp:
                         type: string
                         description: >-
@@ -2323,7 +2323,7 @@ operations:
                         x-rust-type: i64
                         x-rust-serialize-with: >-
                           ws::dto::serde_money::serialize_optional_centicount_fixed_point_count
-                        x-parser-schema-id: <anonymous-schema-349>
+                        x-parser-schema-id: <anonymous-schema-365>
                       no_contracts_offered_fp:
                         type: string
                         description: >-
@@ -2333,14 +2333,14 @@ operations:
                         x-rust-type: i64
                         x-rust-serialize-with: >-
                           ws::dto::serde_money::serialize_optional_centicount_fixed_point_count
-                        x-parser-schema-id: <anonymous-schema-350>
+                        x-parser-schema-id: <anonymous-schema-366>
                       rfq_target_cost_dollars:
                         type: string
                         description: Target cost from the child RFQ in dollars (optional)
                         x-rust-type: crate::wire::CenticentDollars
-                        x-parser-schema-id: <anonymous-schema-351>
-                    x-parser-schema-id: <anonymous-schema-342>
-                  x-parser-schema-id: <anonymous-schema-341>
+                        x-parser-schema-id: <anonymous-schema-367>
+                    x-parser-schema-id: <anonymous-schema-358>
+                  x-parser-schema-id: <anonymous-schema-357>
                 subaccount:
                   type: integer
                   description: >
@@ -2348,8 +2348,8 @@ operations:
                     subaccount.
 
                     Contains your own subaccount number.
-                  x-parser-schema-id: <anonymous-schema-352>
-              x-parser-schema-id: <anonymous-schema-334>
+                  x-parser-schema-id: <anonymous-schema-368>
+              x-parser-schema-id: <anonymous-schema-350>
             sending_ts_ms: *ref_2
           x-parser-schema-id: rfqBatchBestQuotesPayload
         title: RFQ Batch Best Quotes
@@ -2545,7 +2545,7 @@ operations:
             type:
               type: string
               const: batch_quote_accepted
-              x-parser-schema-id: <anonymous-schema-353>
+              x-parser-schema-id: <anonymous-schema-369>
             sid: *ref_0
             seq: *ref_1
             msg:
@@ -2564,23 +2564,23 @@ operations:
                   description: >-
                     Identifier of your batch quote. Confirm the children you won
                     with it.
-                  x-parser-schema-id: <anonymous-schema-355>
+                  x-parser-schema-id: <anonymous-schema-371>
                 rfq_batch_id:
                   type: string
                   description: Identifier of the RFQ batch
-                  x-parser-schema-id: <anonymous-schema-356>
+                  x-parser-schema-id: <anonymous-schema-372>
                 quote_creator_id:
                   type: string
                   x-rust-type: crate::wire::PublicCommunicationsId
                   description: Your public communications ID as the batch quote creator
-                  x-parser-schema-id: <anonymous-schema-357>
+                  x-parser-schema-id: <anonymous-schema-373>
                 rfq_creator_id:
                   type: string
                   x-rust-type: crate::wire::PublicCommunicationsId
                   description: >-
                     Public communications ID of the RFQ batch creator, obscured
                     as in quote_accepted
-                  x-parser-schema-id: <anonymous-schema-358>
+                  x-parser-schema-id: <anonymous-schema-374>
                 accepted_side:
                   type: string
                   description: >-
@@ -2589,13 +2589,13 @@ operations:
                   enum:
                     - 'yes'
                     - 'no'
-                  x-parser-schema-id: <anonymous-schema-359>
+                  x-parser-schema-id: <anonymous-schema-375>
                 accepted_ts:
                   type: string
                   x-rust-type: crate::wire::RfqTimestamp
                   description: Timestamp when the RFQ batch was accepted
                   format: date-time
-                  x-parser-schema-id: <anonymous-schema-360>
+                  x-parser-schema-id: <anonymous-schema-376>
                 quotes:
                   type: array
                   description: >-
@@ -2613,31 +2613,31 @@ operations:
                       quote_id:
                         type: string
                         description: Identifier of the accepted child quote
-                        x-parser-schema-id: <anonymous-schema-363>
+                        x-parser-schema-id: <anonymous-schema-379>
                       rfq_id:
                         type: string
                         description: Identifier of the child RFQ
-                        x-parser-schema-id: <anonymous-schema-364>
+                        x-parser-schema-id: <anonymous-schema-380>
                       market_ticker:
                         type: string
                         description: Combo market ticker of the child RFQ
-                        x-parser-schema-id: <anonymous-schema-365>
+                        x-parser-schema-id: <anonymous-schema-381>
                       event_ticker:
                         type: string
                         description: Event ticker (optional)
-                        x-parser-schema-id: <anonymous-schema-366>
+                        x-parser-schema-id: <anonymous-schema-382>
                       yes_bid_dollars:
                         type: string
                         description: Yes side bid price in dollars
                         x-rust-type: common::types::Price
                         x-rust-serialize-with: ws::dto::serde_money::serialize_price_dollars
-                        x-parser-schema-id: <anonymous-schema-367>
+                        x-parser-schema-id: <anonymous-schema-383>
                       no_bid_dollars:
                         type: string
                         description: No side bid price in dollars
                         x-rust-type: common::types::Price
                         x-rust-serialize-with: ws::dto::serde_money::serialize_price_dollars
-                        x-parser-schema-id: <anonymous-schema-368>
+                        x-parser-schema-id: <anonymous-schema-384>
                       contracts_accepted_fp:
                         type: string
                         description: >-
@@ -2646,7 +2646,7 @@ operations:
                         x-rust-type: i64
                         x-rust-serialize-with: >-
                           ws::dto::serde_money::serialize_optional_centicount_fixed_point_count
-                        x-parser-schema-id: <anonymous-schema-369>
+                        x-parser-schema-id: <anonymous-schema-385>
                       yes_contracts_offered_fp:
                         type: string
                         description: >-
@@ -2655,7 +2655,7 @@ operations:
                         x-rust-type: i64
                         x-rust-serialize-with: >-
                           ws::dto::serde_money::serialize_optional_centicount_fixed_point_count
-                        x-parser-schema-id: <anonymous-schema-370>
+                        x-parser-schema-id: <anonymous-schema-386>
                       no_contracts_offered_fp:
                         type: string
                         description: >-
@@ -2664,14 +2664,14 @@ operations:
                         x-rust-type: i64
                         x-rust-serialize-with: >-
                           ws::dto::serde_money::serialize_optional_centicount_fixed_point_count
-                        x-parser-schema-id: <anonymous-schema-371>
+                        x-parser-schema-id: <anonymous-schema-387>
                       rfq_target_cost_dollars:
                         type: string
                         description: Target cost from the child RFQ in dollars (optional)
                         x-rust-type: crate::wire::CenticentDollars
-                        x-parser-schema-id: <anonymous-schema-372>
-                    x-parser-schema-id: <anonymous-schema-362>
-                  x-parser-schema-id: <anonymous-schema-361>
+                        x-parser-schema-id: <anonymous-schema-388>
+                    x-parser-schema-id: <anonymous-schema-378>
+                  x-parser-schema-id: <anonymous-schema-377>
                 subaccount:
                   type: integer
                   description: >
@@ -2680,8 +2680,8 @@ operations:
 
                     Contains your own subaccount number; the counterparty's
                     subaccount is never shared.
-                  x-parser-schema-id: <anonymous-schema-373>
-              x-parser-schema-id: <anonymous-schema-354>
+                  x-parser-schema-id: <anonymous-schema-389>
+              x-parser-schema-id: <anonymous-schema-370>
             sending_ts_ms: *ref_2
           x-parser-schema-id: batchQuoteAcceptedPayload
         title: Batch Quote Accepted
@@ -2824,7 +2824,7 @@ operations:
             type:
               type: string
               const: rfq_batch_executed
-              x-parser-schema-id: <anonymous-schema-374>
+              x-parser-schema-id: <anonymous-schema-390>
             sid: *ref_0
             seq: *ref_1
             msg:
@@ -2840,38 +2840,38 @@ operations:
                 rfq_batch_id:
                   type: string
                   description: Identifier of your RFQ batch
-                  x-parser-schema-id: <anonymous-schema-376>
+                  x-parser-schema-id: <anonymous-schema-392>
                 client_batch_id:
                   type: string
                   description: >-
                     The client_batch_id you gave when creating the batch.
                     Omitted when none was given.
-                  x-parser-schema-id: <anonymous-schema-377>
+                  x-parser-schema-id: <anonymous-schema-393>
                 rfq_creator_id:
                   type: string
                   x-rust-type: crate::wire::PublicCommunicationsId
                   description: Your public communications ID as the RFQ batch creator
-                  x-parser-schema-id: <anonymous-schema-378>
+                  x-parser-schema-id: <anonymous-schema-394>
                 executed_rfq_ids:
                   type: array
                   description: Child RFQs whose trades executed
                   items:
                     type: string
-                    x-parser-schema-id: <anonymous-schema-380>
-                  x-parser-schema-id: <anonymous-schema-379>
+                    x-parser-schema-id: <anonymous-schema-396>
+                  x-parser-schema-id: <anonymous-schema-395>
                 failed_rfq_ids:
                   type: array
                   description: Child RFQs whose trades failed to execute
                   items:
                     type: string
-                    x-parser-schema-id: <anonymous-schema-382>
-                  x-parser-schema-id: <anonymous-schema-381>
+                    x-parser-schema-id: <anonymous-schema-398>
+                  x-parser-schema-id: <anonymous-schema-397>
                 executed_ts:
                   type: string
                   x-rust-type: crate::wire::RfqTimestamp
                   description: Timestamp when the last child finished
                   format: date-time
-                  x-parser-schema-id: <anonymous-schema-383>
+                  x-parser-schema-id: <anonymous-schema-399>
                 close_reason:
                   type: string
                   description: >-
@@ -2879,7 +2879,7 @@ operations:
                     `execution failed` when none did, and `partially executed`
                     in the rare case that filling one child cancelled a maker
                     order another child needed.
-                  x-parser-schema-id: <anonymous-schema-384>
+                  x-parser-schema-id: <anonymous-schema-400>
                 subaccount:
                   type: integer
                   description: >
@@ -2887,8 +2887,8 @@ operations:
                     subaccount.
 
                     Contains your own subaccount number.
-                  x-parser-schema-id: <anonymous-schema-385>
-              x-parser-schema-id: <anonymous-schema-375>
+                  x-parser-schema-id: <anonymous-schema-401>
+              x-parser-schema-id: <anonymous-schema-391>
             sending_ts_ms: *ref_2
           x-parser-schema-id: rfqBatchExecutedPayload
         title: RFQ Batch Executed
@@ -3025,7 +3025,7 @@ operations:
             type:
               type: string
               const: batch_quote_executed
-              x-parser-schema-id: <anonymous-schema-386>
+              x-parser-schema-id: <anonymous-schema-402>
             sid: *ref_0
             seq: *ref_1
             msg:
@@ -3042,11 +3042,11 @@ operations:
                 batch_quote_id:
                   type: string
                   description: Identifier of your batch quote
-                  x-parser-schema-id: <anonymous-schema-388>
+                  x-parser-schema-id: <anonymous-schema-404>
                 rfq_batch_id:
                   type: string
                   description: Identifier of the RFQ batch
-                  x-parser-schema-id: <anonymous-schema-389>
+                  x-parser-schema-id: <anonymous-schema-405>
                 rfq_creator_id:
                   type: string
                   x-rust-type: crate::wire::PublicCommunicationsId
@@ -3054,27 +3054,27 @@ operations:
                     Public communications ID of the RFQ batch creator. When the
                     creator obscured their ID, it is revealed only if at least
                     one of your children executed.
-                  x-parser-schema-id: <anonymous-schema-390>
+                  x-parser-schema-id: <anonymous-schema-406>
                 executed_rfq_ids:
                   type: array
                   description: Your children whose trades executed
                   items:
                     type: string
-                    x-parser-schema-id: <anonymous-schema-392>
-                  x-parser-schema-id: <anonymous-schema-391>
+                    x-parser-schema-id: <anonymous-schema-408>
+                  x-parser-schema-id: <anonymous-schema-407>
                 failed_rfq_ids:
                   type: array
                   description: Your children whose trades failed to execute
                   items:
                     type: string
-                    x-parser-schema-id: <anonymous-schema-394>
-                  x-parser-schema-id: <anonymous-schema-393>
+                    x-parser-schema-id: <anonymous-schema-410>
+                  x-parser-schema-id: <anonymous-schema-409>
                 executed_ts:
                   type: string
                   x-rust-type: crate::wire::RfqTimestamp
                   description: Timestamp when the last child of the batch finished
                   format: date-time
-                  x-parser-schema-id: <anonymous-schema-395>
+                  x-parser-schema-id: <anonymous-schema-411>
                 close_reason:
                   type: string
                   description: >-
@@ -3082,7 +3082,7 @@ operations:
                     `execution failed` when none did, and `partially executed`
                     in the rare case that filling one child of the batch
                     cancelled a maker order another child needed.
-                  x-parser-schema-id: <anonymous-schema-396>
+                  x-parser-schema-id: <anonymous-schema-412>
                 subaccount:
                   type: integer
                   description: >
@@ -3091,8 +3091,8 @@ operations:
 
                     Contains your own subaccount number; the counterparty's
                     subaccount is never shared.
-                  x-parser-schema-id: <anonymous-schema-397>
-              x-parser-schema-id: <anonymous-schema-387>
+                  x-parser-schema-id: <anonymous-schema-413>
+              x-parser-schema-id: <anonymous-schema-403>
             sending_ts_ms: *ref_2
           x-parser-schema-id: batchQuoteExecutedPayload
         title: Batch Quote Executed

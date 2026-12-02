@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#spread-trading-websocket-public-channel-tickers-channel
 anchor_id: spread-trading-websocket-public-channel-tickers-channel
 api_type: WebSocket
-updated_at: 2026-12-01 19:09:28.935947
+updated_at: 2026-12-02 19:11:02.694310
 ---
 
 # Tickers channel

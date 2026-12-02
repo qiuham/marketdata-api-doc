@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/rfq/basic-workflow
 api_type: REST
-updated_at: 2026-12-01 19:00:36.726999
+updated_at: 2026-12-02 19:03:37.156412
 ---
 
 # Basic Workflow

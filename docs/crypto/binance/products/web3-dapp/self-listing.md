@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/web3-dapp/self-listing
 api_type: Guide
-updated_at: 2026-12-01 18:37:04.204428
+updated_at: 2026-12-02 18:38:33.424669
 ---
 
 # DApp Self-Listing Manual

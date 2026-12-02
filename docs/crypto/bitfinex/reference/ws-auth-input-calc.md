@@ -10,7 +10,7 @@ provider_name: Bitfinex
 product: api
 product_id: bitfinex
 source_url: 'https://docs.bitfinex.com/reference/ws-auth-input-calc'
-updated_at: 2026-12-01
+updated_at: 2026-12-02
 ---
 
 # Calc

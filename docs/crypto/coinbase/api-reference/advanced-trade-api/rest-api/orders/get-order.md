@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/orders/get-order
 api_type: Trading
-updated_at: 2026-12-01 19:05:06.741937
+updated_at: 2026-12-02 19:07:46.104953
 ---
 
 # Get Order

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/agentic-wallet/use-cases/basics/send-tokens
 api_type: Guide
-updated_at: 2026-12-01 18:52:01.840792
+updated_at: 2026-12-02 18:55:03.185349
 ---
 
 # Send Tokens

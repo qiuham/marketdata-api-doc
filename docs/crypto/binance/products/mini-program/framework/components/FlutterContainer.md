@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/FlutterContainer
 api_type: Guide
-updated_at: 2026-12-01 18:51:34.239915
+updated_at: 2026-12-02 18:54:40.505213
 ---
 
 # Container

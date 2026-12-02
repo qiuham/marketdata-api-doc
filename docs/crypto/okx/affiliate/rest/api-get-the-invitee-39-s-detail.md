@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#affiliate-rest-api-get-the-invitee-39-s-detail
 anchor_id: affiliate-rest-api-get-the-invitee-39-s-detail
 api_type: REST
-updated_at: 2026-12-01 19:09:31.825837
+updated_at: 2026-12-02 19:11:05.344332
 ---
 
 # Get the invitee's detail

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-simulate
 api_type: JSON-RPC
-updated_at: 2026-12-01 19:10:47.589851
+updated_at: 2026-12-02 19:12:12.804535
 ---
 
 # private/pme/simulate

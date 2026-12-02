@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/CHANGELOG
 api_type: Changelog
-updated_at: 2026-12-01 18:38:45.724069
+updated_at: 2026-12-02 18:40:19.899809
 ---
 
 # CHANGELOG for Binance's API
@@ -1094,7 +1094,7 @@ to two weeks to complete.
   - Only one subscription per account is allowed on a single connection.
 - Method `userDataStream.subscribe.signature` has been added that allows you to subscribe to the
   User Data Stream without needing to login first.
-  - This also doesn’t require an Ed25519 API Key, and can work with any
+  - This also doesn't require an Ed25519 API Key, and can work with any
     [API Key type](/products/spot/faqs/api_key_types).
   - For [SBE support](/products/spot/faqs/sbe_faq), you need to use at least schema 3:1.
 - Method `session.subscriptions` has been added to list all active subscriptions for the current

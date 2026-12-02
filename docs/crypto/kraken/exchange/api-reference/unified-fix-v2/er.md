@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/api-reference/unified-fix-v2/er'
-updated_at: 2026-12-01
+updated_at: 2026-12-02
 ---
 
 # Execution Report
@@ -261,7 +261,7 @@ Required: Conditional
 
 > [!NOTE]
 >
-> The examples are UAT captures. The symbols, InstrumentIDs and account `12345` are UAT test values: use a contract listed for production and your own account. The ExecID (17) values are in the earlier form, captured before the ExecID change, and will be replaced with captures in the new form after the cutover.
+> The examples are UAT captures. The symbols, InstrumentIDs and account `12345` are UAT test values: use a contract listed for production and your own account. The ExecID (17) values are in the earlier form, captured before the ExecID change; see ExecID (17) on the Execution Report page for the current forms.
 
 ```text New (ExecType=0) theme={null}
 8=FIX.4.4|9=310|35=8|49=KRAKEN-PERPS-TRD|56=CLIENT|34=8|52=20261027-11:40:53.854|37=1793101253854559528|11=1793095839469472|17=UBHY7KGPLYDAA:GRNFEEQXMDRBQ|150=0|39=0|1=12345|55=PBTCUCZ50|48=12184107997830506656|54=2|38=1.0|40=2|44=15.0|59=1|151=1.0|14=0.0|6=0.0|60=20261027-11:40:53.854|381=0.0|58=sell 1 PBTCUCZ50 @ limit 15|10=246|

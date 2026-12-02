@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/position/trading-stop
 api_type: Position
-updated_at: 2026-12-01 19:00:28.408593
+updated_at: 2026-12-02 19:03:31.501913
 ---
 
 # Set Trading Stop

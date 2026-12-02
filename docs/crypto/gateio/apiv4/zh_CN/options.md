@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN/options
 api_type: Trading
-updated_at: 2026-12-01 19:06:48.972067
+updated_at: 2026-12-02 19:09:31.239867
 ---
 
 # Options

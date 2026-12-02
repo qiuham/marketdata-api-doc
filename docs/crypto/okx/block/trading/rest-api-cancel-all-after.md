@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#block-trading-rest-api-cancel-all-after
 anchor_id: block-trading-rest-api-cancel-all-after
 api_type: REST
-updated_at: 2026-12-01 19:09:28.132753
+updated_at: 2026-12-02 19:11:01.926220
 ---
 
 # Cancel All After

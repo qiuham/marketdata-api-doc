@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/faqs/commission_faq
 api_type: Guide
-updated_at: 2026-12-01 18:45:21.390099
+updated_at: 2026-12-02 18:47:53.208129
 ---
 
 # Commission Rates

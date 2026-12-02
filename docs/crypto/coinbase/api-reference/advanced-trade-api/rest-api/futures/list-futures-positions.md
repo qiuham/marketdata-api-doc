@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/futures/list-futures-positions
 api_type: REST
-updated_at: 2026-12-01 19:05:06.214046
+updated_at: 2026-12-02 19:07:45.628404
 ---
 
 # List US Derivatives Positions

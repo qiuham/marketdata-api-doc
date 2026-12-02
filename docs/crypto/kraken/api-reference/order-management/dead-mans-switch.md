@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/order-management/dead-mans-switch'
-updated_at: 2026-12-01
+updated_at: 2026-12-02
 ---
 
 # Dead man's switch

@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/margin-rest/exit-triggers/get-cross-exit-triggers'
-updated_at: 2026-12-01
+updated_at: 2026-12-02
 ---
 
 # Get Cross Exit Triggers

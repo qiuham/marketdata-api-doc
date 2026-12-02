@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/api-reference/unified-fix-v2/ocr'
-updated_at: 2026-12-01
+updated_at: 2026-12-02
 ---
 
 # Order Cancel Request
@@ -21,7 +21,7 @@ FIX
 session: trading
 35=F
 
-Cancels one working order. At least one of OrderID (37) or OrigClOrdID (41) must identify the target; where both are present, OrderID wins. ClOrdID (11) is the identifier of the cancel request itself. On US Perps the order is looked up among the orders cached for this SenderCompID, earlier connections included, not only the orders of the current session, and Side and Symbol (or InstrumentID) must match the order. Success returns an Execution Report with OrdStatus=4. A cancel that Kraken will not act on is answered with an OrderCancelReject (35=9) or, where that is not enabled, a BusinessMessageReject (35=j); a field-level error is answered with a Reject (35=3). Clients should handle all three until the production setting is confirmed.
+Cancels one working order. At least one of OrderID (37) or OrigClOrdID (41) must identify the target; where both are present, OrderID wins. ClOrdID (11) is the identifier of the cancel request itself. On US Perps the order is looked up among the orders cached for this SenderCompID, earlier connections included, not only the orders of the current session, and Side and Symbol (or InstrumentID) must match the order. Success returns an Execution Report with OrdStatus=4. A cancel that Kraken will not act on is answered with an OrderCancelReject (35=9) or, where that is not enabled, a BusinessMessageReject (35=j); a field-level error is answered with a Reject (35=3). Clients should handle all three.
 
 > [!NOTE]
 >
@@ -112,7 +112,7 @@ Time of the business event in UTC, formatted YYYYMMDD-HH:MM:SS.uuu.
 
 > [!NOTE]
 >
-> The examples are UAT captures. The symbols, InstrumentIDs and account `12345` are UAT test values: use a contract listed for production and your own account. The ExecID (17) values are in the earlier form, captured before the ExecID change, and will be replaced with captures in the new form after the cutover.
+> The examples are UAT captures. The symbols, InstrumentIDs and account `12345` are UAT test values: use a contract listed for production and your own account. The ExecID (17) values are in the earlier form, captured before the ExecID change; see ExecID (17) on the Execution Report page for the current forms.
 
 > [accordion] Requests
 >

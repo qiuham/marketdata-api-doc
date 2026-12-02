@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-fix/ocrej'
-updated_at: 2026-12-01
+updated_at: 2026-12-02
 ---
 
 # Order Cancel Reject

@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/websockets/websocket-connection'
-updated_at: 2026-12-01
+updated_at: 2026-12-02
 ---
 
 # WebSocket Connection
@@ -267,6 +267,7 @@ operations:
                           - market_positions
                           - market_lifecycle_v2
                           - multivariate_market_lifecycle
+                          - cover_market_lifecycle
                           - communications
                           - order_group_updates
                           - user_orders
@@ -481,6 +482,7 @@ operations:
                       - market_positions
                       - market_lifecycle_v2
                       - multivariate_market_lifecycle
+                      - cover_market_lifecycle
                       - communications
                       - order_group_updates
                       - user_orders

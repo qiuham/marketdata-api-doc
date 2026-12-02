@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#block-trading-block-trading-workflow
 anchor_id: block-trading-block-trading-workflow
 api_type: API
-updated_at: 2026-12-01 19:09:27.875937
+updated_at: 2026-12-02 19:11:01.680463
 ---
 
 # Block Trading Workflow

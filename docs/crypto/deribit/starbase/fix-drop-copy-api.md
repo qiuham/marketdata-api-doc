@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/fix-drop-copy-api
 api_type: Starbase
-updated_at: 2026-12-01 19:10:45.448179
+updated_at: 2026-12-02 19:12:11.414820
 ---
 
 # Starbase FIX Drop Copy API
@@ -187,7 +187,7 @@ New (`150=0`), Canceled (`150=4`), and Replaced (`150=5`) reports share the same
 
 * **New** (`150=0`): Confirms a new order in response to any request to generate a new order, such as `NewOrderResponse(200)` via the SBE Order Entry API. Sent for every new order, even those matched immediately.
 * **Canceled** (`150=4`): Confirms an order is canceled in response to a single-order cancel, such as `CancelOrderRequest(120)` via the SBE Order Entry API. Not sent for `MassCancelRequest`, `MassQuoteCancelRequest`, or Cancel on Disconnect (COD). Those cancellations are reported on the originating SBE session as [`OrdersCanceled` (310)](https://docs.deribit.com/starbase/unsolicited-events#orderscanceled-310).
-* **Replaced** (`150=5`): Confirms order is replaced in response to any request to amend an order such as `AmendOrderRequest(110)` via the SBE Order Entry API.
+* **Replaced** (`150=5`): Confirms an order is replaced in response to any request to amend an order such as `AmendOrderRequest(110)` via the SBE Order Entry API.
 
 | Tag | Name | FIX Type | Req | Description |
 | :- | :- | :- | :- | :- |
@@ -209,19 +209,11 @@ New (`150=0`), Canceled (`150=4`), and Replaced (`150=5`) reports share the same
 | 60 | TransactTime | UTCTimestamp(21) | Y | Time when the order message was submitted. UTC format `YYYYMMDD-HH:MM:SS.ssssss` in microseconds.  Example: `20091216-19:21:41.109000` |
 | 99 | StopPx | Price(20) | C | Stop price of the order. Required for stop and stop-limit orders. |
 | 18 | ExecInst | Char | N | The execution instruction flags for the order. Supported values: `6` = Add Liquidity Only (Post Only) |
-| 110 | MinQty | Int(9) | N | Minimum quantity of an order to be executed. Used only when `59=3` (TimeInForce="Fill and Kill"). |
 | 150 | ExecType | Char(1) | Y | Represents execution type. <ul><li>`0` = New</li><li>`4` = Canceled</li><li>`5` = Replaced</li></ul> |
 | 151 | LeavesQty | Int(9) | Y | Number of contracts remaining for execution. |
 | 378 | ExecRestatementReason | Int(3) | N | Reason why the order was canceled by the system (e.g., self-match prevention). Not present for MassCancel, MassQuoteCancel, or COD, which do not produce a `150=4` report. |
-| 432 | ExpireDate | LocalMktDate(8) | C | Order expiration date, or the last day the order could trade. |
-| 528 | OrderCapacity | Int(1) | C | Pass through field from/when present in NewOrder. Identifies origin of order (i.e., capacity of firm placing the order). |
-| 582 | CustOrderCapacity | Char(1) | C | Pass through field from/when present in NewOrder. Customer Type Indicator as defined by NFA. |
-| 1028 | ManualOrderIndicator | Boolean(1) | Y | Represents whether or not the order was generated manually (`Y`) or automatically (`N`) with trading software. |
-| 1031 | CustOrderHandlingInst | String(1) | Y | Source of the original order. |
 | 3040 | StopLimitPx | Price(20) | C | Limit order price when stop loss is triggered |
-| 5979 | RequestTime | Int(20) | N | Time when the request was received by the exchange. Integer value representing UTC time in microseconds since epoch. |
-| 7928 | SelfMatchPreventionID | Int(8) | C | Unique ID (per executing firm) representing two orders that should not match. Required when market participants enable SelfMatch Prevention. Max length is 8 digits. |
-| 8000 | SelfMatchPreventionStrategy | Char(1) | N | Represents type of cancel instruction when SelfMatch Prevention is triggered. Client systems must also include `SelfMatchPreventionID` (7928) on the originating message. |
+| 8000 | SelfMatchPreventionStrategy | Char(1) | N | Indicates the self-match prevention behaviour applied to the order: `O` = Cancel resting, `N` = Cancel aggressing. |
 | 8001 | MmpGroupId | String | N | Identifier of the Market Maker Protection group applied to this order, mirroring the `mmpGroupId` field on the SBE Order Entry API. Present only for orders subject to MMP. |
 
 ## Trades
@@ -237,7 +229,7 @@ Sent for trades on orders.
 | 11 | ClOrdID | String(36) | Y | Unique client ID representing the order. Must not exceed 36 ascii characters. Client system must maintain uniqueness of this value for the life of the order. |
 | 14 | CumQty | Int(9) | Y | Cumulated traded quantity throughout lifespan of an order. |
 | 17 | ExecID | String(40) | Y | Unique exchange ID representing the trade execution. |
-| 880 | TrdMatchID | String (20) | Y | Unique exchange ID representing a match event that results in multiple executions or trades. |
+| 880 | TrdMatchID | String(20) | Y | Unique exchange ID representing a match event that results in multiple executions or trades. |
 | 31 | LastPx | Price(20) | Y | Price at which order was filled. |
 | 32 | LastQty | Int(9) | Y | Quantity filled. |
 | 37 | OrderID | String(17) | Y | Unique exchange ID representing the order. |
@@ -252,17 +244,12 @@ Sent for trades on orders.
 | 59 | TimeInForce | Char(1) | N | Represents how long the order remains in effect. Default is `59=0` (TimeInForce="Day"). For `59=3` (TimeInForce="FAK"), `MinQty` can also be specified. |
 | 60 | TransactTime | UTCTimestamp(21) | Y | Time when the order message was submitted. UTC format `YYYYMMDD-HH:MM:SS.ssssss` in microseconds.  Example: `20091216-19:21:41.109000` |
 | 18 | ExecInst | Char | N | The execution instruction flags for the order. Supported values: `6` = Add Liquidity Only (Post Only) |
-| 75 | TradeDate | LocalMktDate(8) | Y | Indicates date of trade referenced in this message in `YYYYMMDD` format. |
 | 150 | ExecType | Char(1) | Y | Represents execution type, "Trade" (`150=1 (partial fill) or 150=2 (full fill)`). |
 | 151 | LeavesQty | Int(9) | C | Number of contracts remaining for execution after this fill. |
 | 393 | TotalNumSecurities | Int(3) | N | Number of leg fill acknowledgment messages sent with spread summary. Sent for spread fill messages only. |
 | 442 | MultiLegReportingType | Int(1) | N | Represents acknowledgment of Outright, Leg of Spread, and Spread. |
 | 527 | SecondaryExecID | String(40) | C | Unique exchange ID representing link between spread summary fill notice with leg fill notice and trade cancel messages. |
-| 528 | OrderCapacity | Int(1) | Y | Represents the type of business conducted: <ul><li>`528=0` = Customer/Agency</li><li>`528=1` = Principal</li></ul> |
-| 1028 | ManualOrderIndicator | Boolean(1) | Y | Represents whether or not the order was generated manually (`Y`) or automatically (`N`) with trading software. |
-| 1031 | CustOrderHandlingInst | String(1) | Y | Source of the original order. |
-| 5979 | RequestTime | Int(20) | N | Time when the request was received by the exchange. Integer value representing UTC time in microseconds since epoch. |
-| 828 | TrdType | Int(1) | N | Type of trade. <ul><li>`0` = CLOB trade</li><li>`1` = Block trade</li><li>`2` = Liquidation trade</li></ul> |
+| 828 | TrdType | Int(1) | N | Type of trade. <ul><li>`0` = CLOB trade</li><li>`1` = Block trade</li><li>`3` = Position move</li></ul> |
 | 830 | TransferReason | String | N | Reason for the transfer; present on fills resulting from a position transfer. `LIQUIDATED`, `ASSIGNED` |
 
 ### TradeCaptureReportRequest \<AD>
@@ -301,7 +288,7 @@ Sent for each non-order book trade (Block Trade, Block RFQ trade, position move)
 | 17 | ExecID | String(40) | Y | Unique exchange identifier for this execution |
 | 570 | PreviouslyReported | Boolean(1) | Y | Whether this trade was previously reported to the counterparty. `Y` = previously reported, `N` = first report |
 | 1003 | TradeID | String | Y | Unique identifier for the trade |
-| 828 | TradeType | Int(1) | Y | Type of trade. `0` = CLOB trade, `1` = Block trade, `2` = Liquidation trade, `3` = Position move |
+| 828 | TradeType | Int(1) | Y | Type of trade. `0` = CLOB trade, `1` = Block trade, `3` = Position move |
 | 880 | TrdMatchID | String(20) | Y | Unique identifier for the match event |
 | 1040 | BlockID | String | N | Block trade identifier; present for Block Trades and Block RFQ trades only |
 | 32 | TradeQuantity | Int(9) | Y | Quantity traded |
@@ -310,7 +297,6 @@ Sent for each non-order book trade (Block Trade, Block RFQ trade, position move)
 | 442 | MultiLegReportingType | Int(1) | N | Present for trades on multi-leg instruments. `1` = Single-leg trade, `2` = Leg of a multi-leg trade, `3` = Multi-leg trade |
 | 55 | Symbol | String(24) | Y | Instrument name |
 | 54 | Side | Char(1) | Y | Side of the trade. `1` = Buy, `2` = Sell |
-| 75 | TradeDate | LocalMktDate(8) | Y | Trade date in `YYYYMMDD` format |
 | 453 | NoPartyIDs | NumInGroup | C | Represents the Parties repeating group. See [Parties Repeating Group (453)](#parties-repeating-group-453). |
 | 830 | TransferReason | String | N | Reason for the transfer; present for position moves. `LIQUIDATED` on the account the position is taken from, `ASSIGNED` on the account receiving it. |
 | 8002 | LiquidationMechanism | String | N | Present only on the receiving side of an LSP or ADL position move: TradeType (828) `3` and TransferReason (830) `ASSIGNED`. `LSP` or `ADL`. Omitted on the liquidated side (TransferReason (830) `LIQUIDATED`). Not set on a liquidation trade (TradeType (828) `2`). |
@@ -334,7 +320,7 @@ Sent by the client to retrieve the server's current last fill `ExecID` for this 
 | Tag | Name | FIX Type | Req | Description |
 | :- | :- | :- | :- | :- |
 | 35 | MsgType | String | Y | `F1` |
-| 790 | TestReqID | String | N | Ignored; required only to satisfy FIX schema validation |
+| 112 | TestReqID | String | N | Ignored; required only to satisfy FIX schema validation |
 
 **Response: LastFillExecID \<F2>**
 
@@ -353,8 +339,8 @@ Requests replay of fill Execution Reports (`150=1 or 150=2`) within an ExecID ra
 | Tag | Name | FIX Type | Req | Description |
 | :- | :- | :- | :- | :- |
 | 35 | MsgType | String | Y | `F3` |
-| custom | BeginExecId | Int | Y | First fill ExecID to replay, inclusive. Must be within the 24-hour retention window. |
-| custom | EndExecId | Int | N | Last fill ExecID to replay, inclusive. If omitted, defaults to the current last fill ExecID for this member. |
+| 22003 | BeginExecId | Int | Y | First fill ExecID to replay, inclusive. Must be within the 24-hour retention window. |
+| 22004 | EndExecId | Int | N | Last fill ExecID to replay, inclusive. If omitted, defaults to the current last fill ExecID for this member. |
 
 > [!NOTE]
 >
@@ -368,7 +354,7 @@ Sent after all replayed reports have been delivered.
 | :- | :- | :- | :- | :- |
 | 35 | MsgType | String | Y | `F4` |
 | 45 | RefSeqNum | Int | Y | `MsgSeqNum` of the originating `EventResendRequest` |
-| custom | ResentEventCount | Int | Y | Total number of fill Execution Reports replayed |
+| 22005 | ResentEventCount | Int | Y | Total number of fill Execution Reports replayed |
 
 **Reject: EventResendReject \<F5>**
 

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#funding-account-rest-api-funds-transfer
 anchor_id: funding-account-rest-api-funds-transfer
 api_type: REST
-updated_at: 2026-12-01 19:09:30.425184
+updated_at: 2026-12-02 19:11:04.019528
 ---
 
 # Funds transfer

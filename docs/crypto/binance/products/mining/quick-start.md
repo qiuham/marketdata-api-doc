@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mining/quick-start
 api_type: Guide
-updated_at: 2026-12-01 18:39:31.487518
+updated_at: 2026-12-02 18:41:18.830170
 ---
 
 # Quick Start

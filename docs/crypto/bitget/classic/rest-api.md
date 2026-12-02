@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/classic/rest-api
 api_type: Guide
-updated_at: 2026-12-01 19:11:18.592174
+updated_at: 2026-12-02 19:12:44.480128
 ---
 
 # REST API

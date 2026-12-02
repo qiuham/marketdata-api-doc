@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/trading
 api_type: REST
-updated_at: 2026-12-01 19:12:51.618881
+updated_at: 2026-12-02 19:14:33.787821
 ---
 
 # Trading
@@ -67,7 +67,9 @@ Place, amend, cancel and query UTA orders, positions, strategy / trigger orders,
 - Rate limit: 10/sec/UID
 - Permission: UTA trade (read & write)
 
-> This endpoint now supports Reality stock trading pairs (rToken, e.g., `rAAPLUSDT`). Reality orders are subject to a separate rate limit: 5/sec/UID by default, 30/sec/UID for whitelisted users.
+> This endpoint now supports Reality stock trading pairs (rToken, e.g., `rAAPLUSDT`). For rToken orders the rate limit is determined by `venue`: `internal_market` (on-exchange) follows the Crypto rate limit, 10/sec/UID; the default strategy (`venue` omitted) and `lit_market` (off-exchange) follow the rToken rate limit, 5/sec/UID by default, 30/sec/UID for whitelisted users.
+
+> **Order modification is not supported for rToken orders.** To change the price or quantity of a resting rToken order, cancel it and place a new one. See the [Reality Trading Guide](/docs/uta/reality-trading-guide) for details on order routing (`venue`) and matching mechanics.
 
 This endpoint allows the order placement across spot, margin, or futures markets with customizable parameters, including price, quantity, and order type, etc.
 
@@ -166,6 +168,12 @@ Operation ID: `utaTradeOrderPlaceOrder`
 | marginMode | string |  | Margin mode<br/>`crossed` Cross margin<br/>`isolated` Isolated margin<br/>If not provided, defaults to cross margin<br/>Available only for futures |
 | autoBorrow | string |  | Auto borrow switch<br/>`yes` Enable<br/>`no` Disable (default)<br/>Only applicable to spot orders. When enabled, if the obtained coin does not support borrowing while the consumed coin does, and the available balance of the consumed coin is insufficient, the system automatically borrows the consumed coin to make up the shortfall. |
 | pxAmendType | string |  | Order price amendment type<br/>`no` When the order price exceeds the price limit range, the system is not allowed to adjust the order price; the order will be rejected (default)<br/>`yes` When the order price exceeds the price limit range, the system is allowed to adjust the price to the best value within the limit range and place the order<br/>Only applicable to limit orders (`orderType`=`limit`) |
+| venue | string |  | Order routing strategy<br/>`internal_market` Orders are matched only within the exchange and are never submitted to the U.S. stock broker, regardless of whether the U.S. market is open or closed<br/>`lit_market` Orders are submitted to the U.S. stock broker for execution. During U.S. market hours they are not matched within the exchange; while the U.S. market is closed (e.g. weekends) the broker is unavailable, so these orders rest internally within the exchange and the unfilled portion is routed to the broker once the market reopens<br/>If not provided, the default strategy applies: orders are first matched internally within the exchange at the best price; any unfilled portion is submitted to the broker<br/>This field is only effective for Reality (rtoken) trading pairs |
+| rTokenTimeInForce | string |  | Order execution strategy for Reality (rtoken) trading pairs<br/>`gtd` Valid for the current session. If placed during US market trading hours (weekdays), the limit order is valid until the end of after-hours trading; if placed on weekends, it is valid until just before the next US market open<br/>`gtc` Valid for 90 days<br/>If not provided, defaults to `gtd`<br/>This field is only effective for Reality (rtoken) trading pairs |
+| bboLevel | string |  | BBO level<br/>`queue1` Same-side price level 1<br/>`queue5` Same-side price level 5<br/>`counterparty1` Opposite-side price level 1<br/>`counterparty5` Opposite-side price level 5<br/>Only supported for limit orders; ignored for market orders |
+| slippageTolerance | string |  | Slippage percentage<br/>Default: 2%. Range: [0.001, 0.05], up to 3 decimal places<br/>Only supported for market orders<br/>Higher slippage can increase the likelihood of executing orders, but the execution price may deviate significantly from the last price. |
+| requestTime | string |  | Request time, used together with `receiveWindow` to calculate the validity window of the request. If this field is not provided, `receiveWindow` has no effect. |
+| receiveWindow | string |  | Receive window, in milliseconds. Valid range: `[10, 60000]`.<br/>If the matching engine receives the order before `requestTime + receiveWindow`, the order is accepted and placed into the order book as usual. If it is received after that window, the order is canceled. |
 
 ### 响应 200：Successful response
 
@@ -398,6 +406,8 @@ Operation ID: `utaTradeOrderPlaceBatch`
 | clientOid | string |  | Client order ID |
 | stpMode | string |  | STP Mode, default `none` <br/>`none` not setting STP <br/>`cancel_taker` cancel taker order <br/>`cancel_maker` cancel maker order <br/>`cancel_both` cancel both of taker and maker orders |
 | pxAmendType | string |  | Order price amendment type<br/>`no` When the order price exceeds the price limit range, the system is not allowed to adjust the order price; the order will be rejected (default)<br/>`yes` When the order price exceeds the price limit range, the system is allowed to adjust the price to the best value within the limit range and place the order<br/>Only applicable to limit orders (`orderType`=`limit`) |
+| requestTime | string |  | Request time, used together with `receiveWindow` to calculate the validity window of the request. If this field is not provided, `receiveWindow` has no effect. |
+| receiveWindow | string |  | Receive window, in milliseconds. Valid range: `[10, 60000]`.<br/>If the matching engine receives the order before `requestTime + receiveWindow`, the order is accepted and placed into the order book as usual. If it is received after that window, the order is canceled. |
 
 ### 响应 200：Successful response
 
@@ -618,6 +628,8 @@ Operation ID: `utaTradeOrderGetOrderDetails`
 | data.orderStatus | string |  | Order status<br/>`live` Order created. <br/>`new` Order matching. <br/>`partially_filled` Partially filled<br/>`filled` Fully filled<br/>`cancelled` Cancelled |
 | data.side | string |  | Order side<br/>`buy`/`sell` |
 | data.timeInForce | string |  | Time in force<br/>`ioc` Immediate or cancel<br/>`fok`: Fill or kill<br/>`gtc`: Good 'til canceled<br/>`post_only`: Post (Maker) only<br/>`rpi`: Retail Price Improvement order |
+| data.venue | string |  | Order routing strategy<br/>`default` Default strategy: orders are first matched internally within the exchange at the best price; any unfilled portion is submitted to the broker<br/>`internal_market` Orders are matched only within the exchange and are never submitted to the U.S. stock broker, regardless of whether the U.S. market is open or closed<br/>`lit_market` Orders are submitted to the U.S. stock broker for execution. During U.S. market hours they are not matched within the exchange; while the U.S. market is closed (e.g. weekends) the broker is unavailable, so these orders rest internally within the exchange and the unfilled portion is routed to the broker once the market reopens<br/>This field is only effective for Reality (rtoken) trading pairs |
+| data.rTokenTimeInForce | string |  | Order execution strategy for Reality (rtoken) trading pairs<br/>`gtd` Valid for the current session. If placed during US market trading hours (weekdays), the limit order is valid until the end of after-hours trading; if placed on weekends, it is valid until just before the next US market open<br/>`gtc` Valid for 90 days<br/>This field is only effective for Reality (rtoken) trading pairs |
 | data.posSide | string |  | Position side<br/>`long`/`short` |
 | data.tradeSide | string |  | Trade side<br/>`open`/`close` |
 | data.holdMode | string |  | Position mode<br/>`one_way_mode`/`hedge_mode` |
@@ -956,6 +968,7 @@ Operation ID: `utaTradeOrderGetOrderFills`
 |---|---|---|---|---|
 | category | query | string |  | Product type <br/>`SPOT` Spot trading <br/>`MARGIN` Margin trading <br/>`USDT-FUTURES` USDT futures <br/>`COIN-FUTURES` Coin-M futures <br/>`USDC-FUTURES` USDC futures |
 | orderId | query | string |  | Order ID |
+| execVenue | query | string |  | Execution venue<br/>`internal_market` Internal fill<br/>`lit_market` Lit market fill<br/>Only applicable to Reality (rToken) fills. When filtering by this parameter, records with an empty `execVenue` are not returned |
 | startTime | query | string |  | Start timestamp <br/>A Unix timestamp in milliseconds e.g.,`1597026383085`<br/>The access window is 90 days. |
 | endTime | query | string |  | End timestamp <br/>A Unix timestamp in milliseconds e.g.,`1597026383185`<br/>The time range between `startTime` and `endTime` must not exceed 30 days. |
 | limit | query | string |  | Limit per page <br/>Default:`100`. Maximum:`100` |
@@ -986,6 +999,7 @@ Operation ID: `utaTradeOrderGetOrderFills`
 | data.list[].side | string |  | Fill side<br/>`buy`/`sell` |
 | data.list[].tradeScope | string |  | Trade scope<br/>`taker`/`maker` |
 | data.list[].tradeSide | string |  | Trade side <br/>`open`/`close`    <br/>Detailed enumerations can be obtained on the Enumeration page. |
+| data.list[].execVenue | string |  | Execution venue<br/>`internal_market` Internal fill: matched in the internal order book<br/>`lit_market` Lit market fill: routed to an external broker and executed on the public market<br/>Only returned for Reality (rToken) fills; empty string for fills of other business lines.<br/>For some historical fills whose source cannot be traced, an empty string is returned.<br/>Note: `execVenue` is where the fill actually took place, which differs from the `venue` order parameter (routing strategy) |
 | data.list[].createdTime | string |  | Created timestamp<br/>A Unix millisecond timestamp. e.g.,`1736388000` |
 | data.list[].updatedTime | string |  | Updated timestamp<br/>A Unix millisecond timestamp. e.g.,`1736388000` |
 | data.list[].execPnl | string |  | Closed Position Profit and Loss |
@@ -1956,7 +1970,7 @@ Operation ID: `utaStrategyGetUnfilledStrategyOrders`
 | data[].posSide | string |  | Position side<br><br>`long`/`short` |
 | data[].status | string |  | Strategy order status<br><br>`pending` Waiting to be executed<br><br>`success` Executed<br><br>`failed` Execution failed<br><br>`cancelled` Cancelled<br><br>`submitting` Submitting |
 | data[].marginMode | string |  | Margin mode<br/>`crossed` Cross margin<br/>`isolated` Isolated margin<br/>If not provided, defaults to cross margin<br/>Available only for futures |
-| data[].type | string |  | Strategy Type<br><br>`tpsl` Take-Profit and Stop-Loss<br><br>`trigger` Trigger Order<br><br>`oco` OCO<br><br>`trailing_stop` Trailing Stop<br><br>`iceberg` Iceberg<br><br>`twap` TWAP<br><br>Defaults to `tpsl` |
+| data[].type | string |  | Strategy Type<br><br>`tpsl` Take-Profit and Stop-Loss<br><br>`trigger` Trigger Order<br><br>`oco` OCO<br><br>`trailing_stop` Trailing Stop<br><br>`iceberg` Iceberg<br><br>`twap` TWAP |
 | data[].createdTime | string |  | Order created timestamp<br><br>A Unix millisecond timestamp |
 | data[].updatedTime | string |  | Order update timestamp<br><br>A Unix millisecond timestamp |
 
@@ -2837,7 +2851,9 @@ Operation ID: `utaGridValidate`
 - 限频规则: 10次/秒/UID
 - 需要统一账户交易读写权限
 
-> 该接口现支持 Reality 股票交易对（rtoken，如 `rAAPLUSDT`）下单。Reality 订单适用独立限频规则：默认 `5次/秒/UID`，白名单用户 `30次/秒/UID`。
+> 该接口现支持 Reality 股票交易对（rtoken，如 `rAAPLUSDT`）下单。rToken 订单的限频按 `venue` 区分：`internal_market`（场内）按 Crypto 限频规则，`10次/秒/UID`；默认策略（不传 `venue`）及 `lit_market`（场外）按 rToken 限频规则，默认 `5次/秒/UID`，白名单用户 `30次/秒/UID`。
+
+> **rToken订单暂不支持改单。** 如需调整rToken挂单的价格或数量，请先撤单，再重新下单。订单路由（`venue`）与撮合机制详见 [Reality 交易指南](/zh-CN/docs/uta/reality-trading-guide)。
 
 该接口支持现货、杠杆及合约下单，并可以自定义包括价格、数量和订单类型等参数。
 
@@ -2930,6 +2946,12 @@ Operation ID: `utaTradeOrderPlaceOrder`
 | marginMode | string |  | 保证金模式<br/>`crossed` 全仓<br/>`isolated` 逐仓<br/>不传默认为全仓<br/>仅适用于合约 |
 | autoBorrow | string |  | 自动借币开关<br/>`yes` 开启<br/>`no` 关闭（默认）<br/>仅用于现货下单。开启后，若得到币不支持借贷、消耗币支持借贷，则在消耗币可用余额不足时，系统将自动借入消耗币，补足委托所需金额。 |
 | pxAmendType | string |  | 订单价格修正类型<br/>`no` 当委托价格超出价格限制时，不允许系统修改订单价格，委托单会被拒绝（默认）<br/>`yes` 当委托价格超出价格限制时，允许系统将价格修改为限制范围内的最优值进行下单<br/>仅对限价单（`orderType`=`limit`）生效 |
+| venue | string |  | 订单路由策略<br/>`internal_market` 订单只在交易所内撮合，不提交美股券商，不受开市/休市切换影响<br/>`lit_market` 订单提交至美股券商执行；美股开市时段不在交易所内撮合，但美股休市（如周末）时外部券商不可用，此时订单会先在场内挂单等待撮合，待开市后未成交部分再路由至券商<br/>如不传，为默认策略：优先交易所内部比价撮合，未成交部分提交至券商<br/>该参数仅针对 Reality（rtoken）交易对生效 |
+| rTokenTimeInForce | string |  | Reality（rtoken）订单执行策略<br/>`gtd` 当前时段有效。若在美股交易时间（周中）挂单，限价单有效期至美股盘后结束；若在周末挂单，有效期至美股下次开盘前<br/>`gtc` 订单有效期 90 天<br/>如不传，默认值为`gtd`<br/>该参数仅针对 Reality（rtoken）交易对生效 |
+| bboLevel | string |  | BBO档位<br/>`queue1` 同向价1<br/>`queue5` 同向价5<br/>`counterparty1` 对手价1<br/>`counterparty5` 对手价5<br/>仅支持限价单设置，在市价单时无效 |
+| slippageTolerance | string |  | 滑点百分比<br/>默认值为 2%，范围是 [0.001, 0.05]，最多 3 位小数<br/>仅支持市价单设置<br/>滑点设置越高，成交的可能性越大，但成交价格可能与最新价格偏差较大。 |
+| requestTime | string |  | 请求时间，用于配合`receiveWindow`计算请求的有效期窗口。若不传此参数，则`receiveWindow`参数无效 |
+| receiveWindow | string |  | 接收窗口有效期，单位毫秒，取值范围`[10, 60000]`<br/>若撮合引擎接收到订单的时间早于`requestTime + receiveWindow`，订单正常提交到订单簿；若超出该时间窗口，订单将被撤销 |
 
 ### 响应 200：Successful response
 
@@ -3203,6 +3225,8 @@ Operation ID: `utaTradeOrderPlaceBatch`
 | clientOid | string |  | 自定义订单ID,  `[0-9A-Za-z_:#\\-+\\s]{1,32}$` |
 | stpMode | string |  | STP模式<br/>`none` 不设置STP（默认） <br/>`cancel_taker` 取消taker单 <br/>`cancel_maker` 取消maker单 <br/>`cancel_both` 两者都取消 |
 | pxAmendType | string |  | 订单价格修正类型<br/>`no` 当委托价格超出价格限制时，不允许系统修改订单价格，委托单会被拒绝（默认）<br/>`yes` 当委托价格超出价格限制时，允许系统将价格修改为限制范围内的最优值进行下单<br/>仅对限价单（`orderType`=`limit`）生效 |
+| requestTime | string |  | 请求时间，用于配合`receiveWindow`计算请求的有效期窗口。若不传此参数，则`receiveWindow`参数无效 |
+| receiveWindow | string |  | 接收窗口有效期，单位毫秒，取值范围`[10, 60000]`<br/>若撮合引擎接收到订单的时间早于`requestTime + receiveWindow`，订单正常提交到订单簿；若超出该时间窗口，订单将被撤销 |
 
 ### 响应 200：Successful response
 
@@ -3425,6 +3449,8 @@ Operation ID: `utaTradeOrderGetOrderDetails`
 | data.orderStatus | string |  | 订单状态<br/>`live`: 订单已创建<br/>`new`: 订单已进入撮合<br/>`partially_filled`: 部分成交<br/>`filled`: 全部成交<br/>`cancelled`: 已撤销 |
 | data.side | string |  | 开单方向<br/>`buy`: 买<br/>`sell`: 卖 |
 | data.timeInForce | string |  | 订单执行策略<br/>`ioc`: 无法立即成交的部分就撤销<br/>`fok`: 无法全部立即成交就撤<br/>`gtc`: 普通订单, 订单会一直有效，直到被成交或者取消<br/>`post_only`: 只做maker<br/>`rpi`: 零售价格优化订单 |
+| data.venue | string |  | 订单路由策略<br/>`default` 默认策略，优先交易所内部比价撮合，未成交部分提交至券商<br/>`internal_market` 订单只在交易所内撮合，不提交美股券商，不受开市/休市切换影响<br/>`lit_market` 订单提交至美股券商执行；美股开市时段不在交易所内撮合，但美股休市（如周末）时外部券商不可用，此时订单会先在场内挂单等待撮合，待开市后未成交部分再路由至券商<br/>该字段仅针对 Reality（rtoken）交易对生效 |
+| data.rTokenTimeInForce | string |  | Reality（rtoken）订单执行策略<br/>`gtd` 当前时段有效。若在美股交易时间（周中）挂单，限价单有效期至美股盘后结束；若在周末挂单，有效期至美股下次开盘前<br/>`gtc` 订单有效期 90 天<br/>该字段仅针对 Reality（rtoken）交易对生效 |
 | data.posSide | string |  | 仓位方向<br/>`long`: 开<br/>`short`: 平<br/>只适用合约订单 |
 | data.tradeSide | string |  | 交易方向 <br/>`open`: 开 <br/>`close` : 平     <br/>详细枚举可以在 枚举 页面获取 |
 | data.holdMode | string |  | 持仓模式<br/>`one_way_mode`: 单向持仓<br/>`hedge_mode`: 双向持仓<br/>只适用合约订单 |
@@ -3439,9 +3465,9 @@ Operation ID: `utaTradeOrderGetOrderDetails`
 | data.tpLimitPrice | string |  | 止盈限价单执行价格 |
 | data.slLimitPrice | string |  | 止损限价单执行价格 |
 | data.reduceOnly | string |  | 是否减仓单<br/>`YES`: 是<br/>`NO`: 否<br/>只适用合约订单 |
-| data.feeDetail | string[] |  | 手续费明细 |
-| data.> feeCoin | string |  | 手续费币种 |
-| data.> fee | string |  | 总计手续费 |
+| data.feeDetail | object[] |  | 手续费明细 |
+| data.feeDetail[].feeCoin | string |  | 手续费币种 |
+| data.feeDetail[].fee | string |  | 手续费 |
 | data.delegateType | string |  | 委托类型<br/>`normal` 限价普通<br/>`stop_profit_market` 最优价止盈<br/>`stop_loss_market` 最优价止损<br/>`stop_profit_chase` 止盈追价委托<br/>`stop_loss_chase` 止损追价委托<br/>`trader_delegate` 带单委托<br/>`trader_stop_profit` 带单止盈<br/>`trader_stop_loss` 带单止损<br/>`follower_delegate` 跟单委托<br/>`reduce_offset_delegate` 减仓扎差委托<br/>`market` 最优价普通<br/>`market_risk` 最优价风险处理<br/>`plan_limit` 限价计划委托<br/>`plan_market` 最优价计划委托<br/>`back_contract` 反手<br/>`trader_back_contract` 带单反手<br/>`strategy_grid_positive` 策略-正向网格<br/>`strategy_grid_reverse` 策略-反向网格<br/>`strategy_unlimited` 无限策略<br/>`stop_profit_limit` 限价止盈<br/>`stop_loss_limit` 限价止损<br/>`move_stop_limit` 限价移动止盈止损<br/>`move_stop_market` 最优价移动止盈止损<br/>`position_stop_profit_limit` 限价仓位止盈<br/>`position_stop_profit_market` 最优价仓位止盈<br/>`position_stop_loss_limit` 限价仓位止损<br/>`position_stop_loss_market` 最优价仓位止损<br/>`tracking_plan_limit` 限价追踪委托<br/>`tracking_plan_market` 最优价追踪委托<br/>`delivery_close_long` 多头交割<br/>`delivery_close_short` 空头交割<br/>`liquidation` 爆仓清算<br/>`strategy_dca_positive` DCA策略-正向<br/>`strategy_dca_reverse` DCA策略-反向<br/>`spot_trace_trader_buy` 现货带单买<br/>`spot_trace_follower_buy` 现货跟单买<br/>`spot_trace_trader_sell` 现货带单卖<br/>`spot_trace_follower_sell` 现货跟单卖<br/>`strategy_oco_limit` 策略-OCO限价单<br/>`strategy_oco_trigger` 策略-OCO触发单<br/>`modify_limit_order` 限价修改<br/>`strategy_regular_buy` 策略-定投策略买<br/>`strategy_grid_middle` 策略-中性网格<br/>`strategy_cta_positive` CTA策略-正向<br/>`strategy_cta_reverse` CTA策略-反向<br/>`strategy_tpsl_limit` 现货止盈止损限价单<br/>`strategy_tpsl_market` 现货止盈止损市价单<br/>`strategy_contract_ai` 合约AI智投<br/>`strategy_trace_market` 追踪委托市价单<br/>`strategy_trace_limit` 追踪委托限价单<br/>`strategy_portfolio_buy` 策略-囤币宝买<br/>`strategy_portfolio_sell` 策略-囤币宝卖<br/>`strategy_tradingview` TRADINGVIEW信号接入策略<br/>`sigan_trace` 信号跟单<br/>`mmr_stop_loss_market` 最优价MMR止损<br/>`bbo_opponent1` BBO-对手价1<br/>`bbo_opponent5` BBO-对手价5<br/>`bbo_companion1` BBO-同向价1<br/>`bbo_companion5` BBO-同向价5<br/>`bbo_opponent1_profit` BBO-对手价1止盈<br/>`bbo_opponent5_profit` BBO-对手价5止盈<br/>`bbo_companion1_profit` BBO-同向价1止盈<br/>`bbo_companion5_profit` BBO-同向价5止盈<br/>`bbo_opponent1_loss` BBO-对手价1止损<br/>`bbo_opponent5_loss` BBO-对手价5止损<br/>`bbo_companion1_loss` BBO-同向价1止损<br/>`bbo_companion5_loss` BBO-同向价5止损<br/>`spot_bbo_opponent1_tpsl` BBO-对手价1止盈止损<br/>`spot_bbo_opponent5_tpsl` BBO-对手价5止盈止损<br/>`spot_bbo_companion1_tpsl` BBO-同向价1止盈止损<br/>`spot_bbo_companion5_tpsl` BBO-同向价5止盈止损<br/>`dummy_bbo_profit` BBO-止盈<br/>`dummy_bbo_loss` BBO-止损<br/>`strategy_pre_tpsl_limit` 现货预设止盈止损限价单<br/>`strategy_pre_tpsl_market` 现货预设止盈止损市价单<br/>`future_signal_delegate` 合约喊单跟单限价单<br/>`grant_market` 体验券开仓<br/>`tg_signal_limit` TG信号单<br/>`tg_signal_tp_market` TG信号单止盈<br/>`tg_signal_sl_market` TG信号单止损<br/>`strategy_preset_tpsl_limit` 现货预设计划委托止盈止损限价单<br/>`strategy_preset_tpsl_market` 现货预设计划委托止盈止损市价单<br/>`trader_iceberg_limit` 冰山委托<br/>`trader_time_share_market` 分时委托<br/>`strategy_arbitrage_positive` 资金费套利策略正向<br/>`strategy_arbitrage_reverse` 资金费套利策略反向<br/>`convert_hedging` 闪兑操盘<br/>`off_close` 下架平仓 |
 | data.cancelReason | string |  | 撤销原因<br/>`normal_cancel`: 常规取消 <br/>详细枚举可以在 枚举 页面获取 |
 | data.execType | string |  | 执行类型<br/>`normal`: 常规成交<br/>`offset`: 轧差订单<br/>`reduce`: 强制减仓单<br/>`liquidation`: 爆仓单<br/>`delivery`: 交割订单 |
@@ -3767,6 +3793,7 @@ Operation ID: `utaTradeOrderGetOrderFills`
 |---|---|---|---|---|
 | category | query | string |  | 产品类型<br/>`SPOT` 现货交易<br/>`MARGIN` 杠杆交易<br/>`USDT-FUTURES` USDT合约<br/>`COIN-FUTURES` 币本位合约<br/>`USDC-FUTURES` USDC合约 |
 | orderId | query | string |  | 订单ID |
+| execVenue | query | string |  | 成交发生地<br/>`internal_market` 内部成交<br/>`lit_market` 公开市场成交<br/>仅适用于 Reality（rToken）交易对的成交；按该参数筛选时不返回 `execVenue` 为空的记录 |
 | startTime | query | string |  | 开始时间戳 <br/>Unix时间戳的毫秒数格式，如 1597026383085<br/>最大查询范围90天 |
 | endTime | query | string |  | 结束时间戳 <br/>Unix时间戳的毫秒数格式，如 1597026383085<br/>`startTime`和`endTime`间隔不超过30天 |
 | limit | query | string |  | 查询条数<br/>最大`100`，默认`100` |
@@ -3797,6 +3824,7 @@ Operation ID: `utaTradeOrderGetOrderFills`
 | data.list[].side | string |  | 成交类型<br/>`buy` 买<br/>`sell` 卖 |
 | data.list[].tradeScope | string |  | 交易方标识<br/>`taker`: Taker<br/>`maker`: Maker |
 | data.list[].tradeSide | string |  | 交易方向 <br/>`open`: 开 <br/>`close` : 平     <br/>详细枚举可以在 枚举 页面获取 |
+| data.list[].execVenue | string |  | 成交发生地<br/>`internal_market` 内部成交：在内部订单簿成交<br/>`lit_market` 公开市场成交：路由到外部券商，在公开市场成交<br/>仅 Reality（rToken）交易对的成交返回该字段，其他业务线成交该字段为空字符串<br/>部分历史成交若无法回溯来源，返回空字符串<br/>注：`execVenue` 为实际成交地，不同于下单参数 `venue`（订单路由策略） |
 | data.list[].createdTime | string |  | 订单创建时间<br/>Unix毫秒时间戳，例如1690196141868 |
 | data.list[].updatedTime | string |  | 订单更新时间<br/>Unix毫秒时间戳，例如1690196141868 |
 | data.list[].execPnl | string |  | 成交盈亏 |
@@ -4709,7 +4737,7 @@ Operation ID: `utaStrategyGetUnfilledStrategyOrders`
 | data[].posSide | string |  | 交易方向<br><br>`long` 多仓<br><br>`short` 空仓 |
 | data[].status | string |  | 策略订单状态<br><br>`pending` 等待执行<br><br>`success` 已执行<br><br>`failed` 执行失败<br><br>`cancelled` 已撤销<br><br>`submitting` 下单中 |
 | data[].marginMode | string |  | 保证金模式<br/>`crossed` 全仓<br/>`isolated` 逐仓<br/>不传默认为全仓<br/>仅适用于合约 |
-| data[].type | string |  | 策略类型<br><br>`tpsl`止盈止损<br><br>`trigger`计划委托<br><br>`oco` OCO<br><br>`trailing_stop`追踪委托<br><br>`iceberg`冰山委托<br><br>`twap`分时委托<br><br>默认值为`tpsl` |
+| data[].type | string |  | 策略类型<br><br>`tpsl`止盈止损<br><br>`trigger`计划委托<br><br>`oco` OCO<br><br>`trailing_stop`追踪委托<br><br>`iceberg`冰山委托<br><br>`twap`分时委托 |
 | data[].createdTime | string |  | 订单创建时间<br><br>Unix毫秒时间戳，例如1690196141868 |
 | data[].updatedTime | string |  | 订单更新时间<br><br>Unix毫秒时间戳，例如1690196141868 |
 

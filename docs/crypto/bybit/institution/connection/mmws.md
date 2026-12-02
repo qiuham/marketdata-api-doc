@@ -2,14 +2,14 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/institution/connection/mmws
 api_type: REST
-updated_at: 2026-12-01 18:59:50.587831
+updated_at: 2026-12-02 19:02:54.348294
 ---
 
 # MMWS Integration
 
 Market Maker WebSocket (MMWS) is a dedicated WebSocket access path for market makers and institutional clients. It provides a more stable portal for private, trade, public market data, and SBE WebSocket traffic.
 
-MMWS is designed for connection stability. It can reduce unexpected disconnects, reduce delayed pushes, and avoid handshake failures caused by frequent reconnect attempts. It does not guarantee lower absolute latency than the regular public WebSocket endpoint.
+MMWS is designed for connection stability. It can reduce unexpected disconnects, reduce delayed pushes, and avoid handshake failures caused by frequent reconnect attempts. It does not guarantee lower absolute latency than `stream.bybit.com`.
 
 ## Supported paths
 
@@ -23,7 +23,6 @@ Linear market data| `/v5/public/linear`
 Inverse market data| `/v5/public/inverse`  
 Spot market data| `/v5/public/spot`  
 Option market data| `/v5/public/option`  
-Spread market data| `/v5/public/spread`  
 Spot SBE market data| `/v5/public-sbe/spot`  
 Linear SBE market data| `/v5/public-sbe/linear`  
 Inverse SBE market data| `/v5/public-sbe/inverse`  
@@ -35,6 +34,10 @@ Use the dedicated hostname provided by Bybit with the same WebSocket path struct
     wss://{MMWS hostname}/v5/trade  
     wss://{MMWS hostname}/v5/public/linear  
     
+
+## MMWS Eligibility Requirements
+
+Clients at **Pro 2 or above** can apply for the access. We review eligibility quarterly and revoke access if a client's tier falls below Pro 2.
 
 ## Access setup
 
@@ -59,6 +62,13 @@ After approval, Bybit will provide private MMWS hostnames for your account. Keep
   * If your source IP changes, update the whitelist before routing production traffic through the dedicated hostname.
   * For SBE payload structure and channel details, see [SBE Basic Information](/docs/v5/sbe/sbe-basic-info).
 
+
+
+## MMWS vs. Primary WS
+
+  * **Availability Zone routing.** MMWS runs in AWS Tokyo AZ2 and AZ4. Connections can be routed through either zone and may incur additional cross-AZ latency.
+  * **JSON market data.** Of the two endpoints, only MMWS supports JSON market data subscriptions.
+
 ---
 
 # MMWS 接入指南
@@ -75,15 +85,14 @@ MMWS 支援以下 WebSocket 路徑:
 ---|---  
 私有頻道| `/v5/private`  
 交易| `/v5/trade`  
-SBE交易| `/v5/trade/-sbe` (6月主網)  
-Linear 行情| `/v5/public/linear`  
-Inverse 行情| `/v5/public/inverse`  
+SBE交易| `/v5/trade/-sbe`  
+U本位合約 行情| `/v5/public/linear`  
+幣本位合約 行情| `/v5/public/inverse`  
 現貨行情| `/v5/public/spot`  
 期權行情| `/v5/public/option`  
-Spread 行情| `/v5/public/spread`  
 現貨 SBE 行情| `/v5/public-sbe/spot`  
-Linear SBE 行情| `/v5/public-sbe/linear`  
-Inverse SBE 行情| `/v5/public-sbe/inverse`  
+U本位合約 SBE 行情| `/v5/public-sbe/linear`  
+幣本位合約 SBE 行情| `/v5/public-sbe/inverse`  
   
 使用 Bybit 提供的專屬 hostname，並保持相同的 WebSocket 路徑結構:
     
@@ -92,6 +101,10 @@ Inverse SBE 行情| `/v5/public-sbe/inverse`
     wss://{MMWS hostname}/v5/trade  
     wss://{MMWS hostname}/v5/public/linear  
     
+
+## 准入資格
+
+**Pro2 及以上** 的機構客戶可以申請。我們將會於每個季度審核客戶等級狀態，並根據結果決定是否繼續授予接入權限。
 
 ## 接入配置
 

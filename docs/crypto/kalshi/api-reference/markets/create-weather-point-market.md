@@ -10,12 +10,12 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/markets/create-weather-point-market'
-updated_at: 2026-12-01
+updated_at: 2026-12-02
 ---
 
 # Create Weather Point Market
 
-> Returns the on-request weather market for a location, time window and
+> Returns the weather cover market for a location, time window and
 threshold, creating it if it doesn't exist yet. The same request always
 returns the same market, so call this before sending an RFQ for a
 market you haven't seen. `created` tells you whether the market is new.
@@ -84,7 +84,7 @@ Errors carry the specific reason in `details`:
 openapi: 3.0.0
 info:
   title: Kalshi Trade API Manual Endpoints
-  version: 3.38.0
+  version: 3.39.0
   description: >-
     Manually defined OpenAPI spec for endpoints being migrated to spec-first
     approach
@@ -136,7 +136,7 @@ paths:
         - markets
       summary: Create Weather Point Market
       description: >
-        Returns the on-request weather market for a location, time window and
+        Returns the weather cover market for a location, time window and
 
         threshold, creating it if it doesn't exist yet. The same request always
 

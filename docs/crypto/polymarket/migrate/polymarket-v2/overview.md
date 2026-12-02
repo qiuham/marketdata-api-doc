@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/migrate/polymarket-v2/overview'
-updated_at: 2026-12-01
+updated_at: 2026-12-02
 ---
 
 # Migrate to Polymarket Protocol V2
@@ -28,26 +28,21 @@ integration while retaining CTF support. Existing CTF holdings are not converted
 
 ## Rollout Timeline
 
-New markets begin trading on Polymarket Protocol V2 in phases. Existing CTF
+New markets are being created on Polymarket Protocol V2 in phases. Existing CTF
 markets keep their current contracts for trading, settlement, and redemption.
+Keep your integration compatible with both Polymarket Protocol V2 and CTF (V1).
 
-All dates are in **2026**, and times are **Eastern Time (ET)**. Prepare your V2
-integration before market creation: some markets are created 24 hours before
-the planned trading dates below.
+All dates are in **2026**, and times are **Eastern Standard Time (EST, UTC−5)**.
+The rollout changes market creation; trading start times vary by series.
 
-| Phase and Trading Start | Markets |
+| Phase | Markets |
 | - | - |
 | **Phase 1** Monday, November 23, at 8:30 AM | BNB, DOGE, HYPE, SOL, XRP, and ZEC Up/Down, each at 5-minute and 15-minute intervals. Also NYC highest temperature, Warsaw highest temperature, and Munich lowest temperature. |
-| **Phases 2 and 3** TBA | Further rollout details will be announced here and on [Polymarket Developers on X](https://x.com/PolymarketDevs). |
+| **Phase 2** Tuesday, December 1, at 2:00 PM | New crypto, finance, commodities, and weather markets are now being created on V2. |
+| **Phase 3** Wednesday, December 2 | Future games for major sports leagues will begin being created on V2. These markets are created two weeks before the games. |
 
-BTC 5-minute Up/Down markets will trade on Polymarket Protocol V2 on
-**November 24, from 1:00–1:15 PM ET only**. Keep your integration compatible
-with both Polymarket Protocol V2 and CTF (V1) markets.
-
-Later phases depend on successful trading and settlement, correct reward
-scoring, and sufficient liquidity in the preceding phase. No cutovers are
-scheduled for Thanksgiving on November 26. Thanksgiving week's NFL and college
-football games remain on CTF.
+Further rollout updates will be posted here and on
+[Polymarket Developers on X](https://x.com/PolymarketDevs).
 
 ## What Changes
 

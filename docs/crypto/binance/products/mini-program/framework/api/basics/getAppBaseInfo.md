@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/basics/getAppBaseInfo
 api_type: Guide
-updated_at: 2026-12-01 18:56:21.102874
+updated_at: 2026-12-02 18:59:57.890366
 ---
 
 # bn.getAppBaseInfo

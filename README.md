@@ -17,18 +17,18 @@
 
 | 范围 | 提供方 | 产品 | 状态 | 文档数量 | 最后更新 |
 |------|--------|------|------|----------|----------|
-| crypto | Binance | [Binance](./docs/crypto/binance/) | ✅ | 929 | 2026-12-01 |
-| crypto | Bybit | [Bybit](./docs/crypto/bybit/) | ✅ | 528 | 2026-12-01 |
-| crypto | Coinbase | [Coinbase](./docs/crypto/coinbase/) | ✅ | 78 | 2026-12-01 |
-| crypto | Gate.io | [Gate.io](./docs/crypto/gateio/) | ✅ | 74 | 2026-12-01 |
-| crypto | Hyperliquid | [Hyperliquid](./docs/crypto/hyperliquid/) | ✅ | 36 | 2026-12-01 |
-| crypto | Kraken | [Kraken](./docs/crypto/kraken/) | ✅ | 459 | 2026-12-01 |
-| crypto | OKX | [OKX](./docs/crypto/okx/) | ✅ | 552 | 2026-12-01 |
-| crypto | Polymarket | [Polymarket](./docs/crypto/polymarket/) | ✅ | 568 | 2026-12-01 |
-| crypto | Deribit | [Deribit](./docs/crypto/deribit/) | ✅ | 342 | 2026-12-01 |
-| crypto | Bitget | [Bitget](./docs/crypto/bitget/) | ✅ | 220 | 2026-12-01 |
-| crypto | Bitfinex | [Bitfinex](./docs/crypto/bitfinex/) | ✅ | 141 | 2026-12-01 |
-| crypto | Kalshi | [Kalshi](./docs/crypto/kalshi/) | ✅ | 304 | 2026-12-01 |
+| crypto | Binance | [Binance](./docs/crypto/binance/) | ✅ | 929 | 2026-12-02 |
+| crypto | Bybit | [Bybit](./docs/crypto/bybit/) | ✅ | 530 | 2026-12-02 |
+| crypto | Coinbase | [Coinbase](./docs/crypto/coinbase/) | ✅ | 78 | 2026-12-02 |
+| crypto | Gate.io | [Gate.io](./docs/crypto/gateio/) | ✅ | 74 | 2026-12-02 |
+| crypto | Hyperliquid | [Hyperliquid](./docs/crypto/hyperliquid/) | ✅ | 36 | 2026-12-02 |
+| crypto | Kraken | [Kraken](./docs/crypto/kraken/) | ✅ | 459 | 2026-12-02 |
+| crypto | OKX | [OKX](./docs/crypto/okx/) | ✅ | 552 | 2026-12-02 |
+| crypto | Polymarket | [Polymarket](./docs/crypto/polymarket/) | ✅ | 568 | 2026-12-02 |
+| crypto | Deribit | [Deribit](./docs/crypto/deribit/) | ✅ | 342 | 2026-12-02 |
+| crypto | Bitget | [Bitget](./docs/crypto/bitget/) | ✅ | 222 | 2026-12-02 |
+| crypto | Bitfinex | [Bitfinex](./docs/crypto/bitfinex/) | ✅ | 141 | 2026-12-02 |
+| crypto | Kalshi | [Kalshi](./docs/crypto/kalshi/) | ✅ | 309 | 2026-12-02 |
 
 ## 快速开始
 
@@ -90,13 +90,13 @@ marketdata-api-doc/
 │   └── crypto/
 │       ├── binance/                                # 929 Markdown docs
 │       ├── bitfinex/                               # 141 Markdown docs
-│       ├── bitget/                                 # 220 Markdown docs
-│       ├── bybit/                                  # 528 Markdown docs
+│       ├── bitget/                                 # 222 Markdown docs
+│       ├── bybit/                                  # 530 Markdown docs
 │       ├── coinbase/                               # 78 Markdown docs
 │       ├── deribit/                                # 342 Markdown docs
 │       ├── gateio/                                 # 74 Markdown docs
 │       ├── hyperliquid/                            # 36 Markdown docs
-│       ├── kalshi/                                 # 304 Markdown docs
+│       ├── kalshi/                                 # 309 Markdown docs
 │       ├── kraken/                                 # 459 Markdown docs
 │       ├── okx/                                    # 552 Markdown docs
 │       └── polymarket/                             # 568 Markdown docs

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/FlutterSvg
 api_type: Guide
-updated_at: 2026-12-01 18:51:23.584566
+updated_at: 2026-12-02 18:54:28.175364
 ---
 
 # Svg

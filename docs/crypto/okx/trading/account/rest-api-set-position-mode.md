@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-set-position-mode
 anchor_id: trading-account-rest-api-set-position-mode
 api_type: REST
-updated_at: 2026-12-01 19:09:23.641509
+updated_at: 2026-12-02 19:10:57.866459
 ---
 
 # Set position mode

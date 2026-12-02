@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/basics/canvasToTempFilePath
 api_type: Guide
-updated_at: 2026-12-01 18:56:28.013872
+updated_at: 2026-12-02 19:00:05.060968
 ---
 
 # bn.canvasToTempFilePath

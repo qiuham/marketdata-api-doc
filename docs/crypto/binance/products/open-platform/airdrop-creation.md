@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/open-platform/airdrop-creation
 api_type: Guide
-updated_at: 2026-12-01 18:39:17.358040
+updated_at: 2026-12-02 18:41:03.162119
 ---
 
 # How to Create an Airdrop Campaign on Binance Web3 Open Platform?

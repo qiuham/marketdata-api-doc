@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/fix-margin/order-entry'
-updated_at: 2026-12-01
+updated_at: 2026-12-02
 ---
 
 # Order Entry
@@ -207,6 +207,7 @@ Common values include:
 * `REDUCE_ONLY`
 * `NOTIONAL_RISK_LIMIT_EXCEEDED` - OrdRejReason "Order exceeds limit"
 * `FCM_CUSTOMER_ACCOUNT_IM_CAP_EXCEEDED` - the order would exceed the initial-margin cap set for the FCM customer account. OrdRejReason "Order exceeds limit"
+* `FCM_ACCOUNT_IM_CAP_EXCEEDED` - the order would raise the FCM's initial margin, summed over all of its customer accounts, above the cap set on the whole FCM account. OrdRejReason "Order exceeds limit" (CxlRejReason "Other" on cancel and replace)
 * `STOCK_PERPS_APPLICATION_REQUIRED` - the account needs an approved stocks application for this market. OrdRejReason "Other"
 * `TRADING_BLOCKED` - the account is not permitted to place this order. OrdRejReason "Other"
 * `Service busy, please retry` - the gateway could not queue the request, so it was not applied. Resend it. OrdRejReason "Other" (CxlRejReason "Other" on cancel and replace)

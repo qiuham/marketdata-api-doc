@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/changelog/sdks'
-updated_at: 2026-12-01
+updated_at: 2026-12-02
 ---
 
 # SDK Changelog
@@ -19,7 +19,20 @@ updated_at: 2026-12-01
 
 > [tab] TypeScript
 >
-> ### `@polymarket/client 0.20.1`
+> ### `@polymarket/client 0.21.0`
+>
+> * Breaking change: RTDS is removed from the SDK. The old comments, Binance, Chainlink, Chainlink TWAP and Pyth equity price topics are gone, along with their types and the deprecated RTDS endpoint. Use the PolyBolt price topics with a `SecureClient` instead. There is no replacement for 30-second TWAP or live comment events, but you can still read comments with `listComments()`. See the [migration guide](https://docs.polymarket.com/migrate/rtds-to-polybolt.md#migrate-sdks-to-polybolt).
+>
+> ```diff theme={null}
+> const stream = await client.subscribe([
+> -  { topic: "prices.crypto.chainlink", symbols: ["btc/usd"] },
+> +  { topic: "prices.crypto", symbols: ["btcusd"] },
+> ]);
+> ```
+>
+> * Rejected requests now keep upper-case error identifiers such as `NOT_ALLOWED` as the error code.
+>
+> ### `0.20.1`
 >
 > * `fetchOrder(...)` now throws `RequestRejectedError` with status `404` when the order is not found, instead of `UnexpectedResponseError`.
 >
@@ -635,7 +648,23 @@ updated_at: 2026-12-01
 
 > [tab] Python
 >
-> ### `polymarket-client 0.20.1`
+> ### `polymarket-client 0.21.0`
+>
+> * Breaking change: RTDS is removed from the SDK. The old comments, crypto price, Chainlink TWAP and equity price stream specs are gone, along with the RTDS endpoint setting. Use the PolyBolt price specs with `AsyncSecureClient` instead. There is no replacement for 30-second TWAP or live comment events, but you can still read comments with `list_comments()`. See the [migration guide](https://docs.polymarket.com/migrate/rtds-to-polybolt.md#migrate-sdks-to-polybolt).
+>
+> ```diff theme={null}
+> -from polymarket.streams import CryptoPricesSpec
+> +from polymarket.streams import CryptoPriceSpec
+>
+> stream = await client.subscribe([
+> -    CryptoPricesSpec(topic="prices.crypto.chainlink", symbols=["btc/usd"]),
+> +    CryptoPriceSpec(symbols=["btcusd"]),
+> ])
+> ```
+>
+> * Rejected requests now use error identifiers such as `NOT_ALLOWED` as the error code when the response has no `code` field.
+>
+> ### `0.20.1`
 >
 > * Added `list_market_clarifications(...)` to list market clarifications, the notes that resolve ambiguity in how a market settles. Filter by `market_ids`, `event_ids`, `question_ids`, or `tx_hash`, and sort with `order` and `ascending`. Pages hold up to 100 clarifications. This applies to sync and async clients.
 > * `get_order(...)` now raises `RequestRejectedError` with status `404` when the order is not found, instead of `UnexpectedResponseError`.

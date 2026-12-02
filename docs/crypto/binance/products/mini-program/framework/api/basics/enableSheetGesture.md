@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/basics/enableSheetGesture
 api_type: Guide
-updated_at: 2026-12-01 18:56:24.090779
+updated_at: 2026-12-02 19:00:00.796027
 ---
 
 # bn.enableSheetGesture

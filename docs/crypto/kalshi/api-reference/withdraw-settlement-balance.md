@@ -10,12 +10,12 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/withdraw-settlement-balance'
-updated_at: 2026-12-01
+updated_at: 2026-12-02
 ---
 
 # Withdraw Settlement Balance
 
-> Initiate a wire withdrawal from the clearing member's settlement buffer. The withdrawal is processed asynchronously.
+> Initiate a wire withdrawal from the clearing member's settlement buffer. Retry after settlement completes if the member has an active obligation. Accepted withdrawals are processed asynchronously.
 
 
 
@@ -67,7 +67,8 @@ paths:
       summary: Withdraw Settlement Balance
       description: >-
         Initiate a wire withdrawal from the clearing member's settlement buffer.
-        The withdrawal is processed asynchronously.
+        Retry after settlement completes if the member has an active obligation.
+        Accepted withdrawals are processed asynchronously.
       operationId: WithdrawSettlementBalance
       requestBody:
         required: true
@@ -88,6 +89,16 @@ paths:
           $ref: '#/components/responses/UnauthorizedError'
         '403':
           $ref: '#/components/responses/ForbiddenError'
+        '409':
+          description: >-
+            An open settlement obligation blocks the withdrawal. The error
+            message tells the member to retry after completion for an
+            in-progress obligation or to contact clearing operations for a
+            failed obligation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
         '500':
           $ref: '#/components/responses/InternalServerError'
 components:

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/wallet/private-submit_transfer_to_user
 api_type: JSON-RPC
-updated_at: 2026-12-01 19:10:54.318471
+updated_at: 2026-12-02 19:12:17.092185
 ---
 
 # private/submit_transfer_to_user

@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/api-reference/unified-fix-v2/ocrr'
-updated_at: 2026-12-01
+updated_at: 2026-12-02
 ---
 
 # Order Cancel Replace Request
@@ -78,7 +78,7 @@ Execution instructions. The only value accepted on an amend is `P` (post-only). 
 > | | US Perps | Spot | Futures |
 > | :- | :- | :- | :- |
 > | Values accepted on an amend | Only `P` | Only `P` | Only `P` (amend is off in production) |
-> | `P` left out | Post-only is cleared | No flags are sent on the ACG route, so post-only is probably kept; post-only is cleared on DirectTE (effect in the engine unconfirmed) | Same rule (UAT) |
+> | `P` left out | Post-only is cleared | No flags are sent on the ACG route; post-only is cleared on DirectTE | Same rule (UAT) |
 > | Reduce-only (`E`) | Not supported | Not accepted on amend | Not accepted on amend |
 
 **55 - Symbol** `string`
@@ -154,7 +154,7 @@ Visible size of an iceberg order. Leave it out to keep the current size. When pr
 >
 > | | US Perps | Spot | Futures |
 > | :- | :- | :- | :- |
-> | DisplayQty (1138) | Supported (iceberg orders) | Supported (iceberg orders) | Not read as a size; its presence turns the order into an iceberg order with no display size (back-end outcome unconfirmed) |
+> | DisplayQty (1138) | Supported (iceberg orders) | Supported (iceberg orders) | Not read as a size; its presence turns the order into an iceberg order with no display size |
 
 **126 - ExpireTime** `UTCTimestamp`
 
@@ -185,7 +185,7 @@ Not accepted on an amend: an amend that carries ValidUntilTime is rejected.
 
 > [!NOTE]
 >
-> The examples are UAT captures. The symbols, InstrumentIDs and account `12345` are UAT test values: use a contract listed for production and your own account. The ExecID (17) values are in the earlier form, captured before the ExecID change, and will be replaced with captures in the new form after the cutover.
+> The examples are UAT captures. The symbols, InstrumentIDs and account `12345` are UAT test values: use a contract listed for production and your own account. The ExecID (17) values are in the earlier form, captured before the ExecID change; see ExecID (17) on the Execution Report page for the current forms.
 
 > [accordion] Requests
 >

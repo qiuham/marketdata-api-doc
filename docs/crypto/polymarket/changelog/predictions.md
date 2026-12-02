@@ -10,12 +10,27 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/changelog/predictions'
-updated_at: 2026-12-01
+updated_at: 2026-12-02
 ---
 
 # Predictions Changelog
 
 > Important changes to Polymarket prediction markets, including the CLOB, APIs, web application, and mobile applications.
+
+**Dec 1, 2026**
+
+Polymarket Protocol V2 rollout
+
+New crypto, finance, commodities, and weather markets created from
+**December 1 at 2:00 PM EST** use Polymarket Protocol V2. Major sports leagues'
+future-game markets will begin being created on **December 2**, two weeks before
+the games.
+
+API, SDK, and direct contract integrations must support both Polymarket Protocol
+V2 and CTF (V1). Existing CTF markets keep their current contracts. Website and
+app users do not need to make integration changes.
+
+See the [migration guide](https://docs.polymarket.com/migrate/polymarket-v2/overview.md) for the required updates.
 
 **Nov 30, 2026**
 

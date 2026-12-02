@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/getting_started/quick_start_websockets'
-updated_at: 2026-12-01
+updated_at: 2026-12-02
 ---
 
 # Quick Start: WebSockets
@@ -49,7 +49,7 @@ WebSocket connections require authentication during the connection handshake.
 Once connected, channels fall into two groups:
 
 * **Private channels (user-specific data):** `orderbook_delta`, `fill`, `market_positions`, `communications`, `order_group_updates`
-* **Public market-data channels (no additional channel-level auth):** `ticker`, `trade`, `market_lifecycle_v2`, `multivariate_market_lifecycle`
+* **Public market-data channels (no additional channel-level auth):** `ticker`, `trade`, `market_lifecycle_v2`, `multivariate_market_lifecycle`, `cover_market_lifecycle`
 
 In other words, even channels that carry public market data still use the authenticated WebSocket session, but they do not impose additional per-channel authorization checks.
 

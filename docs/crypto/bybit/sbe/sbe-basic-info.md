@@ -2,14 +2,14 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/sbe/sbe-basic-info
 api_type: REST
-updated_at: 2026-12-01 19:00:47.810666
+updated_at: 2026-12-02 19:03:47.397208
 ---
 
 # SBE Basic Information
 
-MMWS / Gateway only
+MMWS only
 
-All SBE-based feeds are described in this section are available **only** via the **Market Maker WebSocket (MMWS) / Market Maker Gateway (GW)** infrastructure. For access and architecture details, see the official announcement: [Market Maker Gateway](https://announcements.bybit.com/en/article/introducing-the-market-maker-gateway-for-enhanced-api-connectivity-and-performance-bltfaba80a427cac5e5/)
+All SBE-based feeds are described in this section are available **only** via the **Market Maker WebSocket (MMWS) / Primary WS** infrastructure. For access and architecture details, see the official announcement: [Market Maker Gateway](https://announcements.bybit.com/en/article/introducing-the-market-maker-gateway-for-enhanced-api-connectivity-and-performance-bltfaba80a427cac5e5/)
 
 This page gives a unified introduction to Bybit's **SBE-based market data** channels and how they fit into the MMWS/GW environment. Detailed, feature-specific behavior and code examples are provided in the sub-pages for:
 
@@ -494,9 +494,9 @@ You can query your connection limits and current usage via [Get Institution Conn
 
 # SBE 基本信息
 
-僅限 MMWS / Gateway
+僅限 MMWS
 
-本節中所描述的所有基於 SBE 的行情資料頻道，只能透過 **Market Maker WebSocket (MMWS) / Market Maker Gateway (GW)** 基礎設施使用。
+本節中所描述的所有基於 SBE 的行情資料頻道，只能透過 **Market Maker WebSocket (MMWS) / Primary WS** 基礎設施使用。
 
 如需接入方式與架構細節，請參考官方公告: [做市商網關](https://announcements.bybit.com/en/article/introducing-the-market-maker-gateway-for-enhanced-api-connectivity-and-performance-bltfaba80a427cac5e5/)
 

@@ -10,7 +10,7 @@ provider_name: Bitfinex
 product: api
 product_id: bitfinex
 source_url: 'https://docs.bitfinex.com/reference/rest-auth-wallets'
-updated_at: 2026-12-01
+updated_at: 2026-12-02
 ---
 
 # Wallets
@@ -92,14 +92,13 @@ Returns an array of all the current user's wallets.
               "application/json": {
                 "examples": {
                   "Result": {
-                    "value": "[\n  [\n  \t\"exchange\", //TYPE\n  \t\"UST\", //CURRENCY\n  \t19788.6529257, //BALANCE\n  \t0, //UNSETTLED_INTEREST\n  \t19788.6529257, //AVAILABLE_BALANCE\n  \t\"Exchange 2.0 UST for USD @ 11.696\", //LAST_CHANGE\n  \t{\n  \t\treason: \"TRADE\",\n  \t\torder_id: 1189740779,\n  \t\torder_id_oppo: 1189785673,\n  \t\ttrade_price: \"11.696\",\n  \t\ttrade_amount: \"-2.0\",\n  \t\torder_cid: 1598516362757,\n  \t\torder_gid: 1598516362629\n  \t} //TRADE_DETAILS\n  ], //WALLET\n  [...]\n]"
+                    "value": "[\n  [\n  \t\"exchange\", //TYPE\n  \t\"UST\", //CURRENCY\n  \t19788.6529257, //BALANCE\n  \t0, //UNSETTLED_INTEREST\n  \t19788.6529257, //AVAILABLE_BALANCE\n  \t\"Exchange 2.0 UST for USD @ 11.696\", //LAST_CHANGE\n  \t{\n  \t\treason: \"TRADE\",\n  \t\torder_id: 1189740779,\n  \t\torder_id_oppo: 1189785673,\n  \t\ttrade_price: \"11.696\",\n  \t\ttrade_amount: \"-2.0\",\n  \t\torder_cid: 1598516362757,\n  \t\torder_gid: 1598516362629\n  \t} //LAST_CHANGE_METADATA\n  ], //WALLET\n  [...]\n]"
                   }
                 }
               }
             }
           }
-        },
-        "deprecated": false
+        }
       }
     }
   },

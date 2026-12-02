@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/logout
 api_type: FIX
-updated_at: 2026-12-01 19:10:42.469307
+updated_at: 2026-12-02 19:12:09.680828
 ---
 
 # Logout(5) (Production FIX API)

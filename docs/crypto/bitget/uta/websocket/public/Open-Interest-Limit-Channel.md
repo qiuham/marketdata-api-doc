@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/websocket/public/Open-Interest-Limit-Channel
 api_type: WebSocket
-updated_at: 2026-12-01 19:12:14.339966
+updated_at: 2026-12-02 19:13:51.499786
 ---
 
 # Open Interest Limit Channel

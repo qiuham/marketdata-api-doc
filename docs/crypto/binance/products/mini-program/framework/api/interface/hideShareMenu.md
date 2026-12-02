@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/interface/hideShareMenu
 api_type: Guide
-updated_at: 2026-12-01 18:54:41.411479
+updated_at: 2026-12-02 18:58:12.394976
 ---
 
 # bn.hideShareMenu

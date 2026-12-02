@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/new-crypto-loan/flexible/unpaid-loan-order
 api_type: REST
-updated_at: 2026-12-01 19:00:13.389250
+updated_at: 2026-12-02 19:03:15.488055
 ---
 
 # Get Flexible Loans

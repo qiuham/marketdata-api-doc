@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/errors
 api_type: Guide
-updated_at: 2026-12-01 18:38:41.400716
+updated_at: 2026-12-02 18:40:14.004236
 ---
 
 # Error codes for Binance
@@ -534,7 +534,7 @@ which will indicate the specific error:
 | "Pegged orders are not supported for this symbol."                                     | `pegInstructionsAllowed` has not been enabled.                                                                                                                                                                                                         |
 | "This order type may not use pegged price."                                            | You are using parameter `pegPriceType` with an unsupported order type. (e.g. `MARKET`)                                                                                                                                                                 |
 | "This price peg cannot be used with this order type."                                  | You are using `pegPriceType`=`MARKET_PEG` for a `LIMIT_MAKER` order.                                                                                                                                                                                   |
-| "Order book liquidity is too low for this pegged order."                               | The order book doesn’t have the best price level to peg the price to.                                                                                                                                                                                  |
+| "Order book liquidity is too low for this pegged order."                               | The order book doesn't have the best price level to peg the price to.                                                                                                                                                                                  |
 | OPO orders are not supported for this symbol.                                          |                                                                                                                                                                                                                                                        |
 | Order amend (pending OPO order) is not supported.                                      | You cannot amend the pending quantity of an OPO order                                                                                                                                                                                                  |
 | "Quote notional limit is not allowed for this order."                                  | `quoteNotionalLimit` was supplied on an order that cannot carry one, e.g. an order on the SELL side or an OPO/OPOCO pending order. `LIMIT_MAKER` and other parameter-level conflicts return `-1106` instead.                                           |

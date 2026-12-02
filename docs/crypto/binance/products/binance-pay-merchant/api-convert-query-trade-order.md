@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-convert-query-trade-order
 api_type: Guide
-updated_at: 2026-12-01 18:43:58.176636
+updated_at: 2026-12-02 18:46:13.870178
 ---
 
 # Query Quote

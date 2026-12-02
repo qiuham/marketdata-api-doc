@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/fix-api
 api_type: FIX
-updated_at: 2026-12-01 18:38:38.688677
+updated_at: 2026-12-02 18:40:11.162160
 ---
 
 # FIX API
@@ -105,7 +105,7 @@ on how to set up an Ed25519 key pair.
 - After connecting, the client must send a Logon `<A>` request. For more information please refer to
   [How to sign a Logon request](#how-to-sign-logon-a-request).
 - The client should send a Logout `<5>` message to close the session before disconnecting. Failure
-  to send the logout message will result in the session’s `SenderCompID (49)` being unusable for new
+  to send the logout message will result in the session's `SenderCompID (49)` being unusable for new
   session establishment for a duration of 2x the `HeartInt (108)` interval.
 - The system allows negotiation of the `HeartInt (108)` value during the logon process. Accepted
   values range between 5 and 60 seconds.
@@ -118,7 +118,7 @@ on how to set up an Ed25519 key pair.
   - If the client has not received any messages within a `HeartInt (108)` interval, the client is
     responsible for sending a TestRequest `<1>` to ensure the connection is healthy. Upon receiving
     such a TestRequest `<1>`, the server will respond with a Heartbeat `<0>` containing the expected
-    `TestReqID (112)`. If the client does not receive the server’s response within a
+    `TestReqID (112)`. If the client does not receive the server's response within a
     `HeartInt (108)` interval, the client should close the session and connection and establish new
     ones.
 

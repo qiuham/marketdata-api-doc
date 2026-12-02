@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/derivatives/intx-partners
 api_type: Guide
-updated_at: 2026-12-01 19:05:08.173440
+updated_at: 2026-12-02 19:07:47.331902
 ---
 
 # INTX Retail API Partners — Migration Guide

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/session-messages
 api_type: Starbase
-updated_at: 2026-12-01 19:10:44.609500
+updated_at: 2026-12-02 19:12:10.978849
 ---
 
 # Starbase Session Messages

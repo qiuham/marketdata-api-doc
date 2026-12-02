@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-market-data-get-candlesticks
 anchor_id: order-book-trading-market-data-get-candlesticks
 api_type: API
-updated_at: 2026-12-01 19:09:27.475800
+updated_at: 2026-12-02 19:11:01.337755
 ---
 
 # GET / Candlesticks

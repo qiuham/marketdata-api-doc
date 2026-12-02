@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api
 api_type: REST
-updated_at: 2026-12-01 18:56:56.731782
+updated_at: 2026-12-02 19:00:36.214418
 ---
 
 # Margin REST API
@@ -1140,12 +1140,6 @@ Operation ID: `keepaliveUserDataStreamV2`
 | 名称 | 位置 | 类型 | 必填 | 说明 |
 |---|---|---|---|---|
 | X-MBX-APIKEY | header | string | 是 | An API Key is required to access this endpoint and must be included in the request headers. To create an API Key, refer to: [https://www.binance.com/en/support/faq/detail/360002502072](https://www.binance.com/en/support/faq/detail/360002502072).<br>访问此接口需要 API Key，并且必须在请求头中携带。关于如何创建 API Key，请参考：[https://www.binance.com/cn/support/faq/detail/360002502072](https://www.binance.com/cn/support/faq/detail/360002502072)。<br>例: `API_KEY` |
-
-### 请求体（application/x-www-form-urlencoded）
-
-| 字段 | 类型 | 必填 | 说明 |
-|---|---|---|---|
-| listenKey | string | 是 | 例: `None` |
 
 ### 响应 200：OK / 成功
 

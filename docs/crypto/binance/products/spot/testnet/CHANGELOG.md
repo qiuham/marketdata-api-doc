@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/testnet/CHANGELOG
 api_type: Changelog
-updated_at: 2026-12-01 18:45:01.931815
+updated_at: 2026-12-02 18:47:27.217319
 ---
 
 # CHANGELOG for Binance SPOT Testnet
@@ -16,9 +16,12 @@ This is not always synced with the live exchange.
 
 #### Data reset
 
-All data on the Spot Test Network will be deleted today according to the periodic reset procedure.
-See [General Info](/products/spot/testnet/general-info#all-my-data-has-disappeared-what-happened)
-for more details.
+- All data on the Spot Test Network will be deleted today according to the periodic reset
+  procedure. See
+  [General Info](/products/spot/testnet/general-info#all-my-data-has-disappeared-what-happened) for
+  more details.
+- During the maintenance, [`quoteNotionalLimit`](/products/spot/faqs/quoteNotionalLimit) will be
+  enabled for all symbols.
 
 ---
 
@@ -1242,7 +1245,7 @@ several hours to complete.** <br> Please consult the Spot Test Network's
   - Only one subscription per account is allowed on a single connection.
 - Method `userDataStream.subscribe.signature` has been added that allows you to subscribe to the
   User Data Stream without needing to login first.
-  - This also doesn’t require an Ed25519 API Key, and can work with any
+  - This also doesn't require an Ed25519 API Key, and can work with any
     [API Key type](/products/spot/faqs/api_key_types).
   - For [SBE support](/products/spot/faqs/sbe_faq) you need to use schema 3:1 at least.
 - Method `session.subscriptions` has been added that lists all the subscriptions active for the
@@ -1999,9 +2002,12 @@ This is not always synced with the live exchange.
 
 #### Data reset
 
-All data on the Spot Test Network will be deleted today according to the periodic reset procedure.
-See [General Info](/products/spot/testnet/general-info#all-my-data-has-disappeared-what-happened)
-for more details.
+- All data on the Spot Test Network will be deleted today according to the periodic reset
+  procedure. See
+  [General Info](/products/spot/testnet/general-info#all-my-data-has-disappeared-what-happened) for
+  more details.
+- During the maintenance, [`quoteNotionalLimit`](/products/spot/faqs/quoteNotionalLimit) will be
+  enabled for all symbols.
 
 ---
 
@@ -3225,7 +3231,7 @@ several hours to complete.** <br> Please consult the Spot Test Network's
   - Only one subscription per account is allowed on a single connection.
 - Method `userDataStream.subscribe.signature` has been added that allows you to subscribe to the
   User Data Stream without needing to login first.
-  - This also doesn’t require an Ed25519 API Key, and can work with any
+  - This also doesn't require an Ed25519 API Key, and can work with any
     [API Key type](/products/spot/faqs/api_key_types).
   - For [SBE support](/products/spot/faqs/sbe_faq) you need to use schema 3:1 at least.
 - Method `session.subscriptions` has been added that lists all the subscriptions active for the

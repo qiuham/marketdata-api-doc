@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/api-reference/wallet/list-combo-positions'
-updated_at: 2026-12-01
+updated_at: 2026-12-02
 ---
 
 # 列出组合仓位

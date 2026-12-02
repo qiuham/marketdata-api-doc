@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/interface/hideTabBarRedDot
 api_type: Guide
-updated_at: 2026-12-01 18:54:38.596539
+updated_at: 2026-12-02 18:58:09.572667
 ---
 
 # bn.hideTabBarRedDot

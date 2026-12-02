@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/products/list-products
 api_type: Market Data
-updated_at: 2026-12-01 19:05:07.845498
+updated_at: 2026-12-02 19:07:47.000034
 ---
 
 # List Products

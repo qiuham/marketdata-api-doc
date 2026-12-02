@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/perps_scm_openapi.yaml'
-updated_at: 2026-12-01
+updated_at: 2026-12-02
 ---
 
 # perps_scm_openapi.yaml
@@ -75,11 +75,10 @@ paths:
       operationId: GetActiveMarginObligations
       summary: Get Active Margin Obligations
       description: |
-        Returns the clearing member's outstanding settlement obligations for
-        the current cycle across all asset classes, ordered by asset class
-        then obligation ID. A negative amount indicates a net payable to
-        Kalshi Klear; a positive amount indicates a net receivable. Empty
-        when no obligation is pending.
+        Returns the clearing member's incomplete obligations across all settlement cycles,
+        ordered by asset class then obligation ID. Group by asset_class and execution_time
+        to reconcile one cycle. Each signed amount is the obligation's face value. Applied
+        receipts may have already paid part of a collection.
 
       responses:
         '200':
@@ -97,10 +96,9 @@ paths:
       summary: Get Obligation History
       description: >-
         Completed obligations from previous settlements, ordered by most recent
-        first. Each settlement cycle produces at most one obligation per asset
-        class, and none when nothing settles in it (no PnL in any market, no
-        fees and no maintenance margin change). Markets whose PnL offsets still
-        produce an obligation, at $0.
+        first. Each asset class can have a settlement obligation and a separate
+        tax withholding debit. Sum their signed amounts to get net cash. Markets whose PnL offsets still produce
+        a settlement obligation at $0.
 
       parameters:
         - { name: limit, in: query, required: false, schema: { type: integer, default: 20, maximum: 100 }, description: Number of results per page. }
@@ -174,11 +172,12 @@ paths:
       summary: Get Obligation Corporate Action Payments
       description: >-
         Pages the cash and split corporate-action payments settled by one
-        obligation owned by the authenticated clearing member. The inline
+        obligation owned by the authenticated clearing member. For a withholding
+        obligation, only payments with tax withheld are returned. The inline
         corporate_action_payments array is capped at 1000 rows;
         corporate_action_payments_truncated indicates when to use this endpoint
-        for the complete set. These rows explain amounts already included in
-        settlement PnL and must not be added to the obligation total again.
+        for the complete set. Settlement PnL includes the gross payments.
+        The separate InstitutionalWithholding obligation collects the tax on those payments.
       parameters:
         - { name: obligation_id, in: path, required: true, schema: { type: string, format: uuid } }
         - { name: limit, in: query, required: false, schema: { type: integer, default: 1000, maximum: 1000 }, description: Number of rows per page. }
@@ -444,7 +443,9 @@ paths:
     get:
       operationId: GetSettlementBalanceHistory
       summary: Get Settlement Balance History
-      description: Settlement balance changes for the authenticated clearing member, ordered by most recent first.
+      description: |
+        Settlement balance changes for the authenticated clearing member, most recent first.
+        When tax is withheld, the gross settlement entry carries the settlement obligation ID and the tax debit carries the withholding obligation ID.
 
       parameters:
         - { name: limit, in: query, required: false, schema: { type: integer, default: 100, maximum: 500 }, description: Number of results per page. }
@@ -466,7 +467,7 @@ paths:
     post:
       operationId: WithdrawSettlementBalance
       summary: Withdraw Settlement Balance
-      description: Initiate a wire withdrawal from the clearing member's settlement buffer. The withdrawal is processed asynchronously.
+      description: Initiate a wire withdrawal from the clearing member's settlement buffer. Retry after settlement completes if the member has an active obligation. Accepted withdrawals are processed asynchronously.
 
       requestBody:
         required: true
@@ -482,6 +483,11 @@ paths:
         '400': { $ref: '#/components/responses/BadRequestError' }
         '401': { $ref: '#/components/responses/UnauthorizedError' }
         '403': { $ref: '#/components/responses/ForbiddenError' }
+        '409':
+          description: An open settlement obligation blocks the withdrawal. The error message tells the member to retry after completion for an in-progress obligation or to contact clearing operations for a failed obligation.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
         '500': { $ref: '#/components/responses/InternalServerError' }
 
     get:
@@ -824,6 +830,7 @@ components:
       required:
         - id
         - user_id
+        - obligation_type
         - amount_centicents
         - amount_fp
         - fees_centicents
@@ -836,18 +843,23 @@ components:
       properties:
         id: { type: string }
         user_id: { type: string }
+        obligation_type:
+          type: string
+          description: InstitutionalPay and InstitutionalReceive settle cash before tax. InstitutionalWithholding settles the separate tax debit.
         amount_centicents:
           type: integer
           format: int64
           description: |
-            Net settlement amount in USD as centicents (1 USD = 10,000
+            Signed obligation amount in USD as centicents (1 USD = 10,000
             centicents). Monetary fields ending in `_centicents` are integer
             centicents; where an `_fp` counterpart exists, it carries the same
             amount as a fixed-point dollar string with 6 decimal places. Total
-            the clearing member owes or is owed, inclusive of PnL, fees, and
-            maintenance margin changes. Negative means the clearing member pays
+            the clearing member owes or is owed, including PnL, fees, and
+            maintenance margin changes, before tax withholding.
+            For a withholding obligation, the amount is the tax debit.
+            Negative means the clearing member pays
             Kalshi Klear; positive means Kalshi Klear pays the clearing member.
-        amount_fp: { type: string, description: "amount_centicents as a fixed-point dollar string with 6 decimal places (e.g. \"10005.000000\")." }
+        amount_fp: { type: string, description: "Signed amount of this obligation as a fixed-point dollar string with 6 decimal places (e.g. \"10005.000000\")." }
         fees_centicents: { type: integer, format: int64, description: Trading fees incurred during the settlement period. }
         maintenance_margin_centicents:
           type: integer
@@ -861,8 +873,8 @@ components:
             member; negative means additional margin the clearing member owes.
             This is not the requirement: per-subtrader requirements are the
             `maintenance_margin_centicents` values in the details.
-        pnl_centicents: { type: integer, format: int64, description: "Total PnL for this settlement period; the sum of the settlement details for this settlement cycle." }
-        pnl_fp: { type: string, description: pnl_centicents as a fixed-point dollar string with 6 decimal places. }
+        pnl_centicents: { type: integer, format: int64, description: Sum of the settlement details’ PnL for this cycle before tax withholding. }
+        pnl_fp: { type: string, description: Total PnL before tax withholding as a fixed-point dollar string with 6 decimal places. }
         execution_time: { type: string, format: date-time, description: Settlement cycle time this obligation belongs to. }
         last_updated_ts: { type: string, format: date-time, description: Timestamp of the last status change on this obligation. }
         asset_class: { $ref: '#/components/schemas/AssetClass' }
@@ -942,6 +954,9 @@ components:
         - payment_time
         - settlement_execution_time
         - created_ts
+        - withholding_fp
+        - withholding_rate_bps
+        - withholding_reason
       properties:
         id: { type: string }
         type: { type: string, description: Corporate-action type. }
@@ -952,14 +967,17 @@ components:
         subtrader_id: { type: string }
         position_quantity_fp: { type: string, description: Signed position before the action as a fixed-point contract count. }
         post_position_quantity_fp: { type: string, description: Signed position after the action as a fixed-point contract count; unchanged for cash distributions. }
-        payment_amount_centicents: { type: integer, format: int64, description: Signed cash amount; positive when received and negative when paid. For splits this is cash in lieu and excludes position revaluation. }
-        payment_amount_fp: { type: string, description: payment_amount_centicents as a fixed-point dollar string with 6 decimal places. }
+        payment_amount_centicents: { type: integer, format: int64, description: "Signed gross cash amount before withholding, positive when received and negative when paid. For splits this is cash in lieu and excludes position revaluation." }
+        payment_amount_fp: { type: string, description: Gross cash amount before withholding as a fixed-point dollar string with 6 decimal places. }
         payment_time: { type: string, format: date-time, nullable: true, description: Scheduled cash payment time; null for splits. }
         settlement_execution_time: { type: string, format: date-time, description: Settlement cycle that carries this payment. }
         pre_split_price_centicents: { type: integer, format: int64, description: Mark price before the split; omitted when not applicable. }
         post_split_price_centicents: { type: integer, format: int64, description: Mark price after the split; omitted when not applicable. }
         exchange_ts: { type: string, format: date-time, description: Exchange event timestamp when available. }
         created_ts: { type: string, format: date-time, description: Time the payment row was created. }
+        withholding_fp: { type: string, description: Tax withheld from this payment as a fixed-point dollar string with 6 decimal places. }
+        withholding_rate_bps: { type: integer, format: int32, description: Tax rate applied at issuance in basis points. }
+        withholding_reason: { type: string, description: Reason for tax withheld when the payment was issued. }
 
     MaintenanceMarginDetail:
       type: object
@@ -1037,7 +1055,7 @@ components:
       properties:
         obligations:
           type: array
-          description: Outstanding settlement obligations for the current cycle across all asset classes, ordered by asset class then obligation ID. Empty when no obligation is pending.
+          description: Incomplete settlement obligations across all cycles and asset classes, ordered by asset class then obligation ID.
           items: { $ref: '#/components/schemas/ObligationEntry' }
 
     GetLargeTraderPositionsResponse:

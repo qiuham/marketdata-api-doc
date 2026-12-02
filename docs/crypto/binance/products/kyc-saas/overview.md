@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/kyc-saas/overview
 api_type: Guide
-updated_at: 2026-12-01 18:40:08.809816
+updated_at: 2026-12-02 18:42:00.462885
 ---
 
 # Binance Link KYC SaaS

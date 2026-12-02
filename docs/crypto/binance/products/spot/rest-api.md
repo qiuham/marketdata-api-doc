@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/rest-api
 api_type: Guide
-updated_at: 2026-12-01 18:38:37.247465
+updated_at: 2026-12-02 18:40:08.763206
 ---
 
 # General REST API Information
@@ -124,7 +124,7 @@ The fields are listed below:
 | `pegOffsetType`                    | Price peg offset type                                                                                               | Only for pegged orders, if requested                                                                                                                      | `"pegOffsetType": "PRICE_LEVEL"`                  |
 | `pegOffsetValue`                   | Price peg offset value                                                                                              | Only for pegged orders, if requested                                                                                                                      | `"pegOffsetValue": 5`                             |
 | `peggedPrice`                      | Current price order is pegged at                                                                                    | Only for pegged orders, once determined                                                                                                                   | `"peggedPrice": "87523.83710000"`                 |
-| `expiryReason`                     | Cause of the order’s expiration                                                                                     | When an order has expired                                                                                                                                 | `"expiryReason": "INSUFFICIENT_LIQUIDITY"`        |
+| `expiryReason`                     | Cause of the order's expiration                                                                                     | When an order has expired                                                                                                                                 | `"expiryReason": "INSUFFICIENT_LIQUIDITY"`        |
 
 ## LIMITS
 

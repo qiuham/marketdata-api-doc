@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/openservice/list-skus
 api_type: Guide
-updated_at: 2026-12-01 18:46:13.571137
+updated_at: 2026-12-02 18:48:44.302367
 ---
 
 # ListSKUs

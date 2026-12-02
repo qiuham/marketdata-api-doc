@@ -10,12 +10,14 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/get-settlement-balance-history'
-updated_at: 2026-12-01
+updated_at: 2026-12-02
 ---
 
 # Get Settlement Balance History
 
-> Settlement balance changes for the authenticated clearing member, ordered by most recent first.
+> Settlement balance changes for the authenticated clearing member, most recent first.
+When tax is withheld, the gross settlement entry carries the settlement obligation ID and the tax debit carries the withholding obligation ID.
+
 
 
 
@@ -65,9 +67,12 @@ paths:
   /margin/settlement_balance_history:
     get:
       summary: Get Settlement Balance History
-      description: >-
-        Settlement balance changes for the authenticated clearing member,
-        ordered by most recent first.
+      description: >
+        Settlement balance changes for the authenticated clearing member, most
+        recent first.
+
+        When tax is withheld, the gross settlement entry carries the settlement
+        obligation ID and the tax debit carries the withholding obligation ID.
       operationId: GetSettlementBalanceHistory
       parameters:
         - name: limit

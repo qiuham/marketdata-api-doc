@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/communications/create-rfq'
-updated_at: 2026-12-01
+updated_at: 2026-12-02
 ---
 
 # Create RFQ
@@ -25,7 +25,7 @@ updated_at: 2026-12-01
 openapi: 3.0.0
 info:
   title: Kalshi Trade API Manual Endpoints
-  version: 3.38.0
+  version: 3.39.0
   description: >-
     Manually defined OpenAPI spec for endpoints being migrated to spec-first
     approach

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data-websocket-economic-calendar-channel
 anchor_id: public-data-websocket-economic-calendar-channel
 api_type: WebSocket
-updated_at: 2026-12-01 19:09:29.875326
+updated_at: 2026-12-02 19:11:03.541634
 ---
 
 # Economic calendar channel

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#sub-account-rest-api-create-an-api-key-for-a-sub-account
 anchor_id: sub-account-rest-api-create-an-api-key-for-a-sub-account
 api_type: REST
-updated_at: 2026-12-01 19:09:30.898047
+updated_at: 2026-12-02 19:11:04.471181
 ---
 
 # Create an API Key for a sub-account

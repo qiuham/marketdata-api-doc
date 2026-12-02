@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/api-reference/unified-fix-v2/omcr'
-updated_at: 2026-12-01
+updated_at: 2026-12-02
 ---
 
 # Order Mass Cancel Request
@@ -127,7 +127,7 @@ Time of the business event in UTC, formatted YYYYMMDD-HH:MM:SS.uuu.
 
 > [!NOTE]
 >
-> The examples are UAT captures. The symbols, InstrumentIDs and account `12345` are UAT test values: use a contract listed for production and your own account. The ExecID (17) values are in the earlier form, captured before the ExecID change, and will be replaced with captures in the new form after the cutover.
+> The examples are UAT captures. The symbols, InstrumentIDs and account `12345` are UAT test values: use a contract listed for production and your own account. The ExecID (17) values are in the earlier form, captured before the ExecID change; see ExecID (17) on the Execution Report page for the current forms.
 
 > [accordion] Requests
 >

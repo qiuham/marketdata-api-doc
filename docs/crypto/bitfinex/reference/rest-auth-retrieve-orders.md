@@ -10,7 +10,7 @@ provider_name: Bitfinex
 product: api
 product_id: bitfinex
 source_url: 'https://docs.bitfinex.com/reference/rest-auth-retrieve-orders'
-updated_at: 2026-12-01
+updated_at: 2026-12-02
 ---
 
 # Retrieve Orders
@@ -265,8 +265,11 @@ Gets all the current user's active orders.
                 "type": "object",
                 "properties": {
                   "id": {
-                    "type": "integer",
-                    "description": "Allows you to retrieve specific orders by order ID (can be omitted to return all active orders). "
+                    "type": "array",
+                    "description": "Allows you to retrieve specific orders by order ID (can be omitted to return all active orders). ",
+                    "items": {
+                      "type": "integer"
+                    }
                   },
                   "gid": {
                     "type": "integer",
@@ -298,8 +301,7 @@ Gets all the current user's active orders.
               }
             }
           }
-        },
-        "deprecated": false
+        }
       }
     }
   },

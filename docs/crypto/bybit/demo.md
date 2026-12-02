@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/demo
 api_type: REST
-updated_at: 2026-12-01 18:58:34.406207
+updated_at: 2026-12-02 19:02:09.845126
 ---
 
 # Demo Trading Service

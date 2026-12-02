@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/faqs/stp_faq
 api_type: Guide
-updated_at: 2026-12-01 18:45:04.834154
+updated_at: 2026-12-02 18:47:34.565249
 ---
 
 # Self Trade Prevention (STP) FAQ
@@ -754,7 +754,7 @@ Maker Order: symbol=BTCUSDT side=BUY  type=LIMIT quantity=6 price=2  selfTradePr
 Taker Order: symbol=BTCUSDT side=SELL type=LIMIT quantity=2 price=2  selfTradePreventionMode=DECREMENT
 ```
 
-**Result**: Both orders have a preventedQuantity of 2. Since this is the taker order’s full
+**Result**: Both orders have a preventedQuantity of 2. Since this is the taker order's full
 quantity, it expires due to STP.
 
 Maker Order
@@ -863,7 +863,7 @@ Maker Order: symbol=BTCUSDT side=BUY  type=LIMIT quantity=0.6 price=0.2  selfTra
 Taker Order: symbol=BTCUSDT side=SELL type=LIMIT quantity=0.2 price=0.2  selfTradePreventionMode=TRANSFER tradeGroupId=1
 ```
 
-**Result:** Both orders have a preventedQuantity of 0.2. Since this is the taker’s full quantity, it
+**Result:** Both orders have a preventedQuantity of 0.2. Since this is the taker's full quantity, it
 expires due to STP.
 
 Maker Order
