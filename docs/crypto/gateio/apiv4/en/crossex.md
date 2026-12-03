@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/crossex
 api_type: Trading
-updated_at: 2026-12-02 19:08:33.286102
+updated_at: 2026-12-03 19:05:22.874470
 ---
 
 # CrossEx
@@ -6576,9 +6576,65 @@ Code samples
 
 #  Schemas
 
-##  CrossexAccountUpdateResponse
+##  CrossexLeverageResponse
 
-CrossexAccountUpdateResponse
+CrossexLeverageResponse
+
+Type | Constraints  
+---|---  
+object | required: ["symbol","leverage"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+symbol | string | Required |  | Currency pair  
+leverage | string | Required |  | Requested Modified Leverage  
+      
+    
+    {
+      "symbol": "string",
+      "leverage": "string"
+    }
+    
+    
+
+##  CrossexConvertQuoteRequest
+
+Flash Swap Quote Request Body
+
+Type | Constraints  
+---|---  
+object | required: ["exchange_type","from_coin","to_coin","from_amount"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+exchange_type | string | Required |  | Exchange type  
+Currently supports only BINANCE, OKX, GATE, BYBIT, HYPERLIQUID, KRAKEN, and LIGHTER  
+from_coin | string | Required |  | Asset Sold  
+to_coin | string | Required |  | Asset to receive  
+OKX and GATE only support conversion to BTC, ETH, or USDT  
+BYBIT and BINANCE only support conversion to USDT  
+HYPERLIQUID only supports conversion to USDT or USDC  
+KRAKEN only supports conversion to USDT  
+LIGHTER only supports swaps between USDT and USDC  
+from_amount | string | Required |  | Amount to sell  
+      
+    
+    {
+      "exchange_type": "string",
+      "from_coin": "string",
+      "to_coin": "string",
+      "from_amount": "string"
+    }
+    
+    
+
+##  CrossexOrderUpdateRequest
+
+Order Modification Request Body
 
 Type | Constraints  
 ---|---  
@@ -6588,16 +6644,267 @@ object |
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-position_mode | string | Optional |  | Requested futures position mode to modify (SINGLE/DUAL)  
-account_mode | string | Optional |  | Requested account mode to modify (CROSS_EXCHANGE/ISOLATED_EXCHANGE, default: CROSS_EXCHANGE)  
-exchange_type | string | Optional |  | Exchange specified in the update request (`BINANCE`, `OKX`, `GATE`, `BYBIT`, `KRAKEN`, `HYPERLIQUID`, `DERIBIT`, `LIGHTER`, `ASTER`, or `CROSSEX`). The request must specify this exchange when changing the futures position mode of an account in `ISOLATED_EXCHANGE` mode.  
+qty | string | Optional |  | New quantity. Omit this field or send `"0"` to keep the current quantity.  
+price | string | Optional |  | New price. Omit this field or send `"0"` to keep the current price.  
       
     
     {
-      "position_mode": "string",
-      "account_mode": "string",
-      "exchange_type": "string"
+      "qty": "string",
+      "price": "string"
     }
+    
+    
+
+##  CrossexBatchCancelOrderResponse
+
+CrossexBatchCancelOrderResponse
+
+Batch order cancellation request results
+
+Type | Constraints  
+---|---  
+object | required: ["order_id","text","accepted","label","message"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+order_id | string | Required |  | Order ID  
+text | string | Required |  | Custom ID specified by the user when creating the order  
+accepted | string | Required |  | Whether the request was accepted, as the string true or false  
+label | string | Required |  | Error label when the request is not accepted; empty on success  
+message | string | Required |  | Error message when the request is not accepted; empty on success  
+      
+    
+    {
+      "order_id": "string",
+      "text": "string",
+      "accepted": "string",
+      "label": "string",
+      "message": "string"
+    }
+    
+    
+
+##  CrossexIsolatedMarginRequest
+
+Request body for increasing or decreasing isolated margin
+
+Type | Constraints  
+---|---  
+object | required: ["symbol","margin"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+symbol | string | Required |  | Hyperliquid futures trading pair  
+margin | string | Required |  | Isolated margin adjustment amount. A positive value adds margin, and a negative value removes it. Values with more than two decimal places are truncated toward zero. When adding margin, the USDT equivalent of the added amount must be at most 80% of the account's available margin.  
+position_side | string | Optional | enum: ["NONE","LONG","SHORT"] | Position side. In one-way mode (`SINGLE`), omitting this field uses `NONE`. In hedge mode (`DUAL`), specify `LONG` or `SHORT`.  
+      
+    
+    {
+      "symbol": "string",
+      "margin": "string",
+      "position_side": "NONE"
+    }
+    
+    
+
+##  CrossexMarginModeRequest
+
+Request body for updating the futures position margin mode
+
+Type | Constraints  
+---|---  
+object | required: ["symbol","margin_mode"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+symbol | string | Required |  | Hyperliquid futures trading pair  
+margin_mode | string | Required | enum: ["CROSS","ISOLATED"] | Margin mode (CROSS/ISOLATED)  
+      
+    
+    {
+      "symbol": "string",
+      "margin_mode": "CROSS"
+    }
+    
+    
+
+##  CrossexPositionRiskLimit
+
+Type | Constraints  
+---|---  
+object | required: ["symbol","tiers"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+symbol | string | Required |  | Position symbol  
+tiers | array | Required |  | Risk limit tiers for this position  
+  
+**tiers**
+
+Risk limit tiers for this position
+
+Type | Constraints  
+---|---  
+array |   
+  
+**tiers / items**
+
+Type | Constraints  
+---|---  
+CrossexPositionRiskLimitTier | required: ["min_risk_limit_value","max_risk_limit_value","quick_cal_amount","leverage_max","maintenance_rate","tier"]  
+      
+    
+    {
+      "symbol": "string",
+      "tiers": [
+        {
+          "min_risk_limit_value": "string",
+          "max_risk_limit_value": "string",
+          "quick_cal_amount": "string",
+          "leverage_max": "string",
+          "maintenance_rate": "string",
+          "tier": "string"
+        }
+      ]
+    }
+    
+    
+
+##  CrossexConvertOrderResponse
+
+CrossexConvertOrderResponse
+
+Type | Constraints  
+---|---  
+object | required: ["order_id","text"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+order_id | string | Required |  | Order ID  
+text | string | Required |  | Order ID (cannot be customized)  
+      
+    
+    {
+      "order_id": "string",
+      "text": "string"
+    }
+    
+    
+
+##  CrossexLeverageRequest
+
+Change Leverage Request Body (for futures/margin)
+
+Type | Constraints  
+---|---  
+object | required: ["symbol","leverage"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+symbol | string | Required |  | Currency pair  
+leverage | string | Required |  | Leverage  
+      
+    
+    {
+      "symbol": "string",
+      "leverage": "string"
+    }
+    
+    
+
+##  CrossexClosePositionRequest
+
+Full Close Position Request Body
+
+Type | Constraints  
+---|---  
+object | required: ["symbol"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+symbol | string | Required |  | Trading Pair  
+1\. Supports leveraged trading pairs, e.g., BINANCE_MARGIN_SOL_USDT  
+2\. Supports contract trading pairs, e.g., OKX_FUTURE_ETH_USDT  
+position_side | string | Optional |  | Position Direction  
+1\. For leveraged positions, this parameter must be passed  
+2\. For contract positions, pass selectively based on your contract holding method  
+      
+    
+    {
+      "symbol": "string",
+      "position_side": "string"
+    }
+    
+    
+
+##  CrossexOrderActionResponse
+
+CrossexOrderActionResponse
+
+Type | Constraints  
+---|---  
+object | required: ["order_id","text"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+order_id | string | Required |  | Order ID  
+text | string | Required |  | User-defined Order ID  
+      
+    
+    {
+      "order_id": "string",
+      "text": "string"
+    }
+    
+    
+
+##  CrossexBatchCancelOrderRequest
+
+CrossexBatchCancelOrderRequest
+
+Batch cancel orders
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required in this object | Constraints | Description  
+---|---|---|---|---  
+order_id | string | false |  | Order ID; either this field or text is required  
+text | string | false |  | Custom ID specified by the user when creating the order; either this field or order_id is required  
+  
+**anyOf[0]**
+
+Type | Constraints  
+---|---  
+any | required: ["order_id"]  
+  
+**anyOf[1]**
+
+Type | Constraints  
+---|---  
+any | required: ["text"]  
+      
+    
+    {}
     
     
 
@@ -6972,6 +7279,39 @@ string |
     
     
 
+##  CrossexConvertQuoteResponse
+
+CrossexConvertQuoteResponse
+
+Type | Constraints  
+---|---  
+object | required: ["quote_id","valid_ms","from_coin","to_coin","from_amount","to_amount","price"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+quote_id | string | Required |  | Quote ID  
+valid_ms | string | Required |  | Valid time (milliseconds timestamp)  
+from_coin | string | Required |  | Asset Sold  
+to_coin | string | Required |  | Asset Bought  
+from_amount | string | Required |  | Amount to sell  
+to_amount | string | Required |  | Amount to buy  
+price | string | Required |  | Quoted price  
+      
+    
+    {
+      "quote_id": "string",
+      "valid_ms": "string",
+      "from_coin": "string",
+      "to_coin": "string",
+      "from_amount": "string",
+      "to_amount": "string",
+      "price": "string"
+    }
+    
+    
+
 ##  CrossexTransferRequest
 
 Fund Transfer Request Body
@@ -6997,395 +7337,6 @@ text | string | Optional |  | User-defined ID
       "from": "string",
       "to": "string",
       "text": "string"
-    }
-    
-    
-
-##  CrossexConvertQuoteRequest
-
-Flash Swap Quote Request Body
-
-Type | Constraints  
----|---  
-object | required: ["exchange_type","from_coin","to_coin","from_amount"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-exchange_type | string | Required |  | Exchange type  
-Currently supports only BINANCE, OKX, GATE, BYBIT, HYPERLIQUID, KRAKEN, and LIGHTER  
-from_coin | string | Required |  | Asset Sold  
-to_coin | string | Required |  | Asset to receive  
-OKX and GATE only support conversion to BTC, ETH, or USDT  
-BYBIT and BINANCE only support conversion to USDT  
-HYPERLIQUID only supports conversion to USDT or USDC  
-KRAKEN only supports conversion to USDT  
-LIGHTER only supports swaps between USDT and USDC  
-from_amount | string | Required |  | Amount to sell  
-      
-    
-    {
-      "exchange_type": "string",
-      "from_coin": "string",
-      "to_coin": "string",
-      "from_amount": "string"
-    }
-    
-    
-
-##  CrossexOrderRequest
-
-Place Order Request Body
-
-Type | Constraints  
----|---  
-object | required: ["symbol","side"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-text | string | Optional |  | Client-defined Order ID, supports letters (a-z), numbers (0-9), symbols (-, _) only  
-symbol | string | Required |  | Unique symbol in `Exchange_Business_Base_Counter` format.  
-Examples:  
-\- Binance ADA/USDT spot: `BINANCE_SPOT_ADA_USDT`  
-\- OKX ADA/USDT USDT-margined perpetual: `OKX_FUTURE_ADA_USDT`  
-\- Gate ADA/USDT spot margin: `GATE_MARGIN_ADA_USDT`  
-\- Bybit ADA/USDT spot: `BYBIT_SPOT_ADA_USDT`  
-\- Kraken ADA/USD futures: `KRAKEN_FUTURE_ADA_USD`  
-\- Hyperliquid ADA/USDC futures: `HYPERLIQUID_FUTURE_ADA_USDC`  
-\- Deribit ADA/USDC futures: `DERIBIT_FUTURE_ADA_USDC`  
-\- Lighter ADA/USDC futures: `LIGHTER_FUTURE_ADA_USDC`  
-\- US stock AAPL: `US_STOCK_AAPL_USDT`  
-\- Hong Kong stock 00700: `HK_STOCK_00700_USDT`  
-\- US ETF SPY: `US_ETF_SPY_USDT`  
-CrossEx supports spot, USDT-margined perpetual futures, spot margin, stock, and ETF orders. Bybit and Deribit do not currently support spot margin. Kraken, Hyperliquid, Lighter, and Aster do not currently support spot or spot margin. Stocks and ETFs are available only in cross-exchange account mode.  
-side | string | Required | enum: ["BUY","SELL"] | BUY, SELL  
-type | string | Optional | enum: ["LIMIT","MARKET"]  
-default: "LIMIT" | Order type (default: `LIMIT`; supported types: `LIMIT`, `MARKET`)  
-time_in_force | string | Optional | enum: ["GTC","IOC","FOK","POC","RPI"]  
-default: "GTC" | Time-in-force policy. Defaults to `GTC`.  
-  
-\- `GTC`: Good Till Cancelled  
-\- `IOC`: Immediate Or Cancel  
-\- `FOK`: Fill Or Kill  
-\- `POC`: Post Only (Pending or Cancelled)  
-\- `RPI`: Retail Price Improvement  
-  
-Stock and ETF orders support only `GTC`. Hyperliquid, Lighter, and Aster futures do not support `FOK`.  
-qty | string | Optional |  | Order quantity (required except for spot and margin market buys; qty is required for stocks and ETFs)  
-price | string | Optional |  | Limit order price (required for limit orders). Stocks and ETFs use the listing market currency (USD/HKD/KRW/JPY)  
-quote_qty | string | Optional |  | Order quote quantity, required for spot and margin market buys. Stock and ETF orders do not support quote_qty  
-reduce_only | string | Optional | enum: ["true","false"] | Reduce-only: `true` or `false`  
-position_side | string | Optional | enum: ["LONG","SHORT","NONE"] | Position side: `NONE`, `LONG`, `SHORT`  
-Defaults to `NONE` (single position mode) if not specified  
-      
-    
-    {
-      "text": "string",
-      "symbol": "string",
-      "side": "BUY",
-      "type": "LIMIT",
-      "time_in_force": "GTC",
-      "qty": "string",
-      "price": "string",
-      "quote_qty": "string",
-      "reduce_only": "true",
-      "position_side": "LONG"
-    }
-    
-    
-
-##  CrossexBatchCancelOrderRequest
-
-CrossexBatchCancelOrderRequest
-
-Batch cancel orders
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required in this object | Constraints | Description  
----|---|---|---|---  
-order_id | string | false |  | Order ID; either this field or text is required  
-text | string | false |  | Custom ID specified by the user when creating the order; either this field or order_id is required  
-  
-**anyOf[0]**
-
-Type | Constraints  
----|---  
-any | required: ["order_id"]  
-  
-**anyOf[1]**
-
-Type | Constraints  
----|---  
-any | required: ["text"]  
-      
-    
-    {}
-    
-    
-
-##  CrossexTransferResponse
-
-CrossexTransferResponse
-
-Type | Constraints  
----|---  
-object | required: ["tx_id","text"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-tx_id | string | Required |  | Order ID  
-text | string | Required |  | User-defined Order ID  
-      
-    
-    {
-      "tx_id": "string",
-      "text": "string"
-    }
-    
-    
-
-##  CrossexMarginModeRequest
-
-Request body for updating the futures position margin mode
-
-Type | Constraints  
----|---  
-object | required: ["symbol","margin_mode"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-symbol | string | Required |  | Hyperliquid futures trading pair  
-margin_mode | string | Required | enum: ["CROSS","ISOLATED"] | Margin mode (CROSS/ISOLATED)  
-      
-    
-    {
-      "symbol": "string",
-      "margin_mode": "CROSS"
-    }
-    
-    
-
-##  CrossexPositionRiskLimit
-
-Type | Constraints  
----|---  
-object | required: ["symbol","tiers"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-symbol | string | Required |  | Position symbol  
-tiers | array | Required |  | Risk limit tiers for this position  
-  
-**tiers**
-
-Risk limit tiers for this position
-
-Type | Constraints  
----|---  
-array |   
-  
-**tiers / items**
-
-Type | Constraints  
----|---  
-CrossexPositionRiskLimitTier | required: ["min_risk_limit_value","max_risk_limit_value","quick_cal_amount","leverage_max","maintenance_rate","tier"]  
-      
-    
-    {
-      "symbol": "string",
-      "tiers": [
-        {
-          "min_risk_limit_value": "string",
-          "max_risk_limit_value": "string",
-          "quick_cal_amount": "string",
-          "leverage_max": "string",
-          "maintenance_rate": "string",
-          "tier": "string"
-        }
-      ]
-    }
-    
-    
-
-##  CrossexConvertOrderResponse
-
-CrossexConvertOrderResponse
-
-Type | Constraints  
----|---  
-object | required: ["order_id","text"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-order_id | string | Required |  | Order ID  
-text | string | Required |  | Order ID (cannot be customized)  
-      
-    
-    {
-      "order_id": "string",
-      "text": "string"
-    }
-    
-    
-
-##  CrossexConvertOrderRequest
-
-Flash Swap Transaction Request Body
-
-Type | Constraints  
----|---  
-object | required: ["quote_id"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-quote_id | string | Required |  | Inquiry ID  
-      
-    
-    {
-      "quote_id": "string"
-    }
-    
-    
-
-##  CrossexBatchCancelOrderResponse
-
-CrossexBatchCancelOrderResponse
-
-Batch order cancellation request results
-
-Type | Constraints  
----|---  
-object | required: ["order_id","text","accepted","label","message"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-order_id | string | Required |  | Order ID  
-text | string | Required |  | Custom ID specified by the user when creating the order  
-accepted | string | Required |  | Whether the request was accepted, as the string true or false  
-label | string | Required |  | Error label when the request is not accepted; empty on success  
-message | string | Required |  | Error message when the request is not accepted; empty on success  
-      
-    
-    {
-      "order_id": "string",
-      "text": "string",
-      "accepted": "string",
-      "label": "string",
-      "message": "string"
-    }
-    
-    
-
-##  CrossexLeverageRequest
-
-Change Leverage Request Body (for futures/margin)
-
-Type | Constraints  
----|---  
-object | required: ["symbol","leverage"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-symbol | string | Required |  | Currency pair  
-leverage | string | Required |  | Leverage  
-      
-    
-    {
-      "symbol": "string",
-      "leverage": "string"
-    }
-    
-    
-
-##  CrossexOrderUpdateRequest
-
-Order Modification Request Body
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-qty | string | Optional |  | New quantity. Omit this field or send `"0"` to keep the current quantity.  
-price | string | Optional |  | New price. Omit this field or send `"0"` to keep the current price.  
-      
-    
-    {
-      "qty": "string",
-      "price": "string"
-    }
-    
-    
-
-##  CrossexIsolatedMarginRequest
-
-Request body for increasing or decreasing isolated margin
-
-Type | Constraints  
----|---  
-object | required: ["symbol","margin"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-symbol | string | Required |  | Hyperliquid futures trading pair  
-margin | string | Required |  | Isolated margin adjustment amount. A positive value adds margin, and a negative value removes it. Values with more than two decimal places are truncated toward zero. When adding margin, the USDT equivalent of the added amount must be at most 80% of the account's available margin.  
-position_side | string | Optional | enum: ["NONE","LONG","SHORT"] | Position side. In one-way mode (`SINGLE`), omitting this field uses `NONE`. In hedge mode (`DUAL`), specify `LONG` or `SHORT`.  
-      
-    
-    {
-      "symbol": "string",
-      "margin": "string",
-      "position_side": "NONE"
-    }
-    
-    
-
-##  CrossexLeverageResponse
-
-CrossexLeverageResponse
-
-Type | Constraints  
----|---  
-object | required: ["symbol","leverage"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-symbol | string | Required |  | Currency pair  
-leverage | string | Required |  | Requested Modified Leverage  
-      
-    
-    {
-      "symbol": "string",
-      "leverage": "string"
     }
     
     
@@ -7612,6 +7563,240 @@ string |
     
     
 
+##  CrossexConvertOrderRequest
+
+Flash Swap Transaction Request Body
+
+Type | Constraints  
+---|---  
+object | required: ["quote_id"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+quote_id | string | Required |  | Inquiry ID  
+      
+    
+    {
+      "quote_id": "string"
+    }
+    
+    
+
+##  CrossexTransferResponse
+
+CrossexTransferResponse
+
+Type | Constraints  
+---|---  
+object | required: ["tx_id","text"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+tx_id | string | Required |  | Order ID  
+text | string | Required |  | User-defined Order ID  
+      
+    
+    {
+      "tx_id": "string",
+      "text": "string"
+    }
+    
+    
+
+##  CrossexAccountUpdateRequest
+
+Change Account Request Body
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+position_mode | string | Optional |  | Futures position mode (SINGLE/DUAL)  
+account_mode | string | Optional |  | Account mode (CROSS_EXCHANGE/ISOLATED_EXCHANGE, default: CROSS_EXCHANGE)  
+exchange_type | string | Optional |  | Exchange whose futures position mode to change (`BINANCE`, `OKX`, `GATE`, `BYBIT`, `KRAKEN`, `HYPERLIQUID`, `DERIBIT`, `LIGHTER`, `ASTER`, or `CROSSEX`). This field is required for a position-mode change when the current account mode is `ISOLATED_EXCHANGE`.  
+      
+    
+    {
+      "position_mode": "string",
+      "account_mode": "string",
+      "exchange_type": "string"
+    }
+    
+    
+
+##  CrossexIsolatedMarginResponse
+
+CrossexIsolatedMarginResponse
+
+Type | Constraints  
+---|---  
+object | required: ["symbol","margin"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+symbol | string | Required |  | Futures trading pair  
+margin | string | Required |  | Amount of isolated margin increased or decreased in this request  
+position_side | string | Optional |  | Position side (NONE/LONG/SHORT). Defaults to NONE for one-way positions if omitted  
+      
+    
+    {
+      "symbol": "string",
+      "margin": "string",
+      "position_side": "string"
+    }
+    
+    
+
+##  CrossexOrderRequest
+
+Place Order Request Body
+
+Type | Constraints  
+---|---  
+object | required: ["symbol","side"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+text | string | Optional |  | Client-defined Order ID, supports letters (a-z), numbers (0-9), symbols (-, _) only  
+symbol | string | Required |  | Unique symbol in `Exchange_Business_Base_Counter` format.  
+Examples:  
+\- Binance ADA/USDT spot: `BINANCE_SPOT_ADA_USDT`  
+\- OKX ADA/USDT USDT-margined perpetual: `OKX_FUTURE_ADA_USDT`  
+\- Gate ADA/USDT spot margin: `GATE_MARGIN_ADA_USDT`  
+\- Bybit ADA/USDT spot: `BYBIT_SPOT_ADA_USDT`  
+\- Kraken ADA/USD futures: `KRAKEN_FUTURE_ADA_USD`  
+\- Hyperliquid ADA/USDC futures: `HYPERLIQUID_FUTURE_ADA_USDC`  
+\- Deribit ADA/USDC futures: `DERIBIT_FUTURE_ADA_USDC`  
+\- Lighter ADA/USDC futures: `LIGHTER_FUTURE_ADA_USDC`  
+\- US stock AAPL: `US_STOCK_AAPL_USDT`  
+\- Hong Kong stock 00700: `HK_STOCK_00700_USDT`  
+\- US ETF SPY: `US_ETF_SPY_USDT`  
+CrossEx supports spot, USDT-margined perpetual futures, spot margin, stock, and ETF orders. Bybit and Deribit do not currently support spot margin. Kraken, Hyperliquid, Lighter, and Aster do not currently support spot or spot margin. Stocks and ETFs are available only in cross-exchange account mode.  
+side | string | Required | enum: ["BUY","SELL"] | BUY, SELL  
+type | string | Optional | enum: ["LIMIT","MARKET"]  
+default: "LIMIT" | Order type (default: `LIMIT`; supported types: `LIMIT`, `MARKET`)  
+time_in_force | string | Optional | enum: ["GTC","IOC","FOK","POC","RPI"]  
+default: "GTC" | Time-in-force policy. Defaults to `GTC`.  
+  
+\- `GTC`: Good Till Cancelled  
+\- `IOC`: Immediate Or Cancel  
+\- `FOK`: Fill Or Kill  
+\- `POC`: Post Only (Pending or Cancelled)  
+\- `RPI`: Retail Price Improvement  
+  
+Stock and ETF orders support only `GTC`. Hyperliquid, Lighter, and Aster futures do not support `FOK`.  
+qty | string | Optional |  | Order quantity (required except for spot and margin market buys; qty is required for stocks and ETFs)  
+price | string | Optional |  | Limit order price (required for limit orders). Stocks and ETFs use the listing market currency (USD/HKD/KRW/JPY)  
+quote_qty | string | Optional |  | Order quote quantity, required for spot and margin market buys. Stock and ETF orders do not support quote_qty  
+reduce_only | string | Optional | enum: ["true","false"] | Reduce-only: `true` or `false`  
+position_side | string | Optional | enum: ["LONG","SHORT","NONE"] | Position side: `NONE`, `LONG`, `SHORT`  
+Defaults to `NONE` (single position mode) if not specified  
+      
+    
+    {
+      "text": "string",
+      "symbol": "string",
+      "side": "BUY",
+      "type": "LIMIT",
+      "time_in_force": "GTC",
+      "qty": "string",
+      "price": "string",
+      "quote_qty": "string",
+      "reduce_only": "true",
+      "position_side": "LONG"
+    }
+    
+    
+
+##  CrossexPositionRiskLimitTier
+
+Type | Constraints  
+---|---  
+object | required: ["min_risk_limit_value","max_risk_limit_value","quick_cal_amount","leverage_max","maintenance_rate","tier"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+min_risk_limit_value | string | Required |  | Lower bound on the position's notional value for this tier  
+max_risk_limit_value | string | Required |  | Upper bound on the position's notional value for this tier  
+quick_cal_amount | string | Required |  | Amount deducted when calculating maintenance margin for this tier  
+leverage_max | string | Required |  | Maximum leverage for this tier  
+maintenance_rate | string | Required |  | Maintenance margin rate for this tier  
+tier | string | Required |  | Tier number  
+      
+    
+    {
+      "min_risk_limit_value": "string",
+      "max_risk_limit_value": "string",
+      "quick_cal_amount": "string",
+      "leverage_max": "string",
+      "maintenance_rate": "string",
+      "tier": "string"
+    }
+    
+    
+
+##  CrossexAccountUpdateResponse
+
+CrossexAccountUpdateResponse
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+position_mode | string | Optional |  | Requested futures position mode to modify (SINGLE/DUAL)  
+account_mode | string | Optional |  | Requested account mode to modify (CROSS_EXCHANGE/ISOLATED_EXCHANGE, default: CROSS_EXCHANGE)  
+exchange_type | string | Optional |  | Exchange specified in the update request (`BINANCE`, `OKX`, `GATE`, `BYBIT`, `KRAKEN`, `HYPERLIQUID`, `DERIBIT`, `LIGHTER`, `ASTER`, or `CROSSEX`). The request must specify this exchange when changing the futures position mode of an account in `ISOLATED_EXCHANGE` mode.  
+      
+    
+    {
+      "position_mode": "string",
+      "account_mode": "string",
+      "exchange_type": "string"
+    }
+    
+    
+
+##  CrossexMarginModeResponse
+
+CrossexMarginModeResponse
+
+Type | Constraints  
+---|---  
+object | required: ["symbol","margin_mode"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+symbol | string | Required |  | Futures trading pair  
+margin_mode | string | Required |  | Margin mode (CROSS/ISOLATED)  
+      
+    
+    {
+      "symbol": "string",
+      "margin_mode": "string"
+    }
+    
+    
+
 ##  CrossexAccount
 
 CrossexAccount
@@ -7705,189 +7890,4 @@ liability | string | Optional |  | Liability for the currency. This value is pop
           "liability": "string"
         }
       ]
-    }
-    
-    
-
-##  CrossexIsolatedMarginResponse
-
-CrossexIsolatedMarginResponse
-
-Type | Constraints  
----|---  
-object | required: ["symbol","margin"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-symbol | string | Required |  | Futures trading pair  
-margin | string | Required |  | Amount of isolated margin increased or decreased in this request  
-position_side | string | Optional |  | Position side (NONE/LONG/SHORT). Defaults to NONE for one-way positions if omitted  
-      
-    
-    {
-      "symbol": "string",
-      "margin": "string",
-      "position_side": "string"
-    }
-    
-    
-
-##  CrossexOrderActionResponse
-
-CrossexOrderActionResponse
-
-Type | Constraints  
----|---  
-object | required: ["order_id","text"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-order_id | string | Required |  | Order ID  
-text | string | Required |  | User-defined Order ID  
-      
-    
-    {
-      "order_id": "string",
-      "text": "string"
-    }
-    
-    
-
-##  CrossexPositionRiskLimitTier
-
-Type | Constraints  
----|---  
-object | required: ["min_risk_limit_value","max_risk_limit_value","quick_cal_amount","leverage_max","maintenance_rate","tier"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-min_risk_limit_value | string | Required |  | Lower bound on the position's notional value for this tier  
-max_risk_limit_value | string | Required |  | Upper bound on the position's notional value for this tier  
-quick_cal_amount | string | Required |  | Amount deducted when calculating maintenance margin for this tier  
-leverage_max | string | Required |  | Maximum leverage for this tier  
-maintenance_rate | string | Required |  | Maintenance margin rate for this tier  
-tier | string | Required |  | Tier number  
-      
-    
-    {
-      "min_risk_limit_value": "string",
-      "max_risk_limit_value": "string",
-      "quick_cal_amount": "string",
-      "leverage_max": "string",
-      "maintenance_rate": "string",
-      "tier": "string"
-    }
-    
-    
-
-##  CrossexMarginModeResponse
-
-CrossexMarginModeResponse
-
-Type | Constraints  
----|---  
-object | required: ["symbol","margin_mode"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-symbol | string | Required |  | Futures trading pair  
-margin_mode | string | Required |  | Margin mode (CROSS/ISOLATED)  
-      
-    
-    {
-      "symbol": "string",
-      "margin_mode": "string"
-    }
-    
-    
-
-##  CrossexAccountUpdateRequest
-
-Change Account Request Body
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-position_mode | string | Optional |  | Futures position mode (SINGLE/DUAL)  
-account_mode | string | Optional |  | Account mode (CROSS_EXCHANGE/ISOLATED_EXCHANGE, default: CROSS_EXCHANGE)  
-exchange_type | string | Optional |  | Exchange whose futures position mode to change (`BINANCE`, `OKX`, `GATE`, `BYBIT`, `KRAKEN`, `HYPERLIQUID`, `DERIBIT`, `LIGHTER`, `ASTER`, or `CROSSEX`). This field is required for a position-mode change when the current account mode is `ISOLATED_EXCHANGE`.  
-      
-    
-    {
-      "position_mode": "string",
-      "account_mode": "string",
-      "exchange_type": "string"
-    }
-    
-    
-
-##  CrossexConvertQuoteResponse
-
-CrossexConvertQuoteResponse
-
-Type | Constraints  
----|---  
-object | required: ["quote_id","valid_ms","from_coin","to_coin","from_amount","to_amount","price"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-quote_id | string | Required |  | Quote ID  
-valid_ms | string | Required |  | Valid time (milliseconds timestamp)  
-from_coin | string | Required |  | Asset Sold  
-to_coin | string | Required |  | Asset Bought  
-from_amount | string | Required |  | Amount to sell  
-to_amount | string | Required |  | Amount to buy  
-price | string | Required |  | Quoted price  
-      
-    
-    {
-      "quote_id": "string",
-      "valid_ms": "string",
-      "from_coin": "string",
-      "to_coin": "string",
-      "from_amount": "string",
-      "to_amount": "string",
-      "price": "string"
-    }
-    
-    
-
-##  CrossexClosePositionRequest
-
-Full Close Position Request Body
-
-Type | Constraints  
----|---  
-object | required: ["symbol"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-symbol | string | Required |  | Trading Pair  
-1\. Supports leveraged trading pairs, e.g., BINANCE_MARGIN_SOL_USDT  
-2\. Supports contract trading pairs, e.g., OKX_FUTURE_ETH_USDT  
-position_side | string | Optional |  | Position Direction  
-1\. For leveraged positions, this parameter must be passed  
-2\. For contract positions, pass selectively based on your contract holding method  
-      
-    
-    {
-      "symbol": "string",
-      "position_side": "string"
     }

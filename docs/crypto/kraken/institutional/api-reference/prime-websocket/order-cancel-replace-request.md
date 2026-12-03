@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-websocket/order-cancel-replace-request'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Order Cancel Replace Request
@@ -43,7 +43,7 @@ Command used to modify an open order. Results of this command will be visible in
 >
 > **Symbol** `string` *required*
 >
-> Symbol of the security to submit an order on.
+> Symbol of the order to replace. A request without it gets no response.
 >
 > **ClOrdID** `string` *required*
 >
@@ -51,15 +51,15 @@ Command used to modify an open order. Results of this command will be visible in
 >
 > **OrigClOrdID** `string`
 >
-> Client Order ID of the order to cancel, one of OrderID, OrigClOrdID is required.
+> `ClOrdID` of the latest accepted request for the order to replace. Either `OrderID` or `OrigClOrdID` is required.
 >
 > **OrderID** `string`
 >
-> Order ID of the order to cancel, one of OrderID, OrigClOrdID is required.
+> `OrderID` of the order to replace. Either `OrderID` or `OrigClOrdID` is required.
 >
 > **OrderQty** `string` *required*
 >
-> Order quantity in units of Currency.
+> New total order quantity in units of Currency, including any quantity already filled. For example, replacing a 10 order that has 3 filled with `OrderQty` 8 leaves 5 open.
 >
 > **Price** `string`
 >
@@ -71,7 +71,7 @@ Command used to modify an open order. Results of this command will be visible in
 >
 > **Strategy** `string`
 >
-> Optional order strategy to use. For algorithmic orders Pegged, TWAP, FullAmount, TimeSliced, and SteadyPace are supported.
+> Strategy of the order. You can't change the strategy of an order: a different value is rejected with `ExecType` `ReplaceRejected` and `Text` `Cannot change strategy`. Omit it to keep the current strategy.
 >
 > **EndTime** `string`
 >
@@ -79,7 +79,7 @@ Command used to modify an open order. Results of this command will be visible in
 >
 > **Parameters** `object`
 >
-> Optional order strategy parameters.
+> Optional order strategy parameters. See [Supported Order Strategies](https://docs.kraken.com/institutional/api-reference/prime-websocket/new-order-single.md#supported-order-strategies).
 >
 > **Timestamp** `string`
 >

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api
 api_type: REST
-updated_at: 2026-12-02 19:00:36.214418
+updated_at: 2026-12-03 18:57:31.814530
 ---
 
 # Margin REST API
@@ -33,6 +33,7 @@ Access account information, borrow and repay assets, and trade with Binance Marg
 - `GET /sapi/v1/bnbBurn` — Get BNB Burn Status (USER_DATA)
 - `GET /sapi/v1/margin/tradeCoeff` — Get Summary of Margin account (USER_DATA)
 - `GET /sapi/v1/margin/capital-flow` — Query Cross Isolated Margin Capital Flow (USER_DATA)
+- `GET /sapi/v2/margin/capital-flow` — Query Cross Isolated Margin Capital Flow V2 (USER_DATA)
 - `GET /sapi/v1/margin/account` — Query Cross Margin Account Details (USER_DATA)
 - `GET /sapi/v1/margin/crossMarginData` — Query Cross Margin Fee Data (USER_DATA)
 - `GET /sapi/v1/margin/isolated/accountLimit` — Query Enabled Isolated Margin Account Limit (USER_DATA)
@@ -297,11 +298,49 @@ Operation ID: `getSummaryOfMarginAccount`
 
 `GET /sapi/v1/margin/capital-flow`
 
-Query Cross Isolated Margin Capital Flow
+Query Cross Isolated Margin Capital Flow. This endpoint will be deprecated at a later date (date TBD). Please migrate to `GET /sapi/v2/margin/capital-flow`.
 
-查询全仓/逐仓资金流水
+查询全仓/逐仓资金流水。此接口将在未来下线（日期待定），建议迁移至 `GET /sapi/v2/margin/capital-flow`。
 
 Operation ID: `queryCrossIsolatedMarginCapitalFlow`
+
+### 参数
+
+| 名称 | 位置 | 类型 | 必填 | 说明 |
+|---|---|---|---|---|
+| X-MBX-APIKEY | header | string | 是 | An API Key is required to access this endpoint and must be included in the request headers. To create an API Key, refer to: [https://www.binance.com/en/support/faq/detail/360002502072](https://www.binance.com/en/support/faq/detail/360002502072).<br>访问此接口需要 API Key，并且必须在请求头中携带。关于如何创建 API Key，请参考：[https://www.binance.com/cn/support/faq/detail/360002502072](https://www.binance.com/cn/support/faq/detail/360002502072)。<br>例: `API_KEY` |
+| asset | query | string |  | 例: `USDT` |
+| symbol | query | string |  | Mandatory for Isolated data<br>查询逐仓数据时必填<br>Mandatory for 逐仓 数据<br>例: `BTCUSDT` |
+| type | query | string |  | 枚举: `TRANSFER`, `BORROW`, `REPAY`, `BUY_INCOME`, `BUY_EXPENSE`, `SELL_INCOME`, `SELL_EXPENSE`, `TRADING_COMMISSION`, `BUY_LIQUIDATION`, `SELL_LIQUIDATION`, `REPAY_LIQUIDATION`, `OTHER_LIQUIDATION`, `LIQUIDATION_FEE`, `SMALL_BALANCE_CONVERT`, `COMMISSION_RETURN`, `SMALL_CONVERT`<br>例: `TRANSFER` |
+| startTime | query | integer (int64) |  | Only supports 查询 数据 from the past 90 days.<br>例: `1623319461670` |
+| endTime | query | integer (int64) |  | 例: `1641782889000` |
+| fromId | query | integer (int64) |  | 如设置 `fromId`，将返回所查询时间范围内 `id` 大于 `fromId` 的数据。否则将返回该时间范围内的最新数据。`fromId` 不会扩展查询的时间范围。<br>例: `1` |
+| limit | query | integer (int64) |  | 限制 on the number of 数据 records returned per 请求. ;<br>默认: `500`<br>例: `500` |
+| recvWindow | query | integer (int64) |  | 赋值不能大于 60000<br>例: `5000` |
+| timestamp | query | integer (int64) | 是 | Unix timestamp in milliseconds used to sign the request. The value must reflect the current client time and is validated by the server for signed endpoints.<br>用于请求签名的 Unix 时间戳，单位为毫秒. 该值必须反映客户端当前时间，并会在签名接口中由服务器进行校验.<br>例: `1770736694138` |
+
+### 响应 200：Cross Isolated Margin Capital Flow / Cross Isolated 杠杆 Capital Flow
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| [].id | integer (int64) |  | id.<br>字段说明：ID.<br>例: `123456` |
+| [].tranId | integer (int64) |  | tran Id.<br>字段说明：tran ID.<br>例: `123123` |
+| [].timestamp | integer (int64) |  | timestamp.<br>时间戳.<br>例: `1691116657000` |
+| [].asset | string |  | asset.<br>资产.<br>例: `USDT` |
+| [].symbol | string |  | symbol.<br>交易对.<br>例: `BTCUSDT` |
+| [].type | string |  | type.<br>类型.<br>例: `BORROW` |
+| [].amount | string |  | amount.<br>数量.<br>例: `101` |
+| [].note | string |  | note.<br>备注.<br>枚举: `INSTITUTIONAL_LOAN_TRANSFER`, `INSTITUTIONAL_LOAN_BORROW`, `INSTITUTIONAL_LOAN_REPAY`<br>例: `INSTITUTIONAL_LOAN_TRANSFER` |
+
+## Query Cross Isolated Margin Capital Flow V2 (USER_DATA)（查询全仓/逐仓资金流水 V2 (USER_DATA)）
+
+`GET /sapi/v2/margin/capital-flow`
+
+Query Cross Isolated Margin Capital Flow. The request parameters and the response fields are the same as `GET /sapi/v1/margin/capital-flow`, and the response is sorted by `timestamp` in descending order. `v1` will be deprecated at a later date (date TBD); please migrate to `v2`.
+
+查询全仓/逐仓资金流水。请求参数和响应字段与 `GET /sapi/v1/margin/capital-flow` 一致，响应按 `timestamp` 倒序输出。`v1` 将在未来下线（日期待定），建议迁移至 `v2`。
+
+Operation ID: `queryCrossIsolatedMarginCapitalFlowV2`
 
 ### 参数
 

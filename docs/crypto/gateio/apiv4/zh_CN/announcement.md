@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN/announcement
 api_type: REST
-updated_at: 2026-12-02 19:09:12.315839
+updated_at: 2026-12-03 19:06:05.273534
 ---
 
 # Announcement
@@ -228,50 +228,6 @@ name | string | Required |  | 语言名称
 
 #  模型
 
-##  AnnouncementArticleListResponse
-
-AnnouncementArticleListResponse
-
-公告文章列表响应
-
-类型 | 约束  
----|---  
-object | required: ["code","data","message","version"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-code | integer | Required |  | 业务状态码  
-data | AnnouncementArticleListData | Required | required: ["list","total"] | 公告文章列表及总数  
-message | string | Required |  | 响应消息  
-version | string | Required |  | 响应版本  
-  
-**data**
-
-AnnouncementArticleListData
-
-公告文章列表及总数
-
-类型 | 约束  
----|---  
-AnnouncementArticleListData | required: ["list","total"]  
-      
-    
-    {
-      "code": 0,
-      "data": {
-        "list": [
-          {}
-        ],
-        "total": 0
-      },
-      "message": "string",
-      "version": "string"
-    }
-    
-    
-
 ##  AnnouncementArticleListRequest
 
 AnnouncementArticleListRequest
@@ -313,6 +269,50 @@ filter_empty_content | integer | Optional | default: 1 | 是否排除当前语�
       "update_after": 0,
       "lang": "cn",
       "filter_empty_content": 1
+    }
+    
+    
+
+##  AnnouncementArticleListResponse
+
+AnnouncementArticleListResponse
+
+公告文章列表响应
+
+类型 | 约束  
+---|---  
+object | required: ["code","data","message","version"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+code | integer | Required |  | 业务状态码  
+data | AnnouncementArticleListData | Required | required: ["list","total"] | 公告文章列表及总数  
+message | string | Required |  | 响应消息  
+version | string | Required |  | 响应版本  
+  
+**data**
+
+AnnouncementArticleListData
+
+公告文章列表及总数
+
+类型 | 约束  
+---|---  
+AnnouncementArticleListData | required: ["list","total"]  
+      
+    
+    {
+      "code": 0,
+      "data": {
+        "list": [
+          {}
+        ],
+        "total": 0
+      },
+      "message": "string",
+      "version": "string"
     }
     
     

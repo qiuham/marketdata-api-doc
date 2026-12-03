@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/user/create-subuid-apikey
 api_type: REST
-updated_at: 2026-12-02 19:04:01.173062
+updated_at: 2026-12-03 19:01:00.825784
 ---
 
 # Create Sub UID API Key
@@ -16,6 +16,8 @@ The API key must have one of the below permissions in order to call this endpoin
   * master API key: "Account Transfer", "Subaccount Transfer", "Withdrawal"
 
 
+
+Only standard subaccounts (`type=1`) whose master account UID is on the Bybit Pay allowlist can receive the Bybit Pay Orders permission. Bybit Pay endpoints continue to apply their existing eligibility checks.
 
 ### HTTP Request
 
@@ -47,6 +49,7 @@ permissions| **true**|  Object| Tick the types of permission.
 _Note: Fund Custodial account is not supported_  
 > Exchange| false| array| Convert. `["ExchangeHistory"]`  
 > Earn| false| array| Earn product. `["Earn"]`  
+> FiatBitPay| false| array| Bybit Pay Orders permission. Set to `["FaitPayOrder"]` to grant it. The endpoint rejects requests containing `FaitPayOrder` unless `readOnly=1`. Both new and existing API keys require an explicit grant.  
   
 ### Response Parameters
 
@@ -72,6 +75,7 @@ permissions| Object| The types of permission
 > BlockTrade| array| Not applicable to sub account, always `[]`  
 > Affiliate| array| Not applicable to sub account, always `[]`  
 > FiatP2P| array| Not applicable to sub account, always `[]`  
+> FiatBitPay| array| Bybit Pay Orders permissions saved on the new API key.  
 > FiatConvertBroker| array| Not applicable to sub account, always `[]`  
 > NFT| array| **Deprecated** , always `[]`  
 > CopyTrading| array| **Deprecated** always `[]`  
@@ -194,6 +198,8 @@ permissions| Object| The types of permission
 
 
 
+只有母帳戶 UID 在 Bybit Pay 許可名單上的普通子帳戶（`type=1`）可以取得 Bybit Pay 訂單權限。Bybit Pay 接口仍會執行既有的資格檢查。
+
 ### HTTP 請求
 
 POST`/v5/user/create-sub-api`
@@ -224,6 +230,7 @@ permissions| **true**|  Object| 勾選api key權限.
 > Derivatives| false| array| ["DerivativesTrade"]  
 > Exchange| false| array| 兌換. ["ExchangeHistory"]  
 > Earn| false| array| 理財產品的權限 ["Earn"]  
+> FiatBitPay| false| array| Bybit Pay 訂單權限。設定為 `["FaitPayOrder"]` 以授予權限。若請求包含 `FaitPayOrder`，接口僅接受 `readOnly=1`。新建及既有的 API Key 均須主動授予此權限。  
   
 ### 返回參數
 
@@ -248,6 +255,7 @@ permissions| Object| 權限類型
 > Exchange| array| 兌換的權限  
 > BlockTrade| array| 子帳戶暫不支持，總是[]  
 > FiatP2P| array| 子帳戶暫不支持，總是[]  
+> FiatBitPay| array| 新建 API Key 上已儲存的 Bybit Pay 訂單權限。  
 > FiatConvertBroker| array| 子帳戶暫不支持，總是[]  
 > Affiliate| array| 子帳戶暫不支持，總是[]  
 > NFT| array| **廢棄** , 總是[]  

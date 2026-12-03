@@ -2,10 +2,22 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/margin-trading/change-log
 api_type: Changelog
-updated_at: 2026-12-02 18:41:54.294378
+updated_at: 2026-12-03 18:38:54.177471
 ---
 
 # Change Log
+
+## 2026-12-03
+
+Effective at **2026-12-03 (UTC)**
+
+- New endpoint `GET /sapi/v2/margin/capital-flow`: query cross / isolated margin capital flow. The
+  request parameters and response fields are the same as `GET /sapi/v1/margin/capital-flow`. The
+  response is sorted by `timestamp` in descending order.
+- `GET /sapi/v1/margin/capital-flow` will be deprecated at a later date (date TBD). Please migrate
+  to `GET /sapi/v2/margin/capital-flow`.
+
+---
 
 ## 2026-11-24
 
@@ -755,6 +767,17 @@ ISOLATED MARGIN
 ---
 
 # 更新日志
+
+## 2026-12-03
+
+生效时间: **2026-12-03 (UTC)**
+
+- 新增接口 `GET /sapi/v2/margin/capital-flow`：查询全仓/逐仓资金流水。请求参数和响应字段与
+  `GET /sapi/v1/margin/capital-flow` 一致，响应按 `timestamp` 倒序输出。
+- `GET /sapi/v1/margin/capital-flow` 将在未来下线（日期待定），建议迁移至
+  `GET /sapi/v2/margin/capital-flow`。
+
+---
 
 ## 2026-11-24
 

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/fiat/quick-start
 api_type: Guide
-updated_at: 2026-12-02 18:42:36.501419
+updated_at: 2026-12-03 18:39:39.614785
 ---
 
 # Quick Start

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/interface/hideBackButton
 api_type: Guide
-updated_at: 2026-12-02 18:58:18.622003
+updated_at: 2026-12-03 18:55:13.419744
 ---
 
 # bn.hideBackButton

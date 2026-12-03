@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/api-reference/sbe'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # SBE
@@ -175,7 +175,7 @@ There is no message replay. When you detect a gap, request a new snapshot on the
 >
 > How order entry, market data and drop copy fit together.
 
-> [card] [Unified FIX v2](https://docs.kraken.com/exchange/api-reference/unified-fix-v2.md)
+> [card] [Unified FIX - FCMs](https://docs.kraken.com/exchange/api-reference/unified-fix-v2.md)
 >
 > FIX 4.4 order entry for US Perps.
 

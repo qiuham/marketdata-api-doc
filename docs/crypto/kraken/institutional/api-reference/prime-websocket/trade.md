@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-websocket/trade'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Trade
@@ -21,7 +21,7 @@ updated_at: 2026-12-02
 >
 > Authenticated channel. Connect to: `wss://wss.prime.kraken.com/ws/v1`
 
-Request stream of Trade messages. Upon subscription, the server will return all Trade for this client as long as the optional constraints are satisfied. Server will also send a Trade update when the order receives more fills or new fills arrive on a new order.
+Request stream of Trade messages. Upon subscription, the server returns all trades for this client that match the optional filters. Large snapshots are delivered in pages; see [Continue Paged Stream](https://docs.kraken.com/institutional/api-reference/prime-websocket/page.md). The server also sends a Trade update for each new fill.
 
 ## Subscribe Request
 
@@ -51,11 +51,11 @@ Request stream of Trade messages. Upon subscription, the server will return all 
 >
 > **EndDate** `string`
 >
-> If provided, the subscription will return trades that were executed before this time.
+> If provided, the subscription will return trades that were executed before this time. An ISO-8601 UTC string of the form 2019-02-13T05:17:32.000000Z.
 >
 > **Symbol** `string`
 >
-> If provided, Symbol of the security to get the orders for.
+> If provided, Symbol of the security to get the trades for.
 >
 > **OrderID** `string`
 >
@@ -120,7 +120,7 @@ Request stream of Trade messages. Upon subscription, the server will return all 
 >
 > **Symbol** `string` *required*
 >
-> Security symbol for this trade (e.g. `BTC-USD`).
+> Security symbol for this trade (for example, `BTC-USD`).
 >
 > **OrderID** `string` *required*
 >
@@ -140,7 +140,7 @@ Request stream of Trade messages. Upon subscription, the server will return all 
 >
 > **ExecType** `string` *required*
 >
-> Describes the specific execution (e.g. Pending Cancel) while OrdStatus will always identify the current order status (e.g. Partially Filled).
+> Always `Trade` on this stream.
 >
 > **Currency** `string` *required*
 >
@@ -148,7 +148,7 @@ Request stream of Trade messages. Upon subscription, the server will return all 
 >
 > **Price** `string`
 >
-> Order limit price, required when OrdType=Limit.
+> Execution price of the trade.
 >
 > **Quantity** `string` *required*
 >
@@ -164,13 +164,13 @@ Request stream of Trade messages. Upon subscription, the server will return all 
 >
 > **FeeCurrency** `string`
 >
-> Fee currency.
+> Currency of `Fee`.
 >
 > **TradeStatus** `string` *required*
 >
 > Status of the trade. Possible values: `Pending`, `Confirmed`, `Canceled`
 >
-> **AggressorSide** `string` *required*
+> **AggressorSide** `string`
 >
 > Side of the aggressing order. Possible values: `Buy`, `Sell`
 >
@@ -182,7 +182,7 @@ Request stream of Trade messages. Upon subscription, the server will return all 
 >
 > Currency of Amount.
 >
-> **DealtCurrency** `string` *required*
+> **DealtCurrency** `string`
 >
 > Currency in which the trade was dealt.
 >
@@ -196,11 +196,11 @@ Request stream of Trade messages. Upon subscription, the server will return all 
 >
 > **TradeSource** `string`
 >
-> Source of the trade (e.g. `Dealer`).
+> Source of the trade (for example, `Dealer`).
 >
 > **TradeAction** `string`
 >
-> Action for this trade update (e.g. `New`).
+> Action for this trade update (for example, `New`).
 >
 > **RFQID** `string`
 >
@@ -208,7 +208,7 @@ Request stream of Trade messages. Upon subscription, the server will return all 
 >
 > **CustomerUser** `string`
 >
-> The customer user associated with this trade.
+> The Prime API user associated with this trade.
 
 > [tab] Example
 >

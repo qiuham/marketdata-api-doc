@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/oms/Fast-API/base-urls
 api_type: Guide
-updated_at: 2026-12-02 18:48:26.350349
+updated_at: 2026-12-03 18:45:35.892273
 ---
 
 # Environments and API base URLs

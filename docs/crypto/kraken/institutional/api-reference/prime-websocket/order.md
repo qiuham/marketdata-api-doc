@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-websocket/order'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Order Updates
@@ -21,7 +21,7 @@ updated_at: 2026-12-02
 >
 > Authenticated channel. Connect to: `wss://wss.prime.kraken.com/ws/v1`
 
-Request stream of Order updates. An Order update having a data field containing an array that has a similar structure to ExecutionReport.
+Request stream of Order updates. Each Order update carries the latest state of an order, with fields similar to [ExecutionReport](https://docs.kraken.com/institutional/api-reference/prime-websocket/execution-report.md).
 
 ## Subscribe Request
 
@@ -51,7 +51,7 @@ Request stream of Order updates. An Order update having a data field containing 
 >
 > **EndDate** `string`
 >
-> If provided, the subscription will return orders that were submitted before this time.
+> If provided, the subscription will return orders that were submitted before this time. An ISO-8601 UTC string of the form 2019-02-13T05:17:32.000000Z.
 >
 > **Symbol** `string`
 >
@@ -59,7 +59,7 @@ Request stream of Order updates. An Order update having a data field containing 
 >
 > **Statuses** `array`
 >
-> If provided, comma-separated Statuses of orders to include e.g. New,Filled.
+> If provided, array of order statuses to include, for example `["New", "Filled"]`. A comma-separated string is not supported and returns no data.
 >
 > **OrderID** `string`
 >
@@ -114,7 +114,7 @@ Request stream of Order updates. An Order update having a data field containing 
 >
 > **data** `array` *required*
 >
-> Array of Order data with a similar structure to ExecutionReport.
+> Array of Order data with a similar structure to [ExecutionReport](https://docs.kraken.com/institutional/api-reference/prime-websocket/execution-report.md). Each update carries the ExecutionReport fields for the order's latest state, such as `SubmitTime`, `ExecID`, `LeavesQty`, `CumQty`, `AvgPx`, `TimeInForce` and `AmountCurrency`; see ExecutionReport for their descriptions and allowed values. The fields below are always present.
 >
 > **properties**
 >
@@ -158,9 +158,13 @@ Request stream of Order updates. An Order update having a data field containing 
 >
 > Currency of Quantity.
 >
+> **DecisionStatus** `string`
+>
+> Whether the order is working. See [ExecutionReport](https://docs.kraken.com/institutional/api-reference/prime-websocket/execution-report.md) for the possible values.
+>
 > **CustomerUser** `string`
 >
-> The customer user associated with this order.
+> The Prime API user associated with this order.
 
 > [tab] Example
 >

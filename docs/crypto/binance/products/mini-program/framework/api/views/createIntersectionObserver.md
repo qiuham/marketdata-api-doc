@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/views/createIntersectionObserver
 api_type: Guide
-updated_at: 2026-12-02 18:55:16.136140
+updated_at: 2026-12-03 18:52:15.033485
 ---
 
 # bn.createIntersectionObserver

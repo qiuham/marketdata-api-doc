@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/account-data/get-trades-history'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Get Trades History
@@ -190,7 +190,6 @@ paths:
                     trades:
                       THVRQM-33VKH-UCI7BS:
                         ordertxid: OQCLML-BW3P3-BUCMWZ
-                        postxid: TKH2SE-M7IF5-CFI7LT
                         pair: XXBTZUSD
                         time: 1688667796.8802
                         type: buy
@@ -205,7 +204,6 @@ paths:
                         maker: true
                       TCWJEG-FL4SZ-3FKGH6:
                         ordertxid: OQCLML-BW3P3-BUCMWZ
-                        postxid: TKH2SE-M7IF5-CFI7LT
                         pair: XXBTZUSD
                         time: 1688667769.6396
                         type: buy
@@ -414,7 +412,10 @@ components:
           description: Order responsible for execution of trade
           type: string
         postxid:
-          description: Position responsible for execution of trade
+          description: >-
+            Trade ID of the opening trade of the position this trade closes. Not
+            present on trades that do not close a position, including the
+            opening trade
           type: string
         pair:
           description: Asset pair

@@ -10,7 +10,7 @@ provider_name: Bitfinex
 product: api
 product_id: bitfinex
 source_url: 'https://docs.bitfinex.com/reference/rest-auth-logins-hist'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Login History

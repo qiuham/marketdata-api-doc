@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-websocket/quote'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Quote Updates
@@ -47,11 +47,11 @@ Request stream of Quotes. All quote responses are sent as Quote updates. To requ
 >
 > **StartDate** `string`
 >
-> If provided, the subscription will return quotes for rfqs that were submitted after this time.
+> If provided, the subscription will return quotes for RFQs that were submitted after this time. An ISO-8601 UTC string of the form 2019-02-13T05:17:32.000000Z.
 >
 > **EndDate** `string`
 >
-> If provided, the subscription will return quotes for rfqs that were submitted before this time.
+> If provided, the subscription will return quotes for RFQs that were submitted before this time. An ISO-8601 UTC string of the form 2019-02-13T05:17:32.000000Z.
 >
 > **Symbol** `string`
 >
@@ -140,7 +140,7 @@ Request stream of Quotes. All quote responses are sent as Quote updates. To requ
 >
 > **QuoteRequestRejectReason** `string`
 >
-> Quote request reject reason, specified when `QuoteStatus` is `Rejected`.
+> Quote request reject reason, specified when `QuoteStatus` is `Rejected`. Possible values: `UnknownSymbol`, `OrderExceedsLimit`, `TooLateToEnter`, `UnknownOrder`, `DuplicateOrder`, `StaleRequest`, `InternalError`, `BrokerOption`, `RateLimit`, `ForceCancel`, `ImmediateOrderDidNotCross`, `PostOnlyOrderWouldCross`, `InvalidStrategy`, `QuoteRequestTimeout`, `QuoteExpired`
 >
 > **SubmitTime** `string` *required*
 >
@@ -160,19 +160,19 @@ Request stream of Quotes. All quote responses are sent as Quote updates. To requ
 >
 > **Side** `string`
 >
-> Quote side. Possible values: `Buy`, `Sell`
+> Quote side for a one-sided request. Possible values: `Buy`, `Sell`. Omitted for a two-way quote.
 >
 > **TradedPx** `string`
 >
-> The price of the trade if the quote is filled.
+> The price of the trade if the quote is filled. This is an all-in price that includes fees.
 >
 > **TradedQty** `string`
 >
-> The quantity of the trade if the quote is filled.
+> The quantity of the trade if the quote is filled, in units of `Currency`.
 >
 > **TradedAmt** `string`
 >
-> The amount of the trade if the quote is filled.
+> The amount of the trade if the quote is filled, in units of `AmountCurrency`.
 >
 > **BidPx** `string`
 >
@@ -194,9 +194,17 @@ Request stream of Quotes. All quote responses are sent as Quote updates. To requ
 >
 > Expire time for the current streaming quote. Present on `Open` updates with live bid/offer prices.
 >
+> **TradedSide** `string`
+>
+> The side of the trade if the quote is filled.
+>
+> **Text** `string`
+>
+> Human-readable error message.
+>
 > **CustomerUser** `string`
 >
-> The customer user associated with this quote.
+> The Prime API user associated with this quote.
 >
 > **MarketAccount** `string`
 >
@@ -239,9 +247,10 @@ Request stream of Quotes. All quote responses are sent as Quote updates. To requ
 
 A typical RFQ flow looks like this:
 
-1. Subscribe to the [Quote](https://docs.kraken.com/institutional/api-reference/prime-websocket/quote.md) stream.
-2. Send a [Quote Request](https://docs.kraken.com/institutional/api-reference/prime-websocket/quote-request.md) to open an RFQ and receive streaming prices.
-3. When ready to trade, send a [New Order Single](https://docs.kraken.com/institutional/api-reference/prime-websocket/new-order-single.md) with `OrdType` set to `RFQ` and `QuoteID` and `RFQID` from the latest `Open` quote update. See the **RFQ Example** tab on that page.
-4. Monitor fills on the [Execution Report](https://docs.kraken.com/institutional/api-reference/prime-websocket/execution-report.md) and [Trade](https://docs.kraken.com/institutional/api-reference/prime-websocket/trade.md) streams.
+1. Subscribe to the [Quote](https://docs.kraken.com/institutional/api-reference/prime-websocket/quote.md) and [Execution Report](https://docs.kraken.com/institutional/api-reference/prime-websocket/execution-report.md) streams.
+2. Subscribe to [Trade](https://docs.kraken.com/institutional/api-reference/prime-websocket/trade.md) with `StartDate` set to the `Timestamp` of the last Trade you processed, to recover any missed trades.
+3. Generate a new `QuoteReqID` and send a [Quote Request](https://docs.kraken.com/institutional/api-reference/prime-websocket/quote-request.md) to open an RFQ. Quote updates arrive as the streaming prices update.
+4. When ready to trade, send a [New Order Single](https://docs.kraken.com/institutional/api-reference/prime-websocket/new-order-single.md) with `OrdType` set to `RFQ` and `QuoteID` and `RFQID` from the latest `Open` quote update. See the **RFQ Example** tab on that page.
+5. Monitor fills on the [Execution Report](https://docs.kraken.com/institutional/api-reference/prime-websocket/execution-report.md) and [Trade](https://docs.kraken.com/institutional/api-reference/prime-websocket/trade.md) streams. Fills arrive as ExecutionReport messages with `ExecType` `Trade`, and `QuoteStatus` changes to `Filled` once the quote is accepted.
 
-To cancel an open quote without trading, use [Quote Cancel Request](https://docs.kraken.com/institutional/api-reference/prime-websocket/quote-cancel-request.md).
+An RFQ ends automatically at its `EndTime`, and the Quote stream then reports `QuoteStatus` `Canceled`. To cancel an open quote without trading, use [Quote Cancel Request](https://docs.kraken.com/institutional/api-reference/prime-websocket/quote-cancel-request.md).

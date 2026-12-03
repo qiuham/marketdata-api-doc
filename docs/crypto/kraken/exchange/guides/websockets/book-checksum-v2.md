@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/guides/websockets/book-checksum-v2'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Book checksum (WebSocket v2)
@@ -29,14 +29,21 @@ Checksum verification is optional. You can validate on every update or periodica
 
 ## Checksum calculation
 
-> [!TIP]
+> [!WARNING]
 >
-> Parse `price` and `qty` fields using a decimal or string decoder to preserve full precision through deserialisation.
+> `price` and `qty` are JSON numbers. For each price and quantity of the top 10 asks and bids, the checksum uses the digits of the number as the server wrote them, with the zeros at the end (for example `398.70000` and `0.10000000`). Parse the two fields with a decoder that keeps the number text, for example a decimal type that keeps its scale, and write the number with no exponent. A decoder that reads a JSON number as a binary floating-point value loses the zeros at the end, and the checksum of the message can then fail.
 
 ```python theme={null}
+from decimal import Decimal
+
 async for bytes in websocket:
     message = json.loads(bytes, parse_float=Decimal)
     self.on_message(message)
+
+def digits(value: Decimal) -> str:
+    # format(..., "f") keeps the zeros at the end and never writes an exponent
+    # (str(Decimal("0.00000010")) gives "1.0E-7")
+    return format(value, "f").replace(".", "").lstrip("0")
 ```
 
 ### Algorithm
@@ -45,10 +52,10 @@ async for bytes in websocket:
 
 For each of the top 10 ask price levels, sorted by price **low to high**:
 
-* Remove `.` from `price` → `"45285.2"` → `"452852"`
-* Remove leading zeros → `"452852"` → `"452852"`
-* Remove `.` from `qty` → `"0.00100000"` → `"000100000"`
-* Remove leading zeros → `"000100000"` → `"100000"`
+* Write `price` as the server sent it, with no exponent → `45285.2` → `"45285.2"`
+* Remove `.` → `"452852"`, then remove leading zeros → `"452852"`
+* Write `qty` the same way, keeping the zeros at the end → `0.00100000` → `"0.00100000"`
+* Remove `.` → `"000100000"`, then remove leading zeros → `"100000"`
 * Append `price + qty` to the asks string → `"452852100000"`
 
 **2. Build the bids string**
@@ -70,28 +77,28 @@ Input snapshot:
   "data": [{
     "symbol": "BTC/USD",
     "bids": [
-      {"price": "45283.5", "qty": "0.10000000"},
-      {"price": "45283.4", "qty": "1.54582015"},
-      {"price": "45282.1", "qty": "0.10000000"},
-      {"price": "45281.0", "qty": "0.10000000"},
-      {"price": "45280.3", "qty": "1.54592586"},
-      {"price": "45279.0", "qty": "0.07990000"},
-      {"price": "45277.6", "qty": "0.03310103"},
-      {"price": "45277.5", "qty": "0.30000000"},
-      {"price": "45277.3", "qty": "1.54602737"},
-      {"price": "45276.6", "qty": "0.15445238"}
+      {"price": 45283.5, "qty": 0.10000000},
+      {"price": 45283.4, "qty": 1.54582015},
+      {"price": 45282.1, "qty": 0.10000000},
+      {"price": 45281.0, "qty": 0.10000000},
+      {"price": 45280.3, "qty": 1.54592586},
+      {"price": 45279.0, "qty": 0.07990000},
+      {"price": 45277.6, "qty": 0.03310103},
+      {"price": 45277.5, "qty": 0.30000000},
+      {"price": 45277.3, "qty": 1.54602737},
+      {"price": 45276.6, "qty": 0.15445238}
     ],
     "asks": [
-      {"price": "45285.2", "qty": "0.00100000"},
-      {"price": "45286.4", "qty": "1.54571953"},
-      {"price": "45286.6", "qty": "1.54571109"},
-      {"price": "45289.6", "qty": "1.54560911"},
-      {"price": "45290.2", "qty": "0.15890660"},
-      {"price": "45291.8", "qty": "1.54553491"},
-      {"price": "45294.7", "qty": "0.04454749"},
-      {"price": "45296.1", "qty": "0.35380000"},
-      {"price": "45297.5", "qty": "0.09945542"},
-      {"price": "45299.5", "qty": "0.18772827"}
+      {"price": 45285.2, "qty": 0.00100000},
+      {"price": 45286.4, "qty": 1.54571953},
+      {"price": 45286.6, "qty": 1.54571109},
+      {"price": 45289.6, "qty": 1.54560911},
+      {"price": 45290.2, "qty": 0.15890660},
+      {"price": 45291.8, "qty": 1.54553491},
+      {"price": 45294.7, "qty": 0.04454749},
+      {"price": 45296.1, "qty": 0.35380000},
+      {"price": 45297.5, "qty": 0.09945542},
+      {"price": 45299.5, "qty": 0.18772827}
     ],
     "checksum": 3310070434
   }]

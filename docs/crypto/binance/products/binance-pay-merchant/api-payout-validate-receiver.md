@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-payout-validate-receiver
 api_type: Guide
-updated_at: 2026-12-02 18:45:44.977689
+updated_at: 2026-12-03 18:42:40.300386
 ---
 
 # Payout Validate Receiver

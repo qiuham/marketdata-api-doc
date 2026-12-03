@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/user/modify-sub-apikey
 api_type: REST
-updated_at: 2026-12-02 19:04:03.325473
+updated_at: 2026-12-03 19:01:02.794054
 ---
 
 # Modify Sub API Key
@@ -17,6 +17,8 @@ The API key must have one of the below permissions in order to call this endpoin
   * master API Key: "Account Transfer", "Sub Member Transfer", "Withdrawal"
 
 
+
+Bybit Pay Orders permissions can be granted or revoked only for standard subaccounts (`type=1`) whose master account UID is on the Bybit Pay allowlist.
 
 ### HTTP Request
 
@@ -40,7 +42,7 @@ ips| false| string| Set the IP bind. example: `"192.168.0.1,192.168.0.2"`**note:
   * api key will be invalid after **7 days** once the account password is changed
 
   
-permissions| false| Object| Tick the types of permission. Don't send this param if you don't want to change the permission  
+permissions| false| Object| Send this parameter when updating permissions. Include the other permissions you want to retain.  
 > ContractTrade| false| array| Contract Trade. `["Order","Position"]`  
 > Spot| false| array| Spot Trade. `["SpotTrade"]`  
 > Wallet| false| array| Wallet. `["AccountTransfer", "SubMemberTransferList"]`  
@@ -49,6 +51,7 @@ _Note: fund custodial account is not supported_
 > Derivatives| false| array| `["DerivativesTrade"]`  
 > Exchange| false| array| Convert. `["ExchangeHistory"]`  
 > Earn| false| array| Earn product. `["Earn"]`  
+> FiatBitPay| false| array| Bybit Pay Orders permission. Set `readOnly=1` and pass `["FaitPayOrder"]` to grant or `[]` to revoke. The endpoint rejects requests containing `FaitPayOrder` unless `readOnly=1`.  
   
 ### Response Parameters
 
@@ -70,12 +73,15 @@ permissions| Object| The types of permission
 > BlockTrade| array| Not applicable to sub account, always `[]`  
 > Affiliate| array| Not applicable to sub account, always `[]`  
 > FiatP2P| array| Not applicable to sub account, always `[]`  
+> FiatBitPay| array| Bybit Pay Orders permission saved on the updated API key. After revocation, this field is `[]` or omitted.  
 > FiatConvertBroker| array| Not applicable to sub account, always `[]`  
 > NFT| array| **Deprecated** , always `[]`  
 > CopyTrading| array| **Deprecated** , always `[]`  
 ips| array| IP bound  
   
 ### Request Example
+
+This example uses a master account API key to revoke Bybit Pay Orders from the subaccount key identified by `apikey` and retain its Spot permission.
 
   * HTTP
   * Python
@@ -93,22 +99,12 @@ ips| array| IP bound
     Content-Type: application/json  
       
     {  
-        "readOnly": 0,  
-        "ips": "*",  
+        "apikey": "xxxxxx",  
+        "readOnly": 1,  
         "permissions": {  
-                "ContractTrade": [],  
-                "Spot": [  
-                    "SpotTrade"  
-                ],  
-                "Wallet": [  
-                    "AccountTransfer"  
-                ],  
-                "Options": [],  
-                "CopyTrading": [],  
-                "BlockTrade": [],  
-                "Exchange": [],  
-                "NFT": []  
-            }  
+            "Spot": ["SpotTrade"],  
+            "FiatBitPay": []  
+        }  
     }  
     
     
@@ -120,23 +116,12 @@ ips| array| IP bound
         api_secret="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",  
     )  
     print(session.modify_sub_api_key(  
-        readOnly=0,  
-        ips="*",  
+        apikey="xxxxxx",  
+        readOnly=1,  
         permissions={  
-                "ContractTrade": [],  
-                "Spot": [  
-                    "SpotTrade"  
-                ],  
-                "Wallet": [  
-                    "AccountTransfer"  
-                ],  
-                "Options": [],  
-                "Derivatives": [],  
-                "CopyTrading": [],  
-                "BlockTrade": [],  
-                "Exchange": [],  
-                "NFT": []  
-            }  
+            "Spot": ["SpotTrade"],  
+            "FiatBitPay": [],  
+        },  
     ))  
     
     
@@ -151,18 +136,11 @@ ips| array| IP bound
       
     client  
       .updateSubApiKey({  
-        readOnly: 0,  
-        ips: ['*'],  
+        apikey: 'xxxxxx',  
+        readOnly: 1,  
         permissions: {  
-          ContractTrade: [],  
           Spot: ['SpotTrade'],  
-          Wallet: ['AccountTransfer'],  
-          Options: [],  
-          Derivatives: [],  
-          CopyTrading: [],  
-          BlockTrade: [],  
-          Exchange: [],  
-          NFT: [],  
+          FiatBitPay: [],  
         },  
       })  
       .then((response) => {  
@@ -181,23 +159,22 @@ ips| array| IP bound
         "retMsg": "",  
         "result": {  
             "id": "16651472",  
-            "note": "testxxx",  
+            "note": "Updated Bybit Pay Orders key",  
             "apiKey": "xxxxxx",  
-            "readOnly": 0,  
+            "readOnly": 1,  
             "secret": "",  
             "permissions": {  
                 "ContractTrade": [],  
                 "Spot": [  
                     "SpotTrade"  
                 ],  
-                "Wallet": [  
-                    "AccountTransfer"  
-                ],  
+                "Wallet": [],  
                 "Options": [],  
                 "Derivatives": [],  
                 "CopyTrading": [],  
                 "BlockTrade": [],  
                 "Exchange": [],  
+                "FiatBitPay": [],  
                 "NFT": []  
             },  
             "ips": [  
@@ -223,6 +200,8 @@ ips| array| IP bound
 
 
 
+只有母帳戶 UID 在 Bybit Pay 許可名單上的普通子帳戶（`type=1`）可以授予或撤銷 Bybit Pay 訂單權限。
+
 ### HTTP 請求
 
 POST`/v5/user/update-sub-api`
@@ -245,7 +224,7 @@ ips| false| string| 綁定IP. 比如: "192.168.0.1,192.168.0.2"**注意:**
   * 一旦帳戶密碼做了修改，帳戶下的非永久api key將在**7天後失效**
 
   
-permissions| false| Object| 勾選api key權限. 如果不修改權限, 則不要傳入該參數  
+permissions| false| Object| 更新權限時傳入此參數，並一併傳入要保留的其他權限。  
 > ContractTrade| false| array| 合約. ["Order","Position"]  
 > Spot| false| array| 現貨. ["SpotTrade"]  
 > Wallet| false| array| 錢包. ["AccountTransfer","SubMemberTransferList"]  
@@ -253,6 +232,7 @@ permissions| false| Object| 勾選api key權限. 如果不修改權限, 則不�
 > Derivatives| false| array| 統一帳戶權限. ["DerivativesTrade"]  
 > Exchange| false| array| 兌換. ["ExchangeHistory"]  
 > Earn| false| array| 理財產品的權限 ["Earn"]  
+> FiatBitPay| false| array| Bybit Pay 訂單權限。設定 `readOnly=1`，並傳入 `["FaitPayOrder"]` 以授予權限，或傳入 `[]` 以撤銷權限。若請求包含 `FaitPayOrder`，接口僅接受 `readOnly=1`。  
   
 ### 返回參數
 
@@ -273,6 +253,7 @@ permissions| Object| 權限類型
 > Earn| array| 理財產品的權限 ["Earn"]  
 > BlockTrade| array| 子帳戶暫不支持，總是[]  
 > FiatP2P| array| 子帳戶暫不支持，總是[]  
+> FiatBitPay| array| 更新後的 API Key 上儲存的 Bybit Pay 訂單權限。撤銷後，此欄位為 `[]` 或省略。  
 > FiatConvertBroker| array| 子帳戶暫不支持，總是[]  
 > Affiliate| array| 子帳戶暫不支持，總是[]  
 > NFT| array| **廢棄** , 總是[]  
@@ -280,6 +261,8 @@ permissions| Object| 權限類型
 ips| array| IP綁定  
   
 ### 請求示例
+
+此示例使用母帳戶 API Key 撤銷 `apikey` 所指定子帳戶 API Key 的 Bybit Pay 訂單權限，並保留其現貨權限。
 
   * HTTP
   * Python
@@ -297,22 +280,12 @@ ips| array| IP綁定
     Content-Type: application/json  
       
     {  
-        "readOnly": 0,  
-        "ips": "*",  
+        "apikey": "xxxxxx",  
+        "readOnly": 1,  
         "permissions": {  
-                "ContractTrade": [],  
-                "Spot": [  
-                    "SpotTrade"  
-                ],  
-                "Wallet": [  
-                    "AccountTransfer"  
-                ],  
-                "Options": [],  
-                "CopyTrading": [],  
-                "BlockTrade": [],  
-                "Exchange": [],  
-                "NFT": []  
-            }  
+            "Spot": ["SpotTrade"],  
+            "FiatBitPay": []  
+        }  
     }  
     
     
@@ -324,23 +297,12 @@ ips| array| IP綁定
         api_secret="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",  
     )  
     print(session.modify_sub_api_key(  
-        readOnly=0,  
-        ips=["*"],  
+        apikey="xxxxxx",  
+        readOnly=1,  
         permissions={  
-                "ContractTrade": [],  
-                "Spot": [  
-                    "SpotTrade"  
-                ],  
-                "Wallet": [  
-                    "AccountTransfer"  
-                ],  
-                "Options": [],  
-                "Derivatives": [],  
-                "CopyTrading": [],  
-                "BlockTrade": [],  
-                "Exchange": [],  
-                "NFT": []  
-            }  
+            "Spot": ["SpotTrade"],  
+            "FiatBitPay": [],  
+        },  
     ))  
     
     
@@ -355,18 +317,11 @@ ips| array| IP綁定
       
     client  
       .updateSubApiKey({  
-        readOnly: 0,  
-        ips: ['*'],  
+        apikey: 'xxxxxx',  
+        readOnly: 1,  
         permissions: {  
-          ContractTrade: [],  
           Spot: ['SpotTrade'],  
-          Wallet: ['AccountTransfer'],  
-          Options: [],  
-          Derivatives: [],  
-          CopyTrading: [],  
-          BlockTrade: [],  
-          Exchange: [],  
-          NFT: [],  
+          FiatBitPay: [],  
         },  
       })  
       .then((response) => {  
@@ -385,23 +340,22 @@ ips| array| IP綁定
         "retMsg": "",  
         "result": {  
             "id": "16651472",  
-            "note": "testxxx",  
+            "note": "Updated Bybit Pay Orders key",  
             "apiKey": "xxxxxx",  
-            "readOnly": 0,  
+            "readOnly": 1,  
             "secret": "",  
             "permissions": {  
                 "ContractTrade": [],  
                 "Spot": [  
                     "SpotTrade"  
                 ],  
-                "Wallet": [  
-                    "AccountTransfer"  
-                ],  
+                "Wallet": [],  
                 "Options": [],  
                 "Derivatives": [],  
                 "CopyTrading": [],  
                 "BlockTrade": [],  
                 "Exchange": [],  
+                "FiatBitPay": [],  
                 "NFT": []  
             },  
             "ips": [  

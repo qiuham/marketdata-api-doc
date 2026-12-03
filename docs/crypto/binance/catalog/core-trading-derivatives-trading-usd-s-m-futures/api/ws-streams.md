@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/ws-streams
 api_type: WebSocket Streams
-updated_at: 2026-12-02 19:00:32.730727
+updated_at: 2026-12-03 18:57:26.405376
 ---
 
 # Futures (USDⓈ-M) WebSocket Market Streams
@@ -1822,7 +1822,7 @@ Operation ID: `assetIndex`
 
 流名称: `tradingSession`
 
-Trading session information for the underlying assets of TradFi Perpetual contracts, covering the U.S. equity market, Korean equity market, Hong Kong equity market, China equity market, the commodity market, and the FX market, is updated every second. Trading session information for different underlying markets is pushed in separate messages.
+Trading session information for the underlying assets of TradFi Perpetual contracts, covering the U.S. equity market, Korean equity market, Hong Kong equity market, China equity market, Taiwan equity market, the commodity market, and the FX market, is updated every second. Trading session information for different underlying markets is pushed in separate messages.
 
 **Event type:**
 
@@ -1831,9 +1831,10 @@ Trading session information for the underlying assets of TradFi Perpetual contra
 - `KR_EquityUpdate`: Session types for the Korean equity market include "REGULAR" and "NO_TRADING".
 - `HK_EquityUpdate`: Session types for the Hong Kong equity market include "REGULAR" and "NO_TRADING".
 - `CN_EquityUpdate`: Session types for the China equity market include "REGULAR" and "NO_TRADING".
+- `TW_EquityUpdate`: Session types for the Taiwan equity market include "REGULAR" and "NO_TRADING".
 - `FXUpdate`: Session types for the FX market include "REGULAR" and "NO_TRADING".
 
-每秒返回传统金融合约标的资产（美股市场、韩国股票市场、香港股票市场、中国股票市场、大宗商品市场及外汇市场）的当前交易时段信息。不同标的市场的交易时段信息由不同消息推送。
+每秒返回传统金融合约标的资产（美股市场、韩国股票市场、香港股票市场、中国股票市场、台湾股票市场、大宗商品市场及外汇市场）的当前交易时段信息。不同标的市场的交易时段信息由不同消息推送。
 
 **事件类型：**
 
@@ -1842,6 +1843,7 @@ Trading session information for the underlying assets of TradFi Perpetual contra
 - `KR_EquityUpdate`：韩国股票市场的时段类型包括 "REGULAR" 和 "NO_TRADING"。
 - `HK_EquityUpdate`：香港股票市场的时段类型包括 "REGULAR" 和 "NO_TRADING"。
 - `CN_EquityUpdate`：中国股票市场的时段类型包括 "REGULAR" 和 "NO_TRADING"。
+- `TW_EquityUpdate`：台湾股票市场的时段类型包括 "REGULAR" 和 "NO_TRADING"。
 - `FXUpdate`：外汇市场的时段类型包括 "REGULAR" 和 "NO_TRADING"。
 
 更新速度: 1s
@@ -1876,7 +1878,7 @@ Operation ID: `tradingSessionStream`
 
 | 字段 | 类型 | 必填 | 说明 |
 |---|---|---|---|
-| e | string |  | Event type, can also be CommodityUpdate, KR_EquityUpdate, HK_EquityUpdate, CN_EquityUpdate or FXUpdate<br>事件类型, 也可以是CommodityUpdate、KR_EquityUpdate、HK_EquityUpdate、CN_EquityUpdate或FXUpdate<br>例: `EquityUpdate` |
+| e | string |  | Event type, can also be CommodityUpdate, KR_EquityUpdate, HK_EquityUpdate, CN_EquityUpdate, TW_EquityUpdate or FXUpdate<br>事件类型, 也可以是CommodityUpdate、KR_EquityUpdate、HK_EquityUpdate、CN_EquityUpdate、TW_EquityUpdate或FXUpdate<br>例: `EquityUpdate` |
 | E | integer (int64) |  | Event time<br>事件时间<br>例: `1765244143062` |
 | t | integer (int64) |  | Session start time<br>交易时段开始时间<br>例: `1765242000000` |
 | T | integer (int64) |  | Session end time<br>交易时段结束时间<br>例: `1765270800000` |
@@ -1898,7 +1900,7 @@ Operation ID: `tradingSessionStream`
 |---|---|---|---|
 | stream | string | 是 | 例: `tradingSession` |
 | data | object | 是 |  |
-| data.e | string |  | Event type, can also be CommodityUpdate, KR_EquityUpdate, HK_EquityUpdate, CN_EquityUpdate or FXUpdate<br>事件类型, 也可以是CommodityUpdate、KR_EquityUpdate、HK_EquityUpdate、CN_EquityUpdate或FXUpdate<br>例: `EquityUpdate` |
+| data.e | string |  | Event type, can also be CommodityUpdate, KR_EquityUpdate, HK_EquityUpdate, CN_EquityUpdate, TW_EquityUpdate or FXUpdate<br>事件类型, 也可以是CommodityUpdate、KR_EquityUpdate、HK_EquityUpdate、CN_EquityUpdate、TW_EquityUpdate或FXUpdate<br>例: `EquityUpdate` |
 | data.E | integer (int64) |  | Event time<br>事件时间<br>例: `1765244143062` |
 | data.t | integer (int64) |  | Session start time<br>交易时段开始时间<br>例: `1765242000000` |
 | data.T | integer (int64) |  | Session end time<br>交易时段结束时间<br>例: `1765270800000` |

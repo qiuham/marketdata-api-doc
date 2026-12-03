@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/user/apikey-info
 api_type: REST
-updated_at: 2026-12-02 19:04:01.062738
+updated_at: 2026-12-03 19:01:00.685335
 ---
 
 # Get API Key Information
@@ -39,7 +39,7 @@ permissions| Object| The types of permission
 > Exchange| array| Permission of convert `ExchangeHistory`  
 > Earn| array| Permission of earn product `Earn`  
 > FiatP2P| array| Permission of P2P `FiatP2POrder`, `Advertising`. Not applicable to subaccount, always `[]`  
-> FiatBitPay| array| Permission of Bybit Pay `FaitPayOrder`. Not applicable to subaccount, always `[]`  
+> FiatBitPay| array| Bybit Pay Orders permission on the API key used to authenticate the request. Returns `["FaitPayOrder"]` when the key has this permission.  
 > FiatConvertBroker| array| Permission of fiat convert `FiatConvertBrokerOrder`. Not applicable to subaccount, always `[]`  
 > BitCard| array| Bybit card permission, `BitCard`. Not applicable to subaccount  
 > ByXPost| array| Community post permission, `ByXPost`. Not applicable to subaccount  
@@ -241,7 +241,7 @@ permissions| Object| 權限類型
 > Exchange| array| 兌換的權限 `ExchangeHistory`  
 > Earn| array| 理財產品的權限 `Earn`  
 > FiatP2P| array| P2P `FiatP2POrder`, `Advertising`  
-> FiatBitPay| array| Bybit Pay `FaitPayOrder`。不支持子帳戶，總是 `[]`  
+> FiatBitPay| array| 用於驗證此請求的 API Key 所擁有的 Bybit Pay 訂單權限。該 API Key 擁有此權限時，返回 `["FaitPayOrder"]`。  
 > FiatConvertBroker| array| 數法兌換權限(僅支援經紀商) `FiatConvertBrokerOrder`  
 > BitCard| array| Bybit卡權限, `BitCard`. 不支持子帳戶，總是`[]`  
 > ByXPost| array| 社區帖子, `ByXPost`. 不支持子帳戶，總是`[]`  

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-signal-bot-trading-post-adjust-margin-balance
 anchor_id: order-book-trading-signal-bot-trading-post-adjust-margin-balance
 api_type: API
-updated_at: 2026-12-02 19:11:00.603487
+updated_at: 2026-12-03 19:08:24.116573
 ---
 
 # POST / Adjust margin balance

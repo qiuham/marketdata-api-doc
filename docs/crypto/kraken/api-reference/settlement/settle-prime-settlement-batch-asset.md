@@ -10,14 +10,18 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/settlement/settle-prime-settlement-batch-asset'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Settle Prime Settlement Batch Asset
 
 > Initiates settlement of a specific asset leg within a Prime settlement batch. The batch must be confirmed and the leg must be eligible for settlement (check `can_settle` on the leg).
 Only `outgoing` legs (assets you owe to Kraken) are settled with this endpoint. Kraken settles `incoming` legs.
-Returns `EOTC:Conflict:settlement batch is not confirmed` if the batch has not been confirmed yet, and `EOTC:Conflict:settlement batch leg is locked` if the leg is already settled or being settled. Calling this endpoint again for a leg that was already settled is therefore safe.
+Returns `EOTC:Conflict:settlement batch is not confirmed` if the batch has not been confirmed yet, and `EOTC:Conflict:settlement batch leg is locked` if the leg is already settled or being settled. Calling this endpoint again for the same leg is therefore safe: it does not start a second transfer.
+
+Other errors: `EOTC:Invalid arguments:settlement batch not found` for an unknown `batch_id`, `EOTC:Invalid arguments:settlement batch leg not found` when the batch has no leg for `asset`, `EOTC:Invalid arguments:incoming legs are not supported for spot transfers` when `asset` is an `incoming` leg, and `EService:Unavailable` while Prime settlement is temporarily offline.
+
+The call waits a short time for the transfer to finish. If it has not finished by then, the response has `transfer_status: pending` and the transfer keeps processing; poll [Get Prime Settlement Batch](/api-reference/settlement/get-prime-settlement-batch) for the leg status.
 
 **API Key Permissions Required:** `Orders and trades - Create & modify orders`. API keys that belong to an organization also need `Prime Ops`; an organization key without it is rejected with `EGeneral:Permission denied:prime ops`.
 
@@ -32,16 +36,14 @@ info:
   title: Prime REST API
   version: 1.0.0
   description: >
-    Kraken Prime REST API — institutional-grade settlement and API-user
-    management. Companion REST surface to the Prime FIX and Prime WebSocket
-    APIs.
+    Kraken Prime REST API — institutional-grade settlement. Companion REST
+    surface to the Prime FIX and Prime WebSocket APIs.
 
 
     **Authentication.** These endpoints use the standard Kraken REST
     authentication (`API-Key` and `API-Sign` headers, with a `nonce` in the
     request body). Use a standard Kraken API key with the permissions listed on
-    each endpoint. Keys created for Prime API users with `CreatePrimeApiUserKey`
-    are for the Prime WebSocket API only.
+    each endpoint.
 servers:
   - url: https://api.kraken.com
     description: Production Server
@@ -50,8 +52,6 @@ security:
     API-Sign: []
 tags:
   - name: Settlement
-  - name: API Users
-  - name: API User Keys
 paths:
   /0/private/SettlePrimeSettlementBatchAsset:
     post:
@@ -69,7 +69,23 @@ paths:
         Returns `EOTC:Conflict:settlement batch is not confirmed` if the batch
         has not been confirmed yet, and `EOTC:Conflict:settlement batch leg is
         locked` if the leg is already settled or being settled. Calling this
-        endpoint again for a leg that was already settled is therefore safe.
+        endpoint again for the same leg is therefore safe: it does not start a
+        second transfer.
+
+
+        Other errors: `EOTC:Invalid arguments:settlement batch not found` for an
+        unknown `batch_id`, `EOTC:Invalid arguments:settlement batch leg not
+        found` when the batch has no leg for `asset`, `EOTC:Invalid
+        arguments:incoming legs are not supported for spot transfers` when
+        `asset` is an `incoming` leg, and `EService:Unavailable` while Prime
+        settlement is temporarily offline.
+
+
+        The call waits a short time for the transfer to finish. If it has not
+        finished by then, the response has `transfer_status: pending` and the
+        transfer keeps processing; poll [Get Prime Settlement
+        Batch](/api-reference/settlement/get-prime-settlement-batch) for the leg
+        status.
 
 
         **API Key Permissions Required:** `Orders and trades - Create & modify
@@ -126,8 +142,10 @@ components:
               properties:
                 id:
                   type: string
-                  description: Unique identifier for the transfer.
-                  example: '100'
+                  description: >
+                    External transfer identifier. Empty string while the
+                    transfer is `pending` and has no external identifier yet.
+                  example: TOH3AS2-LPCWR8-JDQGEU
                 attributes:
                   type: object
                   properties:
@@ -180,6 +198,11 @@ components:
         position.
       type: object
       properties:
+        id:
+          type: integer
+          format: int64
+          description: Identifier of the leg within Kraken.
+          example: 4217
         status:
           type: string
           description: >
@@ -210,8 +233,10 @@ components:
         remaining_amount:
           type: string
           description: >
-            Amount of the leg still to be settled, after any settlements already
-            applied. `"0"` when the leg is fully settled.
+            Unsigned amount of the leg still to be settled, after any
+            settlements already applied. Equals the absolute value of `amount`
+            until a settlement is applied, and is `"0"` when the leg is fully
+            settled.
           example: '1.5'
         direction:
           type: string
@@ -226,10 +251,11 @@ components:
         can_settle:
           type: boolean
           description: >
-            Whether this leg is eligible for settlement right now. Returns
-            `false` if a spot transfer is already in progress or the leg is
-            already settled. For `incoming` legs (client receives), settlement
-            is handled by Kraken and this is always `false`. This flag does not
+            Whether this leg is eligible for settlement right now. Only
+            `unsettled` legs can be settled: returns `false` if a spot transfer
+            is already in progress, or the leg is `partially_settled` or
+            `settled`. For `incoming` legs (client receives), settlement is
+            handled by Kraken and this is always `false`. This flag does not
             reflect batch confirmation: it can be `true` on a batch that is not
             yet confirmed, and settling that leg returns
             `EOTC:Conflict:settlement batch is not confirmed` until the batch is
@@ -240,13 +266,59 @@ components:
           format: int64
           nullable: true
           description: >-
-            Unix timestamp in milliseconds when the leg was settled. Null if not
-            yet settled.
+            Unix timestamp in milliseconds when the leg was settled. Omitted
+            until the leg is `settled`.
         latest_spot_transfer:
           nullable: true
-          description: The most recent spot transfer associated with this leg, if any.
+          description: >-
+            The most recent spot transfer started for this leg with Settle Prime
+            Settlement Batch Asset. Omitted if there is none.
           type: object
-          additionalProperties: true
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: Identifier of the spot transfer within Kraken.
+              example: 918
+            status:
+              type: string
+              description: Status of the spot transfer.
+              enum:
+                - pending
+                - completed
+                - failed
+              example: completed
+            amount:
+              type: string
+              description: Amount transferred.
+              example: '1.5'
+            asset:
+              type: string
+              description: Asset transferred.
+              example: BTC
+            external_transfer_id:
+              type: string
+              nullable: true
+              description: >-
+                External transfer identifier. Omitted while the transfer is
+                `pending`.
+              example: TOH3AS2-LPCWR8-JDQGEU
+            error_message:
+              type: string
+              nullable: true
+              description: >-
+                Error text when the transfer failed. Omitted unless `status` is
+                `failed`.
+            created_at:
+              type: integer
+              format: int64
+              description: Unix timestamp in milliseconds when the transfer was created.
+              example: 1700000200000
+          required:
+            - status
+            - amount
+            - asset
+            - created_at
       required:
         - status
         - asset

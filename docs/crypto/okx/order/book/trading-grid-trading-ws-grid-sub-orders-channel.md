@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-grid-trading-ws-grid-sub-orders-channel
 anchor_id: order-book-trading-grid-trading-ws-grid-sub-orders-channel
 api_type: WebSocket
-updated_at: 2026-12-02 19:11:00.342395
+updated_at: 2026-12-03 19:08:23.714214
 ---
 
 # WS / Grid sub orders channel

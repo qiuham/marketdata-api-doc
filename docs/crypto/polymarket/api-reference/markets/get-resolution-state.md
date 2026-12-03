@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/api-reference/markets/get-resolution-state'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Get resolution state
@@ -352,8 +352,16 @@ components:
                   - string
                   - 'null'
                 description: >-
-                  UMA question id serving the row; absent on condition-keyed
-                  rows.
+                  UMA question id serving the row. On a native V2 market
+                  resolved
+
+                  through UMA it is keccak256 of the request rules: shown for
+                  linking to
+
+                  UMA, not accepted by the `question_id` filter (query those
+                  markets by
+
+                  condition or event). Absent on other condition-keyed rows.
               reporter:
                 type:
                   - string
@@ -414,6 +422,18 @@ components:
                   condition-keyed
 
                   rows without one.
+              uma:
+                oneOf:
+                  - type: 'null'
+                  - $ref: '#/components/schemas/ResolutionUma'
+                    description: >-
+                      UMA Optimistic Oracle state behind a native V2 market
+                      resolved through
+
+                      UMA; absent on every other row. `status` stays the
+                      market's own
+
+                      resolution state, which only moves once UMA settles.
               was_arbitrated:
                 type:
                   - boolean
@@ -448,6 +468,68 @@ components:
         trace_id:
           type: string
           description: Opaque identifier shared with structured logs and error telemetry.
+    ResolutionUma:
+      type: object
+      description: |-
+        The UMA request behind a native V2 market. Each dispute starts a new
+        request cycle; `proposal` and `dispute` describe the current cycle only,
+        while the counts span every cycle.
+      required:
+        - state
+        - cycle
+        - requested_at
+        - proposal_count
+        - dispute_count
+      properties:
+        cycle:
+          type: integer
+          format: int32
+          description: Current request cycle, 1-based.
+        dispute:
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/ResolutionUmaDispute'
+              description: The current cycle's dispute, when one was raised.
+        dispute_count:
+          type: integer
+          format: int32
+          description: Disputes raised across every cycle.
+        proposal:
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/ResolutionUmaProposal'
+              description: The current cycle's proposal, when one was made.
+        proposal_count:
+          type: integer
+          format: int32
+          description: Proposals made across every cycle.
+        request_log_index:
+          type:
+            - integer
+            - 'null'
+          format: int64
+          description: Log index of that request within its transaction.
+        request_transaction_hash:
+          type:
+            - string
+            - 'null'
+          description: Transaction of the current cycle's UMA price request.
+        requested_at:
+          type: string
+          description: When the current cycle was requested, RFC3339 UTC.
+        settled_price:
+          type:
+            - string
+            - 'null'
+          description: |-
+            Price UMA settled on as a numeric string (1e18 scale); present when
+            `state` is `settled`.
+        state:
+          type: string
+          description: |-
+            `requested` (awaiting a proposal), `proposed` (a proposal in or past
+            its challenge window), `disputed` (the current cycle's proposal went
+            to a UMA vote) or `settled` (UMA returned a price to the market).
     ErrorCode:
       type: string
       description: Stable machine-readable classification for Data API failures.
@@ -460,6 +542,58 @@ components:
         - rate_limited
         - dependency_unavailable
         - internal
+    ResolutionUmaDispute:
+      type: object
+      description: A dispute on the current UMA request cycle.
+      required:
+        - disputer
+        - disputed_at
+        - transaction_hash
+        - log_index
+      properties:
+        disputed_at:
+          type: string
+          description: When the dispute was raised, RFC3339 UTC.
+        disputer:
+          type: string
+          description: Address that disputed.
+        log_index:
+          type: integer
+          format: int64
+          description: Log index of the dispute within its transaction.
+        transaction_hash:
+          type: string
+          description: Transaction of the dispute.
+    ResolutionUmaProposal:
+      type: object
+      description: A proposal on the current UMA request cycle.
+      required:
+        - proposer
+        - price
+        - proposed_at
+        - expires_at
+        - transaction_hash
+        - log_index
+      properties:
+        expires_at:
+          type: string
+          description: End of the proposal's challenge window, RFC3339 UTC.
+        log_index:
+          type: integer
+          format: int64
+          description: Log index of the proposal within its transaction.
+        price:
+          type: string
+          description: Proposed price as a numeric string (1e18 scale).
+        proposed_at:
+          type: string
+          description: When the proposal was made, RFC3339 UTC.
+        proposer:
+          type: string
+          description: Address that proposed.
+        transaction_hash:
+          type: string
+          description: Transaction of the proposal.
 
 ````
 

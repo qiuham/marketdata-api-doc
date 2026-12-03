@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#affiliate-rest-api
 anchor_id: affiliate-rest-api
 api_type: REST
-updated_at: 2026-12-02 19:11:05.322974
+updated_at: 2026-12-03 19:08:31.468590
 ---
 
 # REST API

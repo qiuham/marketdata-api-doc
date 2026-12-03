@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/SortableItem
 api_type: Guide
-updated_at: 2026-12-02 18:53:47.662466
+updated_at: 2026-12-03 18:50:45.073986
 ---
 
 # SortableItem

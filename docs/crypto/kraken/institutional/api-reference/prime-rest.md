@@ -10,20 +10,20 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-rest'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Prime REST
 
-> Programmatic access to Kraken Prime — API-user management, key lifecycle, and settlement
+> Programmatic access to Kraken Prime settlement
 
 The Prime REST API provides programmatic access to Kraken's Prime brokerage
-services. Use it to manage Prime API users and their keys, and to drive
-the settlement lifecycle for Prime trading activity.
+services. Use it to drive the settlement lifecycle for Prime trading
+activity.
 
 For trade execution and live exposure data, pair Prime REST with the
 [Prime WebSocket API](https://docs.kraken.com/institutional/api-reference/prime-websocket/authentication.md) (real-time)
-or the [Prime FIX API](https://docs.kraken.com/institutional/api-reference/prime-fix/logon.md)
+or the [Prime FIX API](https://docs.kraken.com/institutional/api-reference/prime-fix/overview.md)
 (session-based, deterministic ordering).
 
 > [!NOTE]
@@ -46,19 +46,14 @@ guide](https://docs.kraken.com/exchange/guides/rest/authentication.md) for the e
 flow — the algorithm, headers, and nonce handling are identical.
 
 Sign requests with a standard Kraken API key that has the permissions listed
-below. API keys created for Prime API users with
-[`CreatePrimeApiUserKey`](https://docs.kraken.com/api-reference/api-user-keys/create-prime-api-user-key)
-are for the Prime WebSocket API only.
+below.
 
 ### API key permissions
 
 | Endpoints | Required key permissions | Also required for organization keys |
 | :- | :- | :- |
-| `GetPrimeSettlementBatch`, `ListPrimeSettlementBatches` | **Orders and trades – Query open orders & trades** and **Orders and trades – Query closed orders & trades** | None |
-| `CreatePrimeSettlementBatch`, `SettlePrimeSettlementBatchAsset` | **Orders and trades – Create & modify orders** | **Prime Ops** |
-| `CreatePrimeApiUser`, `UpdatePrimeApiUser`, `UpdatePrimeApiUserRoles` | **Orders and trades – Create & modify orders** | **Prime Ops** |
-| `CreatePrimeApiUserKey`, `UpdatePrimeApiUserKey`, `DeletePrimeApiUserKey` | **Orders and trades – Create & modify orders** | **Prime Ops** |
-| `GetPrimeApiUser`, `ListPrimeApiUsers`, `ListPrimeApiUserKeys` | None — any valid API key with access to the Prime account | **Prime Ops** |
+| `GetPrimeSettlementBatch`, `ListPrimeSettlementBatches` | **Orders and trades - Query open orders & trades** and **Orders and trades - Query closed orders & trades** | None |
+| `CreatePrimeSettlementBatch`, `SettlePrimeSettlementBatchAsset` | **Orders and trades - Create & modify orders** | **Prime Ops** |
 
 If your Prime account belongs to an organization, enable **Prime Ops** on the
 API key in addition to the permissions above. Requests from an organization
@@ -67,23 +62,12 @@ key without **Prime Ops** are rejected with
 
 ## Typical workflow
 
-**1. Create an API user**
+**1. Trade**
 
-Call [`CreatePrimeApiUser`](https://docs.kraken.com/api-reference/api-users/create-prime-api-user)
-with either a `Viewer` (read-only) or `Trader` (read + trade) role.
+Execute trades over Prime WebSocket or Prime FIX. Trades book against
+your Prime credit line.
 
-**2. Generate an API key**
-
-Call [`CreatePrimeApiUserKey`](https://docs.kraken.com/api-reference/api-user-keys/create-prime-api-user-key)
-to issue credentials for the user. **The API secret is returned once
-at creation time** — store it securely; it cannot be retrieved later.
-
-**3. Trade**
-
-Execute trades over Prime WebSocket or Prime FIX using the issued
-credentials. Trades book against your Prime credit line.
-
-**4. Snapshot a settlement batch**
+**2. Snapshot a settlement batch**
 
 At the end of a trading period, call
 [`CreatePrimeSettlementBatch`](https://docs.kraken.com/api-reference/settlement/create-prime-settlement-batch)
@@ -92,7 +76,7 @@ representing the net position per asset, and `trade_ids` listing the
 trade IDs included in the snapshot. Only one batch per `asset_kind` can
 be active at a time.
 
-**5. Wait for Kraken to confirm the batch**
+**3. Wait for Kraken to confirm the batch**
 
 A new batch has `confirmed: false` until Kraken confirms it. There is no
 confirm endpoint. Poll
@@ -101,7 +85,7 @@ until `batch.attributes.confirmed` is `true` before you settle. Calling
 `SettlePrimeSettlementBatchAsset` on an unconfirmed batch returns
 `EOTC:Conflict:settlement batch is not confirmed`.
 
-**6. Settle each outgoing leg**
+**4. Settle each outgoing leg**
 
 For each `outgoing` leg you owe (where `can_settle` is `true`), call
 [`SettlePrimeSettlementBatchAsset`](https://docs.kraken.com/api-reference/settlement/settle-prime-settlement-batch-asset)
@@ -110,40 +94,9 @@ to initiate the transfer. Kraken settles `incoming` legs. Track progress and ret
 
 ## Endpoint groups
 
-> [card] [API Users](https://docs.kraken.com/api-reference/api-users/create-prime-api-user.md)
->
-> Create, list, get, and update Prime API users. Manage user roles.
-
-> [card] [API User Keys](https://docs.kraken.com/api-reference/api-user-keys/create-prime-api-user-key.md)
->
-> Issue, list, update, and delete API keys for a Prime user.
-
 > [card] [Settlement](https://docs.kraken.com/api-reference/settlement/create-prime-settlement-batch.md)
 >
 > Snapshot trades into batches and settle each leg.
-
-## Roles
-
-| Role | Access |
-| :- | :- |
-| `Viewer` | Read-only — query orders, balances, and exposure |
-| `Trader` | Read + trade — submit and amend orders, in addition to all `Viewer` permissions |
-
-The role is set at user creation and can be changed via
-[`UpdatePrimeApiUserRoles`](https://docs.kraken.com/api-reference/api-users/update-prime-api-user-roles).
-
-## Key lifecycle
-
-API keys are tied to an API user, not directly to a Prime account. A user
-may have multiple keys; revoking a key does not affect other keys for the
-same user.
-
-* **`CreatePrimeApiUserKey`** — issues a key pair; the secret is returned
-  once and never persisted server-side.
-* **`UpdatePrimeApiUserKey`** — rotate the IP allow-list or other key
-  metadata.
-* **`DeletePrimeApiUserKey`** — immediate revocation; subsequent requests
-  signed with the deleted key fail authentication.
 
 ## Errors
 
@@ -166,16 +119,20 @@ Settlement errors you may encounter:
 | :- | :- |
 | `EOTC:Conflict:client already has an active settlement batch for this kind` | A batch of this `asset_kind` is still open. Settle it before you create another. |
 | `EOTC:Invalid arguments:no trades to settle for asset kind <kind>` | There are no unsettled trades to capture. |
+| `EOTC:Invalid arguments:settlement batch not found` | No batch with this `batch_id` exists on your account. |
+| `EOTC:Invalid arguments:settlement batch leg not found` | The batch has no leg for this `asset`. |
 | `EOTC:Conflict:settlement batch is not confirmed` | Wait until `confirmed` is `true` on `GetPrimeSettlementBatch`, then retry. |
 | `EOTC:Conflict:settlement batch leg is locked` | The leg is already settled or being settled. |
+| `EOTC:Invalid arguments:incoming legs are not supported for spot transfers` | Kraken settles `incoming` legs; only settle `outgoing` legs. |
+| `EService:Unavailable` | Prime settlement is temporarily offline. Batch reads keep working; retry creates and settles later. |
 
 ## Related
 
-> [card] [Prime WebSocket](https://docs.kraken.com/institutional/api-reference/prime-websocket.md)
+> [card] [Prime WebSocket](https://docs.kraken.com/institutional/api-reference/prime-websocket/authentication.md)
 >
 > Real-time order entry, executions, exposure, and balance streaming.
 
-> [card] [Prime FIX](https://docs.kraken.com/institutional/api-reference/prime-fix.md)
+> [card] [Prime FIX](https://docs.kraken.com/institutional/api-reference/prime-fix/overview.md)
 >
 > Session-based order entry with deterministic ordering and replay.
 
@@ -183,6 +140,6 @@ Settlement errors you may encounter:
 >
 > HMAC-SHA512 signing flow shared with Prime REST.
 
-> [card] [Choose your protocol](https://docs.kraken.com/exchange/guides/general/api-comparison.md)
+> [card] [Choose your protocol](https://docs.kraken.com/institutional/guides/overview.md#choosing-your-protocol)
 >
-> REST vs WebSocket vs FIX trade-offs.
+> Which Institutional API fits your workflow.

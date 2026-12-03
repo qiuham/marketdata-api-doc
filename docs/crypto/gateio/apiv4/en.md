@@ -2,12 +2,12 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en
 api_type: REST
-updated_at: 2026-12-02 19:08:25.603079
+updated_at: 2026-12-03 19:05:14.654329
 ---
 
-# Gate API v4.106.187
+# Gate API v4.106.189
 
-v4.106.187 · Stable
+v4.106.189 · Stable
 
 
 Welcome to Gate API APIv4 provides operations related to spot, margin, and contract trading, including public interfaces for querying market data and authenticated private interfaces for implementing API-based automated trading.
@@ -102,6 +102,19 @@ DANGER
 Even if you submit a problem, you should not submit the API key information to customer service or others, otherwise there will be serious asset risk. If it has been accidentally leaked, please delete the existing API and rebuild it.
 
 #  Changelog
+
+**v4.106.189**
+
+2026-12-02
+
+  * Restore `GET /otc/stable_coin/order/detail` to the public API specification. The required `order_id` query parameter is an int64 from the stablecoin order list's `data.lists[].id`. The response contains one online order in `data`. Its `pay_amount`, `get_amount`, `actual_get_amount`, and `rate` fields are strings scaled by 10^8.
+
+**v4.106.188**
+
+2026-11-30
+
+  * `POST /futures/{settle}/batch_cancel_orders` adds the optional string response field `contract` to each cancellation result. Successful cancellations return the futures contract identifier. Failed cancellations may return an empty string or omit the field.
+  * `GET /spot/account_book` documents two stock token dividend `code` values. `150401` is a dividend debit and `150402` is a dividend credit.
 
 **v4.106.187**
 
@@ -3416,6 +3429,8 @@ freeze | Occupied = Assets Occupied by Spot Open Orders
   * 150203 : Transfer In
   * 150204 : Transfer Out
   * 150208 :
+  * 150401 : Stock Token Dividend Debit
+  * 150402 : Stock Token Dividend Credit
   * 180101 : Refund for Alpha Token Delisting
 
 ####  Transfer

@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-fix/header-trailer'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Header & Trailer
@@ -35,11 +35,11 @@ Every FIX message must include a standard header and trailer. The header contain
 >
 > **49 - SenderCompID** `string` *required*
 >
-> Provided by Customer during onboarding.
+> CompID of the sender. On messages you send, this is your CompID. Provided by Kraken during onboarding.
 >
 > **56 - TargetCompID** `string` *required*
 >
-> Provided by Customer during onboarding.
+> CompID of the receiver. On messages you send, this is Kraken's CompID. Provided by Kraken during onboarding.
 >
 > **34 - MsgSeqNum** `integer` *required*
 >
@@ -53,13 +53,13 @@ Every FIX message must include a standard header and trailer. The header contain
 >
 > Required when the message may be duplicate of another message sent under a different sequence number.
 >
-> **52 - SendingTime** `string`
+> **52 - SendingTime** `string` *required*
 >
-> Time of message transmission expressed in UTC. Format: YYYYMMDD-HH:MM:SS.uuu (required).
+> Time of message transmission expressed in UTC. See [Timestamps](https://docs.kraken.com/institutional/api-reference/prime-fix/overview.md#timestamps).
 >
 > **122 - OrigSendingTime** `string`
 >
-> Required for message re-sent as a result of a ResendRequest. If data is not available set to same value as SendingTime (52). Format: YYYYMMDD-HH:MM:SS.uuu
+> Required for message re-sent as a result of a ResendRequest. If data is not available set to same value as SendingTime (52), in UTC. See [Timestamps](https://docs.kraken.com/institutional/api-reference/prime-fix/overview.md#timestamps).
 >
 > **10 - CheckSum** `string` *required*
 >

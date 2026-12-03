@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-signal-bot-trading-post-amend-tpsl
 anchor_id: order-book-trading-signal-bot-trading-post-amend-tpsl
 api_type: API
-updated_at: 2026-12-02 19:11:00.611784
+updated_at: 2026-12-03 19:08:24.126413
 ---
 
 # POST / Amend TPSL

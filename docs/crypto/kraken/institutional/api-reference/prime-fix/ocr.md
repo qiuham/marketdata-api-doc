@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-fix/ocr'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Order Cancel Request
@@ -19,8 +19,8 @@ updated_at: 2026-12-02
 
 Cancel an existing order.
 
-A successful order cancellation will result in an [execution report](https://docs.kraken.com/institutional/api-reference/prime-fix/er.md) with the OrdStatus set to 4 (Cancelled).
-Unsuccessful cancellation requests will result in a [business level reject](https://docs.kraken.com/institutional/api-reference/prime-fix/ocrej.md) message with the reason of the rejection.
+A successful order cancellation will result in an [execution report](https://docs.kraken.com/institutional/api-reference/prime-fix/er.md) with the OrdStatus set to 4 (Canceled).
+Unsuccessful cancellation requests will result in an [Order Cancel Reject](https://docs.kraken.com/institutional/api-reference/prime-fix/ocrej.md) message with the reason of the rejection.
 
 > [tab] FIX Specification
 >
@@ -30,15 +30,15 @@ Unsuccessful cancellation requests will result in a [business level reject](http
 >
 > **11 - ClOrdID** `string` *required*
 >
-> Unique identifier for Order as assigned by the client. Must be `<= 36 characters`. UUIDs are recommended.
+> Unique ID of the cancel request, as assigned by the client. Must be 36 characters or fewer. UUIDs are recommended.
 >
-> **41 - OrigClordid** `string`
+> **41 - OrigClOrdID** `string` *required*
 >
-> ClOrdID(11) of the previous non-rejected order. One of ClOrdID or OrderID is required at least for the cancellation to be accepted.
+> ClOrdID(11) of the previous non-rejected order.
 >
 > **55 - Symbol** `string` *required*
 >
-> The symbol of the currency pair to place an order on in the format `BASE-QUOTE`.
+> The symbol of the currency pair of the order, in the format `BASE-QUOTE`.
 >
 > **54 - Side** `integer` *required*
 >
@@ -52,6 +52,6 @@ Unsuccessful cancellation requests will result in a [business level reject](http
 >
 > **60 - TransactTime** `string` *required*
 >
-> Time of order cancellation expressed in UTC. Format: YYYYDD-HH:MM:SS.uuu
+> Business timestamp for this request, in UTC.
 >
 > **trailer** *required*

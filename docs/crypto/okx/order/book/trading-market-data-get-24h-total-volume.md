@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-market-data-get-24h-total-volume
 anchor_id: order-book-trading-market-data-get-24h-total-volume
 api_type: API
-updated_at: 2026-12-02 19:11:01.390237
+updated_at: 2026-12-03 19:08:25.288038
 ---
 
 # GET / 24H total volume

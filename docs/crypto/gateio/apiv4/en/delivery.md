@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/delivery
 api_type: Trading
-updated_at: 2026-12-02 19:08:35.164914
+updated_at: 2026-12-03 19:05:25.100585
 ---
 
 # Delivery
@@ -5546,9 +5546,7 @@ orders_limit | integer | Optional |  | Maximum number of pending orders
     
     
 
-##  DeliveryCandlestick
-
-data point in every timestamp
+##  DeliveryTrade
 
 Type | Constraints  
 ---|---  
@@ -5558,21 +5556,552 @@ object |
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-t | number(double) | Optional |  | Unix timestamp in seconds  
-v | integer(int64) | Optional |  | size volume (contract size). Only returned if `contract` is not prefixed  
-c | string | Optional |  | Close price (quote currency)  
-h | string | Optional |  | Highest price (quote currency)  
-l | string | Optional |  | Lowest price (quote currency)  
-o | string | Optional |  | Open price (quote currency)  
+id | integer(int64) | Optional |  | Fill ID  
+create_time | number(double) | Optional |  | Fill Time  
+create_time_ms | number(double) | Optional |  | Trade time, with millisecond precision to 3 decimal places  
+contract | string | Optional |  | Futures contract  
+size | integer(int64) | Optional |  | Trading size  
+price | string | Optional |  | Trade price (quote currency)  
+is_internal | boolean | Optional |  | Deprecated  
       
     
     {
-      "t": 0,
-      "v": 0,
-      "c": "string",
-      "h": "string",
-      "l": "string",
-      "o": "string"
+      "id": 0,
+      "create_time": 0,
+      "create_time_ms": 0,
+      "contract": "string",
+      "size": 0,
+      "price": "string",
+      "is_internal": true
+    }
+    
+    
+
+##  DeliveryLiquidate
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+time | integer(int64) | Optional | readOnly: true | Liquidation time  
+contract | string | Optional | readOnly: true | Futures contract  
+leverage | string | Optional | readOnly: true | Position leverage. Not returned in public endpoints  
+size | integer(int64) | Optional | readOnly: true | Position size  
+margin | string | Optional | readOnly: true | Position margin. Not returned in public endpoints  
+entry_price | string | Optional | readOnly: true | Average entry price. Not returned in public endpoints  
+liq_price | string | Optional | readOnly: true | Liquidation price. Not returned in public endpoints  
+mark_price | string | Optional | readOnly: true | Mark price. Not returned in public endpoints  
+order_id | integer(int64) | Optional | readOnly: true | Liquidation order ID. Not returned in public endpoints  
+order_price | string | Optional | readOnly: true | Liquidation order price  
+fill_price | string | Optional | readOnly: true | Liquidation order average taker price  
+left | integer(int64) | Optional | readOnly: true | Liquidation order maker size  
+      
+    
+    {
+      "time": 0,
+      "contract": "string",
+      "leverage": "string",
+      "size": 0,
+      "margin": "string",
+      "entry_price": "string",
+      "liq_price": "string",
+      "mark_price": "string",
+      "order_id": 0,
+      "order_price": "string",
+      "fill_price": "string",
+      "left": 0
+    }
+    
+    
+
+##  DeliveryLimitRiskTiers
+
+Retrieve risk limit configurations for different tiers under a specified contract
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+tier | integer(int) | Optional |  | Tier  
+risk_limit | string | Optional |  | Position risk limit  
+initial_rate | string | Optional |  | Initial margin rate  
+maintenance_rate | string | Optional |  | The maintenance margin rate of the first tier of risk limit sheet  
+leverage_max | string | Optional |  | Maximum leverage  
+contract | string | Optional |  | Market, only visible when market pagination is requested  
+deduction | string | Optional |  | Maintenance margin quick calculation deduction amount  
+      
+    
+    {
+      "tier": 0,
+      "risk_limit": "string",
+      "initial_rate": "string",
+      "maintenance_rate": "string",
+      "leverage_max": "string",
+      "contract": "string",
+      "deduction": "string"
+    }
+    
+    
+
+##  DeliveryAccount
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+total | string | Optional |  | Balance, only applicable to classic contract account.The balance is the sum of all historical fund flows, including historical transfers in and out, closing settlements, and transaction fee expenses, but does not include upl of positions.total = SUM(history_dnw, history_pnl, history_fee, history_refr, history_fund)  
+unrealised_pnl | string | Optional |  | Unrealized PNL  
+position_margin | string | Optional |  | Deprecated  
+order_margin | string | Optional |  | initial margin of all open orders  
+available | string | Optional |  | Available amount for transfer or trading, which includes credit limits under the unified account (includes experience funds; experience funds cannot be transferred, so when transferring, the transfer amount must deduct experience funds)  
+point | string | Optional |  | Point card amount  
+currency | string | Optional |  | Settlement currency  
+in_dual_mode | boolean | Optional |  | Whether Hedge Mode is enabled  
+enable_credit | boolean | Optional |  | Whether portfolio margin account mode is enabled  
+position_initial_margin | string | Optional |  | Initial margin occupied by positions, applicable to unified account mode  
+maintenance_margin | string | Optional |  | Maintenance margin occupied by positions, applicable to new classic account margin mode and unified account mode  
+bonus | string | Optional |  | Bonus  
+enable_evolved_classic | boolean | Optional |  | Deprecated  
+cross_order_margin | string | Optional |  | Cross margin order margin, applicable to new classic account margin mode  
+cross_initial_margin | string | Optional |  | Cross margin initial margin, applicable to new classic account margin mode  
+cross_maintenance_margin | string | Optional |  | Cross margin maintenance margin, applicable to new classic account margin mode  
+cross_unrealised_pnl | string | Optional |  | Cross margin unrealized P&L, applicable to new classic account margin mode  
+cross_available | string | Optional |  | Cross margin available balance, applicable to new classic account margin mode  
+cross_margin_balance | string | Optional |  | Cross margin balance, applicable to new classic account margin mode  
+cross_mmr | string | Optional |  | Cross margin maintenance margin rate, applicable to new classic account margin mode  
+cross_imr | string | Optional |  | Cross margin initial margin rate, applicable to new classic account margin mode  
+isolated_position_margin | string | Optional |  | Isolated position margin, applicable to new classic account margin mode  
+enable_new_dual_mode | boolean | Optional |  | Deprecated  
+margin_mode | integer | Optional |  | Margin mode of the account  
+0: classic future account or Classic Spot Margin Mode of unified account;  
+1: Multi-Currency Margin Mode;  
+2: Portoforlio Margin Mode;  
+3: Single-Currency Margin Mode  
+enable_tiered_mm | boolean | Optional |  | Whether to enable tiered maintenance margin calculation  
+history | object | Optional |  | Statistical data  
+  
+**history**
+
+Statistical data
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+dnw | string | Optional |  | total amount of deposit and withdraw  
+pnl | string | Optional |  | total amount of trading profit and loss  
+fee | string | Optional |  | total amount of fee  
+refr | string | Optional |  | total amount of referrer rebates  
+fund | string | Optional |  | total amount of funding costs  
+point_dnw | string | Optional |  | total amount of point deposit and withdraw  
+point_fee | string | Optional |  | total amount of point fee  
+point_refr | string | Optional |  | total amount of referrer rebates of point fee  
+bonus_dnw | string | Optional |  | total amount of perpetual contract bonus transfer  
+bonus_offset | string | Optional |  | total amount of perpetual contract bonus deduction  
+      
+    
+    {
+      "total": "string",
+      "unrealised_pnl": "string",
+      "position_margin": "string",
+      "order_margin": "string",
+      "available": "string",
+      "point": "string",
+      "currency": "string",
+      "in_dual_mode": true,
+      "enable_credit": true,
+      "position_initial_margin": "string",
+      "maintenance_margin": "string",
+      "bonus": "string",
+      "enable_evolved_classic": true,
+      "cross_order_margin": "string",
+      "cross_initial_margin": "string",
+      "cross_maintenance_margin": "string",
+      "cross_unrealised_pnl": "string",
+      "cross_available": "string",
+      "cross_margin_balance": "string",
+      "cross_mmr": "string",
+      "cross_imr": "string",
+      "isolated_position_margin": "string",
+      "enable_new_dual_mode": true,
+      "margin_mode": 0,
+      "enable_tiered_mm": true,
+      "history": {
+        "dnw": "string",
+        "pnl": "string",
+        "fee": "string",
+        "refr": "string",
+        "fund": "string",
+        "point_dnw": "string",
+        "point_fee": "string",
+        "point_refr": "string",
+        "bonus_dnw": "string",
+        "bonus_offset": "string"
+      }
+    }
+    
+    
+
+##  DeliveryAccountBook
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+time | number(double) | Optional |  | Change time  
+change | string | Optional |  | Change amount  
+balance | string | Optional |  | Balance after change  
+type | string | Optional | enum: ["dnw","pnl","fee","refr","fund","point_dnw","point_fee","point_refr","bonus_offset"] | Change types:  
+  
+\- dnw: Deposit and withdrawal  
+\- pnl: Profit and loss from position reduction  
+\- fee: Trading fees  
+\- refr: Referrer rebates  
+\- fund: Funding fees  
+\- point_dnw: Point card deposit and withdrawal  
+\- point_fee: Point card trading fees  
+\- point_refr: Point card referrer rebates  
+\- bonus_offset: Trial fund deduction  
+text | string | Optional |  | Comment  
+contract | string | Optional |  | Futures contract, the field is only available for data after 2023-10-30  
+trade_id | string | Optional |  | trade id  
+id | string | Optional |  | Account change record ID  
+      
+    
+    {
+      "time": 0,
+      "change": "string",
+      "balance": "string",
+      "type": "dnw",
+      "text": "string",
+      "contract": "string",
+      "trade_id": "string",
+      "id": "string"
+    }
+    
+    
+
+##  DeliveryTicker
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+contract | string | Optional |  | Futures contract  
+last | string | Optional |  | Last trading price  
+change_percentage | string | Optional |  | Price change percentage. Negative values indicate price decrease, e.g. -7.45  
+total_size | string | Optional |  | Contract total size  
+low_24h | string | Optional |  | 24-hour lowest price  
+high_24h | string | Optional |  | 24-hour highest price  
+volume_24h | string | Optional |  | 24-hour trading volume  
+volume_24h_btc | string | Optional |  | 24-hour trading volume in BTC (deprecated, use `volume_24h_base`, `volume_24h_quote`, `volume_24h_settle` instead)  
+volume_24h_usd | string | Optional |  | 24-hour trading volume in USD (deprecated, use `volume_24h_base`, `volume_24h_quote`, `volume_24h_settle` instead)  
+volume_24h_base | string | Optional |  | 24-hour trading volume in base currency  
+volume_24h_quote | string | Optional |  | 24-hour trading volume in quote currency  
+volume_24h_settle | string | Optional |  | 24-hour trading volume in settle currency  
+mark_price | string | Optional |  | Recent mark price  
+funding_rate | string | Optional |  | Funding rate  
+funding_rate_indicative | string | Optional |  | Indicative Funding rate in next period. (deprecated. use `funding_rate`)  
+index_price | string | Optional |  | Index price  
+quanto_base_rate | string | Optional |  | Deprecated  
+basis_rate | string | Optional |  | Basis rate  
+basis_value | string | Optional |  | Basis value  
+lowest_ask | string | Optional |  | Recent lowest ask  
+lowest_size | string | Optional |  | The latest seller's lowest price order quantity  
+highest_bid | string | Optional |  | Recent highest bid  
+highest_size | string | Optional |  | The latest buyer's highest price order volume  
+      
+    
+    {
+      "contract": "string",
+      "last": "string",
+      "change_percentage": "string",
+      "total_size": "string",
+      "low_24h": "string",
+      "high_24h": "string",
+      "volume_24h": "string",
+      "volume_24h_btc": "string",
+      "volume_24h_usd": "string",
+      "volume_24h_base": "string",
+      "volume_24h_quote": "string",
+      "volume_24h_settle": "string",
+      "mark_price": "string",
+      "funding_rate": "string",
+      "funding_rate_indicative": "string",
+      "index_price": "string",
+      "quanto_base_rate": "string",
+      "basis_rate": "string",
+      "basis_value": "string",
+      "lowest_ask": "string",
+      "lowest_size": "string",
+      "highest_bid": "string",
+      "highest_size": "string"
+    }
+    
+    
+
+##  DeliverySettlement
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+time | integer(int64) | Optional | readOnly: true | Liquidation time  
+contract | string | Optional | readOnly: true | Futures contract  
+leverage | string | Optional | readOnly: true | Leverage multiplier  
+size | integer(int64) | Optional | readOnly: true | Position size  
+margin | string | Optional | readOnly: true | Margin  
+entry_price | string | Optional | readOnly: true | Average entry price  
+settle_price | string | Optional | readOnly: true | Settled price  
+profit | string | Optional | readOnly: true | Profit  
+fee | string | Optional | readOnly: true | Fee deducted  
+      
+    
+    {
+      "time": 0,
+      "contract": "string",
+      "leverage": "string",
+      "size": 0,
+      "margin": "string",
+      "entry_price": "string",
+      "settle_price": "string",
+      "profit": "string",
+      "fee": "string"
+    }
+    
+    
+
+##  DeliveryOrderBook
+
+Type | Constraints  
+---|---  
+object | required: ["asks","bids"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+id | integer(int64) | Optional |  | Order Book ID. Increases by 1 on every order book change. Set `with_id=true` to include this field in response  
+current | number(double) | Optional |  | Response data generation timestamp  
+update | number(double) | Optional |  | Order book changed timestamp  
+asks | array | Required |  | Ask Depth  
+bids | array | Required |  | Bid Depth  
+  
+**asks**
+
+Ask Depth
+
+Type | Constraints  
+---|---  
+array |   
+  
+**asks / items**
+
+DeliveryOrderBookItem
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+p | string | Optional |  | Price (quote currency)  
+s | integer(int64) | Optional |  | Size  
+  
+**bids**
+
+Bid Depth
+
+Type | Constraints  
+---|---  
+array |   
+  
+**bids / items**
+
+DeliveryOrderBookItem
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+p | string | Optional |  | Price (quote currency)  
+s | integer(int64) | Optional |  | Size  
+      
+    
+    {
+      "id": 0,
+      "current": 0,
+      "update": 0,
+      "asks": [
+        {
+          "p": "string",
+          "s": 0
+        }
+      ],
+      "bids": [
+        {
+          "p": "string",
+          "s": 0
+        }
+      ]
+    }
+    
+    
+
+##  DeliveryOrder
+
+Futures order details
+
+Type | Constraints  
+---|---  
+object | required: ["contract","size"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+id | integer(int64) | Optional | readOnly: true | Futures order ID  
+user | integer | Optional | readOnly: true | User ID  
+create_time | number(double) | Optional | readOnly: true | Creation time of order  
+finish_time | number(double) | Optional | readOnly: true | Order finished time. Not returned if order is open  
+finish_as | string | Optional | enum: ["filled","cancelled","liquidated","ioc","auto_deleveraged","reduce_only","position_closed","reduce_out","stp"]  
+readOnly: true | How the order was finished:  
+  
+\- filled: all filled  
+\- cancelled: manually cancelled  
+\- liquidated: cancelled because of liquidation  
+\- ioc: time in force is `IOC`, finish immediately  
+\- auto_deleveraged: finished by ADL  
+\- reduce_only: cancelled because of increasing position while `reduce-only` set  
+\- position_closed: cancelled because the position was closed  
+\- reduce_out: only reduce positions by excluding hard-to-fill orders  
+\- stp: cancelled because self trade prevention  
+status | string | Optional | enum: ["open","finished"]  
+readOnly: true | Order status  
+  
+\- `open`: Pending  
+\- `finished`: Completed  
+contract | string | Required |  | Futures contract  
+size | integer(int64) | Required |  | Required. Trading quantity. Positive for buy, negative for sell. Set to 0 for close position orders.  
+iceberg | integer(int64) | Optional |  | Display size for iceberg orders. 0 for non-iceberg orders. Note that hidden portions are charged taker fees.  
+price | string | Optional |  | Order price. Price of 0 with `tif` set to `ioc` represents a market order.  
+close | boolean | Optional | default: false  
+writeOnly: true | Set as `true` to close the position, with `size` set to 0  
+is_close | boolean | Optional | readOnly: true | Is the order to close position  
+reduce_only | boolean | Optional | default: false  
+writeOnly: true | Set as `true` to be reduce-only order  
+is_reduce_only | boolean | Optional | readOnly: true | Is the order reduce-only  
+is_liq | boolean | Optional | readOnly: true | Is the order for liquidation  
+tif | string | Optional | enum: ["gtc","ioc","poc","fok"]  
+default: "gtc" | Time in force  
+  
+\- gtc: GoodTillCancelled  
+\- ioc: ImmediateOrCancelled, taker only  
+\- poc: PendingOrCancelled, makes a post-only order that always enjoys a maker fee  
+\- fok: FillOrKill, fill either completely or none  
+left | integer(int64) | Optional | readOnly: true | Unfilled quantity  
+fill_price | string | Optional | readOnly: true | Fill price  
+text | string | Optional |  | Order Custom Information: Users can set custom IDs via this field. Custom fields must meet the following conditions:  
+  
+1\. Must start with `t-`  
+2\. Excluding `t-`, length cannot exceed 28 bytes  
+3\. Content can only contain numbers, letters, underscores (_), hyphens (-), or dots (.)  
+  
+In addition to user custom information, the following are internal reserved fields identifying order sources:  
+  
+\- web: Web  
+\- api: API Call  
+\- app: Mobile App  
+\- auto_deleveraging: Auto-Deleveraging  
+\- liquidation: Forced Liquidation of Legacy Classic Mode Positions  
+\- liq-xxx: a. Forced liquidation of New Classic Mode positions, including isolated margin, single-direction cross margin, and non-hedged dual-direction cross margin positions. b. Forced liquidation of isolated margin positions in Unified Account Single-Currency Margin Mode  
+\- hedge-liq-xxx: Forced liquidation of hedged portions in New Classic Mode dual-direction cross margin (simultaneous closing of long and short positions)  
+\- pm_liquidate: Forced liquidation in Unified Account Cross-Currency Margin Mode  
+\- comb_margin_liquidate: Forced liquidation in Unified Account Portfolio Margin Mode  
+\- scm_liquidate: Forced liquidation of positions in Unified Account Single-Currency Margin Mode  
+\- insurance: Insurance  
+tkfr | string | Optional | readOnly: true | Taker fee  
+mkfr | string | Optional | readOnly: true | Maker fee  
+refu | integer | Optional | readOnly: true | Referrer user ID  
+auto_size | string | Optional | enum: ["close_long","close_short"]  
+writeOnly: true | Set side to close dual-mode position. `close_long` closes the long side; while `close_short` the short one. Note `size` also needs to be set to 0  
+stp_id | integer | Optional | readOnly: true | Orders between users in the same `stp_id` group are not allowed to be self-traded  
+  
+1\. If the `stp_id` of two orders being matched is non-zero and equal, they will not be executed. Instead, the corresponding strategy will be executed based on the `stp_act` of the taker.  
+2\. `stp_id` returns `0` by default for orders that have not been set for `STP group`  
+stp_act | string | Optional | enum: ["co","cn","cb","-"] | Self-Trading Prevention Action. Users can use this field to set self-trade prevention strategies  
+  
+1\. After users join the `STP Group`, they can pass `stp_act` to limit the user's self-trade prevention strategy. If `stp_act` is not passed, the default is `cn` strategy.  
+2\. When the user does not join the `STP group`, an error will be returned when passing the `stp_act` parameter.  
+3\. If the user did not use `stp_act` when placing the order, `stp_act` will return '-'  
+  
+\- cn: Cancel newest, cancel new orders and keep old ones  
+\- co: Cancel oldest, cancel old orders and keep new ones  
+\- cb: Cancel both, both old and new orders will be cancelled  
+amend_text | string | Optional | readOnly: true | The custom data that the user remarked when amending the order  
+      
+    
+    {
+      "id": 0,
+      "user": 0,
+      "create_time": 0,
+      "finish_time": 0,
+      "finish_as": "filled",
+      "status": "open",
+      "contract": "string",
+      "size": 0,
+      "iceberg": 0,
+      "price": "string",
+      "close": false,
+      "is_close": true,
+      "reduce_only": false,
+      "is_reduce_only": true,
+      "is_liq": true,
+      "tif": "gtc",
+      "left": 0,
+      "fill_price": "string",
+      "text": "string",
+      "tkfr": "string",
+      "mkfr": "string",
+      "refu": 0,
+      "auto_size": "close_long",
+      "stp_id": 0,
+      "stp_act": "co",
+      "amend_text": "string"
     }
     
     
@@ -5718,6 +6247,105 @@ expiration | integer | Optional |  | Maximum wait time for trigger condition (in
     
     
 
+##  DeliveryCandlestick
+
+data point in every timestamp
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+t | number(double) | Optional |  | Unix timestamp in seconds  
+v | integer(int64) | Optional |  | size volume (contract size). Only returned if `contract` is not prefixed  
+c | string | Optional |  | Close price (quote currency)  
+h | string | Optional |  | Highest price (quote currency)  
+l | string | Optional |  | Lowest price (quote currency)  
+o | string | Optional |  | Open price (quote currency)  
+      
+    
+    {
+      "t": 0,
+      "v": 0,
+      "c": "string",
+      "h": "string",
+      "l": "string",
+      "o": "string"
+    }
+    
+    
+
+##  InsuranceRecord
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+t | integer(int64) | Optional |  | Unix timestamp in seconds  
+b | string | Optional |  | Insurance balance  
+      
+    
+    {
+      "t": 0,
+      "b": "string"
+    }
+    
+    
+
+##  DeliveryPositionClose
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+time | number(double) | Optional | readOnly: true | Position close time  
+contract | string | Optional | readOnly: true | Futures contract  
+side | string | Optional | enum: ["long","short"]  
+readOnly: true | Position side  
+  
+\- `long`: Long position  
+\- `short`: Short position  
+pnl | string | Optional | readOnly: true | PnL  
+pnl_pnl | string | Optional | readOnly: true | PNL - Position P/L  
+pnl_fund | string | Optional | readOnly: true | PNL - Funding Fees  
+pnl_fee | string | Optional | readOnly: true | PNL - Transaction Fees  
+text | string | Optional | readOnly: true | Source of close order. See `order.text` field for specific values  
+max_size | integer(int64) | Optional | readOnly: true | Max Trade Size  
+accum_size | integer(int64) | Optional | readOnly: true | Cumulative closed position volume  
+first_open_time | integer(int64) | Optional | readOnly: true | First Open Time  
+long_price | string | Optional | readOnly: true | When side is 'long', it indicates the opening average price; when side is 'short', it indicates the closing average price  
+short_price | string | Optional | readOnly: true | When side is 'long', it indicates the closing average price; when side is 'short', it indicates the opening average price  
+      
+    
+    {
+      "time": 0,
+      "contract": "string",
+      "side": "long",
+      "pnl": "string",
+      "pnl_pnl": "string",
+      "pnl_fund": "string",
+      "pnl_fee": "string",
+      "text": "string",
+      "max_size": 0,
+      "accum_size": 0,
+      "first_open_time": 0,
+      "long_price": "string",
+      "short_price": "string"
+    }
+    
+    
+
 ##  DeliveryMyTrade
 
 Type | Constraints  
@@ -5764,196 +6392,6 @@ point_fee | string | Optional |  | Points used to deduct trade fee
     
     
 
-##  DeliveryAccount
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-total | string | Optional |  | Balance, only applicable to classic contract account.The balance is the sum of all historical fund flows, including historical transfers in and out, closing settlements, and transaction fee expenses, but does not include upl of positions.total = SUM(history_dnw, history_pnl, history_fee, history_refr, history_fund)  
-unrealised_pnl | string | Optional |  | Unrealized PNL  
-position_margin | string | Optional |  | Deprecated  
-order_margin | string | Optional |  | initial margin of all open orders  
-available | string | Optional |  | Available amount for transfer or trading, which includes credit limits under the unified account (includes experience funds; experience funds cannot be transferred, so when transferring, the transfer amount must deduct experience funds)  
-point | string | Optional |  | Point card amount  
-currency | string | Optional |  | Settlement currency  
-in_dual_mode | boolean | Optional |  | Whether Hedge Mode is enabled  
-enable_credit | boolean | Optional |  | Whether portfolio margin account mode is enabled  
-position_initial_margin | string | Optional |  | Initial margin occupied by positions, applicable to unified account mode  
-maintenance_margin | string | Optional |  | Maintenance margin occupied by positions, applicable to new classic account margin mode and unified account mode  
-bonus | string | Optional |  | Bonus  
-enable_evolved_classic | boolean | Optional |  | Deprecated  
-cross_order_margin | string | Optional |  | Cross margin order margin, applicable to new classic account margin mode  
-cross_initial_margin | string | Optional |  | Cross margin initial margin, applicable to new classic account margin mode  
-cross_maintenance_margin | string | Optional |  | Cross margin maintenance margin, applicable to new classic account margin mode  
-cross_unrealised_pnl | string | Optional |  | Cross margin unrealized P&L, applicable to new classic account margin mode  
-cross_available | string | Optional |  | Cross margin available balance, applicable to new classic account margin mode  
-cross_margin_balance | string | Optional |  | Cross margin balance, applicable to new classic account margin mode  
-cross_mmr | string | Optional |  | Cross margin maintenance margin rate, applicable to new classic account margin mode  
-cross_imr | string | Optional |  | Cross margin initial margin rate, applicable to new classic account margin mode  
-isolated_position_margin | string | Optional |  | Isolated position margin, applicable to new classic account margin mode  
-enable_new_dual_mode | boolean | Optional |  | Deprecated  
-margin_mode | integer | Optional |  | Margin mode of the account  
-0: classic future account or Classic Spot Margin Mode of unified account;  
-1: Multi-Currency Margin Mode;  
-2: Portoforlio Margin Mode;  
-3: Single-Currency Margin Mode  
-enable_tiered_mm | boolean | Optional |  | Whether to enable tiered maintenance margin calculation  
-history | object | Optional |  | Statistical data  
-  
-**history**
-
-Statistical data
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-dnw | string | Optional |  | total amount of deposit and withdraw  
-pnl | string | Optional |  | total amount of trading profit and loss  
-fee | string | Optional |  | total amount of fee  
-refr | string | Optional |  | total amount of referrer rebates  
-fund | string | Optional |  | total amount of funding costs  
-point_dnw | string | Optional |  | total amount of point deposit and withdraw  
-point_fee | string | Optional |  | total amount of point fee  
-point_refr | string | Optional |  | total amount of referrer rebates of point fee  
-bonus_dnw | string | Optional |  | total amount of perpetual contract bonus transfer  
-bonus_offset | string | Optional |  | total amount of perpetual contract bonus deduction  
-      
-    
-    {
-      "total": "string",
-      "unrealised_pnl": "string",
-      "position_margin": "string",
-      "order_margin": "string",
-      "available": "string",
-      "point": "string",
-      "currency": "string",
-      "in_dual_mode": true,
-      "enable_credit": true,
-      "position_initial_margin": "string",
-      "maintenance_margin": "string",
-      "bonus": "string",
-      "enable_evolved_classic": true,
-      "cross_order_margin": "string",
-      "cross_initial_margin": "string",
-      "cross_maintenance_margin": "string",
-      "cross_unrealised_pnl": "string",
-      "cross_available": "string",
-      "cross_margin_balance": "string",
-      "cross_mmr": "string",
-      "cross_imr": "string",
-      "isolated_position_margin": "string",
-      "enable_new_dual_mode": true,
-      "margin_mode": 0,
-      "enable_tiered_mm": true,
-      "history": {
-        "dnw": "string",
-        "pnl": "string",
-        "fee": "string",
-        "refr": "string",
-        "fund": "string",
-        "point_dnw": "string",
-        "point_fee": "string",
-        "point_refr": "string",
-        "bonus_dnw": "string",
-        "bonus_offset": "string"
-      }
-    }
-    
-    
-
-##  DeliveryOrderBook
-
-Type | Constraints  
----|---  
-object | required: ["asks","bids"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-id | integer(int64) | Optional |  | Order Book ID. Increases by 1 on every order book change. Set `with_id=true` to include this field in response  
-current | number(double) | Optional |  | Response data generation timestamp  
-update | number(double) | Optional |  | Order book changed timestamp  
-asks | array | Required |  | Ask Depth  
-bids | array | Required |  | Bid Depth  
-  
-**asks**
-
-Ask Depth
-
-Type | Constraints  
----|---  
-array |   
-  
-**asks / items**
-
-DeliveryOrderBookItem
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-p | string | Optional |  | Price (quote currency)  
-s | integer(int64) | Optional |  | Size  
-  
-**bids**
-
-Bid Depth
-
-Type | Constraints  
----|---  
-array |   
-  
-**bids / items**
-
-DeliveryOrderBookItem
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-p | string | Optional |  | Price (quote currency)  
-s | integer(int64) | Optional |  | Size  
-      
-    
-    {
-      "id": 0,
-      "current": 0,
-      "update": 0,
-      "asks": [
-        {
-          "p": "string",
-          "s": 0
-        }
-      ],
-      "bids": [
-        {
-          "p": "string",
-          "s": 0
-        }
-      ]
-    }
-    
-    
-
 ##  TriggerOrderResponse
 
 TriggerOrderResponse
@@ -5974,62 +6412,6 @@ Prefer this field to display the order ID or when a string unique identifier is 
     {
       "id": 0,
       "id_string": "string"
-    }
-    
-    
-
-##  InsuranceRecord
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-t | integer(int64) | Optional |  | Unix timestamp in seconds  
-b | string | Optional |  | Insurance balance  
-      
-    
-    {
-      "t": 0,
-      "b": "string"
-    }
-    
-    
-
-##  DeliverySettlement
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-time | integer(int64) | Optional | readOnly: true | Liquidation time  
-contract | string | Optional | readOnly: true | Futures contract  
-leverage | string | Optional | readOnly: true | Leverage multiplier  
-size | integer(int64) | Optional | readOnly: true | Position size  
-margin | string | Optional | readOnly: true | Margin  
-entry_price | string | Optional | readOnly: true | Average entry price  
-settle_price | string | Optional | readOnly: true | Settled price  
-profit | string | Optional | readOnly: true | Profit  
-fee | string | Optional | readOnly: true | Fee deducted  
-      
-    
-    {
-      "time": 0,
-      "contract": "string",
-      "leverage": "string",
-      "size": 0,
-      "margin": "string",
-      "entry_price": "string",
-      "settle_price": "string",
-      "profit": "string",
-      "fee": "string"
     }
     
     
@@ -6141,386 +6523,4 @@ is_liq | boolean | Optional |  | Whether the close order is from liquidation
       "open_time": 0,
       "risk_limit_table": "string",
       "average_maintenance_rate": "string"
-    }
-    
-    
-
-##  DeliveryOrder
-
-Futures order details
-
-Type | Constraints  
----|---  
-object | required: ["contract","size"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-id | integer(int64) | Optional | readOnly: true | Futures order ID  
-user | integer | Optional | readOnly: true | User ID  
-create_time | number(double) | Optional | readOnly: true | Creation time of order  
-finish_time | number(double) | Optional | readOnly: true | Order finished time. Not returned if order is open  
-finish_as | string | Optional | enum: ["filled","cancelled","liquidated","ioc","auto_deleveraged","reduce_only","position_closed","reduce_out","stp"]  
-readOnly: true | How the order was finished:  
-  
-\- filled: all filled  
-\- cancelled: manually cancelled  
-\- liquidated: cancelled because of liquidation  
-\- ioc: time in force is `IOC`, finish immediately  
-\- auto_deleveraged: finished by ADL  
-\- reduce_only: cancelled because of increasing position while `reduce-only` set  
-\- position_closed: cancelled because the position was closed  
-\- reduce_out: only reduce positions by excluding hard-to-fill orders  
-\- stp: cancelled because self trade prevention  
-status | string | Optional | enum: ["open","finished"]  
-readOnly: true | Order status  
-  
-\- `open`: Pending  
-\- `finished`: Completed  
-contract | string | Required |  | Futures contract  
-size | integer(int64) | Required |  | Required. Trading quantity. Positive for buy, negative for sell. Set to 0 for close position orders.  
-iceberg | integer(int64) | Optional |  | Display size for iceberg orders. 0 for non-iceberg orders. Note that hidden portions are charged taker fees.  
-price | string | Optional |  | Order price. Price of 0 with `tif` set to `ioc` represents a market order.  
-close | boolean | Optional | default: false  
-writeOnly: true | Set as `true` to close the position, with `size` set to 0  
-is_close | boolean | Optional | readOnly: true | Is the order to close position  
-reduce_only | boolean | Optional | default: false  
-writeOnly: true | Set as `true` to be reduce-only order  
-is_reduce_only | boolean | Optional | readOnly: true | Is the order reduce-only  
-is_liq | boolean | Optional | readOnly: true | Is the order for liquidation  
-tif | string | Optional | enum: ["gtc","ioc","poc","fok"]  
-default: "gtc" | Time in force  
-  
-\- gtc: GoodTillCancelled  
-\- ioc: ImmediateOrCancelled, taker only  
-\- poc: PendingOrCancelled, makes a post-only order that always enjoys a maker fee  
-\- fok: FillOrKill, fill either completely or none  
-left | integer(int64) | Optional | readOnly: true | Unfilled quantity  
-fill_price | string | Optional | readOnly: true | Fill price  
-text | string | Optional |  | Order Custom Information: Users can set custom IDs via this field. Custom fields must meet the following conditions:  
-  
-1\. Must start with `t-`  
-2\. Excluding `t-`, length cannot exceed 28 bytes  
-3\. Content can only contain numbers, letters, underscores (_), hyphens (-), or dots (.)  
-  
-In addition to user custom information, the following are internal reserved fields identifying order sources:  
-  
-\- web: Web  
-\- api: API Call  
-\- app: Mobile App  
-\- auto_deleveraging: Auto-Deleveraging  
-\- liquidation: Forced Liquidation of Legacy Classic Mode Positions  
-\- liq-xxx: a. Forced liquidation of New Classic Mode positions, including isolated margin, single-direction cross margin, and non-hedged dual-direction cross margin positions. b. Forced liquidation of isolated margin positions in Unified Account Single-Currency Margin Mode  
-\- hedge-liq-xxx: Forced liquidation of hedged portions in New Classic Mode dual-direction cross margin (simultaneous closing of long and short positions)  
-\- pm_liquidate: Forced liquidation in Unified Account Cross-Currency Margin Mode  
-\- comb_margin_liquidate: Forced liquidation in Unified Account Portfolio Margin Mode  
-\- scm_liquidate: Forced liquidation of positions in Unified Account Single-Currency Margin Mode  
-\- insurance: Insurance  
-tkfr | string | Optional | readOnly: true | Taker fee  
-mkfr | string | Optional | readOnly: true | Maker fee  
-refu | integer | Optional | readOnly: true | Referrer user ID  
-auto_size | string | Optional | enum: ["close_long","close_short"]  
-writeOnly: true | Set side to close dual-mode position. `close_long` closes the long side; while `close_short` the short one. Note `size` also needs to be set to 0  
-stp_id | integer | Optional | readOnly: true | Orders between users in the same `stp_id` group are not allowed to be self-traded  
-  
-1\. If the `stp_id` of two orders being matched is non-zero and equal, they will not be executed. Instead, the corresponding strategy will be executed based on the `stp_act` of the taker.  
-2\. `stp_id` returns `0` by default for orders that have not been set for `STP group`  
-stp_act | string | Optional | enum: ["co","cn","cb","-"] | Self-Trading Prevention Action. Users can use this field to set self-trade prevention strategies  
-  
-1\. After users join the `STP Group`, they can pass `stp_act` to limit the user's self-trade prevention strategy. If `stp_act` is not passed, the default is `cn` strategy.  
-2\. When the user does not join the `STP group`, an error will be returned when passing the `stp_act` parameter.  
-3\. If the user did not use `stp_act` when placing the order, `stp_act` will return '-'  
-  
-\- cn: Cancel newest, cancel new orders and keep old ones  
-\- co: Cancel oldest, cancel old orders and keep new ones  
-\- cb: Cancel both, both old and new orders will be cancelled  
-amend_text | string | Optional | readOnly: true | The custom data that the user remarked when amending the order  
-      
-    
-    {
-      "id": 0,
-      "user": 0,
-      "create_time": 0,
-      "finish_time": 0,
-      "finish_as": "filled",
-      "status": "open",
-      "contract": "string",
-      "size": 0,
-      "iceberg": 0,
-      "price": "string",
-      "close": false,
-      "is_close": true,
-      "reduce_only": false,
-      "is_reduce_only": true,
-      "is_liq": true,
-      "tif": "gtc",
-      "left": 0,
-      "fill_price": "string",
-      "text": "string",
-      "tkfr": "string",
-      "mkfr": "string",
-      "refu": 0,
-      "auto_size": "close_long",
-      "stp_id": 0,
-      "stp_act": "co",
-      "amend_text": "string"
-    }
-    
-    
-
-##  DeliveryAccountBook
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-time | number(double) | Optional |  | Change time  
-change | string | Optional |  | Change amount  
-balance | string | Optional |  | Balance after change  
-type | string | Optional | enum: ["dnw","pnl","fee","refr","fund","point_dnw","point_fee","point_refr","bonus_offset"] | Change types:  
-  
-\- dnw: Deposit and withdrawal  
-\- pnl: Profit and loss from position reduction  
-\- fee: Trading fees  
-\- refr: Referrer rebates  
-\- fund: Funding fees  
-\- point_dnw: Point card deposit and withdrawal  
-\- point_fee: Point card trading fees  
-\- point_refr: Point card referrer rebates  
-\- bonus_offset: Trial fund deduction  
-text | string | Optional |  | Comment  
-contract | string | Optional |  | Futures contract, the field is only available for data after 2023-10-30  
-trade_id | string | Optional |  | trade id  
-id | string | Optional |  | Account change record ID  
-      
-    
-    {
-      "time": 0,
-      "change": "string",
-      "balance": "string",
-      "type": "dnw",
-      "text": "string",
-      "contract": "string",
-      "trade_id": "string",
-      "id": "string"
-    }
-    
-    
-
-##  DeliveryPositionClose
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-time | number(double) | Optional | readOnly: true | Position close time  
-contract | string | Optional | readOnly: true | Futures contract  
-side | string | Optional | enum: ["long","short"]  
-readOnly: true | Position side  
-  
-\- `long`: Long position  
-\- `short`: Short position  
-pnl | string | Optional | readOnly: true | PnL  
-pnl_pnl | string | Optional | readOnly: true | PNL - Position P/L  
-pnl_fund | string | Optional | readOnly: true | PNL - Funding Fees  
-pnl_fee | string | Optional | readOnly: true | PNL - Transaction Fees  
-text | string | Optional | readOnly: true | Source of close order. See `order.text` field for specific values  
-max_size | integer(int64) | Optional | readOnly: true | Max Trade Size  
-accum_size | integer(int64) | Optional | readOnly: true | Cumulative closed position volume  
-first_open_time | integer(int64) | Optional | readOnly: true | First Open Time  
-long_price | string | Optional | readOnly: true | When side is 'long', it indicates the opening average price; when side is 'short', it indicates the closing average price  
-short_price | string | Optional | readOnly: true | When side is 'long', it indicates the closing average price; when side is 'short', it indicates the opening average price  
-      
-    
-    {
-      "time": 0,
-      "contract": "string",
-      "side": "long",
-      "pnl": "string",
-      "pnl_pnl": "string",
-      "pnl_fund": "string",
-      "pnl_fee": "string",
-      "text": "string",
-      "max_size": 0,
-      "accum_size": 0,
-      "first_open_time": 0,
-      "long_price": "string",
-      "short_price": "string"
-    }
-    
-    
-
-##  DeliveryTicker
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-contract | string | Optional |  | Futures contract  
-last | string | Optional |  | Last trading price  
-change_percentage | string | Optional |  | Price change percentage. Negative values indicate price decrease, e.g. -7.45  
-total_size | string | Optional |  | Contract total size  
-low_24h | string | Optional |  | 24-hour lowest price  
-high_24h | string | Optional |  | 24-hour highest price  
-volume_24h | string | Optional |  | 24-hour trading volume  
-volume_24h_btc | string | Optional |  | 24-hour trading volume in BTC (deprecated, use `volume_24h_base`, `volume_24h_quote`, `volume_24h_settle` instead)  
-volume_24h_usd | string | Optional |  | 24-hour trading volume in USD (deprecated, use `volume_24h_base`, `volume_24h_quote`, `volume_24h_settle` instead)  
-volume_24h_base | string | Optional |  | 24-hour trading volume in base currency  
-volume_24h_quote | string | Optional |  | 24-hour trading volume in quote currency  
-volume_24h_settle | string | Optional |  | 24-hour trading volume in settle currency  
-mark_price | string | Optional |  | Recent mark price  
-funding_rate | string | Optional |  | Funding rate  
-funding_rate_indicative | string | Optional |  | Indicative Funding rate in next period. (deprecated. use `funding_rate`)  
-index_price | string | Optional |  | Index price  
-quanto_base_rate | string | Optional |  | Deprecated  
-basis_rate | string | Optional |  | Basis rate  
-basis_value | string | Optional |  | Basis value  
-lowest_ask | string | Optional |  | Recent lowest ask  
-lowest_size | string | Optional |  | The latest seller's lowest price order quantity  
-highest_bid | string | Optional |  | Recent highest bid  
-highest_size | string | Optional |  | The latest buyer's highest price order volume  
-      
-    
-    {
-      "contract": "string",
-      "last": "string",
-      "change_percentage": "string",
-      "total_size": "string",
-      "low_24h": "string",
-      "high_24h": "string",
-      "volume_24h": "string",
-      "volume_24h_btc": "string",
-      "volume_24h_usd": "string",
-      "volume_24h_base": "string",
-      "volume_24h_quote": "string",
-      "volume_24h_settle": "string",
-      "mark_price": "string",
-      "funding_rate": "string",
-      "funding_rate_indicative": "string",
-      "index_price": "string",
-      "quanto_base_rate": "string",
-      "basis_rate": "string",
-      "basis_value": "string",
-      "lowest_ask": "string",
-      "lowest_size": "string",
-      "highest_bid": "string",
-      "highest_size": "string"
-    }
-    
-    
-
-##  DeliveryLiquidate
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-time | integer(int64) | Optional | readOnly: true | Liquidation time  
-contract | string | Optional | readOnly: true | Futures contract  
-leverage | string | Optional | readOnly: true | Position leverage. Not returned in public endpoints  
-size | integer(int64) | Optional | readOnly: true | Position size  
-margin | string | Optional | readOnly: true | Position margin. Not returned in public endpoints  
-entry_price | string | Optional | readOnly: true | Average entry price. Not returned in public endpoints  
-liq_price | string | Optional | readOnly: true | Liquidation price. Not returned in public endpoints  
-mark_price | string | Optional | readOnly: true | Mark price. Not returned in public endpoints  
-order_id | integer(int64) | Optional | readOnly: true | Liquidation order ID. Not returned in public endpoints  
-order_price | string | Optional | readOnly: true | Liquidation order price  
-fill_price | string | Optional | readOnly: true | Liquidation order average taker price  
-left | integer(int64) | Optional | readOnly: true | Liquidation order maker size  
-      
-    
-    {
-      "time": 0,
-      "contract": "string",
-      "leverage": "string",
-      "size": 0,
-      "margin": "string",
-      "entry_price": "string",
-      "liq_price": "string",
-      "mark_price": "string",
-      "order_id": 0,
-      "order_price": "string",
-      "fill_price": "string",
-      "left": 0
-    }
-    
-    
-
-##  DeliveryLimitRiskTiers
-
-Retrieve risk limit configurations for different tiers under a specified contract
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-tier | integer(int) | Optional |  | Tier  
-risk_limit | string | Optional |  | Position risk limit  
-initial_rate | string | Optional |  | Initial margin rate  
-maintenance_rate | string | Optional |  | The maintenance margin rate of the first tier of risk limit sheet  
-leverage_max | string | Optional |  | Maximum leverage  
-contract | string | Optional |  | Market, only visible when market pagination is requested  
-deduction | string | Optional |  | Maintenance margin quick calculation deduction amount  
-      
-    
-    {
-      "tier": 0,
-      "risk_limit": "string",
-      "initial_rate": "string",
-      "maintenance_rate": "string",
-      "leverage_max": "string",
-      "contract": "string",
-      "deduction": "string"
-    }
-    
-    
-
-##  DeliveryTrade
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-id | integer(int64) | Optional |  | Fill ID  
-create_time | number(double) | Optional |  | Fill Time  
-create_time_ms | number(double) | Optional |  | Trade time, with millisecond precision to 3 decimal places  
-contract | string | Optional |  | Futures contract  
-size | integer(int64) | Optional |  | Trading size  
-price | string | Optional |  | Trade price (quote currency)  
-is_internal | boolean | Optional |  | Deprecated  
-      
-    
-    {
-      "id": 0,
-      "create_time": 0,
-      "create_time_ms": 0,
-      "contract": "string",
-      "size": 0,
-      "price": "string",
-      "is_internal": true
     }

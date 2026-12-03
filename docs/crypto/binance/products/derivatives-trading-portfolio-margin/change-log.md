@@ -2,10 +2,22 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/derivatives-trading-portfolio-margin/change-log
 api_type: Changelog
-updated_at: 2026-12-02 18:43:15.748690
+updated_at: 2026-12-03 18:40:16.966844
 ---
 
 # Change Log
+
+## 2026-12-03
+
+**Effective Date: 2026-12-02**
+
+USDⓈ-M Futures
+
+- `GET /fapi/v1/tradingSchedule` (Trading Schedule) and the Trading Session Stream now cover the
+  Taiwan equity market (`TW_EQUITY` / `TW_EquityUpdate`), with session types "REGULAR" and
+  "NO_TRADING".
+
+---
 
 ## 2026-11-28
 
@@ -4177,6 +4189,17 @@ USDⓈ-M Futures
 ---
 
 # 更新日志
+
+## 2026-12-03
+
+**生效时间: 2026-12-02**
+
+U 本位合约
+
+- `GET /fapi/v1/tradingSchedule`（交易时段）以及当前交易时段数据流新增台湾股票市场（`TW_EQUITY` /
+  `TW_EquityUpdate`）支持，时段类型为 "REGULAR" 和 "NO_TRADING"。
+
+---
 
 ## 2026-11-28
 

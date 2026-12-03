@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/mmprotection-reset
 api_type: FIX
-updated_at: 2026-12-02 19:12:10.516241
+updated_at: 2026-12-03 19:10:17.235089
 ---
 
 # MMProtection Reset(MZ) (Production FIX API)

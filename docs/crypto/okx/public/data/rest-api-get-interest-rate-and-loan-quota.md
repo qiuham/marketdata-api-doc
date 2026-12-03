@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data-rest-api-get-interest-rate-and-loan-quota
 anchor_id: public-data-rest-api-get-interest-rate-and-loan-quota
 api_type: REST
-updated_at: 2026-12-02 19:11:03.167695
+updated_at: 2026-12-03 19:08:28.081902
 ---
 
 # Get interest rate and loan quota

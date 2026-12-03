@@ -10,16 +10,16 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-websocket/currency'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Currency
 
-> Public channel for streaming available currencies used within trading.
+> Authenticated channel for streaming available currencies used within trading.
 
 > [!NOTE]
 >
-> Public channel. Connect to: `wss://wss.prime.kraken.com/ws/v1`
+> Authenticated channel. Connect to: `wss://wss.prime.kraken.com/ws/v1`
 
 Request for stream of available currencies used within trading. On initial request, a snapshot of all available currencies is provided. All subsequent messages are deltas to the currency snapshot.
 

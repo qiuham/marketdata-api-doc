@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/changelog'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Release notes
@@ -18,6 +18,32 @@ updated_at: 2026-12-02
 > A history of changes to Kraken's Exchange APIs
 
 ## 2026
+
+### 4 December 2026 — US Perps
+
+> [!WARNING]
+>
+> **Market Makers only.** This launch is for Market Makers only. Retail clients are not yet allowed to access Kraken US Perps.
+
+* Launched **Kraken US Perps**: perpetual futures on equities and crypto, with an initial focus on equity perpetuals. Contracts have no expiry date. Ten contracts are listed at launch. See the [US Perps overview](https://docs.kraken.com/exchange/guides/us-perps/overview.md)
+* US Perps uses three APIs, each with its own session: order entry over FIX 4.4 ([Unified FIX v2](https://docs.kraken.com/exchange/api-reference/unified-fix-v2.md)), public market data over SBE ([SBE](https://docs.kraken.com/exchange/api-reference/sbe.md)) and drop copy over FIX 4.4 ([Drop Copy](https://docs.kraken.com/exchange/api-reference/drop-copy.md)). The [US Perps API guide](https://docs.kraken.com/exchange/guides/us-perps/api.md) compares them
+* Added the [`InstrumentDefinitions`](https://docs.kraken.com/exchange/api-reference/instrument-definitions) REST endpoint (`PUT /0/public/InstrumentDefinitions` on `https://api.kraken.com`). It returns static reference data for instruments and currently returns Kraken US Perps instruments. It is public (no API key) and is rate limited per IP address. Fetch it at least once a day. `instrument_id` matches the `instrumentId` in the SBE market data feed
+* The complete US Perps documentation is also available as a single PDF from the [overview](https://docs.kraken.com/exchange/guides/us-perps/overview.md#documentation)
+* Connectivity: see the [US Perps connectivity guide](https://docs.kraken.com/exchange/guides/us-perps/connectivity.md), which links the Connectivity Guide PDF and covers colocation. All connections require TLS. US Perps is reachable over the same cross-connects that serve Kraken Spot and Futures. Credentials and session identifiers (such as your SenderCompID) are provided during onboarding; contact your Account Manager to get started
+* Production endpoints are below. They use the same ports as UAT, and the hostnames are the UAT hostnames without `uat`. For the AWS London endpoints, replace `<shard>` with the shard assigned to you at onboarding (for example `eu-west-2-1`). Direct colocation hosts have no shard
+
+| Session | Port | Direct colocation (London) | AWS London (eu-west-2) |
+| :- | :- | :- | :- |
+| FIX order entry | 4010 | `colo-london.vip-fix.kraken.com` | `eu-west-2-<shard>.vip-fix.kraken.com` |
+| FIX drop copy | 4011 | `colo-london.vip-fix.kraken.com` | `eu-west-2-<shard>.vip-fix.kraken.com` |
+| SBE market data, incremental feed | 4500 | `colo-london.vip-sbe.kraken.com` | `eu-west-2-<shard>.vip-sbe.kraken.com` |
+| SBE market data, snapshots | 4501 | `colo-london.vip-sbe.kraken.com` | `eu-west-2-<shard>.vip-sbe.kraken.com` |
+
+### 3 December 2026 — Spot REST v1
+
+* `TradesHistory` and `QueryTrades` will leave out `postxid` on trades that do not close a position, including the opening trade of a position. These trades currently return `postxid: "TKH2SE-M7IF5-CFI7LT"`, a placeholder that is not a real trade ID
+* Closing trades keep `postxid`, set to the trade ID of the position's opening trade
+* If you group trades by `postxid` or compare it with `TKH2SE-M7IF5-CFI7LT`, treat a missing `postxid` as a trade that does not close a position
 
 ### 30 November 2026 — Spot REST v1
 

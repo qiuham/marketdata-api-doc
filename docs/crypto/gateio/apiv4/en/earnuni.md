@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/earnuni
 api_type: Earn
-updated_at: 2026-12-02 19:08:38.107567
+updated_at: 2026-12-03 19:05:28.019888
 ---
 
 # EarnUni
@@ -1196,29 +1196,6 @@ Code samples
 
 #  Schemas
 
-##  PatchUniLend
-
-PatchUniLend
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-currency | string | Optional |  | Currency name  
-min_rate | string | Optional |  | Minimum hourly interest rate.  
-      
-    
-    {
-      "currency": "string",
-      "min_rate": "string"
-    }
-    
-    
-
 ##  UniLend
 
 Loan record
@@ -1285,9 +1262,9 @@ min_rate | string | Optional |  | Minimum interest rate. If set too high, lendin
     
     
 
-##  UniInterestRecord
+##  UniCurrency
 
-Interest Record
+Currency detail
 
 Type | Constraints  
 ---|---  
@@ -1297,21 +1274,19 @@ object |
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-status | integer | Optional | readOnly: true | Status: 0 - fail, 1 - success  
-currency | string | Optional | readOnly: true | Currency  
-actual_rate | string | Optional | readOnly: true | Actual Rate  
-interest | string | Optional | readOnly: true | Interest  
-interest_status | string | Optional | readOnly: true | Interest status: interest_dividend - Normal dividend, interest_reinvest - Interest reinvestment  
-create_time | integer(int64) | Optional | readOnly: true | Created time  
+currency | string | Optional | readOnly: true | Currency name  
+min_lend_amount | string | Optional | readOnly: true | The minimum lending amount, in the unit of the currency  
+max_lend_amount | string | Optional | readOnly: true | The total maximum lending amount, in USDT  
+max_rate | string | Optional | readOnly: true | Maximum rate (Hourly)  
+min_rate | string | Optional | readOnly: true | Minimum rate (Hourly)  
       
     
     {
-      "status": 0,
       "currency": "string",
-      "actual_rate": "string",
-      "interest": "string",
-      "interest_status": "string",
-      "create_time": 0
+      "min_lend_amount": "string",
+      "max_lend_amount": "string",
+      "max_rate": "string",
+      "min_rate": "string"
     }
     
     
@@ -1335,6 +1310,29 @@ interest_status | string | Optional | readOnly: true | Interest status: interest
     {
       "currency": "string",
       "interest_status": "string"
+    }
+    
+    
+
+##  UniLendInterest
+
+UniLendInterest
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+currency | string | Optional | readOnly: true | Currency  
+interest | string | Optional | readOnly: true | Interest income  
+      
+    
+    {
+      "currency": "string",
+      "interest": "string"
     }
     
     
@@ -1372,9 +1370,9 @@ create_time | integer(int64) | Optional | readOnly: true | Created time
     
     
 
-##  UniLendInterest
+##  UniInterestRecord
 
-UniLendInterest
+Interest Record
 
 Type | Constraints  
 ---|---  
@@ -1384,20 +1382,28 @@ object |
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
+status | integer | Optional | readOnly: true | Status: 0 - fail, 1 - success  
 currency | string | Optional | readOnly: true | Currency  
-interest | string | Optional | readOnly: true | Interest income  
+actual_rate | string | Optional | readOnly: true | Actual Rate  
+interest | string | Optional | readOnly: true | Interest  
+interest_status | string | Optional | readOnly: true | Interest status: interest_dividend - Normal dividend, interest_reinvest - Interest reinvestment  
+create_time | integer(int64) | Optional | readOnly: true | Created time  
       
     
     {
+      "status": 0,
       "currency": "string",
-      "interest": "string"
+      "actual_rate": "string",
+      "interest": "string",
+      "interest_status": "string",
+      "create_time": 0
     }
     
     
 
-##  UniCurrency
+##  PatchUniLend
 
-Currency detail
+PatchUniLend
 
 Type | Constraints  
 ---|---  
@@ -1407,17 +1413,11 @@ object |
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-currency | string | Optional | readOnly: true | Currency name  
-min_lend_amount | string | Optional | readOnly: true | The minimum lending amount, in the unit of the currency  
-max_lend_amount | string | Optional | readOnly: true | The total maximum lending amount, in USDT  
-max_rate | string | Optional | readOnly: true | Maximum rate (Hourly)  
-min_rate | string | Optional | readOnly: true | Minimum rate (Hourly)  
+currency | string | Optional |  | Currency name  
+min_rate | string | Optional |  | Minimum hourly interest rate.  
       
     
     {
       "currency": "string",
-      "min_lend_amount": "string",
-      "max_lend_amount": "string",
-      "max_rate": "string",
       "min_rate": "string"
     }

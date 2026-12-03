@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/fix/order-entry'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Order Entry
@@ -90,7 +90,7 @@ are unchanged.
 | 38 | OrderQty | Decimal | Y | New total quantity. If equal to filled qty, order is canceled. If less, rejected. |
 | 40 | OrdType | Char | Y | `2`=Limit |
 | 41 | OrigClOrdID | String | Y | ClOrdID of the order to modify. |
-| 44 | Price | Decimal | N | New limit price. Required if changing price. Whole cents (1–99) by default, or dollars with up to four decimal places when `UseDollars=Y`. See [Subpenny Pricing](https://docs.kalshi.com/fix/subpenny-pricing.md). |
+| 44 | Price | Decimal | N | Omit to keep the current limit price. An explicit zero is rejected. Send whole cents (1–99) by default, or dollars with up to four decimal places when `UseDollars=Y`. See [Subpenny Pricing](https://docs.kalshi.com/fix/subpenny-pricing.md). |
 | 50 | SenderSubID | String | N | Header field identifying the operator performing this modification; printable ASCII, max 16 characters. |
 | 54 | Side | Char | Y | Must match original order. |
 | 55 | Symbol | String | Y | Must match original order. |
@@ -236,6 +236,12 @@ Common values for the Text field in Execution Reports:
 * **MAKER\_CANCEL\_FOR\_SELF\_TRADE\_PREVENTION** - maps to ExecutionType "Canceled"
 * **IMMEDIATE\_OR\_CANCELLED** - maps to ExecutionType "Canceled"
 * **REDUCE\_ONLY** - reduce-only order canceled because there was no position to reduce. Maps to ExecutionType "Canceled"
+* **CLOSE\_CANCEL** - canceled when the market closed, or reopened after a halt
+* **EXPIRY\_CANCEL** - canceled at the order's expiration time
+* **HALT\_CANCEL** - canceled when the market halted
+* **MARGIN\_CANCEL** - canceled for insufficient collateral
+* **AMEND\_CANCEL** - canceled because the amended order could not be placed
+* **PRICE\_LEVEL\_STRUCTURE\_UPDATE** - canceled when the market's price level structure changed
 * **EXPIRED** - maps to OrdRejReason "Stale order" (RFQ quote had expired when the order arrived)
 * **EXPIRED\_TIMESTAMP** - maps to OrdRejReason "Stale order"
 * **TOO\_MANY\_OPEN\_ORDERS** - maps to OrdRejReason "Order exceeds limit"
@@ -247,6 +253,7 @@ Common values for the Text field in Execution Reports:
 * **INVALID\_CUSTOMER\_ACCOUNT\_ID** - maps to OrdRejReason "Unsupported order characteristic"
 * **CUSTOMER\_ACCOUNT\_ID\_TOO\_LONG** - the suffix of a new FCM customer-account identifier is longer than 16 characters. Maps to OrdRejReason "Unsupported order characteristic"
 * **INSUFFICIENT\_SHARD\_BALANCE** - the account has never been funded on the market's [exchange index](https://docs.kalshi.com/getting_started/exchange_sharding.md). Fund that index, then resubmit. Maps to OrdRejReason "Unknown account"
+* **DECREASE\_POSITION\_ONLY** - a closing-only account submitted an order that can rest, an oversized FOK, or an amendment. FIX returns reason "Other" and the exchange code in `Text<58>`.
 * **TRADING\_BLOCKED** - the account is not permitted to place this order. Maps to OrdRejReason "Other"
 * **LOCATION\_BLOCKED** - the account is not permitted to place this order. Maps to OrdRejReason "Other"
 * **CATEGORY\_BLOCKED** - the account is not permitted to place this order. Maps to OrdRejReason "Other"
@@ -289,7 +296,7 @@ Exchange-side amend and cancel failures are returned as OrderCancelReject (35=9)
 | `INVALID_PRICE`, `INVALID_ORDER_SIZE`, `INVALID_NOTIONAL_VALUE` | Other |
 | `AVAILABLE_BALANCE_TOO_LOW` | Other |
 | `POST_ONLY_CROSS` | Other |
-| `TRADING_BLOCKED`, `CATEGORY_BLOCKED` | Other |
+| `TRADING_BLOCKED`, `DECREASE_POSITION_ONLY`, `CATEGORY_BLOCKED` | Other |
 | `TAG <n>` ([field validation](#field-validation-rejects)) | Other |
 | `Service busy, please retry` (not applied; resend) | Other |
 

@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN/crossex
 api_type: Trading
-updated_at: 2026-12-02 19:09:17.820604
+updated_at: 2026-12-03 19:06:11.790320
 ---
 
 # CrossEx
@@ -6550,25 +6550,54 @@ WARNING
 
 #  模型
 
-##  CrossexTransferResponse
+##  CrossexTransferRequest
 
-CrossexTransferResponse
+资金划转请求体
 
 类型 | 约束  
 ---|---  
-object | required: ["tx_id","text"]  
+object | required: ["amount","from","coin","to"]  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-tx_id | string | Required |  | 操作单号  
-text | string | Required |  | 用户自定义订单号  
+coin | string | Required |  | 币种  
+amount | string | Required |  | 转账数量  
+from | string | Required |  | 转出账户: CROSSEX_BINANCE, CROSSEX_OKX, CROSSEX_GATE, CROSSEX_BYBIT, CROSSEX_KRAKEN, CROSSEX_HYPERLIQUID, CROSSEX_DERIBIT, CROSSEX_LIGHTER, CROSSEX_ASTER, CROSSEX, SPOT  
+to | string | Required |  | 转入账户: CROSSEX_BINANCE, CROSSEX_OKX, CROSSEX_GATE, CROSSEX_BYBIT, CROSSEX_KRAKEN, CROSSEX_HYPERLIQUID, CROSSEX_DERIBIT, CROSSEX_LIGHTER, CROSSEX_ASTER, CROSSEX, SPOT  
+text | string | Optional |  | 用户自定义id  
       
     
     {
-      "tx_id": "string",
+      "coin": "string",
+      "amount": "string",
+      "from": "string",
+      "to": "string",
       "text": "string"
+    }
+    
+    
+
+##  CrossexOrderUpdateRequest
+
+改单请求体
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+qty | string | Optional |  | 修改后的数量。省略或传入 `"0"` 时沿用原数量  
+price | string | Optional |  | 修改后的价格。省略或传入 `"0"` 时沿用原价格  
+      
+    
+    {
+      "qty": "string",
+      "price": "string"
     }
     
     
@@ -6598,34 +6627,88 @@ exchange_type | string | Optional |  | 请求修改的交易所（BINANCE/OKX/GA
     
     
 
-##  CrossexAccountUpdateRequest
+##  CrossexLeverageRequest
 
-更改账户请求体
+更改杠杆请求体（合约/杠杆通用）
 
 类型 | 约束  
 ---|---  
-object |   
+object | required: ["symbol","leverage"]  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-position_mode | string | Optional |  | 合约仓位模式（SINGLE/DUAL）  
-account_mode | string | Optional |  | 账户模式（CROSS_EXCHANGE/ISOLATED_EXCHANGE，默认：CROSS_EXCHANGE）  
-exchange_type | string | Optional |  | 交易所（BINANCE/OKX/GATE/BYBIT/KRAKEN/HYPERLIQUID/DERIBIT/LIGHTER/ASTER/CROSSEX，当账户模式为ISOLATED_EXCHANGE时，修改合约仓位模式必须指定交易所）  
+symbol | string | Required |  | 交易对  
+leverage | string | Required |  | 杠杆  
       
     
     {
-      "position_mode": "string",
-      "account_mode": "string",
-      "exchange_type": "string"
+      "symbol": "string",
+      "leverage": "string"
     }
     
     
 
-##  CrossexMarginModeResponse
+##  CrossexBatchCancelOrderResponse
 
-CrossexMarginModeResponse
+CrossexBatchCancelOrderResponse
+
+批量撤单请求处理结果
+
+类型 | 约束  
+---|---  
+object | required: ["order_id","text","accepted","label","message"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+order_id | string | Required |  | 订单 ID  
+text | string | Required |  | 用户创建订单时指定的自定义 ID  
+accepted | string | Required |  | 是否受理成功，字符串 true 或 false  
+label | string | Required |  | 受理失败时的错误标识，成功时为空  
+message | string | Required |  | 受理失败时的错误信息，成功时为空  
+      
+    
+    {
+      "order_id": "string",
+      "text": "string",
+      "accepted": "string",
+      "label": "string",
+      "message": "string"
+    }
+    
+    
+
+##  CrossexIsolatedMarginResponse
+
+CrossexIsolatedMarginResponse
+
+类型 | 约束  
+---|---  
+object | required: ["symbol","margin"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+symbol | string | Required |  | 合约交易币对  
+margin | string | Required |  | 本次增加或减少的逐仓保证金  
+position_side | string | Optional |  | 仓位方向（NONE/LONG/SHORT），单向持仓不传时默认为NONE  
+      
+    
+    {
+      "symbol": "string",
+      "margin": "string",
+      "position_side": "string"
+    }
+    
+    
+
+##  CrossexMarginModeRequest
+
+修改合约仓位保证金模式请求体
 
 类型 | 约束  
 ---|---  
@@ -6635,13 +6718,36 @@ object | required: ["symbol","margin_mode"]
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-symbol | string | Required |  | 合约交易币对  
-margin_mode | string | Required |  | 保证金模式（CROSS/ISOLATED）  
+symbol | string | Required |  | Hyperliquid合约交易币对  
+margin_mode | string | Required | enum: ["CROSS","ISOLATED"] | 保证金模式（CROSS/ISOLATED）  
       
     
     {
       "symbol": "string",
-      "margin_mode": "string"
+      "margin_mode": "CROSS"
+    }
+    
+    
+
+##  CrossexOrderActionResponse
+
+CrossexOrderActionResponse
+
+类型 | 约束  
+---|---  
+object | required: ["order_id","text"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+order_id | string | Required |  | 订单号  
+text | string | Required |  | 用户自定义订单号  
+      
+    
+    {
+      "order_id": "string",
+      "text": "string"
     }
     
     
@@ -6675,91 +6781,6 @@ price | string | Required |  | 报价价格
       "from_amount": "string",
       "to_amount": "string",
       "price": "string"
-    }
-    
-    
-
-##  CrossexLeverageRequest
-
-更改杠杆请求体（合约/杠杆通用）
-
-类型 | 约束  
----|---  
-object | required: ["symbol","leverage"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-symbol | string | Required |  | 交易对  
-leverage | string | Required |  | 杠杆  
-      
-    
-    {
-      "symbol": "string",
-      "leverage": "string"
-    }
-    
-    
-
-##  CrossexOrderRequest
-
-下单请求体
-
-类型 | 约束  
----|---  
-object | required: ["symbol","side"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-text | string | Optional |  | 客户定义的订单ID，仅支持字母（a-z）、数字（0-9）、符号（-，_）  
-symbol | string | Required |  | 唯一标识 Exchange_Business_Base_Counter  
-示例：  
-如果您想在BINANCE交易所上为ADA/USDT交易对下现货订单，您可以使用这样的唯一标识符：`BINANCE_SPOT_ADA_USDT`;  
-如果您想在OKX交易所上为ADA/USDT交易对下U本位永续合约订单，您可以使用这样的唯一标识符：`OKX_FUTURE_ADA_USDT`;  
-如果您想在GATE交易所上为ADA/USDT交易对下现货杠杆订单，您可以使用这样的唯一标识符：`GATE_MARGIN_ADA_USDT`;  
-如果您想在BYBIT交易所上为ADA/USDT交易对下现货订单，您可以使用这样的唯一标识符：`BYBIT_SPOT_ADA_USDT`;  
-如果您想在KRAKEN交易所上为ADA/USD交易对下合约订单，您可以使用这样的唯一标识符：`KRAKEN_FUTURE_ADA_USD`;  
-如果您想在HYPERLIQUID交易所上为ADA/USDC交易对下合约订单，您可以使用这样的唯一标识符：`HYPERLIQUID_FUTURE_ADA_USDC`;  
-如果您想在DERIBIT交易所上为ADA/USDC交易对下合约订单，您可以使用这样的唯一标识符：`DERIBIT_FUTURE_ADA_USDC`;  
-如果您想在LIGHTER交易所上为ADA/USDC交易对下合约订单，您可以使用这样的唯一标识符：`LIGHTER_FUTURE_ADA_USDC`;  
-如果您想交易美股AAPL，可以使用这样的唯一标识符：`US_STOCK_AAPL_USDT`;  
-如果您想交易港股00700，可以使用这样的唯一标识符：`HK_STOCK_00700_USDT`;  
-如果您想交易美股ETF SPY，可以使用这样的唯一标识符：`US_ETF_SPY_USDT`;  
-目前支持现货订单、U本位永续合约订单、现货杠杆订单、股票订单和ETF订单。BYBIT/DERIBIT暂不支持现货杠杆订单，KRAKEN、HYPERLIQUID、LIGHTER、ASTER暂不支持现货与杠杆订单；股票及ETF仅支持跨所账户模式  
-side | string | Required | enum: ["BUY","SELL"] | BUY, SELL  
-type | string | Optional | enum: ["LIMIT","MARKET"]  
-default: "LIMIT" | 订单类型（默认`LIMIT`，支持类型列举：`LIMIT`、`MARKET`）  
-time_in_force | string | Optional | enum: ["GTC","IOC","FOK","POC","RPI"]  
-default: "GTC" | 默认GTC，支持类型枚举，`GTC`，`IOC`，`FOK`，`POC`, `RPI`  
-`GTC`: GoodTillCancelled  
-`IOC`: ImmediateOrCancelled  
-`FOK`: FillOrKill  
-`POC`: PendingOrCancelled or PostOnly  
-`RPI`: RPI  
-股票及ETF仅支持`GTC`  
-Hyperliquid、Lighter 和 Aster 合约不支持 `FOK`  
-qty | string | Optional |  | 订单数量（强制性，除非现货和杠杆市价买入；股票及ETF必须传qty）  
-price | string | Optional |  | 限价订单价格（限价订单必须）。股票及ETF使用上市市场原生计价币种（USD/HKD/KRW/JPY）  
-quote_qty | string | Optional |  | 订单报价数量，现货和杠杆市价买单必传；股票及ETF不支持quote_qty下单  
-reduce_only | string | Optional | enum: ["true","false"] | 只减仓：`true`或者`false`  
-position_side | string | Optional | enum: ["LONG","SHORT","NONE"] | 仓位方向：`NONE`, `LONG`, `SHORT`  
-不传默认单向持仓`NONE`  
-      
-    
-    {
-      "text": "string",
-      "symbol": "string",
-      "side": "BUY",
-      "type": "LIMIT",
-      "time_in_force": "GTC",
-      "qty": "string",
-      "price": "string",
-      "quote_qty": "string",
-      "reduce_only": "true",
-      "position_side": "LONG"
     }
     
     
@@ -6857,321 +6878,6 @@ liability | string | Optional |  | 币种负债, 仅（USDT/USDC/USD）会有值
           "liability": "string"
         }
       ]
-    }
-    
-    
-
-##  CrossexConvertQuoteRequest
-
-闪兑询价请求体
-
-类型 | 约束  
----|---  
-object | required: ["exchange_type","from_coin","to_coin","from_amount"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-exchange_type | string | Required |  | 交易所类型  
-目前仅支持 BINANCE, OKX, GATE, BYBIT, HYPERLIQUID, KRAKEN, LIGHTER  
-from_coin | string | Required |  | 卖出的资产  
-to_coin | string | Required |  | 买入的资产名称  
-OKX, GATE 只允许兑换成BTC, ETH, USDT  
-BYBIT, BINANCE 只允许兑换成USDT  
-HYPERLIQUID 只允许兑换成USDT, USDC  
-KRAKEN 只允许兑换成USDT  
-LIGHTER 只允许USDT与USDC互兑  
-from_amount | string | Required |  | 卖出的资产数量  
-      
-    
-    {
-      "exchange_type": "string",
-      "from_coin": "string",
-      "to_coin": "string",
-      "from_amount": "string"
-    }
-    
-    
-
-##  CrossexBatchCancelOrderResponse
-
-CrossexBatchCancelOrderResponse
-
-批量撤单请求处理结果
-
-类型 | 约束  
----|---  
-object | required: ["order_id","text","accepted","label","message"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-order_id | string | Required |  | 订单 ID  
-text | string | Required |  | 用户创建订单时指定的自定义 ID  
-accepted | string | Required |  | 是否受理成功，字符串 true 或 false  
-label | string | Required |  | 受理失败时的错误标识，成功时为空  
-message | string | Required |  | 受理失败时的错误信息，成功时为空  
-      
-    
-    {
-      "order_id": "string",
-      "text": "string",
-      "accepted": "string",
-      "label": "string",
-      "message": "string"
-    }
-    
-    
-
-##  CrossexIsolatedMarginResponse
-
-CrossexIsolatedMarginResponse
-
-类型 | 约束  
----|---  
-object | required: ["symbol","margin"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-symbol | string | Required |  | 合约交易币对  
-margin | string | Required |  | 本次增加或减少的逐仓保证金  
-position_side | string | Optional |  | 仓位方向（NONE/LONG/SHORT），单向持仓不传时默认为NONE  
-      
-    
-    {
-      "symbol": "string",
-      "margin": "string",
-      "position_side": "string"
-    }
-    
-    
-
-##  CrossexConvertOrderRequest
-
-闪兑交易请求体
-
-类型 | 约束  
----|---  
-object | required: ["quote_id"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-quote_id | string | Required |  | 询价ID  
-      
-    
-    {
-      "quote_id": "string"
-    }
-    
-    
-
-##  CrossexBatchCancelOrderRequest
-
-CrossexBatchCancelOrderRequest
-
-批量撤单
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 当前对象内必填 | 约束 | 描述  
----|---|---|---|---  
-order_id | string | 否 |  | 订单 ID，与 text 必传其一  
-text | string | 否 |  | 用户创建订单时指定的自定义 ID，与 order_id 必传其一  
-  
-**anyOf[0]**
-
-类型 | 约束  
----|---  
-any | required: ["order_id"]  
-  
-**anyOf[1]**
-
-类型 | 约束  
----|---  
-any | required: ["text"]  
-      
-    
-    {}
-    
-    
-
-##  CrossexClosePositionRequest
-
-完全平仓请求体
-
-类型 | 约束  
----|---  
-object | required: ["symbol"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-symbol | string | Required |  | 交易币对  
-1\. 支持杠杆交易币对, 如 BINANCE_MARGIN_SOL_USDT  
-2\. 支持合约交易币对, 如 OKX_FUTURE_ETH_USDT  
-position_side | string | Optional |  | 仓位方向  
-1\. 针对杠杆仓位, 必须传递此参数  
-2\. 针对合约仓位, 需要根据你的合约持仓方式选择性传递  
-      
-    
-    {
-      "symbol": "string",
-      "position_side": "string"
-    }
-    
-    
-
-##  CrossexPositionRiskLimit
-
-类型 | 约束  
----|---  
-object | required: ["symbol","tiers"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-symbol | string | Required |  | 仓位交易对  
-tiers | array | Required |  | 该仓位的风险限额档位列表  
-  
-**tiers**
-
-该仓位的风险限额档位列表
-
-类型 | 约束  
----|---  
-array |   
-  
-**tiers / items**
-
-类型 | 约束  
----|---  
-CrossexPositionRiskLimitTier | required: ["min_risk_limit_value","max_risk_limit_value","quick_cal_amount","leverage_max","maintenance_rate","tier"]  
-      
-    
-    {
-      "symbol": "string",
-      "tiers": [
-        {
-          "min_risk_limit_value": "string",
-          "max_risk_limit_value": "string",
-          "quick_cal_amount": "string",
-          "leverage_max": "string",
-          "maintenance_rate": "string",
-          "tier": "string"
-        }
-      ]
-    }
-    
-    
-
-##  CrossexLeverageResponse
-
-CrossexLeverageResponse
-
-类型 | 约束  
----|---  
-object | required: ["symbol","leverage"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-symbol | string | Required |  | 交易对  
-leverage | string | Required |  | 请求修改的杠杆倍数  
-      
-    
-    {
-      "symbol": "string",
-      "leverage": "string"
-    }
-    
-    
-
-##  CrossexTransferRequest
-
-资金划转请求体
-
-类型 | 约束  
----|---  
-object | required: ["amount","from","coin","to"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-coin | string | Required |  | 币种  
-amount | string | Required |  | 转账数量  
-from | string | Required |  | 转出账户: CROSSEX_BINANCE, CROSSEX_OKX, CROSSEX_GATE, CROSSEX_BYBIT, CROSSEX_KRAKEN, CROSSEX_HYPERLIQUID, CROSSEX_DERIBIT, CROSSEX_LIGHTER, CROSSEX_ASTER, CROSSEX, SPOT  
-to | string | Required |  | 转入账户: CROSSEX_BINANCE, CROSSEX_OKX, CROSSEX_GATE, CROSSEX_BYBIT, CROSSEX_KRAKEN, CROSSEX_HYPERLIQUID, CROSSEX_DERIBIT, CROSSEX_LIGHTER, CROSSEX_ASTER, CROSSEX, SPOT  
-text | string | Optional |  | 用户自定义id  
-      
-    
-    {
-      "coin": "string",
-      "amount": "string",
-      "from": "string",
-      "to": "string",
-      "text": "string"
-    }
-    
-    
-
-##  CrossexOrderUpdateRequest
-
-改单请求体
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-qty | string | Optional |  | 修改后的数量。省略或传入 `"0"` 时沿用原数量  
-price | string | Optional |  | 修改后的价格。省略或传入 `"0"` 时沿用原价格  
-      
-    
-    {
-      "qty": "string",
-      "price": "string"
-    }
-    
-    
-
-##  CrossexIsolatedMarginRequest
-
-增加或减少逐仓保证金请求体
-
-类型 | 约束  
----|---  
-object | required: ["symbol","margin"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-symbol | string | Required |  | Hyperliquid合约交易币对  
-margin | string | Required |  | 保证金调整金额。正数为增加，负数为减少，超过两位小数时向零截断。追加金额折合 USDT 后不得超过账户可用保证金的 80%  
-position_side | string | Optional | enum: ["NONE","LONG","SHORT"] | 仓位方向。单向持仓省略该字段时使用 NONE，双向持仓必须指定 LONG 或 SHORT  
-      
-    
-    {
-      "symbol": "string",
-      "margin": "string",
-      "position_side": "NONE"
     }
     
     
@@ -7541,48 +7247,145 @@ string |
     
     
 
-##  CrossexOrderActionResponse
+##  CrossexOrderRequest
 
-CrossexOrderActionResponse
+下单请求体
 
 类型 | 约束  
 ---|---  
-object | required: ["order_id","text"]  
+object | required: ["symbol","side"]  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-order_id | string | Required |  | 订单号  
-text | string | Required |  | 用户自定义订单号  
+text | string | Optional |  | 客户定义的订单ID，仅支持字母（a-z）、数字（0-9）、符号（-，_）  
+symbol | string | Required |  | 唯一标识 Exchange_Business_Base_Counter  
+示例：  
+如果您想在BINANCE交易所上为ADA/USDT交易对下现货订单，您可以使用这样的唯一标识符：`BINANCE_SPOT_ADA_USDT`;  
+如果您想在OKX交易所上为ADA/USDT交易对下U本位永续合约订单，您可以使用这样的唯一标识符：`OKX_FUTURE_ADA_USDT`;  
+如果您想在GATE交易所上为ADA/USDT交易对下现货杠杆订单，您可以使用这样的唯一标识符：`GATE_MARGIN_ADA_USDT`;  
+如果您想在BYBIT交易所上为ADA/USDT交易对下现货订单，您可以使用这样的唯一标识符：`BYBIT_SPOT_ADA_USDT`;  
+如果您想在KRAKEN交易所上为ADA/USD交易对下合约订单，您可以使用这样的唯一标识符：`KRAKEN_FUTURE_ADA_USD`;  
+如果您想在HYPERLIQUID交易所上为ADA/USDC交易对下合约订单，您可以使用这样的唯一标识符：`HYPERLIQUID_FUTURE_ADA_USDC`;  
+如果您想在DERIBIT交易所上为ADA/USDC交易对下合约订单，您可以使用这样的唯一标识符：`DERIBIT_FUTURE_ADA_USDC`;  
+如果您想在LIGHTER交易所上为ADA/USDC交易对下合约订单，您可以使用这样的唯一标识符：`LIGHTER_FUTURE_ADA_USDC`;  
+如果您想交易美股AAPL，可以使用这样的唯一标识符：`US_STOCK_AAPL_USDT`;  
+如果您想交易港股00700，可以使用这样的唯一标识符：`HK_STOCK_00700_USDT`;  
+如果您想交易美股ETF SPY，可以使用这样的唯一标识符：`US_ETF_SPY_USDT`;  
+目前支持现货订单、U本位永续合约订单、现货杠杆订单、股票订单和ETF订单。BYBIT/DERIBIT暂不支持现货杠杆订单，KRAKEN、HYPERLIQUID、LIGHTER、ASTER暂不支持现货与杠杆订单；股票及ETF仅支持跨所账户模式  
+side | string | Required | enum: ["BUY","SELL"] | BUY, SELL  
+type | string | Optional | enum: ["LIMIT","MARKET"]  
+default: "LIMIT" | 订单类型（默认`LIMIT`，支持类型列举：`LIMIT`、`MARKET`）  
+time_in_force | string | Optional | enum: ["GTC","IOC","FOK","POC","RPI"]  
+default: "GTC" | 默认GTC，支持类型枚举，`GTC`，`IOC`，`FOK`，`POC`, `RPI`  
+`GTC`: GoodTillCancelled  
+`IOC`: ImmediateOrCancelled  
+`FOK`: FillOrKill  
+`POC`: PendingOrCancelled or PostOnly  
+`RPI`: RPI  
+股票及ETF仅支持`GTC`  
+Hyperliquid、Lighter 和 Aster 合约不支持 `FOK`  
+qty | string | Optional |  | 订单数量（强制性，除非现货和杠杆市价买入；股票及ETF必须传qty）  
+price | string | Optional |  | 限价订单价格（限价订单必须）。股票及ETF使用上市市场原生计价币种（USD/HKD/KRW/JPY）  
+quote_qty | string | Optional |  | 订单报价数量，现货和杠杆市价买单必传；股票及ETF不支持quote_qty下单  
+reduce_only | string | Optional | enum: ["true","false"] | 只减仓：`true`或者`false`  
+position_side | string | Optional | enum: ["LONG","SHORT","NONE"] | 仓位方向：`NONE`, `LONG`, `SHORT`  
+不传默认单向持仓`NONE`  
       
     
     {
-      "order_id": "string",
-      "text": "string"
+      "text": "string",
+      "symbol": "string",
+      "side": "BUY",
+      "type": "LIMIT",
+      "time_in_force": "GTC",
+      "qty": "string",
+      "price": "string",
+      "quote_qty": "string",
+      "reduce_only": "true",
+      "position_side": "LONG"
     }
     
     
 
-##  CrossexMarginModeRequest
+##  CrossexConvertQuoteRequest
 
-修改合约仓位保证金模式请求体
+闪兑询价请求体
 
 类型 | 约束  
 ---|---  
-object | required: ["symbol","margin_mode"]  
+object | required: ["exchange_type","from_coin","to_coin","from_amount"]  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-symbol | string | Required |  | Hyperliquid合约交易币对  
-margin_mode | string | Required | enum: ["CROSS","ISOLATED"] | 保证金模式（CROSS/ISOLATED）  
+exchange_type | string | Required |  | 交易所类型  
+目前仅支持 BINANCE, OKX, GATE, BYBIT, HYPERLIQUID, KRAKEN, LIGHTER  
+from_coin | string | Required |  | 卖出的资产  
+to_coin | string | Required |  | 买入的资产名称  
+OKX, GATE 只允许兑换成BTC, ETH, USDT  
+BYBIT, BINANCE 只允许兑换成USDT  
+HYPERLIQUID 只允许兑换成USDT, USDC  
+KRAKEN 只允许兑换成USDT  
+LIGHTER 只允许USDT与USDC互兑  
+from_amount | string | Required |  | 卖出的资产数量  
+      
+    
+    {
+      "exchange_type": "string",
+      "from_coin": "string",
+      "to_coin": "string",
+      "from_amount": "string"
+    }
+    
+    
+
+##  CrossexConvertOrderRequest
+
+闪兑交易请求体
+
+类型 | 约束  
+---|---  
+object | required: ["quote_id"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+quote_id | string | Required |  | 询价ID  
+      
+    
+    {
+      "quote_id": "string"
+    }
+    
+    
+
+##  CrossexClosePositionRequest
+
+完全平仓请求体
+
+类型 | 约束  
+---|---  
+object | required: ["symbol"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+symbol | string | Required |  | 交易币对  
+1\. 支持杠杆交易币对, 如 BINANCE_MARGIN_SOL_USDT  
+2\. 支持合约交易币对, 如 OKX_FUTURE_ETH_USDT  
+position_side | string | Optional |  | 仓位方向  
+1\. 针对杠杆仓位, 必须传递此参数  
+2\. 针对合约仓位, 需要根据你的合约持仓方式选择性传递  
       
     
     {
       "symbol": "string",
-      "margin_mode": "CROSS"
+      "position_side": "string"
     }
     
     
@@ -7827,6 +7630,203 @@ text | string | Required |  | 订单号(无法自定义)
     
     {
       "order_id": "string",
+      "text": "string"
+    }
+    
+    
+
+##  CrossexPositionRiskLimit
+
+类型 | 约束  
+---|---  
+object | required: ["symbol","tiers"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+symbol | string | Required |  | 仓位交易对  
+tiers | array | Required |  | 该仓位的风险限额档位列表  
+  
+**tiers**
+
+该仓位的风险限额档位列表
+
+类型 | 约束  
+---|---  
+array |   
+  
+**tiers / items**
+
+类型 | 约束  
+---|---  
+CrossexPositionRiskLimitTier | required: ["min_risk_limit_value","max_risk_limit_value","quick_cal_amount","leverage_max","maintenance_rate","tier"]  
+      
+    
+    {
+      "symbol": "string",
+      "tiers": [
+        {
+          "min_risk_limit_value": "string",
+          "max_risk_limit_value": "string",
+          "quick_cal_amount": "string",
+          "leverage_max": "string",
+          "maintenance_rate": "string",
+          "tier": "string"
+        }
+      ]
+    }
+    
+    
+
+##  CrossexIsolatedMarginRequest
+
+增加或减少逐仓保证金请求体
+
+类型 | 约束  
+---|---  
+object | required: ["symbol","margin"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+symbol | string | Required |  | Hyperliquid合约交易币对  
+margin | string | Required |  | 保证金调整金额。正数为增加，负数为减少，超过两位小数时向零截断。追加金额折合 USDT 后不得超过账户可用保证金的 80%  
+position_side | string | Optional | enum: ["NONE","LONG","SHORT"] | 仓位方向。单向持仓省略该字段时使用 NONE，双向持仓必须指定 LONG 或 SHORT  
+      
+    
+    {
+      "symbol": "string",
+      "margin": "string",
+      "position_side": "NONE"
+    }
+    
+    
+
+##  CrossexLeverageResponse
+
+CrossexLeverageResponse
+
+类型 | 约束  
+---|---  
+object | required: ["symbol","leverage"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+symbol | string | Required |  | 交易对  
+leverage | string | Required |  | 请求修改的杠杆倍数  
+      
+    
+    {
+      "symbol": "string",
+      "leverage": "string"
+    }
+    
+    
+
+##  CrossexBatchCancelOrderRequest
+
+CrossexBatchCancelOrderRequest
+
+批量撤单
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 当前对象内必填 | 约束 | 描述  
+---|---|---|---|---  
+order_id | string | 否 |  | 订单 ID，与 text 必传其一  
+text | string | 否 |  | 用户创建订单时指定的自定义 ID，与 order_id 必传其一  
+  
+**anyOf[0]**
+
+类型 | 约束  
+---|---  
+any | required: ["order_id"]  
+  
+**anyOf[1]**
+
+类型 | 约束  
+---|---  
+any | required: ["text"]  
+      
+    
+    {}
+    
+    
+
+##  CrossexMarginModeResponse
+
+CrossexMarginModeResponse
+
+类型 | 约束  
+---|---  
+object | required: ["symbol","margin_mode"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+symbol | string | Required |  | 合约交易币对  
+margin_mode | string | Required |  | 保证金模式（CROSS/ISOLATED）  
+      
+    
+    {
+      "symbol": "string",
+      "margin_mode": "string"
+    }
+    
+    
+
+##  CrossexAccountUpdateRequest
+
+更改账户请求体
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+position_mode | string | Optional |  | 合约仓位模式（SINGLE/DUAL）  
+account_mode | string | Optional |  | 账户模式（CROSS_EXCHANGE/ISOLATED_EXCHANGE，默认：CROSS_EXCHANGE）  
+exchange_type | string | Optional |  | 交易所（BINANCE/OKX/GATE/BYBIT/KRAKEN/HYPERLIQUID/DERIBIT/LIGHTER/ASTER/CROSSEX，当账户模式为ISOLATED_EXCHANGE时，修改合约仓位模式必须指定交易所）  
+      
+    
+    {
+      "position_mode": "string",
+      "account_mode": "string",
+      "exchange_type": "string"
+    }
+    
+    
+
+##  CrossexTransferResponse
+
+CrossexTransferResponse
+
+类型 | 约束  
+---|---  
+object | required: ["tx_id","text"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+tx_id | string | Required |  | 操作单号  
+text | string | Required |  | 用户自定义订单号  
+      
+    
+    {
+      "tx_id": "string",
       "text": "string"
     }
     

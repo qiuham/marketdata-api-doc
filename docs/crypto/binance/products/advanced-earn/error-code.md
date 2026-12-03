@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/advanced-earn/error-code
 api_type: Guide
-updated_at: 2026-12-02 18:46:54.186607
+updated_at: 2026-12-03 18:43:56.732663
 ---
 
 # Error Codes

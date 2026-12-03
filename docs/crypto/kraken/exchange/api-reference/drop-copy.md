@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/api-reference/drop-copy'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Drop Copy
@@ -19,7 +19,7 @@ updated_at: 2026-12-02
 
 The **Kraken US Perps drop copy** is a FIX 4.4 session that delivers a copy of every Execution Report on your account: acknowledgements, fills, amendments, cancellations, expiries, restatements and engine rejects. Business messages flow one way, from Kraken to the client.
 
-On the drop copy, the Execution Report carries the fields of the one sent on the [Unified FIX v2](https://docs.kraken.com/exchange/api-reference/unified-fix-v2.md) order-entry session, in the same order and with the same values, apart from the differences listed on the [Execution Report](https://docs.kraken.com/exchange/api-reference/drop-copy/er.md) page. `ExecID (17)` is the one order entry sends on the same report, so a client reading both feeds can match the two reports. Order status answers (`ExecType (150)=I`) are not sent.
+On the drop copy, the Execution Report carries the fields of the one sent on the [Unified FIX - FCMs](https://docs.kraken.com/exchange/api-reference/unified-fix-v2.md) order-entry session, in the same order and with the same values, apart from the differences listed on the [Execution Report](https://docs.kraken.com/exchange/api-reference/drop-copy/er.md) page. `ExecID (17)` is the one order entry sends on the same report, so a client reading both feeds can match the two reports. Order status answers (`ExecType (150)=I`) are not sent.
 
 For an overview of the US Perps APIs and how to connect, see the [US Perps guides](https://docs.kraken.com/exchange/guides/us-perps/overview.md).
 
@@ -68,7 +68,7 @@ On reconnect, the session resumes from the last report Kraken sent, not from the
 >
 > How order entry, market data and drop copy fit together.
 
-> [card] [Unified FIX v2](https://docs.kraken.com/exchange/api-reference/unified-fix-v2.md)
+> [card] [Unified FIX - FCMs](https://docs.kraken.com/exchange/api-reference/unified-fix-v2.md)
 >
 > FIX 4.4 order entry for US Perps.
 

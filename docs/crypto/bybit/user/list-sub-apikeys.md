@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/user/list-sub-apikeys
 api_type: REST
-updated_at: 2026-12-02 19:04:03.196124
+updated_at: 2026-12-03 19:01:02.632317
 ---
 
 # Get Sub Account All API Keys
@@ -48,13 +48,14 @@ result| array| Object
 >> Options| array| Permission of USDC Contract. It supports trade option and USDC perpetual. `OptionsTrade`  
 >> Derivatives| array| `DerivativesTrade`  
 >> Exchange| array| Permission of convert `ExchangeHistory`  
+>> FiatBitPay| array| Bybit Pay Orders permission on the subaccount API key. Returns `["FaitPayOrder"]` when granted. The field is `[]` or omitted when the permission has never been granted or has been revoked.  
 >> Earn| array| Permission of earn product `Earn`  
 >> Affiliate| array| Not applicable to sub account, always `[]`  
 >> BlockTrade| array| Not applicable to subaccount, always `[]`  
 >> NFT| array| **Deprecated** , always `[]`  
 >> CopyTrading| array| **Deprecated** , always `[]`  
 > secret| string| Always `"******"`  
-> readOnly| boolean| `true`, `false`  
+> readOnly| boolean| `true` means read-only. `false` means read and write.  
 > deadlineDay| integer| The remaining valid days of api key. Only for those api key with no IP bound or the password has been changed  
 > flag| string| Api key type  
 nextPageCursor| string| Refer to the `cursor` request parameter  
@@ -157,12 +158,15 @@ nextPageCursor| string| Refer to the `cursor` request parameter
                         "Exchange": [  
                             "ExchangeHistory"  
                         ],  
+                        "FiatBitPay": [  
+                            "FaitPayOrder"  
+                        ],  
                         "NFT": [],  
                         "Affiliate": [],  
                         "Earn": []  
                     },  
                     "secret": "******",  
-                    "readOnly": false,  
+                    "readOnly": true,  
                     "deadlineDay": 21,  
                     "flag": "hmac"  
                 }  
@@ -218,13 +222,14 @@ result| array| Object
 >> Options| array| USDC合約的權限. 該權限支持USDC合約下的期權和永續交易 `OptionsTrade`  
 >> Derivatives| array| 統一交易帳戶默認賦予的權限  
 >> Exchange| array| 兌換的權限 `ExchangeHistory`  
+>> FiatBitPay| array| 子帳戶 API Key 的 Bybit Pay 訂單權限。已授予時返回 `["FaitPayOrder"]`。從未授予或已撤銷時，此欄位為 `[]` 或省略。  
 >> Earn| array| 理財產品的權限 `Earn`  
 >> Affiliate| array| 子帳戶暫不支持, 總是 `[]`  
 >> BlockTrade| array| 子帳戶暫不支持，總是[]  
 >> NFT| array| **廢棄** , 總是[]  
 >> CopyTrading| array| **廢棄** , 總是[]  
 > secret| string| 總是`"******"`  
-> readOnly| boolean| `true`：可讀可寫. `false`：只讀  
+> readOnly| boolean| `true` 表示只讀，`false` 表示可讀可寫。  
 > deadlineDay| integer| API key失效的倒數日. 針對那些未綁定IP的api key或者修改過密碼的帳戶  
 > flag| string| API Key的類型  
 nextPageCursor| string| 游標，用於翻頁  
@@ -318,11 +323,14 @@ nextPageCursor| string| 游標，用於翻頁
                         "Exchange": [  
                             "ExchangeHistory"  
                         ],  
+                        "FiatBitPay": [  
+                            "FaitPayOrder"  
+                        ],  
                         "NFT": [],  
                         "Affiliate": []  
                     },  
                     "secret": "******",  
-                    "readOnly": false,  
+                    "readOnly": true,  
                     "deadlineDay": 21,  
                     "flag": "hmac"  
                 }  

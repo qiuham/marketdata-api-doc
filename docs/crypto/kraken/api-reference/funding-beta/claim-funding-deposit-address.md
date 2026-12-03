@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/funding-beta/claim-funding-deposit-address'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Claim Funding Deposit Address

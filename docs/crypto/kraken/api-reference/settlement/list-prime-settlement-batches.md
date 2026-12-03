@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/settlement/list-prime-settlement-batches'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # List Prime Settlement Batches
@@ -30,16 +30,14 @@ info:
   title: Prime REST API
   version: 1.0.0
   description: >
-    Kraken Prime REST API — institutional-grade settlement and API-user
-    management. Companion REST surface to the Prime FIX and Prime WebSocket
-    APIs.
+    Kraken Prime REST API — institutional-grade settlement. Companion REST
+    surface to the Prime FIX and Prime WebSocket APIs.
 
 
     **Authentication.** These endpoints use the standard Kraken REST
     authentication (`API-Key` and `API-Sign` headers, with a `nonce` in the
     request body). Use a standard Kraken API key with the permissions listed on
-    each endpoint. Keys created for Prime API users with `CreatePrimeApiUserKey`
-    are for the Prime WebSocket API only.
+    each endpoint.
 servers:
   - url: https://api.kraken.com
     description: Production Server
@@ -48,8 +46,6 @@ security:
     API-Sign: []
 tags:
   - name: Settlement
-  - name: API Users
-  - name: API User Keys
 paths:
   /0/private/ListPrimeSettlementBatches:
     post:
@@ -92,7 +88,9 @@ components:
           $ref: '#/components/schemas/Nonce'
         statuses:
           type: array
-          description: Filter batches by status. If omitted, all statuses are returned.
+          description: >-
+            Filter batches by status. If omitted, all statuses are returned.
+            Unknown values are ignored.
           items:
             type: string
             enum:
@@ -120,14 +118,17 @@ components:
         limit:
           type: integer
           format: int64
-          description: Maximum number of batches to return. Defaults to 50, maximum 200.
+          description: >-
+            Maximum number of batches to return. Defaults to 50. Values above
+            200 are treated as 200.
           default: 50
           maximum: 200
           example: 20
         offset:
           type: integer
           format: int64
-          description: Number of batches to skip, for pagination.
+          description: Number of batches to skip, for pagination. Defaults to 0.
+          default: 0
           example: 0
       additionalProperties: false
       required:
@@ -154,7 +155,9 @@ components:
                 limit:
                   type: integer
                   format: int64
-                  description: Maximum number of items requested for the current page.
+                  description: >-
+                    Page size used for the current page, after the default and
+                    maximum are applied.
                 offset:
                   type: integer
                   format: int64
@@ -210,7 +213,9 @@ components:
               example: unsettled
             confirmed:
               type: boolean
-              description: Whether the batch has been confirmed by Prime's system.
+              description: >-
+                Whether Kraken has confirmed the batch. You can settle legs only
+                after the batch is confirmed.
               example: false
             created_at:
               type: integer
@@ -221,7 +226,9 @@ components:
               type: integer
               format: int64
               nullable: true
-              description: Unix timestamp in milliseconds when the batch was last updated.
+              description: >-
+                Unix timestamp in milliseconds when the batch was last updated.
+                Omitted if the batch has never been updated.
               example: 1700000100000
             trade_count:
               type: integer
@@ -236,7 +243,7 @@ components:
                 Unix timestamp in milliseconds by which the batch must be
                 settled. Late settlement fees may apply to amounts still
                 unsettled after this time, as set out in your agreement. Set
-                when the batch is confirmed and does not change. `null` until
+                when the batch is confirmed and does not change. Omitted until
                 the batch is confirmed, or when no settlement deadline applies
                 to the batch.
               example: 1700086400000
@@ -263,9 +270,10 @@ components:
             $ref: '#/components/schemas/BatchLeg'
         trade_ids:
           type: array
-          description: >-
+          description: >
             Trade IDs included in the batch. Returned by Get Prime Settlement
-            Batch and Create Prime Settlement Batch.
+            Batch and Create Prime Settlement Batch, and omitted by List Prime
+            Settlement Batches.
           items:
             type: string
           example:
@@ -288,6 +296,11 @@ components:
         position.
       type: object
       properties:
+        id:
+          type: integer
+          format: int64
+          description: Identifier of the leg within Kraken.
+          example: 4217
         status:
           type: string
           description: >
@@ -318,8 +331,10 @@ components:
         remaining_amount:
           type: string
           description: >
-            Amount of the leg still to be settled, after any settlements already
-            applied. `"0"` when the leg is fully settled.
+            Unsigned amount of the leg still to be settled, after any
+            settlements already applied. Equals the absolute value of `amount`
+            until a settlement is applied, and is `"0"` when the leg is fully
+            settled.
           example: '1.5'
         direction:
           type: string
@@ -334,10 +349,11 @@ components:
         can_settle:
           type: boolean
           description: >
-            Whether this leg is eligible for settlement right now. Returns
-            `false` if a spot transfer is already in progress or the leg is
-            already settled. For `incoming` legs (client receives), settlement
-            is handled by Kraken and this is always `false`. This flag does not
+            Whether this leg is eligible for settlement right now. Only
+            `unsettled` legs can be settled: returns `false` if a spot transfer
+            is already in progress, or the leg is `partially_settled` or
+            `settled`. For `incoming` legs (client receives), settlement is
+            handled by Kraken and this is always `false`. This flag does not
             reflect batch confirmation: it can be `true` on a batch that is not
             yet confirmed, and settling that leg returns
             `EOTC:Conflict:settlement batch is not confirmed` until the batch is
@@ -348,13 +364,59 @@ components:
           format: int64
           nullable: true
           description: >-
-            Unix timestamp in milliseconds when the leg was settled. Null if not
-            yet settled.
+            Unix timestamp in milliseconds when the leg was settled. Omitted
+            until the leg is `settled`.
         latest_spot_transfer:
           nullable: true
-          description: The most recent spot transfer associated with this leg, if any.
+          description: >-
+            The most recent spot transfer started for this leg with Settle Prime
+            Settlement Batch Asset. Omitted if there is none.
           type: object
-          additionalProperties: true
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: Identifier of the spot transfer within Kraken.
+              example: 918
+            status:
+              type: string
+              description: Status of the spot transfer.
+              enum:
+                - pending
+                - completed
+                - failed
+              example: completed
+            amount:
+              type: string
+              description: Amount transferred.
+              example: '1.5'
+            asset:
+              type: string
+              description: Asset transferred.
+              example: BTC
+            external_transfer_id:
+              type: string
+              nullable: true
+              description: >-
+                External transfer identifier. Omitted while the transfer is
+                `pending`.
+              example: TOH3AS2-LPCWR8-JDQGEU
+            error_message:
+              type: string
+              nullable: true
+              description: >-
+                Error text when the transfer failed. Omitted unless `status` is
+                `failed`.
+            created_at:
+              type: integer
+              format: int64
+              description: Unix timestamp in milliseconds when the transfer was created.
+              example: 1700000200000
+          required:
+            - status
+            - amount
+            - asset
+            - created_at
       required:
         - status
         - asset

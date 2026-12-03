@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-copy-trading-get-account-configuration
 anchor_id: order-book-trading-copy-trading-get-account-configuration
 api_type: API
-updated_at: 2026-12-02 19:11:01.068376
+updated_at: 2026-12-03 19:08:24.806096
 ---
 
 # GET / Account configuration

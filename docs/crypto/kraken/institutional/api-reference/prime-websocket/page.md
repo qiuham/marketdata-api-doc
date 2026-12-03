@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-websocket/page'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Continue Paged Stream
@@ -19,9 +19,9 @@ updated_at: 2026-12-02
 
 > [!NOTE]
 >
-> Public channel. Connect to: `wss://wss.prime.kraken.com/ws/v1`
+> Authenticated channel. Connect to: `wss://wss.prime.kraken.com/ws/v1`
 
-If you request a stream that is paged, the data on the stream will be delivered with a `next` field populated. When this field is present, request the next set of data with the structure below. The response continues as with the original stream.
+Large snapshots, such as a [Trade](https://docs.kraken.com/institutional/api-reference/prime-websocket/trade.md) subscription with an early `StartDate`, are delivered in pages. A message with a `next` field means more data is available. To get the next page, send the request below with `after` set to that `next` value. When a message has no `next` field, you have reached the last page.
 
 ## Request
 
@@ -70,7 +70,7 @@ The response structure remains the same as the original subscription, with addit
 
 > [tab] Response Schema
 >
-> Same structure as the original subscription response, with continuing data and potentially another `next` field if more pages are available.
+> Same structure as the original subscription response, with `page` set to `true` and `initial` set to `false`. The message has another `next` field if more pages are available.
 
 > [tab] Example
 >
@@ -78,7 +78,27 @@ The response structure remains the same as the original subscription, with addit
 > {
 >   "reqid": 3,
 >   "type": "Trade",
->   "data": [],
->   "page": true
+>   "ts": "2026-11-30T14:33:29.805951Z",
+>   "initial": false,
+>   "seqNum": 1,
+>   "page": true,
+>   "next": "QzT1H-NTCU6xpJ875fgb6kGLSNz6MnWP",
+>   "data": [
+>     {
+>       "Timestamp": "2026-11-30T14:33:29.801207Z",
+>       "Symbol": "BTC-USD",
+>       "OrderID": "1b6b882b-e2fc-4774-ad2d-9db4df536f29",
+>       "TradeID": "a0ec46f2-6d0e-451a-a4f1-2a0be7d32d26",
+>       "Side": "Buy",
+>       "TransactTime": "2026-11-30T14:33:29.796531Z",
+>       "ExecType": "Trade",
+>       "Currency": "BTC",
+>       "Price": "59352.6",
+>       "Quantity": "0.01000000",
+>       "Amount": "593.53",
+>       "TradeStatus": "Confirmed",
+>       "AmountCurrency": "USD"
+>     }
+>   ]
 > }
 > ```

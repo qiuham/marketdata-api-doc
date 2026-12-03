@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-fix/logon'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Logon
@@ -25,21 +25,29 @@ The Logon message is used to authenticate and establish a FIX session. It includ
 >
 > MsgType `A`
 >
+> **98 - EncryptMethod** `integer` *required*
+>
+> Must be `0` (none).
+>
 > **108 - HeartBtInt** `integer` *required*
 >
-> Note same value used by both sides.
+> Heartbeat interval in seconds. Both sides use the same value.
 >
 > **141 - ResetSeqNumFlag** `boolean`
 >
 > Indicates both sides of a FIX session should reset sequence numbers.
 >
+> **95 - RawDataLength** `integer` *required*
+>
+> Length of RawData(96), the signature.
+>
 > **96 - RawData** `string` *required*
 >
-> Contains signature (see below for creating a signature).
+> Contains the signature. See [Creating a Signature](#creating-a-signature).
 >
 > **554 - Password** `string` *required*
 >
-> Contains the API Key for the Customer user.
+> Contains the API Key for the Prime API user.
 >
 > **trailer** *required*
 
@@ -48,28 +56,28 @@ The Logon message is used to authenticate and establish a FIX session. It includ
 > **Logon Request:**
 >
 > ```text theme={null}
-> 8=FIX.4.4|9=143|35=A|34=1|49=CUSTOMER|52=20220915-18:29:58.756|56={{ Customer }}|95=44|96=ZduZiNxyxS7_4UPDesOryd9KVEecg9LAqqTRR79Pp20=|98=0|108=60|141=Y|554=PMsU9ypImeJ0ad9X39ngzPYRA|10=248|
+> 8=FIX.4.4|9=143|35=A|34=1|49=CLIENT_COMPID|52=20220915-18:29:58.756|56=KRAKEN_COMPID|95=44|96=ZduZiNxyxS7_4UPDesOryd9KVEecg9LAqqTRR79Pp20=|98=0|108=60|141=Y|554=PMsU9ypImeJ0ad9X39ngzPYRA|10=248|
 > ```
 >
 > **Logon Response:**
 >
 > ```text theme={null}
-> 8=FIX.4.4|9=78|35=A|34=1|49={{ Customer }}|52=20220915-18:29:58.765|56=CUSTOMER|98=0|108=60|141=Y|10=255|
+> 8=FIX.4.4|9=78|35=A|34=1|49=KRAKEN_COMPID|52=20220915-18:29:58.765|56=CLIENT_COMPID|98=0|108=60|141=Y|10=255|
 > ```
 
 ## Creating a Signature
 
 The signature is created by concatenating:
 
-* SendingTime (52) as a string
+* SendingTime (52), exactly as sent in the Logon message
 * ASCII 01 value
-* SeqNum (34) as a string
+* MsgSeqNum (34) as a string
 * ASCII 01 value
 * SenderCompID (49)
 * ASCII 01 value
 * TargetCompID (56)
 
-This string is then signed using the HMAC SHA-256 Algorithm and the API Secret for the API Key.
+This string is then signed using the HMAC SHA-256 algorithm and the API Secret for the API Key. Encode the result as URL-safe base64 (RFC 4648 section 5, with `=` padding) and send it in RawData(96), with its length in RawDataLength(95). Send the API Key in Password(554).
 
 ### Sample Java Code
 
@@ -78,7 +86,7 @@ This string is then signed using the HMAC SHA-256 Algorithm and the API Secret f
  * Takes a Message, an apiKey and apiSecret and uses the HMAC-SHA256 algorithm to
  * sign a FIX message by appending the sending-time sequenceNumber, SenderCompID 
  * and TargetCompID with \u0001 separator and signing using the secret, putting it 
- * into the RawBytes in Base64 encoding.
+ * into RawData in URL-safe Base64 encoding.
  */
 private static void signLogon(final Message message,
                               final SessionID sessionId,

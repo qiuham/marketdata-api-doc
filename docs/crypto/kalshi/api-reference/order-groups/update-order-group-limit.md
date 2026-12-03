@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/order-groups/update-order-group-limit'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Update Order Group Limit

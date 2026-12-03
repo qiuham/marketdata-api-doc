@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-websocket/ping'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Ping
@@ -19,7 +19,7 @@ updated_at: 2026-12-02
 
 > [!NOTE]
 >
-> Public channel. Connect to: `wss://wss.prime.kraken.com/ws/v1`
+> Authenticated channel. Connect to: `wss://wss.prime.kraken.com/ws/v1`
 
 Pings may be optionally initiated by the client. They are not required to keep the session alive. On a valid request, the server responds with a `Pong` message. If `data` is omitted or empty, the server responds with an `error` message instead.
 
@@ -161,4 +161,5 @@ Pings may be optionally initiated by the client. They are not required to keep t
 * `data` is required and must contain at least one object. Requests that omit `data`, or send `"data": []`, are rejected with `"missing Ping data"`.
 * Any objects included in `data` are echoed back unchanged in the `Pong` response.
 * `seqNum` may be omitted from successful `Pong` responses.
+* `type` is case-sensitive. A request with `"type": "ping"` is rejected with `Unauthorized command: ping`.
 * Error responses use `seq` (not `seqNum`) and include an `error` object with `code` and `msg` fields.

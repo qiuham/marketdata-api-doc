@@ -10,16 +10,16 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-websocket/security'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Security
 
-> Public channel for streaming the list of available securities and real-time updates to their properties.
+> Authenticated channel for streaming the list of available securities and real-time updates to their properties.
 
 > [!NOTE]
 >
-> Public channel. Connect to: `wss://wss.prime.kraken.com/ws/v1`
+> Authenticated channel. Connect to: `wss://wss.prime.kraken.com/ws/v1`
 
 Request for stream of available securities for trading. On initial request, a snapshot of all available securities is provided. All subsequent messages are deltas to the securities snapshot.
 
@@ -121,11 +121,11 @@ Kraken maintains a security master which contains up-to-date information about t
 >
 > **MinSizeIncrement** `string` *required*
 >
-> Minimum Size Increment for Security. This increment is used to validate orders and RFQS expressed in base currency of the security.
+> Minimum Size Increment for Security. This increment is used to validate orders and RFQs expressed in base currency of the security.
 >
 > **MinAmtIncrement** `string`
 >
-> Minimum Amount Increment for Security. This increment is used to validate orders and RFQS expressed in quote currency of the security.
+> Minimum Amount Increment for Security. This increment is used to validate orders and RFQs expressed in quote currency of the security.
 >
 > **MinimumSize** `string` *required*
 >
@@ -187,9 +187,15 @@ Kraken maintains a security master which contains up-to-date information about t
 >
 > Expiration of Security.
 >
-> **SizeBuckets** `array` *required*
+> **SizeBuckets** `object[]` *required*
 >
 > Default array of Size Buckets for Market Data Snapshot Streams.
+>
+> **properties**
+>
+> **Size** `string` *required*
+>
+> Size of the bucket, as a decimal.
 >
 > **DisplaySymbol** `string` *required*
 >
@@ -236,7 +242,10 @@ Kraken maintains a security master which contains up-to-date information about t
 >       "NotionalMultiplier": "1",
 >       "SizeBuckets": [
 >         {
->           "Size": "0"
+>           "Size": "0.5"
+>         },
+>         {
+>           "Size": "2.5"
 >         }
 >       ],
 >       "DisplaySymbol": "ETH-USD",

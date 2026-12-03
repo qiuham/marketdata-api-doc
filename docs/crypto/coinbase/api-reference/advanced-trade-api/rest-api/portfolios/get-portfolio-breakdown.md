@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/portfolios/get-portfolio-breakdown
 api_type: Account
-updated_at: 2026-12-02 19:07:46.646117
+updated_at: 2026-12-03 19:04:35.460953
 ---
 
 # Get Portfolio Breakdown

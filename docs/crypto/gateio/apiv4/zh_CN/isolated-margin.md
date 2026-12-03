@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN/isolated-margin
 api_type: REST
-updated_at: 2026-12-02 19:09:27.557967
+updated_at: 2026-12-03 19:06:21.893289
 ---
 
 # Isolated-Margin
@@ -1986,78 +1986,6 @@ WARNING
 
 #  模型
 
-##  MarginTransferable
-
-MarginTransferable
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-currency | string | Optional |  | 币种信息  
-currency_pair | string | Optional |  | 交易对  
-amount | string | Optional |  | 最大可转出的额度  
-      
-    
-    {
-      "currency": "string",
-      "currency_pair": "string",
-      "amount": "string"
-    }
-    
-    
-
-##  MaxUniBorrowable
-
-MaxUniBorrowable
-
-类型 | 约束  
----|---  
-object | required: ["currency","borrowable"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-currency | string | Required | readOnly: true | 币种  
-currency_pair | string | Optional | readOnly: true | 交易对  
-borrowable | string | Required | readOnly: true | 最大可借  
-      
-    
-    {
-      "currency": "string",
-      "currency_pair": "string",
-      "borrowable": "string"
-    }
-    
-    
-
-##  EstimateRate
-
-预估当前小时的借贷利率，按币种进行返回
-
-类型 | 约束  
----|---  
-object |   
-  
-**additionalProperties**
-
-类型 | 约束  
----|---  
-string |   
-      
-    
-    {
-      "property1": "string",
-      "property2": "string"
-    }
-    
-    
-
 ##  MarginAccountBook
 
 类型 | 约束  
@@ -2087,6 +2015,219 @@ type | string | Optional |  | 账户变更类型 , 详见[资产流水类型](/d
       "change": "string",
       "balance": "string",
       "type": "string"
+    }
+    
+    
+
+##  UniLoan
+
+借贷
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+currency | string | Optional | readOnly: true | 币种  
+currency_pair | string | Optional | readOnly: true | 交易对  
+amount | string | Optional | readOnly: true | 待归还数量  
+type | string | Optional | readOnly: true | 借贷类型，平台借币 - platform，杠杆借币 - margin  
+create_time | integer(int64) | Optional | readOnly: true | 创建时间戳  
+update_time | integer(int64) | Optional | readOnly: true | 最近更新时间戳  
+      
+    
+    {
+      "currency": "string",
+      "currency_pair": "string",
+      "amount": "string",
+      "type": "string",
+      "create_time": 0,
+      "update_time": 0
+    }
+    
+    
+
+##  CreateUniLoan
+
+借入或还款
+
+类型 | 约束  
+---|---  
+object | required: ["currency_pair","currency","amount","type"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+currency | string | Required |  | 币种  
+type | string | Required | enum: ["borrow","repay"] | 借贷类型，margin表示为杠杆借币  
+amount | string | Required |  | 借入或还款数量  
+repaid_all | boolean | Optional |  | 全部还款，仅还款操作使用 ， 为`true`时覆盖`amount` ， 直接全部还款  
+currency_pair | string | Required |  | 交易对  
+      
+    
+    {
+      "currency": "string",
+      "type": "borrow",
+      "amount": "string",
+      "repaid_all": true,
+      "currency_pair": "string"
+    }
+    
+    
+
+##  MarginTransferable
+
+MarginTransferable
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+currency | string | Optional |  | 币种信息  
+currency_pair | string | Optional |  | 交易对  
+amount | string | Optional |  | 最大可转出的额度  
+      
+    
+    {
+      "currency": "string",
+      "currency_pair": "string",
+      "amount": "string"
+    }
+    
+    
+
+##  EstimateRate
+
+预估当前小时的借贷利率，按币种进行返回
+
+类型 | 约束  
+---|---  
+object |   
+  
+**additionalProperties**
+
+类型 | 约束  
+---|---  
+string |   
+      
+    
+    {
+      "property1": "string",
+      "property2": "string"
+    }
+    
+    
+
+##  MarginMarketLeverage
+
+市场杠杆设置
+
+类型 | 约束  
+---|---  
+object | required: ["market","leverage"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+currency_pair | string | Optional |  | 市场  
+leverage | string | Required |  | 杠杆倍数  
+      
+    
+    {
+      "currency_pair": "string",
+      "leverage": "string"
+    }
+    
+    
+
+##  UniLoanInterestRecord
+
+扣息记录
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+currency | string | Optional | readOnly: true | 币种名称  
+currency_pair | string | Optional | readOnly: true | 交易对  
+actual_rate | string | Optional | readOnly: true | 实际利率  
+interest | string | Optional | readOnly: true | 利息  
+status | integer | Optional | readOnly: true | 状态 0 - 失败 , 1 - 成功  
+type | string | Optional | readOnly: true | 借贷类型，margin表示为杠杆借币  
+create_time | integer(int64) | Optional | readOnly: true | 创建时间戳  
+      
+    
+    {
+      "currency": "string",
+      "currency_pair": "string",
+      "actual_rate": "string",
+      "interest": "string",
+      "status": 0,
+      "type": "string",
+      "create_time": 0
+    }
+    
+    
+
+##  MarginLeverageTier
+
+市场梯度信息
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+upper_limit | string | Optional |  | 最大借币限额。由用户设置的杠杆倍数决定，杠杆倍数越低，借币限额越大  
+mmr | string | Optional |  | 维持保证金率。在梯度保证金要求规则(https://www.gate.com/zh/help/trade/margin-trading/42357)下，维持保证金率为一个综合值  
+leverage | string | Optional |  | 当下可开的最大杠杆倍数。由用户当前的负债规模决定，负债规模越大，可开的最大杠杆倍数越低  
+      
+    
+    {
+      "upper_limit": "string",
+      "mmr": "string",
+      "leverage": "string"
+    }
+    
+    
+
+##  MaxUniBorrowable
+
+MaxUniBorrowable
+
+类型 | 约束  
+---|---  
+object | required: ["currency","borrowable"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+currency | string | Required | readOnly: true | 币种  
+currency_pair | string | Optional | readOnly: true | 交易对  
+borrowable | string | Required | readOnly: true | 最大可借  
+      
+    
+    {
+      "currency": "string",
+      "currency_pair": "string",
+      "borrowable": "string"
     }
     
     
@@ -2125,6 +2266,35 @@ delisted_time | number(int64) | Optional |  | 下架时间
     
     
 
+##  UniLoanRecord
+
+借贷记录
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+type | string | Optional | readOnly: true | 类型 , borrow - 借入 , repay - 还款  
+currency_pair | string | Optional | readOnly: true | 交易对  
+currency | string | Optional | readOnly: true | 币种  
+amount | string | Optional | readOnly: true | 借入或还款数量  
+create_time | integer(int64) | Optional | readOnly: true | 创建时间戳  
+      
+    
+    {
+      "type": "string",
+      "currency_pair": "string",
+      "currency": "string",
+      "amount": "string",
+      "create_time": 0
+    }
+    
+    
+
 ##  FundingAccount
 
 类型 | 约束  
@@ -2148,31 +2318,6 @@ total_lent | string | Optional |  | 用于借出的资金总额, total_lent = le
       "locked": "string",
       "lent": "string",
       "total_lent": "string"
-    }
-    
-    
-
-##  MarginLeverageTier
-
-市场梯度信息
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-upper_limit | string | Optional |  | 最大借币限额。由用户设置的杠杆倍数决定，杠杆倍数越低，借币限额越大  
-mmr | string | Optional |  | 维持保证金率。在梯度保证金要求规则(https://www.gate.com/zh/help/trade/margin-trading/42357)下，维持保证金率为一个综合值  
-leverage | string | Optional |  | 当下可开的最大杠杆倍数。由用户当前的负债规模决定，负债规模越大，可开的最大杠杆倍数越低  
-      
-    
-    {
-      "upper_limit": "string",
-      "mmr": "string",
-      "leverage": "string"
     }
     
     
@@ -2238,149 +2383,4 @@ interest | string | Optional |  | 未还利息
         "borrowed": "string",
         "interest": "string"
       }
-    }
-    
-    
-
-##  CreateUniLoan
-
-借入或还款
-
-类型 | 约束  
----|---  
-object | required: ["currency_pair","currency","amount","type"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-currency | string | Required |  | 币种  
-type | string | Required | enum: ["borrow","repay"] | 借贷类型，margin表示为杠杆借币  
-amount | string | Required |  | 借入或还款数量  
-repaid_all | boolean | Optional |  | 全部还款，仅还款操作使用 ， 为`true`时覆盖`amount` ， 直接全部还款  
-currency_pair | string | Required |  | 交易对  
-      
-    
-    {
-      "currency": "string",
-      "type": "borrow",
-      "amount": "string",
-      "repaid_all": true,
-      "currency_pair": "string"
-    }
-    
-    
-
-##  MarginMarketLeverage
-
-市场杠杆设置
-
-类型 | 约束  
----|---  
-object | required: ["market","leverage"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-currency_pair | string | Optional |  | 市场  
-leverage | string | Required |  | 杠杆倍数  
-      
-    
-    {
-      "currency_pair": "string",
-      "leverage": "string"
-    }
-    
-    
-
-##  UniLoanRecord
-
-借贷记录
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-type | string | Optional | readOnly: true | 类型 , borrow - 借入 , repay - 还款  
-currency_pair | string | Optional | readOnly: true | 交易对  
-currency | string | Optional | readOnly: true | 币种  
-amount | string | Optional | readOnly: true | 借入或还款数量  
-create_time | integer(int64) | Optional | readOnly: true | 创建时间戳  
-      
-    
-    {
-      "type": "string",
-      "currency_pair": "string",
-      "currency": "string",
-      "amount": "string",
-      "create_time": 0
-    }
-    
-    
-
-##  UniLoanInterestRecord
-
-扣息记录
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-currency | string | Optional | readOnly: true | 币种名称  
-currency_pair | string | Optional | readOnly: true | 交易对  
-actual_rate | string | Optional | readOnly: true | 实际利率  
-interest | string | Optional | readOnly: true | 利息  
-status | integer | Optional | readOnly: true | 状态 0 - 失败 , 1 - 成功  
-type | string | Optional | readOnly: true | 借贷类型，margin表示为杠杆借币  
-create_time | integer(int64) | Optional | readOnly: true | 创建时间戳  
-      
-    
-    {
-      "currency": "string",
-      "currency_pair": "string",
-      "actual_rate": "string",
-      "interest": "string",
-      "status": 0,
-      "type": "string",
-      "create_time": 0
-    }
-    
-    
-
-##  UniLoan
-
-借贷
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-currency | string | Optional | readOnly: true | 币种  
-currency_pair | string | Optional | readOnly: true | 交易对  
-amount | string | Optional | readOnly: true | 待归还数量  
-type | string | Optional | readOnly: true | 借贷类型，平台借币 - platform，杠杆借币 - margin  
-create_time | integer(int64) | Optional | readOnly: true | 创建时间戳  
-update_time | integer(int64) | Optional | readOnly: true | 最近更新时间戳  
-      
-    
-    {
-      "currency": "string",
-      "currency_pair": "string",
-      "amount": "string",
-      "type": "string",
-      "create_time": 0,
-      "update_time": 0
     }

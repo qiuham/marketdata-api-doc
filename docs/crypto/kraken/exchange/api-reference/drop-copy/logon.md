@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/api-reference/drop-copy/logon'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Logon
@@ -21,7 +21,7 @@ FIX
 session: drop copy
 35=A
 
-Opens the session and agrees its parameters: the heartbeat interval, whether both sides reset sequence numbers, and the credentials. Credentials are required: the logon is authenticated the same way as the Unified FIX v2 trading session, with the API key, the HMAC-SHA512 password signature and a nonce within five seconds of Kraken server time. Without them the logon fails. Must be the first message after the transport connection is established. Alongside the standard FIX 4.4 Logon fields it carries a NoMsgTypes group and venue-defined tags in the 5025 and 9000 ranges: Nonce, user and publication preferences, and ApplicationName / Version / Vendor identification.
+Opens the session and agrees its parameters: the heartbeat interval, whether both sides reset sequence numbers, and the credentials. Credentials are required: the logon is authenticated the same way as the Unified FIX - FCMs trading session, with the API key, the HMAC-SHA512 password signature and a nonce within five seconds of Kraken server time. Without them the logon fails. Must be the first message after the transport connection is established. Alongside the standard FIX 4.4 Logon fields it carries a NoMsgTypes group and venue-defined tags in the 5025 and 9000 ranges: Nonce, user and publication preferences, and ApplicationName / Version / Vendor identification.
 
 **Direction:** Either direction
 

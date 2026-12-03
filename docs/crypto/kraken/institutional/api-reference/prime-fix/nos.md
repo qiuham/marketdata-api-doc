@@ -10,21 +10,19 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-fix/nos'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # New Order Single
 
-> Submit a new order to the Kraken order book via FIX.
+> Submit a new order via FIX.
 
-To submit a new order, the client needs to send a NewOrderSingle message. All orders are submitted from the client's perspective to Kraken exchange to place bid/offer on the Kraken Order book.
-A range of order types, Time-In-Force (TIF) and order flags can be specified by the parameters below.
+The NewOrderSingle message is used to submit a new order. To place a StopLimit, StopMarket or TakeProfitLimit order, choose an [order strategy](#order-strategies) with TargetStrategy(847).
 
 The supported order types are:
 
-* `market`: The full order quantity executes immediately at the best available price in the order book.
-* `limit`: The full order quantity is placed immediately with a limit price restriction to only trade at this price or better.
-* `limitallin`: The limit order price and quantity includes the fees.
+* Market (`1`): The order executes immediately at the best available price.
+* Limit (`2`): The order only trades at the limit price or better.
 
 > [tab] FIX Specification
 >
@@ -38,7 +36,7 @@ The supported order types are:
 >
 > **11 - ClOrdID** `string` *required*
 >
-> Unique identifier for Order as assigned by the client. Must be `<= 36 characters`. UUIDs are recommended.
+> Unique identifier for Order as assigned by the client. Must be 36 characters or fewer. UUIDs are recommended.
 >
 > **55 - Symbol** `string` *required*
 >
@@ -60,14 +58,13 @@ The supported order types are:
 >
 > <ul>
 >   \*\*Possible values: \*\*
->   <li>`1` : market</li>
+>   <li>`1` : Market</li>
 >   <li>`2` : Limit</li>
->   <li>`A` : LimitAllIn</li>
 > </ul>
 >
 > **38 - OrderQty** `float` *required*
 >
-> Order quantity in terms of the base asset.
+> Size of the order, in units of Currency(15). Defaults to the base currency of the symbol.
 >
 > **15 - Currency** `string`
 >
@@ -77,9 +74,9 @@ The supported order types are:
 >
 > **44 - Price** `float`
 >
-> Limit price of the order to be placed in the Order Book. Required when OrderType=Limit/LimitAllIn.
+> Limit price of the order. Required when OrdType(40)=2 (Limit). Must not be set for StopMarket orders.
 >
-> **59 - TimeInForce** `string` *required*
+> **59 - TimeInForce** `char` *required*
 >
 > Specifies how long the order remains in effect.
 >
@@ -92,23 +89,24 @@ The supported order types are:
 >
 > **60 - TransactTime** `string` *required*
 >
-> Business timestamp for this request. Format: YYYYMMDD-HH:MM:SS.uuu
+> Business timestamp for this request, in UTC.
 >
 > **126 - ExpireTime** `string`
 >
-> Optional expiration time for the order. Only valid on orders with TimeInForce=1 (GTC). Required when TimeinForce=GTD. Format: YYYYMMDD-HH:MM:SS
+> Optional expiration time for the order, as a UTC timestamp. Only valid on orders with TimeInForce=1 (GTC).
 >
 > **168 - EffectiveTime** `string`
 >
-> Time at which this order will activate and begin sending orders to the market. Format: YYYYMMDD-HH:MM:SS.uuu
+> Time at which this order will activate and begin sending orders to the market, as a UTC timestamp.
 >
 > **847 - TargetStrategy** `string`
 >
-> Allows Specifying an Order Strategy Type.
+> Allows specifying an order strategy type. See [Order strategies](#order-strategies) for the parameters of each strategy.
 >
 > <ul>
 >   **Possible values:**
 >   <li>`StopLimit` : This strategy will only place the order once the specified stop price has been met. For a Buy StopLimit order, the stop price must be *above* the current market price. For a Sell StopLimit order, the stop price must be *below* the current market price. </li>
+>   <li>`StopMarket` : This strategy will only place a market order once the specified stop price has been met. For a Buy StopMarket order, the stop price must be *above* the current market price. For a Sell StopMarket order, the stop price must be *below* the current market price.</li>
 >   <li>`TakeProfitLimit` : This strategy will only place the order once the specified take profit price has been met. For a Buy TakeProfitLimit order, the take profit price must be *below* the current market price. For a Sell TakeProfitLimit order, the take profit price must be *above* the current market price.</li>
 > </ul>
 >
@@ -133,5 +131,41 @@ The supported order types are:
 > [tab] Example
 >
 > ```text theme={null}
-> 8=FIX.4.4|9=147|35=D|34=2|49=CUSTOMER|52=20220915-18:30:01.335|56={{ Customer }}|11=id-220912164936074-1152|38=1|40=2|44=1630.123|54=2|55=ETH-USD|59=1|60=20220915-14:30:01|10=228|
+> 8=FIX.4.4|9=147|35=D|34=2|49=CLIENT_COMPID|52=20220915-18:30:01.335|56=KRAKEN_COMPID|11=id-220912164936074-1152|38=1|40=2|44=1630.123|54=2|55=ETH-USD|59=1|60=20220915-14:30:01|10=228|
 > ```
+
+## Order strategies
+
+Set TargetStrategy(847) to the strategy name. Send its parameters in the NoStrategyParams(957) repeating group, with one StrategyParameterName(958) and StrategyParameterValue(960) pair for each parameter.
+
+### StopLimit
+
+The limit order is placed once the trigger price is reached. Use OrdType(40)=2 (Limit) and set Price(44).
+
+| Parameter | Required | Description |
+| - | - | - |
+| `TriggerPrice` | Yes | Price that triggers the limit order. For a Buy order it must be above the current market price. For a Sell order it must be below. |
+| `TriggerSource` | No | Optional aggregation used to construct the trigger reference rate. |
+| `EndTime` | No | Optional expiration time for the order, as an ISO-8601 UTC string such as `2019-02-13T05:17:32.000000Z`. |
+
+### StopMarket
+
+A market order is placed once the trigger price is reached. Use OrdType(40)=1 (Market) with TimeInForce(59)=3 (IOC) or 4 (FOK), and do not set Price(44).
+
+| Parameter | Required | Description |
+| - | - | - |
+| `TriggerPrice` | Yes | Price that triggers the market order. For a Buy order it must be above the current market price. For a Sell order it must be below. |
+| `TriggerSource` | No | Optional aggregation used to construct the trigger reference rate. |
+| `StartTime` | No | Optional start time for the order, as an ISO-8601 UTC string such as `2019-02-13T05:17:32.000000Z`. |
+
+### TakeProfitLimit
+
+The limit order is placed once the take-profit trigger price is reached. Use OrdType(40)=2 (Limit) and set Price(44).
+
+| Parameter | Required | Description |
+| - | - | - |
+| `TriggerPrice` | Yes | Price that triggers the limit order. For a Buy order it must be below the current market price. For a Sell order it must be above. |
+| `TriggerSource` | No | Optional aggregation used to construct the trigger reference rate. |
+| `EndTime` | No | Optional expiration time for the order, as an ISO-8601 UTC string such as `2019-02-13T05:17:32.000000Z`. |
+
+While a strategy order waits for its trigger, Execution Reports carry DecisionStatus(20032)=T (Waiting for Trigger).

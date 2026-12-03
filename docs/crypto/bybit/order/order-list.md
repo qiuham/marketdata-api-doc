@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/order/order-list
 api_type: Trading
-updated_at: 2026-12-02 19:03:21.200833
+updated_at: 2026-12-03 19:00:19.788265
 ---
 
 # Get Order History
@@ -11,10 +11,8 @@ Query order history. As order creation/cancellation is **asynchronous** , the da
 
 rule
 
-  * The orders in the **last 7 days** :  
-support querying all [closed status](/docs/v5/enum#orderstatus) except "Cancelled", "Rejected", "Deactivated" status
-  * The orders in the **last 24 hours** :  
-the orders with "Cancelled" (fully cancelled order), "Rejected", "Deactivated" can be query
+  * Starting **December 3, 2026** , omitting `orderStatus` excludes `Cancelled`, `Rejected`, and `Deactivated` orders from the results.
+  * If `orderStatus` includes `Cancelled`, `Rejected`, or `Deactivated`, orders with those statuses are available only for the **past 24 hours**. The result set is limited to the **most recent 10,000 orders** across all requested statuses.
   * The orders **beyond 7 days** :   
 supports querying orders which have fills only, i.e., fully filled, partial filled but cancelled orders
 
@@ -43,7 +41,7 @@ orderFilter| false| string| `Order`: active order
   * all kinds of orders are returned by default
 
   
-[orderStatus](/docs/v5/enum#orderstatus)| false| string| Order status  
+[orderStatus](/docs/v5/enum#orderstatus)| false| string| Pass one status or multiple comma-separated statuses, such as `Filled,Cancelled`. If the filter includes any of `Cancelled`, `Deactivated`, or `Rejected`, the entire result set is limited to the **most recent 10,000 orders** across all requested statuses. Orders with those three statuses are available only for the **past 24 hours**.  
 startTime| false| integer| The start timestamp (ms)
 
   * startTime and endTime are not passed, return 7 days by default
@@ -149,7 +147,7 @@ nextPageCursor| string| Refer to the `cursor` request parameter
 
     
     
-    GET /v5/order/history?category=linear&limit=1 HTTP/1.1  
+    GET /v5/order/history?category=linear&orderStatus=Cancelled&limit=1 HTTP/1.1  
     Host: api-testnet.bybit.com  
     X-BAPI-SIGN: XXXXX  
     X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx  
@@ -166,6 +164,7 @@ nextPageCursor| string| Refer to the `cursor` request parameter
     )  
     print(session.get_order_history(  
         category="linear",  
+        orderStatus="Cancelled",  
         limit=1,  
     ))  
     
@@ -177,7 +176,11 @@ nextPageCursor| string| Refer to the `cursor` request parameter
     import com.bybit.api.client.domain.trade.*;  
     import com.bybit.api.client.service.BybitApiClientFactory;  
     var client = BybitApiClientFactory.newInstance("YOUR_API_KEY", "YOUR_API_SECRET", BybitApiConfig.TESTNET_DOMAIN).newTradeRestClient();  
-    var orderHistory = TradeOrderRequest.builder().category(CategoryType.LINEAR).limit(10).build();  
+    var orderHistory = TradeOrderRequest.builder()  
+        .category(CategoryType.LINEAR)  
+        .orderStatus(OrderStatus.CANCELLED)  
+        .limit(1)  
+        .build();  
     System.out.println(client.getOrderHistory(orderHistory));  
     
     
@@ -193,6 +196,7 @@ nextPageCursor| string| Refer to the `cursor` request parameter
     client  
         .getHistoricOrders({  
             category: 'linear',  
+            orderStatus: 'Cancelled',  
             limit: 1,  
         })  
         .then((response) => {  
@@ -278,10 +282,8 @@ nextPageCursor| string| Refer to the `cursor` request parameter
 
 提示
 
-  * **7天內的訂單** :   
-支持查詢**除了** "Cancelled"(完全取消), "Rejected", "Deactivated"以外的[終態訂單](/docs/zh-TW/v5/enum#orderstatus)
-  * **24小時的订单** :   
-對於完全取消(Cancelled),以及"Rejected", "Deactivated"的訂單僅支持查詢過去24小時的訂單記錄
+  * 自 **2026 年 12 月 3 日** 起，省略 `orderStatus` 時，結果會排除 `Cancelled`、`Rejected` 和 `Deactivated` 訂單。
+  * 若 `orderStatus` 包含 `Cancelled`、`Rejected` 或 `Deactivated` 任一狀態，這三種狀態的訂單僅可查詢**過去 24 小時** 的紀錄。所有指定狀態合計最多返回**最近的 10,000 筆訂單** 。
   * **7天外的訂單** : 所有账户都只能查詢到有過成交的訂單, 即完全成交, 部分成交但最終取消的訂單
 
 
@@ -307,7 +309,7 @@ orderFilter| false| string| `Order`: 普通單, `StopOrder`: 條件單, 支持�
   * 默認返回全部類型訂單
 
   
-[orderStatus](/docs/zh-TW/v5/enum#orderstatus)| false| string| 訂單狀態, 不傳則默認查詢所有終態訂單  
+[orderStatus](/docs/zh-TW/v5/enum#orderstatus)| false| string| 可傳入單一狀態，或以逗號分隔多個狀態，例如 `Filled,Cancelled`。只要包含 `Cancelled`、`Deactivated` 或 `Rejected` 任一狀態，所有指定狀態合計最多返回**最近的 10,000 筆訂單** 。這三種狀態的訂單僅可查詢**過去 24 小時** 的紀錄。  
 startTime| false| integer| 開始時間戳 (毫秒) 
 
   * startTime 和 endTime都不傳入, 則默認返回最近7天的數據
@@ -414,7 +416,7 @@ list| array| Object
 
     
     
-    GET /v5/order/history?category=linear&limit=1 HTTP/1.1  
+    GET /v5/order/history?category=linear&orderStatus=Cancelled&limit=1 HTTP/1.1  
     Host: api-testnet.bybit.com  
     X-BAPI-SIGN: XXXXX  
     X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx  
@@ -431,6 +433,7 @@ list| array| Object
     )  
     print(session.get_order_history(  
         category="linear",  
+        orderStatus="Cancelled",  
         limit=1,  
     ))  
     
@@ -442,7 +445,11 @@ list| array| Object
     import com.bybit.api.client.domain.trade.*;  
     import com.bybit.api.client.service.BybitApiClientFactory;  
     var client = BybitApiClientFactory.newInstance("YOUR_API_KEY", "YOUR_API_SECRET", BybitApiConfig.TESTNET_DOMAIN).newTradeRestClient();  
-    var orderHistory = TradeOrderRequest.builder().category(CategoryType.LINEAR).limit(10).build();  
+    var orderHistory = TradeOrderRequest.builder()  
+        .category(CategoryType.LINEAR)  
+        .orderStatus(OrderStatus.CANCELLED)  
+        .limit(1)  
+        .build();  
     System.out.println(client.getOrderHistory(orderHistory));  
     
     
@@ -458,6 +465,7 @@ list| array| Object
     client  
         .getHistoricOrders({  
             category: 'linear',  
+            orderStatus: 'Cancelled',  
             limit: 1,  
         })  
         .then((response) => {  

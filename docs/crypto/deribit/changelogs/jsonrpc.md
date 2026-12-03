@@ -2,12 +2,29 @@
 exchange: deribit
 source_url: https://docs.deribit.com/changelogs/jsonrpc
 api_type: Changelog
-updated_at: 2026-12-02 19:12:08.152539
+updated_at: 2026-12-03 19:10:00.071587
 ---
 
 # JSON-RPC API Changelog
 
 > Release notes for the Deribit JSON-RPC API covering new endpoints, parameter changes, subscription updates, and backward-compatibility announcements.
+
+**Release 08.12.2026**
+
+> [!NOTE]
+>
+> Available on testnet from 20 November 2026. Production release was postponed from 26 November 2026 to Tuesday 8 December 2026.
+
+**Breaking Change: speed-bumped orders and quotes can no longer be edited**
+
+On instruments with a [speed bump](https://docs.deribit.com/starbase/speed-bumps.md), an order or quote is held for the speed bump duration before it enters the book. While it is held, it can no longer be changed:
+
+* [private/edit](https://docs.deribit.com/api-reference/trading/private-edit.md) and [private/edit\_by\_label](https://docs.deribit.com/api-reference/trading/private-edit_by_label.md) are rejected with error `11030` (`other_reject`) when the order is speed-bumped (`order_state` = `speed_bumped`). This applies to any change of price, amount or both. The order is not changed and enters the book when the speed bump elapses
+* In [private/mass\_quote](https://docs.deribit.com/api-reference/trading/private-mass_quote.md), a change of price or amount to a speed-bumped quote is not applied. The quote keeps its price and amount and enters the book when the speed bump elapses. Other quotes in the request are processed as usual
+
+Once the speed bump has elapsed, the order or quote can be edited as before. Cancels are still accepted: a cancelled speed-bumped order can still trade when the speed bump elapses, and any remainder is then cancelled. There are no other API changes.
+
+See [Speed Bumps](https://docs.deribit.com/starbase/upcoming/speed-bumps.md#amending-speed-bumped-orders-and-quotes).
 
 **Release 27.11.2026**
 
@@ -40,23 +57,6 @@ A change of the best bid or best ask, or of the instrument state, is still sent 
 **New method: `private/get_ctn_id`**
 
 The new [`private/get_ctn_id`](https://docs.deribit.com/api-reference/wallet/private-get_ctn_id) method returns the Coinbase Transfer Network (CTN) ID of the account. Share this ID with a sending party so they can add the account as a CTN counterparty and send funds to it. The method takes no parameters, is available to institutional Coinbase wallet type accounts only and requires the `wallet:read` scope. It is already available in production.
-
-**Release 26.11.2026**
-
-> [!NOTE]
->
-> Available on testnet from 20 November 2026. Production release is planned for 26 November 2026.
-
-**Breaking Change: speed-bumped orders and quotes can no longer be edited**
-
-On instruments with a [speed bump](https://docs.deribit.com/starbase/speed-bumps.md), an order or quote is held for the speed bump duration before it enters the book. While it is held, it can no longer be changed:
-
-* [private/edit](https://docs.deribit.com/api-reference/trading/private-edit.md) and [private/edit\_by\_label](https://docs.deribit.com/api-reference/trading/private-edit_by_label.md) are rejected with error `11030` (`other_reject`) when the order is speed-bumped (`order_state` = `speed_bumped`). This applies to any change of price, amount or both. The order is not changed and enters the book when the speed bump elapses
-* In [private/mass\_quote](https://docs.deribit.com/api-reference/trading/private-mass_quote.md), a change of price or amount to a speed-bumped quote is not applied. The quote keeps its price and amount and enters the book when the speed bump elapses. Other quotes in the request are processed as usual
-
-Once the speed bump has elapsed, the order or quote can be edited as before. Cancels are still accepted: a cancelled speed-bumped order can still trade when the speed bump elapses, and any remainder is then cancelled. There are no other API changes.
-
-See [Speed Bumps](https://docs.deribit.com/starbase/upcoming/speed-bumps.md#amending-speed-bumped-orders-and-quotes).
 
 **Release 24.11.2026**
 

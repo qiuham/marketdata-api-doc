@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-fix/er'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Execution Report
@@ -29,17 +29,17 @@ The ExecutionReport message is used to acknowledge/reject an order or changes to
 >
 > Unique identifier for Order as assigned by the client. Must be `<= 36 characters`. UUIDs are recommended.
 >
-> **41 - OrigClordid** `string`
+> **41 - OrigClOrdID** `string`
 >
-> Set to the ClOrdID of the previous accepted order when responding to a Cancel or Cancel/Replace request. Required when exectype=Cancel.
+> Set to the ClOrdID of the previous accepted order when responding to a Cancel or Cancel/Replace request.
 >
 > **37 - OrderID** `string` *required*
 >
-> Unique identifier of most recent order as assigned by Customer.
+> Unique identifier of most recent order as assigned by Kraken.
 >
 > **55 - Symbol** `string` *required*
 >
-> The symbol of the currency pair to place an order on in the format `BASE-QUOTE`.
+> The symbol of the currency pair of the order, in the format `BASE-QUOTE`.
 >
 > **54 - Side** `integer` *required*
 >
@@ -57,19 +57,19 @@ The ExecutionReport message is used to acknowledge/reject an order or changes to
 >
 > **44 - Price** `float`
 >
-> Price of the order. Required when OrderType=Limit/LimitAllIn.
+> Limit price of the order. Present when OrdType(40)=2 (Limit).
 >
 > **60 - TransactTime** `string`
 >
-> Time of event expressed in UTC. Format: YYYYMMDD-HH:MM:SS.uuu
+> Time of event expressed in UTC. See [Timestamps](https://docs.kraken.com/institutional/api-reference/prime-fix/overview.md#timestamps).
 >
-> **17 - ExecId** `string` *required*
+> **17 - ExecID** `string` *required*
 >
-> Unique identifier of most recent order as assigned by Customer.
+> Unique identifier of the execution message as assigned by Kraken.
 >
-> **527 - SecondaryExecID** `integer`
+> **527 - SecondaryExecID** `string`
 >
-> Sequence number for every ExecType=Trade. This ID unique by pair. Required when ExecType=Trade.
+> Secondary identifier of the execution. Only specified when ExecType=F (Trade).
 >
 > **150 - ExecType** `char` *required*
 >
@@ -88,7 +88,7 @@ The ExecutionReport message is used to acknowledge/reject an order or changes to
 >   <li>`F` : Trade</li>
 > </ul>
 >
-> **59 - TimeInForce** `string` *required*
+> **59 - TimeInForce** `char` *required*
 >
 > <ul>
 >   **Possible Values:**
@@ -103,7 +103,7 @@ The ExecutionReport message is used to acknowledge/reject an order or changes to
 >
 > <ul>
 >   \*\*Possible values: \*\*
->   <li>`1` : market</li>
+>   <li>`1` : Market</li>
 >   <li>`2` : Limit</li>
 > </ul>
 >
@@ -118,7 +118,6 @@ The ExecutionReport message is used to acknowledge/reject an order or changes to
 >   <li>`2` : Filled</li>
 >   <li>`3` : Done for day</li>
 >   <li>`4` : Canceled</li>
->   <li>`5` : Replaced</li>
 >   <li>`6` : Pending Cancel</li>
 >   <li>`8` : Rejected</li>
 >   <li>`A` : Pending New</li>
@@ -133,13 +132,13 @@ The ExecutionReport message is used to acknowledge/reject an order or changes to
 >
 > Currently executed quantity for chain of orders.
 >
-> **6 - AvgPx** `float`
+> **6 - AvgPx** `float` *required*
 >
-> Calculated average price of all fills on this order. Required when ExecType=Trade.
+> Calculated average price of all fills on this order.
 >
 > **103 - OrdRejReason** `char`
 >
-> Reason for rejection. Required when ExecType=Rejected.
+> Reason for rejection, for optional use with ExecType=8 (Rejected).
 >
 > <ul>
 >   \*\*Possible values: \*\*
@@ -148,42 +147,42 @@ The ExecutionReport message is used to acknowledge/reject an order or changes to
 >   <li>`2` : Exchange closed</li>
 >   <li>`3` : Order exceeds limit</li>
 >   <li>`5` : Unknown order</li>
->   <li>`6` : Duplicate of an existing order</li>
+>   <li>`6` : Duplicate order, for example a duplicate ClOrdID</li>
 >   <li>`7` : Duplicate of a verbally communicated order</li>
 >   <li>`8` : Stale order</li>
 > </ul>
 >
 > **31 - LastPx** `float`
 >
-> Price of the last trade. Required when ExecType=Trade.
+> Price of this (last) fill. Required when ExecType=F (Trade).
 >
 > **32 - LastQty** `float`
 >
-> Quantity bought or sold on the last trade. Required when ExecType=Trade.
+> Quantity bought or sold on this (last) fill. Required when ExecType=F (Trade).
 >
 > **381 - GrossTradeAmt** `float`
 >
-> Last amount traded (i.e. quantity \* price) expressed in units of counter currency. Required when ExecType=Trade.
+> Last amount traded (quantity × price) expressed in units of counter currency. Required when ExecType=F (Trade).
 >
 > **4015 - CumAmt** `float`
 >
-> Cumulative amount traded (i.e. quantity \* price) expressed in units of counter currency. Required when ExecType=Trade.
+> Total amount traded (quantity × price) expressed in units of counter currency.
 >
 > **4016 - CumFee** `float`
 >
-> Cumulative fee amount expressed in units of fee currency. Required when ExecType=Trade.
+> Total fee expressed in units of the fee currency.
 >
 > **4033 - LastFee** `float`
 >
-> Fee amount for the last trade expressed in units of fee currency. Required when ExecType=Trade.
+> Fee for the last fill expressed in units of the fee currency.
 >
 > **4034 - LastFeeCurrency** `string`
 >
-> Currency of the fee for the last trade. Required when ExecType=Trade.
+> Currency of the fee.
 >
 > **20030 - CancelOnDisconnect** `char`
 >
-> Whether or not the order is canceled on disconnect. Required when ExecType=Trade.
+> Whether or not this order will be canceled when this session is disconnected.
 >
 > <ul>
 >   \*\*Possible values: \*\*
@@ -193,7 +192,7 @@ The ExecutionReport message is used to acknowledge/reject an order or changes to
 >
 > **20032 - DecisionStatus** `char`
 >
-> The current decision status of the order. Required when ExecType=Trade. Default: A
+> The current decision status of the order. Default: A
 >
 > <ul>
 >   \*\*Possible values: \*\*
@@ -205,16 +204,16 @@ The ExecutionReport message is used to acknowledge/reject an order or changes to
 >   <li>`T` : Waiting for Trigger</li>
 > </ul>
 >
-> Paused or staged orders can be edited or resumed from the Customer UI. Pending statuses are intermediate states.
+> Paused or staged orders can be edited or resumed from the Kraken UI. Pending statuses are intermediate states.
 >
 > **58 - Text** `string`
 >
-> Full description for Cancellations or status of the order.
+> Free-format text, for example the reason for a reject.
 >
 > **trailer** *required*
 
 > [tab] Example
 >
 > ```text theme={null}
-> 8=FIX.4.4|9=366|35=8|34=2|49={{ Customer }}|52=20220915-18:30:01.393|56=CUSTOMER|1=default|6=0|11=id-220912164936074-1152|14=0|17=ba22dbe1-cb33-4fcb-9613-921006afdebd|37=94869628-b862-43e4-bd2d-be85e4295bd4|38=1.00000000|39=8|40=2|44=1630.123|54=2|55=ETH-USD|58=Unable to submit market order - please try again later.|59=1|60=20220915-14:30:01.000|103=0|150=8|151=1.00000000|20030=N|20032=A|10=205|
+> 8=FIX.4.4|9=366|35=8|34=2|49=KRAKEN_COMPID|52=20220915-18:30:01.393|56=CLIENT_COMPID|1=default|6=0|11=id-220912164936074-1152|14=0|17=ba22dbe1-cb33-4fcb-9613-921006afdebd|37=94869628-b862-43e4-bd2d-be85e4295bd4|38=1.00000000|39=8|40=2|44=1630.123|54=2|55=ETH-USD|58=Unable to submit market order - please try again later.|59=1|60=20220915-14:30:01.000|103=0|150=8|151=1.00000000|20030=N|20032=A|10=205|
 > ```

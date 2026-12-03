@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/institutional-loan
 api_type: REST
-updated_at: 2026-12-02 19:14:29.141629
+updated_at: 2026-12-03 19:13:15.859881
 ---
 
 # Institutional Loan
@@ -26,6 +26,7 @@ Institutional lending (risk unit) APIs — bind UIDs, risk units, LTV, products,
 - `GET /api/v3/ins-loan/risk-unit` — Get Risk Unit
 - `GET /api/v3/ins-loan/symbols` — Get Trade Symbols
 - `GET /api/v3/ins-loan/transfered` — Get Transferred Quantity
+- `GET /api/v3/ins-loan/max-transferable` — Get Max Transferable Quantity
 
 ## Bind/Unbind UID to Risk Unit
 
@@ -483,10 +484,12 @@ Operation ID: `institutionalLoanGetRiskUnit`
 | msg | string |  |  |
 | requestTime | integer |  |  |
 | data | object |  |  |
-| data.riskUnitId | string[] |  | All Risk Unit Ids |
-| data.riskUnitList | object[] |  | Risk unit list, each with its client type |
-| data.riskUnitList[].unitId | string |  | Risk Unit Id |
+| data.riskUnitId | string[] |  | All risk unit IDs, i.e. the loan disbursement account UIDs of all risk units |
+| data.riskUnitList | object[] |  | Risk unit list |
+| data.riskUnitList[].unitId | string |  | Risk unit ID (loan disbursement account UID) |
 | data.riskUnitList[].clientType | string |  | Client type: Hedge/HFT |
+| data.riskUnitList[].loanTradingAccountUids | string[] |  | Loan trading account UIDs in the risk unit |
+| data.riskUnitList[].fundCustodySubAccountUids | string[] |  | Custody sub-account UIDs in the risk unit |
 
 ```json
 {
@@ -501,11 +504,25 @@ Operation ID: `institutionalLoanGetRiskUnit`
     "riskUnitList": [
       {
         "unitId": "1222222222",
-        "clientType": "HFT"
+        "clientType": "HFT",
+        "loanTradingAccountUids": [
+          "3333333331",
+          "3333333332"
+        ],
+        "fundCustodySubAccountUids": [
+          "4444444441"
+        ]
       },
       {
         "unitId": "1222222223",
-        "clientType": "Hedge"
+        "clientType": "Hedge",
+        "loanTradingAccountUids": [
+          "3333333333"
+        ],
+        "fundCustodySubAccountUids": [
+          "4444444442",
+          "4444444443"
+        ]
       }
     ]
   }
@@ -640,6 +657,56 @@ Operation ID: `institutionalLoanGetTransferredQuantity`
 }
 ```
 
+## Get Max Transferable Quantity
+
+`GET /api/v3/ins-loan/max-transferable`
+
+Rate limit: 3/sec/UID
+
+Get the maximum transferable quantity out of a UTA account in a risk unit. Only the parent account of the transfer-out account, or a UID within the risk unit, can call this endpoint.
+
+The result only reflects the institutional loan limit. Transfers out of / into a custody sub-account may be subject to additional limits from the custody channel, which must be applied on top of this result.
+
+- Rate limit: 3/sec/UID
+
+- Permission: UTA mgt. (read)
+
+Operation ID: `institutionalLoanGetMaxTransferable`
+
+### 参数
+
+| 名称 | 位置 | 类型 | 必填 | 说明 |
+|---|---|---|---|---|
+| fromUserId | query | string |  | Transfer-out UID<br><br>Required when called by the parent account; not required when called by a sub-account UID (only its own quantity can be queried)<br><br>Only supports querying the transfer-out quantity of UTA accounts within a risk unit |
+| toUserId | query | string | 是 | Transfer-in UID |
+| inAccountType | query | string | 是 | Transfer-in account type<br><br>`spot` Funding account<br><br>`uta` Unified account<br><br>`p2p` OTC account |
+| coin | query | string | 是 | Coin name, e.g. USDT |
+
+### 响应 200：Successful response
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| code | string |  |  |
+| msg | string |  |  |
+| requestTime | integer |  |  |
+| data | object |  |  |
+| data.coin | string |  | Coin name |
+| data.maxTransfer | string |  | Max transferable quantity (without UTA borrowing)<br><br>Within the same risk unit, from the loan group to a custody sub-account: institutional loan net-value transferable quantity |
+| data.borrowMaxTransfer | string |  | Max transferable quantity with UTA borrowing<br><br>Within the same risk unit, from the loan group to a custody sub-account: always `0` (borrowing transfer not supported) |
+
+```json
+{
+  "code": "00000",
+  "msg": "success",
+  "requestTime": 1764662400000.0,
+  "data": {
+    "coin": "USDT",
+    "maxTransfer": "15000000",
+    "borrowMaxTransfer": "0"
+  }
+}
+```
+
 
 ---
 
@@ -662,6 +729,7 @@ Operation ID: `institutionalLoanGetTransferredQuantity`
 - `GET /api/v3/ins-loan/risk-unit` — 查询风险单元
 - `GET /api/v3/ins-loan/symbols` — 查询支持交易对信息
 - `GET /api/v3/ins-loan/transfered` — 查询可划出金额
+- `GET /api/v3/ins-loan/max-transferable` — 查询风险单元可转出数量
 
 ## 绑定/解绑UID
 
@@ -1137,10 +1205,12 @@ Operation ID: `institutionalLoanGetRiskUnit`
 | msg | string |  |  |
 | requestTime | integer |  |  |
 | data | object |  |  |
-| data.riskUnitId | string[] |  | 所有风险单元 ID，即所有风险单元内借贷专属子账户UID |
-| data.riskUnitList | object[] |  | 风险单元列表，携带各自对应的客户类型 |
-| data.riskUnitList[].unitId | string |  | 风险单元 ID |
+| data.riskUnitId | string[] |  | 所有风险单元 ID，即所有风险单元的配资放贷账户 UID |
+| data.riskUnitList | object[] |  | 风险单元列表 |
+| data.riskUnitList[].unitId | string |  | 风险单元 ID（配资放贷账户 UID） |
 | data.riskUnitList[].clientType | string |  | 客户类型：Hedge / HFT |
+| data.riskUnitList[].loanTradingAccountUids | string[] |  | 风险单元内的配资交易账户 UID 列表 |
+| data.riskUnitList[].fundCustodySubAccountUids | string[] |  | 风险单元内的资金托管子账户 UID 列表 |
 
 ```json
 {
@@ -1155,11 +1225,25 @@ Operation ID: `institutionalLoanGetRiskUnit`
     "riskUnitList": [
       {
         "unitId": "1222222222",
-        "clientType": "HFT"
+        "clientType": "HFT",
+        "loanTradingAccountUids": [
+          "3333333331",
+          "3333333332"
+        ],
+        "fundCustodySubAccountUids": [
+          "4444444441"
+        ]
       },
       {
         "unitId": "1222222223",
-        "clientType": "Hedge"
+        "clientType": "Hedge",
+        "loanTradingAccountUids": [
+          "3333333333"
+        ],
+        "fundCustodySubAccountUids": [
+          "4444444442",
+          "4444444443"
+        ]
       }
     ]
   }
@@ -1290,6 +1374,56 @@ Operation ID: `institutionalLoanGetTransferredQuantity`
     "coin": "USDT",
     "transfered": "1223",
     "userId": "xxxxxxxxxx"
+  }
+}
+```
+
+## 查询风险单元可转出数量
+
+`GET /api/v3/ins-loan/max-transferable`
+
+限频规则: 3次/秒/UID
+
+查询风险单元内统一账户的最大可转出数量。调用方必须是转出方的母账户，或风险单元内的 UID。
+
+返回结果仅为机构借贷侧限制；资金托管子账户的转出/转入可能还有托管渠道的其他限制，需叠加托管侧的限制。
+
+- 限频规则: 3次/秒/UID
+
+- 需要统一账户管理只读/读写权限
+
+Operation ID: `institutionalLoanGetMaxTransferable`
+
+### 参数
+
+| 名称 | 位置 | 类型 | 必填 | 说明 |
+|---|---|---|---|---|
+| fromUserId | query | string |  | 转出方 UID<br><br>调用方为母账户时必填；调用方为子账户 UID 时无需填写，只能查询自己<br><br>仅支持查询风险单元内的统一账户转出数量 |
+| toUserId | query | string | 是 | 转入方 UID |
+| inAccountType | query | string | 是 | 转入账户类型<br><br>`spot` 资金账户<br><br>`uta` 统一账户<br><br>`p2p` OTC 账户 |
+| coin | query | string | 是 | 币种名称，如 USDT |
+
+### 响应 200：Successful response
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| code | string |  |  |
+| msg | string |  |  |
+| requestTime | integer |  |  |
+| data | object |  |  |
+| data.coin | string |  | 币种名称 |
+| data.maxTransfer | string |  | 最大可转出（不含统一账户借币转出）<br><br>同一风险单元内，借贷配资组转入资金托管子账户时：为机构借贷净值可转 |
+| data.borrowMaxTransfer | string |  | 借币最大可转出（含统一账户借币转出）<br><br>同一风险单元内，借贷配资组转入资金托管子账户时：固定为 `0`（不支持借币转出） |
+
+```json
+{
+  "code": "00000",
+  "msg": "success",
+  "requestTime": 1764662400000.0,
+  "data": {
+    "coin": "USDT",
+    "maxTransfer": "15000000",
+    "borrowMaxTransfer": "0"
   }
 }
 ```

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/pre-upgrade/close-pnl
 api_type: REST
-updated_at: 2026-12-02 19:03:31.548298
+updated_at: 2026-12-03 19:00:29.349399
 ---
 
 # Get Pre-upgrade Closed PnL

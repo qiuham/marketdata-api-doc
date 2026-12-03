@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/market/fee-group-info
 api_type: Market Data
-updated_at: 2026-12-02 19:02:56.620207
+updated_at: 2026-12-03 18:59:54.888838
 ---
 
 # Get Fee Group Structure

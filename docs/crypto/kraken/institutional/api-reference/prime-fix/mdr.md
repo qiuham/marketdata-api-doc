@@ -10,14 +10,14 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-fix/mdr'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Market Data Request
 
 > FIX message to request market data for a specific symbol.
 
-Request market data for a specific symbol. Note that exactly one of either Depth, or SizeBucket must be specified. For example, specifying both Depth and SizeBuckets will result in an error.
+Request market data for a specific symbol. Ask for book depth with MarketDepth(264) or for aggregated sizes with NoSizeBucketsSegments(20020) and SizeBucket(20021). Specify exactly one of MarketDepth(264) or NoSizeBucketsSegments(20020); specifying both results in an error.
 
 > [tab] FIX Specification
 >
@@ -51,6 +51,29 @@ Request market data for a specific symbol. Note that exactly one of either Depth
 >   <li>`2 and above` : Book depth (number of levels)</li>
 > </ul>
 >
+> **265 - MDUpdateType** `integer`
+>
+> Type of updates. Kraken sends full refreshes only.
+>
+> <ul>
+>   \*\*Possible values: \*\*
+>   <li>`0` : Full refresh</li>
+> </ul>
+>
+> **267 - NoMDEntryTypes** `integer`
+>
+> Number of MDEntryType(269) fields that follow.
+>
+> **269 - MDEntryType** `integer`
+>
+> Type of market data entry to subscribe to. Repeat it once for each type.
+>
+> <ul>
+>   \*\*Possible values: \*\*
+>   <li>`0` : Bid</li>
+>   <li>`1` : Offer</li>
+> </ul>
+>
 > **1070 - MDQuoteType** `integer`
 >
 > Type of liquidity to be included.
@@ -58,7 +81,7 @@ Request market data for a specific symbol. Note that exactly one of either Depth
 > <ul>
 >   \*\*Possible values: \*\*
 >   <li>`0` : Indicative</li>
->   <li>`1` : Tradeable (i.e., Firm)</li>
+>   <li>`1` : Tradeable (firm)</li>
 > </ul>
 >
 > **20020 - NoSizeBucketsSegments** `integer`
@@ -69,6 +92,10 @@ Request market data for a specific symbol. Note that exactly one of either Depth
 >
 > Identifies a single size bucket. Required if NoSizeBucketsSegments is used.
 >
+> **146 - NoRelatedSym** `integer`
+>
+> Number of Symbol(55) fields that follow.
+>
 > **55 - Symbol** `string` *required*
 >
 > The symbol of the currency pair to subscribe to. For example, BTC-USD.
@@ -78,5 +105,5 @@ Request market data for a specific symbol. Note that exactly one of either Depth
 > [tab] Example
 >
 > ```text theme={null}
-> 8=FIX.4.4|9=186|35=V|34=2|49=CUSTOMER_MD|52=20220930-13:28:06.146|56={{ Customer }}|262=id-220929160342682-26|263=1|264=0|265=0|1070=1|146=1|55=ETH-USD|267=2|269=0|269=1|20020=4|20021=1|20021=2|20021=5|20021=10|10=226|
+> 8=FIX.4.4|9=193|35=V|34=2|49=CLIENT_MD_COMPID|52=20220930-13:28:06.146|56=KRAKEN_COMPID|262=id-220929160342682-26|263=1|265=0|1070=1|146=1|55=ETH-USD|267=2|269=0|269=1|20020=4|20021=1|20021=2|20021=5|20021=10|10=146|
 > ```

@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/trading/positions/combinatorial'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Combinatorial Positions
@@ -71,9 +71,10 @@ These positions use Polymarket Protocol V2 rather than the Conditional Tokens Fr
 ## Resolution
 
 A combinatorial YES position pays the product of its legs' payouts. A leg that
-wins pays `1`, a leg that loses pays `0`, and a leg whose market
-[resolves 50/50](https://docs.polymarket.com/concepts/resolution.md) pays `0.5`. The matching NO position pays
-`1` minus the YES payout.
+wins pays `1`, a leg that loses pays `0`, a leg whose market
+[resolves 50/50](https://docs.polymarket.com/concepts/resolution.md) pays `0.5`, and a leg whose market resolves
+at its [last fair market price](https://docs.polymarket.com/concepts/last-fair-market-price.md) (LFMP) pays that
+price. The matching NO position pays `1` minus the YES payout.
 
 | Leg Results | YES Payout per Token | NO Payout per Token |
 | - | - | - |
@@ -81,11 +82,13 @@ wins pays `1`, a leg that loses pays `0`, and a leg whose market
 | Any leg loses | \$0.00 | \$1.00 |
 | One leg resolves 50/50, others win | \$0.50 | \$0.50 |
 | Two legs resolve 50/50, others win | \$0.25 | \$0.75 |
+| One leg resolves at LFMP of \$0.60, others win | \$0.60 | \$0.40 |
 
-A leg that resolves 50/50 stays in the combination. It is not dropped, so a YES
-position bought above its final payout returns less than it cost. Whether a
-canceled or postponed event resolves 50/50 depends on the rules of that leg's
-market.
+A leg that resolves 50/50 or at LFMP stays in the combination. It is not dropped,
+so a YES position bought above its final payout returns less than it cost. A leg
+at LFMP never rescues a combination that already has a losing leg. Whether a
+canceled or postponed event resolves 50/50 or at LFMP depends on the rules of
+that leg's market.
 
 If some legs are already resolved and others remain open, the position can be
 compressed into a simpler position that keeps only the unresolved legs and

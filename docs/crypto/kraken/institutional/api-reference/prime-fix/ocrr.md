@@ -10,14 +10,14 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-fix/ocrr'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Order Cancel Replace Request
 
 > Amend the price, quantity, or other attributes of an existing FIX order.
 
-The Order Cancel-Replace Request message (MsgType=G) is used to amend the price, quantity, or markets of an existing order.
+The Order Cancel-Replace Request message (MsgType=G) is used to amend the price or quantity of an existing order.
 
 > [tab] FIX Specification
 >
@@ -27,15 +27,15 @@ The Order Cancel-Replace Request message (MsgType=G) is used to amend the price,
 >
 > **11 - ClOrdID** `string` *required*
 >
-> Unique identifier for Order as assigned by the client. Must be `<= 36 characters`. UUIDs are recommended.
+> Unique ID of the cancel/replace request, as assigned by the client. Must be 36 characters or fewer. UUIDs are recommended.
 >
-> **41 - OrigClordid** `string` *required*
+> **41 - OrigClOrdID** `string` *required*
 >
 > ClOrdID(11) of the previous non-rejected order.
 >
 > **55 - Symbol** `string` *required*
 >
-> The symbol of the currency pair to place an order on in the format `BASE-QUOTE`.
+> The symbol of the currency pair of the order, in the format `BASE-QUOTE`.
 >
 > **54 - Side** `integer` *required*
 >
@@ -53,21 +53,20 @@ The Order Cancel-Replace Request message (MsgType=G) is used to amend the price,
 >
 > <ul>
 >   \*\*Possible values: \*\*
->   <li>`1` : market</li>
+>   <li>`1` : Market</li>
 >   <li>`2` : Limit</li>
->   <li>`A` : LimitAllIn</li>
 > </ul>
 >
 > **38 - OrderQty** `float` *required*
 >
-> Order quantity in terms of the base asset.
+> New total size of the order, in units of Currency(15), including any quantity already filled. For example, replacing a 10 order that has 3 filled with OrderQty(38)=8 leaves 5 open.
 >
 > **44 - Price** `float`
 >
-> Limit price of the order to be placed in the Order Book. Required when OrderType=Limit/LimitAllIn.
+> Limit price of the order. Required when OrdType(40)=2 (Limit).
 >
 > **60 - TransactTime** `string` *required*
 >
-> Business timestamp for this request. Format: YYYYMMDD-HH:MM:SS.uuu
+> Business timestamp for this request, in UTC. See [Timestamps](https://docs.kraken.com/institutional/api-reference/prime-fix/overview.md#timestamps).
 >
 > **trailer** *required*

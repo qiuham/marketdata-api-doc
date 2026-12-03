@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/basics/onCopy
 api_type: Guide
-updated_at: 2026-12-02 18:59:20.764472
+updated_at: 2026-12-03 18:56:13.795502
 ---
 
 # bn.onCopy

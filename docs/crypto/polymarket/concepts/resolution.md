@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/concepts/resolution'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Resolution
@@ -88,6 +88,10 @@ After the debate period, UMA token holders vote on the correct outcome. The voti
 | **Too Early** | Event hasn't concluded yet | Disputer gets bond back + half of proposer's bond |
 | **Unknown/50-50** | Neither outcome applicable (rare) | Market resolves 50/50 — each token redeems for \$0.50; disputer gets bond back + half of proposer's bond |
 
+### Last Fair Market Price
+
+Some markets' rules say that if the event cannot produce a result, such as a walkover, a cancellation or a postponement past the window in the rules, the market resolves at its **last fair market price** (LFMP) instead of Yes or No. Each token then redeems for that price, between \$0.00 and \$1.00. See [Last Fair Market Price](https://docs.polymarket.com/concepts/last-fair-market-price.md).
+
 ### Clarifications
 
 In rare cases, unforeseen circumstances require clarification of the rules after trading begins. Polymarket may issue an **"Additional context"** update that proposers and voters should consider during resolution.
@@ -137,6 +141,7 @@ Once a market resolves:
 * **Trading stops** — You can no longer buy or sell tokens for this market
 * **Winning tokens** become redeemable for \$1.00 each
 * **Losing tokens** become worthless (\$0.00)
+* **Markets that resolve at a price** (50-50 or [last fair market price](https://docs.polymarket.com/concepts/last-fair-market-price.md)): each token redeems for that price
 
 ## Resources
 

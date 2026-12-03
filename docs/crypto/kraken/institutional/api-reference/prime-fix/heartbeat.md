@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-fix/heartbeat'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Heartbeat
@@ -25,7 +25,7 @@ The Heartbeat message is used to maintain session connectivity and indicate that
 >
 > MsgType `0`
 >
-> **112 - TestReqID** `string` *required*
+> **112 - TestReqID** `string`
 >
 > Required when the heartbeat is the result of a Test Request message.
 >

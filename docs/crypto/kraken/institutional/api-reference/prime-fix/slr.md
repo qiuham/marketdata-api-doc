@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-fix/slr'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Security List Request
@@ -43,5 +43,5 @@ Request a list of securities available for trading.
 > [tab] Example
 >
 > ```text theme={null}
-> 8=FIX.4.4|9=88|35=x|34=3|49=CUSTOMER|52=20220930-13:28:16.451|56={{ Customer }}|320=id-220929160342682-27|559=4|10=156|
+> 8=FIX.4.4|9=88|35=x|34=3|49=CLIENT_COMPID|52=20220930-13:28:16.451|56=KRAKEN_COMPID|320=id-220929160342682-27|559=4|10=156|
 > ```

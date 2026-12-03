@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/investment-and-services-crypto-loan/api/rest-api
 api_type: REST
-updated_at: 2026-12-02 19:00:46.980463
+updated_at: 2026-12-03 18:57:48.467860
 ---
 
 # Crypto Loan REST API
@@ -350,6 +350,7 @@ Operation ID: `getFlexibleLoanLiquidationHistory`
 | rows[].liquidationCollateralAmount | string |  | 例: `123` |
 | rows[].returnCollateralAmount | string |  | 例: `0.2` |
 | rows[].liquidationFee | string |  | 例: `1.2` |
+| rows[].liquidationFeeCoin | string |  | Coin in which the liquidation fee is charged. USDT for liquidations from 2026-12-10 onward; the collateral coin for earlier records.<br>清算费用的扣费币种。2026-12-10 起的清算记录为 USDT，此前的历史记录为抵押币种。<br>例: `USDT` |
 | rows[].liquidationStartingPrice | string |  | 例: `49.27565492` |
 | rows[].liquidationStartingTime | integer (int64) |  | 例: `1575018510000` |
 | rows[].status | string |  | Liquidating<br>例: `Liquidated` |

@@ -10,14 +10,14 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-fix/resend-request'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Resend Request
 
 > FIX message used to request retransmission of messages when a sequence gap is detected.
 
-The Resend Request message is used to request retransmission of messages from the counterparty when a sequence gap is detected. When a sequence gap is detected (i.e., when the incoming message sequence number is greater than expected), a Resend Request should be sent to request retransmission of the missing messages.
+The Resend Request message is used to request retransmission of messages from the counterparty when a sequence gap is detected. When the incoming message sequence number is greater than expected, send a Resend Request to get the missing messages.
 
 > [tab] FIX Specification
 >

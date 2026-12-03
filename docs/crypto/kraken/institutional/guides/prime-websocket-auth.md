@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/guides/prime-websocket-auth'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Prime WebSocket Authentication
@@ -30,16 +30,18 @@ WebSocket connections must be authenticated by signing the request and sending t
 > | Header | Type | Description |
 > | - | - | - |
 > | **ApiKey** | string | Your Kraken API key |
-> | **ApiSign** | string | base64-encoded signature |
-> | **ApiTimestamp** | string | An ISO-8601 UTC string of the form `2019-02-13T05:17:32.000000Z` |
+> | **ApiSign** | string | URL-safe base64-encoded HMAC-SHA256 signature. See **Signature Generation**. |
+> | **ApiTimestamp** | string | The current time as an ISO-8601 UTC string with microseconds, of the form `2019-02-13T05:17:32.000000Z`. Use the same value in the signature. |
 
 > [tab] Signature Generation
 >
-> The signature is a base64 encoded sha256 HMAC using the API secret of the following:
+> The signature is an HMAC-SHA256 of the following string, keyed with your API secret and encoded as URL-safe base64 (RFC 4648 section 5, with `=` padding). Standard base64 uses `+` and `/` instead of `-` and `_` and is rejected.
 >
 > ```
 > GET\n<ApiTimestamp>\n<host>\n<path>
 > ```
+>
+> `<host>` is the WebSocket host name without the scheme or port, and `<path>` is `/ws/v1`.
 >
 > For example:
 >
@@ -61,8 +63,8 @@ WebSocket connections must be authenticated by signing the request and sending t
 > api_key = "<apikey>"
 > api_secret = "<apisecret>"
 >
-> utc_now = datetime.datetime.utcnow()
-> utc_datetime = utc_now.strftime("%Y-%m-%dT%H:%M:%S.000000Z")
+> utc_now = datetime.datetime.now(datetime.timezone.utc)
+> utc_datetime = utc_now.strftime("%Y-%m-%dT%H:%M:%S.%fZ")
 >
 > host = "<websocket host>"  # wss.sandbox.prime.kraken.com, for example
 > path = "/ws/v1"
@@ -74,11 +76,10 @@ WebSocket connections must be authenticated by signing the request and sending t
 >     path,
 > ])
 >
-> hash = hmac.new(
->     api_secret.encode('ascii'), params.encode('ascii'), hashlib.sha256)
-> hash.hexdigest()
+> digest = hmac.new(
+>     api_secret.encode('ascii'), params.encode('ascii'), hashlib.sha256).digest()
 >
-> signature = base64.urlsafe_b64encode(hash.digest()).decode()
+> signature = base64.urlsafe_b64encode(digest).decode()
 >
 > header = {
 >     "ApiKey": api_key,
@@ -105,8 +106,8 @@ For initial Prime access and onboarding, contact Kraken support at [prime\_tradi
 
 After your Prime account is onboarded, you can create and manage API keys self-service from the [Prime UI API settings](https://pro.kraken.com/app/prime/api-settings). Sign in with your standard Kraken Pro credentials.
 
-You will need separate API keys for the sandbox and production environments.
+You need separate API keys for the sandbox and production environments.
 
-## Rate Limits
+## Connection limits
 
-There is no limit to how many concurrent websocket connections you're allowed, though this may change in the future. If you expect to have more than \~10 active connections, please contact [prime\_trading@kraken.com](mailto:prime_trading@kraken.com).
+There is currently no limit on the number of concurrent WebSocket connections. This may change in the future. If you expect to have more than about 10 active connections, contact [prime\_trading@kraken.com](mailto:prime_trading@kraken.com).

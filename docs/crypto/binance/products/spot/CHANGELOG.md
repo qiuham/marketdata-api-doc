@@ -2,12 +2,23 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/CHANGELOG
 api_type: Changelog
-updated_at: 2026-12-02 18:40:19.899809
+updated_at: 2026-12-03 18:37:40.631283
 ---
 
 # CHANGELOG for Binance's API
 
-**Last Updated: 2026-11-30**
+**Last Updated: 2026-12-03**
+
+### 2026-12-03
+
+- Documentation correction: `aboveIcebergQty` and `belowIcebergQty` are `DECIMAL`. They were
+  previously documented as `LONG`. API behavior is unchanged. This affects the following requests:
+  - REST API:
+    [`POST /api/v3/orderList/oco`](/catalog/core-trading-spot-trading/api/rest-api/trade#order-list-oco)
+  - WebSocket API:
+    [`orderList.place.oco`](/catalog/core-trading-spot-trading/api/ws-api/trade#order-list-place-oco)
+
+---
 
 ### 2026-11-30
 
@@ -3501,7 +3512,18 @@ USER DATA STREAM
 
 # 更新日志
 
-**最近更新：2026-11-30**
+**最近更新：2026-12-03**
+
+### 2026-12-03
+
+- 文档更正：`aboveIcebergQty` 和 `belowIcebergQty` 的类型为 `DECIMAL`，此前文档误写为
+  `LONG`。API 行为没有变化。此更正影响以下请求：
+  - REST
+    API：[`POST /api/v3/orderList/oco`](/catalog/core-trading-spot-trading/api/rest-api/trade#order-list-oco)
+  - WebSocket
+    API：[`orderList.place.oco`](/catalog/core-trading-spot-trading/api/ws-api/trade#order-list-place-oco)
+
+---
 
 ### 2026-11-30
 

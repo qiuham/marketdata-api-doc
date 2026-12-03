@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/data-download-center
 api_type: Guide
-updated_at: 2026-12-02 19:13:25.174399
+updated_at: 2026-12-03 19:12:15.190831
 ---
 
 # Data Download Center

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/common-definition
 api_type: Guide
-updated_at: 2026-12-02 18:42:52.053448
+updated_at: 2026-12-03 18:40:03.530367
 ---
 
 # Public Endpoints Info
@@ -316,6 +316,32 @@ The `MIN_NOTIONAL` filter defines the minimum notional value allowed for an orde
 order's notional value is the `price` \* `quantity`. Since `MARKET` orders have no price, the mark
 price is used.
 
+### POSITION_RISK_CONTROL
+
+> **/exchangeInfo format:**
+
+```javascript
+  {
+    "positionControlSide": "NONE",
+    "filterType": "POSITION_RISK_CONTROL"
+  }
+```
+
+The `POSITION_RISK_CONTROL` filter defines whether a symbol is currently subject to trading
+restrictions.
+
+`positionControlSide` can be:
+
+- `NONE` - symbol under no risk control
+- `LONG` - symbol under risk control, new long positions cannot be opened. Closing existing
+  positions is not affected. Rejected orders return [-4106 SYMBOL_REDUCE_ONLY_BUY](./error-code).
+- `SHORT` - symbol under risk control, new short positions cannot be opened. Closing existing
+  positions is not affected. Rejected orders return [-4107 SYMBOL_REDUCE_ONLY_SELL](./error-code).
+- `BOTH` - symbol under risk control, any buy or sell order that can increase a position will be
+  rejected; only orders that reduce an existing position are allowed (`reduceOnly=true` in One-way
+  Mode, closing orders via `positionSide` in Hedge Mode). Rejected orders return
+  [-4105 SYMBOL_REDUCE_ONLY](./error-code).
+
 ---
 
 # 公开API参数
@@ -599,3 +625,27 @@ lots是拍卖术语，这个过滤器对订单中的`quantity`也就是数量参
 
 MIN_NOTIONAL过滤器定义了交易对订单所允许的最小名义价值(成交额)。订单的名义价值是`价格`\*`数量`。由于`MARKET`订单没有价格，因此会使用 mark
 price 计算。
+
+### POSITION_RISK_CONTROL 持仓风控过滤器
+
+> **/exchangeInfo 响应中的格式:**
+
+```javascript
+  {
+    "positionControlSide": "NONE",
+    "filterType": "POSITION_RISK_CONTROL"
+  }
+```
+
+POSITION_RISK_CONTROL 过滤器定义了交易对当前是否受到交易限制。
+
+`positionControlSide` 取值：
+
+- `NONE` - 交易对不受风控限制
+- `LONG` - 交易对受风控限制，不能新开多仓。平掉已有持仓不受影响。被拒绝的订单返回
+  [-4106 SYMBOL_REDUCE_ONLY_BUY](./error-code)。
+- `SHORT` - 交易对受风控限制，不能新开空仓。平掉已有持仓不受影响。被拒绝的订单返回
+  [-4107 SYMBOL_REDUCE_ONLY_SELL](./error-code)。
+- `BOTH` - 交易对受风控限制，任何可能增加持仓量的买单或卖单都会被拒绝；仅允许减少已有持仓的订单（单向持仓下为
+  `reduceOnly=true`，双向持仓下通过 `positionSide` 平仓）。被拒绝的订单返回
+  [-4105 SYMBOL_REDUCE_ONLY](./error-code)。

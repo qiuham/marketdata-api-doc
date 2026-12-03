@@ -10,16 +10,16 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-websocket/currency-conversion'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Currency Conversion
 
-> Public channel for streaming real-time currency conversion rates.
+> Authenticated channel for streaming real-time currency conversion rates.
 
 > [!NOTE]
 >
-> Public channel. Connect to: `wss://wss.prime.kraken.com/ws/v1`
+> Authenticated channel. Connect to: `wss://wss.prime.kraken.com/ws/v1`
 
 Request for stream of currency conversion rates.
 
@@ -55,11 +55,11 @@ Request for stream of currency conversion rates.
 >
 > **Throttle** `string`
 >
-> Optional throttle interval for conversion rate updates. Minimal/default value: 10s.
+> Optional throttle interval for conversion rate updates, as a duration such as `15s`. Minimum and default value: `10s`.
 >
 > **Tolerance** `string`
 >
-> Optional param to indicate what conversion rate percent change should trigger sending out an update. Minimal/default value: 0.0001 which means 1 bps.
+> Optional relative change in the conversion rate that triggers an update, as a fraction. Minimum and default value: `0.0001` (1 bps).
 
 > [tab] Example
 >
@@ -129,11 +129,11 @@ Request for stream of currency conversion rates.
 >
 > Currency conversion rate.
 >
-> **Status** `string` *required*
+> **Status** `string`
 >
-> Status of the conversion rate.
+> Status of the conversion rate, `Online` or `Offline`.
 >
-> **ConversionPath** `string` *required*
+> **ConversionPath** `string`
 >
 > Path used for the conversion.
 

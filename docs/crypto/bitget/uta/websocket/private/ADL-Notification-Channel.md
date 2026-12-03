@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/websocket/private/ADL-Notification-Channel
 api_type: WebSocket
-updated_at: 2026-12-02 19:13:39.426570
+updated_at: 2026-12-03 19:12:28.298602
 ---
 
 # ADL Notification Channel

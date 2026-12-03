@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/api-reference/wallet/list-positions-for-a-user-or-market'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # List positions for a user or market

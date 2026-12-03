@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/classic-spot-account
 api_type: REST
-updated_at: 2026-12-02 19:14:19.891810
+updated_at: 2026-12-03 19:13:06.718953
 ---
 
 # Classic Spot Account API

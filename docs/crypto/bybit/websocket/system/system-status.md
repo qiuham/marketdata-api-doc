@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/websocket/system/system-status
 api_type: WebSocket
-updated_at: 2026-12-02 19:04:14.601027
+updated_at: 2026-12-03 19:01:13.368012
 ---
 
 # System Status

@@ -10,18 +10,20 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-websocket/market-data-snapshot'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Market Data Snapshot
 
-> Public channel for streaming real-time bid/offer levels for a security.
+> Authenticated channel for streaming real-time bid/offer levels for a security.
 
 > [!NOTE]
 >
-> Public channel. Connect to: `wss://wss.prime.kraken.com/ws/v1`
+> Authenticated channel. Connect to: `wss://wss.prime.kraken.com/ws/v1`
 
-Request stream of MarketDataSnapshot messages. To stream security pricing with real-time bid/offer levels.
+Request stream of MarketDataSnapshot messages to get real-time bid and offer levels for a security.
+
+By default, levels are size buckets taken from the Security `SizeBuckets`. Each level gives the price to trade the bucket `Size`, so consecutive levels can have the same price. Set `PriceIncrement` to get price levels instead.
 
 ## Subscribe Request
 
@@ -47,11 +49,11 @@ Request stream of MarketDataSnapshot messages. To stream security pricing with r
 >
 > **Symbol** `string` *required*
 >
-> Security to request (e.g. `BTC-USD`).
+> Security to request (for example, `BTC-USD`).
 >
 > **Throttle** `string`
 >
-> Optional throttle duration for updates, defaults to configured MinMarketDataThrottle. Valid time units are "ns", "us", "ms", "s".
+> Optional throttle duration for updates, defaults to configured MinMarketDataThrottle. A throttle is a time duration with units, for example `"300ms"` or `"500us"`. Valid time units are "ns", "us", "ms", "s".
 >
 > **PriceIncrement** `string`
 >
@@ -63,7 +65,7 @@ Request stream of MarketDataSnapshot messages. To stream security pricing with r
 >
 > **SizeBuckets** `array`
 >
-> A list of sizes to return price levels for; defaults to configured Security SizeBuckets.
+> A list of sizes (decimal strings) to return price levels for; defaults to configured Security SizeBuckets.
 
 > [tab] Example
 >

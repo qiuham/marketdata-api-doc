@@ -2,12 +2,12 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN
 api_type: REST
-updated_at: 2026-12-02 19:09:09.494918
+updated_at: 2026-12-03 19:06:02.466689
 ---
 
-# Gate API v4.106.187
+# Gate API v4.106.189
 
-v4.106.187 · Stable
+v4.106.189 · Stable
 
 
 欢迎使用 Gate API APIv4 接口提供了现货、杠杆、合约交易相关的操作，包括公共接口查询市场行情，以及需要认证的私有接口， 实现基于 API 的自动交易。
@@ -104,6 +104,19 @@ DANGER
 即使是提交问题，也切勿将API key信息提交给客服及他人，否则会有严重的资产风险。如果已经不小心泄漏，请将已有API删除并重新生成。
 
 #  Changelog
+
+**v4.106.189**
+
+2026-12-02
+
+  * 恢复公开 API 契约中的 `GET /otc/stable_coin/order/detail`。必填查询参数 `order_id` 为 int64，取自稳定币订单列表的 `data.lists[].id`。响应在 `data` 中返回单笔线上订单，其中 `pay_amount`、`get_amount`、`actual_get_amount` 和 `rate` 为放大 10^8 倍的字符串。
+
+**v4.106.188**
+
+2026-11-30
+
+  * `POST /futures/{settle}/batch_cancel_orders` 的逐笔撤单结果新增可选字符串字段 `contract`。撤单成功时返回合约标识，失败时字段可为空字符串或省略。
+  * `GET /spot/account_book` 补充两个股票代币分红 `code` 的说明。`150401` 表示分红扣款，`150402` 表示分红入账。
 
 **v4.106.187**
 
@@ -3413,6 +3426,8 @@ T3': `组织A`账户`103`下做多单后，市场深度匹配到`101`账户下�
   * 150203 : 转入资金
   * 150204 : 转出资金
   * 150208 :
+  * 150401 : 股票代币分红扣款
+  * 150402 : 股票代币分红入账
   * 180101 : Alpha 代币下架退款
 
 ####  划转

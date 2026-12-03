@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/webhook-merchant-qr-code
 api_type: Guide
-updated_at: 2026-12-02 18:44:55.494728
+updated_at: 2026-12-03 18:41:51.300144
 ---
 
 # Merchant QR Code Notification

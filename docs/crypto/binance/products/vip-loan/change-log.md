@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/vip-loan/change-log
 api_type: Changelog
-updated_at: 2026-12-02 18:39:13.708457
+updated_at: 2026-12-03 18:36:30.704087
 ---
 
 # Change Log

@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-websocket/execution-report'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Execution Report
@@ -51,7 +51,7 @@ Request stream of Execution Reports. All order responses and updates are sent as
 >
 > **EndDate** `string`
 >
-> If provided, the subscription will return execution reports that were published before this time.
+> If provided, the subscription will return execution reports that were published before this time. An ISO-8601 UTC string of the form 2019-02-13T05:17:32.000000Z.
 >
 > **Symbol** `string`
 >
@@ -59,7 +59,7 @@ Request stream of Execution Reports. All order responses and updates are sent as
 >
 > **Statuses** `array`
 >
-> If provided, comma-separated statuses of orders to include e.g. New,Filled.
+> If provided, array of order statuses to include, for example `["New", "Filled"]`. A comma-separated string is not supported and returns no data.
 >
 > **OrderID** `string`
 >
@@ -73,7 +73,7 @@ Request stream of Execution Reports. All order responses and updates are sent as
 >
 > ```json theme={null}
 > {
->   "reqid": 5,
+>   "reqid": 6,
 >   "type": "subscribe",
 >   "streams": [
 >     {
@@ -156,7 +156,7 @@ Request stream of Execution Reports. All order responses and updates are sent as
 >
 > **ExecType** `string` *required*
 >
-> Describes the specific execution. Possible values: `New`, `Trade`, `Canceled`, `Replaced`, `PendingCancel`, `Stopped`, `Rejected`, `PendingNew`, `Restated`, `PendingReplace`, `CancelRejected`, `ReplaceRejected`, `PendingResume`, `Resumed`, `PendingPause`, `Paused`, `Triggered`, `Started`
+> Describes the specific execution. Possible values: `New`, `Trade`, `Canceled`, `Replaced`, `PendingCancel`, `Stopped`, `Rejected`, `PendingNew`, `Restated`, `PendingReplace`, `CancelRejected`, `ReplaceRejected`, `PendingResume`, `Resumed`, `PauseRequest`, `PendingPause`, `Paused`, `Triggered`, `Started`
 >
 > **OrdStatus** `string` *required*
 >
@@ -172,7 +172,7 @@ Request stream of Execution Reports. All order responses and updates are sent as
 >
 > **Price** `string`
 >
-> Order limit price, required when OrdType=Limit.
+> Order limit price. Present when `OrdType` is `Limit`.
 >
 > **Currency** `string` *required*
 >
@@ -180,7 +180,7 @@ Request stream of Execution Reports. All order responses and updates are sent as
 >
 > **LeavesQty** `string` *required*
 >
-> Quantity open for further execution.
+> Quantity open for further execution. If the OrdStatus is Canceled or Rejected (the order is no longer active), LeavesQty can be 0; otherwise LeavesQty = OrderQty − CumQty.
 >
 > **CumQty** `string` *required*
 >
@@ -210,17 +210,73 @@ Request stream of Execution Reports. All order responses and updates are sent as
 >
 > Last fee, specified when ExecType=Trade.
 >
+> **LastFeeCurrency** `string`
+>
+> Last fee currency, specified when ExecType=Trade. This may differ from the cumulative fee currency.
+>
 > **CumAmt** `string`
 >
-> Total amount filled. Always in Amount currency.
+> Total amount filled, in `AmountCurrency`.
+>
+> **CumFee** `string`
+>
+> Total fee charged on the order so far, in `FeeCurrency`.
+>
+> **FeeCurrency** `string`
+>
+> Currency of `CumFee`.
+>
+> **OrdRejReason** `string`
+>
+> Order reject reason, specified when ExecType=Rejected. Possible values: `UnknownSymbol`, `OrderExceedsLimit`, `TooLateToEnter`, `UnknownOrder`, `DuplicateOrder`, `StaleRequest`, `InternalError`, `BrokerOption`, `RateLimit`, `ForceCancel`, `ImmediateOrderDidNotCross`, `PostOnlyOrderWouldCross`, `InvalidStrategy`, `QuoteRequestTimeout`, `QuoteExpired`, `NoAvailableMarket`
+>
+> **CxlRejReason** `string`
+>
+> Cancel reject reason, specified when ExecType=CancelRejected or ExecType=ReplaceRejected. Possible values: `UnknownOrder`, `Broker`, `OrderAlreadyInPendingCancelOrPendingReplaceStatus`, `DuplicateClOrdID`, `TooLateToCancel`, `StaleRequest`, `RateLimit`, `InvalidStrategy`, `Other`
+>
+> **QuoteID** `string`
+>
+> Server assigned QuoteID for RFQ orders.
+>
+> **RFQID** `string`
+>
+> Server assigned RFQID for RFQ orders.
 >
 > **AmountCurrency** `string` *required*
 >
 > Currency of Amount.
 >
+> **SessionID** `string`
+>
+> Session ID that submitted this order.
+>
+> **CancelSessionID** `string`
+>
+> If specified, the order is canceled when this session is closed.
+>
+> **Strategy** `string`
+>
+> Name of the order strategy, if one was specified on the order.
+>
+> **DecisionStatus** `string`
+>
+> Whether the order is working. Possible values include `Active`, `WaitingForStartTime`, `WaitingForTrigger` (a stop order whose trigger price has not been reached), `PendingPause`, `Paused` and `PendingResume`.
+>
+> **Parameters** `object`
+>
+> Order strategy parameters from the order.
+>
+> **AllowedSlippage** `string`
+>
+> Allowed slippage as an absolute value (for example, `0.001` = 10 bps), if specified on the order.
+>
+> **Text** `string`
+>
+> Human-readable error message.
+>
 > **CustomerUser** `string`
 >
-> The customer user associated with this execution report.
+> The Prime API user associated with this execution report.
 >
 > **ExternalComments** `string`
 >
@@ -260,7 +316,10 @@ Request stream of Execution Reports. All order responses and updates are sent as
 >       "LastFee": "0",
 >       "CumAmt": "0",
 >       "AmountCurrency": "USD",
->       "CustomerUser": "tom@company.com"
+>       "CustomerUser": "tom@company.com",
+>       "Parameters": {
+>         "ErrorAction": "Pause"
+>       }
 >     }
 >   ]
 > }

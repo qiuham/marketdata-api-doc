@@ -10,14 +10,14 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/guides/overview'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Institutional overview
 
 > OTC trading, custody, and prime brokerage APIs — designed for institutions managing large positions or client assets
 
-Kraken's Institutional platform covers four distinct services, each purpose-built for a specific use case. Access to all Institutional APIs requires onboarding through your Kraken Account Manager.
+Kraken's Institutional platform covers three services: OTC, Custody, and Prime. Prime is available over REST, FIX, and WebSocket. Access to all Institutional APIs requires onboarding through your Kraken Account Manager.
 
 ## Services overview
 
@@ -25,8 +25,9 @@ Kraken's Institutional platform covers four distinct services, each purpose-buil
 | :- | :- | :- |
 | **OTC** | Execute large block trades off the order book with minimal market impact | REST |
 | **Custody** | Secure digital asset storage with segregated accounts, deposits, and withdrawals | REST |
-| **Prime FIX** | Low-latency institutional order management via FIX 4.4 | FIX 4.4 |
-| **Prime WebSocket** | Real-time market data, order updates, and account event streaming | WebSocket |
+| **Prime REST** | Settle Prime trading activity through settlement batches | REST |
+| **Prime FIX** | Order entry, order updates, and market data over FIX 4.4 | FIX 4.4 |
+| **Prime WebSocket** | Order entry, RFQ, market data, and real-time account streams | WebSocket |
 
 ## What can I build?
 
@@ -40,11 +41,11 @@ Kraken's Institutional platform covers four distinct services, each purpose-buil
 
 > [card] Prime order management
 >
-> Use **Prime FIX** for deterministic, low-latency order routing with cancel-on-disconnect, session-based message replay, and co-location at Equinix London. Designed for systematic and HFT workflows.
+> Use **Prime FIX** for session-based order entry and market data, with cancel on disconnect and FIX message recovery on order sessions. Suited to systematic trading workflows that already speak FIX.
 
 > [card] Real-time prime data
 >
-> Use **Prime WebSocket** to stream live order book data, fills, open positions, and account balances into your own execution or risk systems.
+> Use **Prime WebSocket** to place orders, request quotes, and stream market data, fills, exposure, and balances into your own execution or risk systems. Use **Prime REST** to settle the resulting positions.
 
 ## Choosing your protocol
 
@@ -52,16 +53,17 @@ Kraken's Institutional platform covers four distinct services, each purpose-buil
 | :- | :- |
 | Large off-book trade at a specific price | OTC REST |
 | Programmatic custody and asset movement | Custody REST |
-| Low-latency order management with replay | Prime FIX |
-| Real-time fills and position data | Prime WebSocket |
-| Combined order entry + data streaming | Prime FIX + Prime WebSocket |
+| Order entry with FIX session recovery | Prime FIX |
+| Order entry, RFQ, and real-time fills, exposure, and balances | Prime WebSocket |
+| FIX order entry plus account streams such as balances and exposure | Prime FIX + Prime WebSocket |
+| Settlement of Prime trades | Prime REST |
 
 ## Getting started
 
 All Institutional API access requires onboarding. Contact your Account Manager or reach out at [institutional@kraken.com](mailto:institutional@kraken.com) to:
 
 * Request API credentials for the services you need
-* Arrange co-location if using Prime FIX
+* Get your FIX session details and allowlist your IP addresses if using Prime FIX
 * Complete any required NDA or compliance documentation
 
 > [card] [Custody REST authentication](https://docs.kraken.com/institutional/guides/custody-rest-auth.md)

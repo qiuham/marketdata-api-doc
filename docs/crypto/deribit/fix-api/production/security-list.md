@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/security-list
 api_type: FIX
-updated_at: 2026-12-02 19:12:09.907720
+updated_at: 2026-12-03 19:10:14.480421
 ---
 
 # Security List(y) (Production FIX API)

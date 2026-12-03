@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-websocket/order-control-request'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Order Control Request
@@ -21,7 +21,7 @@ updated_at: 2026-12-02
 >
 > Authenticated channel. Connect to: `wss://wss.prime.kraken.com/ws/v1`
 
-Command used to Pause or Resume an open order. Results of this command will be visible in the Order and ExecutionReport streams.
+Command used to pause or resume an open order, for example a `SteadyPace` order. Results of this command will be visible in the Order and ExecutionReport streams.
 
 ## Request
 
@@ -47,11 +47,11 @@ Command used to Pause or Resume an open order. Results of this command will be v
 >
 > **OrigClOrdID** `string`
 >
-> Client Order ID of the order to submit the control request for, one of OrderID, OrigClOrdID is required.
+> `ClOrdID` of the latest accepted request for the order. Either `OrderID` or `OrigClOrdID` is required.
 >
 > **OrderID** `string`
 >
-> Order ID of the order to submit the control request for, one of OrderID, OrigClOrdID is required.
+> `OrderID` of the order. Either `OrderID` or `OrigClOrdID` is required.
 >
 > **TransactTime** `string` *required*
 >

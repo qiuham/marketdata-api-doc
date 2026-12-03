@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-websocket/balance'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Balance
@@ -116,7 +116,7 @@ Request for stream of Balance updates. Provides real-time account balance inform
 >
 > **Equivalent** `object`
 >
-> If requested equivalent balance amount, will provide a Balance update in the specified equivalent currency.
+> The balance converted to `EquivalentCurrency`. Present when the subscription sets `EquivalentCurrency`.
 >
 > **properties**
 >

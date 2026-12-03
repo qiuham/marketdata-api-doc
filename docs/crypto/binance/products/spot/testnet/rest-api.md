@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/testnet/rest-api
 api_type: Guide
-updated_at: 2026-12-02 18:47:15.605748
+updated_at: 2026-12-03 18:44:19.776289
 ---
 
 # Public Rest API for Binance SPOT Testnet
@@ -3257,7 +3257,7 @@ other.
 | quantity                  | DECIMAL | Yes       | Quantity for both orders of the order list.                                                                                                                                                                                                                                                                       |
 | aboveType                 | ENUM    | Yes       | Supported values: `STOP_LOSS_LIMIT`, `STOP_LOSS`, `LIMIT_MAKER`, `TAKE_PROFIT`, `TAKE_PROFIT_LIMIT`                                                                                                                                                                                                               |
 | aboveClientOrderId        | STRING  | No        | Arbitrary unique ID among open orders for the above order. Automatically generated if not sent                                                                                                                                                                                                                    |
-| aboveIcebergQty           | LONG    | No        | Note that this can only be used if `aboveTimeInForce` is `GTC`.                                                                                                                                                                                                                                                   |
+| aboveIcebergQty           | DECIMAL | No        | Note that this can only be used if `aboveTimeInForce` is `GTC`.                                                                                                                                                                                                                                                   |
 | abovePrice                | DECIMAL | No        | Can be used if `aboveType` is `STOP_LOSS_LIMIT` , `LIMIT_MAKER`, or `TAKE_PROFIT_LIMIT` to specify the limit price.                                                                                                                                                                                               |
 | aboveStopPrice            | DECIMAL | No        | Can be used if `aboveType` is `STOP_LOSS`, `STOP_LOSS_LIMIT`, `TAKE_PROFIT`, `TAKE_PROFIT_LIMIT`. <br>Either `aboveStopPrice` or `aboveTrailingDelta` or both, must be specified.                                                                                                                                 |
 | aboveTrailingDelta        | LONG    | No        | See [Trailing Stop order FAQ](../faqs/trailing-stop-faq.md).                                                                                                                                                                                                                                                      |
@@ -3269,7 +3269,7 @@ other.
 | abovePegOffsetValue       | INT     | NO        |                                                                                                                                                                                                                                                                                                                   |
 | belowType                 | ENUM    | Yes       | Supported values: `STOP_LOSS`, `STOP_LOSS_LIMIT`, `TAKE_PROFIT`,`TAKE_PROFIT_LIMIT`                                                                                                                                                                                                                               |
 | belowClientOrderId        | STRING  | No        | Arbitrary unique ID among open orders for the below order. Automatically generated if not sent                                                                                                                                                                                                                    |
-| belowIcebergQty           | LONG    | No        | Note that this can only be used if `belowTimeInForce` is `GTC`.                                                                                                                                                                                                                                                   |
+| belowIcebergQty           | DECIMAL | No        | Note that this can only be used if `belowTimeInForce` is `GTC`.                                                                                                                                                                                                                                                   |
 | belowPrice                | DECIMAL | No        | Can be used if `belowType` is `STOP_LOSS_LIMIT`, `TAKE_PROFIT_LIMIT`, or `LIMIT_MAKER` to specify the limit price.                                                                                                                                                                                                |
 | belowStopPrice            | DECIMAL | No        | Can be used if `belowType` is `STOP_LOSS`, `STOP_LOSS_LIMIT`, `TAKE_PROFIT` or `TAKE_PROFIT_LIMIT`. Either `belowStopPrice` or `belowTrailingDelta` or both, must be specified. <br>Either `belowStopPrice` or `belowTrailingDelta` or both, must be specified.                                                   |
 | belowTrailingDelta        | LONG    | No        | See [Trailing Stop order FAQ](../faqs/trailing-stop-faq.md).                                                                                                                                                                                                                                                      |
@@ -3518,11 +3518,11 @@ Place an OTOCO.
 - An OTOCO (One-Triggers-One-Cancels-the-Other) is an order list comprised of 3 orders.
 - The first order is called the **working order** and must be `LIMIT` or `LIMIT_MAKER`. Initially,
   only the working order goes on the order book.
-  - The behavior of the working order is the same as the [OTO](#new-order-list---oto-trade).
+  - The behavior of the working order is the same as the [OTO](#new-order-list-oto-trade).
 - OTOCO has 2 pending orders (pending above and pending below), forming an OCO pair. The pending
   orders are only placed on the order book when the working order gets **fully filled**.
   - The rules of the pending above and pending below follow the same rules as the
-    [Order list OCO](#new-order-list---oco-trade).
+    [Order list OCO](#new-order-list-oco-trade).
 - OTOCOs add **3 orders** to the `EXCHANGE_MAX_NUM_ORDERS` filter and `MAX_NUM_ORDERS` filter.
 
 **Weight:** 1
@@ -8174,7 +8174,7 @@ other.
 | quantity                  | DECIMAL | Yes       | Quantity for both orders of the order list.                                                                                                                                                                                                                                                                       |
 | aboveType                 | ENUM    | Yes       | Supported values: `STOP_LOSS_LIMIT`, `STOP_LOSS`, `LIMIT_MAKER`, `TAKE_PROFIT`, `TAKE_PROFIT_LIMIT`                                                                                                                                                                                                               |
 | aboveClientOrderId        | STRING  | No        | Arbitrary unique ID among open orders for the above order. Automatically generated if not sent                                                                                                                                                                                                                    |
-| aboveIcebergQty           | LONG    | No        | Note that this can only be used if `aboveTimeInForce` is `GTC`.                                                                                                                                                                                                                                                   |
+| aboveIcebergQty           | DECIMAL | No        | Note that this can only be used if `aboveTimeInForce` is `GTC`.                                                                                                                                                                                                                                                   |
 | abovePrice                | DECIMAL | No        | Can be used if `aboveType` is `STOP_LOSS_LIMIT` , `LIMIT_MAKER`, or `TAKE_PROFIT_LIMIT` to specify the limit price.                                                                                                                                                                                               |
 | aboveStopPrice            | DECIMAL | No        | Can be used if `aboveType` is `STOP_LOSS`, `STOP_LOSS_LIMIT`, `TAKE_PROFIT`, `TAKE_PROFIT_LIMIT`. <br>Either `aboveStopPrice` or `aboveTrailingDelta` or both, must be specified.                                                                                                                                 |
 | aboveTrailingDelta        | LONG    | No        | See [Trailing Stop order FAQ](../faqs/trailing-stop-faq.md).                                                                                                                                                                                                                                                      |
@@ -8186,7 +8186,7 @@ other.
 | abovePegOffsetValue       | INT     | NO        |                                                                                                                                                                                                                                                                                                                   |
 | belowType                 | ENUM    | Yes       | Supported values: `STOP_LOSS`, `STOP_LOSS_LIMIT`, `TAKE_PROFIT`,`TAKE_PROFIT_LIMIT`                                                                                                                                                                                                                               |
 | belowClientOrderId        | STRING  | No        | Arbitrary unique ID among open orders for the below order. Automatically generated if not sent                                                                                                                                                                                                                    |
-| belowIcebergQty           | LONG    | No        | Note that this can only be used if `belowTimeInForce` is `GTC`.                                                                                                                                                                                                                                                   |
+| belowIcebergQty           | DECIMAL | No        | Note that this can only be used if `belowTimeInForce` is `GTC`.                                                                                                                                                                                                                                                   |
 | belowPrice                | DECIMAL | No        | Can be used if `belowType` is `STOP_LOSS_LIMIT`, `TAKE_PROFIT_LIMIT`, or `LIMIT_MAKER` to specify the limit price.                                                                                                                                                                                                |
 | belowStopPrice            | DECIMAL | No        | Can be used if `belowType` is `STOP_LOSS`, `STOP_LOSS_LIMIT`, `TAKE_PROFIT` or `TAKE_PROFIT_LIMIT`. Either `belowStopPrice` or `belowTrailingDelta` or both, must be specified. <br>Either `belowStopPrice` or `belowTrailingDelta` or both, must be specified.                                                   |
 | belowTrailingDelta        | LONG    | No        | See [Trailing Stop order FAQ](../faqs/trailing-stop-faq.md).                                                                                                                                                                                                                                                      |
@@ -8435,11 +8435,11 @@ Place an OTOCO.
 - An OTOCO (One-Triggers-One-Cancels-the-Other) is an order list comprised of 3 orders.
 - The first order is called the **working order** and must be `LIMIT` or `LIMIT_MAKER`. Initially,
   only the working order goes on the order book.
-  - The behavior of the working order is the same as the [OTO](#new-order-list---oto-trade).
+  - The behavior of the working order is the same as the [OTO](#new-order-list-oto-trade).
 - OTOCO has 2 pending orders (pending above and pending below), forming an OCO pair. The pending
   orders are only placed on the order book when the working order gets **fully filled**.
   - The rules of the pending above and pending below follow the same rules as the
-    [Order list OCO](#new-order-list---oco-trade).
+    [Order list OCO](#new-order-list-oco-trade).
 - OTOCOs add **3 orders** to the `EXCHANGE_MAX_NUM_ORDERS` filter and `MAX_NUM_ORDERS` filter.
 
 **Weight:** 1

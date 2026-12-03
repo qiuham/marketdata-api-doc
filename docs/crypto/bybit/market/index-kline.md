@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/market/index-kline
 api_type: Market Data
-updated_at: 2026-12-02 19:02:58.377258
+updated_at: 2026-12-03 18:59:56.698641
 ---
 
 # Get Index Price Kline

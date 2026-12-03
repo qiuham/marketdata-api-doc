@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-websocket/subscribe'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Subscribe
@@ -19,9 +19,9 @@ updated_at: 2026-12-02
 
 > [!NOTE]
 >
-> Public channel. Connect to: `wss://wss.prime.kraken.com/ws/v1`
+> Authenticated channel. Connect to: `wss://wss.prime.kraken.com/ws/v1`
 
-Send a subscription request to begin a stream of data. An example request that subscribes to data.
+Send a subscription request to begin a stream of data.
 
 ## Request
 
@@ -47,7 +47,7 @@ Send a subscription request to begin a stream of data. An example request that s
 >
 > **name** `string` *required*
 >
-> Subscription name (e.g., "Security", "MarketDataSnapshot", "ExecutionReport").
+> Subscription name (for example, "Security", "MarketDataSnapshot", "ExecutionReport").
 >
 > **...** `various`
 >
@@ -87,7 +87,7 @@ Send a subscription request to begin a stream of data. An example request that s
 >
 > **type** `string` *required*
 >
-> The type of message sent. This document describes all valid message types.
+> The stream name of the data, for example `MarketDataSnapshot`, or `error` for an error response.
 >
 > **tag** `string`
 >
@@ -115,7 +115,11 @@ Send a subscription request to begin a stream of data. An example request that s
 >
 > **next** `string`
 >
-> If paging, tag for next page of data.
+> Present when more data is available. Pass it as `after` in a [page](https://docs.kraken.com/institutional/api-reference/prime-websocket/page.md) request to get the next page.
+>
+> **page** `boolean`
+>
+> `true` on messages that answer a [page](https://docs.kraken.com/institutional/api-reference/prime-websocket/page.md) request.
 
 > [tab] Example
 >
@@ -158,7 +162,28 @@ Send a subscription request to begin a stream of data. An example request that s
 
 ## Notes
 
-* `reqid` cannot be equal to 0.
+* `reqid` cannot be equal to 0. Send a unique `reqid` on each request; the server echoes it on every response to that request.
+* `ts` is optional on requests, but we recommend sending it.
 * `seqNum` is for debug purposes only, the client is not required to do any sequencing.
 * If a request requires responses with different types, then multiple responses may have the `initial` flag set for different types.
 * `action` is either `Update` or `Remove` and tells the client if the given entity should be removed or added/updated. The key for a given entity depends on the message type.
+* Message types, stream names and field names are case-sensitive. For example, a `ping` request is rejected with `Unauthorized command: ping`.
+
+## Errors
+
+An error response has `type` set to `error`, the `reqid` of the failed request, a `seq` number (not `seqNum`) and an `error` object with a numeric `code` and a human-readable `msg`. See [Ping](https://docs.kraken.com/institutional/api-reference/prime-websocket/ping.md) for an example.
+
+## Types
+
+Fields in all Prime WebSocket messages use these encodings:
+
+| Type | Encoding |
+| :- | :- |
+| datetime | An ISO-8601 UTC string of the form `2019-02-13T05:17:32.000000Z` |
+| decimal | A string-encoded decimal, for example `"4.327"` for 4.327 |
+
+Fields documented as `string` that hold prices, quantities, amounts or fees are decimals.
+
+## Commands
+
+Commands such as [NewOrderSingle](https://docs.kraken.com/institutional/api-reference/prime-websocket/new-order-single.md) use the same envelope, with the command name in `type` and the command fields in a `data` array. A command can return an error response; otherwise, read its results from the matching subscription (for example, ExecutionReport for orders). A missing required field is not always reported. A NewOrderSingle without `TimeInForce` is rejected with an ExecutionReport, but an OrderCancelReplaceRequest without `Symbol` gets no response at all. Always set every required field.

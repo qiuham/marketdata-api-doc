@@ -2,10 +2,16 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/crypto-loan/change-log
 api_type: Changelog
-updated_at: 2026-12-02 18:43:47.993403
+updated_at: 2026-12-03 18:40:24.826550
 ---
 
 # Change Log
+
+## 2026-12-10
+
+- `GET /sapi/v2/loan/flexible/liquidation/history`: new response field `liquidationFeeCoin`, the
+  coin in which the liquidation fee is charged. It is USDT for liquidations from 2026-12-10 onward
+  and the collateral coin for earlier records.
 
 ## 2026-10-16
 
@@ -158,6 +164,11 @@ updated_at: 2026-12-02 18:43:47.993403
 ---
 
 # 更新日志
+
+## 2026-12-10
+
+- `GET /sapi/v2/loan/flexible/liquidation/history`：响应新增字段
+  `liquidationFeeCoin`，表示清算费用的扣费币种。2026-12-10 起的清算记录为 USDT，此前的历史记录为抵押币种。
 
 ## 2026-10-16
 

@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/api-reference/unified-fix-v2/header-trailer'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Header & Trailer
@@ -21,7 +21,7 @@ FIX
 session: admin
 35=\*
 
-The baseline specification for Unified FIX v2 is FIX 4.4. A standard header must be present at the start of every message in both directions, and a standard trailer closes every message. SenderCompID and TargetCompID are communicated by Kraken during onboarding.
+The baseline specification for Unified FIX - FCMs is FIX 4.4. A standard header must be present at the start of every message in both directions, and a standard trailer closes every message. SenderCompID and TargetCompID are communicated by Kraken during onboarding.
 
 ## Standard Header
 

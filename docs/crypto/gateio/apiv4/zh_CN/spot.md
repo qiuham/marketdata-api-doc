@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN/spot
 api_type: Trading
-updated_at: 2026-12-02 19:09:38.664906
+updated_at: 2026-12-03 19:06:33.924233
 ---
 
 # Spot
@@ -8219,179 +8219,22 @@ WARNING
 
 #  模型
 
-##  OrderCancel
+##  OrderPatch
 
 现货单详情
 
 类型 | 约束  
 ---|---  
-object | required: ["currency_pair","side","amount"]  
+object |   
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-id | string | Optional | readOnly: true | 订单 ID  
-text | string | Optional |  | 订单自定义信息，用户可以用该字段设置自定义 ID，用户自定义字段必须满足以下条件：  
-  
-1\. 必须以 `t-` 开头  
-2\. 不计算 `t-` ，长度不能超过 28 字节  
-3\. 输入内容只能包含数字、字母、下划线(_)、中划线(-) 或者点(.)  
-  
-除用户自定义信息以外，以下为内部保留字段，标识订单来源:  
-101 代表 `android` 下单  
-102 代表 `IOS` 下单  
-103 代表 `IPAD` 下单  
-104 代表 `webapp` 下单  
-3 代表 `web` 下单  
-2 代表 `apiv2` 下单  
-apiv4 代表 `apiv4` 下单  
-amend_text | string | Optional | readOnly: true | 用户修改订单时备注的信息  
-succeeded | boolean | Optional |  | 请求执行结果  
-label | string | Optional |  | 错误标识，当订单成功时该字段为空串  
-message | string | Optional |  | 错误详情，当订单成功时改字段为空串  
-create_time | string | Optional | readOnly: true | 订单创建时间  
-update_time | string | Optional | readOnly: true | 订单最新修改时间  
-create_time_ms | integer(int64) | Optional | readOnly: true | 订单创建时间，毫秒精度  
-update_time_ms | integer(int64) | Optional | readOnly: true | 订单最近修改时间，毫秒精度  
-status | string | Optional | enum: ["open","closed","cancelled"]  
-readOnly: true | 订单状态。  
-  
-\- `open`: 等待处理  
-\- `closed`: 已结束的订单  
-\- `cancelled`: 订单撤销  
-currency_pair | string | Required |  | 交易货币对  
-type | string | Optional | enum: ["limit","market"]  
-default: "limit" | 订单类型  
-  
-\- limit : 限价单  
-\- market : 市价单  
-account | string | Optional | default: "spot" | 账户类型，spot - 现货账户，margin - 杠杆账户，unified - 统一账户  
-side | string | Required | enum: ["buy","sell"] | 买单或者卖单  
-amount | string | Required |  | 交易数量   
-`type`为`limit`时，指交易货币，即需要交易的货币，如`BTC_USDT`中指`BTC`。   
-`type`为`market`时，根据买卖不同指代不同   
-\- `side` : `buy` 指代计价货币，`BTC_USDT`中指`USDT`  
-\- `side` : `sell` 指代交易货币，`BTC_USDT`中指`BTC`  
-price | string | Optional |  | 交易价,`type`=`limit`时必填  
-time_in_force | string | Optional | enum: ["gtc","ioc","poc","fok"]  
-default: "gtc" | Time in force 策略。  
-  
-\- gtc: GoodTillCancelled  
-\- ioc: ImmediateOrCancelled，立即成交或者取消，只吃单不挂单  
-\- poc: PendingOrCancelled，被动委托，只挂单不吃单  
-\- fok: FillOrKill，全部成交或者全部取消  
-  
-`type`=`market`时仅支持`ioc`和`fok`  
-iceberg | string | Optional |  | 冰山下单显示的数量，不指定或传 0 都默认为普通下单。目前不支持全部冰山。  
-auto_borrow | boolean | Optional | writeOnly: true | 杠杆(包括逐仓全仓)交易时，如果账户余额不足，是否由系统自动借入不足部分  
-auto_repay | boolean | Optional |  | 全仓杠杆下单是否开启自动还款，默认关闭。需要注意的是:  
-  
-1\. 此字段仅针对全仓杠杆有效。逐仓杠杆不支持订单级别的自动还款设置，只能通过 `POST /margin/auto_repay` 修改用户级别的设置  
-2\. `auto_borrow` 与 `auto_repay` 支持同时开启  
-left | string | Optional | readOnly: true | 交易货币未成交数量  
-filled_amount | string | Optional | readOnly: true | 交易货币已成交数量  
-fill_price | string | Optional | readOnly: true | 已成交的计价币种总额，该字段废弃，建议使用相同意义的 `filled_total`  
-filled_total | string | Optional | readOnly: true | 已成交总金额  
-avg_deal_price | string | Optional | readOnly: true | 平均成交价  
-fee | string | Optional | readOnly: true | 成交扣除的手续费  
-fee_currency | string | Optional | readOnly: true | 手续费计价单位  
-point_fee | string | Optional | readOnly: true | 手续费抵扣使用的点卡数量  
-gt_fee | string | Optional | readOnly: true | 手续费抵扣使用的 GT 数量  
-gt_maker_fee | string | Optional | readOnly: true | 手续费maker抵扣使用的 GT 数量  
-gt_taker_fee | string | Optional | readOnly: true | 手续费taker抵扣使用的 GT 数量  
-gt_discount | boolean | Optional | readOnly: true | 是否开启GT抵扣  
-rebated_fee | string | Optional | readOnly: true | 返还的手续费  
-rebated_fee_currency | string | Optional | readOnly: true | 返还手续费计价单位  
-stp_id | integer | Optional | readOnly: true | 订单所属的`STP用户组`id，同一个`STP用户组`内用户之间的订单不允许发生自成交。  
-  
-1\. 如果撮合时两个订单的 `stp_id` 非 `0` 且相等，则不成交，而是根据 `taker` 的 `stp_act` 执行相应策略。  
-2\. 没有设置`STP用户组`成交的订单，`stp_id` 默认返回 `0`。  
-stp_act | string | Optional | enum: ["cn","co","cb","-"] | Self-Trading Prevention Action,用户可以用该字段设置自定义限制自成交策略。  
-  
-1\. 用户在设置加入`STP用户组`后，可以通过传递 `stp_act` 来限制用户发生自成交的策略，没有传递 `stp_act` 默认按照 `cn` 的策略。  
-2\. 用户在没有设置加入`STP用户组`时，传递 `stp_act` 参数会报错。  
-3\. 用户没有使用 `stp_act` 发生成交的订单，`stp_act` 返回 `-`。  
-  
-\- cn: Cancel newest,取消新订单，保留老订单  
-\- co: Cancel oldest,取消⽼订单，保留新订单  
-\- cb: Cancel both,新旧订单都取消  
-finish_as | string | Optional | enum: ["open","filled","cancelled","ioc","stp"]  
-readOnly: true | 订单结束方式，包括：  
-  
-\- open: 等待处理  
-\- filled: 完全成交  
-\- cancelled: 用户撤销  
-\- ioc: 未立即完全成交，因为 tif 设置为 ioc  
-\- stp: 订单发生自成交限制而被撤销  
-action_mode | string | Optional | writeOnly: true | 处理模式:  
-下单时根据action_mode返回不同的字段, 该字段只在请求时有效，响应结果中不包含该字段  
-`ACK`: 异步模式，只返回订单关键字段  
-`RESULT`: 无清算信息  
-`FULL`: 完整模式（默认）  
-      
-    
-    {
-      "id": "string",
-      "text": "string",
-      "amend_text": "string",
-      "succeeded": true,
-      "label": "string",
-      "message": "string",
-      "create_time": "string",
-      "update_time": "string",
-      "create_time_ms": 0,
-      "update_time_ms": 0,
-      "status": "open",
-      "currency_pair": "string",
-      "type": "limit",
-      "account": "spot",
-      "side": "buy",
-      "amount": "string",
-      "price": "string",
-      "time_in_force": "gtc",
-      "iceberg": "string",
-      "auto_borrow": true,
-      "auto_repay": true,
-      "left": "string",
-      "filled_amount": "string",
-      "fill_price": "string",
-      "filled_total": "string",
-      "avg_deal_price": "string",
-      "fee": "string",
-      "fee_currency": "string",
-      "point_fee": "string",
-      "gt_fee": "string",
-      "gt_maker_fee": "string",
-      "gt_taker_fee": "string",
-      "gt_discount": true,
-      "rebated_fee": "string",
-      "rebated_fee_currency": "string",
-      "stp_id": 0,
-      "stp_act": "cn",
-      "finish_as": "open",
-      "action_mode": "string"
-    }
-    
-    
-
-##  BatchAmendItem
-
-需要修改的订单信息
-
-类型 | 约束  
----|---  
-object | required: ["order_id","currency_pair"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-order_id | string | Required |  | 成功创建订单时返回的订单 ID 或者用户创建时指定的自定义 ID（即 text 字段）。  
-currency_pair | string | Required |  | 交易对  
-account | string | Optional |  | 默认现货、统一账户和逐仓杠杆账户。  
-amount | string | Optional |  | 交易数量，`amount`和`price`只能指定一个  
-price | string | Optional |  | 交易价，`amount`和`price`只能指定一个  
+currency_pair | string | Optional |  | 交易对  
+account | string | Optional |  | 指定查询账户。  
+amount | string | Optional |  | 交易数量，`amount`和`price`必须指定其中一个  
+price | string | Optional |  | 交易价，`amount`和`price`必须指定其中一个  
 amend_text | string | Optional | maxLength: 31 | 用户可以备注这次修改的信息。  
 action_mode | string | Optional |  | 处理模式:  
 下单时根据action_mode返回不同的字段, 该字段只在请求时有效，响应结果中不包含该字段  
@@ -8441,7 +8284,6 @@ order_price | string | Optional |  | 止损委托价
       
     
     {
-      "order_id": "string",
       "currency_pair": "string",
       "account": "string",
       "amount": "string",
@@ -8456,6 +8298,105 @@ order_price | string | Optional |  | 止损委托价
         "trigger_price": "string",
         "order_price": "string"
       }
+    }
+    
+    
+
+##  Trade
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+id | string | Optional |  | 成交记录 ID  
+create_time | string | Optional |  | 成交时间  
+create_time_ms | string | Optional |  | 成交时间，毫秒精度  
+currency_pair | string | Optional |  | 交易货币对  
+side | string | Optional | enum: ["buy","sell"] | 买单或者卖单  
+role | string | Optional | enum: ["taker","maker"] | 交易角色，公共接口无此字段返回  
+amount | string | Optional |  | 交易数量  
+price | string | Optional |  | 成交价格。  
+order_id | string | Optional |  | 关联的订单 ID，公共接口无此字段返回  
+fee | string | Optional |  | 成交扣除的手续费，公共接口无此字段返回  
+fee_currency | string | Optional |  | 手续费计价单位，公共接口无此字段返回  
+point_fee | string | Optional |  | 手续费抵扣使用的点卡数量，公共接口无此字段返回  
+gt_fee | string | Optional |  | 手续费抵扣使用的 GT 数量，公共接口无此字段返回  
+amend_text | string | Optional |  | 用户修改订单时备注的信息  
+sequence_id | string | Optional |  | 单市场连续成交ID  
+text | string | Optional |  | 订单的自定义信息，公共接口无此字段返回  
+pm_liquidate、comb_margin_liquidate、scm_liquidate 这三种场景代表全仓强平订单  
+liquidate 代表逐仓强平订单  
+deal | string | Optional |  | 本次成交总额  
+trade_quote | string | Optional |  | 交易的计价货币  
+      
+    
+    {
+      "id": "string",
+      "create_time": "string",
+      "create_time_ms": "string",
+      "currency_pair": "string",
+      "side": "buy",
+      "role": "taker",
+      "amount": "string",
+      "price": "string",
+      "order_id": "string",
+      "fee": "string",
+      "fee_currency": "string",
+      "point_fee": "string",
+      "gt_fee": "string",
+      "amend_text": "string",
+      "sequence_id": "string",
+      "text": "string",
+      "deal": "string",
+      "trade_quote": "string"
+    }
+    
+    
+
+##  SystemTime
+
+SystemTime
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+server_time | integer(int64) | Optional |  | 服务器当前时间(ms)  
+      
+    
+    {
+      "server_time": 0
+    }
+    
+    
+
+##  SpotInsuranceHistory
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+currency | string | Optional |  | 币种  
+balance | string | Optional |  | 余额  
+time | integer(int64) | Optional |  | 创建时间，时间戳，毫秒级  
+      
+    
+    {
+      "currency": "string",
+      "balance": "string",
+      "time": 0
     }
     
     
@@ -8511,28 +8452,64 @@ etf_leverage | string|null | Optional | nullable: true | ETF 当前杠杆率
     
     
 
-##  CountdownCancelAllSpotTask
+##  SpotPovOrder
 
-CountdownCancelAllSpotTask
-
-倒计时任务详情
+现货比例成交策略订单详情
 
 类型 | 约束  
 ---|---  
-object | required: ["timeout"]  
+object | required: ["id","currency_pair","side","amount","participation_rate","ttl","status","create_time_ms"]  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-timeout | integer(int32) | Required |  | 倒计时时间，单位 秒  
-至少5秒，为0时表示取消倒计时  
-currency_pair | string | Optional |  | 交易货币对  
+id | string | Required | readOnly: true | 订单 ID  
+currency_pair | string | Required | readOnly: true | 交易货币对  
+side | string | Required | readOnly: true | 买单或者卖单  
+amount | string | Required | readOnly: true | 交易数量  
+participation_rate | integer | Required | readOnly: true | 目标参与率（百分比）, 可选值 "5", "10", "20", "40"  
+ttl | string | Required | readOnly: true | 有效期, 有效值 "1h", "6h", "12h", "1d", "2d", "3d", "4d", "5d", "6d", "7d"  
+limit_price | string | Optional | readOnly: true | 限制价格，不设置则按市场价格  
+trigger_price | string | Optional | readOnly: true | 触发价格，不设置则立即触发  
+status | string | Required | readOnly: true | 订单状态  
+  
+\- CREATED: 新建  
+\- CANCELING: 取消  
+\- RUNNING: 执行中  
+\- COMPLETED: 已完成  
+\- EXPIRED: 过期  
+\- TERMINATED: 终止  
+terminated_as | string | Optional | readOnly: true | 订单终止原因编码  
+start_time_ms | integer(int64) | Optional | readOnly: true | 订单开始执行时间，毫秒精度  
+end_time_ms | integer(int64) | Optional | readOnly: true | 订单结束执行时间，毫秒精度  
+expire_time_ms | integer(int64) | Optional | readOnly: true | 订单到期时间，毫秒精度  
+create_time_ms | integer(int64) | Required | readOnly: true | 订单创建时间，毫秒精度  
+update_time_ms | integer(int64) | Optional | readOnly: true | 订单最近修改时间，毫秒精度  
+text | string | Optional |  | 订单自定义信息，用户可以用该字段设置自定义 ID，用户自定义字段必须满足以下条件：  
+  
+1\. 必须以 `t-` 开头  
+2\. 不计算 `t-` ，长度不能超过 28 字节  
+3\. 输入内容只能包含数字、字母、下划线(_)、中划线(-) 或者点(.)  
       
     
     {
-      "timeout": 0,
-      "currency_pair": "string"
+      "id": "string",
+      "currency_pair": "string",
+      "side": "string",
+      "amount": "string",
+      "participation_rate": 0,
+      "ttl": "string",
+      "limit_price": "string",
+      "trigger_price": "string",
+      "status": "string",
+      "terminated_as": "string",
+      "start_time_ms": 0,
+      "end_time_ms": 0,
+      "expire_time_ms": 0,
+      "create_time_ms": 0,
+      "update_time_ms": 0,
+      "text": "string"
     }
     
     
@@ -8554,6 +8531,31 @@ triggerTime | integer(int64) | Optional |  | 倒计时结束时的时间戳，�
     
     {
       "triggerTime": "1660039145000"
+    }
+    
+    
+
+##  SpotAccount
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+currency | string | Optional |  | 币种信息  
+available | string | Optional |  | 可用金额  
+locked | string | Optional |  | 冻结金额  
+update_id | integer(int64) | Optional |  | 版本号  
+      
+    
+    {
+      "currency": "string",
+      "available": "string",
+      "locked": "string",
+      "update_id": 0
     }
     
     
@@ -8637,533 +8639,6 @@ string |
           "string"
         ]
       ]
-    }
-    
-    
-
-##  Currency
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-currency | string | Optional |  | 币种符号  
-name | string | Optional |  | 币种名称  
-delisted | boolean | Optional |  | 是否下架  
-withdraw_disabled | boolean | Optional |  | 是否暂停提现（废弃）  
-withdraw_delayed | boolean | Optional |  | 提现是否存在延迟（废弃）  
-deposit_disabled | boolean | Optional |  | 是否暂停充值（废弃）  
-trade_disabled | boolean | Optional |  | 是否暂停交易  
-fixed_rate | string | Optional |  | 固定交易手续费率。仅限固定交易费率的币种，普通币种该字段无效  
-chain | string | Optional |  | 币对应的主链  
-chains | array | Optional |  | 该币种对应的全部区块链。  
-total_supply | string | Optional |  | 币种总供应量  
-market_cap | string | Optional |  | 币种市值  
-tokenized_security_info | object | Optional |  | 代币化证券信息  
-category | array | Optional |  | 币种分类  
-  
-\- stocks: 股票  
-\- metals: 金属  
-\- indices: 指数  
-\- forex: 外汇  
-\- commodities: 大宗商品  
-  
-**chains**
-
-该币种对应的全部区块链。
-
-类型 | 约束  
----|---  
-array |   
-  
-**chains / items**
-
-SpotCurrencyChain
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-name | string | Optional |  | 链名  
-addr | string | Optional |  | token地址  
-withdraw_disabled | boolean | Optional |  | 是否暂停提现  
-withdraw_delayed | boolean | Optional |  | 提现是否存在延迟  
-deposit_disabled | boolean | Optional |  | 是否暂停充值  
-  
-**tokenized_security_info**
-
-tokenizedSecurityInfo
-
-代币化证券信息
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-underlying | string | Optional |  | 股票代币对应的股票标的  
-current_multiplier | string | Optional |  | 股票代币最新拆分系数，仅适用于已发生拆分的股票代币。  
-例如，AAPLX 的 `current_multiplier = 2` 表示标的股票发生过 1 拆 2。站内 2 个 AAPLX 代币等于 2 股 AAPL，也等于 1 个链上 AAPLX 代币。  
-  
-**category**
-
-币种分类
-
-  * stocks: 股票
-  * metals: 金属
-  * indices: 指数
-  * forex: 外汇
-  * commodities: 大宗商品
-
-类型 | 约束  
----|---  
-array |   
-  
-**category / items**
-
-类型 | 约束  
----|---  
-string |   
-      
-    
-    {
-      "currency": "string",
-      "name": "string",
-      "delisted": true,
-      "withdraw_disabled": true,
-      "withdraw_delayed": true,
-      "deposit_disabled": true,
-      "trade_disabled": true,
-      "fixed_rate": "string",
-      "chain": "string",
-      "chains": [
-        {
-          "name": "string",
-          "addr": "string",
-          "withdraw_disabled": true,
-          "withdraw_delayed": true,
-          "deposit_disabled": true
-        }
-      ],
-      "total_supply": "string",
-      "market_cap": "string",
-      "tokenized_security_info": {
-        "underlying": "string",
-        "current_multiplier": "string"
-      },
-      "category": [
-        "string"
-      ]
-    }
-    
-    
-
-##  CancelBatchOrder
-
-需要撤销的订单信息
-
-类型 | 约束  
----|---  
-object | required: ["currency_pair","id"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-currency_pair | string | Required |  | 订单的交易对  
-id | string | Required |  | 订单 ID 或者用户自定义 ID 。  
-如果使用自定义 ID，只能在订单创建后的 30 分钟内有效  
-account | string | Optional |  | 撤销的订单如果是统一账户apikey，该字段必须指定且设置为 `unified`  
-action_mode | string | Optional |  | 处理模式:  
-下单时根据action_mode返回不同的字段, 该字段只在请求时有效，响应结果中不包含该字段  
-`ACK`: 异步模式，只返回订单关键字段  
-`RESULT`: 无清算信息  
-`FULL`: 完整模式（默认）  
-      
-    
-    {
-      "currency_pair": "string",
-      "id": "string",
-      "account": "string",
-      "action_mode": "string"
-    }
-    
-    
-
-##  CurrencyPair
-
-现货交易对
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-id | string | Optional |  | 交易对  
-base | string | Optional |  | 交易货币  
-base_name | string | Optional |  | 交易货币名称  
-quote | string | Optional |  | 计价货币  
-quote_name | string | Optional |  | 计价货币名称  
-trade_quotes | array|null | Optional | nullable: true | 统一市场支持的交易计价货币, null 表示该市场不支持统一计价币  
-fee | string | Optional |  | 交易费率(已废弃)  
-min_base_amount | string | Optional |  | 交易货币最低交易数量，null 表示无限制  
-min_quote_amount | string | Optional |  | 计价货币最低交易数量，null 表示无限制  
-max_base_amount | string | Optional |  | 交易货币最大交易数量，null 表示无限制  
-max_quote_amount | string | Optional |  | 计价货币最大交易数量，null 表示无限制  
-amount_precision | integer | Optional |  | 数量精度  
-precision | integer | Optional |  | 价格精度  
-trade_status | string | Optional | enum: ["untradable","buyable","sellable","tradable"] | 交易状态  
-  
-\- untradable: 不可交易  
-\- buyable: 可买  
-\- sellable: 可卖  
-\- tradable: 买卖均可交易  
-sell_start | integer(int64) | Optional |  | 允许卖出时间，秒级 Unix 时间戳  
-buy_start | integer(int64) | Optional |  | 允许买入时间，秒级 Unix 时间戳  
-delisting_time | integer(int64) | Optional |  | 预计下架时间，Unix 时间戳，单位秒。  
-type | string | Optional |  | 交易对类型，normal:常规, premarket:盘前  
-trade_url | string | Optional |  | 交易链接  
-st_tag | boolean | Optional |  | 币对是否在ST风险评估中，false - 否，true - 是  
-up_rate | string | Optional |  | 报价最大涨幅百分比  
-down_rate | string | Optional |  | 报价最大跌幅百分比  
-slippage | string | Optional |  | 现货市价下单支持的最大滑点比率，以下单时的市场最新价格为基准计算（示例：0.03即3%）  
-market_order_max_stock | string | Optional |  | 市价单最大下单数量，null 或 0 表示无限制  
-market_order_max_money | string | Optional |  | 市价单最大下单金额，null 或 0 表示无限制  
-  
-**trade_quotes**
-
-统一市场支持的交易计价货币, null 表示该市场不支持统一计价币
-
-类型 | 约束  
----|---  
-array|null | nullable: true  
-  
-**trade_quotes / items**
-
-类型 | 约束  
----|---  
-string |   
-      
-    
-    {
-      "id": "string",
-      "base": "string",
-      "base_name": "string",
-      "quote": "string",
-      "quote_name": "string",
-      "trade_quotes": [
-        "string"
-      ],
-      "fee": "string",
-      "min_base_amount": "string",
-      "min_quote_amount": "string",
-      "max_base_amount": "string",
-      "max_quote_amount": "string",
-      "amount_precision": 0,
-      "precision": 0,
-      "trade_status": "untradable",
-      "sell_start": 0,
-      "buy_start": 0,
-      "delisting_time": 0,
-      "type": "string",
-      "trade_url": "string",
-      "st_tag": true,
-      "up_rate": "string",
-      "down_rate": "string",
-      "slippage": "string",
-      "market_order_max_stock": "string",
-      "market_order_max_money": "string"
-    }
-    
-    
-
-##  Order
-
-现货单详情
-
-类型 | 约束  
----|---  
-object | required: ["currency_pair","side","amount"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-id | string | Optional | readOnly: true | 订单 ID  
-text | string | Optional |  | 订单自定义信息，用户可以用该字段设置自定义 ID，用户自定义字段必须满足以下条件：  
-  
-1\. 必须以 `t-` 开头  
-2\. 不计算 `t-` ，长度不能超过 28 字节  
-3\. 输入内容只能包含数字、字母、下划线(_)、中划线(-) 或者点(.)  
-  
-除用户自定义信息以外，以下为内部保留字段，标识订单来源:  
-101 代表 `android` 下单  
-102 代表 `IOS` 下单  
-103 代表 `IPAD` 下单  
-104 代表 `webapp` 下单  
-3 代表 `web` 下单  
-2 代表 `apiv2` 下单  
-apiv4 代表 `apiv4` 下单  
-pm_liquidate、comb_margin_liquidate、scm_liquidate 这三种场景代表全仓强平订单  
-liquidate 代表逐仓强平订单  
-amend_text | string | Optional | readOnly: true | 用户修改订单时备注的信息  
-create_time | string | Optional | readOnly: true | 订单创建时间  
-update_time | string | Optional | readOnly: true | 订单最新修改时间  
-create_time_ms | integer(int64) | Optional | readOnly: true | 订单创建时间，毫秒精度  
-update_time_ms | integer(int64) | Optional | readOnly: true | 订单最近修改时间，毫秒精度  
-status | string | Optional | enum: ["open","closed","cancelled"]  
-readOnly: true | 订单状态：  
-  
-\- `open`：等待处理  
-\- `closed`：已结束  
-\- `cancelled`：已撤销  
-currency_pair | string | Required |  | 交易货币对  
-trade_quote | string | Optional |  | 交易的计价货币，仅在统一市场可指定  
-type | string | Optional | enum: ["limit","market"]  
-default: "limit" | 订单类型  
-  
-\- limit : 限价单  
-\- market : 市价单  
-account | string | Optional | default: "spot" | 账户类型，spot - 现货账户，margin - 杠杆账户，unified - 统一账户  
-side | string | Required | enum: ["buy","sell"] | 买单或者卖单  
-amount | string | Required |  | 委托数量。  
-  
-\- `type=limit`：以交易货币计量。  
-\- `type=market`：`side=buy` 以计价货币计量，`side=sell` 以交易货币计量。  
-  
-以 `BTC_USDT` 为例，交易货币为 `BTC`，计价货币为 `USDT`。  
-price | string | Optional |  | 交易价,`type`=`limit`时必填  
-time_in_force | string | Optional | enum: ["gtc","ioc","poc","fok"]  
-default: "gtc" | 订单有效方式：  
-  
-\- gtc: GoodTillCancelled  
-\- ioc: ImmediateOrCancelled，立即成交或取消，只吃单、不挂单  
-\- poc: PendingOrCancelled，被动委托，只挂单、不吃单  
-\- fok: FillOrKill，全部成交或全部取消  
-  
-`type=market` 时，仅支持 `ioc` 和 `fok`。  
-iceberg | string | Optional |  | 冰山委托的显示数量。不传或传 "0" 表示普通委托；不支持完全隐藏。  
-auto_borrow | boolean | Optional | writeOnly: true | 杠杆(包括逐仓全仓)交易时，如果账户余额不足，是否由系统自动借入不足部分  
-auto_repay | boolean | Optional |  | 全仓杠杆下单是否开启自动还款，默认关闭。需要注意的是:  
-  
-1\. 此字段仅针对全仓杠杆有效。逐仓杠杆不支持订单级别的自动还款设置，只能通过 `POST /margin/auto_repay` 修改用户级别的设置  
-2\. `auto_borrow` 与 `auto_repay` 支持同时开启  
-left | string | Optional | readOnly: true | 交易货币未成交数量  
-filled_amount | string | Optional | readOnly: true | 交易货币已成交数量  
-fill_price | string | Optional | readOnly: true | 已成交的计价币种总额，该字段废弃，建议使用相同意义的 `filled_total`  
-filled_total | string | Optional | readOnly: true | 已成交总金额  
-avg_deal_price | string | Optional | readOnly: true | 平均成交价  
-fee | string | Optional | readOnly: true | 成交扣除的手续费  
-fee_currency | string | Optional | readOnly: true | 手续费计价单位  
-point_fee | string | Optional | readOnly: true | 手续费抵扣使用的点卡数量  
-gt_fee | string | Optional | readOnly: true | 手续费抵扣使用的 GT 数量  
-gt_maker_fee | string | Optional | readOnly: true | 手续费maker抵扣使用的 GT 数量  
-gt_taker_fee | string | Optional | readOnly: true | 手续费taker抵扣使用的 GT 数量  
-gt_discount | boolean | Optional | readOnly: true | 是否开启GT抵扣  
-rebated_fee | string | Optional | readOnly: true | 返还的手续费  
-rebated_fee_currency | string | Optional | readOnly: true | 返还手续费计价单位  
-stp_id | integer | Optional | readOnly: true | 订单所属的`STP用户组`id，同一个`STP用户组`内用户之间的订单不允许发生自成交。  
-  
-1\. 如果撮合时两个订单的 `stp_id` 非 `0` 且相等，则不成交，而是根据 `taker` 的 `stp_act` 执行相应策略。  
-2\. 没有设置`STP用户组`成交的订单，`stp_id` 默认返回 `0`。  
-stp_act | string | Optional | enum: ["cn","co","cb","-"] | Self-Trading Prevention Action,用户可以用该字段设置自定义限制自成交策略。  
-  
-1\. 用户在设置加入`STP用户组`后，可以通过传递 `stp_act` 来限制用户发生自成交的策略，没有传递 `stp_act` 默认按照 `cn` 的策略。  
-2\. 用户在没有设置加入`STP用户组`时，传递 `stp_act` 参数会报错。  
-3\. 用户没有使用 `stp_act` 发生成交的订单，`stp_act` 返回 `-`。  
-  
-\- cn: Cancel newest,取消新订单，保留老订单  
-\- co: Cancel oldest,取消⽼订单，保留新订单  
-\- cb: Cancel both,新旧订单都取消  
-finish_as | string | Optional | enum: ["open","filled","cancelled","liquidate_cancelled","depth_not_enough","trader_not_enough","small","ioc","poc","fok","stp","price_protect_cancelled","unknown"]  
-readOnly: true | 订单结束方式，包括：  
-  
-\- open: 等待处理  
-\- filled: 完全成交  
-\- cancelled: 用户撤销  
-\- liquidate_cancelled: 爆仓撤销  
-\- small: 订单数量太小  
-\- depth_not_enough: 深度不足导致撤单  
-\- trader_not_enough: 对手方不足导致撤单  
-\- ioc: 未立即成交，因为 tif 设置为 ioc  
-\- poc: 未满足挂单策略，因为 tif 设置为 poc 表示只想成为maker, 经检查会成为taker被拒绝  
-\- fok: 未立即完全成交，因为 tif 设置为 fok  
-\- stp: 订单发生自成交限制而被撤销  
-\- price_protect_cancelled: 价格保护导致撤单  
-\- unknown: 未知  
-action_mode | string | Optional | writeOnly: true | 处理模式:  
-下单时根据action_mode返回不同的字段, 该字段只在请求时有效，响应结果中不包含该字段  
-`ACK`: 异步模式，只返回订单关键字段  
-`RESULT`: 无清算信息  
-`FULL`: 完整模式（默认）  
-slippage | string | Optional | writeOnly: true | 现货市价下单支持的最大滑点比率，以下单时的市场最新价格为基准计算（示例：0.03即3%）  
-stop_profit | object|null | Optional | nullable: true | 限价单止盈，取消止盈时传{}, 传null表示不进行止盈修改  
-stop_loss | object|null | Optional | nullable: true | 限价单止损，取消止损时传{}, 传null表示不进行止损修改  
-use_earn | boolean|null | Optional | nullable: true | 下单支持余币宝赎回  
-  
-**stop_profit**
-
-SpotOrderStopProfit
-
-限价单止盈，取消止盈时传{}, 传null表示不进行止盈修改
-
-类型 | 约束  
----|---  
-object|null | nullable: true  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-trigger_price | string | Optional |  | 止盈触发价  
-`side == "buy"` 时， `trigger_price` 需大于 `price`  
-`side == "sell"` 时， `trigger_price` 需小于 `price`  
-order_price | string | Optional |  | 止盈委托价  
-  
-**stop_loss**
-
-SpotOrderStopLoss
-
-限价单止损，取消止损时传{}, 传null表示不进行止损修改
-
-类型 | 约束  
----|---  
-object|null | nullable: true  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-trigger_price | string | Optional |  | 止损触发价  
-`side == "buy"` 时， `trigger_price` 需小于 `price`  
-`side == "sell"` 时， `trigger_price` 需大于 `price`  
-order_price | string | Optional |  | 止损委托价  
-      
-    
-    {
-      "id": "string",
-      "text": "string",
-      "amend_text": "string",
-      "create_time": "string",
-      "update_time": "string",
-      "create_time_ms": 0,
-      "update_time_ms": 0,
-      "status": "open",
-      "currency_pair": "string",
-      "trade_quote": "string",
-      "type": "limit",
-      "account": "spot",
-      "side": "buy",
-      "amount": "string",
-      "price": "string",
-      "time_in_force": "gtc",
-      "iceberg": "string",
-      "auto_borrow": true,
-      "auto_repay": true,
-      "left": "string",
-      "filled_amount": "string",
-      "fill_price": "string",
-      "filled_total": "string",
-      "avg_deal_price": "string",
-      "fee": "string",
-      "fee_currency": "string",
-      "point_fee": "string",
-      "gt_fee": "string",
-      "gt_maker_fee": "string",
-      "gt_taker_fee": "string",
-      "gt_discount": true,
-      "rebated_fee": "string",
-      "rebated_fee_currency": "string",
-      "stp_id": 0,
-      "stp_act": "cn",
-      "finish_as": "open",
-      "action_mode": "string",
-      "slippage": "string",
-      "stop_profit": {
-        "trigger_price": "string",
-        "order_price": "string"
-      },
-      "stop_loss": {
-        "trigger_price": "string",
-        "order_price": "string"
-      },
-      "use_earn": true
-    }
-    
-    
-
-##  SpotPovOrder
-
-现货比例成交策略订单详情
-
-类型 | 约束  
----|---  
-object | required: ["id","currency_pair","side","amount","participation_rate","ttl","status","create_time_ms"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-id | string | Required | readOnly: true | 订单 ID  
-currency_pair | string | Required | readOnly: true | 交易货币对  
-side | string | Required | readOnly: true | 买单或者卖单  
-amount | string | Required | readOnly: true | 交易数量  
-participation_rate | integer | Required | readOnly: true | 目标参与率（百分比）, 可选值 "5", "10", "20", "40"  
-ttl | string | Required | readOnly: true | 有效期, 有效值 "1h", "6h", "12h", "1d", "2d", "3d", "4d", "5d", "6d", "7d"  
-limit_price | string | Optional | readOnly: true | 限制价格，不设置则按市场价格  
-trigger_price | string | Optional | readOnly: true | 触发价格，不设置则立即触发  
-status | string | Required | readOnly: true | 订单状态  
-  
-\- CREATED: 新建  
-\- CANCELING: 取消  
-\- RUNNING: 执行中  
-\- COMPLETED: 已完成  
-\- EXPIRED: 过期  
-\- TERMINATED: 终止  
-terminated_as | string | Optional | readOnly: true | 订单终止原因编码  
-start_time_ms | integer(int64) | Optional | readOnly: true | 订单开始执行时间，毫秒精度  
-end_time_ms | integer(int64) | Optional | readOnly: true | 订单结束执行时间，毫秒精度  
-expire_time_ms | integer(int64) | Optional | readOnly: true | 订单到期时间，毫秒精度  
-create_time_ms | integer(int64) | Required | readOnly: true | 订单创建时间，毫秒精度  
-update_time_ms | integer(int64) | Optional | readOnly: true | 订单最近修改时间，毫秒精度  
-text | string | Optional |  | 订单自定义信息，用户可以用该字段设置自定义 ID，用户自定义字段必须满足以下条件：  
-  
-1\. 必须以 `t-` 开头  
-2\. 不计算 `t-` ，长度不能超过 28 字节  
-3\. 输入内容只能包含数字、字母、下划线(_)、中划线(-) 或者点(.)  
-      
-    
-    {
-      "id": "string",
-      "currency_pair": "string",
-      "side": "string",
-      "amount": "string",
-      "participation_rate": 0,
-      "ttl": "string",
-      "limit_price": "string",
-      "trigger_price": "string",
-      "status": "string",
-      "terminated_as": "string",
-      "start_time_ms": 0,
-      "end_time_ms": 0,
-      "expire_time_ms": 0,
-      "create_time_ms": 0,
-      "update_time_ms": 0,
-      "text": "string"
     }
     
     
@@ -9403,7 +8878,7 @@ order_price | string | Optional |  | 止损委托价
     
     
 
-##  SpotAccount
+##  Currency
 
 类型 | 约束  
 ---|---  
@@ -9413,17 +8888,314 @@ object |
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-currency | string | Optional |  | 币种信息  
-available | string | Optional |  | 可用金额  
-locked | string | Optional |  | 冻结金额  
-update_id | integer(int64) | Optional |  | 版本号  
+currency | string | Optional |  | 币种符号  
+name | string | Optional |  | 币种名称  
+delisted | boolean | Optional |  | 是否下架  
+withdraw_disabled | boolean | Optional |  | 是否暂停提现（废弃）  
+withdraw_delayed | boolean | Optional |  | 提现是否存在延迟（废弃）  
+deposit_disabled | boolean | Optional |  | 是否暂停充值（废弃）  
+trade_disabled | boolean | Optional |  | 是否暂停交易  
+fixed_rate | string | Optional |  | 固定交易手续费率。仅限固定交易费率的币种，普通币种该字段无效  
+chain | string | Optional |  | 币对应的主链  
+chains | array | Optional |  | 该币种对应的全部区块链。  
+total_supply | string | Optional |  | 币种总供应量  
+market_cap | string | Optional |  | 币种市值  
+tokenized_security_info | object | Optional |  | 代币化证券信息  
+category | array | Optional |  | 币种分类  
+  
+\- stocks: 股票  
+\- metals: 金属  
+\- indices: 指数  
+\- forex: 外汇  
+\- commodities: 大宗商品  
+  
+**chains**
+
+该币种对应的全部区块链。
+
+类型 | 约束  
+---|---  
+array |   
+  
+**chains / items**
+
+SpotCurrencyChain
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+name | string | Optional |  | 链名  
+addr | string | Optional |  | token地址  
+withdraw_disabled | boolean | Optional |  | 是否暂停提现  
+withdraw_delayed | boolean | Optional |  | 提现是否存在延迟  
+deposit_disabled | boolean | Optional |  | 是否暂停充值  
+  
+**tokenized_security_info**
+
+tokenizedSecurityInfo
+
+代币化证券信息
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+underlying | string | Optional |  | 股票代币对应的股票标的  
+current_multiplier | string | Optional |  | 股票代币最新拆分系数，仅适用于已发生拆分的股票代币。  
+例如，AAPLX 的 `current_multiplier = 2` 表示标的股票发生过 1 拆 2。站内 2 个 AAPLX 代币等于 2 股 AAPL，也等于 1 个链上 AAPLX 代币。  
+  
+**category**
+
+币种分类
+
+  * stocks: 股票
+  * metals: 金属
+  * indices: 指数
+  * forex: 外汇
+  * commodities: 大宗商品
+
+类型 | 约束  
+---|---  
+array |   
+  
+**category / items**
+
+类型 | 约束  
+---|---  
+string |   
       
     
     {
       "currency": "string",
-      "available": "string",
-      "locked": "string",
-      "update_id": 0
+      "name": "string",
+      "delisted": true,
+      "withdraw_disabled": true,
+      "withdraw_delayed": true,
+      "deposit_disabled": true,
+      "trade_disabled": true,
+      "fixed_rate": "string",
+      "chain": "string",
+      "chains": [
+        {
+          "name": "string",
+          "addr": "string",
+          "withdraw_disabled": true,
+          "withdraw_delayed": true,
+          "deposit_disabled": true
+        }
+      ],
+      "total_supply": "string",
+      "market_cap": "string",
+      "tokenized_security_info": {
+        "underlying": "string",
+        "current_multiplier": "string"
+      },
+      "category": [
+        "string"
+      ]
+    }
+    
+    
+
+##  LiquidateOrder
+
+现货平仓单详情
+
+类型 | 约束  
+---|---  
+object | required: ["currency_pair","amount","price"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+text | string | Optional |  | 订单自定义信息，用户可以用该字段设置自定义 ID，用户自定义字段必须满足以下条件：  
+  
+1\. 必须以 `t-` 开头  
+2\. 不计算 `t-` ，长度不能超过 28 字节  
+3\. 输入内容只能包含数字、字母、下划线(_)、中划线(-) 或者点(.)  
+currency_pair | string | Required |  | 交易货币对  
+amount | string | Required |  | 交易数量  
+price | string | Required |  | 交易价  
+action_mode | string | Optional |  | 处理模式:  
+  
+下单时根据action_mode返回不同的字段, 该字段只在请求时有效，响应结果中不包含该字段  
+`ACK`: 异步模式，只返回订单关键字段  
+`RESULT`: 无清算信息  
+`FULL`: 完整模式（默认）  
+      
+    
+    {
+      "text": "string",
+      "currency_pair": "string",
+      "amount": "string",
+      "price": "string",
+      "action_mode": "string"
+    }
+    
+    
+
+##  OrderCancel
+
+现货单详情
+
+类型 | 约束  
+---|---  
+object | required: ["currency_pair","side","amount"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+id | string | Optional | readOnly: true | 订单 ID  
+text | string | Optional |  | 订单自定义信息，用户可以用该字段设置自定义 ID，用户自定义字段必须满足以下条件：  
+  
+1\. 必须以 `t-` 开头  
+2\. 不计算 `t-` ，长度不能超过 28 字节  
+3\. 输入内容只能包含数字、字母、下划线(_)、中划线(-) 或者点(.)  
+  
+除用户自定义信息以外，以下为内部保留字段，标识订单来源:  
+101 代表 `android` 下单  
+102 代表 `IOS` 下单  
+103 代表 `IPAD` 下单  
+104 代表 `webapp` 下单  
+3 代表 `web` 下单  
+2 代表 `apiv2` 下单  
+apiv4 代表 `apiv4` 下单  
+amend_text | string | Optional | readOnly: true | 用户修改订单时备注的信息  
+succeeded | boolean | Optional |  | 请求执行结果  
+label | string | Optional |  | 错误标识，当订单成功时该字段为空串  
+message | string | Optional |  | 错误详情，当订单成功时改字段为空串  
+create_time | string | Optional | readOnly: true | 订单创建时间  
+update_time | string | Optional | readOnly: true | 订单最新修改时间  
+create_time_ms | integer(int64) | Optional | readOnly: true | 订单创建时间，毫秒精度  
+update_time_ms | integer(int64) | Optional | readOnly: true | 订单最近修改时间，毫秒精度  
+status | string | Optional | enum: ["open","closed","cancelled"]  
+readOnly: true | 订单状态。  
+  
+\- `open`: 等待处理  
+\- `closed`: 已结束的订单  
+\- `cancelled`: 订单撤销  
+currency_pair | string | Required |  | 交易货币对  
+type | string | Optional | enum: ["limit","market"]  
+default: "limit" | 订单类型  
+  
+\- limit : 限价单  
+\- market : 市价单  
+account | string | Optional | default: "spot" | 账户类型，spot - 现货账户，margin - 杠杆账户，unified - 统一账户  
+side | string | Required | enum: ["buy","sell"] | 买单或者卖单  
+amount | string | Required |  | 交易数量   
+`type`为`limit`时，指交易货币，即需要交易的货币，如`BTC_USDT`中指`BTC`。   
+`type`为`market`时，根据买卖不同指代不同   
+\- `side` : `buy` 指代计价货币，`BTC_USDT`中指`USDT`  
+\- `side` : `sell` 指代交易货币，`BTC_USDT`中指`BTC`  
+price | string | Optional |  | 交易价,`type`=`limit`时必填  
+time_in_force | string | Optional | enum: ["gtc","ioc","poc","fok"]  
+default: "gtc" | Time in force 策略。  
+  
+\- gtc: GoodTillCancelled  
+\- ioc: ImmediateOrCancelled，立即成交或者取消，只吃单不挂单  
+\- poc: PendingOrCancelled，被动委托，只挂单不吃单  
+\- fok: FillOrKill，全部成交或者全部取消  
+  
+`type`=`market`时仅支持`ioc`和`fok`  
+iceberg | string | Optional |  | 冰山下单显示的数量，不指定或传 0 都默认为普通下单。目前不支持全部冰山。  
+auto_borrow | boolean | Optional | writeOnly: true | 杠杆(包括逐仓全仓)交易时，如果账户余额不足，是否由系统自动借入不足部分  
+auto_repay | boolean | Optional |  | 全仓杠杆下单是否开启自动还款，默认关闭。需要注意的是:  
+  
+1\. 此字段仅针对全仓杠杆有效。逐仓杠杆不支持订单级别的自动还款设置，只能通过 `POST /margin/auto_repay` 修改用户级别的设置  
+2\. `auto_borrow` 与 `auto_repay` 支持同时开启  
+left | string | Optional | readOnly: true | 交易货币未成交数量  
+filled_amount | string | Optional | readOnly: true | 交易货币已成交数量  
+fill_price | string | Optional | readOnly: true | 已成交的计价币种总额，该字段废弃，建议使用相同意义的 `filled_total`  
+filled_total | string | Optional | readOnly: true | 已成交总金额  
+avg_deal_price | string | Optional | readOnly: true | 平均成交价  
+fee | string | Optional | readOnly: true | 成交扣除的手续费  
+fee_currency | string | Optional | readOnly: true | 手续费计价单位  
+point_fee | string | Optional | readOnly: true | 手续费抵扣使用的点卡数量  
+gt_fee | string | Optional | readOnly: true | 手续费抵扣使用的 GT 数量  
+gt_maker_fee | string | Optional | readOnly: true | 手续费maker抵扣使用的 GT 数量  
+gt_taker_fee | string | Optional | readOnly: true | 手续费taker抵扣使用的 GT 数量  
+gt_discount | boolean | Optional | readOnly: true | 是否开启GT抵扣  
+rebated_fee | string | Optional | readOnly: true | 返还的手续费  
+rebated_fee_currency | string | Optional | readOnly: true | 返还手续费计价单位  
+stp_id | integer | Optional | readOnly: true | 订单所属的`STP用户组`id，同一个`STP用户组`内用户之间的订单不允许发生自成交。  
+  
+1\. 如果撮合时两个订单的 `stp_id` 非 `0` 且相等，则不成交，而是根据 `taker` 的 `stp_act` 执行相应策略。  
+2\. 没有设置`STP用户组`成交的订单，`stp_id` 默认返回 `0`。  
+stp_act | string | Optional | enum: ["cn","co","cb","-"] | Self-Trading Prevention Action,用户可以用该字段设置自定义限制自成交策略。  
+  
+1\. 用户在设置加入`STP用户组`后，可以通过传递 `stp_act` 来限制用户发生自成交的策略，没有传递 `stp_act` 默认按照 `cn` 的策略。  
+2\. 用户在没有设置加入`STP用户组`时，传递 `stp_act` 参数会报错。  
+3\. 用户没有使用 `stp_act` 发生成交的订单，`stp_act` 返回 `-`。  
+  
+\- cn: Cancel newest,取消新订单，保留老订单  
+\- co: Cancel oldest,取消⽼订单，保留新订单  
+\- cb: Cancel both,新旧订单都取消  
+finish_as | string | Optional | enum: ["open","filled","cancelled","ioc","stp"]  
+readOnly: true | 订单结束方式，包括：  
+  
+\- open: 等待处理  
+\- filled: 完全成交  
+\- cancelled: 用户撤销  
+\- ioc: 未立即完全成交，因为 tif 设置为 ioc  
+\- stp: 订单发生自成交限制而被撤销  
+action_mode | string | Optional | writeOnly: true | 处理模式:  
+下单时根据action_mode返回不同的字段, 该字段只在请求时有效，响应结果中不包含该字段  
+`ACK`: 异步模式，只返回订单关键字段  
+`RESULT`: 无清算信息  
+`FULL`: 完整模式（默认）  
+      
+    
+    {
+      "id": "string",
+      "text": "string",
+      "amend_text": "string",
+      "succeeded": true,
+      "label": "string",
+      "message": "string",
+      "create_time": "string",
+      "update_time": "string",
+      "create_time_ms": 0,
+      "update_time_ms": 0,
+      "status": "open",
+      "currency_pair": "string",
+      "type": "limit",
+      "account": "spot",
+      "side": "buy",
+      "amount": "string",
+      "price": "string",
+      "time_in_force": "gtc",
+      "iceberg": "string",
+      "auto_borrow": true,
+      "auto_repay": true,
+      "left": "string",
+      "filled_amount": "string",
+      "fill_price": "string",
+      "filled_total": "string",
+      "avg_deal_price": "string",
+      "fee": "string",
+      "fee_currency": "string",
+      "point_fee": "string",
+      "gt_fee": "string",
+      "gt_maker_fee": "string",
+      "gt_taker_fee": "string",
+      "gt_discount": true,
+      "rebated_fee": "string",
+      "rebated_fee_currency": "string",
+      "stp_id": 0,
+      "stp_act": "cn",
+      "finish_as": "open",
+      "action_mode": "string"
     }
     
     
@@ -9469,150 +9241,133 @@ rpi_mm | integer | Optional |  | RPI MM等级
     
     
 
-##  SpotInsuranceHistory
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-currency | string | Optional |  | 币种  
-balance | string | Optional |  | 余额  
-time | integer(int64) | Optional |  | 创建时间，时间戳，毫秒级  
-      
-    
-    {
-      "currency": "string",
-      "balance": "string",
-      "time": 0
-    }
-    
-    
-
-##  Trade
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-id | string | Optional |  | 成交记录 ID  
-create_time | string | Optional |  | 成交时间  
-create_time_ms | string | Optional |  | 成交时间，毫秒精度  
-currency_pair | string | Optional |  | 交易货币对  
-side | string | Optional | enum: ["buy","sell"] | 买单或者卖单  
-role | string | Optional | enum: ["taker","maker"] | 交易角色，公共接口无此字段返回  
-amount | string | Optional |  | 交易数量  
-price | string | Optional |  | 成交价格。  
-order_id | string | Optional |  | 关联的订单 ID，公共接口无此字段返回  
-fee | string | Optional |  | 成交扣除的手续费，公共接口无此字段返回  
-fee_currency | string | Optional |  | 手续费计价单位，公共接口无此字段返回  
-point_fee | string | Optional |  | 手续费抵扣使用的点卡数量，公共接口无此字段返回  
-gt_fee | string | Optional |  | 手续费抵扣使用的 GT 数量，公共接口无此字段返回  
-amend_text | string | Optional |  | 用户修改订单时备注的信息  
-sequence_id | string | Optional |  | 单市场连续成交ID  
-text | string | Optional |  | 订单的自定义信息，公共接口无此字段返回  
-pm_liquidate、comb_margin_liquidate、scm_liquidate 这三种场景代表全仓强平订单  
-liquidate 代表逐仓强平订单  
-deal | string | Optional |  | 本次成交总额  
-trade_quote | string | Optional |  | 交易的计价货币  
-      
-    
-    {
-      "id": "string",
-      "create_time": "string",
-      "create_time_ms": "string",
-      "currency_pair": "string",
-      "side": "buy",
-      "role": "taker",
-      "amount": "string",
-      "price": "string",
-      "order_id": "string",
-      "fee": "string",
-      "fee_currency": "string",
-      "point_fee": "string",
-      "gt_fee": "string",
-      "amend_text": "string",
-      "sequence_id": "string",
-      "text": "string",
-      "deal": "string",
-      "trade_quote": "string"
-    }
-    
-    
-
-##  LiquidateOrder
-
-现货平仓单详情
-
-类型 | 约束  
----|---  
-object | required: ["currency_pair","amount","price"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-text | string | Optional |  | 订单自定义信息，用户可以用该字段设置自定义 ID，用户自定义字段必须满足以下条件：  
-  
-1\. 必须以 `t-` 开头  
-2\. 不计算 `t-` ，长度不能超过 28 字节  
-3\. 输入内容只能包含数字、字母、下划线(_)、中划线(-) 或者点(.)  
-currency_pair | string | Required |  | 交易货币对  
-amount | string | Required |  | 交易数量  
-price | string | Required |  | 交易价  
-action_mode | string | Optional |  | 处理模式:  
-  
-下单时根据action_mode返回不同的字段, 该字段只在请求时有效，响应结果中不包含该字段  
-`ACK`: 异步模式，只返回订单关键字段  
-`RESULT`: 无清算信息  
-`FULL`: 完整模式（默认）  
-      
-    
-    {
-      "text": "string",
-      "currency_pair": "string",
-      "amount": "string",
-      "price": "string",
-      "action_mode": "string"
-    }
-    
-    
-
-##  OrderPatch
+##  Order
 
 现货单详情
 
 类型 | 约束  
 ---|---  
-object |   
+object | required: ["currency_pair","side","amount"]  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-currency_pair | string | Optional |  | 交易对  
-account | string | Optional |  | 指定查询账户。  
-amount | string | Optional |  | 交易数量，`amount`和`price`必须指定其中一个  
-price | string | Optional |  | 交易价，`amount`和`price`必须指定其中一个  
-amend_text | string | Optional | maxLength: 31 | 用户可以备注这次修改的信息。  
-action_mode | string | Optional |  | 处理模式:  
+id | string | Optional | readOnly: true | 订单 ID  
+text | string | Optional |  | 订单自定义信息，用户可以用该字段设置自定义 ID，用户自定义字段必须满足以下条件：  
+  
+1\. 必须以 `t-` 开头  
+2\. 不计算 `t-` ，长度不能超过 28 字节  
+3\. 输入内容只能包含数字、字母、下划线(_)、中划线(-) 或者点(.)  
+  
+除用户自定义信息以外，以下为内部保留字段，标识订单来源:  
+101 代表 `android` 下单  
+102 代表 `IOS` 下单  
+103 代表 `IPAD` 下单  
+104 代表 `webapp` 下单  
+3 代表 `web` 下单  
+2 代表 `apiv2` 下单  
+apiv4 代表 `apiv4` 下单  
+pm_liquidate、comb_margin_liquidate、scm_liquidate 这三种场景代表全仓强平订单  
+liquidate 代表逐仓强平订单  
+amend_text | string | Optional | readOnly: true | 用户修改订单时备注的信息  
+create_time | string | Optional | readOnly: true | 订单创建时间  
+update_time | string | Optional | readOnly: true | 订单最新修改时间  
+create_time_ms | integer(int64) | Optional | readOnly: true | 订单创建时间，毫秒精度  
+update_time_ms | integer(int64) | Optional | readOnly: true | 订单最近修改时间，毫秒精度  
+status | string | Optional | enum: ["open","closed","cancelled"]  
+readOnly: true | 订单状态：  
+  
+\- `open`：等待处理  
+\- `closed`：已结束  
+\- `cancelled`：已撤销  
+currency_pair | string | Required |  | 交易货币对  
+trade_quote | string | Optional |  | 交易的计价货币，仅在统一市场可指定  
+type | string | Optional | enum: ["limit","market"]  
+default: "limit" | 订单类型  
+  
+\- limit : 限价单  
+\- market : 市价单  
+account | string | Optional | default: "spot" | 账户类型，spot - 现货账户，margin - 杠杆账户，unified - 统一账户  
+side | string | Required | enum: ["buy","sell"] | 买单或者卖单  
+amount | string | Required |  | 委托数量。  
+  
+\- `type=limit`：以交易货币计量。  
+\- `type=market`：`side=buy` 以计价货币计量，`side=sell` 以交易货币计量。  
+  
+以 `BTC_USDT` 为例，交易货币为 `BTC`，计价货币为 `USDT`。  
+price | string | Optional |  | 交易价,`type`=`limit`时必填  
+time_in_force | string | Optional | enum: ["gtc","ioc","poc","fok"]  
+default: "gtc" | 订单有效方式：  
+  
+\- gtc: GoodTillCancelled  
+\- ioc: ImmediateOrCancelled，立即成交或取消，只吃单、不挂单  
+\- poc: PendingOrCancelled，被动委托，只挂单、不吃单  
+\- fok: FillOrKill，全部成交或全部取消  
+  
+`type=market` 时，仅支持 `ioc` 和 `fok`。  
+iceberg | string | Optional |  | 冰山委托的显示数量。不传或传 "0" 表示普通委托；不支持完全隐藏。  
+auto_borrow | boolean | Optional | writeOnly: true | 杠杆(包括逐仓全仓)交易时，如果账户余额不足，是否由系统自动借入不足部分  
+auto_repay | boolean | Optional |  | 全仓杠杆下单是否开启自动还款，默认关闭。需要注意的是:  
+  
+1\. 此字段仅针对全仓杠杆有效。逐仓杠杆不支持订单级别的自动还款设置，只能通过 `POST /margin/auto_repay` 修改用户级别的设置  
+2\. `auto_borrow` 与 `auto_repay` 支持同时开启  
+left | string | Optional | readOnly: true | 交易货币未成交数量  
+filled_amount | string | Optional | readOnly: true | 交易货币已成交数量  
+fill_price | string | Optional | readOnly: true | 已成交的计价币种总额，该字段废弃，建议使用相同意义的 `filled_total`  
+filled_total | string | Optional | readOnly: true | 已成交总金额  
+avg_deal_price | string | Optional | readOnly: true | 平均成交价  
+fee | string | Optional | readOnly: true | 成交扣除的手续费  
+fee_currency | string | Optional | readOnly: true | 手续费计价单位  
+point_fee | string | Optional | readOnly: true | 手续费抵扣使用的点卡数量  
+gt_fee | string | Optional | readOnly: true | 手续费抵扣使用的 GT 数量  
+gt_maker_fee | string | Optional | readOnly: true | 手续费maker抵扣使用的 GT 数量  
+gt_taker_fee | string | Optional | readOnly: true | 手续费taker抵扣使用的 GT 数量  
+gt_discount | boolean | Optional | readOnly: true | 是否开启GT抵扣  
+rebated_fee | string | Optional | readOnly: true | 返还的手续费  
+rebated_fee_currency | string | Optional | readOnly: true | 返还手续费计价单位  
+stp_id | integer | Optional | readOnly: true | 订单所属的`STP用户组`id，同一个`STP用户组`内用户之间的订单不允许发生自成交。  
+  
+1\. 如果撮合时两个订单的 `stp_id` 非 `0` 且相等，则不成交，而是根据 `taker` 的 `stp_act` 执行相应策略。  
+2\. 没有设置`STP用户组`成交的订单，`stp_id` 默认返回 `0`。  
+stp_act | string | Optional | enum: ["cn","co","cb","-"] | Self-Trading Prevention Action,用户可以用该字段设置自定义限制自成交策略。  
+  
+1\. 用户在设置加入`STP用户组`后，可以通过传递 `stp_act` 来限制用户发生自成交的策略，没有传递 `stp_act` 默认按照 `cn` 的策略。  
+2\. 用户在没有设置加入`STP用户组`时，传递 `stp_act` 参数会报错。  
+3\. 用户没有使用 `stp_act` 发生成交的订单，`stp_act` 返回 `-`。  
+  
+\- cn: Cancel newest,取消新订单，保留老订单  
+\- co: Cancel oldest,取消⽼订单，保留新订单  
+\- cb: Cancel both,新旧订单都取消  
+finish_as | string | Optional | enum: ["open","filled","cancelled","liquidate_cancelled","depth_not_enough","trader_not_enough","small","ioc","poc","fok","stp","price_protect_cancelled","unknown"]  
+readOnly: true | 订单结束方式，包括：  
+  
+\- open: 等待处理  
+\- filled: 完全成交  
+\- cancelled: 用户撤销  
+\- liquidate_cancelled: 爆仓撤销  
+\- small: 订单数量太小  
+\- depth_not_enough: 深度不足导致撤单  
+\- trader_not_enough: 对手方不足导致撤单  
+\- ioc: 未立即成交，因为 tif 设置为 ioc  
+\- poc: 未满足挂单策略，因为 tif 设置为 poc 表示只想成为maker, 经检查会成为taker被拒绝  
+\- fok: 未立即完全成交，因为 tif 设置为 fok  
+\- stp: 订单发生自成交限制而被撤销  
+\- price_protect_cancelled: 价格保护导致撤单  
+\- unknown: 未知  
+action_mode | string | Optional | writeOnly: true | 处理模式:  
 下单时根据action_mode返回不同的字段, 该字段只在请求时有效，响应结果中不包含该字段  
 `ACK`: 异步模式，只返回订单关键字段  
 `RESULT`: 无清算信息  
 `FULL`: 完整模式（默认）  
+slippage | string | Optional | writeOnly: true | 现货市价下单支持的最大滑点比率，以下单时的市场最新价格为基准计算（示例：0.03即3%）  
 stop_profit | object|null | Optional | nullable: true | 限价单止盈，取消止盈时传{}, 传null表示不进行止盈修改  
 stop_loss | object|null | Optional | nullable: true | 限价单止损，取消止损时传{}, 传null表示不进行止损修改  
+use_earn | boolean|null | Optional | nullable: true | 下单支持余币宝赎回  
   
 **stop_profit**
 
-PatchSpotOrderStopProfit
+SpotOrderStopProfit
 
 限价单止盈，取消止盈时传{}, 传null表示不进行止盈修改
 
@@ -9631,7 +9386,7 @@ order_price | string | Optional |  | 止盈委托价
   
 **stop_loss**
 
-PatchSpotOrderStopLoss
+SpotOrderStopLoss
 
 限价单止损，取消止损时传{}, 传null表示不进行止损修改
 
@@ -9650,12 +9405,44 @@ order_price | string | Optional |  | 止损委托价
       
     
     {
+      "id": "string",
+      "text": "string",
+      "amend_text": "string",
+      "create_time": "string",
+      "update_time": "string",
+      "create_time_ms": 0,
+      "update_time_ms": 0,
+      "status": "open",
       "currency_pair": "string",
-      "account": "string",
+      "trade_quote": "string",
+      "type": "limit",
+      "account": "spot",
+      "side": "buy",
       "amount": "string",
       "price": "string",
-      "amend_text": "string",
+      "time_in_force": "gtc",
+      "iceberg": "string",
+      "auto_borrow": true,
+      "auto_repay": true,
+      "left": "string",
+      "filled_amount": "string",
+      "fill_price": "string",
+      "filled_total": "string",
+      "avg_deal_price": "string",
+      "fee": "string",
+      "fee_currency": "string",
+      "point_fee": "string",
+      "gt_fee": "string",
+      "gt_maker_fee": "string",
+      "gt_taker_fee": "string",
+      "gt_discount": true,
+      "rebated_fee": "string",
+      "rebated_fee_currency": "string",
+      "stp_id": 0,
+      "stp_act": "cn",
+      "finish_as": "open",
       "action_mode": "string",
+      "slippage": "string",
       "stop_profit": {
         "trigger_price": "string",
         "order_price": "string"
@@ -9663,7 +9450,40 @@ order_price | string | Optional |  | 止损委托价
       "stop_loss": {
         "trigger_price": "string",
         "order_price": "string"
-      }
+      },
+      "use_earn": true
+    }
+    
+    
+
+##  CancelBatchOrder
+
+需要撤销的订单信息
+
+类型 | 约束  
+---|---  
+object | required: ["currency_pair","id"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+currency_pair | string | Required |  | 订单的交易对  
+id | string | Required |  | 订单 ID 或者用户自定义 ID 。  
+如果使用自定义 ID，只能在订单创建后的 30 分钟内有效  
+account | string | Optional |  | 撤销的订单如果是统一账户apikey，该字段必须指定且设置为 `unified`  
+action_mode | string | Optional |  | 处理模式:  
+下单时根据action_mode返回不同的字段, 该字段只在请求时有效，响应结果中不包含该字段  
+`ACK`: 异步模式，只返回订单关键字段  
+`RESULT`: 无清算信息  
+`FULL`: 完整模式（默认）  
+      
+    
+    {
+      "currency_pair": "string",
+      "id": "string",
+      "account": "string",
+      "action_mode": "string"
     }
     
     
@@ -9860,61 +9680,26 @@ order_price | string | Optional |  | 止损委托价
     
     
 
-##  SpotPriceTriggeredOrder
+##  TriggerOrderResponse
 
-现货价格单详情
+TriggerOrderResponse
 
 类型 | 约束  
 ---|---  
-object | required: ["trigger","put","market"]  
+object |   
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-trigger | SpotPriceTrigger | Required | required: ["price","rule"] |   
-put | SpotPricePutOrder | Required | required: ["side","price","amount","account","time_in_force"] |   
-id | integer(int64) | Optional | readOnly: true | 自动订单 ID  
-user | integer | Optional | readOnly: true | 用户 ID  
-market | string | Required |  | 市场  
-ctime | integer(int64) | Optional | readOnly: true | 创建时间  
-ftime | integer(int64) | Optional | readOnly: true | 结束时间  
-fired_order_id | integer(int64) | Optional | readOnly: true | 触发后委托单ID  
-status | string | Optional | readOnly: true | 状态  
-  
-\- open: 正在运行  
-\- cancelled: 被取消  
-\- finish: 成功结束  
-\- failed: 失败  
-\- expired - 过期  
-reason | string | Optional | readOnly: true | 订单结束的附加描述信息  
+id | integer(int64) | Optional |  | 自动订单 ID  
+id_string | string | Optional | readOnly: true | 自动订单 ID 的字符串形式，与数值字段 `id` 表示同一笔订单，为 `id` 的十进制字符串，便于在 JavaScript 等环境中避免 int64 精度丢失。  
+前端展示订单编号或需要字符串类型唯一标识时建议使用本字段；与 `id` 一一对应。合约价格触发单相关 REST 与 `futures.orders`、`futures.autoorders` 等 WebSocket 推送中的同名字段含义一致。  
       
     
     {
-      "trigger": {
-        "price": "string",
-        "rule": ">=",
-        "expiration": 0
-      },
-      "put": {
-        "type": "limit",
-        "side": "buy",
-        "price": "string",
-        "amount": "string",
-        "account": "normal",
-        "time_in_force": "gtc",
-        "auto_borrow": false,
-        "auto_repay": false,
-        "text": "string"
-      },
       "id": 0,
-      "user": 0,
-      "market": "string",
-      "ctime": 0,
-      "ftime": 0,
-      "fired_order_id": 0,
-      "status": "string",
-      "reason": "string"
+      "id_string": "string"
     }
     
     
@@ -9952,9 +9737,35 @@ text | string | Optional |  | 附加信息
     
     
 
-##  SystemTime
+##  CountdownCancelAllSpotTask
 
-SystemTime
+CountdownCancelAllSpotTask
+
+倒计时任务详情
+
+类型 | 约束  
+---|---  
+object | required: ["timeout"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+timeout | integer(int32) | Required |  | 倒计时时间，单位 秒  
+至少5秒，为0时表示取消倒计时  
+currency_pair | string | Optional |  | 交易货币对  
+      
+    
+    {
+      "timeout": 0,
+      "currency_pair": "string"
+    }
+    
+    
+
+##  CurrencyPair
+
+现货交易对
 
 类型 | 约束  
 ---|---  
@@ -9964,129 +9775,80 @@ object |
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-server_time | integer(int64) | Optional |  | 服务器当前时间(ms)  
-      
-    
-    {
-      "server_time": 0
-    }
-    
-    
+id | string | Optional |  | 交易对  
+base | string | Optional |  | 交易货币  
+base_name | string | Optional |  | 交易货币名称  
+quote | string | Optional |  | 计价货币  
+quote_name | string | Optional |  | 计价货币名称  
+trade_quotes | array|null | Optional | nullable: true | 统一市场支持的交易计价货币, null 表示该市场不支持统一计价币  
+fee | string | Optional |  | 交易费率(已废弃)  
+min_base_amount | string | Optional |  | 交易货币最低交易数量，null 表示无限制  
+min_quote_amount | string | Optional |  | 计价货币最低交易数量，null 表示无限制  
+max_base_amount | string | Optional |  | 交易货币最大交易数量，null 表示无限制  
+max_quote_amount | string | Optional |  | 计价货币最大交易数量，null 表示无限制  
+amount_precision | integer | Optional |  | 数量精度  
+precision | integer | Optional |  | 价格精度  
+trade_status | string | Optional | enum: ["untradable","buyable","sellable","tradable"] | 交易状态  
+  
+\- untradable: 不可交易  
+\- buyable: 可买  
+\- sellable: 可卖  
+\- tradable: 买卖均可交易  
+sell_start | integer(int64) | Optional |  | 允许卖出时间，秒级 Unix 时间戳  
+buy_start | integer(int64) | Optional |  | 允许买入时间，秒级 Unix 时间戳  
+delisting_time | integer(int64) | Optional |  | 预计下架时间，Unix 时间戳，单位秒。  
+type | string | Optional |  | 交易对类型，normal:常规, premarket:盘前  
+trade_url | string | Optional |  | 交易链接  
+st_tag | boolean | Optional |  | 币对是否在ST风险评估中，false - 否，true - 是  
+up_rate | string | Optional |  | 报价最大涨幅百分比  
+down_rate | string | Optional |  | 报价最大跌幅百分比  
+slippage | string | Optional |  | 现货市价下单支持的最大滑点比率，以下单时的市场最新价格为基准计算（示例：0.03即3%）  
+market_order_max_stock | string | Optional |  | 市价单最大下单数量，null 或 0 表示无限制  
+market_order_max_money | string | Optional |  | 市价单最大下单金额，null 或 0 表示无限制  
+  
+**trade_quotes**
 
-##  SpotPovOrderCreator
-
-现货比例成交策略订单创建协议
+统一市场支持的交易计价货币, null 表示该市场不支持统一计价币
 
 类型 | 约束  
 ---|---  
-object | required: ["currency_pair","side","amount","participation_rate","ttl"]  
+array|null | nullable: true  
   
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-currency_pair | string | Required |  | 交易货币对  
-side | string | Required | enum: ["buy","sell"] | 买单或者卖单  
-amount | string | Required |  | 交易数量  
-participation_rate | integer | Required |  | 目标参与率（百分比）, 有效值 "5", "10", "20", "40"  
-ttl | string | Required |  | 有效期, 有效值 "1h", "6h", "12h", "1d", "2d", "3d", "4d", "5d", "6d", "7d"  
-limit_price | string | Optional |  | 限制价格，不设置则按市场价格  
-trigger_price | string | Optional |  | 触发价格，不设置则立即触发  
-text | string | Optional |  | 订单自定义信息，用户可以用该字段设置自定义 ID，用户自定义字段必须满足以下条件：  
-  
-1\. 必须以 `t-` 开头  
-2\. 不计算 `t-` ，长度不能超过 28 字节  
-3\. 输入内容只能包含数字、字母、下划线(_)、中划线(-) 或者点(.)  
-      
-    
-    {
-      "currency_pair": "string",
-      "side": "buy",
-      "amount": "string",
-      "participation_rate": 0,
-      "ttl": "string",
-      "limit_price": "string",
-      "trigger_price": "string",
-      "text": "string"
-    }
-    
-    
-
-##  SpotPricePutOrder
+**trade_quotes / items**
 
 类型 | 约束  
 ---|---  
-object | required: ["side","price","amount","account","time_in_force"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-type | string | Optional | enum: ["limit","market"]  
-default: "limit" | 订单类型，默认为限价单  
-  
-\- limit : 限价单  
-\- market : 市价单  
-side | string | Required | enum: ["buy","sell"] | 买卖方向  
-  
-\- buy: 买  
-\- sell: 卖  
-price | string | Required |  | 挂单价格  
-amount | string | Required |  | 交易数量，指交易货币的交易数量，即需要交易的货币，如BTC_USDT中指BTC的数量  
-account | string | Required | enum: ["normal","margin","unified"]  
-default: "normal" | 交易账户类型，统一账户只能设置 unified  
-  
-\- normal: 现货交易  
-\- margin: 杠杆交易  
-\- unified: 统一账户  
-time_in_force | string | Required | enum: ["gtc","ioc"]  
-default: "gtc" | time_in_force  
-  
-\- gtc: GoodTillCancelled  
-\- ioc: ImmediateOrCancelled，立即成交或者取消，只吃单不挂单  
-auto_borrow | boolean | Optional | default: false | 是否自动借币  
-auto_repay | boolean | Optional | default: false | 是否自动还款  
-text | string | Optional |  | 订单的来源，包括：  
-  
-\- web: 网页  
-\- api: API 调用  
-\- app: 移动端  
+string |   
       
     
     {
-      "type": "limit",
-      "side": "buy",
-      "price": "string",
-      "amount": "string",
-      "account": "normal",
-      "time_in_force": "gtc",
-      "auto_borrow": false,
-      "auto_repay": false,
-      "text": "string"
-    }
-    
-    
-
-##  TriggerOrderResponse
-
-TriggerOrderResponse
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-id | integer(int64) | Optional |  | 自动订单 ID  
-id_string | string | Optional | readOnly: true | 自动订单 ID 的字符串形式，与数值字段 `id` 表示同一笔订单，为 `id` 的十进制字符串，便于在 JavaScript 等环境中避免 int64 精度丢失。  
-前端展示订单编号或需要字符串类型唯一标识时建议使用本字段；与 `id` 一一对应。合约价格触发单相关 REST 与 `futures.orders`、`futures.autoorders` 等 WebSocket 推送中的同名字段含义一致。  
-      
-    
-    {
-      "id": 0,
-      "id_string": "string"
+      "id": "string",
+      "base": "string",
+      "base_name": "string",
+      "quote": "string",
+      "quote_name": "string",
+      "trade_quotes": [
+        "string"
+      ],
+      "fee": "string",
+      "min_base_amount": "string",
+      "min_quote_amount": "string",
+      "max_base_amount": "string",
+      "max_quote_amount": "string",
+      "amount_precision": 0,
+      "precision": 0,
+      "trade_status": "untradable",
+      "sell_start": 0,
+      "buy_start": 0,
+      "delisting_time": 0,
+      "type": "string",
+      "trade_url": "string",
+      "st_tag": true,
+      "up_rate": "string",
+      "down_rate": "string",
+      "slippage": "string",
+      "market_order_max_stock": "string",
+      "market_order_max_money": "string"
     }
     
     
@@ -10174,6 +9936,244 @@ true：接受平台等待后获取本笔订单的 RPI 吃单资格；false 或�
       },
       "use_earn": true,
       "rpi_taker_access": false
+    }
+    
+    
+
+##  SpotPriceTriggeredOrder
+
+现货价格单详情
+
+类型 | 约束  
+---|---  
+object | required: ["trigger","put","market"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+trigger | SpotPriceTrigger | Required | required: ["price","rule"] |   
+put | SpotPricePutOrder | Required | required: ["side","price","amount","account","time_in_force"] |   
+id | integer(int64) | Optional | readOnly: true | 自动订单 ID  
+user | integer | Optional | readOnly: true | 用户 ID  
+market | string | Required |  | 市场  
+ctime | integer(int64) | Optional | readOnly: true | 创建时间  
+ftime | integer(int64) | Optional | readOnly: true | 结束时间  
+fired_order_id | integer(int64) | Optional | readOnly: true | 触发后委托单ID  
+status | string | Optional | readOnly: true | 状态  
+  
+\- open: 正在运行  
+\- cancelled: 被取消  
+\- finish: 成功结束  
+\- failed: 失败  
+\- expired - 过期  
+reason | string | Optional | readOnly: true | 订单结束的附加描述信息  
+      
+    
+    {
+      "trigger": {
+        "price": "string",
+        "rule": ">=",
+        "expiration": 0
+      },
+      "put": {
+        "type": "limit",
+        "side": "buy",
+        "price": "string",
+        "amount": "string",
+        "account": "normal",
+        "time_in_force": "gtc",
+        "auto_borrow": false,
+        "auto_repay": false,
+        "text": "string"
+      },
+      "id": 0,
+      "user": 0,
+      "market": "string",
+      "ctime": 0,
+      "ftime": 0,
+      "fired_order_id": 0,
+      "status": "string",
+      "reason": "string"
+    }
+    
+    
+
+##  BatchAmendItem
+
+需要修改的订单信息
+
+类型 | 约束  
+---|---  
+object | required: ["order_id","currency_pair"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+order_id | string | Required |  | 成功创建订单时返回的订单 ID 或者用户创建时指定的自定义 ID（即 text 字段）。  
+currency_pair | string | Required |  | 交易对  
+account | string | Optional |  | 默认现货、统一账户和逐仓杠杆账户。  
+amount | string | Optional |  | 交易数量，`amount`和`price`只能指定一个  
+price | string | Optional |  | 交易价，`amount`和`price`只能指定一个  
+amend_text | string | Optional | maxLength: 31 | 用户可以备注这次修改的信息。  
+action_mode | string | Optional |  | 处理模式:  
+下单时根据action_mode返回不同的字段, 该字段只在请求时有效，响应结果中不包含该字段  
+`ACK`: 异步模式，只返回订单关键字段  
+`RESULT`: 无清算信息  
+`FULL`: 完整模式（默认）  
+stop_profit | object|null | Optional | nullable: true | 限价单止盈，取消止盈时传{}, 传null表示不进行止盈修改  
+stop_loss | object|null | Optional | nullable: true | 限价单止损，取消止损时传{}, 传null表示不进行止损修改  
+  
+**stop_profit**
+
+PatchSpotOrderStopProfit
+
+限价单止盈，取消止盈时传{}, 传null表示不进行止盈修改
+
+类型 | 约束  
+---|---  
+object|null | nullable: true  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+trigger_price | string | Optional |  | 止盈触发价  
+`side == "buy"` 时， `trigger_price` 需大于 `price`  
+`side == "sell"` 时， `trigger_price` 需小于 `price`  
+order_price | string | Optional |  | 止盈委托价  
+  
+**stop_loss**
+
+PatchSpotOrderStopLoss
+
+限价单止损，取消止损时传{}, 传null表示不进行止损修改
+
+类型 | 约束  
+---|---  
+object|null | nullable: true  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+trigger_price | string | Optional |  | 止损触发价  
+`side == "buy"` 时， `trigger_price` 需小于 `price`  
+`side == "sell"` 时， `trigger_price` 需大于 `price`  
+order_price | string | Optional |  | 止损委托价  
+      
+    
+    {
+      "order_id": "string",
+      "currency_pair": "string",
+      "account": "string",
+      "amount": "string",
+      "price": "string",
+      "amend_text": "string",
+      "action_mode": "string",
+      "stop_profit": {
+        "trigger_price": "string",
+        "order_price": "string"
+      },
+      "stop_loss": {
+        "trigger_price": "string",
+        "order_price": "string"
+      }
+    }
+    
+    
+
+##  SpotPricePutOrder
+
+类型 | 约束  
+---|---  
+object | required: ["side","price","amount","account","time_in_force"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+type | string | Optional | enum: ["limit","market"]  
+default: "limit" | 订单类型，默认为限价单  
+  
+\- limit : 限价单  
+\- market : 市价单  
+side | string | Required | enum: ["buy","sell"] | 买卖方向  
+  
+\- buy: 买  
+\- sell: 卖  
+price | string | Required |  | 挂单价格  
+amount | string | Required |  | 交易数量，指交易货币的交易数量，即需要交易的货币，如BTC_USDT中指BTC的数量  
+account | string | Required | enum: ["normal","margin","unified"]  
+default: "normal" | 交易账户类型，统一账户只能设置 unified  
+  
+\- normal: 现货交易  
+\- margin: 杠杆交易  
+\- unified: 统一账户  
+time_in_force | string | Required | enum: ["gtc","ioc"]  
+default: "gtc" | time_in_force  
+  
+\- gtc: GoodTillCancelled  
+\- ioc: ImmediateOrCancelled，立即成交或者取消，只吃单不挂单  
+auto_borrow | boolean | Optional | default: false | 是否自动借币  
+auto_repay | boolean | Optional | default: false | 是否自动还款  
+text | string | Optional |  | 订单的来源，包括：  
+  
+\- web: 网页  
+\- api: API 调用  
+\- app: 移动端  
+      
+    
+    {
+      "type": "limit",
+      "side": "buy",
+      "price": "string",
+      "amount": "string",
+      "account": "normal",
+      "time_in_force": "gtc",
+      "auto_borrow": false,
+      "auto_repay": false,
+      "text": "string"
+    }
+    
+    
+
+##  SpotPovOrderCreator
+
+现货比例成交策略订单创建协议
+
+类型 | 约束  
+---|---  
+object | required: ["currency_pair","side","amount","participation_rate","ttl"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+currency_pair | string | Required |  | 交易货币对  
+side | string | Required | enum: ["buy","sell"] | 买单或者卖单  
+amount | string | Required |  | 交易数量  
+participation_rate | integer | Required |  | 目标参与率（百分比）, 有效值 "5", "10", "20", "40"  
+ttl | string | Required |  | 有效期, 有效值 "1h", "6h", "12h", "1d", "2d", "3d", "4d", "5d", "6d", "7d"  
+limit_price | string | Optional |  | 限制价格，不设置则按市场价格  
+trigger_price | string | Optional |  | 触发价格，不设置则立即触发  
+text | string | Optional |  | 订单自定义信息，用户可以用该字段设置自定义 ID，用户自定义字段必须满足以下条件：  
+  
+1\. 必须以 `t-` 开头  
+2\. 不计算 `t-` ，长度不能超过 28 字节  
+3\. 输入内容只能包含数字、字母、下划线(_)、中划线(-) 或者点(.)  
+      
+    
+    {
+      "currency_pair": "string",
+      "side": "buy",
+      "amount": "string",
+      "participation_rate": 0,
+      "ttl": "string",
+      "limit_price": "string",
+      "trigger_price": "string",
+      "text": "string"
     }
     
     

@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN/rebate
 api_type: Earn
-updated_at: 2026-12-02 19:09:36.612408
+updated_at: 2026-12-03 19:06:31.706578
 ---
 
 # Rebate
@@ -2022,141 +2022,6 @@ WARNING
 
 #  模型
 
-##  BrokerCommission
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-total | integer(int64) | Optional |  | 该查询下数据总数  
-list | array | Optional |  | 返佣列表  
-  
-**list**
-
-返佣列表
-
-类型 | 约束  
----|---  
-array |   
-  
-**list / items**
-
-BrokerCommissionItem
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-commission_time | integer(int64) | Optional |  | 返佣时间，秒级 Unix 时间戳  
-user_id | integer(int64) | Optional |  | 用户ID  
-group_name | string | Optional |  | 分组名称  
-amount | string | Optional |  | 返佣金额  
-fee | string | Optional |  | 手续费数量  
-fee_asset | string | Optional |  | 手续费币种  
-rebate_fee | string | Optional |  | 折算为USDT后返还收入  
-source | string | Optional |  | 返佣交易类型：Spot、Futures、Options、Alpha、TradFi  
-currency_pair | string | Optional |  | 交易对  
-sub_broker_info | object | Optional |  | 子经纪商信息  
-alpha_contract_addr | string | Optional |  | Alpha合约地址  
-  
-**list / items / sub_broker_info**
-
-子经纪商信息
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-user_id | integer(int64) | Optional |  | 子经纪商用户ID  
-original_commission_rate | string | Optional |  | 子经纪商原始返佣比例  
-relative_commission_rate | string | Optional |  | 子经纪商相对返佣比例  
-commission_rate | string | Optional |  | 子经纪商实际返佣比例  
-      
-    
-    {
-      "total": 0,
-      "list": [
-        {
-          "commission_time": 0,
-          "user_id": 0,
-          "group_name": "string",
-          "amount": "string",
-          "fee": "string",
-          "fee_asset": "string",
-          "rebate_fee": "string",
-          "source": "string",
-          "currency_pair": "string",
-          "sub_broker_info": {},
-          "alpha_contract_addr": "string"
-        }
-      ]
-    }
-    
-    
-
-##  PartnerSubList
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-total | integer(int64) | Optional |  | 该查询下数据总数  
-list | array | Optional |  | 下级列表  
-  
-**list**
-
-下级列表
-
-类型 | 约束  
----|---  
-array |   
-  
-**list / items**
-
-PartnerSub
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-user_id | integer(int64) | Optional |  | 用户 ID  
-user_join_time | integer(int64) | Optional |  | 用户加入体系的时间，秒级 Unix 时间戳  
-type | integer(int64) | Optional |  | 类型(1-子代理 2-间接直客 3-直接直客)  
-      
-    
-    {
-      "total": 0,
-      "list": [
-        {
-          "user_id": 0,
-          "user_join_time": 0,
-          "type": 0
-        }
-      ]
-    }
-    
-    
-
 ##  AgencyTransactionHistory
 
 类型 | 约束  
@@ -2222,7 +2087,85 @@ source | string | Optional |  | 返佣交易类型, SPOT - 现货返佣, FUTURES
     
     
 
-##  EligibilityResponse
+##  PartnerCommissionHistory
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+total | integer(int64) | Optional |  | 该查询下数据总数  
+list | array | Optional |  | 返佣列表  
+  
+**list**
+
+返佣列表
+
+类型 | 约束  
+---|---  
+array |   
+  
+**list / items**
+
+PartnerCommission
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+commission_time | integer(int64) | Optional |  | 返佣时间，秒级 Unix 时间戳  
+user_id | integer(int64) | Optional |  | 用户ID  
+group_name | string | Optional |  | 分组名称  
+commission_amount | string | Optional |  | 返佣金额数量  
+commission_asset | string | Optional |  | 返佣金额币种  
+source | string | Optional |  | 返佣交易类型, SPOT - 现货返佣, FUTURES - 合约返佣  
+      
+    
+    {
+      "total": 0,
+      "list": [
+        {
+          "commission_time": 0,
+          "user_id": 0,
+          "group_name": "string",
+          "commission_amount": "string",
+          "commission_asset": "string",
+          "source": "string"
+        }
+      ]
+    }
+    
+    
+
+##  RebateUserInfo
+
+获取用户返佣信息
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+invite_uid | integer(int64) | Optional |  | 我的邀请人UID  
+      
+    
+    {
+      "invite_uid": 0
+    }
+    
+    
+
+##  PartnerApplicationResponse
 
 类型 | 约束  
 ---|---  
@@ -2242,102 +2185,6 @@ code | integer | Required |  | 错误码，0 表示成功
 message | string | Required |  | 错误信息描述  
 data | object | Required |  | 响应数据  
 timestamp | integer(int64) | Required |  | Unix 时间戳  
-  
-**allOf[1]**
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-data | object | Required | required: ["eligible","block_reasons","block_reason_codes"] |   
-  
-**allOf[1] / data**
-
-类型 | 约束  
----|---  
-object | required: ["eligible","block_reasons","block_reason_codes"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-eligible | boolean | Required |  | 是否符合申请资格  
-block_reasons | array | Required |  | 不符合资格的原因描述列表  
-block_reason_codes | array | Required |  | 不符合资格的原因代码列表  
-  
-**allOf[1] / data / block_reasons**
-
-不符合资格的原因描述列表
-
-类型 | 约束  
----|---  
-array |   
-  
-**allOf[1] / data / block_reasons / items**
-
-类型 | 约束  
----|---  
-string |   
-  
-**allOf[1] / data / block_reason_codes**
-
-不符合资格的原因代码列表
-
-类型 | 约束  
----|---  
-array |   
-  
-**allOf[1] / data / block_reason_codes / items**
-
-类型 | 约束  
----|---  
-string |   
-  
-**枚举值列表**
-
-值  
----  
-"user_not_exist"  
-"user_blacked"  
-"sub_account"  
-"already_agent"  
-"kyc_incomplete"  
-"in_agent_tree"  
-"ch_code_conflict"  
-      
-    
-    {
-      "code": 0,
-      "message": "success",
-      "data": {
-        "eligible": false,
-        "block_reasons": [
-          "当前账号为子账号，请您切换至主账号完成申请。"
-        ],
-        "block_reason_codes": [
-          "sub_account"
-        ]
-      },
-      "timestamp": 1773637797
-    }
-    
-    
-
-##  PartnerApplicationResponse
-
-类型 | 约束  
----|---  
-allOf |   
-  
-**allOf[0]**
-
-类型 | 约束  
----|---  
-object | required: ["code","message","data","timestamp"]  
   
 **allOf[1]**
 
@@ -2487,52 +2334,6 @@ string(uri) |
     
     
 
-##  RebateUserInfo
-
-获取用户返佣信息
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-invite_uid | integer(int64) | Optional |  | 我的邀请人UID  
-      
-    
-    {
-      "invite_uid": 0
-    }
-    
-    
-
-##  ErrorResponse
-
-类型 | 约束  
----|---  
-object | required: ["code","message","data","timestamp"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-code | integer | Required |  | 错误码  
-message | string | Required |  | 错误信息  
-data | object | Required |  | 空对象  
-timestamp | integer(int64) | Required |  | Unix 时间戳  
-      
-    
-    {
-      "code": 401,
-      "message": "Unauthorized",
-      "data": {},
-      "timestamp": 1773637797
-    }
-    
-    
-
 ##  BrokerTransactionHistory
 
 BrokerTransactionHistory
@@ -2617,6 +2418,288 @@ commission_rate | string | Optional |  | 子经纪商实际返佣比例
     
     
 
+##  EligibilityResponse
+
+类型 | 约束  
+---|---  
+allOf |   
+  
+**allOf[0]**
+
+类型 | 约束  
+---|---  
+object | required: ["code","message","data","timestamp"]  
+  
+**allOf[1]**
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+data | object | Required | required: ["eligible","block_reasons","block_reason_codes"] |   
+  
+**allOf[1] / data**
+
+类型 | 约束  
+---|---  
+object | required: ["eligible","block_reasons","block_reason_codes"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+eligible | boolean | Required |  | 是否符合申请资格  
+block_reasons | array | Required |  | 不符合资格的原因描述列表  
+block_reason_codes | array | Required |  | 不符合资格的原因代码列表  
+  
+**allOf[1] / data / block_reasons**
+
+不符合资格的原因描述列表
+
+类型 | 约束  
+---|---  
+array |   
+  
+**allOf[1] / data / block_reasons / items**
+
+类型 | 约束  
+---|---  
+string |   
+  
+**allOf[1] / data / block_reason_codes**
+
+不符合资格的原因代码列表
+
+类型 | 约束  
+---|---  
+array |   
+  
+**allOf[1] / data / block_reason_codes / items**
+
+类型 | 约束  
+---|---  
+string |   
+  
+**枚举值列表**
+
+值  
+---  
+"user_not_exist"  
+"user_blacked"  
+"sub_account"  
+"already_agent"  
+"kyc_incomplete"  
+"in_agent_tree"  
+"ch_code_conflict"  
+      
+    
+    {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "eligible": false,
+        "block_reasons": [
+          "当前账号为子账号，请您切换至主账号完成申请。"
+        ],
+        "block_reason_codes": [
+          "sub_account"
+        ]
+      },
+      "timestamp": 1773637797
+    }
+    
+    
+
+##  PartnerSubList
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+total | integer(int64) | Optional |  | 该查询下数据总数  
+list | array | Optional |  | 下级列表  
+  
+**list**
+
+下级列表
+
+类型 | 约束  
+---|---  
+array |   
+  
+**list / items**
+
+PartnerSub
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+user_id | integer(int64) | Optional |  | 用户 ID  
+user_join_time | integer(int64) | Optional |  | 用户加入体系的时间，秒级 Unix 时间戳  
+type | integer(int64) | Optional |  | 类型(1-子代理 2-间接直客 3-直接直客)  
+      
+    
+    {
+      "total": 0,
+      "list": [
+        {
+          "user_id": 0,
+          "user_join_time": 0,
+          "type": 0
+        }
+      ]
+    }
+    
+    
+
+##  UserSubRelation
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+list | array | Optional |  | 下级关系列表  
+  
+**list**
+
+下级关系列表
+
+类型 | 约束  
+---|---  
+array |   
+  
+**list / items**
+
+UserSub
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+uid | integer(int64) | Optional |  | 用户ID  
+belong | string | Optional |  | 用户所属体系(partner / referral)，为空表示不属于任何体系  
+type | integer(int64) | Optional |  | 类型(0-不在体系 1-直接下级代理 2-间接下级代理 3-直接直客 4-间接直客 5-普通用户)  
+ref_uid | integer(int64) | Optional |  | 邀请人用户ID  
+      
+    
+    {
+      "list": [
+        {
+          "uid": 0,
+          "belong": "string",
+          "type": 0,
+          "ref_uid": 0
+        }
+      ]
+    }
+    
+    
+
+##  BrokerCommission
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+total | integer(int64) | Optional |  | 该查询下数据总数  
+list | array | Optional |  | 返佣列表  
+  
+**list**
+
+返佣列表
+
+类型 | 约束  
+---|---  
+array |   
+  
+**list / items**
+
+BrokerCommissionItem
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+commission_time | integer(int64) | Optional |  | 返佣时间，秒级 Unix 时间戳  
+user_id | integer(int64) | Optional |  | 用户ID  
+group_name | string | Optional |  | 分组名称  
+amount | string | Optional |  | 返佣金额  
+fee | string | Optional |  | 手续费数量  
+fee_asset | string | Optional |  | 手续费币种  
+rebate_fee | string | Optional |  | 折算为USDT后返还收入  
+source | string | Optional |  | 返佣交易类型：Spot、Futures、Options、Alpha、TradFi  
+currency_pair | string | Optional |  | 交易对  
+sub_broker_info | object | Optional |  | 子经纪商信息  
+alpha_contract_addr | string | Optional |  | Alpha合约地址  
+  
+**list / items / sub_broker_info**
+
+子经纪商信息
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+user_id | integer(int64) | Optional |  | 子经纪商用户ID  
+original_commission_rate | string | Optional |  | 子经纪商原始返佣比例  
+relative_commission_rate | string | Optional |  | 子经纪商相对返佣比例  
+commission_rate | string | Optional |  | 子经纪商实际返佣比例  
+      
+    
+    {
+      "total": 0,
+      "list": [
+        {
+          "commission_time": 0,
+          "user_id": 0,
+          "group_name": "string",
+          "amount": "string",
+          "fee": "string",
+          "fee_asset": "string",
+          "rebate_fee": "string",
+          "source": "string",
+          "currency_pair": "string",
+          "sub_broker_info": {},
+          "alpha_contract_addr": "string"
+        }
+      ]
+    }
+    
+    
+
 ##  PartnerTransactionHistory
 
 类型 | 约束  
@@ -2680,58 +2763,32 @@ source | string | Optional |  | 返佣交易类型, SPOT - 现货返佣, FUTURES
     
     
 
-##  UserSubRelation
+##  ErrorResponse
 
 类型 | 约束  
 ---|---  
-object |   
+object | required: ["code","message","data","timestamp"]  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-list | array | Optional |  | 下级关系列表  
-  
-**list**
-
-下级关系列表
-
-类型 | 约束  
----|---  
-array |   
-  
-**list / items**
-
-UserSub
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-uid | integer(int64) | Optional |  | 用户ID  
-belong | string | Optional |  | 用户所属体系(partner / referral)，为空表示不属于任何体系  
-type | integer(int64) | Optional |  | 类型(0-不在体系 1-直接下级代理 2-间接下级代理 3-直接直客 4-间接直客 5-普通用户)  
-ref_uid | integer(int64) | Optional |  | 邀请人用户ID  
+code | integer | Required |  | 错误码  
+message | string | Required |  | 错误信息  
+data | object | Required |  | 空对象  
+timestamp | integer(int64) | Required |  | Unix 时间戳  
       
     
     {
-      "list": [
-        {
-          "uid": 0,
-          "belong": "string",
-          "type": 0,
-          "ref_uid": 0
-        }
-      ]
+      "code": 401,
+      "message": "Unauthorized",
+      "data": {},
+      "timestamp": 1773637797
     }
     
     
 
-##  PartnerCommissionHistory
+##  AgencyCommissionHistory
 
 类型 | 约束  
 ---|---  
@@ -2741,6 +2798,7 @@ object |
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
+currency_pair | string | Optional |  | 交易对  
 total | integer(int64) | Optional |  | 该查询下数据总数  
 list | array | Optional |  | 返佣列表  
   
@@ -2754,7 +2812,7 @@ array |
   
 **list / items**
 
-PartnerCommission
+AgencyCommission
 
 类型 | 约束  
 ---|---  
@@ -2773,6 +2831,7 @@ source | string | Optional |  | 返佣交易类型, SPOT - 现货返佣, FUTURES
       
     
     {
+      "currency_pair": "string",
       "total": 0,
       "list": [
         {
@@ -2855,63 +2914,4 @@ business_type_desc | string | Required |  | 业务类型描述，可取值：全
         "business_type_desc": "全部"
       },
       "timestamp": 1773637797
-    }
-    
-    
-
-##  AgencyCommissionHistory
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-currency_pair | string | Optional |  | 交易对  
-total | integer(int64) | Optional |  | 该查询下数据总数  
-list | array | Optional |  | 返佣列表  
-  
-**list**
-
-返佣列表
-
-类型 | 约束  
----|---  
-array |   
-  
-**list / items**
-
-AgencyCommission
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-commission_time | integer(int64) | Optional |  | 返佣时间，秒级 Unix 时间戳  
-user_id | integer(int64) | Optional |  | 用户ID  
-group_name | string | Optional |  | 分组名称  
-commission_amount | string | Optional |  | 返佣金额数量  
-commission_asset | string | Optional |  | 返佣金额币种  
-source | string | Optional |  | 返佣交易类型, SPOT - 现货返佣, FUTURES - 合约返佣  
-      
-    
-    {
-      "currency_pair": "string",
-      "total": 0,
-      "list": [
-        {
-          "commission_time": 0,
-          "user_id": 0,
-          "group_name": "string",
-          "commission_amount": "string",
-          "commission_asset": "string",
-          "source": "string"
-        }
-      ]
     }

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/simple-earn/quick-start
 api_type: Guide
-updated_at: 2026-12-02 18:40:21.318783
+updated_at: 2026-12-03 18:37:17.248897
 ---
 
 # Quick Start

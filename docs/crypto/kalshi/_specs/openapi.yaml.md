@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/openapi.yaml'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # openapi.yaml
@@ -11342,7 +11342,6 @@ components:
       required:
         - ticker
         - side
-        - price
         - count
       example:
         ticker: HIGHNY-24JAN01-T60
@@ -11364,9 +11363,11 @@ components:
           x-oapi-codegen-extra-tags:
             validate: required,oneof=bid ask
         price:
-          $ref: '#/components/schemas/FixedPointDollars'
-          description: Updated price for the order in fixed-point dollars.
-          x-go-type-skip-optional-pointer: true
+          allOf:
+            - $ref: '#/components/schemas/FixedPointDollars'
+          description: >-
+            New limit price in fixed-point dollars. Omit to keep the resting price.
+            Event markets reject an explicit "0.0000", which requests a price change.
         count:
           $ref: '#/components/schemas/FixedPointCount'
           description: Updated total/max fillable count for the order. Set this to the order's already filled count plus the desired resting remaining count after the amend.
@@ -11386,8 +11387,8 @@ components:
           description: >-
             New Unix expiration timestamp in seconds. Omit to preserve the current
             expiry, or use 0 to remove it (good-till-canceled). A nonzero expiry
-            must be in the future. Send the current price and total quantity for
-            an expiry-only amendment; this preserves queue position.
+            must be in the future. For an expiry-only amendment, omit the price
+            and send the current total quantity to preserve queue position.
         exchange_index:
           allOf:
             - $ref: '#/components/schemas/ExchangeIndex'

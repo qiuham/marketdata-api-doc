@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-websocket/hello'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Hello
@@ -37,7 +37,7 @@ The server sends a `hello` message on a successful connection. After a client co
 >
 > **session\_id** `string` *required*
 >
-> A session ID that uniquely identifies this websocket session.
+> A session ID that uniquely identifies this WebSocket session.
 
 > [tab] Example
 >

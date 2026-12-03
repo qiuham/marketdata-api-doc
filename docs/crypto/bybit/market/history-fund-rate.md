@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/market/history-fund-rate
 api_type: Market Data
-updated_at: 2026-12-02 19:02:58.280988
+updated_at: 2026-12-03 18:59:56.571447
 ---
 
 # Get Funding Rate History

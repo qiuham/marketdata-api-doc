@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/fees/get-transaction-summary
 api_type: REST
-updated_at: 2026-12-02 19:07:45.206130
+updated_at: 2026-12-03 19:04:34.226418
 ---
 
 # Get Transaction Summary

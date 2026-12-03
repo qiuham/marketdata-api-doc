@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-grid-trading-post-compute-margin-balance
 anchor_id: order-book-trading-grid-trading-post-compute-margin-balance
 api_type: API
-updated_at: 2026-12-02 19:11:00.219784
+updated_at: 2026-12-03 19:08:23.535236
 ---
 
 # POST / Compute margin balance

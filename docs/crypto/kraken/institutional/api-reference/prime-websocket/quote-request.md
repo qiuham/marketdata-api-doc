@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-websocket/quote-request'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Quote Request
@@ -43,7 +43,7 @@ Command used to request a quote thereby opening a new RFQ. Results of this comma
 >
 > **Symbol** `string` *required*
 >
-> Symbol of the security to submit an order on.
+> Symbol of the security to request a quote for.
 >
 > **Currency** `string` *required*
 >
@@ -55,7 +55,7 @@ Command used to request a quote thereby opening a new RFQ. Results of this comma
 >
 > **Side** `string`
 >
-> Optional side for a one sided request. Possible values: `Buy`, `Sell`. Leave blank for a two way quote.
+> Optional side for a one-sided request. Possible values: `Buy`, `Sell`. Omit it for a two-way quote.
 >
 > **OrderQty** `string` *required*
 >

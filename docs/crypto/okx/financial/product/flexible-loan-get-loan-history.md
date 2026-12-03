@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#financial-product-flexible-loan-get-loan-history
 anchor_id: financial-product-flexible-loan-get-loan-history
 api_type: API
-updated_at: 2026-12-02 19:11:05.174748
+updated_at: 2026-12-03 19:08:31.237808
 ---
 
 # GET / Loan history

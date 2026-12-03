@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-websocket/order-cancel-request'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Order Cancel Request
@@ -43,7 +43,7 @@ Command used to cancel an open order. Results of this command will be visible in
 >
 > **Symbol** `string` *required*
 >
-> Symbol of the security to submit an order on.
+> Symbol of the order to cancel.
 >
 > **ClOrdID** `string` *required*
 >
@@ -51,11 +51,11 @@ Command used to cancel an open order. Results of this command will be visible in
 >
 > **OrigClOrdID** `string`
 >
-> Client Order ID of the order to cancel, one of OrderID, OrigClOrdID is required.
+> `ClOrdID` of the latest accepted request for the order to cancel. Either `OrderID` or `OrigClOrdID` is required.
 >
 > **OrderID** `string`
 >
-> Order ID of the order to cancel, one of OrderID, OrigClOrdID is required.
+> `OrderID` of the order to cancel. Either `OrderID` or `OrigClOrdID` is required.
 >
 > **TransactTime** `string` *required*
 >

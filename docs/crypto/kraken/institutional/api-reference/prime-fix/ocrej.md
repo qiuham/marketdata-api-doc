@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-fix/ocrej'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Order Cancel Reject
@@ -35,13 +35,13 @@ The OrderCancelReject message is used to reject invalid cancel or cancel/replace
 >
 > **37 - OrderID** `string` *required*
 >
-> Unique identifier of most recent order as assigned by Customer. If CxlRejReason="Unknown order", then will be "NONE".
+> Unique identifier of most recent order as assigned by Kraken. If CxlRejReason="Unknown order", then will be "NONE".
 >
 > **60 - TransactTime** `string`
 >
-> Business timestamp for this reject. Format: YYYYMMDD-HH:MM:SS.uuu
+> Business timestamp for this reject, in UTC. See [Timestamps](https://docs.kraken.com/institutional/api-reference/prime-fix/overview.md#timestamps).
 >
-> **39 - OrdStatus** `integer` *required*
+> **39 - OrdStatus** `char` *required*
 >
 > Identifies current status of order.
 >
@@ -51,10 +51,10 @@ The OrderCancelReject message is used to reject invalid cancel or cancel/replace
 >   <li>`1` : Partially filled</li>
 >   <li>`2` : Filled</li>
 >   <li>`4` : Canceled</li>
->   <li>`6` : Pending Cancel (i.e. result of Order Cancel Request)</li>
+>   <li>`6` : Pending Cancel (result of an Order Cancel Request)</li>
 >   <li>`8` : Rejected</li>
 >   <li>`A` : Pending New</li>
->   <li>`E` : Pending Replace (i.e. result of Order Cancel/Replace Request)</li>
+>   <li>`E` : Pending Replace (result of an Order Cancel/Replace Request)</li>
 > </ul>
 >
 > **434 - CxlRejResponseTo** `integer` *required*

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/openapis/getWeb3Provider
 api_type: Guide
-updated_at: 2026-12-02 18:56:09.329785
+updated_at: 2026-12-03 18:53:04.471850
 ---
 
 # bn.getWeb3Provider

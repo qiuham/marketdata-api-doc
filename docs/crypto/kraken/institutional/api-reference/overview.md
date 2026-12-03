@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/overview'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Institutional API reference
@@ -45,15 +45,15 @@ Institutional brokerage with three protocol surfaces against the same Prime acco
 
 > [card] [Prime REST](https://docs.kraken.com/institutional/api-reference/prime-rest.md)
 >
-> API-user management, key lifecycle, and settlement batches.
+> Settlement batches for Prime trading activity.
 
-> [card] [Prime FIX](https://docs.kraken.com/institutional/api-reference/prime-fix/logon.md)
+> [card] [Prime FIX](https://docs.kraken.com/institutional/api-reference/prime-fix/overview.md)
 >
-> FIX 4.4 order management and market data — co-located, deterministic.
+> FIX 4.4 order entry, execution reports, and market data.
 
 > [card] [Prime WebSocket](https://docs.kraken.com/institutional/api-reference/prime-websocket/authentication.md)
 >
-> Real-time order events, balances, exposures, and RFQ flows.
+> Order entry, RFQ, market data, and real-time account streams.
 
 ## Not sure where to start?
 

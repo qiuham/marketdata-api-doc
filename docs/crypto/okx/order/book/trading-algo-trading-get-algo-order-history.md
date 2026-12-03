@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-algo-trading-get-algo-order-history
 anchor_id: order-book-trading-algo-trading-get-algo-order-history
 api_type: API
-updated_at: 2026-12-02 19:10:59.930446
+updated_at: 2026-12-03 19:08:23.057795
 ---
 
 # GET / Algo order history

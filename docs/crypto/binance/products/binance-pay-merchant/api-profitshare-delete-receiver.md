@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-profitshare-delete-receiver
 api_type: Guide
-updated_at: 2026-12-02 18:45:40.465560
+updated_at: 2026-12-03 18:42:35.320699
 ---
 
 # Delete Receiver

@@ -10,7 +10,7 @@ provider_name: Bitfinex
 product: api
 product_id: bitfinex
 source_url: 'https://docs.bitfinex.com/reference/rest-auth-order-multi'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Order Multi-OP
@@ -29,405 +29,35 @@ Send Multiple order-related operations. Please note the sent object has only one
 
 **Response Fields**
 
-<Table>
-  <thead>
-    <tr>
-      <th>
-        Term
-      </th>
-
-      <th>
-        Type
-      </th>
-
-      <th>
-        Description
-      </th>
-    </tr>
-  </thead>
-
-  <tbody>
-    <tr>
-      <td>
-        MTS
-      </td>
-
-      <td>
-        int
-      </td>
-
-      <td>
-        Millisecond Time Stamp of the update
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        TYPE
-      </td>
-
-      <td>
-        string
-      </td>
-
-      <td>
-        Purpose of notification ('on-req', 'oc-req', 'uca', 'fon-req', 'foc-req')
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        MESSAGE_ID
-      </td>
-
-      <td>
-        int
-      </td>
-
-      <td>
-        unique ID of the message
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        ID
-      </td>
-
-      <td>
-        int
-      </td>
-
-      <td>
-        Order ID
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        GID
-      </td>
-
-      <td>
-        int
-      </td>
-
-      <td>
-        Group ID
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        CID
-      </td>
-
-      <td>
-        int
-      </td>
-
-      <td>
-        Client Order ID
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        SYMBOL
-      </td>
-
-      <td>
-        string
-      </td>
-
-      <td>
-        Pair (tBTCUSD, …)
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        MTS_CREATE
-      </td>
-
-      <td>
-        int
-      </td>
-
-      <td>
-        Millisecond timestamp of creation
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        MTS_UPDATE
-      </td>
-
-      <td>
-        int
-      </td>
-
-      <td>
-        Millisecond timestamp of update
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        AMOUNT
-      </td>
-
-      <td>
-        float
-      </td>
-
-      <td>
-        Positive means buy, negative means sell.
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        AMOUNT_ORIG
-      </td>
-
-      <td>
-        float
-      </td>
-
-      <td>
-        Original amount
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        TYPE
-      </td>
-
-      <td>
-        string
-      </td>
-
-      <td>
-        The type of the order:   
-        LIMIT, MARKET,  STOP, STOP LIMIT, TRAILING STOP, FOK, IOC.   
-        For exchange orders: EXCHANGE LIMIT, EXCHANGE MARKET, EXCHANGE STOP, EXCHANGE STOP LIMIT, EXCHANGE TRAILING STOP, EXCHANGE FOK, EXCHANGE IOC.
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        TYPE_PREV
-      </td>
-
-      <td>
-        string
-      </td>
-
-      <td>
-        Previous order type
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        MTS_TIF
-      </td>
-
-      <td>
-        int
-      </td>
-
-      <td>
-        Millisecond timestamp of Time-In-Force: automatic order cancellation
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        ORDER_STATUS
-      </td>
-
-      <td>
-        string
-      </td>
-
-      <td>
-        Order Status: ACTIVE, EXECUTED @ PRICE(AMOUNT) e.g. "EXECUTED @ 107.6(-0.2)", PARTIALLY FILLED @ PRICE(AMOUNT), INSUFFICIENT MARGIN was: PARTIALLY FILLED @ PRICE(AMOUNT), CANCELED, CANCELED was: PARTIALLY FILLED @ PRICE(AMOUNT), RSN_DUST (amount is less than 0.00000001), RSN_PAUSE (trading is paused due to rebase events on AMPL or funding settlement on derivatives)
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        PRICE
-      </td>
-
-      <td>
-        float
-      </td>
-
-      <td>
-        Price
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        PRICE_AVG
-      </td>
-
-      <td>
-        float
-      </td>
-
-      <td>
-        Average price
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        PRICE_TRAILING
-      </td>
-
-      <td>
-        float
-      </td>
-
-      <td>
-        The trailing price
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        PRICE_AUX_LIMIT
-      </td>
-
-      <td>
-        float
-      </td>
-
-      <td>
-        Auxiliary Limit price (for STOP LIMIT)
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        HIDDEN
-      </td>
-
-      <td>
-        int
-      </td>
-
-      <td>
-        "null" if false, 1 if true
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        PLACED_ID
-      </td>
-
-      <td>
-        int
-      </td>
-
-      <td>
-        If another order caused this order to be placed (OCO) this will be that other order's ID
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        ROUTING
-      </td>
-
-      <td>
-        string
-      </td>
-
-      <td>
-        indicates origin of action: BFX, ETHFX, API>BFX, API>ETHFX
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        FLAGS
-      </td>
-
-      <td>
-        int
-      </td>
-
-      <td>
-        See [https://docs.bitfinex.com/v2/docs/flag-values](https://docs.bitfinex.com/v2/docs/flag-values).
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        META
-      </td>
-
-      <td>
-        json string
-      </td>
-
-      <td>
-        Additional meta information about the order ( $F7 = IS_POST_ONLY (0 if false, 1 if true), $F33 = Leverage (int))
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        CODE
-      </td>
-
-      <td>
-        null or integer
-      </td>
-
-      <td>
-        Work in progress
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        STATUS
-      </td>
-
-      <td>
-        string
-      </td>
-
-      <td>
-        Status of the notification; it may vary over time (SUCCESS, ERROR, FAILURE, ...)
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        TEXT
-      </td>
-
-      <td>
-        string
-      </td>
-
-      <td>
-        Text of the notification
-      </td>
-    </tr>
-  </tbody>
-</Table>
+| Term              | Type            | Description                                                                                                                                                                                                                                                                                                                                                                       |
+| ----------------- | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| MTS               | int             | Millisecond Time Stamp of the update                                                                                                                                                                                                                                                                                                                                              |
+| TYPE              | string          | Purpose of notification ('on-req', 'ou-req', 'oc-req', 'uca', 'fon-req', 'foc-req')                                                                                                                                                                                                                                                                                               |
+| MESSAGE\_ID       | int             | unique ID of the message                                                                                                                                                                                                                                                                                                                                                          |
+| ID                | int             | Order ID                                                                                                                                                                                                                                                                                                                                                                          |
+| GID               | int             | Group ID                                                                                                                                                                                                                                                                                                                                                                          |
+| CID               | int             | Client Order ID                                                                                                                                                                                                                                                                                                                                                                   |
+| SYMBOL            | string          | Pair (tBTCUSD, …)                                                                                                                                                                                                                                                                                                                                                                 |
+| MTS\_CREATE       | int             | Millisecond timestamp of creation                                                                                                                                                                                                                                                                                                                                                 |
+| MTS\_UPDATE       | int             | Millisecond timestamp of update                                                                                                                                                                                                                                                                                                                                                   |
+| AMOUNT            | float           | Positive means buy, negative means sell.                                                                                                                                                                                                                                                                                                                                          |
+| AMOUNT\_ORIG      | float           | Original amount                                                                                                                                                                                                                                                                                                                                                                   |
+| TYPE              | string          | The type of the order:<br />LIMIT, MARKET,  STOP, STOP LIMIT, TRAILING STOP, FOK, IOC.<br />For exchange orders: EXCHANGE LIMIT, EXCHANGE MARKET, EXCHANGE STOP, EXCHANGE STOP LIMIT, EXCHANGE TRAILING STOP, EXCHANGE FOK, EXCHANGE IOC.                                                                                                                                         |
+| TYPE\_PREV        | string          | Previous order type                                                                                                                                                                                                                                                                                                                                                               |
+| MTS\_TIF          | int             | Millisecond timestamp of Time-In-Force: automatic order cancellation                                                                                                                                                                                                                                                                                                              |
+| ORDER\_STATUS     | string          | Order Status: ACTIVE, EXECUTED @ PRICE(AMOUNT) e.g. "EXECUTED @ 107.6(-0.2)", PARTIALLY FILLED @ PRICE(AMOUNT), INSUFFICIENT MARGIN was: PARTIALLY FILLED @ PRICE(AMOUNT), CANCELED, CANCELED was: PARTIALLY FILLED @ PRICE(AMOUNT), RSN\_DUST (amount is less than 0.00000001), RSN\_PAUSE (trading is paused due to rebase events on AMPL or funding settlement on derivatives) |
+| PRICE             | float           | Price                                                                                                                                                                                                                                                                                                                                                                             |
+| PRICE\_AVG        | float           | Average price                                                                                                                                                                                                                                                                                                                                                                     |
+| PRICE\_TRAILING   | float           | The trailing price                                                                                                                                                                                                                                                                                                                                                                |
+| PRICE\_AUX\_LIMIT | float           | Auxiliary Limit price (for STOP LIMIT)                                                                                                                                                                                                                                                                                                                                            |
+| HIDDEN            | int             | "null" if false, 1 if true                                                                                                                                                                                                                                                                                                                                                        |
+| PLACED\_ID        | int             | If another order caused this order to be placed (OCO) this will be that other order's ID                                                                                                                                                                                                                                                                                          |
+| ROUTING           | string          | indicates origin of action: BFX, ETHFX, API>BFX, API>ETHFX                                                                                                                                                                                                                                                                                                                        |
+| FLAGS             | int             | See <https://docs.bitfinex.com/v2/docs/flag-values>.                                                                                                                                                                                                                                                                                                                              |
+| META              | json string     | Additional meta information about the order ( $F7 = IS\_POST\_ONLY (0 if false, 1 if true), $F33 = Leverage (int))                                                                                                                                                                                                                                                                |
+| CODE              | null or integer | Work in progress                                                                                                                                                                                                                                                                                                                                                                  |
+| STATUS            | string          | Status of the notification; it may vary over time (SUCCESS, ERROR, FAILURE, ...)                                                                                                                                                                                                                                                                                                  |
+| TEXT              | string          | Text of the notification                                                                                                                                                                                                                                                                                                                                                          |
 
 **Ratelimit**: 90 req/min
 
@@ -575,7 +205,6 @@ Send Multiple order-related operations. Please note the sent object has only one
             }
           }
         },
-        "deprecated": false,
         "x-readme": {
           "code-samples": [
             {

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api
 api_type: REST
-updated_at: 2026-12-02 19:00:31.433577
+updated_at: 2026-12-03 18:57:24.408168
 ---
 
 # Futures (USDⓈ-M) REST API
@@ -2092,7 +2092,7 @@ Operation ID: `topTraderLongShortRatioPositions`
 
 `GET /fapi/v1/tradingSchedule`
 
-Trading session schedules for the underlying assets of TradFi Perps are provided for a one-week period forward and one-week period backward starting from the day prior to the query time, covering the U.S. equity market, Korean equity market, Hong Kong equity market, China equity market, the commodity market, and the FX market.
+Trading session schedules for the underlying assets of TradFi Perps are provided for a one-week period forward and one-week period backward starting from the day prior to the query time, covering the U.S. equity market, Korean equity market, Hong Kong equity market, China equity market, Taiwan equity market, the commodity market, and the FX market.
 
 Session types per market:
 - U.S. equity market: "PRE_MARKET", "REGULAR", "AFTER_MARKET", "OVERNIGHT", "NO_TRADING".
@@ -2100,9 +2100,10 @@ Session types per market:
 - Korean equity market: "REGULAR", "NO_TRADING".
 - Hong Kong equity market: "REGULAR", "NO_TRADING".
 - China equity market: "REGULAR", "NO_TRADING".
+- Taiwan equity market: "REGULAR", "NO_TRADING".
 - FX market: "REGULAR", "NO_TRADING".
 
-从查询时间的前一日起算、返回往后为期一周以及往前为期一周的传统金融合约标的资产的交易时段信息，覆盖美国股票市场，韩国股票市场，香港股票市场，中国股票市场，商品市场和外汇市场。
+从查询时间的前一日起算、返回往后为期一周以及往前为期一周的传统金融合约标的资产的交易时段信息，覆盖美国股票市场，韩国股票市场，香港股票市场，中国股票市场，台湾股票市场，商品市场和外汇市场。
 
 各市场时段类型：
 - 美股市场："PRE_MARKET"、"REGULAR"、"AFTER_MARKET"、"OVERNIGHT"、"NO_TRADING"。
@@ -2110,6 +2111,7 @@ Session types per market:
 - 韩国股票市场："REGULAR"、"NO_TRADING"。
 - 香港股票市场："REGULAR"、"NO_TRADING"。
 - 中国股票市场："REGULAR"、"NO_TRADING"。
+- 台湾股票市场："REGULAR"、"NO_TRADING"。
 - 外汇市场："REGULAR"、"NO_TRADING"。
 
 Operation ID: `tradingSchedule`
@@ -2145,6 +2147,11 @@ Operation ID: `tradingSchedule`
 | marketSchedules.CN_EQUITY.sessions[].startTime | integer (int64) |  | 例: `1779955200000` |
 | marketSchedules.CN_EQUITY.sessions[].endTime | integer (int64) |  | 例: `1780018200000` |
 | marketSchedules.CN_EQUITY.sessions[].type | string |  | 例: `NO_TRADING` |
+| marketSchedules.TW_EQUITY | object |  |  |
+| marketSchedules.TW_EQUITY.sessions | object[] |  |  |
+| marketSchedules.TW_EQUITY.sessions[].startTime | integer (int64) |  | 例: `1779955200000` |
+| marketSchedules.TW_EQUITY.sessions[].endTime | integer (int64) |  | 例: `1780018200000` |
+| marketSchedules.TW_EQUITY.sessions[].type | string |  | 例: `NO_TRADING` |
 | marketSchedules.FX | object |  |  |
 | marketSchedules.FX.sessions | object[] |  |  |
 | marketSchedules.FX.sessions[].startTime | integer (int64) |  | 例: `1779966000000` |

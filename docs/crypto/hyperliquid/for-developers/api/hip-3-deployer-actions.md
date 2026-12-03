@@ -10,7 +10,7 @@ provider_name: Hyperliquid
 product: api
 product_id: hyperliquid
 source_url: 'https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/hip-3-deployer-actions'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # HIP-3 deployer actions
@@ -331,11 +331,11 @@ A HIP-3 venue can be designated HIP-3\* at time of creation by setting `starSche
 
 ```typescript
 type Hip3StarSchemaInput = {
-  allowPortfolioMargin: boolean;
+  blockPortfolioMargin: boolean;
 };
 ```
 
-When `allowPortfolioMargin` is `false`, a user with portfolio margin enabled is restricted on the venue in the same way as a user with `setReduceOnly: true`: the user can only place reduce-only orders and TWAPs, modify orders into reduce-only orders, and cancel.
+When `blockPortfolioMargin` is `true`, a user with portfolio margin enabled is restricted on the venue in the same way as a user with `setReduceOnly: true`: the user can only place reduce-only orders and TWAPs, modify orders into reduce-only orders, and cancel.
 
 #### Operations
 
@@ -347,7 +347,8 @@ type Hip3StarAction = {
 
 type Hip3StarOperation =
   | { proxy: [address, Hip3StarProxyOperation] }
-  | { setOracle: { oraclePxs: Array<[string, string]> } };
+  | { setOracle: { oraclePxs: Array<[string, string]> } }
+  | { blockPortfolioMargin: boolean };
 
 // CancelAction and OrderAction are the standard exchange actions.
 type Hip3StarProxyOperation =
@@ -386,6 +387,7 @@ type Hip3StarProxyOperation =
 
 * **`proxy`** — a pair of a user address and one proxy operation applied to that user.
 * **`setOracle`** — updates oracle prices, as described under Oracle below.
+* **`blockPortfolioMargin`** — `{ "blockPortfolioMargin": true }` changes the venue's `blockPortfolioMargin` schema setting. The new value applies immediately to all users, including users who already have portfolio margin enabled and hold positions or resting orders on the venue.
 
 #### Proxy operations
 
@@ -428,12 +430,13 @@ For HIP-3\*, `SubDeployerInput.variant` also accepts the objects shown below.
 | `order`                            | yes      | `{ "hip3Star": "order" }`                            |
 | `sendAsset`                        | yes      | `{ "hip3Star": "sendAsset" }`                        |
 | `setOracle`                        | yes      | `{ "hip3Star": "setOracle" }`                        |
+| `blockPortfolioMargin`             | yes      | `{ "hip3Star": "blockPortfolioMargin" }`             |
 
 Each grant only covers its own operation. For example, the `modifyApproval` grant does not allow `modifyBackstopLiquidatorApproval`, `setReduceOnly`, or `sendAsset`. Likewise, the regular `"setOracle"` grant, including the one given to `oracleUpdater`, does not allow the `setOracle` star operation.
 
 ### User star state
 
-The `userStarState` info request returns a user's approval state on every HIP-3\* venue where the user has been approved. The state is `null` on venues that have since removed the user's approval.
+The `userStarState` info request returns a user's approval state on every HIP-3\* venue where the user has been approved. The state is `null` on venues that have since removed the user's approval. The whole response is `null` for users that are restricted to non-HIP-3\* assets. Sub-accounts and vaults report the state of their master account or vault leader.
 
 ```json
 { "type": "userStarState", "user": "0xUSER_A" }

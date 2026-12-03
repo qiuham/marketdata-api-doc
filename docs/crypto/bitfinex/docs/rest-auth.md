@@ -10,7 +10,7 @@ provider_name: Bitfinex
 product: api
 product_id: bitfinex
 source_url: 'https://docs.bitfinex.com/docs/rest-auth'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Authenticated Endpoints
@@ -70,7 +70,7 @@ These examples use the [Submit Order](https://docs.bitfinex.com/reference/rest-a
 * [Derivative Position Collateral](https://docs.bitfinex.com/reference/rest-auth-deriv-pos-collateral-set)
 * [Derivative Position Collateral Limits](https://docs.bitfinex.com/reference/rest-auth-calc-deriv-collateral-limits)
 
-**Margin Funding**
+**Funding (Lending and Borrowing)**
 
 * [Active Funding Offers](https://docs.bitfinex.com/reference/rest-auth-funding-offers)
 * [Submit Funding Offer](https://docs.bitfinex.com/reference/rest-auth-submit-funding-offer)

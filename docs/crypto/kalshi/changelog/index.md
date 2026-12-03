@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/changelog/index'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # API Changelog
@@ -26,6 +26,22 @@ Predictions and Margin exchanges. Use the entry tags to filter by API
 surface (`REST`, `WebSocket`, `FIX`) or exchange (`Predictions`, `Margin`).
 FIX API changes, previously tracked on a separate page, now live here under
 the `FIX` tag.
+
+**December 10, 2026**
+
+See [Predictions](https://docs.kalshi.com/fix/order-entry.md#text-field-values-58) and [Margin](https://docs.kalshi.com/fix-margin/order-entry.md#text-field-values-58) Order Entry for reference.
+
+**December 10, 2026**
+
+Predictions and Margin REST amend requests no longer require `price`. Omit it
+to keep the order's resting price, for example on a size-only or expiry-only
+amendment. A `price` of `"0.0000"` is a request to change the price. Event
+markets and native Margin markets now reject it; it used to keep the resting
+price.
+
+FIX replace (`35=G`) still keeps the resting price when `Price` (`44`) is
+omitted. Event markets and native Margin markets now reject `44=0`; it used
+to keep the resting price.
 
 **December 15, 2026**
 
@@ -60,6 +76,15 @@ fixed-point dollar string beside it, in the same format as the rest of the API:
 The integer fields are now deprecated in favor of the new ones. They keep their current values and have no
 removal date yet. The new fields are on every response but are not listed as required in the schema, so a
 client generated from it still reads responses from before the rollout.
+
+**December 3, 2026**
+
+A market's isolated subaccount, numbered 64 through 4095, now reports
+`subaccount_type` `managed_isolated` instead of `isolated` on margin balance,
+position, risk, funding and corporate action rows, and on the WebSocket
+order, fill and orderbook delta messages. Its `subaccount` number is
+unchanged. Clients that look for `isolated` to find isolated positions
+should also accept `managed_isolated`.
 
 **December 3, 2026**
 

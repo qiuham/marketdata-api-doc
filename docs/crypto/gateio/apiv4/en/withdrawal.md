@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/withdrawal
 api_type: Account
-updated_at: 2026-12-02 19:09:04.102088
+updated_at: 2026-12-03 19:05:56.568151
 ---
 
 # Withdrawal
@@ -495,80 +495,6 @@ Code samples
 
 #  Schemas
 
-##  UidPushWithdrawal
-
-Type | Constraints  
----|---  
-object | required: ["receive_uid","currency","amount"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-receive_uid | integer(int64) | Required |  | Recipient UID  
-currency | string | Required |  | Currency name  
-amount | string | Required |  | Transfer amount  
-      
-    
-    {
-      "receive_uid": 0,
-      "currency": "string",
-      "amount": "string"
-    }
-    
-    
-
-##  WithdrawalsDel
-
-Type | Constraints  
----|---  
-object | required: ["currency","amount","chain"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-id | string | Optional | readOnly: true | Record ID  
-txid | string | Optional | readOnly: true | Hash record of the withdrawal  
-timestamp | string | Optional | readOnly: true | Operation time  
-amount | string | Required |  | Token amount  
-currency | string | Required |  | Currency name  
-address | string | Optional |  | Withdrawal address. Required for withdrawals  
-memo | string | Optional |  | Additional remarks with regards to the withdrawal  
-block_number | string | Optional | readOnly: true | Block Number  
-status | string | Optional | readOnly: true | Transaction Status  
-  
-\- BCODE: Deposit Code Operation  
-\- CANCEL: Cancelled  
-\- CANCELPEND: Withdrawal Cancellation Pending  
-\- DMOVE: Pending Manual Review  
-\- DONE: Completed (Only considered truly on-chain when block_number > 0)  
-\- EXTPEND: Sent and Waiting for Confirmation  
-\- FAIL: On-Chain Failure Pending Confirmation  
-\- FVERIFY: Facial Verification in Progress  
-\- LOCKED: Wallet-Side Order Locked  
-\- MANUAL: Pending Manual Review  
-\- REJECT: Rejected  
-\- REQUEST: Request in Progress  
-\- REVIEW: Under Review  
-chain | string | Required |  | Name of the chain used in withdrawals  
-      
-    
-    {
-      "id": "string",
-      "txid": "string",
-      "timestamp": "string",
-      "amount": "string",
-      "currency": "string",
-      "address": "string",
-      "memo": "string",
-      "block_number": "string",
-      "status": "string",
-      "chain": "string"
-    }
-    
-    
-
 ##  LedgerRecord
 
 Type | Constraints  
@@ -628,6 +554,29 @@ chain | string | Required |  | Name of the chain used in withdrawals
     
     
 
+##  UidPushWithdrawal
+
+Type | Constraints  
+---|---  
+object | required: ["receive_uid","currency","amount"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+receive_uid | integer(int64) | Required |  | Recipient UID  
+currency | string | Required |  | Currency name  
+amount | string | Required |  | Transfer amount  
+      
+    
+    {
+      "receive_uid": 0,
+      "currency": "string",
+      "amount": "string"
+    }
+    
+    
+
 ##  UidPushWithdrawalResp
 
 Type | Constraints  
@@ -643,4 +592,55 @@ id | string | Optional |  | Order ID
     
     {
       "id": "string"
+    }
+    
+    
+
+##  WithdrawalsDel
+
+Type | Constraints  
+---|---  
+object | required: ["currency","amount","chain"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+id | string | Optional | readOnly: true | Record ID  
+txid | string | Optional | readOnly: true | Hash record of the withdrawal  
+timestamp | string | Optional | readOnly: true | Operation time  
+amount | string | Required |  | Token amount  
+currency | string | Required |  | Currency name  
+address | string | Optional |  | Withdrawal address. Required for withdrawals  
+memo | string | Optional |  | Additional remarks with regards to the withdrawal  
+block_number | string | Optional | readOnly: true | Block Number  
+status | string | Optional | readOnly: true | Transaction Status  
+  
+\- BCODE: Deposit Code Operation  
+\- CANCEL: Cancelled  
+\- CANCELPEND: Withdrawal Cancellation Pending  
+\- DMOVE: Pending Manual Review  
+\- DONE: Completed (Only considered truly on-chain when block_number > 0)  
+\- EXTPEND: Sent and Waiting for Confirmation  
+\- FAIL: On-Chain Failure Pending Confirmation  
+\- FVERIFY: Facial Verification in Progress  
+\- LOCKED: Wallet-Side Order Locked  
+\- MANUAL: Pending Manual Review  
+\- REJECT: Rejected  
+\- REQUEST: Request in Progress  
+\- REVIEW: Under Review  
+chain | string | Required |  | Name of the chain used in withdrawals  
+      
+    
+    {
+      "id": "string",
+      "txid": "string",
+      "timestamp": "string",
+      "amount": "string",
+      "currency": "string",
+      "address": "string",
+      "memo": "string",
+      "block_number": "string",
+      "status": "string",
+      "chain": "string"
     }

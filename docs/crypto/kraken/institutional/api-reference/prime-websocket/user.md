@@ -10,18 +10,18 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-websocket/user'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # User
 
-> Authenticated channel for streaming updates for the current customer user.
+> Authenticated channel for streaming updates for the current Prime API user.
 
 > [!NOTE]
 >
 > Authenticated channel. Connect to: `wss://wss.prime.kraken.com/ws/v1`
 
-Request for updates for this customer user. No subscription parameters required.
+Request for updates for this Prime API user. No subscription parameters required.
 
 ## Subscribe Request
 
@@ -95,15 +95,15 @@ Request for updates for this customer user. No subscription parameters required.
 >
 > **CustomerUserID** `string` *required*
 >
-> Server assigned ID of this Customer User.
+> Server assigned ID of this Prime API user.
 >
 > **Email** `string` *required*
 >
-> Email of Customer User.
+> Email of the Prime API user.
 >
 > **DisplayName** `string` *required*
 >
-> Friendly name for customer user.
+> Friendly name for the Prime API user.
 >
 > **Config** `array` *required*
 >
@@ -111,13 +111,13 @@ Request for updates for this customer user. No subscription parameters required.
 >
 > **properties**
 >
-> **Timestamp** `string` *required*
+> **Timestamp** `number` *required*
 >
-> Timestamp of config setting update.
+> Timestamp of config setting update, as nanoseconds since the Unix epoch.
 >
 > **CustomerUserID** `string` *required*
 >
-> Customer User for this config setting.
+> Prime API user for this config setting.
 >
 > **Mode** `string`
 >
@@ -133,7 +133,7 @@ Request for updates for this customer user. No subscription parameters required.
 >
 > **Permissions** `array`
 >
-> List of permissions for the customer user.
+> List of permissions for the Prime API user.
 >
 > **MarketAccountAuthorizations** `object`
 >

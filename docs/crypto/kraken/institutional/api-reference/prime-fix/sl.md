@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-fix/sl'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Security List
@@ -65,9 +65,9 @@ The Security List message is used to return a list of securities that matches th
 >
 > **48 - SecurityID** `string` *required*
 >
-> Internal Customer ID for Security - for information only.
+> Internal Kraken ID for Security - for information only.
 >
-> **561 - RoundLot** `integer` *required*
+> **561 - RoundLot** `float` *required*
 >
 > The trading lot size of a security.
 >
@@ -88,5 +88,5 @@ The Security List message is used to return a list of securities that matches th
 > [tab] Example
 >
 > ```text theme={null}
-> 8=FIX.4.4|9=243|35=y|34=3|49={{ Customer }}|52=20220930-13:28:16.514|56=CUSTOMER|146=2|55=ETH-USD|48=2|561=0.00000001|562=0.00000001|969=0.00001|1140=1000.00|55=BTC-USD|48=24|561=0.00000001|562=0|969=0.01|1140=1000.00|320=id-220929160342682-27|322=1BQM22QR01G00|560=0|10=153|
+> 8=FIX.4.4|9=243|35=y|34=3|49=KRAKEN_COMPID|52=20220930-13:28:16.514|56=CLIENT_COMPID|146=2|55=ETH-USD|48=2|561=0.00000001|562=0.00000001|969=0.00001|1140=1000.00|55=BTC-USD|48=24|561=0.00000001|562=0|969=0.01|1140=1000.00|320=id-220929160342682-27|322=1BQM22QR01G00|560=0|10=153|
 > ```

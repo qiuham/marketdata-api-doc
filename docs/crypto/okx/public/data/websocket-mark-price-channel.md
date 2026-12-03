@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data-websocket-mark-price-channel
 anchor_id: public-data-websocket-mark-price-channel
 api_type: WebSocket
-updated_at: 2026-12-02 19:11:03.474784
+updated_at: 2026-12-03 19:08:28.572739
 ---
 
 # Mark price channel

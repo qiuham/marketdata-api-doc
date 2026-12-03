@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/api-reference/unified-ws/level3'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Orders (Level 3)
@@ -295,9 +295,11 @@ One of: `add`, `modify`, `delete`
 
 The type of order event for this update.
 
-* `add`: A new order added to the book.
-* `modify`: The order quantity has been modified, i.e. a fill.
-* `delete`: The order has been removed from the book, i.e. full fill or cancel.
+* `add`: An order is now in your subscribed depth. It is either a new order, or an order already resting in the book that comes into your depth when a level above it is removed. An order that comes into your depth keeps its original `timestamp`.
+* `modify`: The order quantity has changed, for example after a partial fill. The order keeps its place in the queue.
+* `delete`: The order has been removed from the book, for example a full fill or a cancel.
+
+An amend that changes the price is sent as a `delete` at the old price and an `add` at the new price, with the same `order_id`. The two events can arrive in separate messages.
 
 **order\_id** `string`
 
@@ -317,7 +319,7 @@ Format: RFC3339\\
 
 Example: `2022-12-25T09:30:59.123456789Z`
 
-The time the order was inserted or amended.
+The time the order was inserted or amended. On a `delete` event, it can instead be the time the order was removed.
 
 **asks** `object[]`
 
@@ -331,9 +333,11 @@ One of: `add`, `modify`, `delete`
 
 The type of order event for this update.
 
-* `add`: A new order added to the book.
-* `modify`: The order quantity has been modified, i.e. a fill.
-* `delete`: The order has been removed from the book, i.e. full fill or cancel.
+* `add`: An order is now in your subscribed depth. It is either a new order, or an order already resting in the book that comes into your depth when a level above it is removed. An order that comes into your depth keeps its original `timestamp`.
+* `modify`: The order quantity has changed, for example after a partial fill. The order keeps its place in the queue.
+* `delete`: The order has been removed from the book, for example a full fill or a cancel.
+
+An amend that changes the price is sent as a `delete` at the old price and an `add` at the new price, with the same `order_id`. The two events can arrive in separate messages.
 
 **order\_id** `string`
 
@@ -353,7 +357,7 @@ Format: RFC3339\\
 
 Example: `2022-12-25T09:30:59.123456789Z`
 
-The time the order was inserted or amended.
+The time the order was inserted or amended. On a `delete` event, it can instead be the time the order was removed.
 
 ## Unsubscribe
 

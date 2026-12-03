@@ -2,24 +2,34 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/testnet/CHANGELOG
 api_type: Changelog
-updated_at: 2026-12-02 18:47:27.217319
+updated_at: 2026-12-03 18:44:31.685355
 ---
 
 # CHANGELOG for Binance SPOT Testnet
 
-**Last Updated: 2026-12-02**
+**Last Updated: 2026-12-03**
 
 **Note:** All features here will only apply to the [SPOT Testnet](https://testnet.binance.vision/).
 This is not always synced with the live exchange.
+
+### 2026-12-03
+
+- Documentation correction: `aboveIcebergQty` and `belowIcebergQty` are `DECIMAL`. They were
+  previously documented as `LONG`. API behavior is unchanged. This affects the following requests:
+  - REST API:
+    [`POST /api/v3/orderList/oco`](/products/spot/testnet/rest-api#new-order-list-oco-trade)
+  - WebSocket API:
+    [`orderList.place.oco`](/products/spot/testnet/web-socket-api#place-new-order-list-oco-trade)
+
+---
 
 ### 2026-12-02
 
 #### Data reset
 
-- All data on the Spot Test Network will be deleted today according to the periodic reset
-  procedure. See
-  [General Info](/products/spot/testnet/general-info#all-my-data-has-disappeared-what-happened) for
-  more details.
+- All data on the Spot Test Network will be deleted today according to the periodic reset procedure.
+  See [General Info](/products/spot/testnet/general-info#all-my-data-has-disappeared-what-happened)
+  for more details.
 - During the maintenance, [`quoteNotionalLimit`](/products/spot/faqs/quoteNotionalLimit) will be
   enabled for all symbols.
 
@@ -1993,19 +2003,29 @@ User Data Stream:
 
 # CHANGELOG for Binance SPOT Testnet
 
-**Last Updated: 2026-12-02**
+**Last Updated: 2026-12-03**
 
 **Note:** All features here will only apply to the [SPOT Testnet](https://testnet.binance.vision/).
 This is not always synced with the live exchange.
+
+### 2026-12-03
+
+- Documentation correction: `aboveIcebergQty` and `belowIcebergQty` are `DECIMAL`. They were
+  previously documented as `LONG`. API behavior is unchanged. This affects the following requests:
+  - REST API:
+    [`POST /api/v3/orderList/oco`](/products/spot/testnet/rest-api#new-order-list-oco-trade)
+  - WebSocket API:
+    [`orderList.place.oco`](/products/spot/testnet/web-socket-api#place-new-order-list-oco-trade)
+
+---
 
 ### 2026-12-02
 
 #### Data reset
 
-- All data on the Spot Test Network will be deleted today according to the periodic reset
-  procedure. See
-  [General Info](/products/spot/testnet/general-info#all-my-data-has-disappeared-what-happened) for
-  more details.
+- All data on the Spot Test Network will be deleted today according to the periodic reset procedure.
+  See [General Info](/products/spot/testnet/general-info#all-my-data-has-disappeared-what-happened)
+  for more details.
 - During the maintenance, [`quoteNotionalLimit`](/products/spot/faqs/quoteNotionalLimit) will be
   enabled for all symbols.
 

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/web3-wallet-prediction-trading/api/ws-streams
 api_type: WebSocket Streams
-updated_at: 2026-12-02 19:00:50.157366
+updated_at: 2026-12-03 18:57:52.388050
 ---
 
 # Prediction Trading Streams

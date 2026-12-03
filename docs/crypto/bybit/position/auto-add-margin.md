@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/position/auto-add-margin
 api_type: Position
-updated_at: 2026-12-02 19:03:26.847313
+updated_at: 2026-12-03 19:00:25.613230
 ---
 
 # Set Auto Add Margin

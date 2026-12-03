@@ -10,14 +10,14 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/api-reference/unified-fix-v2'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
-# Unified FIX v2
+# Unified FIX - FCMs
 
 > FIX 4.4 order entry for Kraken US Perps — message types, tags and session behaviour
 
-Unified FIX v2 is the FIX 4.4 order-entry interface for **Kraken US Perps**. It covers the session layer, order entry (new, cancel, amend, mass cancel and status requests) and the execution and reject messages Kraken sends back.
+Unified FIX - FCMs is the FIX 4.4 order-entry interface for **Kraken US Perps**. It covers the session layer, order entry (new, cancel, amend, mass cancel and status requests) and the execution and reject messages Kraken sends back.
 
 For an overview of the US Perps APIs and how to connect, see the [US Perps guides](https://docs.kraken.com/exchange/guides/us-perps/overview.md).
 

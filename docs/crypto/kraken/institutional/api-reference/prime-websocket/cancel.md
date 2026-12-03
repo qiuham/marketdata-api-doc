@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-websocket/cancel'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Cancel Stream
@@ -19,7 +19,7 @@ updated_at: 2026-12-02
 
 > [!NOTE]
 >
-> Public channel. Connect to: `wss://wss.prime.kraken.com/ws/v1`
+> Authenticated channel. Connect to: `wss://wss.prime.kraken.com/ws/v1`
 
 Cancels an existing stream by request ID. No response is sent unless there is an error — the stream associated with the specified `reqid` simply stops sending data.
 

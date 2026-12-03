@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#block-trading-rest-api-cancel-multiple-quotes
 anchor_id: block-trading-rest-api-cancel-multiple-quotes
 api_type: REST
-updated_at: 2026-12-02 19:11:01.907977
+updated_at: 2026-12-03 19:08:26.110798
 ---
 
 # Cancel multiple Quotes

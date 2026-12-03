@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/migrate/polymarket-v2/contract-integrations'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # Polymarket Protocol V2 Contract Migration

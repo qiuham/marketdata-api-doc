@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/advanced-trading-stocks-trading/api/rest-api
 api_type: REST
-updated_at: 2026-12-02 19:00:43.044445
+updated_at: 2026-12-03 18:57:41.295613
 ---
 
 # Stocks Trading REST API
@@ -36,7 +36,7 @@ Binance 股票交易 REST API。所有接口位于 `/sapi/v1/equity/*`。
 - `GET /sapi/v1/equity/tokenized/convert-status` — Tokenized Convert Status (USER_DATA)
 - `GET /sapi/v1/equity/tokenized/history` — Tokenized Convert History (USER_DATA)
 - `GET /sapi/v1/equity/corp-action/history` — Corporate Action Records (USER_DATA)
-- `GET /sapi/v1/bstocks/corp-action/history` — Bstocks Corporate Action Records (USER_DATA)
+- `GET /sapi/v1/bstocks/corp-action/history` — bStocks Corporate Action Records (USER_DATA)
 - `POST /sapi/v1/equity/account/disclaimer` — Sign US Equity Disclaimer (TRADE)
 - `POST /sapi/v1/equity/listenKey` — Create / Renew Listen Key (USER_STREAM)
 
@@ -650,7 +650,7 @@ Operation ID: `corporateActionRecords`
 | nextTime | integer (int64) |  | Pass this value as `lastTime` on the next request. Not returned on the last page.<br>作为下次请求的 `lastTime` 传入。最后一页不返回。<br>例: `1795593600000` |
 | nextId | integer (int64) |  | Pass this value as `lastId` on the next request. Not returned on the last page.<br>作为下次请求的 `lastId` 传入。最后一页不返回。<br>例: `123456` |
 
-## Bstocks Corporate Action Records (USER_DATA)（公司行动记录（bstocks） (USER_DATA)）
+## bStocks Corporate Action Records (USER_DATA)（公司行动记录（bStocks） (USER_DATA)）
 
 `GET /sapi/v1/bstocks/corp-action/history`
 
@@ -680,7 +680,7 @@ Operation ID: `bstocksCorporateActionRecords`
 | items | object[] |  | Corporate action asset change records on this page.<br>本页公司行动资产变动记录。 |
 | items[].id | integer (int64) |  | Unique record ID.<br>记录唯一 ID。<br>例: `123456` |
 | items[].userId | integer (int64) |  | User ID.<br>用户 ID。<br>例: `100001` |
-| items[].assetCode | string |  | Asset code, the unique identifier of the stock in the system, for example `EQ_AAPL`. Currently all asset codes carry the `EQ_` prefix.<br>资产代码，即股票在系统中的唯一编号，例如 `EQ_AAPL`。目前所有资产代码均带 `EQ_` 前缀。<br>例: `EQ_AAPL` |
+| items[].assetCode | string |  | Asset code, the unique identifier of the stock in the system, for example `AAPLB`.<br>资产代码，即股票在系统中的唯一编号，例如 `AAPLB`。<br>例: `AAPLB` |
 | items[].eventType | string |  | Corporate action event type. Values include `CASH_DIVIDEND`, `STOCK_DIVIDEND`, `FORWARD_SPLIT`, `REVERSE_SPLIT`, `SPIN_OFF`, `CASH_MERGER`, `STOCK_MERGER`, `STOCK_AND_CASH_MERGER`, `WORTHLESS_REMOVAL`, `NAME_CHANGE` and `RIGHTS_DISTRIBUTION`.<br>公司行动事件类型。取值包括：`CASH_DIVIDEND`（现金分红）、`STOCK_DIVIDEND`（股票分红）、`FORWARD_SPLIT`（拆股）、`REVERSE_SPLIT`（合股）、`SPIN_OFF`（分拆）、`CASH_MERGER`（现金合并）、`STOCK_MERGER`（换股合并）、`STOCK_AND_CASH_MERGER`（现金加换股合并）、`WORTHLESS_REMOVAL`（无价值注销）、`NAME_CHANGE`（更名）、`RIGHTS_DISTRIBUTION`（配权分发）。<br>例: `FORWARD_SPLIT` |
 | items[].amount | string |  | Signed change of the asset quantity, including free and frozen balances.<br>带符号的资产数量变动，包含可用和冻结余额。<br>例: `10.50000000` |
 | items[].dbModifyTime | integer (int64) |  | Last modification time (ms epoch).<br>最后修改时间（毫秒时间戳）。<br>例: `1795593600000` |

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#financial-product-eth-staking
 anchor_id: financial-product-eth-staking
 api_type: API
-updated_at: 2026-12-02 19:11:04.775199
+updated_at: 2026-12-03 19:08:30.673216
 ---
 
 # ETH staking

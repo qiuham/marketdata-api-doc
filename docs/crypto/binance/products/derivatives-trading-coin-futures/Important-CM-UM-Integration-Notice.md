@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/Important-CM-UM-Integration-Notice
 api_type: Guide
-updated_at: 2026-12-02 18:43:42.217501
+updated_at: 2026-12-03 18:40:49.405959
 ---
 
 # Important Notice — COIN-M / USDⓈ-M Architecture Integration

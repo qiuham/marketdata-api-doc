@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-open-api/apis
 api_type: Guide
-updated_at: 2026-12-02 18:44:41.898699
+updated_at: 2026-12-03 18:43:28.723331
 ---
 
 # OAuth 2.0 APIs for Binance APIs

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/faqs/sor_faq
 api_type: Guide
-updated_at: 2026-12-02 18:47:37.568075
+updated_at: 2026-12-03 18:44:42.559159
 ---
 
 # Smart Order Routing (SOR)

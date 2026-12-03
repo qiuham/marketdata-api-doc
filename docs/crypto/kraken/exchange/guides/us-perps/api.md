@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/guides/us-perps/api'
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 ---
 
 # US Perps APIs
@@ -21,7 +21,7 @@ Kraken US Perps is accessed through three APIs. Each has its own session and its
 
 | API | Protocol | Purpose | Reference |
 | :- | :- | :- | :- |
-| **Order entry** | FIX 4.4 | Place, amend and cancel orders; receive execution reports | [Unified FIX v2](https://docs.kraken.com/exchange/api-reference/unified-fix-v2.md) |
+| **Order entry** | FIX 4.4 | Place, amend and cancel orders; receive execution reports | [Unified FIX - FCMs](https://docs.kraken.com/exchange/api-reference/unified-fix-v2.md) |
 | **Market data** | SBE (Simple Binary Encoding) | Instrument definitions, order-by-order (L3) books, trades, instrument summaries and trading status | [SBE](https://docs.kraken.com/exchange/api-reference/sbe.md) |
 | **Drop copy** | FIX 4.4 | A copy of every execution report on your account | [Drop Copy](https://docs.kraken.com/exchange/api-reference/drop-copy.md) |
 
@@ -36,7 +36,7 @@ Order entry uses FIX 4.4. A trading session authenticates on Logon with your FIX
 * Cancel-on-disconnect is on by default
 * Sequence numbers reset at the daily 22:00 UTC session rollover
 
-See the [Unified FIX v2 reference](https://docs.kraken.com/exchange/api-reference/unified-fix-v2.md).
+See the [Unified FIX - FCMs reference](https://docs.kraken.com/exchange/api-reference/unified-fix-v2.md).
 
 ## Market data — SBE
 

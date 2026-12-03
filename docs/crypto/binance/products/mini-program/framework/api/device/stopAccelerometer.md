@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/device/stopAccelerometer
 api_type: Guide
-updated_at: 2026-12-02 18:58:34.667138
+updated_at: 2026-12-03 18:55:28.355739
 ---
 
 # bn.stopAccelerometer
