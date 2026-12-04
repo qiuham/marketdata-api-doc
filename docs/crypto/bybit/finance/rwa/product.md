@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/rwa/product
 api_type: REST
-updated_at: 2026-12-03 18:59:48.975416
+updated_at: 2026-12-04 18:54:03.256913
 ---
 
 # Get Product List

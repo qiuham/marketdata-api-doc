@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/fix-margin/order-entry'
-updated_at: 2026-12-03
+updated_at: 2026-12-04
 ---
 
 # Order Entry
@@ -76,7 +76,7 @@ are unchanged.
 | 38 | OrderQty | Decimal | Y | New total quantity for the order |
 | 40 | OrdType | Char | Y | Supported value: `2 = Limit` |
 | 41 | OrigClOrdID | String | Y | ClOrderID of the order to modify |
-| 44 | Price | Decimal | N | New fixed-point dollar price. Omit to keep the current limit price. Native markets reject an explicit zero. |
+| 44 | Price | Decimal | N | New fixed-point dollar price. Omit to keep the current limit price. A supplied price, including zero, is subject to the market’s price rules. |
 | 50 | SenderSubID | String | N | Header field identifying the operator performing this modification; printable ASCII, max 16 characters. |
 | 54 | Side | Char | Y | Must match the original order side |
 | 55 | Symbol | String | Y | Must match the original margin market ticker |

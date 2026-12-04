@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/wallet/private-set_coinbase_subaccount_withdrawals_allowed
 api_type: JSON-RPC
-updated_at: 2026-12-03 19:10:45.876301
+updated_at: 2026-12-04 19:04:07.981948
 ---
 
 # private/set_coinbase_subaccount_withdrawals_allowed

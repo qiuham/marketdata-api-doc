@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-algo-trading
 anchor_id: order-book-trading-algo-trading
 api_type: API
-updated_at: 2026-12-03 19:08:22.904112
+updated_at: 2026-12-04 19:02:19.419023
 ---
 
 # Algo Trading
@@ -1511,6 +1511,8 @@ tradeQuoteCcy | String | The quote currency used for trading.
 
 Retrieve algo orders (includes `trigger` order, `oco` order, `conditional` order). Data will not be pushed when first subscribed. Data will only be pushed when there are order updates.
 
+**Push limitation:** For trigger orders (`ordType=trigger`), if order placement fails due to insufficient balance after the order is triggered (`failCode=51008`), this channel currently does not push the corresponding `order_failed` status update. Use the REST API to query the algo order status and failure reason.
+
 #### URL Path
 
 /ws/v5/business (required login)
@@ -1830,6 +1832,7 @@ Only applicable to `MARGIN/FUTURES/SWAP`
 `order_failed`: order failed  
 `partially_failed`: partially failed  
 `partially_effective`: partially effective  
+Note: For trigger orders, `order_failed` status updates caused by insufficient balance after triggering (`failCode=51008`) are currently not pushed. See the push limitation for this channel.  
 > tpTriggerPx | String | Take-profit trigger price.  
 > tpTriggerPxType | String | Take-profit trigger price type.   
 `last`: last price  
@@ -1867,8 +1870,9 @@ Default is "".
 Only applicable to oco order and conditional order  
 > triggerTime | String | Trigger time, Unix timestamp format in milliseconds, e.g. `1597026383085`  
 > reduceOnly | String | Whether the order can only reduce the position size. Valid options: `true` or `false`.  
-> failCode | String | It represents that the reason that algo order fails to trigger. It is "" when the state is `effective`/`canceled`. There will be value when the state is `order_failed`, e.g. 51008;  
+> failCode | String | Reason code for an algo order trigger failure. For data pushed by this channel, this field is an empty string when the state is `canceled` or `effective`, and has a value when the state is `order_failed`.  
 Only applicable to Stop Order, Trailing Stop Order, Trigger order.  
+Note: If a trigger order fails due to insufficient balance after triggering (`failCode=51008`), this channel currently does not push the event. Use the REST API to query it.  
 > algoClOrdId | String | Client Algo Order ID as assigned by the client.  
 > reqId | String | Client Request ID as assigned by the client for order amendment. "" will be returned if there is no order amendment.  
 > amendResult | String | The result of amending the order  
@@ -3765,6 +3769,8 @@ tradeQuoteCcy | String | 用于交易的计价币种。
 
 获取策略委托订单，首次订阅不推送，只有当下单、撤单等事件触发时，推送数据
 
+**推送限制：** 对于计划委托（`ordType=trigger`），触发后因余额不足导致委托失败（`failCode=51008`）时，本频道目前不会推送相应的 `order_failed` 状态更新。请通过 REST API 查询策略委托单状态及失败原因。
+
 #### 服务地址
 
 /ws/v5/business (需要登录)
@@ -4069,6 +4075,7 @@ data | Array of objects | 订阅的数据
 `order_failed`：委托失败  
 `partially_failed`：部分委托失败  
 `partially_effective`: 部分生效  
+注意：计划委托触发后因余额不足（`failCode=51008`）导致的 `order_failed` 状态更新目前不推送，详见本频道的推送限制说明。  
 > tpTriggerPx | String | 止盈触发价  
 > tpTriggerPxType | String | 止盈触发价类型  
 `last`：最新价格  
@@ -4108,8 +4115,9 @@ data | Array of objects | 订阅的数据
 仅适用于`单向止盈止损委托`和`双向止盈止损委托`  
 > triggerTime | String | 策略委托触发时间，Unix时间戳的毫秒数格式，如 `1597026383085`  
 > reduceOnly | String | 是否只减仓，`true` 或 `false`  
-> failCode | String | 代表策略触发失败的原因，已撤销和已生效时为""，委托失败时有值，如 51008；  
+> failCode | String | 策略触发失败的原因码。对于本频道推送的数据，已撤销和已生效时为空字符串，委托失败时有值。  
 仅适用于单向止盈止损委托、双向止盈止损委托、移动止盈止损委托、计划委托。  
+注意：计划委托触发后因余额不足（`failCode=51008`）导致委托失败时，本频道目前不推送该事件，请通过 REST API 查询。  
 > algoClOrdId | String | 客户自定义策略订单ID  
 > reqId | String | 修改订单时使用的request ID，如果没有修改，该字段为""  
 > amendResult | String | 修改订单的结果  

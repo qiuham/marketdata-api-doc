@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/trading/wallet-activity'
-updated_at: 2026-12-03
+updated_at: 2026-12-04
 ---
 
 # 钱包活动
@@ -249,6 +249,8 @@ updated_at: 2026-12-03
 > >       "title": "Will the US confirm that aliens exist before 2027?",
 > >       "slug": "will-the-us-confirm-that-aliens-exist-before-2027",
 > >       "event_slug": "will-the-us-confirm-that-aliens-exist-before-2027",
+> >       "event_title": "Will the US confirm that aliens exist before 2027?",
+> >       "group_item_title": "",
 > >       "outcome": "Yes",
 > >       "outcome_index": 0
 > >     }
@@ -269,6 +271,8 @@ updated_at: 2026-12-03
 > | `first_entry_at` | integer |
 >
 > `first_entry_at` 是首次获取持仓的时间，以 Unix 纪元秒表示；未记录时为 `0`。获取方式包括买入、拆分、铸造、迁移和转入。
+>
+> `event_title` 是市场所属事件的标题。`group_item_title` 是该市场在多市场事件中的简短标签，例如 `Next CEO of NVIDIA?` 下的 `Rene Haas`。单市场事件中该字段为空。标题不可用时，对应字段为空字符串。
 >
 > 使用 `cursor` 参数携带 `pagination.next_cursor` 获取下一页。
 
@@ -516,12 +520,102 @@ updated_at: 2026-12-03
 >
 > `sort_by=PRICE` 按 `current_price` 排序。使用 `sort_direction=DESC` 将最高价格排在前面。
 > 获取后续页面时，将 `pagination.next_cursor` 作为 `cursor` 传入，并保留相同的排序参数。
+>
+> 如需按入场价格排序，请使用 `sort_by=AVG_PRICE`，它按 `avg_price` 排序。钱包的
+> `CLOSED` 和 `REDEEMABLE_LOST` 持仓不支持该排序，会返回 `400`。
 
 可赎回持仓始终将获胜持仓排在亏损持仓之前，再在各组内应用所选的价格顺序。
 请求按价格排序时，钱包的已平仓持仓会按已实现盈亏排序。
 
 未指定排序时，可合并持仓按代币数量排序，已平仓持仓按已实现盈亏排序，
 其他持仓按当前价值排序。默认方向为降序。
+
+## 日终持仓快照
+
+导出钱包在某个已结束的 UTC 日结束时持有的全部持仓，并按该时刻估值，用于税务和会计记录。
+一天在次日 00:00:00 UTC 结束，时间戳早于该时刻的所有区块都计入。可查询 2025 年 12 月
+31 日至昨天的任意一天，昨天的数据约在 UTC 午夜后一小时可用。已导出的日期不会再变化。
+
+> [tab] API
+>
+> 使用未平仓持仓示例中的 `ADDRESS`，请求 2025 年 12 月 31 日结束时的持仓：
+>
+> ```bash theme={null}
+> curl --compressed "https://data-api.polymarket.com/v2/positions/snapshot?user=$ADDRESS&date=2025-12-31&limit=1000"
+> ```
+>
+> 该端点仅提供 gzip 压缩的响应，因此示例让 curl 请求压缩响应。大多数 HTTP 客户端默认会发送
+> `Accept-Encoding: gzip`。不带该请求头的请求会返回 `406`。
+>
+> 响应如下（为简洁起见仅显示一行）：
+>
+> > [accordion] 响应
+> >
+> > ```json theme={null}
+> > {
+> >   "data": [
+> >     {
+> >       "condition_id": "0x747dc809fb79e1b05be09c42d6179459a58de2ef3e40f02484a4e1260f741f75",
+> >       "asset": "107505882767731489358349912513945399560393482969656700824895970500493757150417",
+> >       "module": 0,
+> >       "title": "Will the US confirm that aliens exist before 2027?",
+> >       "slug": "will-the-us-confirm-that-aliens-exist-before-2027",
+> >       "event_slug": "will-the-us-confirm-that-aliens-exist-before-2027",
+> >       "outcome": "Yes",
+> >       "size": 125.5,
+> >       "avg_price": 0.4212,
+> >       "cost_basis": 52.8606,
+> >       "price": 0.49,
+> >       "price_source": "mark",
+> >       "value": 61.495
+> >     }
+> >   ],
+> >   "summary": {
+> >     "date": "2025-12-31",
+> >     "cut": "2026-01-01T00:00:00Z",
+> >     "closed_block": 81053170,
+> >     "positions": 3,
+> >     "cost_basis": 124.6606,
+> >     "value": 171.295,
+> >     "value_by_source": {
+> >       "settlement": 100,
+> >       "mark": 61.495,
+> >       "basis": 9.8
+> >     }
+> >   },
+> >   "pagination": {
+> >     "limit": 1000,
+> >     "offset": 0,
+> >     "has_more": false,
+> >     "next_cursor": null
+> >   }
+> > }
+> > ```
+>
+> `price` 是当日结束时的价格，`price_source` 表示其来源：
+>
+> | `price_source` | `price` |
+> | - | - |
+> | `settlement` | 市场在当日结束前已结算：取其赔付值。 |
+> | `mark` | 当日或之前某个午夜记录的最新市场价格，介于 0 和 1。 |
+> | `basis` | 没有记录价格：取 `avg_price`（含入场手续费，可能超过 1），因此 `value` 等于 `cost_basis`。 |
+>
+> `value` 等于 `size` 乘以 `price`。`cost_basis` 和 `avg_price` 包含入场手续费，
+> 这与 `/v2/positions` 上的 `avg_price` 不同。0.1 份及以下的持仓不会返回。组合持仓也包含在内，
+> 其 `title`、`slug` 和 `event_slug` 为 `null`。代币未知时，`condition_id` 和 `outcome` 也为 `null`。
+>
+> 使用 `cursor` 携带 `pagination.next_cursor` 并保留相同的 `user`，直到 `has_more` 为
+> `false`。各行按稳定顺序返回（不按 `asset` 排序）。当日汇总 `summary` 仅出现在第一页。
+>
+> 需要处理的错误：
+>
+> * `400`：`date` 不在可查询范围内，错误消息会给出该范围。
+> * `406`：请求不接受 gzip。请发送 `Accept-Encoding: gzip`。
+> * `429` 或 `503`：请在 `Retry-After` 之后重试。`429` 表示距上一次新导出（带 `date`
+>   且不带 `cursor` 的请求）不足 30 秒，或服务繁忙。带 `cursor` 的请求不计入这 30 秒。
+>   `503` 表示服务超时或暂时不可用。
+>
+> 完整字段说明见 [API 参考](https://docs.polymarket.com/cn/api-reference/wallet/snapshot-a-wallets-positions-at-the-end-of-a-day.md)。
 
 ## 活动历史
 

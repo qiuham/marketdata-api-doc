@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/transfers/initiate-wallet-transfer'
-updated_at: 2026-12-03
+updated_at: 2026-12-04
 ---
 
 # Initiate wallet transfer
@@ -27,6 +27,10 @@ by `GET /transfer/assets`.
 
 A transfer the venue rejects returns an error response such as `insufficientFunds`,
 `invalidAmount`, `invalidUnit`, `invalidCurrency` or `transferFailed`.
+
+An account on the extended topology (an Organization's account, or any secondary account)
+cannot transfer funds through this endpoint, whichever wallets are named: the request fails
+with `transferFailed`. An account whose domain is not yet known is not refused.
 
 
 
@@ -115,6 +119,16 @@ paths:
         `insufficientFunds`,
 
         `invalidAmount`, `invalidUnit`, `invalidCurrency` or `transferFailed`.
+
+
+        An account on the extended topology (an Organization's account, or any
+        secondary account)
+
+        cannot transfer funds through this endpoint, whichever wallets are
+        named: the request fails
+
+        with `transferFailed`. An account whose domain is not yet known is not
+        refused.
       operationId: transfer
       parameters:
         - description: >-
@@ -217,18 +231,21 @@ components:
 
           - `accountInactive`: The Futures account the request refers to is inactive
           - `accountNotFound`: The account the transfer request refers to could not be found
+          - `accountVerificationIncomplete`: The account has not completed derivatives verification
           - `apiLimitExceeded`: The API limit for the calling IP address has been exceeded
           - `authenticationError`: The request could not be authenticated
           - `cancelOnly`: The venue is in cancel-only mode and accepts only cancellations until it is lifted
           - `cannotTransferBonusCurrency`: Deprecated and no longer returned, since bonus currency has been removed
           - `cashAccountTypeAccessForbidden`: The account's platform does not give access to the requested wallet
           - `cashAccountTypeNotFound`: The requested wallet does not exist
+          - `derivativesTermsNotAccepted`: The derivatives terms have not been accepted
           - `insufficientFunds`: The amount requested for transfer is below the amount of funds available
           - `invalidAccount`: The Futures account the transfer request refers to is invalid
           - `invalidAmount`: The amount the transfer request refers to is invalid
           - `invalidArgument`: One or more arguments provided are invalid
           - `invalidCurrency`: The currency cannot be transferred between the requested wallets
           - `invalidUnit`: The unit the transfer request refers to is invalid
+          - `investorTypeNotEligible`: The investor category is not eligible for derivatives trading
           - `Json Parse Error`: The request failed to pass valid JSON as an argument
           - `marketUnavailable`: The market is currently unavailable
           - `nonceBelowThreshold`: The provided nonce is below the threshold
@@ -242,18 +259,21 @@ components:
       enum:
         - accountInactive
         - accountNotFound
+        - accountVerificationIncomplete
         - apiLimitExceeded
         - authenticationError
         - cancelOnly
         - cannotTransferBonusCurrency
         - cashAccountTypeAccessForbidden
         - cashAccountTypeNotFound
+        - derivativesTermsNotAccepted
         - insufficientFunds
         - invalidAccount
         - invalidAmount
         - invalidArgument
         - invalidCurrency
         - invalidUnit
+        - investorTypeNotEligible
         - Json Parse Error
         - marketUnavailable
         - nonceBelowThreshold

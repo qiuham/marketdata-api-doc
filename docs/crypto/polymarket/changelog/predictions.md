@@ -10,12 +10,30 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/changelog/predictions'
-updated_at: 2026-12-03
+updated_at: 2026-12-04
 ---
 
 # Predictions Changelog
 
 > Important changes to Polymarket prediction markets, including the CLOB, APIs, web application, and mobile applications.
+
+**Dec 4, 2026**
+
+Upcoming: Deposit Wallet withdrawal delay increases to 48 hours
+
+Starting **Monday, December 7, 2026**:
+
+* **Longer wait for direct withdrawals:** After a Deposit Wallet is paused, direct onchain withdrawals to addresses outside Polymarket wait 48 hours instead of 1 hour. The longer window gives you more time to respond if someone else gains access to the wallet's owner key.
+* **Saved-address withdrawals are unchanged:** Withdrawals to your saved addresses through Polymarket work as usual, including during the 48-hour wait.
+
+**Dec 4, 2026**
+
+Data API: positions at the end of a day, event titles, entry price sorting, and UMA state on resolutions
+
+* **New endpoint**: [`GET /v2/positions/snapshot`](https://docs.polymarket.com/api-reference/wallet/snapshot-a-wallets-positions-at-the-end-of-a-day) returns every position a wallet held at the end of a closed UTC day, for tax and accounting exports. Each row carries the size, the cost basis, the price at the end of the day with its source (`settlement`, `mark`, or `basis`), and the value. The first page also carries the day's totals. Any day from December 31, 2025 through yesterday is available, and an exported day never changes. See [Positions at the End of a Day](https://docs.polymarket.com/trading/wallet-activity.md#positions-at-the-end-of-a-day).
+* **`/v2/positions`**: rows carry `event_title`, the title of the market's event, and `group_item_title`, the market's short label within a multi-market event (for example `Rene Haas` under `Next CEO of NVIDIA?`). Both are empty strings when unavailable.
+* **`/v2/positions`**: `sort_by=AVG_PRICE` orders positions by `avg_price`, the entry price. A wallet's `CLOSED` and `REDEEMABLE_LOST` positions return `400` for this sort.
+* **`/v2/resolutions`**: Polymarket Protocol V2 markets that resolve through UMA now return their UMA state, so an integration can show where the question stands and link to its current UMA request. `question_id` is set (the keccak256 hash of the request's ancillary data), `transaction_hash` and `log_index` locate the current UMA price request, and `was_disputed` also counts UMA disputes. A new `uma` object describes the current round: its `state` (`requested`, `proposed`, `disputed`, or `settled`), the open `proposal` and `dispute`, the proposal and dispute counts across every round, and `settled_price` once UMA settles. `status` stays the market's own resolution state, which changes only after UMA settles. See [Market Resolution](https://docs.polymarket.com/market-data/public-analytics.md#market-resolution).
 
 **Dec 1, 2026**
 

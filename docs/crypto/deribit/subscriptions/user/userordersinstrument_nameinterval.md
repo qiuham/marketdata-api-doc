@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/user/userordersinstrument_nameinterval
 api_type: WebSocket
-updated_at: 2026-12-03 19:10:10.998909
+updated_at: 2026-12-04 19:03:45.563848
 ---
 
 # user.orders.(instrument_name).(interval)

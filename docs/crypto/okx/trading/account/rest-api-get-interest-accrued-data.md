@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-get-interest-accrued-data
 anchor_id: trading-account-rest-api-get-interest-accrued-data
 api_type: REST
-updated_at: 2026-12-03 19:08:19.654754
+updated_at: 2026-12-04 19:02:16.099793
 ---
 
 # Get interest accrued data

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/fiat/error-code
 api_type: Guide
-updated_at: 2026-12-03 18:39:42.430243
+updated_at: 2026-12-04 18:33:47.259037
 ---
 
 # Error Codes

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-trade-get-easy-convert-history
 anchor_id: order-book-trading-trade-get-easy-convert-history
 api_type: API
-updated_at: 2026-12-03 19:08:22.424384
+updated_at: 2026-12-04 19:02:18.921806
 ---
 
 # GET / Easy convert history

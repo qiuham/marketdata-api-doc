@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/rest-api
 api_type: Trading
-updated_at: 2026-12-03 19:04:36.663276
+updated_at: 2026-12-04 18:59:13.237408
 ---
 
 # Advanced Trade REST Endpoints

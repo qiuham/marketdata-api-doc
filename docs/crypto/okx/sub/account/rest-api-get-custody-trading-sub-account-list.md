@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#sub-account-rest-api-get-custody-trading-sub-account-list
 anchor_id: sub-account-rest-api-get-custody-trading-sub-account-list
 api_type: REST
-updated_at: 2026-12-03 19:08:30.306173
+updated_at: 2026-12-04 19:02:27.213875
 ---
 
 # Get custody trading sub-account list

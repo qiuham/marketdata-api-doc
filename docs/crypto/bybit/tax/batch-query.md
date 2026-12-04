@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/tax/batch-query
 api_type: REST
-updated_at: 2026-12-03 19:00:57.581564
+updated_at: 2026-12-04 18:55:19.727282
 ---
 
 # Get Batch Export Report Status

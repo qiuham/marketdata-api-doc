@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/webhook-tech-service-provider
 api_type: Guide
-updated_at: 2026-12-03 18:41:40.838158
+updated_at: 2026-12-04 18:35:56.103295
 ---
 
 # Tech Service Provider Notification

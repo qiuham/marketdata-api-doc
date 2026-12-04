@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/concepts/order-lifecycle'
-updated_at: 2026-12-03
+updated_at: 2026-12-04
 ---
 
 # Order Lifecycle
@@ -70,8 +70,8 @@ The signed order is submitted to the Central Limit Order Book (CLOB) operator. T
 
 **If the order is marketable** (your buy price ≥ lowest ask, or your sell price ≤ highest bid), it matches against resting orders. Some markets apply a short taker delay before matching:
 
-* **Taker delay:** used on selected crypto and finance up/down markets. The order is held for 250 ms, then validation runs again and the order is matched or placed on the book. The API waits for this hold and returns the final order result. To check a specific market, call the public CLOB endpoint `GET https://clob.polymarket.com/clob-markets/{condition_id}` and look for `itode: true`.
-* **Sports/game delay:** enabled on configured sports markets around live game conditions. The order waits for the market's configured delay window before matching.
+* **Taker delay:** used on selected crypto and finance up/down markets. The order is held for 150 ms, then validation runs again and the order is matched or placed on the book. The API waits for this hold and returns the final order result. To check a specific market, call the public CLOB endpoint `GET https://clob.polymarket.com/clob-markets/{condition_id}` and look for `itode: true`.
+* **Sports/game delay:** enabled on configured sports markets around live game conditions. The order waits for the market's configured delay window before matching. Each market reports its delay in seconds in its market data; see [Market Timing](https://docs.polymarket.com/market-data/market-details.md#market-timing).
 
 During either delay, the order is pending and cannot be canceled. If the market, balance, allowance, or risk checks fail when the delay expires, the order is rejected instead of matching.
 

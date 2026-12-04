@@ -10,7 +10,7 @@
   "status": "active",
   "docs_dir": "docs/crypto/bitget",
   "total": 222,
-  "updated_at": "2026-12-03 19:13:20.423961",
+  "updated_at": "2026-12-04 19:06:15.517981",
   "documents_by_type": {
     "REST": [
       {
@@ -23,7 +23,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/account",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:46.533724"
+        "updated_at": "2026-12-04 19:05:41.932150"
       },
       {
         "id": "affiliate",
@@ -35,7 +35,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/affiliate",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:46.994416"
+        "updated_at": "2026-12-04 19:05:42.378011"
       },
       {
         "id": "broker",
@@ -47,7 +47,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/broker",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:47.640411"
+        "updated_at": "2026-12-04 19:05:43.047235"
       },
       {
         "id": "cfd-account",
@@ -59,7 +59,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/cfd-account",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:48.703660"
+        "updated_at": "2026-12-04 19:05:44.122344"
       },
       {
         "id": "cfd-market",
@@ -71,7 +71,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/cfd-market",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:49.520519"
+        "updated_at": "2026-12-04 19:05:44.599726"
       },
       {
         "id": "cfd-trade",
@@ -83,7 +83,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/cfd-trade",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:49.802762"
+        "updated_at": "2026-12-04 19:05:45.195378"
       },
       {
         "id": "cfd",
@@ -95,7 +95,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/cfd",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:48.408200"
+        "updated_at": "2026-12-04 19:05:43.510333"
       },
       {
         "id": "classic-affiliate-customer-info",
@@ -107,7 +107,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/classic-affiliate-customer-info",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:50.657043"
+        "updated_at": "2026-12-04 19:05:45.707436"
       },
       {
         "id": "classic-broker-apikey",
@@ -119,7 +119,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/classic-broker-apikey",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:50.874062"
+        "updated_at": "2026-12-04 19:05:46.282139"
       },
       {
         "id": "classic-broker-commission",
@@ -131,7 +131,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/classic-broker-commission",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:51.749796"
+        "updated_at": "2026-12-04 19:05:46.798969"
       },
       {
         "id": "classic-broker-subaccount",
@@ -143,7 +143,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/classic-broker-subaccount",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:52.013853"
+        "updated_at": "2026-12-04 19:05:47.416472"
       },
       {
         "id": "classic-common-account",
@@ -155,7 +155,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/classic-common-account",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:52.809585"
+        "updated_at": "2026-12-04 19:05:47.861162"
       },
       {
         "id": "classic-common-apidata",
@@ -167,7 +167,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/classic-common-apidata",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:53.149497"
+        "updated_at": "2026-12-04 19:05:48.519870"
       },
       {
         "id": "classic-common-notice",
@@ -179,7 +179,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/classic-common-notice",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:53.911574"
+        "updated_at": "2026-12-04 19:05:48.972360"
       },
       {
         "id": "classic-common-public",
@@ -191,7 +191,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/classic-common-public",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:54.230929"
+        "updated_at": "2026-12-04 19:05:49.629197"
       },
       {
         "id": "classic-common-vsubaccount",
@@ -203,7 +203,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/classic-common-vsubaccount",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:55.041193"
+        "updated_at": "2026-12-04 19:05:50.063250"
       },
       {
         "id": "classic-contract-account",
@@ -215,7 +215,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/classic-contract-account",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:55.460071"
+        "updated_at": "2026-12-04 19:05:50.744945"
       },
       {
         "id": "classic-contract-market",
@@ -227,7 +227,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/classic-contract-market",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:56.175028"
+        "updated_at": "2026-12-04 19:05:51.179311"
       },
       {
         "id": "classic-contract-plan",
@@ -239,7 +239,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/classic-contract-plan",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:56.551752"
+        "updated_at": "2026-12-04 19:05:51.832998"
       },
       {
         "id": "classic-contract-position",
@@ -251,7 +251,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/classic-contract-position",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:57.278387"
+        "updated_at": "2026-12-04 19:05:52.277536"
       },
       {
         "id": "classic-contract-trade",
@@ -263,7 +263,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/classic-contract-trade",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:57.664340"
+        "updated_at": "2026-12-04 19:05:52.997955"
       },
       {
         "id": "classic-copytrading-future-follower",
@@ -275,7 +275,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/classic-copytrading-future-follower",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:58.357376"
+        "updated_at": "2026-12-04 19:05:53.372080"
       },
       {
         "id": "classic-copytrading-future-trader",
@@ -287,7 +287,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/classic-copytrading-future-trader",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:58.742206"
+        "updated_at": "2026-12-04 19:05:54.079975"
       },
       {
         "id": "classic-copytrading-spot-follower",
@@ -299,7 +299,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/classic-copytrading-spot-follower",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:59.490191"
+        "updated_at": "2026-12-04 19:05:54.520277"
       },
       {
         "id": "classic-copytrading-spot-trader",
@@ -311,7 +311,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/classic-copytrading-spot-trader",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:59.976418"
+        "updated_at": "2026-12-04 19:05:55.213607"
       },
       {
         "id": "classic-instloan-account",
@@ -323,7 +323,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/classic-instloan-account",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:13:00.574864"
+        "updated_at": "2026-12-04 19:05:55.617738"
       },
       {
         "id": "classic-instloan-orders",
@@ -335,7 +335,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/classic-instloan-orders",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:13:01.069035"
+        "updated_at": "2026-12-04 19:05:56.281758"
       },
       {
         "id": "classic-instloan-public",
@@ -347,7 +347,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/classic-instloan-public",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:13:01.650055"
+        "updated_at": "2026-12-04 19:05:56.677283"
       },
       {
         "id": "classic-margin-common",
@@ -359,7 +359,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/classic-margin-common",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:13:02.197177"
+        "updated_at": "2026-12-04 19:05:57.368121"
       },
       {
         "id": "classic-margin-cross-account",
@@ -371,7 +371,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/classic-margin-cross-account",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:13:02.730654"
+        "updated_at": "2026-12-04 19:05:57.749013"
       },
       {
         "id": "classic-margin-cross-record",
@@ -383,7 +383,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/classic-margin-cross-record",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:13:03.313194"
+        "updated_at": "2026-12-04 19:05:58.445486"
       },
       {
         "id": "classic-margin-cross-trade",
@@ -395,7 +395,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/classic-margin-cross-trade",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:13:03.795448"
+        "updated_at": "2026-12-04 19:05:58.933394"
       },
       {
         "id": "classic-margin-isolated-account",
@@ -407,7 +407,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/classic-margin-isolated-account",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:13:04.397022"
+        "updated_at": "2026-12-04 19:05:59.549069"
       },
       {
         "id": "classic-margin-isolated-record",
@@ -419,7 +419,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/classic-margin-isolated-record",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:13:04.853243"
+        "updated_at": "2026-12-04 19:06:00.027459"
       },
       {
         "id": "classic-margin-isolated-trade",
@@ -431,7 +431,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/classic-margin-isolated-trade",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:13:05.549757"
+        "updated_at": "2026-12-04 19:06:00.710059"
       },
       {
         "id": "classic-p2p-p2p",
@@ -443,7 +443,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/classic-p2p-p2p",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:13:05.919085"
+        "updated_at": "2026-12-04 19:06:01.155294"
       },
       {
         "id": "classic-spot-account",
@@ -455,7 +455,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/classic-spot-account",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:13:06.718953"
+        "updated_at": "2026-12-04 19:06:01.886615"
       },
       {
         "id": "classic-spot-bgb-convert",
@@ -467,7 +467,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/classic-spot-bgb-convert",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:13:07.071261"
+        "updated_at": "2026-12-04 19:06:02.299744"
       },
       {
         "id": "classic-spot-convert",
@@ -479,7 +479,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/classic-spot-convert",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:13:07.831479"
+        "updated_at": "2026-12-04 19:06:02.998086"
       },
       {
         "id": "classic-spot-market",
@@ -491,7 +491,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/classic-spot-market",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:13:08.273396"
+        "updated_at": "2026-12-04 19:06:03.509247"
       },
       {
         "id": "classic-spot-plan",
@@ -503,7 +503,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/classic-spot-plan",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:13:09.047053"
+        "updated_at": "2026-12-04 19:06:04.152465"
       },
       {
         "id": "classic-spot-trade",
@@ -515,7 +515,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/classic-spot-trade",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:13:09.474817"
+        "updated_at": "2026-12-04 19:06:04.673493"
       },
       {
         "id": "classic-tax-tax-records",
@@ -527,7 +527,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/classic-tax-tax-records",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:13:10.114150"
+        "updated_at": "2026-12-04 19:06:05.256931"
       },
       {
         "id": "copy-trading",
@@ -539,7 +539,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/copy-trading",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:13:10.639314"
+        "updated_at": "2026-12-04 19:06:05.804754"
       },
       {
         "id": "crypto-loans",
@@ -551,7 +551,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/crypto-loans",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:13:11.294532"
+        "updated_at": "2026-12-04 19:06:06.440283"
       },
       {
         "id": "custody",
@@ -563,7 +563,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/custody",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:13:11.742516"
+        "updated_at": "2026-12-04 19:06:06.892023"
       },
       {
         "id": "earn-classic-account",
@@ -575,7 +575,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/earn-classic-account",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:13:12.828513"
+        "updated_at": "2026-12-04 19:06:07.986308"
       },
       {
         "id": "earn-classic-elite",
@@ -587,7 +587,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/earn-classic-elite",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:13:13.679353"
+        "updated_at": "2026-12-04 19:06:08.675009"
       },
       {
         "id": "earn-classic-loan",
@@ -599,7 +599,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/earn-classic-loan",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:13:13.927856"
+        "updated_at": "2026-12-04 19:06:09.160037"
       },
       {
         "id": "earn-classic-savings",
@@ -611,7 +611,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/earn-classic-savings",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:13:14.779942"
+        "updated_at": "2026-12-04 19:06:09.841273"
       },
       {
         "id": "earn-classic-sharkfin",
@@ -623,7 +623,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/earn-classic-sharkfin",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:13:15.010423"
+        "updated_at": "2026-12-04 19:06:10.384657"
       },
       {
         "id": "earn",
@@ -635,7 +635,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/earn",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:13:12.464587"
+        "updated_at": "2026-12-04 19:06:07.599977"
       },
       {
         "id": "institutional-loan",
@@ -647,7 +647,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/institutional-loan",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:13:15.859881"
+        "updated_at": "2026-12-04 19:06:10.926551"
       },
       {
         "id": "institutional-rate-limit",
@@ -659,7 +659,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/institutional-rate-limit",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:13:16.087342"
+        "updated_at": "2026-12-04 19:06:11.487207"
       },
       {
         "id": "market",
@@ -671,7 +671,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/market",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:13:16.997052"
+        "updated_at": "2026-12-04 19:06:12.087473"
       },
       {
         "id": "p2p",
@@ -683,7 +683,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/p2p",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:13:17.193488"
+        "updated_at": "2026-12-04 19:06:12.603061"
       },
       {
         "id": "reality",
@@ -695,7 +695,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/reality",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:13:18.098363"
+        "updated_at": "2026-12-04 19:06:13.169553"
       },
       {
         "id": "stock-plus",
@@ -707,7 +707,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/stock-plus",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:13:18.349421"
+        "updated_at": "2026-12-04 19:06:13.795804"
       },
       {
         "id": "stp-group",
@@ -719,7 +719,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/stp-group",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:13:19.175804"
+        "updated_at": "2026-12-04 19:06:14.288483"
       },
       {
         "id": "tax",
@@ -731,7 +731,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/tax",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:13:19.787026"
+        "updated_at": "2026-12-04 19:06:14.890101"
       },
       {
         "id": "trading",
@@ -743,7 +743,7 @@
         "source_url": "https://www.bitget.com/docs/catalog/trading",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:13:20.423961"
+        "updated_at": "2026-12-04 19:06:15.517981"
       }
     ],
     "Guide": [
@@ -757,7 +757,7 @@
         "source_url": "https://www.bitget.com/docs/classic/Introduction",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:14.842152"
+        "updated_at": "2026-12-04 19:04:10.691434"
       },
       {
         "id": "agent-hub",
@@ -769,7 +769,7 @@
         "source_url": "https://www.bitget.com/docs/classic/agent-hub",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:14.842952"
+        "updated_at": "2026-12-04 19:04:10.740130"
       },
       {
         "id": "rest-api",
@@ -781,7 +781,7 @@
         "source_url": "https://www.bitget.com/docs/classic/demo-trading/rest-api",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:33.929257"
+        "updated_at": "2026-12-04 19:04:29.801941"
       },
       {
         "id": "faq",
@@ -793,7 +793,7 @@
         "source_url": "https://www.bitget.com/docs/classic/faq",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:36.279753"
+        "updated_at": "2026-12-04 19:04:32.146934"
       },
       {
         "id": "fastapi-integration-guide",
@@ -805,7 +805,7 @@
         "source_url": "https://www.bitget.com/docs/classic/fastapi-integration-guide",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:37.197379"
+        "updated_at": "2026-12-04 19:04:32.778414"
       },
       {
         "id": "rest-api",
@@ -817,7 +817,7 @@
         "source_url": "https://www.bitget.com/docs/classic/rest-api",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:38.337319"
+        "updated_at": "2026-12-04 19:04:33.890393"
       },
       {
         "id": "golang",
@@ -829,7 +829,7 @@
         "source_url": "https://www.bitget.com/docs/classic/sdk/golang",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:38.547076"
+        "updated_at": "2026-12-04 19:04:34.393056"
       },
       {
         "id": "java",
@@ -841,7 +841,7 @@
         "source_url": "https://www.bitget.com/docs/classic/sdk/java",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:39.514863"
+        "updated_at": "2026-12-04 19:04:35.012288"
       },
       {
         "id": "node",
@@ -853,7 +853,7 @@
         "source_url": "https://www.bitget.com/docs/classic/sdk/node",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:39.656425"
+        "updated_at": "2026-12-04 19:04:35.516635"
       },
       {
         "id": "overview",
@@ -865,7 +865,7 @@
         "source_url": "https://www.bitget.com/docs/classic/sdk/overview",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:40.637435"
+        "updated_at": "2026-12-04 19:04:36.106955"
       },
       {
         "id": "php",
@@ -877,7 +877,7 @@
         "source_url": "https://www.bitget.com/docs/classic/sdk/php",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:40.797828"
+        "updated_at": "2026-12-04 19:04:36.610222"
       },
       {
         "id": "python",
@@ -889,7 +889,7 @@
         "source_url": "https://www.bitget.com/docs/classic/sdk/python",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:41.776022"
+        "updated_at": "2026-12-04 19:04:37.224059"
       },
       {
         "id": "uta-api-upgrade-guide",
@@ -901,7 +901,7 @@
         "source_url": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:41.908755"
+        "updated_at": "2026-12-04 19:04:37.722970"
       },
       {
         "id": "Introduction",
@@ -913,7 +913,7 @@
         "source_url": "https://www.bitget.com/docs/uta/Introduction",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:00.523138"
+        "updated_at": "2026-12-04 19:04:55.781406"
       },
       {
         "id": "agent-hub",
@@ -925,7 +925,7 @@
         "source_url": "https://www.bitget.com/docs/uta/agent-hub",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:01.605160"
+        "updated_at": "2026-12-04 19:04:56.932852"
       },
       {
         "id": "best-practices-guide",
@@ -937,7 +937,7 @@
         "source_url": "https://www.bitget.com/docs/uta/best-practices-guide",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:01.680137"
+        "updated_at": "2026-12-04 19:04:56.933855"
       },
       {
         "id": "api-broker",
@@ -949,7 +949,7 @@
         "source_url": "https://www.bitget.com/docs/uta/broker/api-broker",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:02.732675"
+        "updated_at": "2026-12-04 19:04:58.007210"
       },
       {
         "id": "cfd-trading-guide",
@@ -961,7 +961,7 @@
         "source_url": "https://www.bitget.com/docs/uta/cfd-trading-guide",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:02.776246"
+        "updated_at": "2026-12-04 19:04:58.083531"
       },
       {
         "id": "data-download-center",
@@ -973,7 +973,7 @@
         "source_url": "https://www.bitget.com/docs/uta/data-download-center",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:15.190831"
+        "updated_at": "2026-12-04 19:05:10.537441"
       },
       {
         "id": "rest-api",
@@ -985,7 +985,7 @@
         "source_url": "https://www.bitget.com/docs/uta/demo-trading/rest-api",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:15.402338"
+        "updated_at": "2026-12-04 19:05:10.538306"
       },
       {
         "id": "elite-trading-api-guide",
@@ -997,7 +997,7 @@
         "source_url": "https://www.bitget.com/docs/uta/elite-trading-api-guide",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:16.854910"
+        "updated_at": "2026-12-04 19:05:11.644300"
       },
       {
         "id": "enum",
@@ -1009,7 +1009,7 @@
         "source_url": "https://www.bitget.com/docs/uta/enum",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:17.465419"
+        "updated_at": "2026-12-04 19:05:12.713135"
       },
       {
         "id": "faq",
@@ -1021,7 +1021,7 @@
         "source_url": "https://www.bitget.com/docs/uta/faq",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:19.747628"
+        "updated_at": "2026-12-04 19:05:14.996424"
       },
       {
         "id": "fastapi-integration-guide",
@@ -1033,7 +1033,7 @@
         "source_url": "https://www.bitget.com/docs/uta/fastapi-integration-guide",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:20.433904"
+        "updated_at": "2026-12-04 19:05:15.149054"
       },
       {
         "id": "quick-start",
@@ -1045,7 +1045,7 @@
         "source_url": "https://www.bitget.com/docs/uta/quick-start",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:20.914176"
+        "updated_at": "2026-12-04 19:05:16.170012"
       },
       {
         "id": "reality-trading-guide",
@@ -1057,7 +1057,7 @@
         "source_url": "https://www.bitget.com/docs/uta/reality-trading-guide",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:22.713289"
+        "updated_at": "2026-12-04 19:05:17.566117"
       },
       {
         "id": "rest-api",
@@ -1069,7 +1069,7 @@
         "source_url": "https://www.bitget.com/docs/uta/rest-api",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:23.166937"
+        "updated_at": "2026-12-04 19:05:18.401617"
       },
       {
         "id": "golang",
@@ -1081,7 +1081,7 @@
         "source_url": "https://www.bitget.com/docs/uta/sdk/golang",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:23.833421"
+        "updated_at": "2026-12-04 19:05:18.677671"
       },
       {
         "id": "java",
@@ -1093,7 +1093,7 @@
         "source_url": "https://www.bitget.com/docs/uta/sdk/java",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:24.290678"
+        "updated_at": "2026-12-04 19:05:19.550061"
       },
       {
         "id": "node",
@@ -1105,7 +1105,7 @@
         "source_url": "https://www.bitget.com/docs/uta/sdk/node",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:24.957317"
+        "updated_at": "2026-12-04 19:05:19.771092"
       },
       {
         "id": "overview",
@@ -1117,7 +1117,7 @@
         "source_url": "https://www.bitget.com/docs/uta/sdk/overview",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:25.438327"
+        "updated_at": "2026-12-04 19:05:20.672080"
       },
       {
         "id": "php",
@@ -1129,7 +1129,7 @@
         "source_url": "https://www.bitget.com/docs/uta/sdk/php",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:26.076303"
+        "updated_at": "2026-12-04 19:05:20.844507"
       },
       {
         "id": "python",
@@ -1141,7 +1141,7 @@
         "source_url": "https://www.bitget.com/docs/uta/sdk/python",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:26.573681"
+        "updated_at": "2026-12-04 19:05:21.773650"
       },
       {
         "id": "update-preview",
@@ -1153,7 +1153,7 @@
         "source_url": "https://www.bitget.com/docs/uta/update-preview",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:27.165216"
+        "updated_at": "2026-12-04 19:05:21.927604"
       },
       {
         "id": "uta-intro",
@@ -1165,7 +1165,7 @@
         "source_url": "https://www.bitget.com/docs/uta/uta-intro",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:27.691472"
+        "updated_at": "2026-12-04 19:05:22.894362"
       }
     ],
     "Changelog": [
@@ -1179,7 +1179,7 @@
         "source_url": "https://www.bitget.com/docs/classic/changelog/2023-11",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:15.952727"
+        "updated_at": "2026-12-04 19:04:11.780332"
       },
       {
         "id": "2023-12",
@@ -1191,7 +1191,7 @@
         "source_url": "https://www.bitget.com/docs/classic/changelog/2023-12",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:15.966165"
+        "updated_at": "2026-12-04 19:04:11.829330"
       },
       {
         "id": "2024-01",
@@ -1203,7 +1203,7 @@
         "source_url": "https://www.bitget.com/docs/classic/changelog/2024-01",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:17.064897"
+        "updated_at": "2026-12-04 19:04:12.856802"
       },
       {
         "id": "2024-02",
@@ -1215,7 +1215,7 @@
         "source_url": "https://www.bitget.com/docs/classic/changelog/2024-02",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:17.069636"
+        "updated_at": "2026-12-04 19:04:12.919176"
       },
       {
         "id": "2024-03",
@@ -1227,7 +1227,7 @@
         "source_url": "https://www.bitget.com/docs/classic/changelog/2024-03",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:18.181562"
+        "updated_at": "2026-12-04 19:04:13.963090"
       },
       {
         "id": "2024-06",
@@ -1239,7 +1239,7 @@
         "source_url": "https://www.bitget.com/docs/classic/changelog/2024-06",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:18.182301"
+        "updated_at": "2026-12-04 19:04:14.045059"
       },
       {
         "id": "2024-07",
@@ -1251,7 +1251,7 @@
         "source_url": "https://www.bitget.com/docs/classic/changelog/2024-07",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:19.234244"
+        "updated_at": "2026-12-04 19:04:15.066504"
       },
       {
         "id": "2024-08",
@@ -1263,7 +1263,7 @@
         "source_url": "https://www.bitget.com/docs/classic/changelog/2024-08",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:19.319733"
+        "updated_at": "2026-12-04 19:04:15.152947"
       },
       {
         "id": "2024-09",
@@ -1275,7 +1275,7 @@
         "source_url": "https://www.bitget.com/docs/classic/changelog/2024-09",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:20.344986"
+        "updated_at": "2026-12-04 19:04:16.185844"
       },
       {
         "id": "2024-10",
@@ -1287,7 +1287,7 @@
         "source_url": "https://www.bitget.com/docs/classic/changelog/2024-10",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:20.406131"
+        "updated_at": "2026-12-04 19:04:16.313386"
       },
       {
         "id": "2024-11",
@@ -1299,7 +1299,7 @@
         "source_url": "https://www.bitget.com/docs/classic/changelog/2024-11",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:21.448544"
+        "updated_at": "2026-12-04 19:04:17.324437"
       },
       {
         "id": "2024-12",
@@ -1311,7 +1311,7 @@
         "source_url": "https://www.bitget.com/docs/classic/changelog/2024-12",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:21.544769"
+        "updated_at": "2026-12-04 19:04:17.444172"
       },
       {
         "id": "2025-01",
@@ -1323,7 +1323,7 @@
         "source_url": "https://www.bitget.com/docs/classic/changelog/2025-01",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:22.541150"
+        "updated_at": "2026-12-04 19:04:18.425453"
       },
       {
         "id": "2025-02",
@@ -1335,7 +1335,7 @@
         "source_url": "https://www.bitget.com/docs/classic/changelog/2025-02",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:22.650207"
+        "updated_at": "2026-12-04 19:04:18.558930"
       },
       {
         "id": "2025-03",
@@ -1347,7 +1347,7 @@
         "source_url": "https://www.bitget.com/docs/classic/changelog/2025-03",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:23.732903"
+        "updated_at": "2026-12-04 19:04:19.568361"
       },
       {
         "id": "2025-04",
@@ -1359,7 +1359,7 @@
         "source_url": "https://www.bitget.com/docs/classic/changelog/2025-04",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:23.788405"
+        "updated_at": "2026-12-04 19:04:19.710033"
       },
       {
         "id": "2025-05",
@@ -1371,7 +1371,7 @@
         "source_url": "https://www.bitget.com/docs/classic/changelog/2025-05",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:24.862062"
+        "updated_at": "2026-12-04 19:04:20.652354"
       },
       {
         "id": "2025-06",
@@ -1383,7 +1383,7 @@
         "source_url": "https://www.bitget.com/docs/classic/changelog/2025-06",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:24.910205"
+        "updated_at": "2026-12-04 19:04:20.871627"
       },
       {
         "id": "2025-07",
@@ -1395,7 +1395,7 @@
         "source_url": "https://www.bitget.com/docs/classic/changelog/2025-07",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:25.990034"
+        "updated_at": "2026-12-04 19:04:21.759551"
       },
       {
         "id": "2025-08",
@@ -1407,7 +1407,7 @@
         "source_url": "https://www.bitget.com/docs/classic/changelog/2025-08",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:26.039443"
+        "updated_at": "2026-12-04 19:04:22.027996"
       },
       {
         "id": "2025-09",
@@ -1419,7 +1419,7 @@
         "source_url": "https://www.bitget.com/docs/classic/changelog/2025-09",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:27.117946"
+        "updated_at": "2026-12-04 19:04:22.864386"
       },
       {
         "id": "2025-10",
@@ -1431,7 +1431,7 @@
         "source_url": "https://www.bitget.com/docs/classic/changelog/2025-10",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:27.147055"
+        "updated_at": "2026-12-04 19:04:23.131283"
       },
       {
         "id": "2025-11",
@@ -1443,7 +1443,7 @@
         "source_url": "https://www.bitget.com/docs/classic/changelog/2025-11",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:28.225644"
+        "updated_at": "2026-12-04 19:04:23.971177"
       },
       {
         "id": "2026-01",
@@ -1455,7 +1455,7 @@
         "source_url": "https://www.bitget.com/docs/classic/changelog/2026-01",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:28.251780"
+        "updated_at": "2026-12-04 19:04:24.286414"
       },
       {
         "id": "2026-03",
@@ -1467,7 +1467,7 @@
         "source_url": "https://www.bitget.com/docs/classic/changelog/2026-03",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:29.304265"
+        "updated_at": "2026-12-04 19:04:25.073697"
       },
       {
         "id": "2026-04",
@@ -1479,7 +1479,7 @@
         "source_url": "https://www.bitget.com/docs/classic/changelog/2026-04",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:29.373414"
+        "updated_at": "2026-12-04 19:04:25.470049"
       },
       {
         "id": "2026-05",
@@ -1491,7 +1491,7 @@
         "source_url": "https://www.bitget.com/docs/classic/changelog/2026-05",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:30.479203"
+        "updated_at": "2026-12-04 19:04:26.192506"
       },
       {
         "id": "2026-06",
@@ -1503,7 +1503,7 @@
         "source_url": "https://www.bitget.com/docs/classic/changelog/2026-06",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:30.479956"
+        "updated_at": "2026-12-04 19:04:26.537976"
       },
       {
         "id": "2026-07",
@@ -1515,7 +1515,7 @@
         "source_url": "https://www.bitget.com/docs/classic/changelog/2026-07",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:31.641225"
+        "updated_at": "2026-12-04 19:04:27.242783"
       },
       {
         "id": "2026-08",
@@ -1527,7 +1527,7 @@
         "source_url": "https://www.bitget.com/docs/classic/changelog/2026-08",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:31.641909"
+        "updated_at": "2026-12-04 19:04:27.622493"
       },
       {
         "id": "2026-09",
@@ -1539,7 +1539,7 @@
         "source_url": "https://www.bitget.com/docs/classic/changelog/2026-09",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:32.696445"
+        "updated_at": "2026-12-04 19:04:28.321497"
       },
       {
         "id": "2026-10",
@@ -1551,7 +1551,7 @@
         "source_url": "https://www.bitget.com/docs/classic/changelog/2026-10",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:32.789059"
+        "updated_at": "2026-12-04 19:04:28.677423"
       },
       {
         "id": "2026-11",
@@ -1563,7 +1563,7 @@
         "source_url": "https://www.bitget.com/docs/classic/changelog/2026-11",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:33.771427"
+        "updated_at": "2026-12-04 19:04:29.367181"
       },
       {
         "id": "2025-05",
@@ -1575,7 +1575,7 @@
         "source_url": "https://www.bitget.com/docs/uta/changelog/2025-05",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:03.867254"
+        "updated_at": "2026-12-04 19:04:59.130965"
       },
       {
         "id": "2025-06",
@@ -1587,7 +1587,7 @@
         "source_url": "https://www.bitget.com/docs/uta/changelog/2025-06",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:03.918127"
+        "updated_at": "2026-12-04 19:04:59.180567"
       },
       {
         "id": "2025-07",
@@ -1599,7 +1599,7 @@
         "source_url": "https://www.bitget.com/docs/uta/changelog/2025-07",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:04.954685"
+        "updated_at": "2026-12-04 19:05:00.228836"
       },
       {
         "id": "2025-08",
@@ -1611,7 +1611,7 @@
         "source_url": "https://www.bitget.com/docs/uta/changelog/2025-08",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:05.046177"
+        "updated_at": "2026-12-04 19:05:00.299810"
       },
       {
         "id": "2025-09",
@@ -1623,7 +1623,7 @@
         "source_url": "https://www.bitget.com/docs/uta/changelog/2025-09",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:06.120693"
+        "updated_at": "2026-12-04 19:05:01.327221"
       },
       {
         "id": "2025-10",
@@ -1635,7 +1635,7 @@
         "source_url": "https://www.bitget.com/docs/uta/changelog/2025-10",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:06.368912"
+        "updated_at": "2026-12-04 19:05:01.411682"
       },
       {
         "id": "2025-11",
@@ -1647,7 +1647,7 @@
         "source_url": "https://www.bitget.com/docs/uta/changelog/2025-11",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:07.230662"
+        "updated_at": "2026-12-04 19:05:02.425754"
       },
       {
         "id": "2025-12",
@@ -1659,7 +1659,7 @@
         "source_url": "https://www.bitget.com/docs/uta/changelog/2025-12",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:07.484623"
+        "updated_at": "2026-12-04 19:05:02.573441"
       },
       {
         "id": "2026-01",
@@ -1671,7 +1671,7 @@
         "source_url": "https://www.bitget.com/docs/uta/changelog/2026-01",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:08.352795"
+        "updated_at": "2026-12-04 19:05:03.636809"
       },
       {
         "id": "2026-02",
@@ -1683,7 +1683,7 @@
         "source_url": "https://www.bitget.com/docs/uta/changelog/2026-02",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:08.597952"
+        "updated_at": "2026-12-04 19:05:03.686299"
       },
       {
         "id": "2026-03",
@@ -1695,7 +1695,7 @@
         "source_url": "https://www.bitget.com/docs/uta/changelog/2026-03",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:09.456733"
+        "updated_at": "2026-12-04 19:05:04.775623"
       },
       {
         "id": "2026-04",
@@ -1707,7 +1707,7 @@
         "source_url": "https://www.bitget.com/docs/uta/changelog/2026-04",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:09.729475"
+        "updated_at": "2026-12-04 19:05:04.856428"
       },
       {
         "id": "2026-05",
@@ -1719,7 +1719,7 @@
         "source_url": "https://www.bitget.com/docs/uta/changelog/2026-05",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:10.544466"
+        "updated_at": "2026-12-04 19:05:05.888644"
       },
       {
         "id": "2026-06",
@@ -1731,7 +1731,7 @@
         "source_url": "https://www.bitget.com/docs/uta/changelog/2026-06",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:10.866667"
+        "updated_at": "2026-12-04 19:05:05.979833"
       },
       {
         "id": "2026-07",
@@ -1743,7 +1743,7 @@
         "source_url": "https://www.bitget.com/docs/uta/changelog/2026-07",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:11.651416"
+        "updated_at": "2026-12-04 19:05:07.052541"
       },
       {
         "id": "2026-08",
@@ -1755,7 +1755,7 @@
         "source_url": "https://www.bitget.com/docs/uta/changelog/2026-08",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:12.047623"
+        "updated_at": "2026-12-04 19:05:07.129973"
       },
       {
         "id": "2026-09",
@@ -1767,7 +1767,7 @@
         "source_url": "https://www.bitget.com/docs/uta/changelog/2026-09",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:12.836144"
+        "updated_at": "2026-12-04 19:05:08.188450"
       },
       {
         "id": "2026-10",
@@ -1779,7 +1779,7 @@
         "source_url": "https://www.bitget.com/docs/uta/changelog/2026-10",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:13.183158"
+        "updated_at": "2026-12-04 19:05:08.285917"
       },
       {
         "id": "2026-11",
@@ -1791,7 +1791,7 @@
         "source_url": "https://www.bitget.com/docs/uta/changelog/2026-11",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:14.108613"
+        "updated_at": "2026-12-04 19:05:09.392783"
       },
       {
         "id": "2026-12",
@@ -1803,7 +1803,7 @@
         "source_url": "https://www.bitget.com/docs/uta/changelog/2026-12",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:14.311390"
+        "updated_at": "2026-12-04 19:05:09.393634"
       }
     ],
     "WebSocket": [
@@ -1817,7 +1817,7 @@
         "source_url": "https://www.bitget.com/docs/classic/demo-trading/websocket",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:34.876760"
+        "updated_at": "2026-12-04 19:04:30.470903"
       },
       {
         "id": "websocket",
@@ -1829,7 +1829,7 @@
         "source_url": "https://www.bitget.com/docs/classic/error-code/websocket",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:36.103249"
+        "updated_at": "2026-12-04 19:04:31.623546"
       },
       {
         "id": "ADL-Notification-Channel",
@@ -1841,7 +1841,7 @@
         "source_url": "https://www.bitget.com/docs/classic/websocket/contract/private/ADL-Notification-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:43.066542"
+        "updated_at": "2026-12-04 19:04:38.340172"
       },
       {
         "id": "Account-Channel",
@@ -1853,7 +1853,7 @@
         "source_url": "https://www.bitget.com/docs/classic/websocket/contract/private/Account-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:43.081724"
+        "updated_at": "2026-12-04 19:04:38.865003"
       },
       {
         "id": "Cancel-Order-Channel",
@@ -1865,7 +1865,7 @@
         "source_url": "https://www.bitget.com/docs/classic/websocket/contract/private/Cancel-Order-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:44.146758"
+        "updated_at": "2026-12-04 19:04:39.500559"
       },
       {
         "id": "Equity-Channel",
@@ -1877,7 +1877,7 @@
         "source_url": "https://www.bitget.com/docs/classic/websocket/contract/private/Equity-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:44.212143"
+        "updated_at": "2026-12-04 19:04:40.037642"
       },
       {
         "id": "Fill-Channel",
@@ -1889,7 +1889,7 @@
         "source_url": "https://www.bitget.com/docs/classic/websocket/contract/private/Fill-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:45.276540"
+        "updated_at": "2026-12-04 19:04:40.615286"
       },
       {
         "id": "History-Positions-Channel",
@@ -1901,7 +1901,7 @@
         "source_url": "https://www.bitget.com/docs/classic/websocket/contract/private/History-Positions-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:45.359477"
+        "updated_at": "2026-12-04 19:04:41.193365"
       },
       {
         "id": "Order-Channel",
@@ -1913,7 +1913,7 @@
         "source_url": "https://www.bitget.com/docs/classic/websocket/contract/private/Order-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:46.746087"
+        "updated_at": "2026-12-04 19:04:41.765538"
       },
       {
         "id": "Place-Order-Channel",
@@ -1925,7 +1925,7 @@
         "source_url": "https://www.bitget.com/docs/classic/websocket/contract/private/Place-Order-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:46.747338"
+        "updated_at": "2026-12-04 19:04:42.301806"
       },
       {
         "id": "Plan-Order-Channel",
@@ -1937,7 +1937,7 @@
         "source_url": "https://www.bitget.com/docs/classic/websocket/contract/private/Plan-Order-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:47.622923"
+        "updated_at": "2026-12-04 19:04:43.042255"
       },
       {
         "id": "Positions-Channel",
@@ -1949,7 +1949,7 @@
         "source_url": "https://www.bitget.com/docs/classic/websocket/contract/private/Positions-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:47.847644"
+        "updated_at": "2026-12-04 19:04:43.445948"
       },
       {
         "id": "Candlesticks-Channel",
@@ -1961,7 +1961,7 @@
         "source_url": "https://www.bitget.com/docs/classic/websocket/contract/public/Candlesticks-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:48.834756"
+        "updated_at": "2026-12-04 19:04:44.364769"
       },
       {
         "id": "New-Trades-Channel",
@@ -1973,7 +1973,7 @@
         "source_url": "https://www.bitget.com/docs/classic/websocket/contract/public/New-Trades-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:49.094323"
+        "updated_at": "2026-12-04 19:04:44.567637"
       },
       {
         "id": "Order-Book-Channel",
@@ -1985,7 +1985,7 @@
         "source_url": "https://www.bitget.com/docs/classic/websocket/contract/public/Order-Book-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:49.960311"
+        "updated_at": "2026-12-04 19:04:45.507956"
       },
       {
         "id": "Tickers-Channel",
@@ -1997,7 +1997,7 @@
         "source_url": "https://www.bitget.com/docs/classic/websocket/contract/public/Tickers-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:50.244509"
+        "updated_at": "2026-12-04 19:04:45.766141"
       },
       {
         "id": "intro",
@@ -2009,7 +2009,7 @@
         "source_url": "https://www.bitget.com/docs/classic/websocket/intro",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:51.381862"
+        "updated_at": "2026-12-04 19:04:46.654380"
       },
       {
         "id": "Cross-Orders",
@@ -2021,7 +2021,7 @@
         "source_url": "https://www.bitget.com/docs/classic/websocket/margin/cross/private/Cross-Orders",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:51.382853"
+        "updated_at": "2026-12-04 19:04:46.883868"
       },
       {
         "id": "Margin-Cross-Account-Assets",
@@ -2033,7 +2033,7 @@
         "source_url": "https://www.bitget.com/docs/classic/websocket/margin/cross/private/Margin-Cross-Account-Assets",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:52.479082"
+        "updated_at": "2026-12-04 19:04:47.767913"
       },
       {
         "id": "Margin-Index-Price",
@@ -2045,7 +2045,7 @@
         "source_url": "https://www.bitget.com/docs/classic/websocket/margin/cross/public/Margin-Index-Price",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:52.562377"
+        "updated_at": "2026-12-04 19:04:48.013806"
       },
       {
         "id": "Isolate-Orders",
@@ -2057,7 +2057,7 @@
         "source_url": "https://www.bitget.com/docs/classic/websocket/margin/isolated/private/Isolate-Orders",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:53.632618"
+        "updated_at": "2026-12-04 19:04:48.923847"
       },
       {
         "id": "Margin-isolated-account-assets",
@@ -2069,7 +2069,7 @@
         "source_url": "https://www.bitget.com/docs/classic/websocket/margin/isolated/private/Margin-isolated-account-assets",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:53.695617"
+        "updated_at": "2026-12-04 19:04:49.113189"
       },
       {
         "id": "Account-Channel",
@@ -2081,7 +2081,7 @@
         "source_url": "https://www.bitget.com/docs/classic/websocket/spot/private/Account-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:54.779799"
+        "updated_at": "2026-12-04 19:04:50.044991"
       },
       {
         "id": "Cancel-Order-Channel",
@@ -2093,7 +2093,7 @@
         "source_url": "https://www.bitget.com/docs/classic/websocket/spot/private/Cancel-Order-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:54.810303"
+        "updated_at": "2026-12-04 19:04:50.221741"
       },
       {
         "id": "Fill-Channel",
@@ -2105,7 +2105,7 @@
         "source_url": "https://www.bitget.com/docs/classic/websocket/spot/private/Fill-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:55.921806"
+        "updated_at": "2026-12-04 19:04:51.218934"
       },
       {
         "id": "Order-Channel",
@@ -2117,7 +2117,7 @@
         "source_url": "https://www.bitget.com/docs/classic/websocket/spot/private/Order-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:55.954780"
+        "updated_at": "2026-12-04 19:04:51.342787"
       },
       {
         "id": "Place-Order-Channel",
@@ -2129,7 +2129,7 @@
         "source_url": "https://www.bitget.com/docs/classic/websocket/spot/private/Place-Order-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:57.049769"
+        "updated_at": "2026-12-04 19:04:52.388027"
       },
       {
         "id": "Plan-Order-Channel",
@@ -2141,7 +2141,7 @@
         "source_url": "https://www.bitget.com/docs/classic/websocket/spot/private/Plan-Order-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:57.069751"
+        "updated_at": "2026-12-04 19:04:52.467549"
       },
       {
         "id": "Auction-Channel",
@@ -2153,7 +2153,7 @@
         "source_url": "https://www.bitget.com/docs/classic/websocket/spot/public/Auction-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:58.198446"
+        "updated_at": "2026-12-04 19:04:53.547447"
       },
       {
         "id": "Candlesticks-Channel",
@@ -2165,7 +2165,7 @@
         "source_url": "https://www.bitget.com/docs/classic/websocket/spot/public/Candlesticks-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:58.200294"
+        "updated_at": "2026-12-04 19:04:53.552347"
       },
       {
         "id": "Depth-Channel",
@@ -2177,7 +2177,7 @@
         "source_url": "https://www.bitget.com/docs/classic/websocket/spot/public/Depth-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:59.340367"
+        "updated_at": "2026-12-04 19:04:54.666735"
       },
       {
         "id": "Tickers-Channel",
@@ -2189,7 +2189,7 @@
         "source_url": "https://www.bitget.com/docs/classic/websocket/spot/public/Tickers-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:59.357570"
+        "updated_at": "2026-12-04 19:04:54.667702"
       },
       {
         "id": "Trades-Channel",
@@ -2201,7 +2201,7 @@
         "source_url": "https://www.bitget.com/docs/classic/websocket/spot/public/Trades-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:00.459737"
+        "updated_at": "2026-12-04 19:04:55.768531"
       },
       {
         "id": "websocket",
@@ -2213,7 +2213,7 @@
         "source_url": "https://www.bitget.com/docs/uta/demo-trading/websocket",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:16.315644"
+        "updated_at": "2026-12-04 19:05:11.577962"
       },
       {
         "id": "websocket",
@@ -2225,7 +2225,7 @@
         "source_url": "https://www.bitget.com/docs/uta/error-code/websocket",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:19.260166"
+        "updated_at": "2026-12-04 19:05:13.950017"
       },
       {
         "id": "ADL-Notification-Channel",
@@ -2237,7 +2237,7 @@
         "source_url": "https://www.bitget.com/docs/uta/websocket/private/ADL-Notification-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:28.298602"
+        "updated_at": "2026-12-04 19:05:23.036967"
       },
       {
         "id": "Account-Channel",
@@ -2249,7 +2249,7 @@
         "source_url": "https://www.bitget.com/docs/uta/websocket/private/Account-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:28.814290"
+        "updated_at": "2026-12-04 19:05:24.033408"
       },
       {
         "id": "Batch-Cancel-Order-Channel",
@@ -2261,7 +2261,7 @@
         "source_url": "https://www.bitget.com/docs/uta/websocket/private/Batch-Cancel-Order-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:29.395467"
+        "updated_at": "2026-12-04 19:05:24.168072"
       },
       {
         "id": "Batch-Modify-Order-Channel",
@@ -2273,7 +2273,7 @@
         "source_url": "https://www.bitget.com/docs/uta/websocket/private/Batch-Modify-Order-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:29.949085"
+        "updated_at": "2026-12-04 19:05:25.137774"
       },
       {
         "id": "Batch-Place-Order-Channel",
@@ -2285,7 +2285,7 @@
         "source_url": "https://www.bitget.com/docs/uta/websocket/private/Batch-Place-Order-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:30.526352"
+        "updated_at": "2026-12-04 19:05:25.655270"
       },
       {
         "id": "Cancel-Order-Channel",
@@ -2297,7 +2297,7 @@
         "source_url": "https://www.bitget.com/docs/uta/websocket/private/Cancel-Order-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:31.070585"
+        "updated_at": "2026-12-04 19:05:26.216762"
       },
       {
         "id": "Fast-Fill-Channel",
@@ -2309,7 +2309,7 @@
         "source_url": "https://www.bitget.com/docs/uta/websocket/private/Fast-Fill-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:31.669435"
+        "updated_at": "2026-12-04 19:05:26.761847"
       },
       {
         "id": "Fill-Channel",
@@ -2321,7 +2321,7 @@
         "source_url": "https://www.bitget.com/docs/uta/websocket/private/Fill-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:32.187277"
+        "updated_at": "2026-12-04 19:05:27.350475"
       },
       {
         "id": "Modify-Order-Channel",
@@ -2333,7 +2333,7 @@
         "source_url": "https://www.bitget.com/docs/uta/websocket/private/Modify-Order-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:32.820399"
+        "updated_at": "2026-12-04 19:05:27.972078"
       },
       {
         "id": "Order-Channel",
@@ -2345,7 +2345,7 @@
         "source_url": "https://www.bitget.com/docs/uta/websocket/private/Order-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:33.381120"
+        "updated_at": "2026-12-04 19:05:28.544231"
       },
       {
         "id": "Place-Order-Channel",
@@ -2357,7 +2357,7 @@
         "source_url": "https://www.bitget.com/docs/uta/websocket/private/Place-Order-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:34.004899"
+        "updated_at": "2026-12-04 19:05:29.457815"
       },
       {
         "id": "Positions-Channel",
@@ -2369,7 +2369,7 @@
         "source_url": "https://www.bitget.com/docs/uta/websocket/private/Positions-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:34.536269"
+        "updated_at": "2026-12-04 19:05:29.706222"
       },
       {
         "id": "Strategy-Order-Channel",
@@ -2381,7 +2381,7 @@
         "source_url": "https://www.bitget.com/docs/uta/websocket/private/Strategy-Order-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:35.132050"
+        "updated_at": "2026-12-04 19:05:30.659655"
       },
       {
         "id": "Candlesticks-Channel",
@@ -2393,7 +2393,7 @@
         "source_url": "https://www.bitget.com/docs/uta/websocket/public/Candlesticks-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:35.689413"
+        "updated_at": "2026-12-04 19:05:30.819288"
       },
       {
         "id": "Funding-Rate-Channel",
@@ -2405,7 +2405,7 @@
         "source_url": "https://www.bitget.com/docs/uta/websocket/public/Funding-Rate-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:36.229461"
+        "updated_at": "2026-12-04 19:05:31.793600"
       },
       {
         "id": "Instruments-Channel",
@@ -2417,7 +2417,7 @@
         "source_url": "https://www.bitget.com/docs/uta/websocket/public/Instruments-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:36.832694"
+        "updated_at": "2026-12-04 19:05:32.016232"
       },
       {
         "id": "Liquidation-Channel",
@@ -2429,7 +2429,7 @@
         "source_url": "https://www.bitget.com/docs/uta/websocket/public/Liquidation-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:37.393831"
+        "updated_at": "2026-12-04 19:05:32.944833"
       },
       {
         "id": "Margin-Coins-Channel",
@@ -2441,7 +2441,7 @@
         "source_url": "https://www.bitget.com/docs/uta/websocket/public/Margin-Coins-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:37.937816"
+        "updated_at": "2026-12-04 19:05:33.099692"
       },
       {
         "id": "Margin-Loan-Channel",
@@ -2453,7 +2453,7 @@
         "source_url": "https://www.bitget.com/docs/uta/websocket/public/Margin-Loan-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:38.503347"
+        "updated_at": "2026-12-04 19:05:34.064124"
       },
       {
         "id": "New-Trades-Channel",
@@ -2465,7 +2465,7 @@
         "source_url": "https://www.bitget.com/docs/uta/websocket/public/New-Trades-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:39.055714"
+        "updated_at": "2026-12-04 19:05:34.400860"
       },
       {
         "id": "Open-Interest-Limit-Channel",
@@ -2477,7 +2477,7 @@
         "source_url": "https://www.bitget.com/docs/uta/websocket/public/Open-Interest-Limit-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:39.623242"
+        "updated_at": "2026-12-04 19:05:35.201039"
       },
       {
         "id": "Order-Book-Channel",
@@ -2489,7 +2489,7 @@
         "source_url": "https://www.bitget.com/docs/uta/websocket/public/Order-Book-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:40.182641"
+        "updated_at": "2026-12-04 19:05:35.506139"
       },
       {
         "id": "Position-Tier-Channel",
@@ -2501,7 +2501,7 @@
         "source_url": "https://www.bitget.com/docs/uta/websocket/public/Position-Tier-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:40.803170"
+        "updated_at": "2026-12-04 19:05:36.293142"
       },
       {
         "id": "RPI-OrderBook-Channel",
@@ -2513,7 +2513,7 @@
         "source_url": "https://www.bitget.com/docs/uta/websocket/public/RPI-OrderBook-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:41.314833"
+        "updated_at": "2026-12-04 19:05:36.632670"
       },
       {
         "id": "Tickers-Channel",
@@ -2525,7 +2525,7 @@
         "source_url": "https://www.bitget.com/docs/uta/websocket/public/Tickers-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:41.936379"
+        "updated_at": "2026-12-04 19:05:37.440423"
       },
       {
         "id": "Reality-Fills-Channel",
@@ -2537,7 +2537,7 @@
         "source_url": "https://www.bitget.com/docs/uta/websocket/reality/public/Reality-Fills-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:42.446086"
+        "updated_at": "2026-12-04 19:05:37.856301"
       },
       {
         "id": "Reality-OrderBook-Channel",
@@ -2549,7 +2549,7 @@
         "source_url": "https://www.bitget.com/docs/uta/websocket/reality/public/Reality-OrderBook-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:43.068424"
+        "updated_at": "2026-12-04 19:05:38.518147"
       },
       {
         "id": "Reality-OrderBook-Segmented-Channel",
@@ -2561,7 +2561,7 @@
         "source_url": "https://www.bitget.com/docs/uta/websocket/reality/public/Reality-OrderBook-Segmented-Channel",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:43.585630"
+        "updated_at": "2026-12-04 19:05:38.979955"
       }
     ],
     "Error Code": [
@@ -2575,7 +2575,7 @@
         "source_url": "https://www.bitget.com/docs/classic/error-code/restapi",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:35.175939"
+        "updated_at": "2026-12-04 19:04:31.001617"
       },
       {
         "id": "common-error-handling",
@@ -2587,7 +2587,7 @@
         "source_url": "https://www.bitget.com/docs/uta/error-code/common-error-handling",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:17.977029"
+        "updated_at": "2026-12-04 19:05:12.723926"
       },
       {
         "id": "restapi",
@@ -2599,7 +2599,7 @@
         "source_url": "https://www.bitget.com/docs/uta/error-code/restapi",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:18.608395"
+        "updated_at": "2026-12-04 19:05:13.880679"
       }
     ],
     "Rate Limit": [
@@ -2613,7 +2613,7 @@
         "source_url": "https://www.bitget.com/docs/classic/rate-limit/rate-limit",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:11:37.421255"
+        "updated_at": "2026-12-04 19:04:33.266870"
       },
       {
         "id": "institutional-rate-limit",
@@ -2625,7 +2625,7 @@
         "source_url": "https://www.bitget.com/docs/uta/rate-limit/institutional/institutional-rate-limit",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:21.546494"
+        "updated_at": "2026-12-04 19:05:16.333889"
       },
       {
         "id": "rate-limit",
@@ -2637,7 +2637,7 @@
         "source_url": "https://www.bitget.com/docs/uta/rate-limit/rate-limit",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:22.033237"
+        "updated_at": "2026-12-04 19:05:17.261321"
       }
     ],
     "SBE": [
@@ -2651,7 +2651,7 @@
         "source_url": "https://www.bitget.com/docs/uta/websocket/sbe/sbe-bbo",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:44.171771"
+        "updated_at": "2026-12-04 19:05:39.647566"
       },
       {
         "id": "sbe-depth50",
@@ -2663,7 +2663,7 @@
         "source_url": "https://www.bitget.com/docs/uta/websocket/sbe/sbe-depth50",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:44.756161"
+        "updated_at": "2026-12-04 19:05:40.129684"
       },
       {
         "id": "sbe-intro",
@@ -2675,7 +2675,7 @@
         "source_url": "https://www.bitget.com/docs/uta/websocket/sbe/sbe-intro",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:45.355025"
+        "updated_at": "2026-12-04 19:05:40.772491"
       },
       {
         "id": "sbe-trade",
@@ -2687,7 +2687,7 @@
         "source_url": "https://www.bitget.com/docs/uta/websocket/sbe/sbe-trade",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-03 19:12:45.861246"
+        "updated_at": "2026-12-04 19:05:41.260415"
       }
     ]
   },
@@ -2702,7 +2702,7 @@
       "source_url": "https://www.bitget.com/docs/classic/changelog/2025-04",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:23.788405"
+      "updated_at": "2026-12-04 19:04:19.710033"
     },
     {
       "id": "2026-04",
@@ -2714,7 +2714,7 @@
       "source_url": "https://www.bitget.com/docs/classic/changelog/2026-04",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:29.373414"
+      "updated_at": "2026-12-04 19:04:25.470049"
     },
     {
       "id": "2026-04",
@@ -2726,7 +2726,7 @@
       "source_url": "https://www.bitget.com/docs/uta/changelog/2026-04",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:09.729475"
+      "updated_at": "2026-12-04 19:05:04.856428"
     },
     {
       "id": "2024-08",
@@ -2738,7 +2738,7 @@
       "source_url": "https://www.bitget.com/docs/classic/changelog/2024-08",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:19.319733"
+      "updated_at": "2026-12-04 19:04:15.152947"
     },
     {
       "id": "2025-08",
@@ -2750,7 +2750,7 @@
       "source_url": "https://www.bitget.com/docs/classic/changelog/2025-08",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:26.039443"
+      "updated_at": "2026-12-04 19:04:22.027996"
     },
     {
       "id": "2025-08",
@@ -2762,7 +2762,7 @@
       "source_url": "https://www.bitget.com/docs/uta/changelog/2025-08",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:05.046177"
+      "updated_at": "2026-12-04 19:05:00.299810"
     },
     {
       "id": "2026-08",
@@ -2774,7 +2774,7 @@
       "source_url": "https://www.bitget.com/docs/classic/changelog/2026-08",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:31.641909"
+      "updated_at": "2026-12-04 19:04:27.622493"
     },
     {
       "id": "2026-08",
@@ -2786,7 +2786,7 @@
       "source_url": "https://www.bitget.com/docs/uta/changelog/2026-08",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:12.047623"
+      "updated_at": "2026-12-04 19:05:07.129973"
     },
     {
       "id": "2023-12",
@@ -2798,7 +2798,7 @@
       "source_url": "https://www.bitget.com/docs/classic/changelog/2023-12",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:15.966165"
+      "updated_at": "2026-12-04 19:04:11.829330"
     },
     {
       "id": "2024-12",
@@ -2810,7 +2810,7 @@
       "source_url": "https://www.bitget.com/docs/classic/changelog/2024-12",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:21.544769"
+      "updated_at": "2026-12-04 19:04:17.444172"
     },
     {
       "id": "2025-12",
@@ -2822,7 +2822,7 @@
       "source_url": "https://www.bitget.com/docs/uta/changelog/2025-12",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:07.484623"
+      "updated_at": "2026-12-04 19:05:02.573441"
     },
     {
       "id": "2026-12",
@@ -2834,7 +2834,7 @@
       "source_url": "https://www.bitget.com/docs/uta/changelog/2026-12",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:14.311390"
+      "updated_at": "2026-12-04 19:05:09.393634"
     },
     {
       "id": "2024-02",
@@ -2846,7 +2846,7 @@
       "source_url": "https://www.bitget.com/docs/classic/changelog/2024-02",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:17.069636"
+      "updated_at": "2026-12-04 19:04:12.919176"
     },
     {
       "id": "2025-02",
@@ -2858,7 +2858,7 @@
       "source_url": "https://www.bitget.com/docs/classic/changelog/2025-02",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:22.650207"
+      "updated_at": "2026-12-04 19:04:18.558930"
     },
     {
       "id": "2026-02",
@@ -2870,7 +2870,7 @@
       "source_url": "https://www.bitget.com/docs/uta/changelog/2026-02",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:08.597952"
+      "updated_at": "2026-12-04 19:05:03.686299"
     },
     {
       "id": "2024-01",
@@ -2882,7 +2882,7 @@
       "source_url": "https://www.bitget.com/docs/classic/changelog/2024-01",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:17.064897"
+      "updated_at": "2026-12-04 19:04:12.856802"
     },
     {
       "id": "2025-01",
@@ -2894,7 +2894,7 @@
       "source_url": "https://www.bitget.com/docs/classic/changelog/2025-01",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:22.541150"
+      "updated_at": "2026-12-04 19:04:18.425453"
     },
     {
       "id": "2026-01",
@@ -2906,7 +2906,7 @@
       "source_url": "https://www.bitget.com/docs/classic/changelog/2026-01",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:28.251780"
+      "updated_at": "2026-12-04 19:04:24.286414"
     },
     {
       "id": "2026-01",
@@ -2918,7 +2918,7 @@
       "source_url": "https://www.bitget.com/docs/uta/changelog/2026-01",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:08.352795"
+      "updated_at": "2026-12-04 19:05:03.636809"
     },
     {
       "id": "2024-07",
@@ -2930,7 +2930,7 @@
       "source_url": "https://www.bitget.com/docs/classic/changelog/2024-07",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:19.234244"
+      "updated_at": "2026-12-04 19:04:15.066504"
     },
     {
       "id": "2025-07",
@@ -2942,7 +2942,7 @@
       "source_url": "https://www.bitget.com/docs/classic/changelog/2025-07",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:25.990034"
+      "updated_at": "2026-12-04 19:04:21.759551"
     },
     {
       "id": "2025-07",
@@ -2954,7 +2954,7 @@
       "source_url": "https://www.bitget.com/docs/uta/changelog/2025-07",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:04.954685"
+      "updated_at": "2026-12-04 19:05:00.228836"
     },
     {
       "id": "2026-07",
@@ -2966,7 +2966,7 @@
       "source_url": "https://www.bitget.com/docs/classic/changelog/2026-07",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:31.641225"
+      "updated_at": "2026-12-04 19:04:27.242783"
     },
     {
       "id": "2026-07",
@@ -2978,7 +2978,7 @@
       "source_url": "https://www.bitget.com/docs/uta/changelog/2026-07",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:11.651416"
+      "updated_at": "2026-12-04 19:05:07.052541"
     },
     {
       "id": "2024-06",
@@ -2990,7 +2990,7 @@
       "source_url": "https://www.bitget.com/docs/classic/changelog/2024-06",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:18.182301"
+      "updated_at": "2026-12-04 19:04:14.045059"
     },
     {
       "id": "2025-06",
@@ -3002,7 +3002,7 @@
       "source_url": "https://www.bitget.com/docs/classic/changelog/2025-06",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:24.910205"
+      "updated_at": "2026-12-04 19:04:20.871627"
     },
     {
       "id": "2025-06",
@@ -3014,7 +3014,7 @@
       "source_url": "https://www.bitget.com/docs/uta/changelog/2025-06",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:03.918127"
+      "updated_at": "2026-12-04 19:04:59.180567"
     },
     {
       "id": "2026-06",
@@ -3026,7 +3026,7 @@
       "source_url": "https://www.bitget.com/docs/classic/changelog/2026-06",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:30.479956"
+      "updated_at": "2026-12-04 19:04:26.537976"
     },
     {
       "id": "2026-06",
@@ -3038,7 +3038,7 @@
       "source_url": "https://www.bitget.com/docs/uta/changelog/2026-06",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:10.866667"
+      "updated_at": "2026-12-04 19:05:05.979833"
     },
     {
       "id": "2024-03",
@@ -3050,7 +3050,7 @@
       "source_url": "https://www.bitget.com/docs/classic/changelog/2024-03",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:18.181562"
+      "updated_at": "2026-12-04 19:04:13.963090"
     },
     {
       "id": "2025-03",
@@ -3062,7 +3062,7 @@
       "source_url": "https://www.bitget.com/docs/classic/changelog/2025-03",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:23.732903"
+      "updated_at": "2026-12-04 19:04:19.568361"
     },
     {
       "id": "2026-03",
@@ -3074,7 +3074,7 @@
       "source_url": "https://www.bitget.com/docs/classic/changelog/2026-03",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:29.304265"
+      "updated_at": "2026-12-04 19:04:25.073697"
     },
     {
       "id": "2026-03",
@@ -3086,7 +3086,7 @@
       "source_url": "https://www.bitget.com/docs/uta/changelog/2026-03",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:09.456733"
+      "updated_at": "2026-12-04 19:05:04.775623"
     },
     {
       "id": "2025-05",
@@ -3098,7 +3098,7 @@
       "source_url": "https://www.bitget.com/docs/classic/changelog/2025-05",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:24.862062"
+      "updated_at": "2026-12-04 19:04:20.652354"
     },
     {
       "id": "2025-05",
@@ -3110,7 +3110,7 @@
       "source_url": "https://www.bitget.com/docs/uta/changelog/2025-05",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:03.867254"
+      "updated_at": "2026-12-04 19:04:59.130965"
     },
     {
       "id": "2026-05",
@@ -3122,7 +3122,7 @@
       "source_url": "https://www.bitget.com/docs/classic/changelog/2026-05",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:30.479203"
+      "updated_at": "2026-12-04 19:04:26.192506"
     },
     {
       "id": "2026-05",
@@ -3134,7 +3134,7 @@
       "source_url": "https://www.bitget.com/docs/uta/changelog/2026-05",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:10.544466"
+      "updated_at": "2026-12-04 19:05:05.888644"
     },
     {
       "id": "2023-11",
@@ -3146,7 +3146,7 @@
       "source_url": "https://www.bitget.com/docs/classic/changelog/2023-11",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:15.952727"
+      "updated_at": "2026-12-04 19:04:11.780332"
     },
     {
       "id": "2024-11",
@@ -3158,7 +3158,7 @@
       "source_url": "https://www.bitget.com/docs/classic/changelog/2024-11",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:21.448544"
+      "updated_at": "2026-12-04 19:04:17.324437"
     },
     {
       "id": "2025-11",
@@ -3170,7 +3170,7 @@
       "source_url": "https://www.bitget.com/docs/classic/changelog/2025-11",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:28.225644"
+      "updated_at": "2026-12-04 19:04:23.971177"
     },
     {
       "id": "2025-11",
@@ -3182,7 +3182,7 @@
       "source_url": "https://www.bitget.com/docs/uta/changelog/2025-11",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:07.230662"
+      "updated_at": "2026-12-04 19:05:02.425754"
     },
     {
       "id": "2026-11",
@@ -3194,7 +3194,7 @@
       "source_url": "https://www.bitget.com/docs/classic/changelog/2026-11",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:33.771427"
+      "updated_at": "2026-12-04 19:04:29.367181"
     },
     {
       "id": "2026-11",
@@ -3206,7 +3206,7 @@
       "source_url": "https://www.bitget.com/docs/uta/changelog/2026-11",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:14.108613"
+      "updated_at": "2026-12-04 19:05:09.392783"
     },
     {
       "id": "2024-10",
@@ -3218,7 +3218,7 @@
       "source_url": "https://www.bitget.com/docs/classic/changelog/2024-10",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:20.406131"
+      "updated_at": "2026-12-04 19:04:16.313386"
     },
     {
       "id": "2025-10",
@@ -3230,7 +3230,7 @@
       "source_url": "https://www.bitget.com/docs/classic/changelog/2025-10",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:27.147055"
+      "updated_at": "2026-12-04 19:04:23.131283"
     },
     {
       "id": "2025-10",
@@ -3242,7 +3242,7 @@
       "source_url": "https://www.bitget.com/docs/uta/changelog/2025-10",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:06.368912"
+      "updated_at": "2026-12-04 19:05:01.411682"
     },
     {
       "id": "2026-10",
@@ -3254,7 +3254,7 @@
       "source_url": "https://www.bitget.com/docs/classic/changelog/2026-10",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:32.789059"
+      "updated_at": "2026-12-04 19:04:28.677423"
     },
     {
       "id": "2026-10",
@@ -3266,7 +3266,7 @@
       "source_url": "https://www.bitget.com/docs/uta/changelog/2026-10",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:13.183158"
+      "updated_at": "2026-12-04 19:05:08.285917"
     },
     {
       "id": "2024-09",
@@ -3278,7 +3278,7 @@
       "source_url": "https://www.bitget.com/docs/classic/changelog/2024-09",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:20.344986"
+      "updated_at": "2026-12-04 19:04:16.185844"
     },
     {
       "id": "2025-09",
@@ -3290,7 +3290,7 @@
       "source_url": "https://www.bitget.com/docs/classic/changelog/2025-09",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:27.117946"
+      "updated_at": "2026-12-04 19:04:22.864386"
     },
     {
       "id": "2025-09",
@@ -3302,7 +3302,7 @@
       "source_url": "https://www.bitget.com/docs/uta/changelog/2025-09",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:06.120693"
+      "updated_at": "2026-12-04 19:05:01.327221"
     },
     {
       "id": "2026-09",
@@ -3314,7 +3314,7 @@
       "source_url": "https://www.bitget.com/docs/classic/changelog/2026-09",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:32.696445"
+      "updated_at": "2026-12-04 19:04:28.321497"
     },
     {
       "id": "2026-09",
@@ -3326,7 +3326,7 @@
       "source_url": "https://www.bitget.com/docs/uta/changelog/2026-09",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:12.836144"
+      "updated_at": "2026-12-04 19:05:08.188450"
     },
     {
       "id": "common-error-handling",
@@ -3338,7 +3338,7 @@
       "source_url": "https://www.bitget.com/docs/uta/error-code/common-error-handling",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:17.977029"
+      "updated_at": "2026-12-04 19:05:12.723926"
     },
     {
       "id": "restapi",
@@ -3350,7 +3350,7 @@
       "source_url": "https://www.bitget.com/docs/classic/error-code/restapi",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:35.175939"
+      "updated_at": "2026-12-04 19:04:31.001617"
     },
     {
       "id": "restapi",
@@ -3362,7 +3362,7 @@
       "source_url": "https://www.bitget.com/docs/uta/error-code/restapi",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:18.608395"
+      "updated_at": "2026-12-04 19:05:13.880679"
     },
     {
       "id": "api-broker",
@@ -3374,7 +3374,7 @@
       "source_url": "https://www.bitget.com/docs/uta/broker/api-broker",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:02.732675"
+      "updated_at": "2026-12-04 19:04:58.007210"
     },
     {
       "id": "agent-hub",
@@ -3386,7 +3386,7 @@
       "source_url": "https://www.bitget.com/docs/classic/agent-hub",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:14.842952"
+      "updated_at": "2026-12-04 19:04:10.740130"
     },
     {
       "id": "agent-hub",
@@ -3398,7 +3398,7 @@
       "source_url": "https://www.bitget.com/docs/uta/agent-hub",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:01.605160"
+      "updated_at": "2026-12-04 19:04:56.932852"
     },
     {
       "id": "best-practices-guide",
@@ -3410,7 +3410,7 @@
       "source_url": "https://www.bitget.com/docs/uta/best-practices-guide",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:01.680137"
+      "updated_at": "2026-12-04 19:04:56.933855"
     },
     {
       "id": "cfd-trading-guide",
@@ -3422,7 +3422,7 @@
       "source_url": "https://www.bitget.com/docs/uta/cfd-trading-guide",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:02.776246"
+      "updated_at": "2026-12-04 19:04:58.083531"
     },
     {
       "id": "data-download-center",
@@ -3434,7 +3434,7 @@
       "source_url": "https://www.bitget.com/docs/uta/data-download-center",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:15.190831"
+      "updated_at": "2026-12-04 19:05:10.537441"
     },
     {
       "id": "rest-api",
@@ -3446,7 +3446,7 @@
       "source_url": "https://www.bitget.com/docs/classic/demo-trading/rest-api",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:33.929257"
+      "updated_at": "2026-12-04 19:04:29.801941"
     },
     {
       "id": "rest-api",
@@ -3458,7 +3458,7 @@
       "source_url": "https://www.bitget.com/docs/uta/demo-trading/rest-api",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:15.402338"
+      "updated_at": "2026-12-04 19:05:10.538306"
     },
     {
       "id": "elite-trading-api-guide",
@@ -3470,7 +3470,7 @@
       "source_url": "https://www.bitget.com/docs/uta/elite-trading-api-guide",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:16.854910"
+      "updated_at": "2026-12-04 19:05:11.644300"
     },
     {
       "id": "enum",
@@ -3482,7 +3482,7 @@
       "source_url": "https://www.bitget.com/docs/uta/enum",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:17.465419"
+      "updated_at": "2026-12-04 19:05:12.713135"
     },
     {
       "id": "faq",
@@ -3494,7 +3494,7 @@
       "source_url": "https://www.bitget.com/docs/classic/faq",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:36.279753"
+      "updated_at": "2026-12-04 19:04:32.146934"
     },
     {
       "id": "faq",
@@ -3506,7 +3506,7 @@
       "source_url": "https://www.bitget.com/docs/uta/faq",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:19.747628"
+      "updated_at": "2026-12-04 19:05:14.996424"
     },
     {
       "id": "fastapi-integration-guide",
@@ -3518,7 +3518,7 @@
       "source_url": "https://www.bitget.com/docs/classic/fastapi-integration-guide",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:37.197379"
+      "updated_at": "2026-12-04 19:04:32.778414"
     },
     {
       "id": "fastapi-integration-guide",
@@ -3530,7 +3530,7 @@
       "source_url": "https://www.bitget.com/docs/uta/fastapi-integration-guide",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:20.433904"
+      "updated_at": "2026-12-04 19:05:15.149054"
     },
     {
       "id": "golang",
@@ -3542,7 +3542,7 @@
       "source_url": "https://www.bitget.com/docs/classic/sdk/golang",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:38.547076"
+      "updated_at": "2026-12-04 19:04:34.393056"
     },
     {
       "id": "golang",
@@ -3554,7 +3554,7 @@
       "source_url": "https://www.bitget.com/docs/uta/sdk/golang",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:23.833421"
+      "updated_at": "2026-12-04 19:05:18.677671"
     },
     {
       "id": "Introduction",
@@ -3566,7 +3566,7 @@
       "source_url": "https://www.bitget.com/docs/classic/Introduction",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:14.842152"
+      "updated_at": "2026-12-04 19:04:10.691434"
     },
     {
       "id": "Introduction",
@@ -3578,7 +3578,7 @@
       "source_url": "https://www.bitget.com/docs/uta/Introduction",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:00.523138"
+      "updated_at": "2026-12-04 19:04:55.781406"
     },
     {
       "id": "java",
@@ -3590,7 +3590,7 @@
       "source_url": "https://www.bitget.com/docs/classic/sdk/java",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:39.514863"
+      "updated_at": "2026-12-04 19:04:35.012288"
     },
     {
       "id": "java",
@@ -3602,7 +3602,7 @@
       "source_url": "https://www.bitget.com/docs/uta/sdk/java",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:24.290678"
+      "updated_at": "2026-12-04 19:05:19.550061"
     },
     {
       "id": "node",
@@ -3614,7 +3614,7 @@
       "source_url": "https://www.bitget.com/docs/classic/sdk/node",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:39.656425"
+      "updated_at": "2026-12-04 19:04:35.516635"
     },
     {
       "id": "node",
@@ -3626,7 +3626,7 @@
       "source_url": "https://www.bitget.com/docs/uta/sdk/node",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:24.957317"
+      "updated_at": "2026-12-04 19:05:19.771092"
     },
     {
       "id": "php",
@@ -3638,7 +3638,7 @@
       "source_url": "https://www.bitget.com/docs/classic/sdk/php",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:40.797828"
+      "updated_at": "2026-12-04 19:04:36.610222"
     },
     {
       "id": "php",
@@ -3650,7 +3650,7 @@
       "source_url": "https://www.bitget.com/docs/uta/sdk/php",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:26.076303"
+      "updated_at": "2026-12-04 19:05:20.844507"
     },
     {
       "id": "python",
@@ -3662,7 +3662,7 @@
       "source_url": "https://www.bitget.com/docs/classic/sdk/python",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:41.776022"
+      "updated_at": "2026-12-04 19:04:37.224059"
     },
     {
       "id": "python",
@@ -3674,7 +3674,7 @@
       "source_url": "https://www.bitget.com/docs/uta/sdk/python",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:26.573681"
+      "updated_at": "2026-12-04 19:05:21.773650"
     },
     {
       "id": "quick-start",
@@ -3686,7 +3686,7 @@
       "source_url": "https://www.bitget.com/docs/uta/quick-start",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:20.914176"
+      "updated_at": "2026-12-04 19:05:16.170012"
     },
     {
       "id": "rest-api",
@@ -3698,7 +3698,7 @@
       "source_url": "https://www.bitget.com/docs/classic/rest-api",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:38.337319"
+      "updated_at": "2026-12-04 19:04:33.890393"
     },
     {
       "id": "rest-api",
@@ -3710,7 +3710,7 @@
       "source_url": "https://www.bitget.com/docs/uta/rest-api",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:23.166937"
+      "updated_at": "2026-12-04 19:05:18.401617"
     },
     {
       "id": "overview",
@@ -3722,7 +3722,7 @@
       "source_url": "https://www.bitget.com/docs/classic/sdk/overview",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:40.637435"
+      "updated_at": "2026-12-04 19:04:36.106955"
     },
     {
       "id": "overview",
@@ -3734,7 +3734,7 @@
       "source_url": "https://www.bitget.com/docs/uta/sdk/overview",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:25.438327"
+      "updated_at": "2026-12-04 19:05:20.672080"
     },
     {
       "id": "uta-intro",
@@ -3746,7 +3746,7 @@
       "source_url": "https://www.bitget.com/docs/uta/uta-intro",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:27.691472"
+      "updated_at": "2026-12-04 19:05:22.894362"
     },
     {
       "id": "update-preview",
@@ -3758,7 +3758,7 @@
       "source_url": "https://www.bitget.com/docs/uta/update-preview",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:27.165216"
+      "updated_at": "2026-12-04 19:05:21.927604"
     },
     {
       "id": "uta-api-upgrade-guide",
@@ -3770,7 +3770,7 @@
       "source_url": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:41.908755"
+      "updated_at": "2026-12-04 19:04:37.722970"
     },
     {
       "id": "reality-trading-guide",
@@ -3782,7 +3782,7 @@
       "source_url": "https://www.bitget.com/docs/uta/reality-trading-guide",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:22.713289"
+      "updated_at": "2026-12-04 19:05:17.566117"
     },
     {
       "id": "account",
@@ -3794,7 +3794,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/account",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:46.533724"
+      "updated_at": "2026-12-04 19:05:41.932150"
     },
     {
       "id": "affiliate",
@@ -3806,7 +3806,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/affiliate",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:46.994416"
+      "updated_at": "2026-12-04 19:05:42.378011"
     },
     {
       "id": "broker",
@@ -3818,7 +3818,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/broker",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:47.640411"
+      "updated_at": "2026-12-04 19:05:43.047235"
     },
     {
       "id": "cfd",
@@ -3830,7 +3830,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/cfd",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:48.408200"
+      "updated_at": "2026-12-04 19:05:43.510333"
     },
     {
       "id": "cfd-account",
@@ -3842,7 +3842,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/cfd-account",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:48.703660"
+      "updated_at": "2026-12-04 19:05:44.122344"
     },
     {
       "id": "cfd-market",
@@ -3854,7 +3854,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/cfd-market",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:49.520519"
+      "updated_at": "2026-12-04 19:05:44.599726"
     },
     {
       "id": "cfd-trade",
@@ -3866,7 +3866,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/cfd-trade",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:49.802762"
+      "updated_at": "2026-12-04 19:05:45.195378"
     },
     {
       "id": "classic-affiliate-customer-info",
@@ -3878,7 +3878,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/classic-affiliate-customer-info",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:50.657043"
+      "updated_at": "2026-12-04 19:05:45.707436"
     },
     {
       "id": "classic-common-account",
@@ -3890,7 +3890,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/classic-common-account",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:52.809585"
+      "updated_at": "2026-12-04 19:05:47.861162"
     },
     {
       "id": "classic-broker-apikey",
@@ -3902,7 +3902,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/classic-broker-apikey",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:50.874062"
+      "updated_at": "2026-12-04 19:05:46.282139"
     },
     {
       "id": "classic-broker-commission",
@@ -3914,7 +3914,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/classic-broker-commission",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:51.749796"
+      "updated_at": "2026-12-04 19:05:46.798969"
     },
     {
       "id": "classic-broker-subaccount",
@@ -3926,7 +3926,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/classic-broker-subaccount",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:52.013853"
+      "updated_at": "2026-12-04 19:05:47.416472"
     },
     {
       "id": "classic-contract-account",
@@ -3938,7 +3938,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/classic-contract-account",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:55.460071"
+      "updated_at": "2026-12-04 19:05:50.744945"
     },
     {
       "id": "classic-contract-market",
@@ -3950,7 +3950,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/classic-contract-market",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:56.175028"
+      "updated_at": "2026-12-04 19:05:51.179311"
     },
     {
       "id": "classic-contract-position",
@@ -3962,7 +3962,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/classic-contract-position",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:57.278387"
+      "updated_at": "2026-12-04 19:05:52.277536"
     },
     {
       "id": "classic-contract-trade",
@@ -3974,7 +3974,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/classic-contract-trade",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:57.664340"
+      "updated_at": "2026-12-04 19:05:52.997955"
     },
     {
       "id": "classic-contract-plan",
@@ -3986,7 +3986,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/classic-contract-plan",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:56.551752"
+      "updated_at": "2026-12-04 19:05:51.832998"
     },
     {
       "id": "classic-margin-cross-account",
@@ -3998,7 +3998,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/classic-margin-cross-account",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:13:02.730654"
+      "updated_at": "2026-12-04 19:05:57.749013"
     },
     {
       "id": "classic-margin-cross-record",
@@ -4010,7 +4010,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/classic-margin-cross-record",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:13:03.313194"
+      "updated_at": "2026-12-04 19:05:58.445486"
     },
     {
       "id": "classic-margin-cross-trade",
@@ -4022,7 +4022,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/classic-margin-cross-trade",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:13:03.795448"
+      "updated_at": "2026-12-04 19:05:58.933394"
     },
     {
       "id": "earn-classic-account",
@@ -4034,7 +4034,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/earn-classic-account",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:13:12.828513"
+      "updated_at": "2026-12-04 19:06:07.986308"
     },
     {
       "id": "earn-classic-loan",
@@ -4046,7 +4046,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/earn-classic-loan",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:13:13.927856"
+      "updated_at": "2026-12-04 19:06:09.160037"
     },
     {
       "id": "earn-classic-sharkfin",
@@ -4058,7 +4058,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/earn-classic-sharkfin",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:13:15.010423"
+      "updated_at": "2026-12-04 19:06:10.384657"
     },
     {
       "id": "classic-copytrading-future-follower",
@@ -4070,7 +4070,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/classic-copytrading-future-follower",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:58.357376"
+      "updated_at": "2026-12-04 19:05:53.372080"
     },
     {
       "id": "classic-copytrading-future-trader",
@@ -4082,7 +4082,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/classic-copytrading-future-trader",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:58.742206"
+      "updated_at": "2026-12-04 19:05:54.079975"
     },
     {
       "id": "classic-instloan-account",
@@ -4094,7 +4094,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/classic-instloan-account",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:13:00.574864"
+      "updated_at": "2026-12-04 19:05:55.617738"
     },
     {
       "id": "classic-instloan-orders",
@@ -4106,7 +4106,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/classic-instloan-orders",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:13:01.069035"
+      "updated_at": "2026-12-04 19:05:56.281758"
     },
     {
       "id": "classic-instloan-public",
@@ -4118,7 +4118,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/classic-instloan-public",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:13:01.650055"
+      "updated_at": "2026-12-04 19:05:56.677283"
     },
     {
       "id": "classic-margin-isolated-account",
@@ -4130,7 +4130,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/classic-margin-isolated-account",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:13:04.397022"
+      "updated_at": "2026-12-04 19:05:59.549069"
     },
     {
       "id": "classic-margin-isolated-record",
@@ -4142,7 +4142,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/classic-margin-isolated-record",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:13:04.853243"
+      "updated_at": "2026-12-04 19:06:00.027459"
     },
     {
       "id": "classic-margin-isolated-trade",
@@ -4154,7 +4154,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/classic-margin-isolated-trade",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:13:05.549757"
+      "updated_at": "2026-12-04 19:06:00.710059"
     },
     {
       "id": "classic-margin-common",
@@ -4166,7 +4166,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/classic-margin-common",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:13:02.197177"
+      "updated_at": "2026-12-04 19:05:57.368121"
     },
     {
       "id": "classic-common-notice",
@@ -4178,7 +4178,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/classic-common-notice",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:53.911574"
+      "updated_at": "2026-12-04 19:05:48.972360"
     },
     {
       "id": "earn-classic-elite",
@@ -4190,7 +4190,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/earn-classic-elite",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:13:13.679353"
+      "updated_at": "2026-12-04 19:06:08.675009"
     },
     {
       "id": "classic-p2p-p2p",
@@ -4202,7 +4202,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/classic-p2p-p2p",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:13:05.919085"
+      "updated_at": "2026-12-04 19:06:01.155294"
     },
     {
       "id": "classic-common-public",
@@ -4214,7 +4214,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/classic-common-public",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:54.230929"
+      "updated_at": "2026-12-04 19:05:49.629197"
     },
     {
       "id": "earn-classic-savings",
@@ -4226,7 +4226,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/earn-classic-savings",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:13:14.779942"
+      "updated_at": "2026-12-04 19:06:09.841273"
     },
     {
       "id": "classic-spot-account",
@@ -4238,7 +4238,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/classic-spot-account",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:13:06.718953"
+      "updated_at": "2026-12-04 19:06:01.886615"
     },
     {
       "id": "classic-spot-bgb-convert",
@@ -4250,7 +4250,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/classic-spot-bgb-convert",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:13:07.071261"
+      "updated_at": "2026-12-04 19:06:02.299744"
     },
     {
       "id": "classic-spot-convert",
@@ -4262,7 +4262,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/classic-spot-convert",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:13:07.831479"
+      "updated_at": "2026-12-04 19:06:02.998086"
     },
     {
       "id": "classic-copytrading-spot-follower",
@@ -4274,7 +4274,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/classic-copytrading-spot-follower",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:59.490191"
+      "updated_at": "2026-12-04 19:05:54.520277"
     },
     {
       "id": "classic-copytrading-spot-trader",
@@ -4286,7 +4286,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/classic-copytrading-spot-trader",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:59.976418"
+      "updated_at": "2026-12-04 19:05:55.213607"
     },
     {
       "id": "classic-spot-market",
@@ -4298,7 +4298,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/classic-spot-market",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:13:08.273396"
+      "updated_at": "2026-12-04 19:06:03.509247"
     },
     {
       "id": "classic-spot-trade",
@@ -4310,7 +4310,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/classic-spot-trade",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:13:09.474817"
+      "updated_at": "2026-12-04 19:06:04.673493"
     },
     {
       "id": "classic-spot-plan",
@@ -4322,7 +4322,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/classic-spot-plan",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:13:09.047053"
+      "updated_at": "2026-12-04 19:06:04.152465"
     },
     {
       "id": "classic-tax-tax-records",
@@ -4334,7 +4334,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/classic-tax-tax-records",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:13:10.114150"
+      "updated_at": "2026-12-04 19:06:05.256931"
     },
     {
       "id": "classic-common-apidata",
@@ -4346,7 +4346,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/classic-common-apidata",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:53.149497"
+      "updated_at": "2026-12-04 19:05:48.519870"
     },
     {
       "id": "classic-common-vsubaccount",
@@ -4358,7 +4358,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/classic-common-vsubaccount",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:55.041193"
+      "updated_at": "2026-12-04 19:05:50.063250"
     },
     {
       "id": "copy-trading",
@@ -4370,7 +4370,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/copy-trading",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:13:10.639314"
+      "updated_at": "2026-12-04 19:06:05.804754"
     },
     {
       "id": "crypto-loans",
@@ -4382,7 +4382,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/crypto-loans",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:13:11.294532"
+      "updated_at": "2026-12-04 19:06:06.440283"
     },
     {
       "id": "custody",
@@ -4394,7 +4394,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/custody",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:13:11.742516"
+      "updated_at": "2026-12-04 19:06:06.892023"
     },
     {
       "id": "earn",
@@ -4406,7 +4406,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/earn",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:13:12.464587"
+      "updated_at": "2026-12-04 19:06:07.599977"
     },
     {
       "id": "institutional-loan",
@@ -4418,7 +4418,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/institutional-loan",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:13:15.859881"
+      "updated_at": "2026-12-04 19:06:10.926551"
     },
     {
       "id": "institutional-rate-limit",
@@ -4430,7 +4430,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/institutional-rate-limit",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:13:16.087342"
+      "updated_at": "2026-12-04 19:06:11.487207"
     },
     {
       "id": "market",
@@ -4442,7 +4442,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/market",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:13:16.997052"
+      "updated_at": "2026-12-04 19:06:12.087473"
     },
     {
       "id": "p2p",
@@ -4454,7 +4454,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/p2p",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:13:17.193488"
+      "updated_at": "2026-12-04 19:06:12.603061"
     },
     {
       "id": "reality",
@@ -4466,7 +4466,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/reality",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:13:18.098363"
+      "updated_at": "2026-12-04 19:06:13.169553"
     },
     {
       "id": "stp-group",
@@ -4478,7 +4478,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/stp-group",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:13:19.175804"
+      "updated_at": "2026-12-04 19:06:14.288483"
     },
     {
       "id": "stock-plus",
@@ -4490,7 +4490,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/stock-plus",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:13:18.349421"
+      "updated_at": "2026-12-04 19:06:13.795804"
     },
     {
       "id": "tax",
@@ -4502,7 +4502,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/tax",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:13:19.787026"
+      "updated_at": "2026-12-04 19:06:14.890101"
     },
     {
       "id": "trading",
@@ -4514,7 +4514,7 @@
       "source_url": "https://www.bitget.com/docs/catalog/trading",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:13:20.423961"
+      "updated_at": "2026-12-04 19:06:15.517981"
     },
     {
       "id": "institutional-rate-limit",
@@ -4526,7 +4526,7 @@
       "source_url": "https://www.bitget.com/docs/uta/rate-limit/institutional/institutional-rate-limit",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:21.546494"
+      "updated_at": "2026-12-04 19:05:16.333889"
     },
     {
       "id": "rate-limit",
@@ -4538,7 +4538,7 @@
       "source_url": "https://www.bitget.com/docs/classic/rate-limit/rate-limit",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:37.421255"
+      "updated_at": "2026-12-04 19:04:33.266870"
     },
     {
       "id": "rate-limit",
@@ -4550,7 +4550,7 @@
       "source_url": "https://www.bitget.com/docs/uta/rate-limit/rate-limit",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:22.033237"
+      "updated_at": "2026-12-04 19:05:17.261321"
     },
     {
       "id": "sbe-bbo",
@@ -4562,7 +4562,7 @@
       "source_url": "https://www.bitget.com/docs/uta/websocket/sbe/sbe-bbo",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:44.171771"
+      "updated_at": "2026-12-04 19:05:39.647566"
     },
     {
       "id": "sbe-intro",
@@ -4574,7 +4574,7 @@
       "source_url": "https://www.bitget.com/docs/uta/websocket/sbe/sbe-intro",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:45.355025"
+      "updated_at": "2026-12-04 19:05:40.772491"
     },
     {
       "id": "sbe-depth50",
@@ -4586,7 +4586,7 @@
       "source_url": "https://www.bitget.com/docs/uta/websocket/sbe/sbe-depth50",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:44.756161"
+      "updated_at": "2026-12-04 19:05:40.129684"
     },
     {
       "id": "sbe-trade",
@@ -4598,7 +4598,7 @@
       "source_url": "https://www.bitget.com/docs/uta/websocket/sbe/sbe-trade",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:45.861246"
+      "updated_at": "2026-12-04 19:05:41.260415"
     },
     {
       "id": "ADL-Notification-Channel",
@@ -4610,7 +4610,7 @@
       "source_url": "https://www.bitget.com/docs/classic/websocket/contract/private/ADL-Notification-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:43.066542"
+      "updated_at": "2026-12-04 19:04:38.340172"
     },
     {
       "id": "ADL-Notification-Channel",
@@ -4622,7 +4622,7 @@
       "source_url": "https://www.bitget.com/docs/uta/websocket/private/ADL-Notification-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:28.298602"
+      "updated_at": "2026-12-04 19:05:23.036967"
     },
     {
       "id": "Account-Channel",
@@ -4634,7 +4634,7 @@
       "source_url": "https://www.bitget.com/docs/classic/websocket/spot/private/Account-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:54.779799"
+      "updated_at": "2026-12-04 19:04:50.044991"
     },
     {
       "id": "Account-Channel",
@@ -4646,7 +4646,7 @@
       "source_url": "https://www.bitget.com/docs/uta/websocket/private/Account-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:28.814290"
+      "updated_at": "2026-12-04 19:05:24.033408"
     },
     {
       "id": "Account-Channel",
@@ -4658,7 +4658,7 @@
       "source_url": "https://www.bitget.com/docs/classic/websocket/contract/private/Account-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:43.081724"
+      "updated_at": "2026-12-04 19:04:38.865003"
     },
     {
       "id": "Auction-Channel",
@@ -4670,7 +4670,7 @@
       "source_url": "https://www.bitget.com/docs/classic/websocket/spot/public/Auction-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:58.198446"
+      "updated_at": "2026-12-04 19:04:53.547447"
     },
     {
       "id": "Batch-Cancel-Order-Channel",
@@ -4682,7 +4682,7 @@
       "source_url": "https://www.bitget.com/docs/uta/websocket/private/Batch-Cancel-Order-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:29.395467"
+      "updated_at": "2026-12-04 19:05:24.168072"
     },
     {
       "id": "Batch-Modify-Order-Channel",
@@ -4694,7 +4694,7 @@
       "source_url": "https://www.bitget.com/docs/uta/websocket/private/Batch-Modify-Order-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:29.949085"
+      "updated_at": "2026-12-04 19:05:25.137774"
     },
     {
       "id": "Batch-Place-Order-Channel",
@@ -4706,7 +4706,7 @@
       "source_url": "https://www.bitget.com/docs/uta/websocket/private/Batch-Place-Order-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:30.526352"
+      "updated_at": "2026-12-04 19:05:25.655270"
     },
     {
       "id": "Cancel-Order-Channel",
@@ -4718,7 +4718,7 @@
       "source_url": "https://www.bitget.com/docs/classic/websocket/contract/private/Cancel-Order-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:44.146758"
+      "updated_at": "2026-12-04 19:04:39.500559"
     },
     {
       "id": "Cancel-Order-Channel",
@@ -4730,7 +4730,7 @@
       "source_url": "https://www.bitget.com/docs/classic/websocket/spot/private/Cancel-Order-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:54.810303"
+      "updated_at": "2026-12-04 19:04:50.221741"
     },
     {
       "id": "Cancel-Order-Channel",
@@ -4742,7 +4742,7 @@
       "source_url": "https://www.bitget.com/docs/uta/websocket/private/Cancel-Order-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:31.070585"
+      "updated_at": "2026-12-04 19:05:26.216762"
     },
     {
       "id": "Candlesticks-Channel",
@@ -4754,7 +4754,7 @@
       "source_url": "https://www.bitget.com/docs/classic/websocket/contract/public/Candlesticks-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:48.834756"
+      "updated_at": "2026-12-04 19:04:44.364769"
     },
     {
       "id": "Candlesticks-Channel",
@@ -4766,7 +4766,7 @@
       "source_url": "https://www.bitget.com/docs/classic/websocket/spot/public/Candlesticks-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:58.200294"
+      "updated_at": "2026-12-04 19:04:53.552347"
     },
     {
       "id": "Candlesticks-Channel",
@@ -4778,7 +4778,7 @@
       "source_url": "https://www.bitget.com/docs/uta/websocket/public/Candlesticks-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:35.689413"
+      "updated_at": "2026-12-04 19:05:30.819288"
     },
     {
       "id": "Margin-Cross-Account-Assets",
@@ -4790,7 +4790,7 @@
       "source_url": "https://www.bitget.com/docs/classic/websocket/margin/cross/private/Margin-Cross-Account-Assets",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:52.479082"
+      "updated_at": "2026-12-04 19:04:47.767913"
     },
     {
       "id": "Cross-Orders",
@@ -4802,7 +4802,7 @@
       "source_url": "https://www.bitget.com/docs/classic/websocket/margin/cross/private/Cross-Orders",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:51.382853"
+      "updated_at": "2026-12-04 19:04:46.883868"
     },
     {
       "id": "websocket",
@@ -4814,7 +4814,7 @@
       "source_url": "https://www.bitget.com/docs/classic/demo-trading/websocket",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:34.876760"
+      "updated_at": "2026-12-04 19:04:30.470903"
     },
     {
       "id": "websocket",
@@ -4826,7 +4826,7 @@
       "source_url": "https://www.bitget.com/docs/uta/demo-trading/websocket",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:16.315644"
+      "updated_at": "2026-12-04 19:05:11.577962"
     },
     {
       "id": "Order-Book-Channel",
@@ -4838,7 +4838,7 @@
       "source_url": "https://www.bitget.com/docs/classic/websocket/contract/public/Order-Book-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:49.960311"
+      "updated_at": "2026-12-04 19:04:45.507956"
     },
     {
       "id": "Depth-Channel",
@@ -4850,7 +4850,7 @@
       "source_url": "https://www.bitget.com/docs/classic/websocket/spot/public/Depth-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:59.340367"
+      "updated_at": "2026-12-04 19:04:54.666735"
     },
     {
       "id": "Order-Book-Channel",
@@ -4862,7 +4862,7 @@
       "source_url": "https://www.bitget.com/docs/uta/websocket/public/Order-Book-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:40.182641"
+      "updated_at": "2026-12-04 19:05:35.506139"
     },
     {
       "id": "Equity-Channel",
@@ -4874,7 +4874,7 @@
       "source_url": "https://www.bitget.com/docs/classic/websocket/contract/private/Equity-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:44.212143"
+      "updated_at": "2026-12-04 19:04:40.037642"
     },
     {
       "id": "Fast-Fill-Channel",
@@ -4886,7 +4886,7 @@
       "source_url": "https://www.bitget.com/docs/uta/websocket/private/Fast-Fill-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:31.669435"
+      "updated_at": "2026-12-04 19:05:26.761847"
     },
     {
       "id": "Fill-Channel",
@@ -4898,7 +4898,7 @@
       "source_url": "https://www.bitget.com/docs/classic/websocket/contract/private/Fill-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:45.276540"
+      "updated_at": "2026-12-04 19:04:40.615286"
     },
     {
       "id": "Fill-Channel",
@@ -4910,7 +4910,7 @@
       "source_url": "https://www.bitget.com/docs/classic/websocket/spot/private/Fill-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:55.921806"
+      "updated_at": "2026-12-04 19:04:51.218934"
     },
     {
       "id": "Fill-Channel",
@@ -4922,7 +4922,7 @@
       "source_url": "https://www.bitget.com/docs/uta/websocket/private/Fill-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:32.187277"
+      "updated_at": "2026-12-04 19:05:27.350475"
     },
     {
       "id": "Funding-Rate-Channel",
@@ -4934,7 +4934,7 @@
       "source_url": "https://www.bitget.com/docs/uta/websocket/public/Funding-Rate-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:36.229461"
+      "updated_at": "2026-12-04 19:05:31.793600"
     },
     {
       "id": "History-Positions-Channel",
@@ -4946,7 +4946,7 @@
       "source_url": "https://www.bitget.com/docs/classic/websocket/contract/private/History-Positions-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:45.359477"
+      "updated_at": "2026-12-04 19:04:41.193365"
     },
     {
       "id": "Instruments-Channel",
@@ -4958,7 +4958,7 @@
       "source_url": "https://www.bitget.com/docs/uta/websocket/public/Instruments-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:36.832694"
+      "updated_at": "2026-12-04 19:05:32.016232"
     },
     {
       "id": "Margin-isolated-account-assets",
@@ -4970,7 +4970,7 @@
       "source_url": "https://www.bitget.com/docs/classic/websocket/margin/isolated/private/Margin-isolated-account-assets",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:53.695617"
+      "updated_at": "2026-12-04 19:04:49.113189"
     },
     {
       "id": "Isolate-Orders",
@@ -4982,7 +4982,7 @@
       "source_url": "https://www.bitget.com/docs/classic/websocket/margin/isolated/private/Isolate-Orders",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:53.632618"
+      "updated_at": "2026-12-04 19:04:48.923847"
     },
     {
       "id": "Liquidation-Channel",
@@ -4994,7 +4994,7 @@
       "source_url": "https://www.bitget.com/docs/uta/websocket/public/Liquidation-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:37.393831"
+      "updated_at": "2026-12-04 19:05:32.944833"
     },
     {
       "id": "Margin-Coins-Channel",
@@ -5006,7 +5006,7 @@
       "source_url": "https://www.bitget.com/docs/uta/websocket/public/Margin-Coins-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:37.937816"
+      "updated_at": "2026-12-04 19:05:33.099692"
     },
     {
       "id": "Margin-Index-Price",
@@ -5018,7 +5018,7 @@
       "source_url": "https://www.bitget.com/docs/classic/websocket/margin/cross/public/Margin-Index-Price",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:52.562377"
+      "updated_at": "2026-12-04 19:04:48.013806"
     },
     {
       "id": "Margin-Loan-Channel",
@@ -5030,7 +5030,7 @@
       "source_url": "https://www.bitget.com/docs/uta/websocket/public/Margin-Loan-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:38.503347"
+      "updated_at": "2026-12-04 19:05:34.064124"
     },
     {
       "id": "Tickers-Channel",
@@ -5042,7 +5042,7 @@
       "source_url": "https://www.bitget.com/docs/classic/websocket/contract/public/Tickers-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:50.244509"
+      "updated_at": "2026-12-04 19:04:45.766141"
     },
     {
       "id": "Tickers-Channel",
@@ -5054,7 +5054,7 @@
       "source_url": "https://www.bitget.com/docs/classic/websocket/spot/public/Tickers-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:59.357570"
+      "updated_at": "2026-12-04 19:04:54.667702"
     },
     {
       "id": "Modify-Order-Channel",
@@ -5066,7 +5066,7 @@
       "source_url": "https://www.bitget.com/docs/uta/websocket/private/Modify-Order-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:32.820399"
+      "updated_at": "2026-12-04 19:05:27.972078"
     },
     {
       "id": "Open-Interest-Limit-Channel",
@@ -5078,7 +5078,7 @@
       "source_url": "https://www.bitget.com/docs/uta/websocket/public/Open-Interest-Limit-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:39.623242"
+      "updated_at": "2026-12-04 19:05:35.201039"
     },
     {
       "id": "Order-Channel",
@@ -5090,7 +5090,7 @@
       "source_url": "https://www.bitget.com/docs/classic/websocket/contract/private/Order-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:46.746087"
+      "updated_at": "2026-12-04 19:04:41.765538"
     },
     {
       "id": "Order-Channel",
@@ -5102,7 +5102,7 @@
       "source_url": "https://www.bitget.com/docs/classic/websocket/spot/private/Order-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:55.954780"
+      "updated_at": "2026-12-04 19:04:51.342787"
     },
     {
       "id": "Order-Channel",
@@ -5114,7 +5114,7 @@
       "source_url": "https://www.bitget.com/docs/uta/websocket/private/Order-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:33.381120"
+      "updated_at": "2026-12-04 19:05:28.544231"
     },
     {
       "id": "Place-Order-Channel",
@@ -5126,7 +5126,7 @@
       "source_url": "https://www.bitget.com/docs/classic/websocket/contract/private/Place-Order-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:46.747338"
+      "updated_at": "2026-12-04 19:04:42.301806"
     },
     {
       "id": "Place-Order-Channel",
@@ -5138,7 +5138,7 @@
       "source_url": "https://www.bitget.com/docs/classic/websocket/spot/private/Place-Order-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:57.049769"
+      "updated_at": "2026-12-04 19:04:52.388027"
     },
     {
       "id": "Place-Order-Channel",
@@ -5150,7 +5150,7 @@
       "source_url": "https://www.bitget.com/docs/uta/websocket/private/Place-Order-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:34.004899"
+      "updated_at": "2026-12-04 19:05:29.457815"
     },
     {
       "id": "Positions-Channel",
@@ -5162,7 +5162,7 @@
       "source_url": "https://www.bitget.com/docs/classic/websocket/contract/private/Positions-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:47.847644"
+      "updated_at": "2026-12-04 19:04:43.445948"
     },
     {
       "id": "Position-Tier-Channel",
@@ -5174,7 +5174,7 @@
       "source_url": "https://www.bitget.com/docs/uta/websocket/public/Position-Tier-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:40.803170"
+      "updated_at": "2026-12-04 19:05:36.293142"
     },
     {
       "id": "Positions-Channel",
@@ -5186,7 +5186,7 @@
       "source_url": "https://www.bitget.com/docs/uta/websocket/private/Positions-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:34.536269"
+      "updated_at": "2026-12-04 19:05:29.706222"
     },
     {
       "id": "New-Trades-Channel",
@@ -5198,7 +5198,7 @@
       "source_url": "https://www.bitget.com/docs/classic/websocket/contract/public/New-Trades-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:49.094323"
+      "updated_at": "2026-12-04 19:04:44.567637"
     },
     {
       "id": "New-Trades-Channel",
@@ -5210,7 +5210,7 @@
       "source_url": "https://www.bitget.com/docs/uta/websocket/public/New-Trades-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:39.055714"
+      "updated_at": "2026-12-04 19:05:34.400860"
     },
     {
       "id": "RPI-OrderBook-Channel",
@@ -5222,7 +5222,7 @@
       "source_url": "https://www.bitget.com/docs/uta/websocket/public/RPI-OrderBook-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:41.314833"
+      "updated_at": "2026-12-04 19:05:36.632670"
     },
     {
       "id": "Reality-Fills-Channel",
@@ -5234,7 +5234,7 @@
       "source_url": "https://www.bitget.com/docs/uta/websocket/reality/public/Reality-Fills-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:42.446086"
+      "updated_at": "2026-12-04 19:05:37.856301"
     },
     {
       "id": "Reality-OrderBook-Channel",
@@ -5246,7 +5246,7 @@
       "source_url": "https://www.bitget.com/docs/uta/websocket/reality/public/Reality-OrderBook-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:43.068424"
+      "updated_at": "2026-12-04 19:05:38.518147"
     },
     {
       "id": "Reality-OrderBook-Segmented-Channel",
@@ -5258,7 +5258,7 @@
       "source_url": "https://www.bitget.com/docs/uta/websocket/reality/public/Reality-OrderBook-Segmented-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:43.585630"
+      "updated_at": "2026-12-04 19:05:38.979955"
     },
     {
       "id": "Strategy-Order-Channel",
@@ -5270,7 +5270,7 @@
       "source_url": "https://www.bitget.com/docs/uta/websocket/private/Strategy-Order-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:35.132050"
+      "updated_at": "2026-12-04 19:05:30.659655"
     },
     {
       "id": "Tickers-Channel",
@@ -5282,7 +5282,7 @@
       "source_url": "https://www.bitget.com/docs/uta/websocket/public/Tickers-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:41.936379"
+      "updated_at": "2026-12-04 19:05:37.440423"
     },
     {
       "id": "Trades-Channel",
@@ -5294,7 +5294,7 @@
       "source_url": "https://www.bitget.com/docs/classic/websocket/spot/public/Trades-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:00.459737"
+      "updated_at": "2026-12-04 19:04:55.768531"
     },
     {
       "id": "Plan-Order-Channel",
@@ -5306,7 +5306,7 @@
       "source_url": "https://www.bitget.com/docs/classic/websocket/contract/private/Plan-Order-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:47.622923"
+      "updated_at": "2026-12-04 19:04:43.042255"
     },
     {
       "id": "Plan-Order-Channel",
@@ -5318,7 +5318,7 @@
       "source_url": "https://www.bitget.com/docs/classic/websocket/spot/private/Plan-Order-Channel",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:57.069751"
+      "updated_at": "2026-12-04 19:04:52.467549"
     },
     {
       "id": "websocket",
@@ -5330,7 +5330,7 @@
       "source_url": "https://www.bitget.com/docs/classic/error-code/websocket",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:36.103249"
+      "updated_at": "2026-12-04 19:04:31.623546"
     },
     {
       "id": "websocket",
@@ -5342,7 +5342,7 @@
       "source_url": "https://www.bitget.com/docs/uta/error-code/websocket",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:12:19.260166"
+      "updated_at": "2026-12-04 19:05:13.950017"
     },
     {
       "id": "intro",
@@ -5354,7 +5354,7 @@
       "source_url": "https://www.bitget.com/docs/classic/websocket/intro",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-03 19:11:51.381862"
+      "updated_at": "2026-12-04 19:04:46.654380"
     }
   ]
 }

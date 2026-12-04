@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#error-code-rest-api-trading-bot
 anchor_id: error-code-rest-api-trading-bot
 api_type: REST
-updated_at: 2026-12-03 19:08:32.077727
+updated_at: 2026-12-04 19:02:29.181016
 ---
 
 # Trading bot

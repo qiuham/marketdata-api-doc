@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/getting_started/api_environments'
-updated_at: 2026-12-03
+updated_at: 2026-12-04
 ---
 
 # API Environments and Endpoints

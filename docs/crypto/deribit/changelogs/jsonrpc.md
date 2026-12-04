@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/changelogs/jsonrpc
 api_type: Changelog
-updated_at: 2026-12-03 19:10:00.071587
+updated_at: 2026-12-04 19:03:35.811929
 ---
 
 # JSON-RPC API Changelog
@@ -22,9 +22,17 @@ On instruments with a [speed bump](https://docs.deribit.com/starbase/speed-bumps
 * [private/edit](https://docs.deribit.com/api-reference/trading/private-edit.md) and [private/edit\_by\_label](https://docs.deribit.com/api-reference/trading/private-edit_by_label.md) are rejected with error `11030` (`other_reject`) when the order is speed-bumped (`order_state` = `speed_bumped`). This applies to any change of price, amount or both. The order is not changed and enters the book when the speed bump elapses
 * In [private/mass\_quote](https://docs.deribit.com/api-reference/trading/private-mass_quote.md), a change of price or amount to a speed-bumped quote is not applied. The quote keeps its price and amount and enters the book when the speed bump elapses. Other quotes in the request are processed as usual
 
-Once the speed bump has elapsed, the order or quote can be edited as before. Cancels are still accepted: a cancelled speed-bumped order can still trade when the speed bump elapses, and any remainder is then cancelled. There are no other API changes.
+Once the speed bump has elapsed, the order or quote can be edited as before. Cancels are still accepted: a cancelled speed-bumped order can still trade when the speed bump elapses, and any remainder is then cancelled.
 
 See [Speed Bumps](https://docs.deribit.com/starbase/upcoming/speed-bumps.md#amending-speed-bumped-orders-and-quotes).
+
+**history.deribit.com: private API methods discontinued on 10 December 2026**
+
+Starting **10 December 2026**, private API methods will no longer be available on the dedicated historical data node `history.deribit.com`. Public API methods on `history.deribit.com` remain available for now, limited to the last 2 years of data, and will be discontinued at a later date.
+
+**Active security keys capped at 10**
+
+The number of active security keys per account is now capped at 10. Existing security keys will not be removed. See [Two-Factor Authentication (Security Keys)](https://support.deribit.com/hc/en-us/articles/25944616655261) for more details.
 
 **Release 27.11.2026**
 

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/convert/quick-start
 api_type: Guide
-updated_at: 2026-12-03 18:40:58.956988
+updated_at: 2026-12-04 18:35:12.201254
 ---
 
 # Quick Start

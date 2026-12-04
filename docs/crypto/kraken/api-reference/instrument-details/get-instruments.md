@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/instrument-details/get-instruments'
-updated_at: 2026-12-03
+updated_at: 2026-12-04
 ---
 
 # Get instruments
@@ -118,8 +118,14 @@ components:
         By default, includes all futures instrument types.
 
 
+        `futures_inverse` and `futures_vanilla` are deprecated: no such market
+        is live, and they will
+
+        be removed when single-collateral wallets are retired.
+
+
         Multi-value example:
-        `?contractType=futures_inverse&contractType=futures_vanilla`
+        `?contractType=flexible_futures&contractType=options`
       name: contractType
       in: query
       required: false
@@ -331,7 +337,11 @@ components:
             - futures_inverse
             - futures_vanilla
             - options
-          description: The type of the instrument
+          description: >-
+            The type of the instrument. `futures_inverse` and `futures_vanilla`
+            only describe settled
+
+            legacy markets.
         underlying:
           type: string
           description: The underlying of the Futures.
@@ -406,11 +416,12 @@ components:
             - 'null'
           format: int64
           description: >-
-            For futures: The lower limit of the number of contracts to which
-            this margin level applies
+            Not returned: margin levels are in `numNonContractUnits`, since
+            contract-count margin
 
-
-            For indices: Not returned because N/A
+            schedules are retired. Removed when single-collateral wallets are
+            retired.
+          deprecated: true
         numNonContractUnits:
           type:
             - number
@@ -476,18 +487,21 @@ components:
 
           - `accountInactive`: The Futures account the request refers to is inactive
           - `accountNotFound`: The account the transfer request refers to could not be found
+          - `accountVerificationIncomplete`: The account has not completed derivatives verification
           - `apiLimitExceeded`: The API limit for the calling IP address has been exceeded
           - `authenticationError`: The request could not be authenticated
           - `cancelOnly`: The venue is in cancel-only mode and accepts only cancellations until it is lifted
           - `cannotTransferBonusCurrency`: Deprecated and no longer returned, since bonus currency has been removed
           - `cashAccountTypeAccessForbidden`: The account's platform does not give access to the requested wallet
           - `cashAccountTypeNotFound`: The requested wallet does not exist
+          - `derivativesTermsNotAccepted`: The derivatives terms have not been accepted
           - `insufficientFunds`: The amount requested for transfer is below the amount of funds available
           - `invalidAccount`: The Futures account the transfer request refers to is invalid
           - `invalidAmount`: The amount the transfer request refers to is invalid
           - `invalidArgument`: One or more arguments provided are invalid
           - `invalidCurrency`: The currency cannot be transferred between the requested wallets
           - `invalidUnit`: The unit the transfer request refers to is invalid
+          - `investorTypeNotEligible`: The investor category is not eligible for derivatives trading
           - `Json Parse Error`: The request failed to pass valid JSON as an argument
           - `marketUnavailable`: The market is currently unavailable
           - `nonceBelowThreshold`: The provided nonce is below the threshold
@@ -501,18 +515,21 @@ components:
       enum:
         - accountInactive
         - accountNotFound
+        - accountVerificationIncomplete
         - apiLimitExceeded
         - authenticationError
         - cancelOnly
         - cannotTransferBonusCurrency
         - cashAccountTypeAccessForbidden
         - cashAccountTypeNotFound
+        - derivativesTermsNotAccepted
         - insufficientFunds
         - invalidAccount
         - invalidAmount
         - invalidArgument
         - invalidCurrency
         - invalidUnit
+        - investorTypeNotEligible
         - Json Parse Error
         - marketUnavailable
         - nonceBelowThreshold
@@ -537,89 +554,6 @@ components:
     InstrumentsExample:
       value:
         instruments:
-          - symbol: PI_XBTUSD
-            pair: XBT:USD
-            base: XBT
-            quote: USD
-            type: futures_inverse
-            underlying: rr_xbtusd
-            tickSize: 0.5
-            contractSize: 1
-            tradeable: true
-            impactMidSize: 1
-            maxPositionSize: 1000000
-            openingDate: '2022-01-01T00:00:00.000Z'
-            marginLevels:
-              - contracts: 0
-                initialMargin: 0.02
-                maintenanceMargin: 0.01
-              - contracts: 500000
-                initialMargin: 0.04
-                maintenanceMargin: 0.02
-              - contracts: 1000000
-                initialMargin: 0.06
-                maintenanceMargin: 0.03
-              - contracts: 3000000
-                initialMargin: 0.1
-                maintenanceMargin: 0.05
-            fundingRateCoefficient: 8
-            maxRelativeFundingRate: 0.001
-            isin: GB00J62YGL67
-            contractValueTradePrecision: 0
-            postOnly: false
-            feeScheduleUid: eef90775-995b-4596-9257-0917f6134766
-            retailMarginLevels:
-              - contracts: 0
-                initialMargin: 0.5
-                maintenanceMargin: 0.25
-            category: ''
-            tags: []
-            tradfi: false
-            mtf: true
-            platformsPermitted: []
-            countriesBanned: []
-            isExpired: false
-          - symbol: FI_XBTUSD_220930
-            pair: XBT:USD
-            base: XBT
-            quote: USD
-            type: futures_inverse
-            underlying: rr_xbtusd
-            lastTradingTime: '2022-09-30T15:00:00.000Z'
-            tickSize: 0.5
-            contractSize: 1
-            tradeable: true
-            impactMidSize: 1
-            maxPositionSize: 1000000
-            openingDate: '2022-01-01T00:00:00.000Z'
-            marginLevels:
-              - contracts: 0
-                initialMargin: 0.02
-                maintenanceMargin: 0.01
-              - contracts: 500000
-                initialMargin: 0.04
-                maintenanceMargin: 0.02
-              - contracts: 1000000
-                initialMargin: 0.06
-                maintenanceMargin: 0.03
-              - contracts: 3000000
-                initialMargin: 0.1
-                maintenanceMargin: 0.05
-            isin: GB00JVMLP260
-            contractValueTradePrecision: 0
-            postOnly: false
-            feeScheduleUid: eef90775-995b-4596-9257-0917f6134766
-            retailMarginLevels:
-              - contracts: 0
-                initialMargin: 0.5
-                maintenanceMargin: 0.25
-            category: ''
-            tags: []
-            tradfi: false
-            mtf: false
-            platformsPermitted: []
-            countriesBanned: []
-            isExpired: false
           - symbol: PF_XBTUSD
             pair: XBT:USD
             base: XBT

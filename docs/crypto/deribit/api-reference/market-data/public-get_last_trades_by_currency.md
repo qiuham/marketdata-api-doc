@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-get_last_trades_by_currency
 api_type: JSON-RPC
-updated_at: 2026-12-03 19:10:34.553798
+updated_at: 2026-12-04 19:04:01.283505
 ---
 
 # public/get_last_trades_by_currency
@@ -483,4 +483,4 @@ components:
 - [Spot Trading: Deribit and Coinbase-Routed Instruments](https://docs.deribit.com/articles/spot-trading-venues.md)
 - [JSON-RPC API Changelog](https://docs.deribit.com/changelogs/jsonrpc.md)
 - [public/get_last_trades_by_currency_and_time](https://docs.deribit.com/api-reference/market-data/public-get_last_trades_by_currency_and_time.md)
-- [public/get_last_trades_by_instrument](https://docs.deribit.com/api-reference/market-data/public-get_last_trades_by_instrument.md)
+- [public/get_last_settlements_by_currency](https://docs.deribit.com/api-reference/market-data/public-get_last_settlements_by_currency.md)

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/WidgetSlot
 api_type: Guide
-updated_at: 2026-12-03 18:50:27.163060
+updated_at: 2026-12-04 18:44:36.573811
 ---
 
 # WidgetSlot

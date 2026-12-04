@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/update-preview
 api_type: Guide
-updated_at: 2026-12-03 19:12:27.165216
+updated_at: 2026-12-04 19:05:21.927604
 ---
 
 # Update Preview

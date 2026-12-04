@@ -10,31 +10,32 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/guides/general/historical-data'
-updated_at: 2026-12-03
+updated_at: 2026-12-04
 ---
 
 # Historical data
 
 > How to access OHLCV history, trade ticks, and order book snapshots for backtesting and research
 
-Kraken's public REST endpoints provide historical market data without authentication. This page covers what's available, the limits per call, and how to paginate efficiently for bulk collection.
+Kraken's public REST endpoints provide historical market data without authentication. This page covers what's available, how much data each endpoint returns, and how to collect data in bulk.
 
 ## Available data types
 
 | Data type | Endpoint | Depth | Authenticated |
 | :- | :- | :- | :- |
-| OHLCV candles | `GET /0/public/OHLC` | Up to 720 candles per call | No |
-| Trade ticks | `GET /0/public/Trades` | Up to 1000 trades per call | No |
-| Order book snapshot | `GET /0/public/Depth` | Up to 500 levels per side | No |
-| Grouped book | `GET /0/public/GroupedBook` | Configurable tick size | No |
-| L3 order book | `POST /0/private/Level3` | Full book | Yes |
+| OHLCV candles | `GET /0/public/OHLC` | Up to the most recent 720 completed candles of the interval, plus the current candle | No |
+
+\| Trade ticks | `GET /0/public/Trades` | Up to 1000 trades per call | No |
+\| Order book snapshot | `GET /0/public/Depth` | Up to 500 levels per side | No |
+\| Grouped book | `GET /0/public/GroupedBook` | Configurable tick size | No |
+\| L3 order book | `POST /0/private/Level3` | Full book | Yes |
 
 ## OHLCV candles
 
 The `OHLC` endpoint returns candlestick data for a given interval.
 
 ```bash theme={null}
-GET /0/public/OHLC?pair=XBTUSD&interval=1440&since=1700000000
+GET /0/public/OHLC?pair=XBTUSD&interval=1440
 ```
 
 **Parameters:**
@@ -43,7 +44,8 @@ GET /0/public/OHLC?pair=XBTUSD&interval=1440&since=1700000000
 | :- | :- | :- |
 | `pair` | Instrument name (e.g. `XBTUSD`) | Required |
 | `interval` | `1`, `5`, `15`, `30`, `60`, `240`, `1440`, `10080`, `21600` (minutes) | `1` |
-| `since` | Unix timestamp — return candles after this time | Oldest available |
+| `since` | Unix timestamp. Selects the candles that start at or after this time, inside the most recent candles of the interval (up to 720 completed candles and the current one). The current candle is always in the answer, whatever the value. It cannot select older candles. | The most recent candles |
+| `asset_class` | Required for non-crypto pairs: `tokenized_asset` for tokenized pairs (xStocks, for example `AAPLx/USD`), `synthetic_pair` for synthetic pairs (for example `KSM/USDT`). Without it, a request for these pairs fails. | Not set |
 
 **Response structure:**
 
@@ -59,44 +61,50 @@ GET /0/public/OHLC?pair=XBTUSD&interval=1440&since=1700000000
 }
 ```
 
-Each candle: `[time, open, high, low, close, vwap, volume, count]`
+Each candle: `[time, open, high, low, close, vwap, volume, count]`. `time` is the start time of the candle. An interval with no trades is still returned as a candle, with `count` 0: its open, high, low and close equal the previous close, and its `vwap` and `volume` are 0.
 
-**Pagination:** use the `last` value from the response as the `since` parameter in your next call to page forward.
+The last candle in the array is the current candle. It has not closed yet and can change until its interval ends. `last` is the start time of the last completed candle, the one before the current candle.
 
 **Depth limits:**
 
-* Maximum 720 candles per call
-* Daily candles (`interval=1440`): \~720 days (\~2 years) per call
-* Minute candles (`interval=1`): 720 minutes (\~12 hours) per call
+* The most recent 720 completed candles of the interval, plus the current candle. Older candles are not available from this endpoint, whatever the value of `since`.
+* Daily candles (`interval=1440`): about the last 720 days (about 2 years)
+* Minute candles (`interval=1`): about the last 720 minutes (12 hours)
+* A market with a shorter history returns fewer candles.
 
-**Practical tip for collecting a year of daily data:**
+**Polling:** to keep your candles up to date, use `last` unchanged as `since` in the next call. The call returns the candle that starts at `last` (while it is still among the most recent candles) and all newer candles, including the current one. When a returned candle has the same start time as a stored candle, replace the stored one. If the first returned candle starts after `last`, the candles in between are no longer available from this endpoint. `OHLC` has no pages of older candles. For older data, build candles from [trade ticks](#trade-ticks) or use the [downloadable OHLCVT files](https://support.kraken.com/articles/360047124832-downloadable-historical-ohlcvt-open-high-low-close-volume-trades-data).
 
 ```python theme={null}
 import requests, time
 
-def fetch_ohlcv(pair, interval, since=None):
+URL = "https://api.kraken.com/0/public/OHLC"
+
+def poll_ohlc(pair, interval, candles, since=None, asset_class=None):
     params = {"pair": pair, "interval": interval}
-    if since:
+    if asset_class:
+        params["asset_class"] = asset_class  # "tokenized_asset" or "synthetic_pair"
+    if since is not None:
         params["since"] = since
-    r = requests.get("https://api.kraken.com/0/public/OHLC", params=params)
-    data = r.json()
-    result = list(data["result"].values())[0]  # candles
-    last = data["result"]["last"]
-    return result, last
+    data = requests.get(URL, params=params).json()
+    if data["error"]:
+        raise RuntimeError(data["error"])
+    result = data["result"]
+    last = result.pop("last")
+    rows = next(iter(result.values()))
+    if since is not None and rows and rows[0][0] > since:
+        print(f"Candles from {since} to {rows[0][0]} are not available from OHLC")
+    for row in rows:
+        candles[row[0]] = row  # a candle with the same start time replaces the stored one
+    return last
 
-all_candles = []
+candles = {}  # start time -> candle
 since = None
-
 while True:
-    candles, last = fetch_ohlcv("XBTUSD", 1440, since)
-    if not candles:
-        break
-    all_candles.extend(candles)
-    if since == last:
-        break
-    since = last
-    time.sleep(1)  # respect rate limits
+    since = poll_ohlc("XBTUSD", 60, candles, since)
+    time.sleep(60)
 ```
+
+**Daily candles:** one call with `interval=1440` and no `since` returns the most recent daily candles: 720 completed days and the current day. The last candle is the current day and can change until the day ends.
 
 ## Trade ticks
 
@@ -111,7 +119,7 @@ GET /0/public/Trades?pair=XBTUSD&since=1700000000000000000&count=1000
 | Parameter | Description |
 | :- | :- |
 | `pair` | Instrument name |
-| `since` | Nanosecond timestamp — return trades after this time |
+| `since` | Unix time in seconds, or the value `last` of an answer (nanoseconds). Returns the trades whose time is at or after this time. |
 | `count` | Max trades per call (up to 1000) |
 
 **Response structure:**
@@ -130,9 +138,9 @@ GET /0/public/Trades?pair=XBTUSD&since=1700000000000000000&count=1000
 
 Each trade: `[price, volume, time, buy/sell, market/limit, miscellaneous, trade_id]`
 
-**Pagination:** use `last` as the `since` value in the next call. The `since` value is in nanoseconds.
+**Pagination:** use `last`, with no change, as the `since` value in the next call. The next page can repeat trades of this page: at least its last trade. Drop each trade whose trade id you already have. Do not add 1 to `last` to remove the repeated trade. If a page has no new trade id, the listing has no more trades at this time.
 
-**Rate limit note:** the Trades endpoint is public and subject to IP-based rate limits. For bulk historical collection, introduce a delay between requests (100–200ms) to avoid throttling.
+**Rate limit note:** the Trades endpoint is public and subject to IP-based rate limits. For bulk historical collection, wait 1–2 seconds between requests to avoid throttling (see [Rate limits for data collection](#rate-limits-for-data-collection)).
 
 ## Order book snapshots
 
@@ -175,7 +183,7 @@ A practical approach for collecting a clean historical dataset:
 
 **1. Collect OHLCV for your timeframe**
 
-Start with daily candles to get a broad picture, then drill into minute candles for the periods you need. Use the pagination pattern above.
+Start with daily candles from `OHLC` (about the last two years) to get a broad picture. `OHLC` returns only the most recent candles of each interval, for example about 12 hours of minute candles. For older periods or finer intervals, use the [downloadable OHLCVT files](https://support.kraken.com/articles/360047124832-downloadable-historical-ohlcvt-open-high-low-close-volume-trades-data) or build candles from trade ticks.
 
 **2. Augment with trade ticks for microstructure**
 
@@ -183,7 +191,7 @@ Trade ticks give you the actual execution prices and sizes. Useful for modelling
 
 **3. Validate against VWAP**
 
-Each OHLC candle includes VWAP. Cross-check your collected trade ticks against the VWAP to verify completeness and catch any pagination gaps.
+Each OHLC candle includes VWAP. Cross-check your collected trade ticks against the VWAP to verify completeness and catch any gaps in your collection. Skip candles with `count` 0: they have no trades and their `vwap` is 0.
 
 **4. Handle gaps**
 
@@ -191,7 +199,7 @@ Thin markets or API collection gaps can leave missing candles. Decide upfront ho
 
 > [!NOTE]
 >
-> Kraken does not provide a bulk historical data dump or websocket replay service. For very deep history (years of tick data) consider supplementing with third-party data providers.
+> For full history, Kraken publishes downloadable [OHLCVT files](https://support.kraken.com/articles/360047124832-downloadable-historical-ohlcvt-open-high-low-close-volume-trades-data) and [time and sales files](https://support.kraken.com/articles/360047543791-downloadable-historical-market-data-time-and-sales-) for each market. Kraken does not provide a WebSocket replay service.
 
 ## Rate limits for data collection
 

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-copy-trading-post-first-copy-settings
 anchor_id: order-book-trading-copy-trading-post-first-copy-settings
 api_type: API
-updated_at: 2026-12-03 19:08:24.817697
+updated_at: 2026-12-04 19:02:21.472011
 ---
 
 # POST / First copy settings

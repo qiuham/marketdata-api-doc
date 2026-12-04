@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/api-reference/data-api/overview'
-updated_at: 2026-12-03
+updated_at: 2026-12-04
 ---
 
 # Data API v2
@@ -196,6 +196,7 @@ given delay. The IP-based request limits for `/v2` routes are listed on the
 > | Endpoint | Returns |
 > | - | - |
 > | `GET /v2/positions` | Positions for a user or market, across the whole lifecycle (`OPEN`, `REDEEMABLE`, `REDEEMABLE_LOST`, `MERGEABLE`, `CLOSED`) |
+> | `GET /v2/positions/snapshot` | [A wallet's positions at the end of a closed UTC day](https://docs.polymarket.com/trading/wallet-activity.md#positions-at-the-end-of-a-day) |
 > | `GET /v2/positions/combos` | Combo positions |
 > | `GET /v2/value` | Portfolio value |
 > | `GET /v2/approvals` | Wallet approvals |

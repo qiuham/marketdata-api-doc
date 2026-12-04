@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#funding-account-rest-api-get-account-asset-valuation
 anchor_id: funding-account-rest-api-get-account-asset-valuation
 api_type: REST
-updated_at: 2026-12-03 19:08:29.483468
+updated_at: 2026-12-04 19:02:26.301478
 ---
 
 # Get account asset valuation

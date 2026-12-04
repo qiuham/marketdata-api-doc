@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data-rest-api-get-delta-hedge-currencies
 anchor_id: public-data-rest-api-get-delta-hedge-currencies
 api_type: REST
-updated_at: 2026-12-03 19:08:28.261395
+updated_at: 2026-12-04 19:02:25.051260
 ---
 
 # Get Delta hedge currencies

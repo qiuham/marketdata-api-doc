@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/network/createBufferURL
 api_type: Guide
-updated_at: 2026-12-03 18:53:38.845862
+updated_at: 2026-12-04 18:47:45.168283
 ---
 
 # bn.createBufferURL

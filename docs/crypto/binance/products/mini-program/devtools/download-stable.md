@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/devtools/download-stable
 api_type: Guide
-updated_at: 2026-12-03 18:46:56.003264
+updated_at: 2026-12-04 18:41:06.033455
 ---
 
 # Download Stable Version

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/portfolio-management/lock-portfolio
 api_type: JSON-RPC
-updated_at: 2026-12-03 19:10:20.371751
+updated_at: 2026-12-04 19:03:52.746719
 ---
 
 # Lock Portfolio

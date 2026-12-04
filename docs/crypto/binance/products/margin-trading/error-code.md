@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/margin-trading/error-code
 api_type: Guide
-updated_at: 2026-12-03 18:38:51.127692
+updated_at: 2026-12-04 18:32:58.646036
 ---
 
 # Error Codes

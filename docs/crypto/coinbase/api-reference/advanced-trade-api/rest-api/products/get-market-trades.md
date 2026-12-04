@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/products/get-market-trades
 api_type: Market Data
-updated_at: 2026-12-03 19:04:35.585009
+updated_at: 2026-12-04 18:59:12.246074
 ---
 
 # Get Market Trades

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/pay/general-info
 api_type: Guide
-updated_at: 2026-12-03 18:37:51.387730
+updated_at: 2026-12-04 18:31:56.658399
 ---
 
 # General Info

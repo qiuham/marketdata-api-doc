@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/earn/fixed-saving/place-order
 api_type: REST
-updated_at: 2026-12-03 18:59:36.409745
+updated_at: 2026-12-04 18:53:51.001776
 ---
 
 # Place Order

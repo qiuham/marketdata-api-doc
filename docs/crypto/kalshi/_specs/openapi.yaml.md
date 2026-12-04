@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/openapi.yaml'
-updated_at: 2026-12-03
+updated_at: 2026-12-04
 ---
 
 # openapi.yaml
@@ -2661,7 +2661,7 @@ paths:
       x-mint:
         content: |
           <Note>
-          **Rate limit:** 2 tokens per request. See `GET /trade-api/v2/account/endpoint_costs` for current non-default endpoint costs.
+          **Rate limit:** 1 token per request. See `GET /trade-api/v2/account/endpoint_costs` for current non-default endpoint costs.
           </Note>
       tags:
         - communications
@@ -11722,6 +11722,15 @@ components:
           description: Price bands and tick sizes in fixed-point dollars for new markets created in this collection. Use these ranges to determine valid prices rather than hardcoding the structure name.
           items:
             $ref: '#/components/schemas/PriceRange'
+        allowed_leg_misses:
+          type: integer
+          minimum: 0
+          description: >-
+            The number of selected legs that may lose while a combo from this collection still pays Yes. `0` is a
+            standard combo, in which every selected leg must win. With `1`, a combo of N legs pays Yes when at
+            least N-1 legs win. Set when the collection is created and never changes; every market and RFQ from
+            the collection carries the same value. Omitted only when the collection's rule cannot be read: do
+            not treat a collection without it as standard.
 
     GetMultivariateEventCollectionResponse:
       type: object

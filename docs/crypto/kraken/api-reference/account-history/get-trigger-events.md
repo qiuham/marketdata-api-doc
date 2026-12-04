@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/account-history/get-trigger-events'
-updated_at: 2026-12-03
+updated_at: 2026-12-04
 ---
 
 # Get trigger events
@@ -104,6 +104,7 @@ paths:
                   - len
                   - elements
       security:
+        - futures-session-bearer: []
         - general-api-key-read-only: []
           authent: []
 components:
@@ -372,7 +373,6 @@ components:
         - clientId
         - reduceOnly
         - lastUpdateTimestamp
-        - triggerOptions
     Decimal:
       type: string
       format: decimal

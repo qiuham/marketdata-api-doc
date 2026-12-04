@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/api-reference/futures-rest'
-updated_at: 2026-12-03
+updated_at: 2026-12-04
 ---
 
 # Derivatives REST

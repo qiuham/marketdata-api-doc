@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/account-history/get-execution-events'
-updated_at: 2026-12-03
+updated_at: 2026-12-04
 ---
 
 # Get execution events
@@ -99,6 +99,7 @@ paths:
                   - len
                   - elements
       security:
+        - futures-session-bearer: []
         - general-api-key-read-only: []
           authent: []
 components:

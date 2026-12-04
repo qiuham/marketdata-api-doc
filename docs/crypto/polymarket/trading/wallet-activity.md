@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/trading/wallet-activity'
-updated_at: 2026-12-03
+updated_at: 2026-12-04
 ---
 
 # Wallet Activity
@@ -250,6 +250,8 @@ Inspect a wallet's current outcome exposure and unrealized performance.
 > >       "title": "Will the US confirm that aliens exist before 2027?",
 > >       "slug": "will-the-us-confirm-that-aliens-exist-before-2027",
 > >       "event_slug": "will-the-us-confirm-that-aliens-exist-before-2027",
+> >       "event_title": "Will the US confirm that aliens exist before 2027?",
+> >       "group_item_title": "",
 > >       "outcome": "Yes",
 > >       "outcome_index": 0
 > >     }
@@ -270,6 +272,8 @@ Inspect a wallet's current outcome exposure and unrealized performance.
 > | `first_entry_at` | integer |
 >
 > `first_entry_at` is the first acquisition time in Unix epoch seconds, or `0` when unrecorded. Acquisitions include buys, splits, mints, migrations, and incoming transfers.
+>
+> `event_title` is the title of the event the market belongs to. `group_item_title` is the market's short label within a multi-market event, such as `Rene Haas` under `Next CEO of NVIDIA?`, and is empty for a single-market event. Either is an empty string when the title is unavailable.
 >
 > Follow `pagination.next_cursor` with the `cursor` parameter for the next
 > page.
@@ -559,6 +563,10 @@ highest-priced outcomes.
 > `sort_by=PRICE` orders by `current_price`. Use `sort_direction=DESC` for highest
 > prices first. For later pages, pass `pagination.next_cursor` as `cursor` and keep
 > the same sort parameters.
+>
+> To rank by entry price instead, use `sort_by=AVG_PRICE`, which orders by
+> `avg_price`. A wallet's `CLOSED` and `REDEEMABLE_LOST` positions do not support
+> this sort and return `400`.
 
 Redeemable holdings keep winners ahead of losing holdings, then apply the selected
 price order within each group. A wallet's closed positions use realized profit
@@ -567,6 +575,101 @@ and loss ordering when price ordering is requested.
 Without an explicit sort, mergeable holdings use token quantity, closed positions
 use realized profit and loss, and other holdings use current value. The default
 direction is descending.
+
+## Positions at the End of a Day
+
+Export every position a wallet held at the end of a closed UTC day, valued at
+that moment, for tax and accounting records. A day ends at 00:00:00 UTC on the
+next day, and every block with an earlier timestamp counts. Any day from
+December 31, 2025 through yesterday is available, yesterday from about an hour
+after midnight UTC, and an exported day never changes.
+
+> [tab] API
+>
+> Request the positions held at the end of December 31, 2025, using the `ADDRESS`
+> from the open positions example:
+>
+> ```bash theme={null}
+> curl --compressed "https://data-api.polymarket.com/v2/positions/snapshot?user=$ADDRESS&date=2025-12-31&limit=1000"
+> ```
+>
+> The endpoint serves gzip only, which is why the example asks curl for a
+> compressed response. Most HTTP clients send `Accept-Encoding: gzip` by default.
+> A request without it returns `406`.
+>
+> The response, with rows trimmed to one for brevity:
+>
+> > [accordion] Response
+> >
+> > ```json theme={null}
+> > {
+> >   "data": [
+> >     {
+> >       "condition_id": "0x747dc809fb79e1b05be09c42d6179459a58de2ef3e40f02484a4e1260f741f75",
+> >       "asset": "107505882767731489358349912513945399560393482969656700824895970500493757150417",
+> >       "module": 0,
+> >       "title": "Will the US confirm that aliens exist before 2027?",
+> >       "slug": "will-the-us-confirm-that-aliens-exist-before-2027",
+> >       "event_slug": "will-the-us-confirm-that-aliens-exist-before-2027",
+> >       "outcome": "Yes",
+> >       "size": 125.5,
+> >       "avg_price": 0.4212,
+> >       "cost_basis": 52.8606,
+> >       "price": 0.49,
+> >       "price_source": "mark",
+> >       "value": 61.495
+> >     }
+> >   ],
+> >   "summary": {
+> >     "date": "2025-12-31",
+> >     "cut": "2026-01-01T00:00:00Z",
+> >     "closed_block": 81053170,
+> >     "positions": 3,
+> >     "cost_basis": 124.6606,
+> >     "value": 171.295,
+> >     "value_by_source": {
+> >       "settlement": 100,
+> >       "mark": 61.495,
+> >       "basis": 9.8
+> >     }
+> >   },
+> >   "pagination": {
+> >     "limit": 1000,
+> >     "offset": 0,
+> >     "has_more": false,
+> >     "next_cursor": null
+> >   }
+> > }
+> > ```
+>
+> `price` is the price at the end of the day, and `price_source` says where it
+> came from:
+>
+> | `price_source` | `price` |
+> | - | - |
+> | `settlement` | The market resolved before the day ended: its payout. |
+> | `mark` | The last market price recorded at a midnight on or before the day, 0 to 1. |
+> | `basis` | No price was recorded: `avg_price` (fees included, so it can exceed 1), and `value` equals `cost_basis`. |
+>
+> `value` is `size` times `price`. `cost_basis` and `avg_price` include entry
+> fees, unlike `avg_price` on `/v2/positions`. Holdings of 0.1 share or less are
+> not returned. Combos are included, with `null` `title`, `slug`, and
+> `event_slug`. `condition_id` and `outcome` are `null` when the token is unknown.
+>
+> Follow `pagination.next_cursor` with `cursor` and the same `user` until
+> `has_more` is `false`. Rows come in a stable order, not sorted by `asset`, and
+> `summary`, the day's totals, appears on the first page only.
+>
+> Handle these errors:
+>
+> * `400`: `date` is outside the available range. The message names the range.
+> * `406`: the request did not accept gzip. Send `Accept-Encoding: gzip`.
+> * `429` or `503`: retry after `Retry-After`. A `429` means a new export (a
+>   request with `date` and no `cursor`) started within 30 seconds of the previous
+>   one, or the service is busy. Cursor requests do not count toward the 30
+>   seconds. A `503` means the service timed out or is briefly unavailable.
+>
+> See the [API reference](https://docs.polymarket.com/api-reference/wallet/snapshot-a-wallets-positions-at-the-end-of-a-day.md) for every field.
 
 ## Activity History
 

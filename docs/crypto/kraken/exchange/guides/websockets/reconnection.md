@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/guides/websockets/reconnection'
-updated_at: 2026-12-03
+updated_at: 2026-12-04
 ---
 
 # Reconnection and resilience
@@ -35,19 +35,25 @@ A WebSocket connection to Kraken goes through these phases:
 
 Kraken sends periodic `heartbeat` messages. If you stop receiving them, the connection is likely dead.
 
-Subscribe to the heartbeat channel after connecting:
-
-```json theme={null}
-{"method": "subscribe", "params": {"channel": "heartbeat"}}
-```
-
-A heartbeat arrives roughly every second:
+Heartbeats need no subscription, and the heartbeat channel does not accept one. After your first subscription to a channel succeeds, the server sends a heartbeat about once a second, including while other channel updates arrive. Heartbeats then continue for the rest of the connection, even if you unsubscribe from every channel. Before your first subscription succeeds, no heartbeat arrives.
 
 ```json theme={null}
 {"channel": "heartbeat"}
 ```
 
-**Recommended approach:** set a deadline timer (e.g. 5 seconds). If no message of any kind arrives within the deadline, close and reconnect. Don't rely solely on TCP close events — connections can go silent without a clean close.
+**Recommended approach:** set a deadline timer (e.g. 5 seconds). If no message of any kind arrives within the deadline, close and reconnect. Start the deadline timer when your first subscription succeeds: a connection with no subscription receives no heartbeat. Don't rely solely on TCP close events — connections can go silent without a clean close.
+
+### Heartbeats on other WebSocket APIs
+
+The heartbeat behaviour above is for the Spot WebSocket v2 (`wss://ws.kraken.com/v2`). The other WebSocket APIs differ:
+
+| API | Subscription | Interval | After you unsubscribe from every other channel |
+| :- | :- | :- | :- |
+| Spot WebSocket v2 | None, and none is accepted | About 1 second | Heartbeats continue |
+| [Unified WebSocket](https://docs.kraken.com/exchange/api-reference/unified-ws/heartbeat.md) (`wss://uws.kraken.com/v2/public`) | None, and none is accepted | About 1 second | Heartbeats stop |
+| [Derivatives WebSocket](https://docs.kraken.com/exchange/api-reference/futures-websocket/heartbeat.md) (`wss://futures.kraken.com/ws/v1`) | Required: `{"event": "subscribe", "feed": "heartbeat"}` | 10 seconds | Heartbeats continue until you unsubscribe from `heartbeat` |
+
+On the Derivatives WebSocket, use a deadline longer than 10 seconds, for example 15 seconds. The Derivatives WebSocket is deprecated and stops on 1 March 2027.
 
 ## Reconnection with backoff
 
@@ -169,27 +175,24 @@ rest_client.post("/0/private/CancelAllOrdersAfter", {"timeout": 0})
 
 ## System status
 
-Subscribe to the `status` channel to receive notifications about planned maintenance and trading mode changes:
-
-```json theme={null}
-{"method": "subscribe", "params": {"channel": "status"}}
-```
-
-Status updates include:
+The `status` channel needs no subscription, and it does not accept one. The server sends a status message when the connection succeeds, and again when the status of the trading engine changes. Status messages report planned maintenance and trading mode changes:
 
 ```json theme={null}
 {
   "channel": "status",
+  "type": "update",
   "data": [{
+    "version": "2.0.10",
+    "system": "online",
     "api_version": "v2",
     "connection_id": 12345678,
-    "system": "online",
-    "version": "2.0.9"
+    "upcoming_maintenance": [],
+    "emergency": []
   }]
 }
 ```
 
-`system` values: `online`, `maintenance`, `cancel_only`, `post_only`, `limit_only`. When `maintenance` is received, stop sending orders and prepare to reconnect.
+`system` values: `online`, `maintenance`, `cancel_only`, `post_only` (see the [status channel](https://docs.kraken.com/exchange/api-reference/spot-websocket-v2/status.md) reference). When `maintenance` is received, stop sending orders and prepare to reconnect.
 
 ## Sequence numbers (WebSocket v1)
 

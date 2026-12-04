@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/spot-margin-uta/position-tiers
 api_type: REST
-updated_at: 2026-12-03 19:00:52.128142
+updated_at: 2026-12-04 18:55:14.148503
 ---
 
 # Get Position Tiers

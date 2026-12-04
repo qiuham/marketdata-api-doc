@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/rebate/quick-start
 api_type: Guide
-updated_at: 2026-12-03 18:37:42.570070
+updated_at: 2026-12-04 18:31:25.164789
 ---
 
 # Quick Start

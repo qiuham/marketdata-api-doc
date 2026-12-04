@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/user/userisolatedliquidation
 api_type: WebSocket
-updated_at: 2026-12-03 19:10:13.270205
+updated_at: 2026-12-04 19:03:47.714147
 ---
 
 # user.isolated.liquidation

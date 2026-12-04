@@ -2,15 +2,24 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/perpetuals/get-portfolio-balances
 api_type: Account
-updated_at: 2026-12-03 19:04:35.266105
+updated_at: 2026-12-04 18:59:11.920361
 ---
 
 # Get Portfolios Balances
 
 **Endpoint:** `GET https://api.coinbase.com/api/v3/brokerage/intx/balances/{portfolio_uuid}`
 
-
-Get a list of asset balances on Intx for a given Portfolio
+": "Bearer <token>",
+        "Content-Type": "application/json"
+    }
+    
+    response = requests.post(url, json=payload, headers=headers)
+    
+    print(response.text)INTX (deprecated)
+    
+    # Get Portfolios Balances
+    
+    Get a list of asset balances on Intx for a given Portfolio
     
     
     curl --request GET \

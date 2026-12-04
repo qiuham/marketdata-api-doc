@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/withdraw/vasp-list
 api_type: REST
-updated_at: 2026-12-03 18:58:47.194564
+updated_at: 2026-12-04 18:53:00.688080
 ---
 
 # Get available VASPs

@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/order-management/get-open-orders'
-updated_at: 2026-12-03
+updated_at: 2026-12-04
 ---
 
 # Get open orders
@@ -252,18 +252,21 @@ components:
 
           - `accountInactive`: The Futures account the request refers to is inactive
           - `accountNotFound`: The account the transfer request refers to could not be found
+          - `accountVerificationIncomplete`: The account has not completed derivatives verification
           - `apiLimitExceeded`: The API limit for the calling IP address has been exceeded
           - `authenticationError`: The request could not be authenticated
           - `cancelOnly`: The venue is in cancel-only mode and accepts only cancellations until it is lifted
           - `cannotTransferBonusCurrency`: Deprecated and no longer returned, since bonus currency has been removed
           - `cashAccountTypeAccessForbidden`: The account's platform does not give access to the requested wallet
           - `cashAccountTypeNotFound`: The requested wallet does not exist
+          - `derivativesTermsNotAccepted`: The derivatives terms have not been accepted
           - `insufficientFunds`: The amount requested for transfer is below the amount of funds available
           - `invalidAccount`: The Futures account the transfer request refers to is invalid
           - `invalidAmount`: The amount the transfer request refers to is invalid
           - `invalidArgument`: One or more arguments provided are invalid
           - `invalidCurrency`: The currency cannot be transferred between the requested wallets
           - `invalidUnit`: The unit the transfer request refers to is invalid
+          - `investorTypeNotEligible`: The investor category is not eligible for derivatives trading
           - `Json Parse Error`: The request failed to pass valid JSON as an argument
           - `marketUnavailable`: The market is currently unavailable
           - `nonceBelowThreshold`: The provided nonce is below the threshold
@@ -277,18 +280,21 @@ components:
       enum:
         - accountInactive
         - accountNotFound
+        - accountVerificationIncomplete
         - apiLimitExceeded
         - authenticationError
         - cancelOnly
         - cannotTransferBonusCurrency
         - cashAccountTypeAccessForbidden
         - cashAccountTypeNotFound
+        - derivativesTermsNotAccepted
         - insufficientFunds
         - invalidAccount
         - invalidAmount
         - invalidArgument
         - invalidCurrency
         - invalidUnit
+        - investorTypeNotEligible
         - Json Parse Error
         - marketUnavailable
         - nonceBelowThreshold
@@ -315,7 +321,7 @@ components:
         result: success
         openOrders:
           - order_id: 59302619-41d2-4f0b-941f-7e7914760ad3
-            symbol: PI_XBTUSD
+            symbol: PF_XBTUSD
             side: sell
             orderType: lmt
             limitPrice: 10640
@@ -326,7 +332,7 @@ components:
             reduceOnly: true
             lastUpdateTime: '2019-09-05T17:01:17.410Z'
           - order_id: 022774bc-2c4a-4f26-9317-436c8d85746d
-            symbol: PI_XBTUSD
+            symbol: PF_XBTUSD
             side: buy
             orderType: lmt
             limitPrice: 7200
@@ -337,7 +343,7 @@ components:
             reduceOnly: false
             lastUpdateTime: '2019-09-05T16:47:47.519Z'
           - order_id: d08021f7-58cb-4f2c-9c86-da4c60de46bb
-            symbol: PI_XBTUSD
+            symbol: PF_XBTUSD
             side: sell
             orderType: lmt
             limitPrice: 10640
@@ -348,7 +354,7 @@ components:
             reduceOnly: true
             lastUpdateTime: '2019-09-05T16:38:43.651Z'
           - order_id: 179f9af8-e45e-469d-b3e9-2fd4675cb7d0
-            symbol: PI_XBTUSD
+            symbol: PF_XBTUSD
             side: buy
             orderType: lmt
             limitPrice: 9400
@@ -359,7 +365,7 @@ components:
             reduceOnly: false
             lastUpdateTime: '2019-09-05T16:33:50.734Z'
           - order_id: 9c2cbcc8-14f6-42fe-a020-6e395babafd1
-            symbol: PI_XBTUSD
+            symbol: PF_XBTUSD
             side: buy
             orderType: lmt
             limitPrice: 9400
@@ -370,7 +376,7 @@ components:
             reduceOnly: false
             lastUpdateTime: '2019-09-05T16:41:40.996Z'
           - order_id: 3deea5c8-0274-4d33-988c-9e5a3895ccf8
-            symbol: PI_XBTUSD
+            symbol: PF_XBTUSD
             side: buy
             orderType: lmt
             limitPrice: 8500
@@ -381,7 +387,7 @@ components:
             reduceOnly: false
             lastUpdateTime: '2019-09-03T12:52:17.945Z'
           - order_id: fcbb1459-6ed2-4b3c-a58c-67c4df7412cf
-            symbol: PI_XBTUSD
+            symbol: PF_XBTUSD
             side: buy
             orderType: lmt
             limitPrice: 7200

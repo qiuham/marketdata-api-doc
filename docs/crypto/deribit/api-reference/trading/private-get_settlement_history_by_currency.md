@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/trading/private-get_settlement_history_by_currency
 api_type: JSON-RPC
-updated_at: 2026-12-03 19:10:41.040002
+updated_at: 2026-12-04 19:04:05.545112
 ---
 
 # private/get_settlement_history_by_currency
@@ -337,8 +337,8 @@ components:
 
 ## Related topics
 
+- [public/get_last_settlements_by_currency](https://docs.deribit.com/api-reference/market-data/public-get_last_settlements_by_currency.md)
+- [public/get_last_settlements_by_instrument](https://docs.deribit.com/api-reference/market-data/public-get_last_settlements_by_instrument.md)
+- [Market Data Collection](https://docs.deribit.com/articles/market-data-collection-best-practices.md)
 - [JSON-RPC API Changelog](https://docs.deribit.com/changelogs/jsonrpc.md)
 - [Coinbase International Exchange API Migration](https://docs.deribit.com/articles/intx-api-migration.md)
-- [private/get_settlement_history_by_instrument](https://docs.deribit.com/api-reference/trading/private-get_settlement_history_by_instrument.md)
-- [private/get_order_history_by_currency](https://docs.deribit.com/api-reference/trading/private-get_order_history_by_currency.md)
-- [private/get_trigger_order_history](https://docs.deribit.com/api-reference/trading/private-get_trigger_order_history.md)

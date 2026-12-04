@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-trade-post-order-precheck
 anchor_id: order-book-trading-trade-post-order-precheck
 api_type: API
-updated_at: 2026-12-03 19:08:22.544368
+updated_at: 2026-12-04 19:02:19.049195
 ---
 
 # POST / Order precheck

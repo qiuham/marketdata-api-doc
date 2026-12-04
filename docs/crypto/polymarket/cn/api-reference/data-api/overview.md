@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/api-reference/data-api/overview'
-updated_at: 2026-12-03
+updated_at: 2026-12-04
 ---
 
 # Data API v2
@@ -165,6 +165,7 @@ curl "https://data-api.polymarket.com/v2/positions?user=0x983eedfbd75803602e4a6e
 > | 接口 | 返回内容 |
 > | - | - |
 > | `GET /v2/positions` | 用户或市场的仓位，覆盖完整生命周期（`OPEN`、`REDEEMABLE`、`REDEEMABLE_LOST`、`MERGEABLE`、`CLOSED`） |
+> | `GET /v2/positions/snapshot` | [钱包在某个已结束 UTC 日结束时的持仓](https://docs.polymarket.com/cn/trading/wallet-activity.md#日终持仓快照) |
 > | `GET /v2/positions/combos` | 组合仓位 |
 > | `GET /v2/value` | 投资组合价值 |
 > | `GET /v2/approvals` | 钱包授权状态 |

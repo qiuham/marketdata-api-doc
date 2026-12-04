@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-algo-trading-ws-advance-algo-orders-channel
 anchor_id: order-book-trading-algo-trading-ws-advance-algo-orders-channel
 api_type: WebSocket
-updated_at: 2026-12-03 19:08:23.122802
+updated_at: 2026-12-04 19:02:19.648821
 ---
 
 # WS / Advance algo orders channel

@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/classic-common-vsubaccount
 api_type: REST
-updated_at: 2026-12-03 19:12:55.041193
+updated_at: 2026-12-04 19:05:50.063250
 ---
 
 # Classic Virtual Subaccount API

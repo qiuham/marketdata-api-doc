@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/new-crypto-loan/fixed/supply-order
 api_type: REST
-updated_at: 2026-12-03 19:00:11.948053
+updated_at: 2026-12-04 18:54:29.281885
 ---
 
 # Get Supply Order Info

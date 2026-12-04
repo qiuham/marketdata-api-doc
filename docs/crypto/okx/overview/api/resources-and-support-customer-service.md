@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#overview-api-resources-and-support-customer-service
 anchor_id: overview-api-resources-and-support-customer-service
 api_type: API
-updated_at: 2026-12-03 19:08:17.971178
+updated_at: 2026-12-04 19:02:14.389832
 ---
 
 # Customer service

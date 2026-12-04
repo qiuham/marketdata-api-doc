@@ -2,12 +2,14 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-get_last_settlements_by_currency
 api_type: JSON-RPC
-updated_at: 2026-12-03 19:10:35.104929
+updated_at: 2026-12-04 19:04:01.187455
 ---
 
 # public/get_last_settlements_by_currency
 
 > Retrieves historical settlement, delivery, and bankruptcy events from all instruments within a given currency.
+
+**Temporarily disabled:** As a precautionary measure, this method is switched off for all connections, authenticated and unauthenticated. Requests over REST and WebSocket are rejected with the `method_switched_off_by_admin` error (code `13025`). To retrieve settlement, delivery and bankruptcy events that have affected your account, use [`private/get_settlement_history_by_instrument`](https://docs.deribit.com/api-reference/trading/private-get_settlement_history_by_instrument) or [`private/get_settlement_history_by_currency`](https://docs.deribit.com/api-reference/trading/private-get_settlement_history_by_currency) instead (scope `trade:read`).
 
 **Settlement vs. delivery:** Settlement is a daily event (at 08:00 UTC) for futures and perpetual positions that converts unrealized profit and loss into realized profit and loss. Option positions do not settle. Delivery is a one-time event that occurs when a futures or options contract expires — any remaining open position is closed at the delivery price. Delivery does not apply to perpetual or spot instruments. Both events take place at 08:00 UTC, which is why they are sometimes conflated.
 
@@ -72,6 +74,18 @@ paths:
       description: >+
         Retrieves historical settlement, delivery, and bankruptcy events from
         all instruments within a given currency.
+
+
+        **Temporarily disabled:** As a precautionary measure, this method is
+        switched off for all connections, authenticated and unauthenticated.
+        Requests over REST and WebSocket are rejected with the
+        `method_switched_off_by_admin` error (code `13025`). To retrieve
+        settlement, delivery and bankruptcy events that have affected your
+        account, use
+        [`private/get_settlement_history_by_instrument`](https://docs.deribit.com/api-reference/trading/private-get_settlement_history_by_instrument)
+        or
+        [`private/get_settlement_history_by_currency`](https://docs.deribit.com/api-reference/trading/private-get_settlement_history_by_currency)
+        instead (scope `trade:read`).
 
 
         **Settlement vs. delivery:** Settlement is a daily event (at 08:00 UTC)

@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/order-management/send-order'
-updated_at: 2026-12-03
+updated_at: 2026-12-04
 ---
 
 # Send order
@@ -554,18 +554,21 @@ components:
 
           - `accountInactive`: The Futures account the request refers to is inactive
           - `accountNotFound`: The account the transfer request refers to could not be found
+          - `accountVerificationIncomplete`: The account has not completed derivatives verification
           - `apiLimitExceeded`: The API limit for the calling IP address has been exceeded
           - `authenticationError`: The request could not be authenticated
           - `cancelOnly`: The venue is in cancel-only mode and accepts only cancellations until it is lifted
           - `cannotTransferBonusCurrency`: Deprecated and no longer returned, since bonus currency has been removed
           - `cashAccountTypeAccessForbidden`: The account's platform does not give access to the requested wallet
           - `cashAccountTypeNotFound`: The requested wallet does not exist
+          - `derivativesTermsNotAccepted`: The derivatives terms have not been accepted
           - `insufficientFunds`: The amount requested for transfer is below the amount of funds available
           - `invalidAccount`: The Futures account the transfer request refers to is invalid
           - `invalidAmount`: The amount the transfer request refers to is invalid
           - `invalidArgument`: One or more arguments provided are invalid
           - `invalidCurrency`: The currency cannot be transferred between the requested wallets
           - `invalidUnit`: The unit the transfer request refers to is invalid
+          - `investorTypeNotEligible`: The investor category is not eligible for derivatives trading
           - `Json Parse Error`: The request failed to pass valid JSON as an argument
           - `marketUnavailable`: The market is currently unavailable
           - `nonceBelowThreshold`: The provided nonce is below the threshold
@@ -579,18 +582,21 @@ components:
       enum:
         - accountInactive
         - accountNotFound
+        - accountVerificationIncomplete
         - apiLimitExceeded
         - authenticationError
         - cancelOnly
         - cannotTransferBonusCurrency
         - cashAccountTypeAccessForbidden
         - cashAccountTypeNotFound
+        - derivativesTermsNotAccepted
         - insufficientFunds
         - invalidAccount
         - invalidAmount
         - invalidArgument
         - invalidCurrency
         - invalidUnit
+        - investorTypeNotEligible
         - Json Parse Error
         - marketUnavailable
         - nonceBelowThreshold
@@ -637,6 +643,7 @@ components:
           type: string
           enum:
             - PLACE
+          x-exhaustive: true
         order:
           $ref: '#/components/schemas/OrderJson'
           description: The placed order.
@@ -661,6 +668,7 @@ components:
           type: string
           enum:
             - CANCEL
+          x-exhaustive: true
         uid:
           type: string
           description: The UID associated with the order.
@@ -673,6 +681,7 @@ components:
         - type
         - uid
         - order
+      additionalProperties: false
     EditEvent:
       type: object
       properties:
@@ -681,6 +690,7 @@ components:
           type: string
           enum:
             - EDIT
+          x-exhaustive: true
         old:
           $ref: '#/components/schemas/OrderJson'
           description: The order before the edit was applied.
@@ -709,6 +719,7 @@ components:
           type: string
           enum:
             - REJECT
+          x-exhaustive: true
         uid:
           type: string
           description: The UID associated with the order.
@@ -737,6 +748,7 @@ components:
         - uid
         - order
         - reason
+      additionalProperties: false
     ExecuteEvent:
       type: object
       properties:
@@ -745,6 +757,7 @@ components:
           type: string
           enum:
             - EXECUTION
+          x-exhaustive: true
         executionId:
           type: string
           format: uuid
@@ -792,6 +805,7 @@ components:
           type: string
           enum:
             - PLACE
+          x-exhaustive: true
         orderTrigger:
           $ref: '#/components/schemas/OrderTriggerJson'
       required:
@@ -805,6 +819,7 @@ components:
           type: string
           enum:
             - CANCEL
+          x-exhaustive: true
         uid:
           type: string
         orderTrigger:
@@ -823,6 +838,7 @@ components:
           type: string
           enum:
             - REJECT
+          x-exhaustive: true
         uid:
           type: string
         orderTrigger:
@@ -1065,7 +1081,7 @@ components:
                 orderId: 179f9af8-e45e-469d-b3e9-2fd4675cb7d0
                 cliOrdId: null
                 type: lmt
-                symbol: PI_XBTUSD
+                symbol: PF_XBTUSD
                 side: buy
                 quantity: 10000
                 filled: 0
@@ -1090,7 +1106,7 @@ components:
                 orderId: 614a5298-0071-450f-83c6-0617ce8c6bc4
                 cliOrdId: null
                 type: lmt
-                symbol: PI_XBTUSD
+                symbol: PF_XBTUSD
                 side: buy
                 quantity: 10000
                 filled: 0
@@ -1116,7 +1132,7 @@ components:
                 orderId: 61ca5732-3478-42fe-8362-abbfd9465294
                 cliOrdId: null
                 type: lmt
-                symbol: PI_XBTUSD
+                symbol: PF_XBTUSD
                 side: buy
                 quantity: 10
                 filled: 0
@@ -1132,7 +1148,8 @@ components:
       description: |-
         Account is not permitted to perform the requested trading operation.
 
-        - Error `code`: 95
+        - Error `code`: 95 (contract access forbidden), 31 (account unverified),
+          396 (investor type not eligible), or 397 (derivatives terms not accepted).
       content:
         application/json:
           schema:

@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/market-data/get-recent-trades'
-updated_at: 2026-12-03
+updated_at: 2026-12-04
 ---
 
 # Get Recent Trades
@@ -157,7 +157,7 @@ paths:
         - $ref: '#/components/parameters/assetVersion'
         - name: since
           in: query
-          description: Return trade data since given timestamp
+          description: Return the trades whose time is at or after the given timestamp.
           schema:
             type: string
           example: '1616663618'

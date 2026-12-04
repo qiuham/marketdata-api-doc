@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/api-reference/sports/get-valid-sports-market-types'
-updated_at: 2026-12-03
+updated_at: 2026-12-04
 ---
 
 # Get valid sports market types

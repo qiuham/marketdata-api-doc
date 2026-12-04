@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/derivatives-trading-portfolio-margin/error-code
 api_type: Guide
-updated_at: 2026-12-03 18:40:13.923549
+updated_at: 2026-12-04 18:34:18.723978
 ---
 
 # Error Codes

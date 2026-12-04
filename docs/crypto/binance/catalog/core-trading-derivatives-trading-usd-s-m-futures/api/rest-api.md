@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api
 api_type: REST
-updated_at: 2026-12-03 18:57:24.408168
+updated_at: 2026-12-04 18:51:34.928276
 ---
 
 # Futures (USDⓈ-M) REST API
@@ -3706,8 +3706,10 @@ unless a keepalive is sent. If the account has an active `listenKey`,
 that `listenKey` will be returned and its validity will be extended for
 60 minutes.
 
+See [User Data Streams](/products/derivatives-trading-usds-futures/user-data-streams) for connection details and event payloads.
+
 创建一个新的user data
-stream，返回值为一个listenKey，即websocket订阅的stream名称。如果该帐户具有有效的`listenKey`，则将返回该`listenKey`并将其有效期延长60分钟。
+stream，返回值为一个listenKey，即websocket订阅的stream名称。如果该帐户具有有效的`listenKey`，则将返回该`listenKey`并将其有效期延长60分钟。连接方式及推送事件详见[账户信息流](/products/derivatives-trading-usds-futures/user-data-streams)。
 
 Operation ID: `startUserDataStream`
 
@@ -3731,7 +3733,9 @@ Keepalive a user data stream to prevent a time out. User data streams
 will close after 60 minutes. It's recommended to send a ping about every
 60 minutes.
 
-有效期延长至本次调用后60分钟
+See [User Data Streams](/products/derivatives-trading-usds-futures/user-data-streams) for connection details and event payloads.
+
+有效期延长至本次调用后60分钟。连接方式及推送事件详见[账户信息流](/products/derivatives-trading-usds-futures/user-data-streams)。
 
 Operation ID: `keepaliveUserDataStream`
 
@@ -3753,7 +3757,9 @@ Operation ID: `keepaliveUserDataStream`
 
 Close out a user data stream.
 
-关闭某账户数据流
+See [User Data Streams](/products/derivatives-trading-usds-futures/user-data-streams) for connection details and event payloads.
+
+关闭某账户数据流。连接方式及推送事件详见[账户信息流](/products/derivatives-trading-usds-futures/user-data-streams)。
 
 Operation ID: `closeUserDataStream`
 

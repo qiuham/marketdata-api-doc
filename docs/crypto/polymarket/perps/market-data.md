@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/perps/market-data'
-updated_at: 2026-12-03
+updated_at: 2026-12-04
 ---
 
 # Market Data
@@ -822,6 +822,116 @@ of whether trades occurred during that interval.
 > ```
 >
 > Each point is `[bucket_open_time_ms, last_mark_price_in_bucket]`.
+
+## Fetch Order Book History
+
+Order book history replays the public book as it stood every 30 seconds. Each
+snapshot is the resting book summed by price level across all accounts: price
+and total size only, with no account or order detail. Levels are limited to
+those within 100 bps of the best price on their own side. History starts
+2026-05-05, or at an instrument's listing if that is later.
+
+> [tab] API
+>
+> Fetch snapshots for an instrument. `start_timestamp` is required;
+> `end_timestamp`, `depth` (levels per side, 1 to 100, default 20) and `sort`
+> (`asc` or `desc`) are optional. The API returns at most 360 snapshots (3 hours)
+> per request.
+>
+> ```bash theme={null}
+> curl -G "https://api.perpetuals.polymarket.com/v1/info/book-history" \
+>   --data-urlencode "instrument_id=1" \
+>   --data-urlencode "start_timestamp=1796338560000" \
+>   --data-urlencode "depth=2"
+> ```
+>
+> The response returns snapshots in `data`, a `more` flag, and a `cursor` when
+> more snapshots are available. Pass `cursor` on the next request and keep
+> `instrument_id`, the window, `depth` and `sort` the same across pages.
+>
+> ```json theme={null}
+> {
+>   "data": [
+>     {
+>       "timestamp": 1796338560000,
+>       "bids": [
+>         ["7400", "0.74345"],
+>         ["7399.5", "4.1231"]
+>       ],
+>       "asks": [
+>         ["7400.9", "0.74337"],
+>         ["7401.5", "4.122"]
+>       ]
+>     }
+>   ],
+>   "more": true,
+>   "cursor": "eyJ0cyI6MTc5NjM0OTM2MDAwMDAwMDAwMCwiaWlkIjoxfQ"
+> }
+> ```
+>
+> Each level is `[price, size]`. `timestamp` is the start of the 30-second window
+> the snapshot belongs to, so snapshots fall on an exact :00 / :30 grid. Only
+> closed windows are served, so the newest snapshot is at most about 60 seconds
+> old. Windows with no snapshot, such as during maintenance, are omitted. After a
+> stock split, earlier snapshots are returned in current share units.
+
+## Fetch Order Book Depth History
+
+Book depth history is a time series of liquidity built from the same 30-second
+snapshots: mid price, spread, and resting notional within 5, 10, 20, 50 and 100
+bps of mid on each side.
+
+> [tab] API
+>
+> Fetch depth for an instrument and interval (`30s`, `1m`, `5m`, `15m`, `1h`,
+> `4h` or `1d`). `start_timestamp` is required and `end_timestamp` is optional. A
+> request can cover at most 31 days, and the API returns at most 1000 entries per
+> request.
+>
+> ```bash theme={null}
+> curl -G "https://api.perpetuals.polymarket.com/v1/info/book-depth" \
+>   --data-urlencode "instrument_id=1" \
+>   --data-urlencode "interval=1h" \
+>   --data-urlencode "start_timestamp=1796252400000"
+> ```
+>
+> The response returns entries in `data` and a `more` flag. This route has no
+> cursor: when `more` is `true`, request the next page with `start_timestamp` set
+> just after the last entry's `timestamp`.
+>
+> ```json theme={null}
+> {
+>   "data": [
+>     {
+>       "timestamp": 1796256000000,
+>       "samples": 120,
+>       "mid": "7372.39",
+>       "spread_bps": "0.16",
+>       "bid_depth": {
+>         "5": "584068.47",
+>         "10": "787806.8",
+>         "20": "2130168.83",
+>         "50": "2901543.17",
+>         "100": "3015683.63"
+>       },
+>       "ask_depth": {
+>         "5": "577611.55",
+>         "10": "770102.7",
+>         "20": "2330623.05",
+>         "50": "3251253.16",
+>         "100": "3361141.86"
+>       }
+>     }
+>   ],
+>   "more": false
+> }
+> ```
+>
+> `timestamp` is the bucket open time. At `30s` each entry is one snapshot; at
+> coarser intervals each value is the mean over the snapshots in the bucket, and
+> `samples` is how many there were. Depth bands are quote notional. Snapshots
+> with an empty side have no mid and count toward `samples` only; a bucket with
+> no two-sided snapshot returns `mid`, `spread_bps` and the bands as `null`.
 
 ## List Trades
 

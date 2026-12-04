@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/market-data/get-tickers'
-updated_at: 2026-12-03
+updated_at: 2026-12-04
 ---
 
 # Get tickers
@@ -123,8 +123,14 @@ components:
         By default, includes all futures instrument types.
 
 
+        `futures_inverse` and `futures_vanilla` are deprecated: no such market
+        is live, and they will
+
+        be removed when single-collateral wallets are retired.
+
+
         Multi-value example:
-        `?contractType=futures_inverse&contractType=futures_vanilla`
+        `?contractType=flexible_futures&contractType=options`
       name: contractType
       in: query
       required: false
@@ -343,10 +349,6 @@ components:
             decimal places using
 
             half-even rounding.
-
-
-            Note: This is currently available exclusively in the Kraken pre-prod
-            environments.
         isUnderlyingMarketClosed:
           type: boolean
           description: |
@@ -398,18 +400,21 @@ components:
 
           - `accountInactive`: The Futures account the request refers to is inactive
           - `accountNotFound`: The account the transfer request refers to could not be found
+          - `accountVerificationIncomplete`: The account has not completed derivatives verification
           - `apiLimitExceeded`: The API limit for the calling IP address has been exceeded
           - `authenticationError`: The request could not be authenticated
           - `cancelOnly`: The venue is in cancel-only mode and accepts only cancellations until it is lifted
           - `cannotTransferBonusCurrency`: Deprecated and no longer returned, since bonus currency has been removed
           - `cashAccountTypeAccessForbidden`: The account's platform does not give access to the requested wallet
           - `cashAccountTypeNotFound`: The requested wallet does not exist
+          - `derivativesTermsNotAccepted`: The derivatives terms have not been accepted
           - `insufficientFunds`: The amount requested for transfer is below the amount of funds available
           - `invalidAccount`: The Futures account the transfer request refers to is invalid
           - `invalidAmount`: The amount the transfer request refers to is invalid
           - `invalidArgument`: One or more arguments provided are invalid
           - `invalidCurrency`: The currency cannot be transferred between the requested wallets
           - `invalidUnit`: The unit the transfer request refers to is invalid
+          - `investorTypeNotEligible`: The investor category is not eligible for derivatives trading
           - `Json Parse Error`: The request failed to pass valid JSON as an argument
           - `marketUnavailable`: The market is currently unavailable
           - `nonceBelowThreshold`: The provided nonce is below the threshold
@@ -423,18 +428,21 @@ components:
       enum:
         - accountInactive
         - accountNotFound
+        - accountVerificationIncomplete
         - apiLimitExceeded
         - authenticationError
         - cancelOnly
         - cannotTransferBonusCurrency
         - cashAccountTypeAccessForbidden
         - cashAccountTypeNotFound
+        - derivativesTermsNotAccepted
         - insufficientFunds
         - invalidAccount
         - invalidAmount
         - invalidArgument
         - invalidCurrency
         - invalidUnit
+        - investorTypeNotEligible
         - Json Parse Error
         - marketUnavailable
         - nonceBelowThreshold
@@ -471,6 +479,13 @@ components:
         than `1e-8` round to `0`.
 
         Other resources keep full precision.
+
+
+        Ticker and portfolio-simulation Greeks are for one unit of the option.
+        Position Greeks are
+
+        multiplied by the position size, so they measure the change in the
+        position's value.
       type: object
       properties:
         iv:
@@ -488,20 +503,28 @@ components:
             - number
             - 'null'
         vega:
-          format: double
           type:
             - number
             - 'null'
+          format: double
+          description: >-
+            Change in value per 1.00 change in implied volatility (100 vol
+            points, e.g. 50% to 150%). Divide by 100 for the change per vol
+            point.
         theta:
-          format: double
           type:
             - number
             - 'null'
+          format: double
+          description: >-
+            Change in value per year of time decay (Actual/365). Divide by 365
+            for the change per day.
         rho:
-          format: double
           type:
             - number
             - 'null'
+          format: double
+          description: Change in value per 1.00 change in the interest rate.
       required:
         - iv
         - delta
@@ -516,7 +539,7 @@ components:
         tickers:
           - tag: perpetual
             pair: XBT:USD
-            symbol: PI_XBTUSD
+            symbol: PF_XBTUSD
             markPrice: 30209.9
             bid: 8634
             bidSize: 1000
@@ -537,7 +560,7 @@ components:
             change24h: 1.9974017538161748
           - tag: month
             pair: XBT:USD
-            symbol: FI_XBTUSD_211231
+            symbol: FF_XBTUSD_211231
             markPrice: 20478.5
             bid: 28002
             bidSize: 900

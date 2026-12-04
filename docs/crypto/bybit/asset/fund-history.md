@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/fund-history
 api_type: REST
-updated_at: 2026-12-03 18:58:43.072319
+updated_at: 2026-12-04 18:52:56.885864
 ---
 
 # Funding Account Transaction History

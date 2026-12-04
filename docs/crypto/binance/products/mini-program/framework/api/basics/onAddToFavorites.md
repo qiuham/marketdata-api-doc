@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/basics/onAddToFavorites
 api_type: Guide
-updated_at: 2026-12-03 18:56:18.009830
+updated_at: 2026-12-04 18:50:27.229014
 ---
 
 # bn.onAddToFavorites

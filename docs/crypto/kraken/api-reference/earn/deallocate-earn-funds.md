@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/earn/deallocate-earn-funds'
-updated_at: 2026-12-03
+updated_at: 2026-12-04
 ---
 
 # Deallocate Earn Funds

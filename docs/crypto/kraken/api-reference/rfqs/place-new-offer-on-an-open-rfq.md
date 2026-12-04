@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/rfqs/place-new-offer-on-an-open-rfq'
-updated_at: 2026-12-03
+updated_at: 2026-12-04
 ---
 
 # Place new offer on an open RFQ
@@ -118,7 +118,7 @@ paths:
             $ref: '#/components/schemas/DecimalString'
         - description: >-
             JSON-encoded per-leg bid pricing. Format: `[{"tradeable":
-            "PI_XBTUSD", "price": 100}]`.
+            "PF_XBTUSD", "price": 100}]`.
 
             When provided, bid/ask query params must be omitted.
           name: bidSide
@@ -128,7 +128,7 @@ paths:
             type: string
         - description: >-
             JSON-encoded per-leg ask pricing. Format: `[{"tradeable":
-            "PI_XBTUSD", "price": 101}]`.
+            "PF_XBTUSD", "price": 101}]`.
 
             When provided, bid/ask query params must be omitted.
           name: askSide
@@ -263,18 +263,21 @@ components:
 
           - `accountInactive`: The Futures account the request refers to is inactive
           - `accountNotFound`: The account the transfer request refers to could not be found
+          - `accountVerificationIncomplete`: The account has not completed derivatives verification
           - `apiLimitExceeded`: The API limit for the calling IP address has been exceeded
           - `authenticationError`: The request could not be authenticated
           - `cancelOnly`: The venue is in cancel-only mode and accepts only cancellations until it is lifted
           - `cannotTransferBonusCurrency`: Deprecated and no longer returned, since bonus currency has been removed
           - `cashAccountTypeAccessForbidden`: The account's platform does not give access to the requested wallet
           - `cashAccountTypeNotFound`: The requested wallet does not exist
+          - `derivativesTermsNotAccepted`: The derivatives terms have not been accepted
           - `insufficientFunds`: The amount requested for transfer is below the amount of funds available
           - `invalidAccount`: The Futures account the transfer request refers to is invalid
           - `invalidAmount`: The amount the transfer request refers to is invalid
           - `invalidArgument`: One or more arguments provided are invalid
           - `invalidCurrency`: The currency cannot be transferred between the requested wallets
           - `invalidUnit`: The unit the transfer request refers to is invalid
+          - `investorTypeNotEligible`: The investor category is not eligible for derivatives trading
           - `Json Parse Error`: The request failed to pass valid JSON as an argument
           - `marketUnavailable`: The market is currently unavailable
           - `nonceBelowThreshold`: The provided nonce is below the threshold
@@ -288,18 +291,21 @@ components:
       enum:
         - accountInactive
         - accountNotFound
+        - accountVerificationIncomplete
         - apiLimitExceeded
         - authenticationError
         - cancelOnly
         - cannotTransferBonusCurrency
         - cashAccountTypeAccessForbidden
         - cashAccountTypeNotFound
+        - derivativesTermsNotAccepted
         - insufficientFunds
         - invalidAccount
         - invalidAmount
         - invalidArgument
         - invalidCurrency
         - invalidUnit
+        - investorTypeNotEligible
         - Json Parse Error
         - marketUnavailable
         - nonceBelowThreshold
@@ -361,7 +367,8 @@ components:
       description: |-
         Account is not permitted to perform the requested trading operation.
 
-        - Error `code`: 95
+        - Error `code`: 95 (contract access forbidden), 31 (account unverified),
+          396 (investor type not eligible), or 397 (derivatives terms not accepted).
       content:
         application/json:
           schema:

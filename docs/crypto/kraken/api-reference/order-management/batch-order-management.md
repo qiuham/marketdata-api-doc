@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/order-management/batch-order-management'
-updated_at: 2026-12-03
+updated_at: 2026-12-04
 ---
 
 # Batch order management
@@ -145,7 +145,7 @@ paths:
                       - order: send
                         order_tag: '1'
                         orderType: lmt
-                        symbol: PI_XBTUSD
+                        symbol: PF_XBTUSD
                         side: buy
                         size: 1
                         limitPrice: 1
@@ -153,7 +153,7 @@ paths:
                       - order: send
                         order_tag: '2'
                         orderType: stp
-                        symbol: PI_XBTUSD
+                        symbol: PF_XBTUSD
                         side: buy
                         size: 1
                         limitPrice: 2
@@ -331,7 +331,7 @@ components:
         order: send
         order_tag: '1'
         orderType: lmt
-        symbol: PI_XBTUSD
+        symbol: PF_XBTUSD
         side: buy
         size: 1
         limitPrice: 1
@@ -664,18 +664,21 @@ components:
 
           - `accountInactive`: The Futures account the request refers to is inactive
           - `accountNotFound`: The account the transfer request refers to could not be found
+          - `accountVerificationIncomplete`: The account has not completed derivatives verification
           - `apiLimitExceeded`: The API limit for the calling IP address has been exceeded
           - `authenticationError`: The request could not be authenticated
           - `cancelOnly`: The venue is in cancel-only mode and accepts only cancellations until it is lifted
           - `cannotTransferBonusCurrency`: Deprecated and no longer returned, since bonus currency has been removed
           - `cashAccountTypeAccessForbidden`: The account's platform does not give access to the requested wallet
           - `cashAccountTypeNotFound`: The requested wallet does not exist
+          - `derivativesTermsNotAccepted`: The derivatives terms have not been accepted
           - `insufficientFunds`: The amount requested for transfer is below the amount of funds available
           - `invalidAccount`: The Futures account the transfer request refers to is invalid
           - `invalidAmount`: The amount the transfer request refers to is invalid
           - `invalidArgument`: One or more arguments provided are invalid
           - `invalidCurrency`: The currency cannot be transferred between the requested wallets
           - `invalidUnit`: The unit the transfer request refers to is invalid
+          - `investorTypeNotEligible`: The investor category is not eligible for derivatives trading
           - `Json Parse Error`: The request failed to pass valid JSON as an argument
           - `marketUnavailable`: The market is currently unavailable
           - `nonceBelowThreshold`: The provided nonce is below the threshold
@@ -689,18 +692,21 @@ components:
       enum:
         - accountInactive
         - accountNotFound
+        - accountVerificationIncomplete
         - apiLimitExceeded
         - authenticationError
         - cancelOnly
         - cannotTransferBonusCurrency
         - cashAccountTypeAccessForbidden
         - cashAccountTypeNotFound
+        - derivativesTermsNotAccepted
         - insufficientFunds
         - invalidAccount
         - invalidAmount
         - invalidArgument
         - invalidCurrency
         - invalidUnit
+        - investorTypeNotEligible
         - Json Parse Error
         - marketUnavailable
         - nonceBelowThreshold
@@ -729,6 +735,7 @@ components:
           type: string
           enum:
             - PLACE
+          x-exhaustive: true
         order:
           $ref: '#/components/schemas/OrderJson'
           description: The placed order.
@@ -753,6 +760,7 @@ components:
           type: string
           enum:
             - CANCEL
+          x-exhaustive: true
         uid:
           type: string
           description: The UID associated with the order.
@@ -765,6 +773,7 @@ components:
         - type
         - uid
         - order
+      additionalProperties: false
     EditEvent:
       type: object
       properties:
@@ -773,6 +782,7 @@ components:
           type: string
           enum:
             - EDIT
+          x-exhaustive: true
         old:
           $ref: '#/components/schemas/OrderJson'
           description: The order before the edit was applied.
@@ -801,6 +811,7 @@ components:
           type: string
           enum:
             - REJECT
+          x-exhaustive: true
         uid:
           type: string
           description: The UID associated with the order.
@@ -829,6 +840,7 @@ components:
         - uid
         - order
         - reason
+      additionalProperties: false
     ExecuteEvent:
       type: object
       properties:
@@ -837,6 +849,7 @@ components:
           type: string
           enum:
             - EXECUTION
+          x-exhaustive: true
         executionId:
           type: string
           format: uuid
@@ -884,6 +897,7 @@ components:
           type: string
           enum:
             - PLACE
+          x-exhaustive: true
         orderTrigger:
           $ref: '#/components/schemas/OrderTriggerJson'
       required:
@@ -897,6 +911,7 @@ components:
           type: string
           enum:
             - CANCEL
+          x-exhaustive: true
         uid:
           type: string
         orderTrigger:
@@ -915,6 +930,7 @@ components:
           type: string
           enum:
             - REJECT
+          x-exhaustive: true
         uid:
           type: string
         orderTrigger:
@@ -1146,7 +1162,7 @@ components:
                   orderId: 022774bc-2c4a-4f26-9317-436c8d85746d
                   cliOrdId: null
                   type: lmt
-                  symbol: PI_XBTUSD
+                  symbol: PF_XBTUSD
                   side: buy
                   quantity: 1000
                   filled: 0
@@ -1163,7 +1179,7 @@ components:
                   orderId: 9c2cbcc8-14f6-42fe-a020-6e395babafd1
                   cliOrdId: null
                   type: lmt
-                  symbol: PI_XBTUSD
+                  symbol: PF_XBTUSD
                   side: buy
                   quantity: 102
                   filled: 0
@@ -1175,7 +1191,7 @@ components:
                   orderId: 9c2cbcc8-14f6-42fe-a020-6e395babafd1
                   cliOrdId: null
                   type: lmt
-                  symbol: PI_XBTUSD
+                  symbol: PF_XBTUSD
                   side: buy
                   quantity: 1000
                   filled: 0
@@ -1193,7 +1209,7 @@ components:
                   orderId: 566942c8-a3b5-4184-a451-622b09493129
                   cliOrdId: null
                   type: lmt
-                  symbol: PI_XBTUSD
+                  symbol: PF_XBTUSD
                   side: buy
                   quantity: 100
                   filled: 0

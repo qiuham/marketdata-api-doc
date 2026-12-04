@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/platform/platform_state
 api_type: WebSocket
-updated_at: 2026-12-03 19:10:01.948833
+updated_at: 2026-12-04 19:03:37.805111
 ---
 
 # platform_state

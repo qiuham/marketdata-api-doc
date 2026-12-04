@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/account-information/get-wallets'
-updated_at: 2026-12-03
+updated_at: 2026-12-04
 ---
 
 # Get wallets
@@ -249,6 +249,15 @@ components:
         - availableMargin
         - marginEquity
     MarginAccount:
+      description: >-
+        A single-collateral wallet. It only holds a balance: nothing trades or
+        is margined on it, so
+
+        `auxiliary.pnl`, `auxiliary.funding`, `marginRequirements` and
+        `triggerEstimates` are always 0.
+
+        Single-collateral wallets will be retired.
+      deprecated: true
       type: object
       properties:
         type:
@@ -271,10 +280,12 @@ components:
           description: A structure containing auxiliary account information.
         marginRequirements:
           $ref: '#/components/schemas/MarginRequirements'
-          description: A structure containing the account's margin requirements.
+          deprecated: true
+          description: Always 0, since nothing is margined on a single-collateral wallet.
         triggerEstimates:
           $ref: '#/components/schemas/MarginRequirements'
-          description: A structure containing the account's margin trigger estimates.
+          deprecated: true
+          description: Always 0, since nothing is margined on a single-collateral wallet.
       required:
         - type
         - currency
@@ -309,18 +320,21 @@ components:
 
           - `accountInactive`: The Futures account the request refers to is inactive
           - `accountNotFound`: The account the transfer request refers to could not be found
+          - `accountVerificationIncomplete`: The account has not completed derivatives verification
           - `apiLimitExceeded`: The API limit for the calling IP address has been exceeded
           - `authenticationError`: The request could not be authenticated
           - `cancelOnly`: The venue is in cancel-only mode and accepts only cancellations until it is lifted
           - `cannotTransferBonusCurrency`: Deprecated and no longer returned, since bonus currency has been removed
           - `cashAccountTypeAccessForbidden`: The account's platform does not give access to the requested wallet
           - `cashAccountTypeNotFound`: The requested wallet does not exist
+          - `derivativesTermsNotAccepted`: The derivatives terms have not been accepted
           - `insufficientFunds`: The amount requested for transfer is below the amount of funds available
           - `invalidAccount`: The Futures account the transfer request refers to is invalid
           - `invalidAmount`: The amount the transfer request refers to is invalid
           - `invalidArgument`: One or more arguments provided are invalid
           - `invalidCurrency`: The currency cannot be transferred between the requested wallets
           - `invalidUnit`: The unit the transfer request refers to is invalid
+          - `investorTypeNotEligible`: The investor category is not eligible for derivatives trading
           - `Json Parse Error`: The request failed to pass valid JSON as an argument
           - `marketUnavailable`: The market is currently unavailable
           - `nonceBelowThreshold`: The provided nonce is below the threshold
@@ -334,18 +348,21 @@ components:
       enum:
         - accountInactive
         - accountNotFound
+        - accountVerificationIncomplete
         - apiLimitExceeded
         - authenticationError
         - cancelOnly
         - cannotTransferBonusCurrency
         - cashAccountTypeAccessForbidden
         - cashAccountTypeNotFound
+        - derivativesTermsNotAccepted
         - insufficientFunds
         - invalidAccount
         - invalidAmount
         - invalidArgument
         - invalidCurrency
         - invalidUnit
+        - investorTypeNotEligible
         - Json Parse Error
         - marketUnavailable
         - nonceBelowThreshold
@@ -392,6 +409,11 @@ components:
           type: number
           format: double
         totalScenarioPnls:
+          deprecated: true
+          description: |-
+            **Deprecated:** Always empty because scenario PnLs cannot be summed
+            across asset-specific risk grids. Use per-position scenario PnLs
+            instead. This field will be removed in a future release.
           oneOf:
             - type: array
               items:
@@ -435,12 +457,15 @@ components:
           description: The portfolio value of the account, in currency.
         pnl:
           type: number
-          description: The PnL of current open positions of the account, in  currency.
+          deprecated: true
+          description: Always 0, since nothing trades on a single-collateral wallet.
         af:
           type: number
           description: The available funds of the account, in currency.
         funding:
           type: number
+          deprecated: true
+          description: Always 0, since nothing trades on a single-collateral wallet.
       required:
         - usd
         - pv
@@ -503,27 +528,25 @@ components:
             type: cashAccount
           fi_xbtusd:
             auxiliary:
-              af: 100.73891563
-              funding: 100.73891563
-              pnl: 12.42134766
-              pv: 153.73891563
+              af: 141.31756797
+              funding: 0
+              pnl: 0
+              pv: 141.31756797
               usd: 0
             balances:
-              FI_XBTUSD_171215: '50000'
-              FI_XBTUSD_180615: '-15000'
               xbt: '141.31756797'
               xrp: '0'
             currency: xbt
             marginRequirements:
-              im: 52.8
-              lt: 39.6
-              mm: 23.76
-              tt: 15.84
+              im: 0
+              lt: 0
+              mm: 0
+              tt: 0
             triggerEstimates:
-              im: 3110
-              lt: 2890
-              mm: 3000
-              tt: 2830
+              im: 0
+              lt: 0
+              mm: 0
+              tt: 0
             type: marginAccount
           flex:
             type: multiCollateralMarginAccount

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-get-balance
 anchor_id: trading-account-rest-api-get-balance
 api_type: REST
-updated_at: 2026-12-03 19:08:19.370928
+updated_at: 2026-12-04 19:02:15.801718
 ---
 
 # Get balance
@@ -279,6 +279,11 @@ Applicable to `Multi-currency margin`
 `active`: auto lend is turned on and matched  
 > autoLendMtAmt | String | Auto lend currency matched amount  
 Return "0" when autoLendStatus is `unsupported/off/pending`. Return matched amount when autoLendStatus is `active`  
+> autoLendAmt | String | Amount of this currency automatically lent or staked, expressed as a decimal string in units of the currency, e.g. `"1.25"`. Returns `"0"` when there is no corresponding amount.  
+> autoStakingStatus | String | Auto staking status for this currency.  
+`unsupported`: Not supported  
+`off`: Supported but not enabled  
+`active`: Enabled  
   
   * Regarding more parameter details, you can refer to product documentations below:  
 [Futures mode: cross margin trading](https://www.okx.com/help/iii-single-currency-margin-cross-margin-trading)   
@@ -623,6 +628,11 @@ details | Array of objects | 各币种资产详细信息
 > autoLendMtAmt | String | 自动借出已匹配量  
 当 autoLendStatus 为 `unsupported/off/pending` 时返回 0  
 当 autoLendStatus 为 `active` 时返回已匹配量  
+> autoLendAmt | String | 该币种自动借出／自动质押的金额，以币种数量的十进制字符串表示，例如 `"1.25"`；无对应金额时返回 `"0"`。  
+> autoStakingStatus | String | 该币种自动质押状态。  
+`unsupported`：不支持  
+`off`：支持但未开启  
+`active`：已开启  
   
   * 更多字段详情，请参考以下产品文档：  
 [合约账户全仓交易规则](https://www.okx.com/zh-hans/help/iii-single-currency-margin-cross-margin-trading)  

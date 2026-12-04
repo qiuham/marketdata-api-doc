@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-get_book_summary_by_currency
 api_type: JSON-RPC
-updated_at: 2026-12-03 19:10:32.665239
+updated_at: 2026-12-04 19:04:00.085909
 ---
 
 # public/get_book_summary_by_currency

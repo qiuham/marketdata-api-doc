@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/user/userorderskindcurrencyraw
 api_type: WebSocket
-updated_at: 2026-12-03 19:10:09.588940
+updated_at: 2026-12-04 19:03:46.149959
 ---
 
 # user.orders.(kind).(currency).raw

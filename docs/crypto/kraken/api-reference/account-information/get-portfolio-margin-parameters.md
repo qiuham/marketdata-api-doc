@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/account-information/get-portfolio-margin-parameters'
-updated_at: 2026-12-03
+updated_at: 2026-12-04
 ---
 
 # Get portfolio margin parameters
@@ -19,7 +19,9 @@ updated_at: 2026-12-03
 
 Also includes user specific limits related to options trading.
 
-Note: This is currently available exclusively in the Kraken pre-prod environments.
+`byAsset` lists, per base asset code, the risk scenario parameters that price that asset's
+options. The top-level calculation fields are kept for compatibility and price only an
+asset that has no `byAsset` entry, so read `byAsset` instead.
 
 
 
@@ -86,8 +88,13 @@ paths:
         Also includes user specific limits related to options trading.
 
 
-        Note: This is currently available exclusively in the Kraken pre-prod
-        environments.
+        `byAsset` lists, per base asset code, the risk scenario parameters that
+        price that asset's
+
+        options. The top-level calculation fields are kept for compatibility and
+        price only an
+
+        asset that has no `byAsset` entry, so read `byAsset` instead.
       operationId: getPortfolioMarginingParameters
       responses:
         '200':
@@ -104,8 +111,6 @@ paths:
       security:
         - general-api-key-read-only: []
           authent: []
-      servers:
-        - url: https://demo-futures.kraken.com/derivatives/api/v3
 components:
   schemas:
     PortfolioMarginingParameters:
@@ -139,6 +144,24 @@ components:
             $ref: '#/components/schemas/DecimalDouble'
         optionsUserLimits:
           $ref: '#/components/schemas/OptionsUserLimits'
+        byAsset:
+          type: object
+          description: >-
+            The risk scenario parameters that price each base asset's options,
+            keyed by base asset
+
+            code exactly as listed by the platform (for example `BTC`, `ETH` or
+            `TSLAx`) and ordered
+
+            by key.
+
+
+            The flat fields above are kept for compatibility and price only an
+            asset that has no
+
+            entry here: read an asset's parameters from `byAsset`.
+          additionalProperties:
+            $ref: '#/components/schemas/PortfolioMarginingRiskScenarioParameters'
       required:
         - crossAssetNettingFactor
         - extremePriceShockMultiplier
@@ -149,6 +172,7 @@ components:
         - totalOptionOrdersConsideredInInitialMarginCalc
         - priceShockLevels
         - optionsUserLimits
+        - byAsset
     SuccessResponse:
       allOf:
         - $ref: '#/components/schemas/ResultSuccess'
@@ -185,6 +209,31 @@ components:
       required:
         - maxNetPositionDelta
         - limitsPerBaseCurrency
+    PortfolioMarginingRiskScenarioParameters:
+      type: object
+      description: >-
+        One set of risk scenario parameters, named like the flat fields of the
+        response.
+      properties:
+        extremePriceShockMultiplier:
+          $ref: '#/components/schemas/DecimalDouble'
+        volShockMultiplicationFactor:
+          $ref: '#/components/schemas/DecimalDouble'
+        volShockExponentFactor:
+          $ref: '#/components/schemas/DecimalDouble'
+        optionExpiryTimeShockHours:
+          type: number
+          format: uint64
+        priceShockLevels:
+          type: array
+          items:
+            $ref: '#/components/schemas/DecimalDouble'
+      required:
+        - extremePriceShockMultiplier
+        - volShockMultiplicationFactor
+        - volShockExponentFactor
+        - optionExpiryTimeShockHours
+        - priceShockLevels
     ResultSuccess:
       type: object
       properties:
@@ -212,18 +261,21 @@ components:
 
           - `accountInactive`: The Futures account the request refers to is inactive
           - `accountNotFound`: The account the transfer request refers to could not be found
+          - `accountVerificationIncomplete`: The account has not completed derivatives verification
           - `apiLimitExceeded`: The API limit for the calling IP address has been exceeded
           - `authenticationError`: The request could not be authenticated
           - `cancelOnly`: The venue is in cancel-only mode and accepts only cancellations until it is lifted
           - `cannotTransferBonusCurrency`: Deprecated and no longer returned, since bonus currency has been removed
           - `cashAccountTypeAccessForbidden`: The account's platform does not give access to the requested wallet
           - `cashAccountTypeNotFound`: The requested wallet does not exist
+          - `derivativesTermsNotAccepted`: The derivatives terms have not been accepted
           - `insufficientFunds`: The amount requested for transfer is below the amount of funds available
           - `invalidAccount`: The Futures account the transfer request refers to is invalid
           - `invalidAmount`: The amount the transfer request refers to is invalid
           - `invalidArgument`: One or more arguments provided are invalid
           - `invalidCurrency`: The currency cannot be transferred between the requested wallets
           - `invalidUnit`: The unit the transfer request refers to is invalid
+          - `investorTypeNotEligible`: The investor category is not eligible for derivatives trading
           - `Json Parse Error`: The request failed to pass valid JSON as an argument
           - `marketUnavailable`: The market is currently unavailable
           - `nonceBelowThreshold`: The provided nonce is below the threshold
@@ -237,18 +289,21 @@ components:
       enum:
         - accountInactive
         - accountNotFound
+        - accountVerificationIncomplete
         - apiLimitExceeded
         - authenticationError
         - cancelOnly
         - cannotTransferBonusCurrency
         - cashAccountTypeAccessForbidden
         - cashAccountTypeNotFound
+        - derivativesTermsNotAccepted
         - insufficientFunds
         - invalidAccount
         - invalidAmount
         - invalidArgument
         - invalidCurrency
         - invalidUnit
+        - investorTypeNotEligible
         - Json Parse Error
         - marketUnavailable
         - nonceBelowThreshold

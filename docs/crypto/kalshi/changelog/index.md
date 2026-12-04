@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/changelog/index'
-updated_at: 2026-12-03
+updated_at: 2026-12-04
 ---
 
 # API Changelog
@@ -26,6 +26,19 @@ Predictions and Margin exchanges. Use the entry tags to filter by API
 surface (`REST`, `WebSocket`, `FIX`) or exchange (`Predictions`, `Margin`).
 FIX API changes, previously tracked on a separate page, now live here under
 the `FIX` tag.
+
+**December 10, 2026**
+
+Collections returned by `GET /multivariate_event_collections` and
+`GET /multivariate_event_collections/{collection_ticker}` now include `allowed_leg_misses`: the number of
+selected legs that may lose while a combo from the collection still pays Yes. `0` is a standard
+collection; a positive value is a collection whose combos pay Yes when at least N minus that many legs
+win. The value is set when the collection is created, never changes, and is the same value every market
+and RFQ from the collection carries, so you can tell a collection's rule before any market or RFQ on it
+exists.
+
+The field is omitted only when the collection's rule cannot be read; do not treat a collection without
+it as standard.
 
 **December 10, 2026**
 

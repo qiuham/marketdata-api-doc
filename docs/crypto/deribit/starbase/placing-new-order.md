@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/placing-new-order
 api_type: Starbase
-updated_at: 2026-12-03 19:10:18.147656
+updated_at: 2026-12-04 19:03:52.482552
 ---
 
 # Placing a New Order

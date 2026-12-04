@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-profitshare-add-receiver
 api_type: Guide
-updated_at: 2026-12-03 18:42:36.981612
+updated_at: 2026-12-04 18:36:51.490666
 ---
 
 # Add Receiver

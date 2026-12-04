@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/spot-margin-uta/fixedborrow-interest-accrued
 api_type: REST
-updated_at: 2026-12-03 19:00:48.654178
+updated_at: 2026-12-04 18:55:09.989680
 ---
 
 # Query Fixed-Rate Borrow Penalty Interest

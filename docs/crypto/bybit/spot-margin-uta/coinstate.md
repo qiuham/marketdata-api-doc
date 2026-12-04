@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/spot-margin-uta/coinstate
 api_type: REST
-updated_at: 2026-12-03 19:00:46.900102
+updated_at: 2026-12-04 18:55:08.171900
 ---
 
 # Get Coin State

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/wallet/private-remove_from_address_book
 api_type: JSON-RPC
-updated_at: 2026-12-03 19:10:45.524435
+updated_at: 2026-12-04 19:04:07.546354
 ---
 
 # private/remove_from_address_book

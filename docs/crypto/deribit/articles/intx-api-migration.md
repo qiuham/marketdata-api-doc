@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/intx-api-migration
 api_type: Guide
-updated_at: 2026-12-03 19:10:00.042760
+updated_at: 2026-12-04 19:03:36.022379
 ---
 
 # Coinbase International Exchange API Migration

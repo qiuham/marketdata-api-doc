@@ -10,7 +10,7 @@ provider_name: Hyperliquid
 product: api
 product_id: hyperliquid
 source_url: 'https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/hip-3-deployer-actions-1'
-updated_at: 2026-12-03
+updated_at: 2026-12-04
 ---
 
 # HIP-3 deployer actions

@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/sdk/overview
 api_type: Guide
-updated_at: 2026-12-03 19:12:25.438327
+updated_at: 2026-12-04 19:05:20.672080
 ---
 
 # SDK

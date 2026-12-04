@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/fee-schedules/get-fee-schedule-volumes'
-updated_at: 2026-12-03
+updated_at: 2026-12-04
 ---
 
 # Get fee schedule volumes
@@ -26,7 +26,7 @@ endpoint authenticated with a Spot API key.
 
 ---
 
-Returns your fee schedule volumes for each fee schedule.
+Always returns an empty `volumesByFeeSchedule`.
 
 
 
@@ -106,7 +106,7 @@ paths:
         ---
 
 
-        Returns your fee schedule volumes for each fee schedule.
+        Always returns an empty `volumesByFeeSchedule`.
       operationId: getUserFeeScheduleVolumesV3
       responses:
         '200':
@@ -121,7 +121,7 @@ paths:
                         properties:
                           volumesByFeeSchedule:
                             $ref: '#/components/schemas/FeeScheduleVolumes'
-                            description: List containing the 30-day volume.
+                            description: Always empty.
                         required:
                           - volumesByFeeSchedule
                       - $ref: '#/components/schemas/SuccessResponse'
@@ -148,12 +148,10 @@ components:
         endpoint.
 
 
-        The 30-day volume for your account.
+        Always empty.
       additionalProperties:
         type: number
-      example:
-        d46c2190-81e3-4370-a333-424f24387829: 10
-        7fc4d7c0-464f-4029-a9bb-55856d0c5247: 10
+      example: {}
     SuccessResponse:
       allOf:
         - $ref: '#/components/schemas/ResultSuccess'
@@ -200,18 +198,21 @@ components:
 
           - `accountInactive`: The Futures account the request refers to is inactive
           - `accountNotFound`: The account the transfer request refers to could not be found
+          - `accountVerificationIncomplete`: The account has not completed derivatives verification
           - `apiLimitExceeded`: The API limit for the calling IP address has been exceeded
           - `authenticationError`: The request could not be authenticated
           - `cancelOnly`: The venue is in cancel-only mode and accepts only cancellations until it is lifted
           - `cannotTransferBonusCurrency`: Deprecated and no longer returned, since bonus currency has been removed
           - `cashAccountTypeAccessForbidden`: The account's platform does not give access to the requested wallet
           - `cashAccountTypeNotFound`: The requested wallet does not exist
+          - `derivativesTermsNotAccepted`: The derivatives terms have not been accepted
           - `insufficientFunds`: The amount requested for transfer is below the amount of funds available
           - `invalidAccount`: The Futures account the transfer request refers to is invalid
           - `invalidAmount`: The amount the transfer request refers to is invalid
           - `invalidArgument`: One or more arguments provided are invalid
           - `invalidCurrency`: The currency cannot be transferred between the requested wallets
           - `invalidUnit`: The unit the transfer request refers to is invalid
+          - `investorTypeNotEligible`: The investor category is not eligible for derivatives trading
           - `Json Parse Error`: The request failed to pass valid JSON as an argument
           - `marketUnavailable`: The market is currently unavailable
           - `nonceBelowThreshold`: The provided nonce is below the threshold
@@ -225,18 +226,21 @@ components:
       enum:
         - accountInactive
         - accountNotFound
+        - accountVerificationIncomplete
         - apiLimitExceeded
         - authenticationError
         - cancelOnly
         - cannotTransferBonusCurrency
         - cashAccountTypeAccessForbidden
         - cashAccountTypeNotFound
+        - derivativesTermsNotAccepted
         - insufficientFunds
         - invalidAccount
         - invalidAmount
         - invalidArgument
         - invalidCurrency
         - invalidUnit
+        - investorTypeNotEligible
         - Json Parse Error
         - marketUnavailable
         - nonceBelowThreshold
@@ -262,8 +266,7 @@ components:
       value:
         result: success
         serverTime: '2016-02-25T09:45:53.818Z'
-        volumesByFeeSchedule:
-          eef90775-995b-4596-9257-0917f6134766: 53823
+        volumesByFeeSchedule: {}
   securitySchemes:
     general-api-key-read-only:
       type: apiKey

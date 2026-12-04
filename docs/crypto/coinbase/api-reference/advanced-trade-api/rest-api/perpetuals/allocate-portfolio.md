@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/perpetuals/allocate-portfolio
 api_type: Account
-updated_at: 2026-12-03 19:04:35.111046
+updated_at: 2026-12-04 18:59:11.732449
 ---
 
 # Allocate Portfolio

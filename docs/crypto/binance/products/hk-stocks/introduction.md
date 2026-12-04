@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/hk-stocks/introduction
 api_type: Guide
-updated_at: 2026-12-03 18:39:23.318210
+updated_at: 2026-12-04 18:33:34.598469
 ---
 
 # Introduction

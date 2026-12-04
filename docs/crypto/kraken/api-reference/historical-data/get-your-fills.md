@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/historical-data/get-your-fills'
-updated_at: 2026-12-03
+updated_at: 2026-12-04
 ---
 
 # Get your fills
@@ -198,7 +198,7 @@ components:
         symbol:
           type: string
           description: The symbol of the futures the fill occurred in.
-          example: PI_XBTUSD
+          example: PF_XBTUSD
         realized_pnl:
           type:
             - number
@@ -251,7 +251,7 @@ components:
         price: 47000
         side: buy
         size: 10
-        symbol: PI_XBTUSD
+        symbol: PF_XBTUSD
         realized_pnl: 12.5
     SuccessResponse:
       allOf:
@@ -299,18 +299,21 @@ components:
 
           - `accountInactive`: The Futures account the request refers to is inactive
           - `accountNotFound`: The account the transfer request refers to could not be found
+          - `accountVerificationIncomplete`: The account has not completed derivatives verification
           - `apiLimitExceeded`: The API limit for the calling IP address has been exceeded
           - `authenticationError`: The request could not be authenticated
           - `cancelOnly`: The venue is in cancel-only mode and accepts only cancellations until it is lifted
           - `cannotTransferBonusCurrency`: Deprecated and no longer returned, since bonus currency has been removed
           - `cashAccountTypeAccessForbidden`: The account's platform does not give access to the requested wallet
           - `cashAccountTypeNotFound`: The requested wallet does not exist
+          - `derivativesTermsNotAccepted`: The derivatives terms have not been accepted
           - `insufficientFunds`: The amount requested for transfer is below the amount of funds available
           - `invalidAccount`: The Futures account the transfer request refers to is invalid
           - `invalidAmount`: The amount the transfer request refers to is invalid
           - `invalidArgument`: One or more arguments provided are invalid
           - `invalidCurrency`: The currency cannot be transferred between the requested wallets
           - `invalidUnit`: The unit the transfer request refers to is invalid
+          - `investorTypeNotEligible`: The investor category is not eligible for derivatives trading
           - `Json Parse Error`: The request failed to pass valid JSON as an argument
           - `marketUnavailable`: The market is currently unavailable
           - `nonceBelowThreshold`: The provided nonce is below the threshold
@@ -324,18 +327,21 @@ components:
       enum:
         - accountInactive
         - accountNotFound
+        - accountVerificationIncomplete
         - apiLimitExceeded
         - authenticationError
         - cancelOnly
         - cannotTransferBonusCurrency
         - cashAccountTypeAccessForbidden
         - cashAccountTypeNotFound
+        - derivativesTermsNotAccepted
         - insufficientFunds
         - invalidAccount
         - invalidAmount
         - invalidArgument
         - invalidCurrency
         - invalidUnit
+        - investorTypeNotEligible
         - Json Parse Error
         - marketUnavailable
         - nonceBelowThreshold
@@ -362,7 +368,7 @@ components:
         result: success
         fills:
           - fill_id: 3d57ed09-fbd6-44f1-8e8b-b10e551c5e73
-            symbol: PI_XBTUSD
+            symbol: PF_XBTUSD
             side: buy
             order_id: 693af756-055e-47ef-99d5-bcf4c456ebc5
             size: 5490
@@ -370,7 +376,7 @@ components:
             fillTime: '2020-07-22T13:37:27.077Z'
             fillType: maker
           - fill_id: 56b86ada-73b0-454d-a95a-e29e3e85b349
-            symbol: PI_XBTUSD
+            symbol: PF_XBTUSD
             side: buy
             order_id: 3f513c4c-683d-44ab-a73b-d296abbea201
             size: 5000

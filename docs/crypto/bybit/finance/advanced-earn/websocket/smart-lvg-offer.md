@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/websocket/smart-lvg-offer
 api_type: WebSocket
-updated_at: 2026-12-03 18:59:29.695724
+updated_at: 2026-12-04 18:53:40.278094
 ---
 
 # Smart Leverage Offers

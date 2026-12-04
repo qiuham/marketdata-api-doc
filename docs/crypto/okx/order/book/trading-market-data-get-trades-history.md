@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-market-data-get-trades-history
 anchor_id: order-book-trading-market-data-get-trades-history
 api_type: API
-updated_at: 2026-12-03 19:08:25.253884
+updated_at: 2026-12-04 19:02:21.937775
 ---
 
 # GET / Trades history

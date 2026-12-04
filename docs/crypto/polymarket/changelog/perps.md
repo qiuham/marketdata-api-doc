@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/changelog/perps'
-updated_at: 2026-12-03
+updated_at: 2026-12-04
 ---
 
 # Perps Changelog
@@ -18,6 +18,24 @@ updated_at: 2026-12-03
 > Recent changes to the Polymarket Perps API and platform
 
 Notable changes to the Polymarket Perps API.
+
+**Dec 3, 2026**
+
+Public order book history and depth history
+
+New public read routes. Nothing existing changes.
+
+**Added**
+
+* **`GET /v1/info/book-history`.** Historical L2 order book snapshots, one per
+  30-second window, summed by price level across all accounts, up to 100 levels
+  per side within 100 bps of the best price. Pages of up to 360 snapshots with a
+  cursor. Request weight 10, or 1 when served from cache.
+* **`GET /v1/info/book-depth`.** A mid, spread and depth-band time series (5,
+  10, 20, 50 and 100 bps of mid) built from the same snapshots, at intervals
+  from `30s` to `1d`. Up to 1000 entries and 31 days per request. Request weight
+  10, or 1 when served from cache.
+* History for both routes starts 2026-05-05.
 
 **Dec 1, 2026**
 

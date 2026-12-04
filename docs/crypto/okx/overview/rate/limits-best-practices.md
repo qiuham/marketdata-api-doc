@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#overview-rate-limits-best-practices
 anchor_id: overview-rate-limits-best-practices
 api_type: API
-updated_at: 2026-12-03 19:08:18.217996
+updated_at: 2026-12-04 19:02:14.652443
 ---
 
 # Best practices

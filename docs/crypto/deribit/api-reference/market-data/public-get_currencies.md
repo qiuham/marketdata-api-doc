@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-get_currencies
 api_type: JSON-RPC
-updated_at: 2026-12-03 19:10:33.413153
+updated_at: 2026-12-04 19:04:00.579083
 ---
 
 # public/get_currencies

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/demo-mode/CHANGELOG
 api_type: Changelog
-updated_at: 2026-12-03 18:44:36.372568
+updated_at: 2026-12-04 18:38:41.891927
 ---
 
 # CHANGELOG for Binance SPOT Demo Mode

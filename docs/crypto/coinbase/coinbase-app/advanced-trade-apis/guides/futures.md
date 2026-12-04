@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/futures
 api_type: Guide
-updated_at: 2026-12-03 19:04:36.283094
+updated_at: 2026-12-04 18:59:12.882809
 ---
 
 # Advanced Trade US Derivatives

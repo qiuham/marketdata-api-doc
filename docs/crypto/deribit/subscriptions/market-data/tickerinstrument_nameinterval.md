@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/market-data/tickerinstrument_nameinterval
 api_type: WebSocket
-updated_at: 2026-12-03 19:10:00.704369
+updated_at: 2026-12-04 19:03:40.578208
 ---
 
 # ticker.(instrument_name).(interval)
@@ -124,15 +124,19 @@ parameters:
     jsonSchema:
       type: string
       description: >-
-        Notification interval. The raw interval selects unaggregated updates and
-        is available only to authorized users.
+        Notification interval. The `raw` interval is available only to
+        authorized users and sends ticker updates at most once every 100 ms per
+        instrument; a change of the best bid or best ask, or of the instrument
+        state, is sent immediately.
       enum:
         - agg2
         - 100ms
         - raw
     description: >-
-      Notification interval. The raw interval selects unaggregated updates and
-      is available only to authorized users.
+      Notification interval. The `raw` interval is available only to authorized
+      users and sends ticker updates at most once every 100 ms per instrument; a
+      change of the best bid or best ask, or of the instrument state, is sent
+      immediately.
     type: string
     required: true
     deprecated: false

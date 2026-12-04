@@ -10,14 +10,14 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/market-data/get-ohlc-data'
-updated_at: 2026-12-03
+updated_at: 2026-12-04
 ---
 
 # Get OHLC Data
 
 > Retrieve OHLC market data.
 The last entry in the OHLC array is for the current, not-yet-committed timeframe, and will always be present, regardless of the value of `since`.
-Returns up to 720 of the most recent entries (older data cannot be retrieved, regardless of the value of `since`).
+Returns up to 720 of the most recent committed entries, plus the current entry (up to 721 entries in all). Older data cannot be retrieved, regardless of the value of `since`. A market with a shorter history returns fewer entries. An interval with no trades is returned as an entry with a `count` of 0: its open, high, low and close equal the previous close, and its `vwap` and `volume` are 0.
 
 
 
@@ -158,8 +158,12 @@ paths:
         timeframe, and will always be present, regardless of the value of
         `since`.
 
-        Returns up to 720 of the most recent entries (older data cannot be
-        retrieved, regardless of the value of `since`).
+        Returns up to 720 of the most recent committed entries, plus the current
+        entry (up to 721 entries in all). Older data cannot be retrieved,
+        regardless of the value of `since`. A market with a shorter history
+        returns fewer entries. An interval with no trades is returned as an
+        entry with a `count` of 0: its open, high, low and close equal the
+        previous close, and its `vwap` and `volume` are 0.
       operationId: getOHLCData
       parameters:
         - $ref: '#/components/parameters/pair'
@@ -184,12 +188,25 @@ paths:
         - name: since
           in: query
           description: >-
-            Return OHLC entries since the given timestamp (intended for
-            incremental updates)
+            Return the OHLC entries that start at or after the given Unix
+            timestamp, within the most recent entries. Older entries cannot be
+            selected. The current entry is always returned. Intended for polling
+            with the `last` value of the previous response.
           schema:
             type: integer
           example: 1688671200
-        - $ref: '#/components/parameters/asset_class'
+        - name: asset_class
+          in: query
+          description: >-
+            Required for non-crypto pairs. Use `tokenized_asset` for tokenized
+            pairs (xStocks, for example `AAPLx/USD`) and `synthetic_pair` for
+            synthetic pairs (for example `KSM/USDT`).
+          required: false
+          schema:
+            type: string
+            enum:
+              - tokenized_asset
+              - synthetic_pair
       responses:
         '200':
           description: OHLC data retrieved.
@@ -272,17 +289,6 @@ components:
 
         Only `assetVersion=1` is currently supported. The `altname` and `wsname`
         fields are not affected by this parameter.
-    asset_class:
-      name: asset_class
-      in: query
-      description: >-
-        This parameter is required on requests for non-crypto pairs, i.e. use
-        `tokenized_asset` for xStocks.
-      required: false
-      schema:
-        type: string
-        enum:
-          - tokenized_asset
   schemas:
     ohlc:
       type: object
@@ -295,7 +301,10 @@ components:
           properties:
             last:
               type: integer
-              description: ID to be used as since when polling for new, committed OHLC data
+              description: >-
+                Start time of the last committed entry (the entry before the
+                current one). Pass it unchanged as `since` when polling. The
+                next response repeats that entry and returns all newer entries.
         error:
           $ref: '#/components/schemas/error'
     tickData:

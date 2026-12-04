@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/api-spec/perps-openapi.json'
-updated_at: 2026-12-03
+updated_at: 2026-12-04
 ---
 
 # perps-openapi.json
@@ -506,6 +506,190 @@ Source: https://docs.polymarket.com/api-spec/perps-openapi.json
           },
           "500": {
             "$ref": "#/components/responses/Error500Response"
+          }
+        }
+      }
+    },
+    "/v1/info/book-history": {
+      "get": {
+        "operationId": "getBookHistory",
+        "summary": "Get Book History",
+        "security": [],
+        "x-mint": {
+          "content": "<Badge color=\"gray\" size=\"md\">Request Weight: **10**</Badge>\n<br/>\n<Badge color=\"gray\" size=\"md\">Cached 2s — a request served from cache costs **1**</Badge>\n"
+        },
+        "description": "Get historical L2 order book snapshots for an instrument, one every 30 seconds.\nEach snapshot is the resting book aggregated by price level across all\naccounts: price and total size only, with no account or order detail.\nLevels are limited to those within 100 bps of the best price on their own\nside, then truncated to `depth` levels per side.\n\n`timestamp` is the start of the 30-second window the snapshot belongs to,\nso snapshots fall on an exact :00 / :30 grid. The book is captured once at\nan unspecified moment inside each window. Only closed windows are served:\nthe window the current time falls in never appears, even when\n`end_timestamp` is later, so the newest snapshot is at most about 60\nseconds old.\nWindows with no snapshot (for example during maintenance) are omitted,\nnot filled. A side with no resting orders within range is an empty array.\n\nIf no end time is provided, the current time will be used.\nMaximum of 360 snapshots (3 hours) returned per request. To page through\nlonger windows, pass the `cursor` returned by the previous page, keeping\n`instrument_id`, the window, `depth` and `sort` the same across pages.\nHistory starts 2026-05-05. Timestamps are inclusive Unix milliseconds.\n\nAfter a stock split, snapshots recorded before it are returned in current\nshare units: prices divided by the split ratio and sizes multiplied by it.\n",
+        "parameters": [
+          {
+            "name": "instrument_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "x-js-safe-integer": true,
+              "format": "int64",
+              "minimum": 0,
+              "maximum": 4294967295,
+              "description": "Instrument ID"
+            }
+          },
+          {
+            "name": "start_timestamp",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/start_timestamp"
+            }
+          },
+          {
+            "name": "end_timestamp",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/end_timestamp"
+            }
+          },
+          {
+            "name": "depth",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/book_history_depth"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/book_history_cursor"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/book_history_sort"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Book history response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookHistoryResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400Response"
+          },
+          "408": {
+            "$ref": "#/components/responses/Error408Response"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413Response"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429Response"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500Response"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503Response"
+          }
+        }
+      }
+    },
+    "/v1/info/book-depth": {
+      "get": {
+        "operationId": "getBookDepth",
+        "summary": "Get Book Depth History",
+        "security": [],
+        "x-mint": {
+          "content": "<Badge color=\"gray\" size=\"md\">Request Weight: **10**</Badge>\n<br/>\n<Badge color=\"gray\" size=\"md\">Cached 2s — a request served from cache costs **1**</Badge>\n"
+        },
+        "description": "Get a time series of order book liquidity for an instrument: mid price,\nspread, and resting notional within 5, 10, 20, 50 and 100 bps of mid on\neach side.\n\nBuilt from the same 30-second snapshots as `/v1/info/book-history`. At the\n`30s` interval each row is one snapshot; at coarser intervals each value is\nthe mean over the snapshots in the bucket, and `samples` says how many\nthere were. Snapshots where either side of the book is empty have no mid,\nso they count toward `samples` but not toward `mid`, `spread_bps` or the\ndepth bands. A bucket with no two-sided snapshot returns those fields as\nnull.\n\n`timestamp` is the bucket open time. Buckets with no snapshot are omitted.\nOnly closed 30-second windows are included: the window the current time\nfalls in never contributes, even when `end_timestamp` is later.\nIf no end time is provided, the current time will be used.\nMaximum of 1000 entries returned per request. History starts 2026-05-05.\nTimestamps are inclusive Unix milliseconds.\n\nAfter a stock split, `mid` values recorded before it are returned in\ncurrent share units (divided by the split ratio). Notional and bps values\ndo not change with a split.\n",
+        "parameters": [
+          {
+            "name": "instrument_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "x-js-safe-integer": true,
+              "format": "int64",
+              "minimum": 0,
+              "maximum": 4294967295,
+              "description": "Instrument ID"
+            }
+          },
+          {
+            "name": "interval",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/book_depth_interval"
+            }
+          },
+          {
+            "name": "start_timestamp",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/start_timestamp"
+            }
+          },
+          {
+            "name": "end_timestamp",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/end_timestamp"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/unsupported_cursor"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Book depth history response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookDepthResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400Response"
+          },
+          "408": {
+            "$ref": "#/components/responses/Error408Response"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413Response"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429Response"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500Response"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503Response"
           }
         }
       }
@@ -10322,6 +10506,184 @@ Source: https://docs.polymarket.com/api-spec/perps-openapi.json
         "x-js-safe-integer": true,
         "description": "Time of the account's first counted fill in this competition, in Unix milliseconds; absent when unavailable or the account has no counted fills. Ranked ties use the configured tie-breaks, normally boosted volume then first fill order. Fill order can distinguish fills within the same millisecond.",
         "example": 1793001234567
+      },
+      "book_history_depth": {
+        "type": "integer",
+        "x-js-safe-integer": true,
+        "description": "Maximum number of levels per side in each snapshot. Levels are already limited to 100 bps from the best price, so a side may hold fewer.",
+        "minimum": 1,
+        "maximum": 100,
+        "default": 20
+      },
+      "book_history_cursor": {
+        "type": "string",
+        "description": "Opaque keyset pagination cursor over snapshot `timestamp`. Present while `more` is true; pass it as `cursor` on the next request with the same `instrument_id`, window, `depth` and `sort`.",
+        "example": "eyJ0cyI6MTc2NzIyNTYwMDAwMH0"
+      },
+      "book_history_sort": {
+        "type": "string",
+        "description": "Time sort direction. `asc` (default) returns oldest snapshots first; `desc` returns newest first.",
+        "default": "asc",
+        "enum": ["asc", "desc"]
+      },
+      "BookHistoryResponse": {
+        "type": "object",
+        "required": ["data", "more"],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookSnapshotEntry"
+            },
+            "maxItems": 360
+          },
+          "more": {
+            "$ref": "#/components/schemas/more"
+          },
+          "cursor": {
+            "$ref": "#/components/schemas/book_history_cursor"
+          }
+        }
+      },
+      "BookSnapshotEntry": {
+        "type": "object",
+        "required": ["timestamp", "bids", "asks"],
+        "properties": {
+          "timestamp": {
+            "$ref": "#/components/schemas/book_ts"
+          },
+          "bids": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/level"
+            },
+            "description": "Bid levels, best first"
+          },
+          "asks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/level"
+            },
+            "description": "Ask levels, best first"
+          }
+        }
+      },
+      "book_ts": {
+        "type": "integer",
+        "x-js-safe-integer": true,
+        "description": "Start of the 30-second window (or the bucket) this row belongs to, in Unix milliseconds",
+        "example": 1767225600000
+      },
+      "book_depth_interval": {
+        "type": "string",
+        "description": "Bucket size for book depth history. `30s` returns every snapshot.",
+        "enum": ["30s", "1m", "5m", "15m", "1h", "4h", "1d"]
+      },
+      "unsupported_cursor": {
+        "type": "string",
+        "description": "This route does not support cursor-based pagination and never returns a cursor to page with. Any value supplied here is rejected with a 400 `invalid cursor` error rather than being accepted or ignored; omit this parameter."
+      },
+      "BookDepthResponse": {
+        "type": "object",
+        "required": ["data", "more"],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookDepthEntry"
+            },
+            "maxItems": 1000
+          },
+          "more": {
+            "$ref": "#/components/schemas/more"
+          }
+        }
+      },
+      "BookDepthEntry": {
+        "type": "object",
+        "required": [
+          "timestamp",
+          "samples",
+          "mid",
+          "spread_bps",
+          "bid_depth",
+          "ask_depth"
+        ],
+        "properties": {
+          "timestamp": {
+            "$ref": "#/components/schemas/book_ts"
+          },
+          "samples": {
+            "$ref": "#/components/schemas/book_samples"
+          },
+          "mid": {
+            "$ref": "#/components/schemas/book_mid"
+          },
+          "spread_bps": {
+            "$ref": "#/components/schemas/spread_bps"
+          },
+          "bid_depth": {
+            "$ref": "#/components/schemas/BookDepthBands"
+          },
+          "ask_depth": {
+            "$ref": "#/components/schemas/BookDepthBands"
+          }
+        }
+      },
+      "book_samples": {
+        "type": "integer",
+        "x-js-safe-integer": true,
+        "description": "Number of 30-second snapshots in the bucket",
+        "example": 10
+      },
+      "book_mid": {
+        "type": "string",
+        "nullable": true,
+        "description": "Mean mid price ((best bid + best ask) / 2) over the bucket's two-sided snapshots",
+        "example": "102345.5"
+      },
+      "spread_bps": {
+        "type": "string",
+        "nullable": true,
+        "description": "Mean best bid/ask spread in bps of mid over the bucket's two-sided snapshots",
+        "example": "1.4"
+      },
+      "BookDepthBands": {
+        "type": "object",
+        "description": "Resting notional in quote units within N bps of mid on one side. Each value is null when the bucket has no two-sided snapshot.",
+        "required": ["5", "10", "20", "50", "100"],
+        "properties": {
+          "5": {
+            "type": "string",
+            "nullable": true,
+            "description": "Notional within 5 bps of mid",
+            "example": "125000.00"
+          },
+          "10": {
+            "type": "string",
+            "nullable": true,
+            "description": "Notional within 10 bps of mid",
+            "example": "310000.00"
+          },
+          "20": {
+            "type": "string",
+            "nullable": true,
+            "description": "Notional within 20 bps of mid",
+            "example": "640000.00"
+          },
+          "50": {
+            "type": "string",
+            "nullable": true,
+            "description": "Notional within 50 bps of mid",
+            "example": "1150000.00"
+          },
+          "100": {
+            "type": "string",
+            "nullable": true,
+            "description": "Notional within 100 bps of mid",
+            "example": "1420000.00"
+          }
+        }
       }
     },
     "responses": {

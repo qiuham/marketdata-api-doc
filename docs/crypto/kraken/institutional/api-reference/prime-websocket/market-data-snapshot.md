@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-websocket/market-data-snapshot'
-updated_at: 2026-12-03
+updated_at: 2026-12-04
 ---
 
 # Market Data Snapshot
@@ -53,7 +53,7 @@ By default, levels are size buckets taken from the Security `SizeBuckets`. Each 
 >
 > **Throttle** `string`
 >
-> Optional throttle duration for updates, defaults to configured MinMarketDataThrottle. A throttle is a time duration with units, for example `"300ms"` or `"500us"`. Valid time units are "ns", "us", "ms", "s".
+> Optional throttle duration for updates. Defaults to `100ms`, the minimum throttle configured for your account. A throttle is a time duration with units, for example `"300ms"` or `"1s"`. Valid time units are "ns", "us", "ms", "s".
 >
 > **PriceIncrement** `string`
 >

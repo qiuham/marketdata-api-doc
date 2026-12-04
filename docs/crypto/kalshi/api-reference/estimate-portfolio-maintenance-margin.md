@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/estimate-portfolio-maintenance-margin'
-updated_at: 2026-12-03
+updated_at: 2026-12-04
 ---
 
 # Estimate Portfolio Maintenance Margin

@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/websocket/public/Order-Book-Channel
 api_type: WebSocket
-updated_at: 2026-12-03 19:12:40.182641
+updated_at: 2026-12-04 19:05:35.506139
 ---
 
 # Depth Channel

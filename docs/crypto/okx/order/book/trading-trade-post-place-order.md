@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-trade-post-place-order
 anchor_id: order-book-trading-trade-post-place-order
 api_type: API
-updated_at: 2026-12-03 19:08:22.136161
+updated_at: 2026-12-04 19:02:18.617827
 ---
 
 # POST / Place order
@@ -244,8 +244,6 @@ Trade Mode, when placing an order, you need to specify the trade mode.
 **Spot mode:**  
 \- SPOT and OPTION buyer: cash  
 **Futures mode:**  
-\- Isolated MARGIN (spot margin isolated only): isolated  
-\- Cross MARGIN: cross  
 \- SPOT: cash  
 \- Cross FUTURES/SWAP/OPTION: cross  
 **Multi-currency margin mode:**  
@@ -567,8 +565,6 @@ tdMode
 **现货模式：**  
 \- 币币和期权买方：cash  
 **合约模式：**  
-\- 逐仓杠杆（仅限于现货杠杆逐仓）：isolated  
-\- 全仓杠杆：cross  
 \- 币币：cash  
 \- 全仓交割/永续/期权：cross  
 **跨币种保证金模式：**  

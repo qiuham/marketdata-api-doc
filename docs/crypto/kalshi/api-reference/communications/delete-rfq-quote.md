@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/communications/delete-rfq-quote'
-updated_at: 2026-12-03
+updated_at: 2026-12-04
 ---
 
 # Delete RFQ Quote
@@ -19,7 +19,7 @@ updated_at: 2026-12-03
 
 > [!NOTE]
 >
-> **Rate limit:** 2 tokens per request. See `GET /trade-api/v2/account/endpoint_costs` for current non-default endpoint costs.
+> **Rate limit:** 1 token per request. See `GET /trade-api/v2/account/endpoint_costs` for current non-default endpoint costs.
 
 
 ## OpenAPI

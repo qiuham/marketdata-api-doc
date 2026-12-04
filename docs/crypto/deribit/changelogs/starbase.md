@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/changelogs/starbase
 api_type: Changelog
-updated_at: 2026-12-03 19:10:00.160500
+updated_at: 2026-12-04 19:03:35.908888
 ---
 
 # Starbase API Changelog
@@ -59,6 +59,37 @@ The reject is sent regardless of the session's schema version. A decoder generat
 The same rule applies to orders and quotes submitted through the JSON-RPC API: [private/edit](https://docs.deribit.com/api-reference/trading/private-edit.md) and [private/edit\_by\_label](https://docs.deribit.com/api-reference/trading/private-edit_by_label.md) on a speed-bumped order are rejected, and in [private/mass\_quote](https://docs.deribit.com/api-reference/trading/private-mass_quote.md) a change to a speed-bumped quote is not applied. See the [JSON-RPC API Changelog](https://docs.deribit.com/changelogs/jsonrpc.md).
 
 See [Amending speed-bumped orders and quotes](https://docs.deribit.com/starbase/upcoming/speed-bumps.md#amending-speed-bumped-orders-and-quotes), [Amending an Order](https://docs.deribit.com/starbase/upcoming/amending-order.md), [Mass Quotes](https://docs.deribit.com/starbase/upcoming/mass-quotes.md) and [Rejection Reason Codes](https://docs.deribit.com/starbase/upcoming/binary-api-reference.md#rejection-reason-codes).
+
+**Starbase Testnet Update 04.12.2026**
+
+> [!NOTE]
+>
+> Available on testnet from 4 December 2026. The production release date will be announced in this changelog. Production is not affected until then.
+
+## API Changes
+
+### Order Entry
+
+**Cancel source on `OrdersCanceled`.** `OrdersCanceled` (310) now identifies the cancel request that caused a cancel. When one session cancels an order that another session submitted, the submitting session's `OrdersCanceled` carries the `correlationId` of that cancel request and the API key of the session that sent it. A client with several sessions can match it to the `CancelOrderResponse` on the cancelling session, and tell its own cancel apart from a cancel made elsewhere, for example in the web interface.
+
+* `cancelCorrelationId`: `correlationId` of the cancel request. For a cancel sent from another SBE session, it is the `correlationId` of that session's `CancelOrderRequest` or `CancelOrderByIdRequest`, the same value as on its `CancelOrderResponse`. For a cancel sent another way, it is an ID assigned by the gateway or system that sent the cancel
+* `cancelApiKeyId`: ID of the API key of the session that sent the cancel request. Null when there is none
+* Both fields are null on every other `OrdersCanceled`, for example after a mass cancel, an MMP trigger, a disconnect, an expiry or a liquidation
+* Routing is unchanged: the cancelling session receives `CancelOrderResponse` (220), and the submitting session receives `OrdersCanceled` with `cancelReason` = `12` (`BY_REQUEST`)
+
+> [!NOTE]
+>
+> **`OrdersCanceled` layout at schema version `25`.** On a session that negotiates schema version `25` or later, every `OrdersCanceled` has the new layout: the root block is 29 bytes instead of 17, and the `orders` group starts 12 bytes later. Size the root block from the message header `version`, which is `25` on these messages. Sessions below `25` receive the unchanged layout, without the two fields.
+
+### Schema
+
+The order entry SBE schema has been updated to version `25` (`semanticVersion` remains `1.5`). The update is available as the [testnet](https://docs.deribit.com/specifications/deribit-sbe-xmls/deribit-sbe-order-api-testnet.xml) order entry XML. The change is additive.
+
+* `OrdersCanceled` (310): new optional fields `cancelCorrelationId` (`int64`) and `cancelApiKeyId` (`int32`) at the end of the root block, after `flags` and before the `orders` group
+
+Schema version `23` (the `SPEED_BUMPED` reject reason) is released to production on 8 December 2026. The production release date of schema versions `24` and `25` will be announced in this changelog.
+
+See [OrdersCanceled (310)](https://docs.deribit.com/starbase/upcoming/unsolicited-events.md#orderscanceled-310) and [Cross-session cancels](https://docs.deribit.com/starbase/upcoming/cancelling-order.md#cross-session-cancels).
 
 **Starbase Testnet Update 24.11.2026**
 

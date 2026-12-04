@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/update-subtrader-group'
-updated_at: 2026-12-03
+updated_at: 2026-12-04
 ---
 
 # Update Subtrader Group

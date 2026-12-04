@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#funding-account
 anchor_id: funding-account
 api_type: API
-updated_at: 2026-12-03 19:08:29.206622
+updated_at: 2026-12-04 19:02:26.026088
 ---
 
 # Funding Account

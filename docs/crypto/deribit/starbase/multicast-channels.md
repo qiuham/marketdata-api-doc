@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/multicast-channels
 api_type: Starbase
-updated_at: 2026-12-03 19:10:20.456373
+updated_at: 2026-12-04 19:03:53.738636
 ---
 
 # Multicast Channels

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/notifications
 api_type: Guide
-updated_at: 2026-12-03 19:10:00.133527
+updated_at: 2026-12-04 19:03:37.639650
 ---
 
 # Notifications
@@ -134,7 +134,7 @@ Deribit provides two main categories of channels:
 
 Many channels support different notification intervals to control the frequency of updates:
 
-* **`raw`** - Immediate notifications for every change (order book only)
+* **`raw`** - Finest granularity. Changes are merged over at least 10 ms; ticker updates (`ticker.{instrument_name}.raw`) are sent at most once every 100 ms per instrument, except that a change of the best bid or best ask, or of the instrument state, is sent immediately
 * **`100ms`** - Notifications aggregated over 100 milliseconds
 * **`agg2`** - Dynamic value; can be changed by the technical team if needed, but by default no more often than 1 second
 

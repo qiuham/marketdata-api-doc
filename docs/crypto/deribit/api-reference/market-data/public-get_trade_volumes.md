@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-get_trade_volumes
 api_type: JSON-RPC
-updated_at: 2026-12-03 19:10:35.773822
+updated_at: 2026-12-04 19:04:02.112798
 ---
 
 # public/get_trade_volumes

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-market-data-get-call-auction-details
 anchor_id: order-book-trading-market-data-get-call-auction-details
 api_type: API
-updated_at: 2026-12-03 19:08:25.298021
+updated_at: 2026-12-04 19:02:21.985651
 ---
 
 # GET / Call auction details

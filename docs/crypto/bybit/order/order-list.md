@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/order/order-list
 api_type: Trading
-updated_at: 2026-12-03 19:00:19.788265
+updated_at: 2026-12-04 18:54:38.133166
 ---
 
 # Get Order History
@@ -13,6 +13,7 @@ rule
 
   * Starting **December 3, 2026** , omitting `orderStatus` excludes `Cancelled`, `Rejected`, and `Deactivated` orders from the results.
   * If `orderStatus` includes `Cancelled`, `Rejected`, or `Deactivated`, orders with those statuses are available only for the **past 24 hours**. The result set is limited to the **most recent 10,000 orders** across all requested statuses.
+  * Including `Cancelled` in `orderStatus` excludes partially filled orders. To retrieve partially filled orders, omit `orderStatus` or query by `orderId` or `orderLinkId`.
   * The orders **beyond 7 days** :   
 supports querying orders which have fills only, i.e., fully filled, partial filled but cancelled orders
 
@@ -284,6 +285,7 @@ nextPageCursor| string| Refer to the `cursor` request parameter
 
   * 自 **2026 年 12 月 3 日** 起，省略 `orderStatus` 時，結果會排除 `Cancelled`、`Rejected` 和 `Deactivated` 訂單。
   * 若 `orderStatus` 包含 `Cancelled`、`Rejected` 或 `Deactivated` 任一狀態，這三種狀態的訂單僅可查詢**過去 24 小時** 的紀錄。所有指定狀態合計最多返回**最近的 10,000 筆訂單** 。
+  * 若 `orderStatus` 包含 `Cancelled`，查詢結果會排除部分成交的訂單。若要查詢部分成交的訂單，請省略 `orderStatus`，或使用 `orderId` 或 `orderLinkId` 查詢。
   * **7天外的訂單** : 所有账户都只能查詢到有過成交的訂單, 即完全成交, 部分成交但最終取消的訂單
 
 

@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/api-reference/trade/cancel-wallet-orders'
-updated_at: 2026-12-03
+updated_at: 2026-12-04
 ---
 
 # Cancel wallet orders

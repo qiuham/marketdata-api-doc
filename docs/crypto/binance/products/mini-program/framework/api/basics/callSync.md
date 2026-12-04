@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/basics/callSync
 api_type: Guide
-updated_at: 2026-12-03 18:57:01.873060
+updated_at: 2026-12-04 18:51:13.569221
 ---
 
 # bn.callSync

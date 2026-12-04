@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/order/cancel-order
 api_type: Trading
-updated_at: 2026-12-03 19:00:17.787755
+updated_at: 2026-12-04 18:54:35.762732
 ---
 
 # Cancel Order

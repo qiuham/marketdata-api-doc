@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/account/instrument
 api_type: Account
-updated_at: 2026-12-03 18:58:08.814793
+updated_at: 2026-12-04 18:52:23.934500
 ---
 
 # Get Account Instruments Info

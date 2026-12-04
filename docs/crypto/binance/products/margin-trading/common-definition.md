@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/margin-trading/common-definition
 api_type: Guide
-updated_at: 2026-12-03 18:38:52.800855
+updated_at: 2026-12-04 18:33:00.028686
 ---
 
 # Public API Definitions

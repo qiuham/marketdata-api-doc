@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/agent-native/mcp-server
 api_type: Guide
-updated_at: 2026-12-03 18:35:18.228380
+updated_at: 2026-12-04 18:29:16.227114
 ---
 
 # MCP Server

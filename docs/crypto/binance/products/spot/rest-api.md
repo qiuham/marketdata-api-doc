@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/rest-api
 api_type: Guide
-updated_at: 2026-12-03 18:37:30.510072
+updated_at: 2026-12-04 18:31:38.728317
 ---
 
 # General REST API Information

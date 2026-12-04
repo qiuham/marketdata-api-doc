@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/user-data-streams
 api_type: WebSocket
-updated_at: 2026-12-03 18:39:57.282384
+updated_at: 2026-12-04 18:33:53.718474
 ---
 
 # User Data Streams
@@ -16,6 +16,14 @@ updated_at: 2026-12-03 18:39:57.282384
 - Doing a `DELETE` on a `listenKey` will close the stream and invalidate the `listenKey`.
 - Doing a `POST` on an account with an active `listenKey` will return the currently active
   `listenKey` and extend its validity for 60 minutes.
+- `listenKey` can be managed via the REST API
+  ([Start](/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/user-data-streams#start-user-data-stream),
+  [Keepalive](/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/user-data-streams#keepalive-user-data-stream),
+  [Close](/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/user-data-streams#close-user-data-stream))
+  or the WebSocket API
+  ([`userDataStream.start`](/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/ws-api/user-data-streams#start-user-data-stream),
+  [`userDataStream.ping`](/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/ws-api/user-data-streams#keepalive-user-data-stream),
+  [`userDataStream.stop`](/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/ws-api/user-data-streams#close-user-data-stream)).
 - The connection method for Websocket:
   - Base Url: **wss://fstream.binance.com/private**
   - User Data Streams are accessed at **/ws/\<listenKey\>**
@@ -440,6 +448,14 @@ When the `listenKey` used for the user data stream turns expired, this event wil
 - 可以通过`PUT`一个`listenKey`延长60分钟有效期，如收到`-1125`报错提示此`listenKey`不存在，建议重新使用`POST /fapi/v1/listenKey`生成`listenKey`
 - 可以通过`DELETE`一个 `listenKey` 立即关闭当前数据流，并使该`listenKey` 无效
 - 在具有有效`listenKey`的帐户上执行`POST`将返回当前有效的`listenKey`并将其有效期延长60分钟
+- `listenKey` 可通过 REST API
+  ([生成](/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/user-data-streams#start-user-data-stream)、
+  [延长有效期](/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/user-data-streams#keepalive-user-data-stream)、
+  [关闭](/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/user-data-streams#close-user-data-stream)) 或 WebSocket
+  API
+  ([`userDataStream.start`](/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/ws-api/user-data-streams#start-user-data-stream)、
+  [`userDataStream.ping`](/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/ws-api/user-data-streams#keepalive-user-data-stream)、
+  [`userDataStream.stop`](/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/ws-api/user-data-streams#close-user-data-stream)) 管理
 - 本篇所列出的websocket接口，连接方式如下：
   - Base Url: **wss://fstream.binance.com/private**
   - 订阅账户数据流的stream名称为 **/ws/\<listenKey\>**

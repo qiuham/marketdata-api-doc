@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/instrument-details/get-trading-instruments'
-updated_at: 2026-12-03
+updated_at: 2026-12-04
 ---
 
 # Get trading instruments
@@ -116,8 +116,14 @@ components:
         By default, includes all futures instrument types.
 
 
+        `futures_inverse` and `futures_vanilla` are deprecated: no such market
+        is live, and they will
+
+        be removed when single-collateral wallets are retired.
+
+
         Multi-value example:
-        `?contractType=futures_inverse&contractType=futures_vanilla`
+        `?contractType=flexible_futures&contractType=options`
       name: contractType
       in: query
       required: false
@@ -227,7 +233,9 @@ components:
           $ref: '#/components/schemas/DecimalDouble'
           description: Minimum order price increment.
         type:
-          description: Market type.
+          description: >-
+            Market type. `futures_inverse` and `futures_vanilla` only describe
+            settled legacy markets.
           type: string
           enum:
             - futures_inverse
@@ -235,10 +243,12 @@ components:
             - flexible_futures
             - options
         underlying:
-          description: |-
+          description: >-
             Underlying index code.
 
-            Only present for single-collateral markets.
+
+            Only present for legacy single-collateral markets, none of which is
+            live.
           type: string
         isin:
           description: International Securities Identification Number (ISIN).
@@ -313,7 +323,8 @@ components:
             rate.
 
 
-            Fee schedule UID.
+            Fee schedule UID. Absent when the market has no fee schedule
+            association.
           type: string
           format: uuid
         optionType:
@@ -370,7 +381,6 @@ components:
         - contractValueTradePrecision
         - postOnly
         - suspended
-        - feeScheduleUid
         - rebateLevels
         - mtf
         - tradfi
@@ -471,18 +481,21 @@ components:
 
           - `accountInactive`: The Futures account the request refers to is inactive
           - `accountNotFound`: The account the transfer request refers to could not be found
+          - `accountVerificationIncomplete`: The account has not completed derivatives verification
           - `apiLimitExceeded`: The API limit for the calling IP address has been exceeded
           - `authenticationError`: The request could not be authenticated
           - `cancelOnly`: The venue is in cancel-only mode and accepts only cancellations until it is lifted
           - `cannotTransferBonusCurrency`: Deprecated and no longer returned, since bonus currency has been removed
           - `cashAccountTypeAccessForbidden`: The account's platform does not give access to the requested wallet
           - `cashAccountTypeNotFound`: The requested wallet does not exist
+          - `derivativesTermsNotAccepted`: The derivatives terms have not been accepted
           - `insufficientFunds`: The amount requested for transfer is below the amount of funds available
           - `invalidAccount`: The Futures account the transfer request refers to is invalid
           - `invalidAmount`: The amount the transfer request refers to is invalid
           - `invalidArgument`: One or more arguments provided are invalid
           - `invalidCurrency`: The currency cannot be transferred between the requested wallets
           - `invalidUnit`: The unit the transfer request refers to is invalid
+          - `investorTypeNotEligible`: The investor category is not eligible for derivatives trading
           - `Json Parse Error`: The request failed to pass valid JSON as an argument
           - `marketUnavailable`: The market is currently unavailable
           - `nonceBelowThreshold`: The provided nonce is below the threshold
@@ -496,18 +509,21 @@ components:
       enum:
         - accountInactive
         - accountNotFound
+        - accountVerificationIncomplete
         - apiLimitExceeded
         - authenticationError
         - cancelOnly
         - cannotTransferBonusCurrency
         - cashAccountTypeAccessForbidden
         - cashAccountTypeNotFound
+        - derivativesTermsNotAccepted
         - insufficientFunds
         - invalidAccount
         - invalidAmount
         - invalidArgument
         - invalidCurrency
         - invalidUnit
+        - investorTypeNotEligible
         - Json Parse Error
         - marketUnavailable
         - nonceBelowThreshold

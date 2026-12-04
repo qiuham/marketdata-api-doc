@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/account/collateral-info
 api_type: Account
-updated_at: 2026-12-03 18:58:07.041364
+updated_at: 2026-12-04 18:52:22.031425
 ---
 
 # Get Collateral Info

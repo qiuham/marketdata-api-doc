@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/futures/cancel-pending-futures-sweep
 api_type: REST
-updated_at: 2026-12-03 19:04:34.239181
+updated_at: 2026-12-04 18:59:10.960693
 ---
 
 # Cancel Pending US Derivatives Sweep

@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/classic/websocket/contract/private/Cancel-Order-Channel
 api_type: WebSocket
-updated_at: 2026-12-03 19:11:44.146758
+updated_at: 2026-12-04 19:04:39.500559
 ---
 
 # Cancel Order Channel

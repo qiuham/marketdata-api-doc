@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/market-model
 api_type: Starbase
-updated_at: 2026-12-03 19:10:19.466934
+updated_at: 2026-12-04 19:03:53.055173
 ---
 
 # Market Model

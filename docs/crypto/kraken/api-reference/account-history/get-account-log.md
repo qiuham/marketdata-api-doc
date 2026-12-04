@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/account-history/get-account-log'
-updated_at: 2026-12-03
+updated_at: 2026-12-04
 ---
 
 # Get account log
@@ -122,6 +122,8 @@ paths:
         - description: Types of entry to filter by. Only these types will be returned.
           name: info
           in: query
+          style: form
+          explode: true
           required: false
           schema:
             type: array
@@ -214,6 +216,7 @@ paths:
         '429':
           $ref: '#/components/responses/RateLimited'
       security:
+        - futures-session-bearer: []
         - general-api-key-read-only: []
           authent: []
 components:
