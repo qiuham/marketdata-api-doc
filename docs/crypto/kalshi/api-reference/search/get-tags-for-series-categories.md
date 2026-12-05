@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/search/get-tags-for-series-categories'
-updated_at: 2026-12-04
+updated_at: 2026-12-05
 ---
 
 # Get Tags for Series Categories

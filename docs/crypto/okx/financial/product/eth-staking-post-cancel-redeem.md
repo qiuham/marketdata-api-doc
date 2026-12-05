@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#financial-product-eth-staking-post-cancel-redeem
 anchor_id: financial-product-eth-staking-post-cancel-redeem
 api_type: API
-updated_at: 2026-12-04 19:02:27.629198
+updated_at: 2026-12-05 18:58:07.528035
 ---
 
 # POST / Cancel redeem

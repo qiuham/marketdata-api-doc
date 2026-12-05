@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/trades
 api_type: Starbase
-updated_at: 2026-12-04 19:03:52.147446
+updated_at: 2026-12-05 18:59:18.308471
 ---
 
 # Trades

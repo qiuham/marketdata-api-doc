@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/basics/onThemeChange
 api_type: Guide
-updated_at: 2026-12-04 18:50:17.463675
+updated_at: 2026-12-05 18:45:37.256002
 ---
 
 # bn.onThemeChange

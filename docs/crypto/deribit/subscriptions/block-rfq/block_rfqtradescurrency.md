@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/block-rfq/block_rfqtradescurrency
 api_type: WebSocket
-updated_at: 2026-12-04 19:03:49.050699
+updated_at: 2026-12-05 18:59:16.691716
 ---
 
 # block_rfq.trades.(currency)
@@ -499,7 +499,7 @@ securitySchemes: []
 ## Related topics
 
 - [Deribit Block RFQ API Walkthrough](https://docs.deribit.com/articles/block-rfq-api-walkthrough.md)
-- [Notifications](https://docs.deribit.com/articles/notifications.md)
 - [JSON-RPC API Changelog](https://docs.deribit.com/changelogs/jsonrpc.md)
+- [Notifications](https://docs.deribit.com/articles/notifications.md)
 - [Trades](https://docs.deribit.com/starbase/trades.md)
 - [block_rfq.maker.(currency) ](https://docs.deribit.com/subscriptions/block-rfq/block_rfqmakercurrency.md)

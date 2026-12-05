@@ -10,7 +10,7 @@ provider_name: Bitfinex
 product: api
 product_id: bitfinex
 source_url: 'https://docs.bitfinex.com/reference/rest-auth-calc-deriv-collateral-limits'
-updated_at: 2026-12-04
+updated_at: 2026-12-05
 ---
 
 # Derivative Position Collateral Limits

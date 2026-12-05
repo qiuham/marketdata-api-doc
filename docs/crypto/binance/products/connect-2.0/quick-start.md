@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/connect-2.0/quick-start
 api_type: Guide
-updated_at: 2026-12-04 18:35:20.056530
+updated_at: 2026-12-05 18:32:11.765519
 ---
 
 # Getting Started

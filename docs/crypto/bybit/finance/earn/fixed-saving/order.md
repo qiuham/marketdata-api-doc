@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/earn/fixed-saving/order
 api_type: REST
-updated_at: 2026-12-04 18:53:50.929336
+updated_at: 2026-12-05 18:49:06.355940
 ---
 
 # Get Order List

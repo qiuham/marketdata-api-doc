@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#financial-product-okusd-get-okusd-limits
 anchor_id: financial-product-okusd-get-okusd-limits
 api_type: API
-updated_at: 2026-12-04 19:02:27.934716
+updated_at: 2026-12-05 18:58:07.681611
 ---
 
 # GET / OKUSD limits

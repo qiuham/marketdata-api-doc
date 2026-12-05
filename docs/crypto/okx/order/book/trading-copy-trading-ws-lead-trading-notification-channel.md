@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-copy-trading-ws-lead-trading-notification-channel
 anchor_id: order-book-trading-copy-trading-ws-lead-trading-notification-channel
 api_type: WebSocket
-updated_at: 2026-12-04 19:02:21.655732
+updated_at: 2026-12-05 18:58:03.567373
 ---
 
 # WS / Lead trading notification channel

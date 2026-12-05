@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account
 anchor_id: trading-account
 api_type: API
-updated_at: 2026-12-04 19:02:15.345365
+updated_at: 2026-12-05 18:57:59.429852
 ---
 
 # Trading Account
@@ -8494,11 +8494,6 @@ details | Array of objects | 各币种资产详细信息
 > autoLendMtAmt | String | 自动借出已匹配量  
 当 autoLendStatus 为 `unsupported/off/pending` 时返回 0  
 当 autoLendStatus 为 `active` 时返回已匹配量  
-> autoLendAmt | String | 该币种自动借出／自动质押的金额，以币种数量的十进制字符串表示，例如 `"1.25"`；无对应金额时返回 `"0"`。  
-> autoStakingStatus | String | 该币种自动质押状态。  
-`unsupported`：不支持  
-`off`：支持但未开启  
-`active`：已开启  
   
   * 更多字段详情，请参考以下产品文档：  
 [合约账户全仓交易规则](https://www.okx.com/zh-hans/help/iii-single-currency-margin-cross-margin-trading)  

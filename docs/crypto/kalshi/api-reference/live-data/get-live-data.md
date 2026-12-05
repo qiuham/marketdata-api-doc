@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/live-data/get-live-data'
-updated_at: 2026-12-04
+updated_at: 2026-12-05
 ---
 
 # Get Live Data

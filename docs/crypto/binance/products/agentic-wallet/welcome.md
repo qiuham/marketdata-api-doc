@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/agentic-wallet/welcome
 api_type: Guide
-updated_at: 2026-12-04 18:37:56.832820
+updated_at: 2026-12-05 18:34:31.153040
 ---
 
 # Binance Agentic Wallet

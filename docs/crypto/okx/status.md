@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#status
 anchor_id: status
 api_type: API
-updated_at: 2026-12-04 19:02:28.653460
+updated_at: 2026-12-05 18:58:08.152048
 ---
 
 # Status

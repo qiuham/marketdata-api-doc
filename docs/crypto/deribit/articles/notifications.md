@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/notifications
 api_type: Guide
-updated_at: 2026-12-04 19:03:37.639650
+updated_at: 2026-12-05 18:59:15.007526
 ---
 
 # Notifications
@@ -115,8 +115,6 @@ Deribit provides two main categories of channels:
 > * **[Instrument State](https://docs.deribit.com/subscriptions/market-data/instrumentstatekindcurrency.md)** (`instrument.state.{kind}.{currency}`) - Instrument state updates by kind and currency
 > * **[Mark Price (Options)](https://docs.deribit.com/subscriptions/market-data/markpriceoptionsindex_name.md)** (`markprice.options.{index_name}`) - Options mark price updates
 > * **[Block RFQ Trades](https://docs.deribit.com/subscriptions/block-rfq/block_rfqtradescurrency.md)** (`block_rfq.trades.{currency}`) - Block RFQ trade information
-> * **[Block Trade Confirmations](https://docs.deribit.com/subscriptions/block-trade/block_trade_confirmations.md)** (`block_trade_confirmations`) - Block Trade confirmation updates
-> * **[Block Trade Confirmations (Currency)](https://docs.deribit.com/subscriptions/block-trade/block_trade_confirmationscurrency.md)** (`block_trade_confirmations.{currency}`) - Block Trade confirmations filtered by currency
 
 > [tab] Private Channels
 >
@@ -129,6 +127,8 @@ Deribit provides two main categories of channels:
 > * **[MMP Triggers](https://docs.deribit.com/subscriptions/user/usermmp_triggerindex_name.md)** (`user.mmp_trigger.{index_name}`) - Market Maker Protection triggers
 > * **[Access Log](https://docs.deribit.com/subscriptions/user/useraccess_log.md)** (`user.access_log`) - API access logging
 > * **[User Locks](https://docs.deribit.com/subscriptions/user/userlock.md)** (`user.lock`) - Account lock status
+> * **[Block Trade Confirmations](https://docs.deribit.com/subscriptions/block-trade/block_trade_confirmations.md)** (`block_trade_confirmations`) - Block Trade confirmation updates
+> * **[Block Trade Confirmations (Currency)](https://docs.deribit.com/subscriptions/block-trade/block_trade_confirmationscurrency.md)** (`block_trade_confirmations.{currency}`) - Block Trade confirmations filtered by currency
 
 ## Notification Intervals
 

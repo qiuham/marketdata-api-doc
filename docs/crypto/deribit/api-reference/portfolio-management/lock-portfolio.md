@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/portfolio-management/lock-portfolio
 api_type: JSON-RPC
-updated_at: 2026-12-04 19:03:52.746719
+updated_at: 2026-12-05 18:59:18.579807
 ---
 
 # Lock Portfolio
@@ -143,5 +143,5 @@ components:
 - [Portfolio Management](https://docs.deribit.com/starbase/portfolio-management.md)
 - [Starbase API Rate Limits](https://docs.deribit.com/starbase/api-rate-limits.md)
 - [Creating a Starbase API Key](https://docs.deribit.com/starbase/creating-api-key.md)
-- [Notifications](https://docs.deribit.com/articles/notifications.md)
 - [Order Management](https://docs.deribit.com/articles/order-management-best-practices.md)
+- [Notifications](https://docs.deribit.com/articles/notifications.md)

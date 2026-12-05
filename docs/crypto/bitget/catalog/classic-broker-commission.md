@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/classic-broker-commission
 api_type: REST
-updated_at: 2026-12-04 19:05:46.798969
+updated_at: 2026-12-05 19:00:55.087761
 ---
 
 # Classic Broker Commission API

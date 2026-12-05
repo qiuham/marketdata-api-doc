@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/spot-x/launchpool/launchpool-user-history
 api_type: REST
-updated_at: 2026-12-04 18:54:04.929835
+updated_at: 2026-12-05 18:49:24.320492
 ---
 
 # Get Launchpool User History

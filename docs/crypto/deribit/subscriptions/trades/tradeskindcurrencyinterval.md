@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/trades/tradeskindcurrencyinterval
 api_type: WebSocket
-updated_at: 2026-12-04 19:03:43.163862
+updated_at: 2026-12-05 18:59:15.621731
 ---
 
 # trades.(kind).(currency).(interval)
@@ -603,6 +603,6 @@ securitySchemes: []
 
 - [user.trades.(kind).(currency).(interval) ](https://docs.deribit.com/subscriptions/user/usertradeskindcurrencyinterval.md)
 - [user.combo_trades.(kind).(currency).(interval) ](https://docs.deribit.com/subscriptions/user/usercombo_tradeskindcurrencyinterval.md)
-- [Notifications](https://docs.deribit.com/articles/notifications.md)
 - [Spot Trading: Deribit and Coinbase-Routed Instruments](https://docs.deribit.com/articles/spot-trading-venues.md)
+- [Notifications](https://docs.deribit.com/articles/notifications.md)
 - [Using the currency Parameter](https://docs.deribit.com/articles/currency-parameter.md)

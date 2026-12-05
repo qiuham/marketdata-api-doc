@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-grid-trading-get-rsi-back-testing-public
 anchor_id: order-book-trading-grid-trading-get-rsi-back-testing-public
 api_type: API
-updated_at: 2026-12-04 19:02:20.140616
+updated_at: 2026-12-05 18:58:02.604142
 ---
 
 # GET / RSI back testing (public)

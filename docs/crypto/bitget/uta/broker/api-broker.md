@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/broker/api-broker
 api_type: Guide
-updated_at: 2026-12-04 19:04:58.007210
+updated_at: 2026-12-05 19:00:10.952568
 ---
 
 # API Broker

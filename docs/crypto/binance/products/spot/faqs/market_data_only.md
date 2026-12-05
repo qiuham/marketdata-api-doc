@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/faqs/market_data_only
 api_type: Guide
-updated_at: 2026-12-04 18:39:01.357749
+updated_at: 2026-12-05 18:35:26.912982
 ---
 
 # Market Data Only URLs

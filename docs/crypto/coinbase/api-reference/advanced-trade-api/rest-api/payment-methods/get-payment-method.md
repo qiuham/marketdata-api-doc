@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/payment-methods/get-payment-method
 api_type: REST
-updated_at: 2026-12-04 18:59:11.689282
+updated_at: 2026-12-05 18:55:01.117097
 ---
 
 # Get Payment Method

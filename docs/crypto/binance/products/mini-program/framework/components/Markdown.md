@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/Markdown
 api_type: Guide
-updated_at: 2026-12-04 18:45:17.032418
+updated_at: 2026-12-05 18:41:06.470634
 ---
 
 # markdown

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/device/startDeviceMotionListening
 api_type: Guide
-updated_at: 2026-12-04 18:49:39.619410
+updated_at: 2026-12-05 18:45:03.193460
 ---
 
 # bn.startDeviceMotionListening

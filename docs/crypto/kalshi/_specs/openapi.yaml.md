@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/openapi.yaml'
-updated_at: 2026-12-04
+updated_at: 2026-12-05
 ---
 
 # openapi.yaml
@@ -3313,6 +3313,36 @@ paths:
           $ref: '#/components/responses/UnauthorizedError'
         '409':
           $ref: '#/components/responses/CreateQuoteConflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /communications/quotes/stats:
+    get:
+      operationId: GetQuoteStats
+      summary: Get Quote Stats
+      description: |
+        How many of your latest 10,000 accepted quotes you confirmed, and how many count toward the [quote timeout](/getting_started/rfqs#post-only-quotes).
+
+        **Quote burst:** once an hour, if you would be timed out, you get a three-minute burst instead, during which a lower confirmation rate is allowed.
+
+        **Rate limit:** one request per second, in its own bucket.
+      tags:
+        - communications
+      security:
+        - kalshiAccessKey: []
+          kalshiAccessSignature: []
+          kalshiAccessTimestamp: []
+      responses:
+        '200':
+          description: Quote stats retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetQuoteStatsResponse'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '429':
+          $ref: '#/components/responses/RateLimitError'
         '500':
           $ref: '#/components/responses/InternalServerError'
 
@@ -10305,6 +10335,42 @@ components:
         quote:
           $ref: '#/components/schemas/Quote'
           description: The details of the requested quote
+
+    GetQuoteStatsResponse:
+      type: object
+      required:
+        - single
+        - batch
+      properties:
+        single:
+          allOf:
+            - $ref: '#/components/schemas/QuoteCounts'
+          description: Your accepted quotes on single RFQs.
+        batch:
+          allOf:
+            - $ref: '#/components/schemas/QuoteCounts'
+          description: Your accepted quotes on RFQ batches. An accepted batch quote counts once.
+        last_burst_started_ts:
+          type: string
+          format: date-time
+          description: When your latest burst began. Omitted if you have had none.
+
+    QuoteCounts:
+      type: object
+      required:
+        - accepted_count
+        - confirmed_count
+        - penalized_count
+      properties:
+        accepted_count:
+          type: integer
+          description: Accepted quotes.
+        confirmed_count:
+          type: integer
+          description: Of those, the quotes you confirmed, apart from any in `penalized_count`.
+        penalized_count:
+          type: integer
+          description: Of those, the quotes cancelled in a way that counts toward your quote timeout.
 
     CreateQuoteRequest:
       type: object

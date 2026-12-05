@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/wallet/private-submit_transfer_to_subaccount
 api_type: JSON-RPC
-updated_at: 2026-12-04 19:04:07.965702
+updated_at: 2026-12-05 18:59:26.219512
 ---
 
 # private/submit_transfer_to_subaccount

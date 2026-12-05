@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/futures/ws/zh_CN
 api_type: WebSocket
-updated_at: 2026-12-04 19:01:41.227932
+updated_at: 2026-12-05 18:57:15.932155
 ---
 
 # Gate Futures WebSocket v4.0.0

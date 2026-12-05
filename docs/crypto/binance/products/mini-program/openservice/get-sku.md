@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/openservice/get-sku
 api_type: Guide
-updated_at: 2026-12-04 18:39:59.141506
+updated_at: 2026-12-05 18:36:17.779073
 ---
 
 # GetSKU

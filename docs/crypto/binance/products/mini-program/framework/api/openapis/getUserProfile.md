@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/openapis/getUserProfile
 api_type: Guide
-updated_at: 2026-12-04 18:47:13.931307
+updated_at: 2026-12-05 18:42:55.746265
 ---
 
 # bn.getUserProfile

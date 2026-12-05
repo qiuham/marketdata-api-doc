@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-download-report
 api_type: Guide
-updated_at: 2026-12-04 18:37:11.679497
+updated_at: 2026-12-05 18:33:49.772187
 ---
 
 # Download Report

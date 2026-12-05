@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/rendering-cache
 api_type: Guide
-updated_at: 2026-12-04 18:40:27.664861
+updated_at: 2026-12-05 18:36:42.847528
 ---
 
 # Initial Rendering Cache

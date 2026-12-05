@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/advanced-trading-institutional-loan/api/rest-api
 api_type: REST
-updated_at: 2026-12-04 18:51:51.214157
+updated_at: 2026-12-05 18:46:55.990086
 ---
 
 # Institutional Loan REST API

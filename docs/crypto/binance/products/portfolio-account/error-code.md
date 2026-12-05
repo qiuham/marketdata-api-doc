@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/portfolio-account/error-code
 api_type: Guide
-updated_at: 2026-12-04 18:32:10.943494
+updated_at: 2026-12-05 18:29:23.812561
 ---
 
 # Error Codes

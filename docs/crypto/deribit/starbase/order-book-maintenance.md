@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/order-book-maintenance
 api_type: Starbase
-updated_at: 2026-12-04 19:03:51.921389
+updated_at: 2026-12-05 18:59:18.198431
 ---
 
 # Maintaining the order book

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/block-rfq/block_rfqtakercurrency
 api_type: WebSocket
-updated_at: 2026-12-04 19:03:48.628980
+updated_at: 2026-12-05 18:59:16.474853
 ---
 
 # block_rfq.taker.(currency)

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-get_account_summaries
 api_type: JSON-RPC
-updated_at: 2026-12-04 19:03:55.340199
+updated_at: 2026-12-05 18:59:20.092967
 ---
 
 # private/get_account_summaries

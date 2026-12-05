@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/api-reference/markets/get-market-by-token'
-updated_at: 2026-12-04
+updated_at: 2026-12-05
 ---
 
 # 按 Token 获取市场

@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/convert/commit-convert-trade
 api_type: Trading
-updated_at: 2026-12-04 18:59:10.603563
+updated_at: 2026-12-05 18:54:59.888137
 ---
 
 # Commit Convert Trade

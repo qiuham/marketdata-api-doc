@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-order-payer-verification
 api_type: Guide
-updated_at: 2026-12-04 18:37:04.480944
+updated_at: 2026-12-05 18:33:42.851433
 ---
 
 # Payment Payer Verification

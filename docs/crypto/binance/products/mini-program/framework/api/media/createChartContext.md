@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/media/createChartContext
 api_type: Guide
-updated_at: 2026-12-04 18:48:08.165563
+updated_at: 2026-12-05 18:43:43.017472
 ---
 
 # bn.createChartContext

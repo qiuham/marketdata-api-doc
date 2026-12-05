@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/devtools/local-panels
 api_type: Guide
-updated_at: 2026-12-04 18:41:03.134382
+updated_at: 2026-12-05 18:37:15.534850
 ---
 
 # Local Panels

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/core-trading-convert/api/rest-api
 api_type: REST
-updated_at: 2026-12-04 18:51:47.332601
+updated_at: 2026-12-05 18:46:52.458503
 ---
 
 # Convert REST API

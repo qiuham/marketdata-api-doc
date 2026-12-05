@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/market-data/markpriceoptionsindex_name
 api_type: WebSocket
-updated_at: 2026-12-04 19:03:42.069949
+updated_at: 2026-12-05 18:59:15.408413
 ---
 
 # markprice.options.(index_name)
@@ -332,8 +332,8 @@ securitySchemes: []
 
 ## Related topics
 
-- [Options Data Collection](https://docs.deribit.com/articles/options-data-collection-best-practices.md)
 - [Notifications](https://docs.deribit.com/articles/notifications.md)
+- [Options Data Collection](https://docs.deribit.com/articles/options-data-collection-best-practices.md)
 - [JSON-RPC API Changelog](https://docs.deribit.com/changelogs/jsonrpc.md)
 - [deribit_volatility_index.(index_name) ](https://docs.deribit.com/subscriptions/market-data/deribit_volatility_indexindex_name.md)
 - [estimated_expiration_price.(index_name) ](https://docs.deribit.com/subscriptions/market-data/estimated_expiration_priceindex_name.md)

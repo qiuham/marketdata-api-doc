@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-technical-service-provider-query-config
 api_type: Guide
-updated_at: 2026-12-04 18:36:33.436656
+updated_at: 2026-12-05 18:33:16.039955
 ---
 
 # Query Scopes

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/sdks-tools/connectors/cpp
 api_type: Guide
-updated_at: 2026-12-04 18:29:43.340000
+updated_at: 2026-12-05 18:27:08.921189
 ---
 
 # C++

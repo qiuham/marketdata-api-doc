@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/order-management/get-open-orders'
-updated_at: 2026-12-04
+updated_at: 2026-12-05
 ---
 
 # Get open orders

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/vip-and-institutional-link-plus/api/rest-api
 api_type: REST
-updated_at: 2026-12-04 18:51:58.557424
+updated_at: 2026-12-05 18:47:00.485514
 ---
 
 # Link Plus REST API

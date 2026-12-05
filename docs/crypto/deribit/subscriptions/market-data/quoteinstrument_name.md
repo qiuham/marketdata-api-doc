@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/market-data/quoteinstrument_name
 api_type: WebSocket
-updated_at: 2026-12-04 19:03:40.058732
+updated_at: 2026-12-05 18:59:15.288032
 ---
 
 # quote.(instrument_name)

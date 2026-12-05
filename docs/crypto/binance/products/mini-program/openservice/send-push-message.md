@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/openservice/send-push-message
 api_type: Guide
-updated_at: 2026-12-04 18:39:51.399332
+updated_at: 2026-12-05 18:36:11.261711
 ---
 
 # SendPushMessage

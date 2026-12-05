@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/discount-buy/create-order
 api_type: REST
-updated_at: 2026-12-04 18:53:27.537461
+updated_at: 2026-12-05 18:48:41.179490
 ---
 
 # Place Order

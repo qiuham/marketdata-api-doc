@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/devtools/simulator
 api_type: Guide
-updated_at: 2026-12-04 18:40:53.109365
+updated_at: 2026-12-05 18:37:05.840025
 ---
 
 # Simulator

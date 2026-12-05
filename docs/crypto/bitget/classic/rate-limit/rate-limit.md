@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/classic/rate-limit/rate-limit
 api_type: Rate Limit
-updated_at: 2026-12-04 19:04:33.266870
+updated_at: 2026-12-05 18:59:48.673767
 ---
 
 # VIP Rate Limit Rules

@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/api-reference/get-builder-profile-and-eligibility'
-updated_at: 2026-12-04
+updated_at: 2026-12-05
 ---
 
 # Get builder profile and eligibility

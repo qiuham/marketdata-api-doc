@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/classic/fastapi-integration-guide
 api_type: Guide
-updated_at: 2026-12-04 19:04:32.778414
+updated_at: 2026-12-05 18:59:48.337587
 ---
 
 # FastAPI Integration Guide

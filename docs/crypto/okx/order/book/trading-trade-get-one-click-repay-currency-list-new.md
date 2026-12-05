@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-trade-get-one-click-repay-currency-list-new
 anchor_id: order-book-trading-trade-get-one-click-repay-currency-list-new
 api_type: API
-updated_at: 2026-12-04 19:02:18.970050
+updated_at: 2026-12-05 18:58:01.840759
 ---
 
 # GET / One-click repay currency list (New)

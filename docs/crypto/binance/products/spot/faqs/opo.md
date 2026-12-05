@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/faqs/opo
 api_type: Guide
-updated_at: 2026-12-04 18:38:58.597113
+updated_at: 2026-12-05 18:35:24.105545
 ---
 
 # One Pays the Other (OPO)

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/alpha/prediction/order-book
 api_type: REST
-updated_at: 2026-12-04 18:52:34.913001
+updated_at: 2026-12-05 18:47:35.950002
 ---
 
 # Get Order Book

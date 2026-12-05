@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/authentication/private-logout
 api_type: JSON-RPC
-updated_at: 2026-12-04 19:03:54.096223
+updated_at: 2026-12-05 18:59:19.490595
 ---
 
 # private/logout

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/earn/easy-onchain/create-order
 api_type: REST
-updated_at: 2026-12-04 18:53:47.604606
+updated_at: 2026-12-05 18:49:01.482787
 ---
 
 # Stake / Redeem

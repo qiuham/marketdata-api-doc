@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/faqs/api_key_types
 api_type: Guide
-updated_at: 2026-12-04 18:39:04.110014
+updated_at: 2026-12-05 18:35:29.840944
 ---
 
 # API Key Types

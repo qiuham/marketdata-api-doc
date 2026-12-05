@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/interface/startPullDownRefresh
 api_type: Guide
-updated_at: 2026-12-04 18:48:36.280918
+updated_at: 2026-12-05 18:44:07.358487
 ---
 
 # bn.startPullDownRefresh

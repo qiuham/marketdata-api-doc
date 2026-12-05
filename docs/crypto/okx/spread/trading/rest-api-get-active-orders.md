@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#spread-trading-rest-api-get-active-orders
 anchor_id: spread-trading-rest-api-get-active-orders
 api_type: REST
-updated_at: 2026-12-04 19:02:23.642203
+updated_at: 2026-12-05 18:58:04.884818
 ---
 
 # Get active orders

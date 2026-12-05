@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#block-trading-rest-api-set-mmp
 anchor_id: block-trading-rest-api-set-mmp
 api_type: REST
-updated_at: 2026-12-04 19:02:22.769350
+updated_at: 2026-12-05 18:58:04.300098
 ---
 
 # Set MMP

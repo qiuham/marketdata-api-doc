@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/block-trade/block_trade_confirmations
 api_type: WebSocket
-updated_at: 2026-12-04 19:03:43.387341
+updated_at: 2026-12-05 18:59:15.750654
 ---
 
 # block_trade_confirmations
@@ -469,7 +469,7 @@ securitySchemes: []
 ## Related topics
 
 - [block_trade_confirmations.(currency) ](https://docs.deribit.com/subscriptions/block-trade/block_trade_confirmationscurrency.md)
-- [Voice Broker Trading API](https://docs.deribit.com/articles/voice-broker-trading-api.md)
 - [Notifications](https://docs.deribit.com/articles/notifications.md)
+- [Voice Broker Trading API](https://docs.deribit.com/articles/voice-broker-trading-api.md)
 - [JSON-RPC API Changelog](https://docs.deribit.com/changelogs/jsonrpc.md)
 - [Block Trading](https://docs.deribit.com/articles/block-trading-api.md)

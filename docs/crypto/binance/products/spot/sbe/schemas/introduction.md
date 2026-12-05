@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/sbe/schemas/introduction
 api_type: SBE
-updated_at: 2026-12-04 18:44:33.828497
+updated_at: 2026-12-05 18:40:27.697452
 ---
 
 # SBE

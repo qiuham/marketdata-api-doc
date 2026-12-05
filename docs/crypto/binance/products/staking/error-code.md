@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/staking/error-code
 api_type: Guide
-updated_at: 2026-12-04 18:31:04.737916
+updated_at: 2026-12-05 18:28:23.795826
 ---
 
 # Error Codes

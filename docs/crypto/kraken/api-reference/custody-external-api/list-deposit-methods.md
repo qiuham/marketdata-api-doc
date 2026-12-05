@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/custody-external-api/list-deposit-methods'
-updated_at: 2026-12-04
+updated_at: 2026-12-05
 ---
 
 # List deposit methods

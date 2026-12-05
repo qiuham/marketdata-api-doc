@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading
 anchor_id: order-book-trading
 api_type: API
-updated_at: 2026-12-04 19:02:18.172418
+updated_at: 2026-12-05 18:58:01.315769
 ---
 
 # Order Book Trading
@@ -27824,7 +27824,7 @@ tradeQuoteCcy | String | 用于交易的计价币种。
 
 获取策略委托订单，首次订阅不推送，只有当下单、撤单等事件触发时，推送数据
 
-**推送限制：** 对于计划委托（`ordType=trigger`），触发后因余额不足导致委托失败（`failCode=51008`）时，本频道目前不会推送相应的 `order_failed` 状态更新。请通过 REST API 查询策略委托单状态及失败原因。
+**推送限制：** 对于币币计划委托（`instType=SPOT`、`ordType=trigger`），触发后因余额不足导致委托失败（`failCode=51008`）时，本频道目前不会推送相应的 `order_failed` 状态更新。请通过 REST API 查询策略委托单状态及失败原因。
 
 #### 服务地址
 
@@ -28130,7 +28130,7 @@ data | Array of objects | 订阅的数据
 `order_failed`：委托失败  
 `partially_failed`：部分委托失败  
 `partially_effective`: 部分生效  
-注意：计划委托触发后因余额不足（`failCode=51008`）导致的 `order_failed` 状态更新目前不推送，详见本频道的推送限制说明。  
+注意：币币计划委托触发后因余额不足（`failCode=51008`）导致的 `order_failed` 状态更新目前不推送，详见本频道的推送限制说明。  
 > tpTriggerPx | String | 止盈触发价  
 > tpTriggerPxType | String | 止盈触发价类型  
 `last`：最新价格  
@@ -28172,7 +28172,7 @@ data | Array of objects | 订阅的数据
 > reduceOnly | String | 是否只减仓，`true` 或 `false`  
 > failCode | String | 策略触发失败的原因码。对于本频道推送的数据，已撤销和已生效时为空字符串，委托失败时有值。  
 仅适用于单向止盈止损委托、双向止盈止损委托、移动止盈止损委托、计划委托。  
-注意：计划委托触发后因余额不足（`failCode=51008`）导致委托失败时，本频道目前不推送该事件，请通过 REST API 查询。  
+注意：币币计划委托触发后因余额不足（`failCode=51008`）导致委托失败时，本频道目前不推送该事件，请通过 REST API 查询。  
 > algoClOrdId | String | 客户自定义策略订单ID  
 > reqId | String | 修改订单时使用的request ID，如果没有修改，该字段为""  
 > amendResult | String | 修改订单的结果  

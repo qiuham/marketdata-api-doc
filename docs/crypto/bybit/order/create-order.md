@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/order/create-order
 api_type: Trading
-updated_at: 2026-12-04 18:54:35.858835
+updated_at: 2026-12-05 18:49:55.180904
 ---
 
 # Place Order

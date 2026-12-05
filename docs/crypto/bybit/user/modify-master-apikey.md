@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/user/modify-master-apikey
 api_type: REST
-updated_at: 2026-12-04 18:55:23.545401
+updated_at: 2026-12-05 18:50:48.151962
 ---
 
 # Modify Master API Key

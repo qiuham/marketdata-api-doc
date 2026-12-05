@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/position/close-position
 api_type: Position
-updated_at: 2026-12-04 18:54:44.791918
+updated_at: 2026-12-05 18:50:04.674501
 ---
 
 # Get Closed Options Positions

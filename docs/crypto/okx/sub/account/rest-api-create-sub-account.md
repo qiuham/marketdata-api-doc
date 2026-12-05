@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#sub-account-rest-api-create-sub-account
 anchor_id: sub-account-rest-api-create-sub-account
 api_type: REST
-updated_at: 2026-12-04 19:02:27.038216
+updated_at: 2026-12-05 18:58:07.144358
 ---
 
 # Create sub-account

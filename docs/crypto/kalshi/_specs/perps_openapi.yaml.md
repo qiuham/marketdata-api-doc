@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/perps_openapi.yaml'
-updated_at: 2026-12-04
+updated_at: 2026-12-05
 ---
 
 # perps_openapi.yaml
@@ -3533,6 +3533,7 @@ components:
         - ticker
         - status
         - title
+        - underlying_ticker
         - contract_size
         - underlying_multiplier
         - tick_size
@@ -3554,6 +3555,9 @@ components:
           type: string
         title:
           type: string
+        underlying_ticker:
+          type: string
+          description: Ticker of the market's underlying. For stock perps it is the stock's ticker, for example `AAPL`. For other markets it is the symbol of the index or price feed the market tracks, for example `BRTI`. Empty when the market has no underlying.
         expiration_ts:
           type: string
           format: date-time

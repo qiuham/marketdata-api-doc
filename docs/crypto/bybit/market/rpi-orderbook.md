@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/market/rpi-orderbook
 api_type: Market Data
-updated_at: 2026-12-04 18:54:19.066296
+updated_at: 2026-12-05 18:49:37.561988
 ---
 
 # Get RPI Orderbook

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#spread-trading-rest-api-amend-order
 anchor_id: spread-trading-rest-api-amend-order
 api_type: REST
-updated_at: 2026-12-04 19:02:23.611375
+updated_at: 2026-12-05 18:58:04.863775
 ---
 
 # Amend order
