@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/withdraw/questionnaire
 api_type: REST
-updated_at: 2026-12-05 18:48:07.229287
+updated_at: 2026-12-06 18:50:42.890996
 ---
 
 # Questionnaire

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/interface/showDiagnosticPage
 api_type: Guide
-updated_at: 2026-12-05 18:44:20.518262
+updated_at: 2026-12-06 18:46:40.781334
 ---
 
 # bn.showDiagnosticPage

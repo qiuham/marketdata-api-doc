@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/changelogs/jsonrpc
 api_type: Changelog
-updated_at: 2026-12-05 18:59:14.886115
+updated_at: 2026-12-06 19:00:43.198331
 ---
 
 # JSON-RPC API Changelog

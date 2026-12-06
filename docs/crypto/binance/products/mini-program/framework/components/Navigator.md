@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/Navigator
 api_type: Guide
-updated_at: 2026-12-05 18:41:05.174191
+updated_at: 2026-12-06 18:42:59.118363
 ---
 
 # navigator

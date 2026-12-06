@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/FlutterTextSpan
 api_type: Guide
-updated_at: 2026-12-05 18:41:17.063753
+updated_at: 2026-12-06 18:43:12.474653
 ---
 
 # text-span

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/media/createContext
 api_type: Guide
-updated_at: 2026-12-05 18:43:41.522524
+updated_at: 2026-12-06 18:45:56.739609
 ---
 
 # bn.createContext

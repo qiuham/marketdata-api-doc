@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/websocket/public/Funding-Rate-Channel
 api_type: WebSocket
-updated_at: 2026-12-05 19:00:41.182941
+updated_at: 2026-12-06 19:02:10.300183
 ---
 
 # Funding Rate Channel

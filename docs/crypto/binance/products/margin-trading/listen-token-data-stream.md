@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/margin-trading/listen-token-data-stream
 api_type: WebSocket
-updated_at: 2026-12-05 18:30:03.484116
+updated_at: 2026-12-06 18:30:41.481895
 ---
 
 # Listen Token User Data Stream

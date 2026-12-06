@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#financial-product-eth-staking-post-redeem
 anchor_id: financial-product-eth-staking-post-redeem
 api_type: API
-updated_at: 2026-12-05 18:58:07.521449
+updated_at: 2026-12-06 18:59:38.331601
 ---
 
 # POST / Redeem

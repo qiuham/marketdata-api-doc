@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/resend-request
 api_type: FIX
-updated_at: 2026-12-05 18:59:16.731736
+updated_at: 2026-12-06 19:00:44.302939
 ---
 
 # Resend Request(2) (Production FIX API)

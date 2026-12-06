@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/alpha/lp/stake
 api_type: REST
-updated_at: 2026-12-05 18:47:35.756701
+updated_at: 2026-12-06 18:50:18.602892
 ---
 
 # Execute LP Stake

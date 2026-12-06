@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/otc/ltv-convert
 api_type: REST
-updated_at: 2026-12-05 18:49:59.664626
+updated_at: 2026-12-06 18:52:10.561249
 ---
 
 # Get LTV

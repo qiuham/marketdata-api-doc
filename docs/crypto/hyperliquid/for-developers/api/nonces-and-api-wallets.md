@@ -10,7 +10,7 @@ provider_name: Hyperliquid
 product: api
 product_id: hyperliquid
 source_url: 'https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/nonces-and-api-wallets'
-updated_at: 2026-12-05
+updated_at: 2026-12-06
 ---
 
 # Nonces and API wallets

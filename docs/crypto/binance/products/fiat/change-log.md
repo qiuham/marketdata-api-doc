@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/fiat/change-log
 api_type: Changelog
-updated_at: 2026-12-05 18:30:49.110220
+updated_at: 2026-12-06 18:31:32.712361
 ---
 
 # Change Log

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/keyboard/hideKeyboard
 api_type: Guide
-updated_at: 2026-12-05 18:43:52.679613
+updated_at: 2026-12-06 18:46:09.289714
 ---
 
 # bn.hideKeyboard

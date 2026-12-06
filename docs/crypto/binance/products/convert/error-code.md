@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/convert/error-code
 api_type: Guide
-updated_at: 2026-12-05 18:32:07.872684
+updated_at: 2026-12-06 18:32:58.241921
 ---
 
 # Error Codes

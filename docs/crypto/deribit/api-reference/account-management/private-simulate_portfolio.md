@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-simulate_portfolio
 api_type: JSON-RPC
-updated_at: 2026-12-05 18:59:21.137783
+updated_at: 2026-12-06 19:00:46.455661
 ---
 
 # private/simulate_portfolio

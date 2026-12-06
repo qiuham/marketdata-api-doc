@@ -10,7 +10,7 @@ provider_name: Bitfinex
 product: api
 product_id: bitfinex
 source_url: 'https://docs.bitfinex.com/reference/virtual-asset-service-providers'
-updated_at: 2026-12-05
+updated_at: 2026-12-06
 ---
 
 # Virtual Asset Service Providers

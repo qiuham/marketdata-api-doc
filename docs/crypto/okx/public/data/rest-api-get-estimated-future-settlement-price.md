@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data-rest-api-get-estimated-future-settlement-price
 anchor_id: public-data-rest-api-get-estimated-future-settlement-price
 api_type: REST
-updated_at: 2026-12-05 18:58:05.604975
+updated_at: 2026-12-06 18:59:35.455341
 ---
 
 # Get estimated future settlement price

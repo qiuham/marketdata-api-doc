@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data
 anchor_id: public-data
 api_type: API
-updated_at: 2026-12-05 18:58:05.395325
+updated_at: 2026-12-06 18:59:35.144263
 ---
 
 # Public Data
@@ -5923,7 +5923,7 @@ state | String | 事件状态。
 > 请求示例
     
     
-    GET /api/v5/public/corporate-actions?ticker=AAPL&limit=20
+    GET /api/v5/public/corporate-actions?ticker=ZM&limit=20
     
 
 #### 请求参数
@@ -5944,30 +5944,32 @@ before | String | 否 | 请求此 `caEventId` 之后（更新）的数据，不�
         "msg": "",
         "data": [
             {
-                "caEventId": "CA20261112AAPL001",
-                "eventVersion": 1,
-                "underlying": "AAPL",
-                "bbGlobalId": "BBG000B9XRY4",
-                "exchange": "XNAS",
-                "actionType": "CASH_DIVIDEND",
-                "caClass": "DIVIDEND",
-                "dividendSize": "MEDIUM",
-                "cashDividend": {
-                    "gross": "0.25",
-                    "net": "0.2125",
-                    "ccy": "USD",
-                    "exDate": "1763164800000",
-                    "recordDate": "1763251200000",
-                    "paymentDate": "1763596800000"
-                },
-                "ratioFrom": "",
-                "ratioTo": "",
-                "status": "UPCOMING",
-                "cutoverTime": "1762992000000",
-                "instruments": [
+                "dataStatus": "SUCCESS",
+                "dataAsOf": "2026-12-02T04:14:46.984Z",
+                "nextAfter": null,
+                "events": [
                     {
-                        "instId": "AAPL-USDT-SWAP",
-                        "state": "live"
+                        "caEventId": "7630bcb79336fdaba79261a25d0bb2e2",
+                        "eventVersion": 1,
+                        "underlying": "ZM",
+                        "bbGlobalId": "BBG0042V6JM8",
+                        "exchange": "XNGS",
+                        "actionType": "CASH_DIVIDEND",
+                        "caClass": "DIVIDEND",
+                        "dividendSize": "SMALL",
+                        "cashDividend": "USD 0.25 / share",
+                        "status": "SCHEDULED",
+                        "plannedCutoverAt": "2026-12-03T01:00:00Z",
+                        "instruments": [
+                            {
+                                "instId": "ZM-USDT-SWAP",
+                                "state": "live"
+                            },
+                            {
+                                "instId": "XZM-USDT",
+                                "state": "live"
+                            }
+                        ]
                     }
                 ]
             }
@@ -5979,46 +5981,45 @@ before | String | 否 | 请求此 `caEventId` 之后（更新）的数据，不�
 
 参数名 | 类型 | 描述  
 ---|---|---  
-caEventId | String | 公司行动事件 ID  
-eventVersion | Integer | 事件版本号，如 `1`。当事件详情更新时递增。  
-underlying | String | 底层股票代码，如 `AAPL`  
-bbGlobalId | String | Bloomberg 全球标识符  
-exchange | String | 股票上市交易所的 MIC 代码，如 `XNAS`  
-actionType | String | 公司行动类型。  
+dataStatus | String | 数据状态。  
+`SUCCESS`：查询成功  
+`PARTIAL_DATA`：部分数据不完整，或使用了可用的旧缓存。  
+dataAsOf | String | 本次结果的采集基准时间，UTC ISO 8601 格式，以 `Z` 结尾，如 `2026-11-11T12:25:48.730Z`。小数秒位数不固定。  
+nextAfter | String | 下一页的分页游标。`null` 表示没有下一页。  
+events | Array of objects | 公司行动事件列表  
+> caEventId | String | 公司行动事件 ID  
+> eventVersion | Integer | 事件版本号，如 `1`。当事件详情更新时递增。  
+> underlying | String | 底层股票代码，如 `AAPL`  
+> bbGlobalId | String | Bloomberg 全球标识符  
+> exchange | String | 股票上市交易所的 MIC 代码，如 `XNAS`  
+> actionType | String | 公司行动类型。  
 `CASH_DIVIDEND`：现金分红  
 `STOCK_SPLIT`：股票拆分  
 `REVERSE_STOCK_SPLIT`：反向股票拆分  
 `STOCK_DIVIDEND`：股票分红  
 `SPINOFF`：分拆上市  
-caClass | String | 公司行动分类。  
+> caClass | String | 公司行动分类。  
 `DIVIDEND`：分红  
 `SPLIT`：拆股  
 `RENAME`：更名  
-dividendSize | String | 分红规模分类。仅当 `actionType` 为 `CASH_DIVIDEND` 时适用。  
+> dividendSize | String | 分红规模分类。仅当 `actionType` 为 `CASH_DIVIDEND` 时适用。  
 `PENDING`：待定  
 `SMALL`：小额  
-`MEDIUM`：中等  
 `LARGE`：大额  
-cashDividend | Object | 现金分红详情。仅当 `actionType` 为 `CASH_DIVIDEND` 时返回。  
-> gross | String | 每股总分红金额  
-> net | String | 每股净分红金额  
-> ccy | String | 分红币种，如 `USD`  
-> exDate | String | 除息日。Unix 毫秒时间戳  
-> recordDate | String | 登记日。Unix 毫秒时间戳  
-> paymentDate | String | 付款日。Unix 毫秒时间戳  
-ratioFrom | String | 股票拆分源比例。仅当 `actionType` 涉及拆分时适用。否则返回空字符串 `""`。  
-ratioTo | String | 股票拆分目标比例。仅当 `actionType` 涉及拆分时适用。否则返回空字符串 `""`。  
-status | String | 事件处理状态。  
+> cashDividend | String | 现金分红描述，如 `USD 0.25 / share`。仅当 `actionType` 为 `CASH_DIVIDEND` 时返回。  
+> ratioFrom | String | 股票拆分源比例。仅当 `actionType` 涉及拆分时适用。否则返回空字符串 `""`。  
+> ratioTo | String | 股票拆分目标比例。仅当 `actionType` 涉及拆分时适用。否则返回空字符串 `""`。  
+> status | String | 事件处理状态。  
 `UPCOMING`：即将发生  
 `SCHEDULED`：已计划  
 `PREPARING`：准备中  
 `PRE_PAUSE`：暂停前  
 `PROGRESSING`：进行中  
 `COMPLETED`：已完成  
-cutoverTime | String | 计划切换时间。Unix 毫秒时间戳  
-instruments | Array of objects | 受影响的 OKX 产品及其交易状态  
-> instId | String | 产品 ID，如 `AAPL-USDT-SWAP`  
-> state | String | 产品交易状态。  
+> plannedCutoverAt | String | 计划执行时间，UTC ISO 8601 格式，如 `2026-12-03T01:00:00Z`。  
+> instruments | Array of objects | 受影响的 OKX 产品及其交易状态  
+>> instId | String | 产品 ID，如 `AAPL-USDT-SWAP`  
+>> state | String | 产品交易状态。  
 `live`：交易中  
 `rebase`：重新定基  
 `post_only`：只可挂单  

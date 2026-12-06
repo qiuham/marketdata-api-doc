@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/tax
 api_type: REST
-updated_at: 2026-12-05 19:01:20.198991
+updated_at: 2026-12-06 19:02:45.476497
 ---
 
 # Tax

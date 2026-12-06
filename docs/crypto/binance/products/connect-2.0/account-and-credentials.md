@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/connect-2.0/account-and-credentials
 api_type: Guide
-updated_at: 2026-12-05 18:32:18.666015
+updated_at: 2026-12-06 18:33:10.871612
 ---
 
 # Account and Credentials

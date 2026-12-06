@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/account-data/get-trades-history'
-updated_at: 2026-12-05
+updated_at: 2026-12-06
 ---
 
 # Get Trades History

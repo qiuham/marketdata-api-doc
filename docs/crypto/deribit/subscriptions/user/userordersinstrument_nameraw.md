@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/user/userordersinstrument_nameraw
 api_type: WebSocket
-updated_at: 2026-12-05 18:59:16.038179
+updated_at: 2026-12-06 19:00:43.943717
 ---
 
 # user.orders.(instrument_name).raw

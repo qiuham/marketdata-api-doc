@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/websocket/discount-buy-offer
 api_type: WebSocket
-updated_at: 2026-12-05 18:48:56.643052
+updated_at: 2026-12-06 18:51:20.875278
 ---
 
 # Discount Buy Offers

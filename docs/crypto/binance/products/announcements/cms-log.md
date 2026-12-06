@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/announcements/cms-log
 api_type: Guide
-updated_at: 2026-12-05 18:34:12.944518
+updated_at: 2026-12-06 18:35:19.921905
 ---
 
 # Changelog

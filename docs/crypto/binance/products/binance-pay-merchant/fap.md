@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/fap
 api_type: Guide
-updated_at: 2026-12-05 18:33:03.942445
+updated_at: 2026-12-06 18:34:01.505820
 ---
 
 # FAQ

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/mmprotection-limits
 api_type: FIX
-updated_at: 2026-12-05 18:59:17.368768
+updated_at: 2026-12-06 19:00:44.682445
 ---
 
 # MMProtection Limits (MM) (Production FIX API)

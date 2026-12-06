@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/affiliate
 api_type: REST
-updated_at: 2026-12-05 19:00:50.800720
+updated_at: 2026-12-06 19:02:20.304086
 ---
 
 # Affiliate

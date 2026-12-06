@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-get-the-maximum-loan-of-instrument
 anchor_id: trading-account-rest-api-get-the-maximum-loan-of-instrument
 api_type: REST
-updated_at: 2026-12-05 18:57:59.920539
+updated_at: 2026-12-06 18:59:27.023948
 ---
 
 # Get the maximum loan of instrument

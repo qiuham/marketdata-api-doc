@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/public/get-public-product-candles
 api_type: Market Data
-updated_at: 2026-12-05 18:55:02.059188
+updated_at: 2026-12-06 18:56:17.811247
 ---
 
 # Get Public Product Candles

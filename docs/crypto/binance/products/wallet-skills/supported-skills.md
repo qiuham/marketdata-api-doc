@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/wallet-skills/supported-skills
 api_type: Guide
-updated_at: 2026-12-05 18:27:34.541076
+updated_at: 2026-12-06 18:27:53.319778
 ---
 
 # Supported Skills

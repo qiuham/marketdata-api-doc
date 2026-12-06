@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/perps/faq'
-updated_at: 2026-12-05
+updated_at: 2026-12-06
 ---
 
 # FAQ
@@ -242,12 +242,11 @@ Common questions about Polymarket Perps.
 > [accordion] How do deposits and withdrawals work?
 >
 > Deposits and withdrawals are the only operations that move assets in or out of
-> the exchange. Both settle on Polygon. Deposits credit equity as soon as the
-> engine sees them. Withdrawals are signed off-chain and must satisfy the
-> [withdrawal margin
-> requirements](https://docs.polymarket.com/perps/learn-about-trading/margin.md#withdrawal-margin-requirements),
-> including the 10% notional floor. See [Fund Your
-> Account](https://docs.polymarket.com/perps/fund-your-account.md).
+> the exchange. Both settle on Polygon. Deposits are credited after the
+> configured number of chain confirmations. Withdrawals are signed off-chain and
+> must satisfy the [withdrawal margin
+> requirements](https://docs.polymarket.com/perps/learn-about-trading/margin.md#withdrawal-margin-requirements).
+> See [Fund Your Account](https://docs.polymarket.com/perps/fund-your-account.md).
 
 > [accordion] Are there geographic restrictions on order placement?
 >

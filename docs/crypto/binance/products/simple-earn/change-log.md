@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/simple-earn/change-log
 api_type: Changelog
-updated_at: 2026-12-05 18:28:39.014971
+updated_at: 2026-12-06 18:29:07.104399
 ---
 
 # Change Log

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#sub-account-rest-api-get-sub-account-funding-balance
 anchor_id: sub-account-rest-api-get-sub-account-funding-balance
 api_type: REST
-updated_at: 2026-12-05 18:58:07.203802
+updated_at: 2026-12-06 18:59:37.794227
 ---
 
 # Get sub-account funding balance

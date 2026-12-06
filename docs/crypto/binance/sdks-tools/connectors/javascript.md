@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/sdks-tools/connectors/javascript
 api_type: Guide
-updated_at: 2026-12-05 18:27:02.013843
+updated_at: 2026-12-06 18:27:20.103406
 ---
 
 # JavaScript

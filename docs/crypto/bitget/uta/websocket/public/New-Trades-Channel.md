@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/websocket/public/New-Trades-Channel
 api_type: WebSocket
-updated_at: 2026-12-05 19:00:43.695419
+updated_at: 2026-12-06 19:02:13.056417
 ---
 
 # Public Trades Channel

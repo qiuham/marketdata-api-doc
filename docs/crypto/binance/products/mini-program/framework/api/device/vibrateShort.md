@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/device/vibrateShort
 api_type: Guide
-updated_at: 2026-12-05 18:44:53.502193
+updated_at: 2026-12-06 18:47:15.451440
 ---
 
 # bn.vibrateShort

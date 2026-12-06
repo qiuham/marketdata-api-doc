@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/portfolio-account/integration-guide-investor
 api_type: Guide
-updated_at: 2026-12-05 18:29:19.725245
+updated_at: 2026-12-06 18:29:53.420392
 ---
 
 # Integration Guide — Investor

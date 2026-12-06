@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/custody-external-api/list-withdrawal-methods'
-updated_at: 2026-12-05
+updated_at: 2026-12-06
 ---
 
 # List withdrawal methods

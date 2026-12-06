@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-get_transaction_log
 api_type: JSON-RPC
-updated_at: 2026-12-05 18:59:20.533578
+updated_at: 2026-12-06 19:00:46.191466
 ---
 
 # private/get_transaction_log

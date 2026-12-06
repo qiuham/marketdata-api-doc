@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#spread-trading-rest-api-get-ticker-public
 anchor_id: spread-trading-rest-api-get-ticker-public
 api_type: REST
-updated_at: 2026-12-05 18:58:04.948476
+updated_at: 2026-12-06 18:59:34.476323
 ---
 
 # Get ticker (Public)

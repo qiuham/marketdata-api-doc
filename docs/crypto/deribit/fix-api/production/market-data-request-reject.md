@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/market-data-request-reject
 api_type: FIX
-updated_at: 2026-12-05 18:59:16.937255
+updated_at: 2026-12-06 19:00:44.404333
 ---
 
 # Market Data Request Reject(Y) (Production FIX API)

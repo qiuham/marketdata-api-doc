@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/margin-rest/account/get-perps-account-api-limits'
-updated_at: 2026-12-05
+updated_at: 2026-12-06
 ---
 
 # Get Perps Account API Limits

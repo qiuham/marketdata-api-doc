@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/sdk/python
 api_type: Guide
-updated_at: 2026-12-05 19:00:31.857657
+updated_at: 2026-12-06 19:02:00.890986
 ---
 
 # Python

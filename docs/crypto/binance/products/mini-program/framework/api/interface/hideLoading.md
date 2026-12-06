@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/interface/hideLoading
 api_type: Guide
-updated_at: 2026-12-05 18:44:42.331349
+updated_at: 2026-12-06 18:47:03.719239
 ---
 
 # bn.hideLoading

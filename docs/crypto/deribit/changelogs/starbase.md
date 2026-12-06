@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/changelogs/starbase
 api_type: Changelog
-updated_at: 2026-12-05 18:59:15.009781
+updated_at: 2026-12-06 19:00:43.303353
 ---
 
 # Starbase API Changelog

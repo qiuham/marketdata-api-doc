@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/broker/exchange-broker/exchange-earning
 api_type: REST
-updated_at: 2026-12-05 18:48:20.694334
+updated_at: 2026-12-06 18:50:53.547664
 ---
 
 # Get Earning

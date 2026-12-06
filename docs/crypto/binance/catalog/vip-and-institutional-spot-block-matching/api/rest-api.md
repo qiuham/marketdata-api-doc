@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/vip-and-institutional-spot-block-matching/api/rest-api
 api_type: REST
-updated_at: 2026-12-05 18:46:59.149838
+updated_at: 2026-12-06 18:49:43.167733
 ---
 
 # Spot Block Matching REST API

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/bns
 api_type: Guide
-updated_at: 2026-12-05 18:36:57.484271
+updated_at: 2026-12-06 18:38:24.798564
 ---
 
 # BNS

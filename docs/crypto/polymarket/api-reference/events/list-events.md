@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/api-reference/events/list-events'
-updated_at: 2026-12-05
+updated_at: 2026-12-06
 ---
 
 # List events

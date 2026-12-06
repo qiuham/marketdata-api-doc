@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/classic-copytrading-future-trader
 api_type: REST
-updated_at: 2026-12-05 19:01:01.366226
+updated_at: 2026-12-06 19:02:28.654006
 ---
 
 # Classic Futures Copy Trading Trader API

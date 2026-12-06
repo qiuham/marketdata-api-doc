@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/sdks-tools/postman/collections
 api_type: Guide
-updated_at: 2026-12-05 18:26:52.348895
+updated_at: 2026-12-06 18:27:10.371633
 ---
 
 # Postman Collections

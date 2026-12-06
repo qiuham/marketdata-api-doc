@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api
 api_type: REST
-updated_at: 2026-12-05 18:46:52.274297
+updated_at: 2026-12-06 18:49:28.580271
 ---
 
 # Wallet REST API

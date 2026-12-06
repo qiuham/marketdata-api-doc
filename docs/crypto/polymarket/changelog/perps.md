@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/changelog/perps'
-updated_at: 2026-12-05
+updated_at: 2026-12-06
 ---
 
 # Perps Changelog
@@ -18,6 +18,168 @@ updated_at: 2026-12-05
 > Recent changes to the Polymarket Perps API and platform
 
 Notable changes to the Polymarket Perps API.
+
+**Dec 6, 2026**
+
+Pyth index prices for 60 markets, reward terms, and trading credit routes
+
+No endpoints or required request fields are removed. The index for 60 markets
+moves to Pyth, so expect small index and mark level shifts at the switch.
+Check encoded query weights, WebSocket compression, and reward credentials
+before the deploy.
+
+**Index Price Sources**
+
+* **Pyth index for 60 markets.** After the window, the index price for each
+  market listed below comes from the Pyth Pro feed shown. For `BTC`, `ETH`,
+  `SOL`, and `HYPE`, the index currently averages Hyperliquid and Pyth; it
+  becomes Pyth, with Hyperliquid used only while Pyth is stale. Every other
+  listed market currently takes its index from Hyperliquid.
+* **Backup source.** If Pyth stops sending fresh prices for a market, its index
+  uses that market's Hyperliquid price until Pyth is fresh again, then switches
+  back. Markets with no usable Hyperliquid market fall back to Polymarket's
+  internal price, built from the Polymarket order book.
+* **Mark price.** The mark method does not change. The mark is the index plus a
+  smoothed basis from impact prices in the Polymarket order book and recent
+  trades, and it does not use Hyperliquid's mark. Because it builds on the
+  index, it follows the Pyth index after the switch.
+* **Expected moves at the switch.** Most markets move by a few basis points,
+  within ±16 bps on our checks. `SILVER` moves by about +31 bps and `PONS` by
+  about +65 bps. Majors move by single-digit bps: on a December 3 check, `BTC`
+  was −6.6, `ETH` −6.4, `SOL` −9.3, and `HYPE` +3.1 bps.
+
+> [accordion] Commodities and indices
+>
+> | Market | Index today | New index: Pyth feed (ID) |
+> | - | - | - |
+> | `WTIOIL-USD` | Hyperliquid `xyz:CL` | `Commodities.Index.PYTHOIL/USD` (3063), Pyth's 24/7 oil index |
+> | `BRENTOIL-USD` | Hyperliquid `xyz:BRENTOIL` | `Commodities.Index.BRENT/USD` (3446) |
+> | `GOLD-USD` | Hyperliquid `xyz:GOLD` | `Metal.Index.GOLD/USD` (3153) |
+> | `SILVER-USD` | Hyperliquid `xyz:SILVER` | `Metal.Index.SILVER/USD` (3154) |
+> | `SP500-USD` | Hyperliquid `xyz:SP500` | `Equity.Index.US500/USD` (3290) |
+> | `NAS100-USD` | Hyperliquid `xyz:XYZ100` | `Equity.Index.US100/USD` (3291) |
+> | `EWY-USD` | Hyperliquid `xyz:EWY` | `Equity.Index.EWY/USD` (3267) |
+> | `SOXL-USD` | Hyperliquid `xyz:SOXL` | `Equity.Index.SOXL/USD` (3658) |
+
+> [accordion] Single-stock markets
+>
+> Pyth's `Equity.Index.*` feeds are 24/7 composite prices, so every session
+> (regular, pre-market, post-market, and overnight) uses the same feed.
+>
+> | Market | Index today | New index: Pyth feed (ID) |
+> | - | - | - |
+> | `AAPL-USD` | Hyperliquid `xyz:AAPL` | `Equity.Index.AAPL/USD` (3191) |
+> | `MSFT-USD` | Hyperliquid `xyz:MSFT` | `Equity.Index.MSFT/USD` (3196) |
+> | `GOOG-USD` | Hyperliquid `xyz:GOOGL` | `Equity.Index.GOOGL/USD` (3194) |
+> | `AMZN-USD` | Hyperliquid `xyz:AMZN` | `Equity.Index.AMZN/USD` (3192) |
+> | `NVDA-USD` | Hyperliquid `xyz:NVDA` | `Equity.Index.NVDA/USD` (3188) |
+> | `META-USD` | Hyperliquid `xyz:META` | `Equity.Index.META/USD` (3262) |
+> | `TSLA-USD` | Hyperliquid `xyz:TSLA` | `Equity.Index.TSLA/USD` (3185) |
+> | `AMD-USD` | Hyperliquid `xyz:AMD` | `Equity.Index.AMD/USD` (3856) |
+> | `INTC-USD` | Hyperliquid `xyz:INTC` | `Equity.Index.INTC/USD` (3261) |
+> | `MRVL-USD` | Hyperliquid `xyz:MRVL` | `Equity.Index.MRVL/USD` (3857) |
+> | `MU-USD` | Pyth 24/5 feed (1298); Hyperliquid `xyz:MU` overnight | `Equity.Index.MU/USD` (3263) |
+> | `SPCX-USD` | Pyth 24/5 feed (3314); Hyperliquid `xyz:SPCX` overnight | `Equity.Index.SPCX/USD` (3316) |
+> | `HOOD-USD` | Hyperliquid `xyz:HOOD` | `Equity.Index.HOOD/USD` (3189) |
+> | `MSTR-USD` | Hyperliquid `xyz:MSTR` | `Equity.Index.MSTR/USD` (3187) |
+> | `CRCL-USD` | Hyperliquid `xyz:CRCL` | `Equity.Index.CRCL/USD` (3186) |
+> | `COIN-USD` | Hyperliquid `xyz:COIN` | `Equity.Index.COIN/USD` (3190) |
+> | `ORCL-USD` | Hyperliquid `xyz:ORCL` | `Equity.Index.ORCL/USD` (3195) |
+> | `PLTR-USD` | Hyperliquid `xyz:PLTR` | `Equity.Index.PLTR/USD` (3193) |
+> | `NBIS-USD` | Hyperliquid `xyz:NBIS` | `Equity.Index.NBIS/USD` (3660) |
+> | `BABA-USD` | Hyperliquid `xyz:BABA` | `Equity.Index.BABA/USD` (3916) |
+> | `SKHY-USD` | Hyperliquid `xyz:SKHY` | `Equity.Index.SKHY/USD` (3662) |
+> | `SAMSUNG-USD` | Hyperliquid `xyz:SMSN` | `Equity.Index.SAMSUNG/USD` (3663) |
+> | `CXMT-USD` | Hyperliquid `xyz:CXMT` | `Equity.Index.CXMT/USD` (3956) |
+> | `UNITREE-USD` | Hyperliquid `xyz:UNITREE` | `Equity.Index.UNITREE/USD` (3957) |
+
+> [accordion] Crypto
+>
+> | Market | Index today | New index: Pyth feed (ID) |
+> | - | - | - |
+> | `BTC-USD` | Average of Hyperliquid `BTC` and Pyth | `Crypto.BTC/USD` (1), Hyperliquid only as backup |
+> | `ETH-USD` | Average of Hyperliquid `ETH` and Pyth | `Crypto.ETH/USD` (2), Hyperliquid only as backup |
+> | `SOL-USD` | Average of Hyperliquid `SOL` and Pyth | `Crypto.SOL/USD` (6), Hyperliquid only as backup |
+> | `HYPE-USD` | Average of Hyperliquid `HYPE` and Pyth | `Crypto.HYPE/USD` (110), Hyperliquid only as backup |
+> | `XRP-USD` | Hyperliquid `XRP` | `Crypto.XRP/USD` (14) |
+> | `BNB-USD` | Hyperliquid `BNB` | `Crypto.BNB/USD` (15) |
+> | `DOGE-USD` | Hyperliquid `DOGE` | `Crypto.DOGE/USD` (13) |
+> | `AVAX-USD` | Hyperliquid `AVAX` | `Crypto.AVAX/USD` (18) |
+> | `LINK-USD` | Hyperliquid `LINK` | `Crypto.LINK/USD` (19) |
+> | `UNI-USD` | Hyperliquid `UNI` | `Crypto.UNI/USD` (25) |
+> | `NEAR-USD` | Hyperliquid `NEAR` | `Crypto.NEAR/USD` (27) |
+> | `AAVE-USD` | Hyperliquid `AAVE` | `Crypto.AAVE/USD` (29) |
+> | `TAO-USD` | Hyperliquid `TAO` | `Crypto.TAO/USD` (36) |
+> | `ARB-USD` | Hyperliquid `ARB` | `Crypto.ARB/USD` (37) |
+> | `ZEC-USD` | Hyperliquid `ZEC` | `Crypto.ZEC/USD` (66) |
+> | `ENA-USD` | Hyperliquid `ENA` | `Crypto.ENA/USD` (85) |
+> | `JUP-USD` | Hyperliquid `JUP` | `Crypto.JUP/USD` (92) |
+> | `WLD-USD` | Hyperliquid `WLD` | `Crypto.WLD/USD` (104) |
+> | `ZRO-USD` | Hyperliquid `ZRO` | `Crypto.ZRO/USD` (105) |
+> | `MORPHO-USD` | Hyperliquid `MORPHO` | `Crypto.MORPHO/USD` (174) |
+> | `FARTCOIN-USD` | Hyperliquid `FARTCOIN` | `Crypto.FARTCOIN/USD` (182) |
+> | `XMR-USD` | Hyperliquid `XMR` | `Crypto.XMR/USD` (200) |
+> | `VVV-USD` | Hyperliquid `VVV` | `Crypto.VVV/USD` (271) |
+> | `PUMP-USD` | Hyperliquid `PUMP` | `Crypto.PUMP/USD` (1578) |
+> | `KPEPE-USD` | Hydromancer `kPEPE` and Hyperliquid `1000PEPE` | `Crypto.KPEPE/USD` (1783), already priced per 1,000 PEPE, so contract size is unchanged |
+> | `LIT-USD` | Hyperliquid `LIT` | `Crypto.LIT/USD` (2921) |
+> | `CASHCAT-USD` | Hyperliquid `CASHCAT` | `Crypto.CASHCAT/USD` (3441) |
+> | `PONS-USD` | Hyperliquid `PONS` | `Crypto.PONS/USD` (3720) |
+
+> [accordion] Markets keeping their current index source
+>
+> * **Crypto on Hyperliquid:** `KSHIB`, `ONDO`, `SUI`, `ADA`, `USELESS`, `KAITO`,
+>   `LDO`, `LTC`, `XPL`, `VIRTUAL`, `ETHFI`, `PENDLE`, and `PRL`.
+> * **Equities and indices on Hyperliquid:** `SKHYNIX`, `DRAM`, `STRC`, `AVGO`,
+>   `QCOM`, `ARM`, `TSM`, `ASML`, `RKLB`, `LITE`, `ZM`, `DELL`, `CRWV`, `CBRS`,
+>   and `NCLD`.
+> * **Already on Pyth:** `SNDK` (3264) and `ANT` (3618).
+> * **Other sources:** `H100`, `B200`, and `B300` stay on ORNN. `OPENAI` stays on
+>   Binance futures. `DATABRICKS` is unchanged.
+
+**Changed**
+
+* **Reward credentials.** Send valid credentials or none to
+  `/v1/info/rewards`. Invalid credential headers now return `401` instead of
+  being ignored.
+* **Leaderboards.** Public leaderboards no longer rank market-maker accounts.
+* **WebSocket compression.** Compressed batches have a tighter decompression
+  limit of 128:1. If your connection closes, send smaller batches or send them
+  uncompressed.
+* **Isolated margin removal.** Removing isolated margin can be refused while
+  closing orders are pending.
+* **Deposits.** Deposits are credited after the configured number of chain
+  confirmations.
+* **Encoded query weights.** Percent-encoded query parameters are now weighted
+  like plain ones. For example, an encoded `depth=250` costs 10, not 2. Clients
+  that relied on the lower weight may start receiving `429` responses.
+* **Open-interest caps.** Per-market open-interest caps now follow order book
+  depth. A cap above its depth target comes down gradually, by at most half per
+  window.
+* **Competition results.** A competition can end with prizes paid or withheld.
+  A finalized result can still be corrected until it is paid, so do not treat
+  the first finalized result as final.
+* **Invite codes.** Codes shorter than 3 or longer than 10 characters return
+  `valid: false` immediately.
+
+**Added**
+
+* **Reward program terms and earnings.** `/v1/info/rewards` now shows each
+  program's qualification terms, and signed-in market makers can see their own
+  earnings there. Reward parsers should accept the new program kind
+  `depth_bonus`.
+* **Trading credit.** New authenticated routes `GET /v1/credit/campaigns` and
+  `POST /v1/credit/claim`, with new error identifiers such as
+  `trading_credit_inactive` and `credit_market_not_allowed`. Nothing is
+  claimable until a campaign is announced.
+
+**Rollout**
+
+Maintenance starts Sunday, December 6 at 4:00 PM ET (21:00 UTC). The exchange is
+cancel-only during the upgrade: you can cancel orders but not place them.
+Trading reopens automatically when the upgrade finishes. The index move follows
+in the same window: price sources change market by market over a few minutes,
+and order entry stays open while they do.
 
 **Dec 3, 2026**
 

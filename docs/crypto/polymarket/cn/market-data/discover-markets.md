@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/market-data/discover-markets'
-updated_at: 2026-12-05
+updated_at: 2026-12-06
 ---
 
 # 发现市场

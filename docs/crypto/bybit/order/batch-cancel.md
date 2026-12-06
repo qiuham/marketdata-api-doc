@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/order/batch-cancel
 api_type: Trading
-updated_at: 2026-12-05 18:49:52.863291
+updated_at: 2026-12-06 18:52:04.906124
 ---
 
 # Batch Cancel Order

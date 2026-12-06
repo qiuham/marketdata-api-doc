@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/introduction
 api_type: Guide
-updated_at: 2026-12-05 18:33:02.646564
+updated_at: 2026-12-06 18:34:00.143902
 ---
 
 # Merchant API References | Binance Pay

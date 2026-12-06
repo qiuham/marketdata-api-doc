@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/managing-subaccounts-api
 api_type: Guide
-updated_at: 2026-12-05 18:59:14.438625
+updated_at: 2026-12-06 19:00:42.869889
 ---
 
 # Managing Subaccounts

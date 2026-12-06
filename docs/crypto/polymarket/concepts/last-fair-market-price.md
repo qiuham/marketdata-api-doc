@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/concepts/last-fair-market-price'
-updated_at: 2026-12-05
+updated_at: 2026-12-06
 ---
 
 # Last Fair Market Price

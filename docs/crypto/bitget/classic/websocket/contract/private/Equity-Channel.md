@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/classic/websocket/contract/private/Equity-Channel
 api_type: WebSocket
-updated_at: 2026-12-05 18:59:54.699241
+updated_at: 2026-12-06 19:01:20.151202
 ---
 
 # Equity Channel

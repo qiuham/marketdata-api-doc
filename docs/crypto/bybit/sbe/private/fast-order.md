@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/sbe/private/fast-order
 api_type: REST
-updated_at: 2026-12-05 18:50:28.628026
+updated_at: 2026-12-06 18:52:32.770184
 ---
 
 # Fast Order Response SBE

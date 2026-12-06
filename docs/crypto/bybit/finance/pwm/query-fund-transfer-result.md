@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/pwm/query-fund-transfer-result
 api_type: REST
-updated_at: 2026-12-05 18:49:19.733229
+updated_at: 2026-12-06 18:51:37.935623
 ---
 
 # Get Fund Transfer Records

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-directdebit-pay-apply
 api_type: Guide
-updated_at: 2026-12-05 18:33:57.767997
+updated_at: 2026-12-06 18:35:03.037873
 ---
 
 # Direct Debit/Pre Authorization Payment

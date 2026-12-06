@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-dca-trading-get-dca-cycle-list
 anchor_id: order-book-trading-dca-trading-get-dca-cycle-list
 api_type: API
-updated_at: 2026-12-05 18:58:02.841847
+updated_at: 2026-12-06 18:59:31.385555
 ---
 
 # GET / DCA cycle list

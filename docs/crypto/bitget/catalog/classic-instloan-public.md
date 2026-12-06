@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/classic-instloan-public
 api_type: REST
-updated_at: 2026-12-05 19:01:03.660837
+updated_at: 2026-12-06 19:02:31.022292
 ---
 
 # Classic Inst Loan Public API
