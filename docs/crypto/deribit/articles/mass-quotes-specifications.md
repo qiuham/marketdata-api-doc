@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/mass-quotes-specifications
 api_type: Guide
-updated_at: 2026-12-06 19:00:43.334475
+updated_at: 2026-12-07 19:03:50.628399
 ---
 
 # Mass Quotes Specifications

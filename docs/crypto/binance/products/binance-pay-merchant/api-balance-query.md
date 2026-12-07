@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-balance-query
 api_type: Guide
-updated_at: 2026-12-06 18:35:15.229171
+updated_at: 2026-12-07 18:37:39.378095
 ---
 
 # Wallet Balance Query

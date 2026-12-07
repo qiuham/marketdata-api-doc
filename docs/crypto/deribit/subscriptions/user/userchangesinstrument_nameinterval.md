@@ -2,14 +2,14 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/user/userchangesinstrument_nameinterval
 api_type: WebSocket
-updated_at: 2026-12-06 19:00:43.963647
+updated_at: 2026-12-07 19:03:51.438256
 ---
 
 # user.changes.(instrument_name).(interval)
 
-> User change stream (orders, trades, and related updates) for a specific instrument.
+> User change stream (orders, trades, and positions) for a specific instrument.
 
-This channel provides a consolidated private update stream for your account for the given instrument. Use it when you want a single feed instead of subscribing to orders and trades separately.
+This channel provides a consolidated private update stream for your account for the given instrument. Each notification can include `trades`, `orders`, and `positions` arrays. The `positions` array carries the updated position for each affected instrument. Use it when you want a single feed instead of subscribing to orders and trades separately, or to receive position updates without polling `private/get_positions`.
 
 
 ## AsyncAPI
@@ -18,13 +18,15 @@ This channel provides a consolidated private update stream for your account for 
 id: user.changes.(instrument_name).(interval)
 title: 'user.changes.(instrument_name).(interval) '
 description: >
-  User change stream (orders, trades, and related updates) for a specific
-  instrument.
+  User change stream (orders, trades, and positions) for a specific instrument.
 
 
   This channel provides a consolidated private update stream for your account
-  for the given instrument. Use it when you want a single feed instead of
-  subscribing to orders and trades separately.
+  for the given instrument. Each notification can include `trades`, `orders`,
+  and `positions` arrays. The `positions` array carries the updated position for
+  each affected instrument. Use it when you want a single feed instead of
+  subscribing to orders and trades separately, or to receive position updates
+  without polling `private/get_positions`.
 servers:
   - id: production
     protocol: wss

@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/account-history/get-trigger-events'
-updated_at: 2026-12-06
+updated_at: 2026-12-07
 ---
 
 # Get trigger events

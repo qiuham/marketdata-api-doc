@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/testnet/user-data-stream
 api_type: WebSocket
-updated_at: 2026-12-06 18:36:03.683373
+updated_at: 2026-12-07 18:38:27.402635
 ---
 
 # User Data Streams for Binance Spot TESTNET

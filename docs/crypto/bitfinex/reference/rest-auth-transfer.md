@@ -10,7 +10,7 @@ provider_name: Bitfinex
 product: api
 product_id: bitfinex
 source_url: 'https://docs.bitfinex.com/reference/rest-auth-transfer'
-updated_at: 2026-12-06
+updated_at: 2026-12-07
 ---
 
 # Transfer Between Wallets
@@ -43,13 +43,6 @@ Transfer funds between wallets. This endpoint can also be used to convert USDT t
       <td>string</td>
       <td>Notification's type ("on-req")</td>
     </tr>
-    <tr>
-      <td>[2]</td>
-      <td>MESSAGE_ID</td>
-      <td>int</td>
-      <td>Unique notification's ID</td>
-    </tr>
-    
     <tr>
       <td colspan="4">
         <div class="placeholders">[ . . . ]</div>
@@ -310,7 +303,7 @@ Transfer funds between wallets. This endpoint can also be used to convert USDT t
               "application/json": {
                 "examples": {
                   "Result": {
-                    "value": "//Transfer    \n[\n  1568736745789, //MTS\n  \"acc_tf\", //TYPE\n  null, //MESSAGE_ID\n  null, //PLACEHOLDER\n  [\n    1568736745790, //MTS_UPDATE\n    \"margin\", //WALLET_FROM\n    \"exchange\", //WALLET_TO\n    null, //PLACEHOLDER\n    \"USD\", //CURRENCY\n    null, //CURRENCY_TO\n    null, //PLACEHOLDER\n    50 //AMOUNT\n  ], //TRANSFER_ARRAY\n  null, //CODE\n  \"SUCCESS\", //STATUS\n  \"50.0 US Dollar transferred from Margin to Exchange\" //TEXT\n]\n\n//Transfer and conversion to USDT0\n[\n  1574173088379, //MTS\n  \"acc_tf\", //TYPE\n  null, //MESSAGE_ID\n  null, //PLACEHOLDER\n  [\n    1574173088379, //MTS_UPDATE\n    \"exchange\", //WALLET_FROM\n    \"margin\", //WALLET_TO\n    null, //PLACEHOLDER\n    \"UST\", //CURRENCY\n    \"USTF0\", //CURRENCY_TO\n    null, //PLACEHOLDER\n    200 //AMOUNT\n  ], //TRANSFER_ARRAY\n  null, //CODE\n  \"SUCCESS\", //STATUS\n  \"200.0 Tether USDt transfered from Exchange to Margin\" //TEXT\n]\n"
+                    "value": "//Transfer    \n[\n  1568736745789, //MTS\n  \"acc_tf\", //TYPE\n  null, //PLACEHOLDER\n  null, //PLACEHOLDER\n  [\n    1568736745790, //MTS_UPDATE\n    \"margin\", //WALLET_FROM\n    \"exchange\", //WALLET_TO\n    null, //PLACEHOLDER\n    \"USD\", //CURRENCY\n    null, //CURRENCY_TO\n    null, //PLACEHOLDER\n    50 //AMOUNT\n  ], //TRANSFER_ARRAY\n  null, //CODE\n  \"SUCCESS\", //STATUS\n  \"50.0 US Dollar transferred from Margin to Exchange\" //TEXT\n]\n\n//Transfer and conversion to USDT0\n[\n  1574173088379, //MTS\n  \"acc_tf\", //TYPE\n  null, //MESSAGE_ID\n  null, //PLACEHOLDER\n  [\n    1574173088379, //MTS_UPDATE\n    \"exchange\", //WALLET_FROM\n    \"margin\", //WALLET_TO\n    null, //PLACEHOLDER\n    \"UST\", //CURRENCY\n    \"USTF0\", //CURRENCY_TO\n    null, //PLACEHOLDER\n    200 //AMOUNT\n  ], //TRANSFER_ARRAY\n  null, //CODE\n  \"SUCCESS\", //STATUS\n  \"200.0 Tether USDt transfered from Exchange to Margin\" //TEXT\n]\n"
                   }
                 }
               }
@@ -332,8 +325,7 @@ Transfer funds between wallets. This endpoint can also be used to convert USDT t
               }
             }
           }
-        },
-        "deprecated": false
+        }
       }
     }
   },

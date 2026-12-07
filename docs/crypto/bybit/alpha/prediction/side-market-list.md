@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/alpha/prediction/side-market-list
 api_type: REST
-updated_at: 2026-12-06 18:50:22.051886
+updated_at: 2026-12-07 18:52:55.661190
 ---
 
 # Get Side Market List

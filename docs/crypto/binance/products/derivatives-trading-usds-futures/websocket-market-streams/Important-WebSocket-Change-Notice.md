@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/websocket-market-streams/Important-WebSocket-Change-Notice
 api_type: WebSocket
-updated_at: 2026-12-06 18:39:38.763146
+updated_at: 2026-12-07 18:42:07.099577
 ---
 
 # Important WebSocket Change Notice — Base URL Split & Migration

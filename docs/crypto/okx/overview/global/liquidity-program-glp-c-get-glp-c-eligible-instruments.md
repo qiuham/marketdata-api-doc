@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#overview-global-liquidity-program-glp-c-get-glp-c-eligible-instruments
 anchor_id: overview-global-liquidity-program-glp-c-get-glp-c-eligible-instruments
 api_type: API
-updated_at: 2026-12-06 18:59:39.762327
+updated_at: 2026-12-07 19:02:47.975912
 ---
 
 # Get GLP-C eligible instruments

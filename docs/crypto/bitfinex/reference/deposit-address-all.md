@@ -10,16 +10,18 @@ provider_name: Bitfinex
 product: api
 product_id: bitfinex
 source_url: 'https://docs.bitfinex.com/reference/deposit-address-all'
-updated_at: 2026-12-06
+updated_at: 2026-12-07
 ---
 
 # Deposit Address List
 
 Retrieve all deposit addresses for a specific currency.
 
-> 📘 Tag/Memo/Payment\_ID
->
-> For currencies that require a tag, memo, or payment ID, the endpoint will provide these. The deposit address cannot be retrieved through this endpoint, but you can find it on your deposit page on the website. The deposit address is always the same; the tag, memo, or payment ID is used to direct your deposit to the correct account and wallet.
+<Callout icon="📘" theme="info">
+  ### Tag/Memo/Payment_ID
+
+  For currencies that use a shared deposit address in combination with a tag/memo/payment ID, the shared address will be returned in the \[5] POOL_ADDRESS field while the tag/memo/payment ID is returned in the \[4] ADDRESS field.&#x20;
+</Callout>
 
 #### Response data
 
@@ -148,7 +150,6 @@ Retrieve all deposit addresses for a specific currency.
             }
           }
         },
-        "deprecated": false,
         "x-readme": {
           "code-samples": [
             {

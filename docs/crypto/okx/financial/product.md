@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#financial-product
 anchor_id: financial-product
 api_type: API
-updated_at: 2026-12-06 18:59:38.147230
+updated_at: 2026-12-07 19:02:46.309005
 ---
 
 # Financial Product

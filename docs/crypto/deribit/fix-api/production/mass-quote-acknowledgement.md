@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/mass-quote-acknowledgement
 api_type: FIX
-updated_at: 2026-12-06 19:00:44.784754
+updated_at: 2026-12-07 19:03:52.289508
 ---
 
 # Mass Quote Acknowledgement(b) (Production FIX API)

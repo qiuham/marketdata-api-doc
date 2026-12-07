@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/basics/offUnhandledRejection
 api_type: Guide
-updated_at: 2026-12-06 18:48:14.821759
+updated_at: 2026-12-07 18:50:52.783482
 ---
 
 # bn.offUnhandledRejection

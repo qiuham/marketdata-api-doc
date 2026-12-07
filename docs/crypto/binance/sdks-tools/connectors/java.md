@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/sdks-tools/connectors/java
 api_type: Guide
-updated_at: 2026-12-06 18:27:21.470985
+updated_at: 2026-12-07 18:29:40.706641
 ---
 
 # Java

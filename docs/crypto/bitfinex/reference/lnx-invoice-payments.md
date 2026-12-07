@@ -10,7 +10,7 @@ provider_name: Bitfinex
 product: api
 product_id: bitfinex
 source_url: 'https://docs.bitfinex.com/reference/lnx-invoice-payments'
-updated_at: 2026-12-06
+updated_at: 2026-12-07
 ---
 
 # LNX Invoice Payments

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/affiliate/affiliate-user-list
 api_type: REST
-updated_at: 2026-12-06 18:50:15.279579
+updated_at: 2026-12-07 18:52:48.150174
 ---
 
 # Get Affiliate User List

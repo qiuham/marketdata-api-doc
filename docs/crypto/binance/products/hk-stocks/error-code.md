@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/hk-stocks/error-code
 api_type: Guide
-updated_at: 2026-12-06 18:31:21.392955
+updated_at: 2026-12-07 18:33:41.659599
 ---
 
 # Error Code

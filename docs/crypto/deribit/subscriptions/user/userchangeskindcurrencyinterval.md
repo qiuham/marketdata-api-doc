@@ -2,14 +2,14 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/user/userchangeskindcurrencyinterval
 api_type: WebSocket
-updated_at: 2026-12-06 19:00:44.020478
+updated_at: 2026-12-07 19:03:51.476392
 ---
 
 # user.changes.(kind).(currency).(interval)
 
-> User change stream (orders, trades, and related updates) across all instruments for a given kind and currency.
+> User change stream (orders, trades, and positions) across all instruments for a given kind and currency.
 
-This channel provides a consolidated private update stream for your account across all matching instruments. Use it when you want a single feed instead of subscribing to orders and trades separately.
+This channel provides a consolidated private update stream for your account across all matching instruments. Each notification can include `trades`, `orders`, and `positions` arrays. The `positions` array carries the updated position for each affected instrument. Use it when you want a single feed instead of subscribing to orders and trades separately, or to receive position updates without polling `private/get_positions`.
 
 
 ## AsyncAPI
@@ -18,13 +18,16 @@ This channel provides a consolidated private update stream for your account acro
 id: user.changes.(kind).(currency).(interval)
 title: 'user.changes.(kind).(currency).(interval) '
 description: >
-  User change stream (orders, trades, and related updates) across all
-  instruments for a given kind and currency.
+  User change stream (orders, trades, and positions) across all instruments for
+  a given kind and currency.
 
 
   This channel provides a consolidated private update stream for your account
-  across all matching instruments. Use it when you want a single feed instead of
-  subscribing to orders and trades separately.
+  across all matching instruments. Each notification can include `trades`,
+  `orders`, and `positions` arrays. The `positions` array carries the updated
+  position for each affected instrument. Use it when you want a single feed
+  instead of subscribing to orders and trades separately, or to receive position
+  updates without polling `private/get_positions`.
 servers:
   - id: production
     protocol: wss

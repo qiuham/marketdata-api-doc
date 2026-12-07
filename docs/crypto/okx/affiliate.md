@@ -3,13 +3,30 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#affiliate
 anchor_id: affiliate
 api_type: API
-updated_at: 2026-12-06 18:59:39.061909
+updated_at: 2026-12-07 19:02:47.280588
 ---
 
 # Affiliate
 
 The Affiliate API offers affiliate users a flexible function to query the invitee information. Simply enter the UID of your direct invitee to access their relevant information, empowering your affiliate business growth and day-to-day business operation. If you have additional data requirements regarding the Affiliate API, please don't hesitate to contact your BD. We will reach out to you through your BD to provide more comprehensive API support.  
   
+## Request validation and incentive model check
+
+The following endpoints accept only the query parameters listed in their request parameter tables; any other query parameter is rejected as a parameter error instead of being ignored:
+
+  * `GET /api/v5/affiliate/performance/summary`
+  * `GET /api/v5/affiliate/invitee/detail`
+  * `GET /api/v5/affiliate/invitee/list`
+  * `GET /api/v5/affiliate/link/list`
+
+For these endpoints, the affiliate's incentive model is checked against the end of the queried data window rather than only the account's current model. A request is rejected when the account did not use the endpoint's incentive model (CPS or TVB) at that time, or when the model for that time cannot be determined.
+
+The following time-parameter rules apply only to endpoints whose request parameter tables include `begin` and `end`: these parameters must be supplied together and can only be used with `periodType=custom` or when `periodType` is omitted. When `periodType` is omitted, supplying both selects `custom`, and omitting both selects `total`. Supplying only one is rejected as a parameter error. Passing `begin` or `end` together with any other explicit `periodType` is also rejected as a parameter error.
+
+Calendar-day boundaries for preset windows use UTC+8. `last_7d` and `last_30d` end at the end of the previous day, and `last_month` ends at the end of the previous calendar month. Endpoints without time-window parameters check the incentive model at the current time.
+
+The invitee relation endpoint is not subject to the parameter allowlist or the incentive model check described above.
+
 ## REST API
 
 ### Get performance summary
@@ -48,8 +65,10 @@ begin | String | Conditional | Custom stats-window start, Unix timestamp in mill
 end | String | Conditional | Custom stats-window end, Unix timestamp in millisecond format. Required when `periodType=custom`, together with `begin`. Inclusive.  
   
 When `periodType=custom`, supply both `begin` and `end`. Supplying only one returns `50014`.  
-For all other `periodType` values, server-defined windows are used and any `begin` / `end` passed alongside are ignored.  
+For all other `periodType` values, server-defined windows are used; passing `begin` or `end` together with an explicit non-`custom` `periodType` is rejected as a parameter error.  
 `periodType` / `begin` / `end` filter the statistics window for all summary fields (`inviteeCnt`, `depAmt`, `details.*`). `uTime` always reflects the latest data snapshot regardless of the window.
+
+Query parameters not listed above are rejected as a parameter error.
 
 > Response Example
     
@@ -139,6 +158,8 @@ periodType | String | No | Stats window for `volPeriod`.
 `this_week`  
 When omitted, `volPeriod` is not returned. `custom` is not supported on this endpoint; `custom` or any unknown value returns `51000`.  
   
+Query parameters not listed above are rejected as a parameter error.
+
 > Returned results
     
     
@@ -194,7 +215,7 @@ If there is no any fee, 0 will be returned
 kycTime | String | KYC2 verification time. Unix timestamp in millisecond format and the precision is in day  
 If user has not passed KYC2, "" will be returned  
 region | String | User country or region. e.g. "United Kingdom"  
-affiliateCode | String | Affiliate invite code that the invitee registered/recalled via  
+affiliateCode | String | Name of the invitee's attributed invite channel. Falls back to the channel ID when the channel name is unavailable; returns `""` when the invitee has no attributed channel.  
   
 ### Get invitee list
 
@@ -218,8 +239,9 @@ Paginated invitee list with trading stats and KYC info.
 
 **Parameter** | **Type** | **Required** | **Description**  
 ---|---|---|---  
-page | String | No | 1-indexed page number. Non-numeric values fall back to `1`. The default is `1`.  
-limit | String | No | Items per page. Clamped to `[1, 100]`. The default is `100`.  
+page | String | No | 1-indexed page number. The default is `1`. Empty, non-numeric or non-positive values are treated as `1`.  
+limit | String | No | Items per page. The default is `100`, and the maximum is `1000`.  
+A numeric value greater than `1000` is rejected as a parameter error. Non-numeric values fall back to the default, and values below `1` are treated as `1`.  
 periodType | String | No | Stats window.  
 `last_7d`  
 `last_30d`  
@@ -231,7 +253,6 @@ periodType | String | No | Stats window.
 `custom`: pass `begin` and `end` to define a custom window.  
 begin | String | Conditional | Custom stats-window start, Unix timestamp in millisecond format. Required when `periodType=custom`, together with `end`. Inclusive.  
 end | String | Conditional | Custom stats-window end, Unix timestamp in millisecond format. Required when `periodType=custom`, together with `begin`. Inclusive.  
-keyword | String | No | Search by UID or channel name.  
 commissionCategory | String | No | Commission calculation category.  
 `SPOT`  
 `DERIVATIVE`  
@@ -256,7 +277,9 @@ joinTimeBegin | String | Conditional | Filter lower bound on `joinTime` (the rel
 joinTimeEnd | String | Conditional | Filter upper bound on `joinTime` (the relationship-established time), Unix timestamp in millisecond format. Inclusive. Required when `joinTimeBegin` is supplied; the two must be sent together. Independent of the `periodType` / `begin` / `end` stats window.  
   
 When `periodType=custom`, supply both `begin` and `end`. Supplying only one returns `50014`.  
-For all other `periodType` values, server-defined windows are used and any `begin` / `end` passed alongside are ignored. The window between `begin` and `end` must not exceed 90 days. `begin` cannot be earlier than 180 days from now.
+For all other `periodType` values, server-defined windows are used; passing `begin` or `end` together with an explicit non-`custom` `periodType` is rejected as a parameter error. The window between `begin` and `end` must not exceed 90 days. `begin` cannot be earlier than 180 days from now.
+
+Query parameters not listed above are rejected as a parameter error. To look up specific invitees, use `uid`.
 
 Supply both `joinTimeBegin` and `joinTimeEnd` or neither. `joinTimeBegin` equal to `joinTimeEnd` is a valid single-point range. The `joinTimeBegin` / `joinTimeEnd` span must not exceed 90 days, and `joinTimeBegin` cannot be earlier than 180 days from now.
 
@@ -312,6 +335,57 @@ isCompliant | Boolean | Whether the invitee is permitted under regional complian
 `true`: unrestricted  
 `false`: restricted due to KYC entity or jurisdiction (e.g. sanctioned region)  
   
+### Get invitee relation
+
+Checks in real time whether a UID is currently your direct invitee. Only the current, valid direct invite relationship is checked; no invitee metrics are returned.
+
+#### Rate Limit: 3 requests per second
+
+#### Rate limit rule: User ID
+
+#### HTTP Request
+
+`GET /api/v5/affiliate/invitee/relation`
+
+> Request Example
+    
+    
+    GET /api/v5/affiliate/invitee/relation?uid=855082962927686909
+    
+
+#### Request Parameters
+
+**Parameter** | **Type** | **Required** | **Description**  
+---|---|---|---  
+uid | String | Yes | The public UID to check. One UID per request.  
+  
+A `uid` that is empty, malformed or does not belong to any user returns `isInvitedByMe` as `false`; it is not rejected as a parameter error.  
+If the UID or relation lookup fails, an error is returned; a lookup failure is never reported as `isInvitedByMe` = `false`.  
+If this endpoint is not enabled for your account, a permission error is returned.  
+This endpoint is not subject to the parameter allowlist or the incentive model check of the other Affiliate endpoints.
+
+> Response Example
+    
+    
+    {
+        "code": "0",
+        "msg": "",
+        "data": [
+            {
+                "isInvitedByMe": true
+            }
+        ]
+    }
+    
+
+#### Response Parameters
+
+**Parameter** | **Type** | **Description**  
+---|---|---  
+isInvitedByMe | Boolean | Whether the UID currently has a valid direct invite relationship with you.  
+`true`  
+`false`  
+  
 ### Get link list
 
 Paginated affiliate invite links with commission rates and stats.
@@ -343,6 +417,8 @@ linkStatus | String | No | Link status.
 `normal`  
 `abnormal`  
   
+Query parameters not listed above are rejected as a parameter error.
+
 > Response Example
     
     
@@ -599,6 +675,23 @@ totalCommission | String | Your commission earned from this sub-affiliate's invi
 
 节点API为节点用户提供灵活的直客查询功能，输入您直客的UID即可获得其相关信息，赋能您的节点业务增长和直客日常管理。 如需更多节点相关功能，或数据支持，请联系您的商务，我们会通过您的商务与您取得联系，提供更加完善的API支持。  
   
+## 请求校验与激励模式校验 
+
+以下接口仅接受各自请求参数表中列出的请求参数；传入任何其他请求参数将作为参数错误被拒绝，而不是被忽略：
+
+  * `GET /api/v5/affiliate/performance/summary`
+  * `GET /api/v5/affiliate/invitee/detail`
+  * `GET /api/v5/affiliate/invitee/list`
+  * `GET /api/v5/affiliate/link/list`
+
+对于上述接口，节点的激励模式按所查询数据窗口的结束时点校验，而不是仅按账户当前的激励模式。若账户在该时点未采用该接口对应的激励模式（CPS 或 TVB），或无法确定该时点的激励模式，请求将被拒绝。
+
+以下时间参数规则仅适用于请求参数表中包含 `begin` 和 `end` 的接口：两者只能在 `periodType=custom` 或省略 `periodType` 时使用，且必须成对传入。省略 `periodType` 时，同时传入两者按 `custom` 处理，两者都不传按 `total` 处理；仅传入一个将作为参数错误被拒绝。显式传入其他 `periodType` 时若同时传入 `begin` 或 `end`，也将作为参数错误被拒绝。
+
+预设窗口的自然日边界按 UTC+8 计算。`last_7d` 与 `last_30d` 截至前一日结束，`last_month` 截至上一自然月结束。没有时间窗口参数的接口按当前时点校验激励模式。
+
+邀请关系查询接口不适用上述参数白名单与激励模式校验。
+
 ## REST API 
 
 ### 获取节点业绩概览 
@@ -637,8 +730,10 @@ begin | String | 条件必填 | 自定义统计窗口起始时间，Unix时间�
 end | String | 条件必填 | 自定义统计窗口结束时间，Unix时间戳的毫秒数格式。当 `periodType=custom` 时必填，需与 `begin` 同时传入。包含端点。  
   
 当 `periodType=custom` 时，需同时传 `begin` 和 `end`，仅传一个会返回 `50014`。  
-其他 `periodType` 值使用服务端预设窗口，与之同时传入的 `begin` / `end` 将被忽略。  
+其他 `periodType` 值使用服务端预设窗口；显式传入非 `custom` 的 `periodType` 时若同时传入 `begin` 或 `end`，将作为参数错误被拒绝。  
 `periodType` / `begin` / `end` 仅作用于 `inviteeCnt`、`depAmt`、`details.*` 等汇总字段，`uTime` 始终返回最新数据快照时间，与窗口无关。
+
+传入上表未列出的请求参数将作为参数错误被拒绝。
 
 > 返回结果
     
@@ -728,6 +823,8 @@ periodType | String | 否 | `volPeriod` 的统计窗口。
 `this_week`  
 不传时不返回 `volPeriod`。本接口不支持 `custom`；`custom` 或任意未知值返回 `51000`。  
   
+传入上表未列出的请求参数将作为参数错误被拒绝。
+
 > 返回结果
     
     
@@ -783,7 +880,7 @@ accFee | String | 累计交易手续费，单位为 USDT
 kycTime | String | KYC2 认证时间. Unix时间戳的毫秒数格式，且精确到天  
 如果没有通过 KYC2, 返回 ""  
 region | String | 国家或地区，如"英国"  
-affiliateCode | String | 节点邀请码  
+affiliateCode | String | 被邀请人归属邀请渠道的名称。渠道名称不可用时回退为渠道 ID；被邀请人无归属渠道时返回 `""`。  
   
 ### 获取直客列表 
 
@@ -807,8 +904,9 @@ affiliateCode | String | 节点邀请码
 
 **参数名** | **类型** | **是否必须** | **描述**  
 ---|---|---|---  
-page | String | 否 | 1 起始的页码，非数字回退为 `1`。默认为 `1`。  
-limit | String | 否 | 每页数量，限定在 `[1, 100]`。默认为 `100`。  
+page | String | 否 | 从 1 开始的页码。默认为 `1`。空值、非数字或小于 `1` 的值均按 `1` 处理。  
+limit | String | 否 | 每页数量。默认为 `100`，最大为 `1000`。  
+数值大于 `1000` 时将作为参数错误被拒绝。非数字值回退为默认值，小于 `1` 的值按 `1` 处理。  
 periodType | String | 否 | 统计窗口。  
 `last_7d`  
 `last_30d`  
@@ -820,7 +918,6 @@ periodType | String | 否 | 统计窗口。
 `custom`：自定义窗口，需配合 `begin` 与 `end` 使用。  
 begin | String | 条件必填 | 自定义统计窗口起始时间，Unix时间戳的毫秒数格式。当 `periodType=custom` 时必填，需与 `end` 同时传入。包含端点。  
 end | String | 条件必填 | 自定义统计窗口结束时间，Unix时间戳的毫秒数格式。当 `periodType=custom` 时必填，需与 `begin` 同时传入。包含端点。  
-keyword | String | 否 | 按直客 UID 或渠道名搜索。  
 commissionCategory | String | 否 | 返佣计算类别。  
 `SPOT`  
 `DERIVATIVE`  
@@ -845,7 +942,9 @@ joinTimeBegin | String | 条件必填 | 按 `joinTime`（返佣关系建立时�
 joinTimeEnd | String | 条件必填 | 按 `joinTime`（返佣关系建立时间）过滤的上界，Unix时间戳的毫秒数格式。包含端点。当 `joinTimeBegin` 传入时必填，两者需同时传入。与 `periodType` / `begin` / `end` 统计窗口相互独立。  
   
 当 `periodType=custom` 时，需同时传 `begin` 和 `end`，仅传一个会返回 `50014`。  
-其他 `periodType` 值使用服务端预设窗口，与之同时传入的 `begin` / `end` 将被忽略。`begin` 与 `end` 区间不得超过 90 天，`begin` 不得早于当前时间 180 天前。
+其他 `periodType` 值使用服务端预设窗口；显式传入非 `custom` 的 `periodType` 时若同时传入 `begin` 或 `end`，将作为参数错误被拒绝。`begin` 与 `end` 区间不得超过 90 天，`begin` 不得早于当前时间 180 天前。
+
+传入上表未列出的请求参数将作为参数错误被拒绝。如需查询指定直客，请使用 `uid`。
 
 `joinTimeBegin` 与 `joinTimeEnd` 需同时传入或都不传。`joinTimeBegin` 等于 `joinTimeEnd` 时为合法的单点区间。`joinTimeBegin` 与 `joinTimeEnd` 的区间不得超过 90 天，且 `joinTimeBegin` 不得早于当前时间 180 天前。
 
@@ -901,6 +1000,57 @@ isCompliant | Boolean | 该直客是否符合区域合规要求。
 `true`：无限制  
 `false`：因 KYC 主体或司法辖区受限（如制裁地区）  
   
+### 查询邀请关系 
+
+实时查询某 UID 当前是否为您的直接被邀请人。仅校验当前有效的直接邀请关系，不返回被邀请人指标数据。
+
+#### 限速：3次/s
+
+#### 限速规则：User ID
+
+#### HTTP请求
+
+`GET /api/v5/affiliate/invitee/relation`
+
+> 请求示例
+    
+    
+    GET /api/v5/affiliate/invitee/relation?uid=855082962927686909
+    
+
+#### 请求参数
+
+**参数名** | **类型** | **是否必须** | **描述**  
+---|---|---|---  
+uid | String | 是 | 待查询的公开 UID。每次请求仅支持一个 UID。  
+  
+`uid` 为空、格式不合法或不对应任何用户时，返回 `isInvitedByMe` 为 `false`，不会作为参数错误被拒绝。  
+UID 或邀请关系查询失败时返回错误；查询失败不会被表示为 `isInvitedByMe` = `false`。  
+若您的账户未开通本接口，将返回权限错误。  
+本接口不适用其他节点接口的参数白名单与激励模式校验。
+
+> 返回结果
+    
+    
+    {
+        "code": "0",
+        "msg": "",
+        "data": [
+            {
+                "isInvitedByMe": true
+            }
+        ]
+    }
+    
+
+#### 返回参数
+
+**参数名** | **类型** | **描述**  
+---|---|---  
+isInvitedByMe | Boolean | 该 UID 当前是否与您存在有效的直接邀请关系。  
+`true`  
+`false`  
+  
 ### 获取邀请链接列表 
 
 分页获取节点的邀请链接，包括返佣比例与统计数据。
@@ -932,6 +1082,8 @@ linkStatus | String | 否 | 链接状态。
 `normal`  
 `abnormal`  
   
+传入上表未列出的请求参数将作为参数错误被拒绝。
+
 > 返回结果
     
     

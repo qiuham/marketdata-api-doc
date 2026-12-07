@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/websocket/websocket-overview
 api_type: WebSocket
-updated_at: 2026-12-06 18:56:18.655627
+updated_at: 2026-12-07 18:59:23.209396
 ---
 
 # Advanced Trade WebSocket Overview

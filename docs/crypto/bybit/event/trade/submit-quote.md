@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/event/trade/submit-quote
 api_type: Trading
-updated_at: 2026-12-06 18:51:07.347801
+updated_at: 2026-12-07 18:53:45.296583
 ---
 
 # Submit Quote

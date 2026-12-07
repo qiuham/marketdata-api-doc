@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data-websocket-index-tickers-channel
 anchor_id: public-data-websocket-index-tickers-channel
 api_type: WebSocket
-updated_at: 2026-12-06 18:59:36.104648
+updated_at: 2026-12-07 19:02:44.418370
 ---
 
 # Index tickers channel

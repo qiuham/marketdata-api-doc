@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#funding-account-rest-api
 anchor_id: funding-account-rest-api
 api_type: REST
-updated_at: 2026-12-06 18:59:36.971551
+updated_at: 2026-12-07 19:02:45.238452
 ---
 
 # REST API

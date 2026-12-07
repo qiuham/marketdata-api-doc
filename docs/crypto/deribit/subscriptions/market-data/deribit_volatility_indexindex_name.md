@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/market-data/deribit_volatility_indexindex_name
 api_type: WebSocket
-updated_at: 2026-12-06 19:00:43.600401
+updated_at: 2026-12-07 19:03:51.002449
 ---
 
 # deribit_volatility_index.(index_name)

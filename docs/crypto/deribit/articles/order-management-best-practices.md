@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/order-management-best-practices
 api_type: Guide
-updated_at: 2026-12-06 19:00:42.822575
+updated_at: 2026-12-07 19:03:50.320423
 ---
 
 # Order Management
@@ -235,6 +235,8 @@ Whenever possible, prefer editing an order over cancelling and recreating it, as
 In this example, we target the order identified by label "my\_order\_group" and change its price to 50111.0 and quantity to 150. The response will return the updated order details (new price, remaining amount, etc.). Use `private/edit` with an `order_id` if you track orders by their IDs instead of labels.
 
 ## Partial Fills and Cancellation Notifications
+
+Deribit has no separate "partially filled" order state. While the unfilled remainder of a partially filled order rests in the book, its `order_state` is `open` and its `filled_amount` is greater than 0. Compare `filled_amount` with `amount` to see how much has executed. When the full amount trades, `order_state` becomes `filled`.
 
 It's important to understand how Deribit notifies you of order events, especially in cases of partial fills. A common point of confusion is seeing an order cancelled notification and an order filled notification for the same order. How can one order be both filled and cancelled?
 
@@ -469,7 +471,7 @@ When your position changes as a result of trades, Deribit calculates the new ave
 
 ### Order and trade IDs
 
-Each order and trade you get from the system has a unique identifier. These IDs are not globally sequential, but they are guaranteed to be unique and increasing over time. For example, your trade IDs will increase, but not every single number is used (there could be gaps, especially since trades on other accounts or instruments happen). You can rely on the fact that a later trade will have a higher ID than an earlier trade, but not that it's exactly +1. Similar for order IDs – not consecutive, but monotonic increasing in general.
+Each order and trade you get from the system has a unique identifier. These IDs are not globally sequential, but they are guaranteed to be unique and increasing over time. For example, your trade IDs will increase, but not every single number is used (there could be gaps, especially since trades on other accounts or instruments happen). You can rely on the fact that a later trade will have a higher ID than an earlier trade, but not that it's exactly +1. Similarly for order IDs – not consecutive, but monotonically increasing in general.
 
 ### Cancel-on-disconnect (CoD)
 

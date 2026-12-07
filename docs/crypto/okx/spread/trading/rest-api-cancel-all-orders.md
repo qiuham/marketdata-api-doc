@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#spread-trading-rest-api-cancel-all-orders
 anchor_id: spread-trading-rest-api-cancel-all-orders
 api_type: REST
-updated_at: 2026-12-06 18:59:34.349756
+updated_at: 2026-12-07 19:02:42.743938
 ---
 
 # Cancel All orders

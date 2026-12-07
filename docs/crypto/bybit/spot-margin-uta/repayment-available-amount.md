@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/spot-margin-uta/repayment-available-amount
 api_type: REST
-updated_at: 2026-12-06 18:52:39.721292
+updated_at: 2026-12-07 18:55:30.063510
 ---
 
 # Get Available Amount to Repay

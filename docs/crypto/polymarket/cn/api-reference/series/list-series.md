@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/api-reference/series/list-series'
-updated_at: 2026-12-06
+updated_at: 2026-12-07
 ---
 
 # 获取系列列表

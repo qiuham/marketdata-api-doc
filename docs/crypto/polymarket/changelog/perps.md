@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/changelog/perps'
-updated_at: 2026-12-06
+updated_at: 2026-12-07
 ---
 
 # Perps Changelog
@@ -18,6 +18,15 @@ updated_at: 2026-12-06
 > Recent changes to the Polymarket Perps API and platform
 
 Notable changes to the Polymarket Perps API.
+
+**Dec 7, 2026**
+
+Upcoming: Perplexity, Cognition, and Anduril pre-IPO listings
+
+Added [contract specifications](https://docs.polymarket.com/perps/learn-about-trading/markets/pre-ipo.md)
+for Perplexity, Cognition, and Anduril, expected to go live on December 9,
+2026\. All three use internal order book pricing with isolated margin and up to
+3x leverage.
 
 **Dec 6, 2026**
 

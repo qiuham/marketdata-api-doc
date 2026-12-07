@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-trade
 anchor_id: order-book-trading-trade
 api_type: API
-updated_at: 2026-12-06 18:59:29.527881
+updated_at: 2026-12-07 19:02:38.086114
 ---
 
 # Trade

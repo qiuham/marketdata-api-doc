@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#affiliate-rest-api-get-the-invitee-39-s-detail
 anchor_id: affiliate-rest-api-get-the-invitee-39-s-detail
 api_type: REST
-updated_at: 2026-12-06 18:59:39.137224
+updated_at: 2026-12-07 19:02:47.363347
 ---
 
 # Get the invitee's detail
@@ -38,6 +38,8 @@ periodType | String | No | Stats window for `volPeriod`.
 `this_week`  
 When omitted, `volPeriod` is not returned. `custom` is not supported on this endpoint; `custom` or any unknown value returns `51000`.  
   
+Query parameters not listed above are rejected as a parameter error.
+
 > Returned results
     
     
@@ -93,7 +95,7 @@ If there is no any fee, 0 will be returned
 kycTime | String | KYC2 verification time. Unix timestamp in millisecond format and the precision is in day  
 If user has not passed KYC2, "" will be returned  
 region | String | User country or region. e.g. "United Kingdom"  
-affiliateCode | String | Affiliate invite code that the invitee registered/recalled via
+affiliateCode | String | Name of the invitee's attributed invite channel. Falls back to the channel ID when the channel name is unavailable; returns `""` when the invitee has no attributed channel.
 
 ---
 
@@ -129,6 +131,8 @@ periodType | String | 否 | `volPeriod` 的统计窗口。
 `this_week`  
 不传时不返回 `volPeriod`。本接口不支持 `custom`；`custom` 或任意未知值返回 `51000`。  
   
+传入上表未列出的请求参数将作为参数错误被拒绝。
+
 > 返回结果
     
     
@@ -184,4 +188,4 @@ accFee | String | 累计交易手续费，单位为 USDT
 kycTime | String | KYC2 认证时间. Unix时间戳的毫秒数格式，且精确到天  
 如果没有通过 KYC2, 返回 ""  
 region | String | 国家或地区，如"英国"  
-affiliateCode | String | 节点邀请码
+affiliateCode | String | 被邀请人归属邀请渠道的名称。渠道名称不可用时回退为渠道 ID；被邀请人无归属渠道时返回 `""`。

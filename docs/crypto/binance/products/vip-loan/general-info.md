@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/vip-loan/general-info
 api_type: Guide
-updated_at: 2026-12-06 18:28:17.544949
+updated_at: 2026-12-07 18:30:38.006981
 ---
 
 # General Info

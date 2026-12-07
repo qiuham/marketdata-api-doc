@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/instrument-details/get-instruments'
-updated_at: 2026-12-06
+updated_at: 2026-12-07
 ---
 
 # Get instruments
@@ -277,24 +277,6 @@ components:
 
             inactive). False for active and post-only markets.
           type: boolean
-        feeScheduleUid:
-          type: string
-          deprecated: true
-          description: >-
-            **DEPRECATED** — Effective 2026-06-22, this field no longer
-
-            corresponds to the fee schedule used for fee calculation on this
-
-            instrument. Use the Spot
-
-            [`GetTradeVolume`](https://docs.kraken.com/api/docs/rest-api/get-trade-volume)
-
-            endpoint authenticated with a Spot API key to determine your fee
-
-            rate.
-
-
-            Unique identifier of fee schedule associated with the instrument
         symbol:
           description: Market symbol.
           type: string
@@ -587,7 +569,6 @@ components:
             fundingRateCoefficient: 8
             maxRelativeFundingRate: 0.001
             contractValueTradePrecision: 4
-            feeScheduleUid: 5b755fea-c5b0-4307-a66e-b392cd5bd931
             postOnly: false
             retailMarginLevels:
               - numNonContractUnits: 0

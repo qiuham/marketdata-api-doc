@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/trading/private-edit_by_label
 api_type: JSON-RPC
-updated_at: 2026-12-06 19:00:48.140427
+updated_at: 2026-12-07 19:03:55.870115
 ---
 
 # private/edit_by_label

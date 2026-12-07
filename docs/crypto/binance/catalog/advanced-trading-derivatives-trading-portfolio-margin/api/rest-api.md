@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api
 api_type: REST
-updated_at: 2026-12-06 18:49:33.117403
+updated_at: 2026-12-07 18:52:07.215935
 ---
 
 # Portfolio Margin REST API

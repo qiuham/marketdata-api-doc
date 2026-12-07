@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/wallet/private-set_address_requires_security_key
 api_type: JSON-RPC
-updated_at: 2026-12-06 19:00:48.918374
+updated_at: 2026-12-07 19:03:56.668403
 ---
 
 # private/set_address_requires_security_key

@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/account-information/get-wallets'
-updated_at: 2026-12-06
+updated_at: 2026-12-07
 ---
 
 # Get wallets
@@ -204,7 +204,17 @@ components:
             Haircut).
         pnl:
           type: number
-          description: Unrealised PnL in USD.
+          description: >-
+            Combined unrealised Spot margin and derivatives price PnL in USD,
+            excluding funding.
+        spotMarginPnl:
+          type: number
+          description: Unrealised Spot margin PnL in USD, included in `pnl`.
+        futuresPnl:
+          type: number
+          description: >-
+            Unrealised derivatives price PnL in USD, excluding funding and
+            included in `pnl`.
         unrealizedFunding:
           type: number
           description: Unrealised funding from funding rate (USD).
@@ -573,6 +583,8 @@ components:
             initialMarginWithOrders: 0
             maintenanceMargin: 0
             pnl: 0
+            spotMarginPnl: 0
+            futuresPnl: 0
             unrealizedFunding: 0
             totalUnrealized: 0
             totalUnrealizedAsMargin: 0

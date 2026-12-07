@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/get-obligation-corporate-action-payments'
-updated_at: 2026-12-06
+updated_at: 2026-12-07
 ---
 
 # Get Obligation Corporate Action Payments

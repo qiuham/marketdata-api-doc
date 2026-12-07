@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/openapis/requestBinanceCardInfo
 api_type: Guide
-updated_at: 2026-12-06 18:44:47.970436
+updated_at: 2026-12-07 18:47:26.519196
 ---
 
 # bn.requestBinanceCardInfo

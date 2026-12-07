@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/settlement
 api_type: REST
-updated_at: 2026-12-06 18:50:39.399020
+updated_at: 2026-12-07 18:53:14.600064
 ---
 
 # Get USDC Session Settlement

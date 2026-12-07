@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/production-readiness-checklist
 api_type: Starbase
-updated_at: 2026-12-06 19:00:44.981052
+updated_at: 2026-12-07 19:03:52.488619
 ---
 
 # Production Readiness Checklist

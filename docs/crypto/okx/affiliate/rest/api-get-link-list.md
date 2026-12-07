@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#affiliate-rest-api-get-link-list
 anchor_id: affiliate-rest-api-get-link-list
 api_type: REST
-updated_at: 2026-12-06 18:59:39.166573
+updated_at: 2026-12-07 19:02:47.402696
 ---
 
 # Get link list
@@ -37,6 +37,8 @@ linkStatus | String | No | Link status.
 `normal`  
 `abnormal`  
   
+Query parameters not listed above are rejected as a parameter error.
+
 > Response Example
     
     
@@ -122,6 +124,8 @@ linkStatus | String | 否 | 链接状态。
 `normal`  
 `abnormal`  
   
+传入上表未列出的请求参数将作为参数错误被拒绝。
+
 > 返回结果
     
     

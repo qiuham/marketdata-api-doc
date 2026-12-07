@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/institution/whitelist-ip
 api_type: REST
-updated_at: 2026-12-06 18:51:44.737475
+updated_at: 2026-12-07 18:54:27.211663
 ---
 
 # Get Institution Whitelist IP

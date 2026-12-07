@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/market-data/deribit_price_indexindex_name
 api_type: WebSocket
-updated_at: 2026-12-06 19:00:43.506528
+updated_at: 2026-12-07 19:03:50.930419
 ---
 
 # deribit_price_index.(index_name)

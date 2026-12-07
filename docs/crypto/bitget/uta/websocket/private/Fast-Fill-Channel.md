@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/websocket/private/Fast-Fill-Channel
 api_type: WebSocket
-updated_at: 2026-12-06 19:02:05.578546
+updated_at: 2026-12-07 19:05:15.754302
 ---
 
 # Fast Fill Channel

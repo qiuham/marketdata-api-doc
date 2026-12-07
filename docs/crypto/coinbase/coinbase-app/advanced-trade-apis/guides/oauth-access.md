@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/oauth-access
 api_type: Guide
-updated_at: 2026-12-06 18:56:18.143340
+updated_at: 2026-12-07 18:59:22.661159
 ---
 
 # OAuth Portfolio Access

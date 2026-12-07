@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/guides/futures/maker-protection'
-updated_at: 2026-12-06
+updated_at: 2026-12-07
 ---
 
 # Maker Protection
@@ -124,7 +124,7 @@ sequenceDiagram
 
 Four properties are worth designing around:
 
-* **Your order is validated when the hold opens, not at release.** Margin, price collars and the contract's maximum position are checked on arrival, and the order's margin is reserved for it while it is held. At release only the market is re-read — a suspended or settled market refuses the order — a FOK is measured against the book again, and your open-order limit and client order IDs decide only whether the order may rest. See [What can happen while an order is held](#what-can-happen-while-an-order-is-held) and [When account limits are decided](#when-account-limits-are-decided).
+* **Your order is validated when the hold opens, not at release.** Margin, price collars and the contract's maximum position are checked on arrival, and the order's margin is reserved for it while it is held. At release the market is re-read — a suspended or settled market refuses the order — and a few measures are taken again: the contract's open-interest cap, the tick size, a reduce-only order's size against your position and a FOK's fill against the book. Your open-order limit and client order IDs decide only whether the order may rest. See [What can happen while an order is held](#what-can-happen-while-an-order-is-held) and [When account limits are decided](#when-account-limits-are-decided).
 * **The full window is always served.** The hold is decided from market conditions at submission. If the liquidity that made your order aggressive disappears during the window, the order still waits out the delay before entering the book. Held orders are not re-evaluated.
 * **The queue is FIFO.** With a fixed delay, holds are released in the order they were accepted. A later order cannot overtake an earlier one inside the queue.
 * **The contract is "at least N ms".** Orders you submit are released by a timer and land very close to the configured window. Orders fired by a **trigger** are different: they wait in the matching engine and are released by the next event it processes, so on a quiet market a stop or take-profit can be held noticeably longer than the configured window. Never assume the delay is exact, and never infer it by measuring latency — read `makerProtectionMillis`, which can be changed at any time.
@@ -142,6 +142,9 @@ A held order is not yet in the book, and it is not guaranteed to get there. The 
 | Margin or price collars move against you | No effect. Both are checked once, when the hold opens, and the order's margin is reserved then. See [When account limits are decided](#when-account-limits-are-decided) |
 | You change your leverage or margin mode | Allowed. The change is checked against your held orders as well as your resting orders and positions, and is refused if they would not fit |
 | You reach your open-order limit, or the contract's maximum position | The maximum position is decided when the hold opened. The open-order limit is read at release and can only stop the order resting. See [When account limits are decided](#when-account-limits-are-decided) |
+| Other trading fills the contract's open-interest cap | The cap is measured when the hold opens and again at release. A held order that would take open interest above the cap at release is refused with `maxOpenInterestViolation`. See [What is measured again at release](#what-is-measured-again-at-release) |
+| Your position shrinks, and the held order is reduce-only | Measured against your position again at release: cut to what still reduces it, or refused with `wouldNotReducePosition` if nothing is left to close. See [Reduce-only orders](#reduce-only-orders) |
+| The contract's tick size changes | The price is checked against the tick again at release. A placement that could rest, or an edit, whose price is off the new tick is refused with `invalidPrice` |
 | One of your own resting orders is in the way at release | That maker is cancelled, whatever self-trade strategy your account has set. See [Self-trade prevention](#self-trade-prevention) |
 
 The practical consequence: an order that returns a rejection roughly one window after you sent it has usually not been rejected on its own merits. Read the returned status rather than assuming the placement itself was malformed.
@@ -156,12 +159,25 @@ A held order is committed but not yet matched, so any account-wide setting you c
 | The contract's maximum position | Hold opens | The budget is **reserved for the order at submission**. A placement refused then stays refused even if you free budget; and the budget reserved for it is unavailable to any order you send afterwards, which is refused `MAX_POSITION_EXCEEDED` instead |
 | Your client order IDs | Submission and release | The hold reserves its client order ID for the window. A held placement under an ID already in use rests at release only if the ID is free by then. See [Reusing a client order ID inside the window](#reusing-a-client-order-id-inside-the-window) |
 | Your margin, and the market's price collars | Hold opens | Checked once, and the order's initial margin is **reserved** for it while it is held. Neither is checked again at release, so neither can reject the order then |
+| Your share of the contract's open interest (`maxOpenInterestShare`) | Hold opens | Measured once. The held order counts towards your share while it is held, so a further order that would take you over it is refused on arrival. It is not measured again at release |
 
 > [!NOTE]
 >
 > The maximum-position reservation covers only the shapes whose size is known at submission: a plain placement, and an order group's parent when it is one. An initial-margin market order sizes itself from available margin at release, and an amend's realised quantity depends on fills during the window, so neither reserves anything.
 
-Only the market itself is re-read at release: a market suspended or settled during the window refuses the order. A held FOK is also measured against the book again at release and refused whole if it no longer fits. A held market order is priced when its hold opens; if the book has moved in its favour by release, it trades at the better price.
+### What is measured again at release
+
+Your own account limits are settled as above. The market and a few contract-wide measures are read again at release, because orders from every client can change them during the window:
+
+| Measure | At release |
+| :- | :- |
+| The market's state | A market suspended or settled during the window refuses the order |
+| The contract's open-interest cap (`maxOpenInterestUsd`) | Measured again for held placements and held edits alike, so takers held in the same window cannot together open more than the cap has room for. A placement refused here hands back its margin reservation; a refused edit leaves the order as it rested. Refused with `maxOpenInterestViolation` |
+| The tick size | A placement that could rest, or an edit, whose price is off the tick is refused with `invalidPrice` |
+| A reduce-only order's size | Measured against your position as it stands at release. See [Reduce-only orders](#reduce-only-orders) |
+| A FOK's fill | Measured against the book again and refused whole if it no longer fits |
+
+A held market order is priced when its hold opens; if the book has moved in its favour by release, it trades at the better price.
 
 ## How many orders you can have held at once
 
@@ -423,6 +439,15 @@ Two consequences worth designing around:
 
 Held orders a sweep reaches are reported through their own placement or edit responses and are **not** listed in the cancel-all response.
 
+## Reduce-only orders
+
+A held placement is in no book until its release, so none of your reduce-only measures count it while it is held:
+
+* **Your resting reduce-only orders are left alone when the hold opens.** They are measured against the held order only as it fills at release, and are then cancelled or trimmed as they would be after any fill. A reduce-only order you place while a closing order of yours is held is therefore measured against your current position: it is accepted, and is cancelled or trimmed about one window later if the held order's fills leave it nothing to close.
+* **A held reduce-only order is measured against your position again at release**, as a fresh placement is, behind what rests in the book — including orders you placed while it was held. Your other held placements count for nothing. If your position has shrunk during the window, the order is cut to what still reduces it, and the cut is included in the quantity reported as reduced. If nothing is left to close, it is refused with `wouldNotReducePosition`.
+
+A held **edit** is different: it changes an order that is already in the book, so your reduce-only orders are measured against the edited order when its hold opens.
+
 ## Batch orders
 
 A batch is not held as a single unit. Each instruction is decided on its own, exactly as if you had sent it separately:
@@ -451,4 +476,7 @@ Self-trade resolution is decided per member: only a member released from a hold 
 | `marketSuspended` | REST order status | The market was suspended while the order was held |
 | `clientOrderIdAlreadyExist` | REST order status | A placement reused a client order ID that a live hold had already reserved. Refused at submission, not at release |
 | `makerProtectionOrderLimitExceeded` / `MAKER_PROTECTION_ORDER_LIMIT_EXCEEDED` | REST v3 / v4 order and edit status | You already have 500 requests held. Also reported as `MAKER_PROTECTION_ORDER_LIMIT_EXCEEDED` on market data and `EGeneral:Other:MAKER_PROTECTION_ORDER_LIMIT_EXCEEDED` on FIX |
+| `maxOpenInterestViolation` | REST order and edit status | The contract's open-interest cap, measured when the hold opened and again at release |
+| `wouldNotReducePosition` | REST order status | A held reduce-only order had nothing left to close when it was measured against your position at release |
+| `invalidPrice` | REST order and edit status | Among other causes, the price was off the contract's tick when it was checked again at release |
 | `MAX_POSITION_EXCEEDED` | Order error | The contract's maximum position, decided when the hold opened, or consumed by a reservation an earlier held order still holds |

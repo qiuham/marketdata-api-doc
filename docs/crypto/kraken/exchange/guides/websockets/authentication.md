@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/guides/websockets/authentication'
-updated_at: 2026-12-06
+updated_at: 2026-12-07
 ---
 
 # Spot WebSocket Authentication

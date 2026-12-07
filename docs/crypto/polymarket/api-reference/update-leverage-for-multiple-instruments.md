@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/api-reference/update-leverage-for-multiple-instruments'
-updated_at: 2026-12-06
+updated_at: 2026-12-07
 ---
 
 # Update Leverage for Multiple Instruments

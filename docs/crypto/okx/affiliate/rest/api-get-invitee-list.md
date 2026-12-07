@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#affiliate-rest-api-get-invitee-list
 anchor_id: affiliate-rest-api-get-invitee-list
 api_type: REST
-updated_at: 2026-12-06 18:59:39.153532
+updated_at: 2026-12-07 19:02:47.379517
 ---
 
 # Get invitee list
@@ -28,8 +28,9 @@ Paginated invitee list with trading stats and KYC info.
 
 **Parameter** | **Type** | **Required** | **Description**  
 ---|---|---|---  
-page | String | No | 1-indexed page number. Non-numeric values fall back to `1`. The default is `1`.  
-limit | String | No | Items per page. Clamped to `[1, 100]`. The default is `100`.  
+page | String | No | 1-indexed page number. The default is `1`. Empty, non-numeric or non-positive values are treated as `1`.  
+limit | String | No | Items per page. The default is `100`, and the maximum is `1000`.  
+A numeric value greater than `1000` is rejected as a parameter error. Non-numeric values fall back to the default, and values below `1` are treated as `1`.  
 periodType | String | No | Stats window.  
 `last_7d`  
 `last_30d`  
@@ -41,7 +42,6 @@ periodType | String | No | Stats window.
 `custom`: pass `begin` and `end` to define a custom window.  
 begin | String | Conditional | Custom stats-window start, Unix timestamp in millisecond format. Required when `periodType=custom`, together with `end`. Inclusive.  
 end | String | Conditional | Custom stats-window end, Unix timestamp in millisecond format. Required when `periodType=custom`, together with `begin`. Inclusive.  
-keyword | String | No | Search by UID or channel name.  
 commissionCategory | String | No | Commission calculation category.  
 `SPOT`  
 `DERIVATIVE`  
@@ -66,7 +66,9 @@ joinTimeBegin | String | Conditional | Filter lower bound on `joinTime` (the rel
 joinTimeEnd | String | Conditional | Filter upper bound on `joinTime` (the relationship-established time), Unix timestamp in millisecond format. Inclusive. Required when `joinTimeBegin` is supplied; the two must be sent together. Independent of the `periodType` / `begin` / `end` stats window.  
   
 When `periodType=custom`, supply both `begin` and `end`. Supplying only one returns `50014`.  
-For all other `periodType` values, server-defined windows are used and any `begin` / `end` passed alongside are ignored. The window between `begin` and `end` must not exceed 90 days. `begin` cannot be earlier than 180 days from now.
+For all other `periodType` values, server-defined windows are used; passing `begin` or `end` together with an explicit non-`custom` `periodType` is rejected as a parameter error. The window between `begin` and `end` must not exceed 90 days. `begin` cannot be earlier than 180 days from now.
+
+Query parameters not listed above are rejected as a parameter error. To look up specific invitees, use `uid`.
 
 Supply both `joinTimeBegin` and `joinTimeEnd` or neither. `joinTimeBegin` equal to `joinTimeEnd` is a valid single-point range. The `joinTimeBegin` / `joinTimeEnd` span must not exceed 90 days, and `joinTimeBegin` cannot be earlier than 180 days from now.
 
@@ -146,8 +148,9 @@ isCompliant | Boolean | Whether the invitee is permitted under regional complian
 
 **参数名** | **类型** | **是否必须** | **描述**  
 ---|---|---|---  
-page | String | 否 | 1 起始的页码，非数字回退为 `1`。默认为 `1`。  
-limit | String | 否 | 每页数量，限定在 `[1, 100]`。默认为 `100`。  
+page | String | 否 | 从 1 开始的页码。默认为 `1`。空值、非数字或小于 `1` 的值均按 `1` 处理。  
+limit | String | 否 | 每页数量。默认为 `100`，最大为 `1000`。  
+数值大于 `1000` 时将作为参数错误被拒绝。非数字值回退为默认值，小于 `1` 的值按 `1` 处理。  
 periodType | String | 否 | 统计窗口。  
 `last_7d`  
 `last_30d`  
@@ -159,7 +162,6 @@ periodType | String | 否 | 统计窗口。
 `custom`：自定义窗口，需配合 `begin` 与 `end` 使用。  
 begin | String | 条件必填 | 自定义统计窗口起始时间，Unix时间戳的毫秒数格式。当 `periodType=custom` 时必填，需与 `end` 同时传入。包含端点。  
 end | String | 条件必填 | 自定义统计窗口结束时间，Unix时间戳的毫秒数格式。当 `periodType=custom` 时必填，需与 `begin` 同时传入。包含端点。  
-keyword | String | 否 | 按直客 UID 或渠道名搜索。  
 commissionCategory | String | 否 | 返佣计算类别。  
 `SPOT`  
 `DERIVATIVE`  
@@ -184,7 +186,9 @@ joinTimeBegin | String | 条件必填 | 按 `joinTime`（返佣关系建立时�
 joinTimeEnd | String | 条件必填 | 按 `joinTime`（返佣关系建立时间）过滤的上界，Unix时间戳的毫秒数格式。包含端点。当 `joinTimeBegin` 传入时必填，两者需同时传入。与 `periodType` / `begin` / `end` 统计窗口相互独立。  
   
 当 `periodType=custom` 时，需同时传 `begin` 和 `end`，仅传一个会返回 `50014`。  
-其他 `periodType` 值使用服务端预设窗口，与之同时传入的 `begin` / `end` 将被忽略。`begin` 与 `end` 区间不得超过 90 天，`begin` 不得早于当前时间 180 天前。
+其他 `periodType` 值使用服务端预设窗口；显式传入非 `custom` 的 `periodType` 时若同时传入 `begin` 或 `end`，将作为参数错误被拒绝。`begin` 与 `end` 区间不得超过 90 天，`begin` 不得早于当前时间 180 天前。
+
+传入上表未列出的请求参数将作为参数错误被拒绝。如需查询指定直客，请使用 `uid`。
 
 `joinTimeBegin` 与 `joinTimeEnd` 需同时传入或都不传。`joinTimeBegin` 等于 `joinTimeEnd` 时为合法的单点区间。`joinTimeBegin` 与 `joinTimeEnd` 的区间不得超过 90 天，且 `joinTimeBegin` 不得早于当前时间 180 天前。
 

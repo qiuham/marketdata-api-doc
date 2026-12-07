@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/crypto-loan/error-code
 api_type: Guide
-updated_at: 2026-12-06 18:32:11.525397
+updated_at: 2026-12-07 18:34:33.753085
 ---
 
 # Error Codes

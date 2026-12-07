@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/user/wallet-type
 api_type: REST
-updated_at: 2026-12-06 18:52:52.357476
+updated_at: 2026-12-07 18:55:44.224594
 ---
 
 # Get UID Wallet Type

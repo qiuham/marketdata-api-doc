@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/market-data/market-details'
-updated_at: 2026-12-06
+updated_at: 2026-12-07
 ---
 
 # Market Details

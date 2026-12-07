@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/api-keys/check-v3-api-key'
-updated_at: 2026-12-06
+updated_at: 2026-12-07
 ---
 
 # Check v3 API key
@@ -145,6 +145,17 @@ components:
       type: string
       format: date-time
       example: '2019-08-24T14:15:22Z'
+      x-rust:
+        type: jiff::Timestamp
+        traits:
+          - Clone
+          - Copy
+          - Debug
+          - Eq
+          - Hash
+          - Ord
+          - PartialEq
+          - PartialOrd
     ApiKeyPermissionMap:
       type: object
       properties:

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/basics/handleCrossAppMessage
 api_type: Guide
-updated_at: 2026-12-06 18:48:28.337276
+updated_at: 2026-12-07 18:51:06.929216
 ---
 
 # bn.handleCrossAppMessage

@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/market/get-series-list'
-updated_at: 2026-12-06
+updated_at: 2026-12-07
 ---
 
 # Get Series List

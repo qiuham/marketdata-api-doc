@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/errors
 api_type: Guide
-updated_at: 2026-12-06 18:29:30.867289
+updated_at: 2026-12-07 18:31:49.445387
 ---
 
 # Error codes for Binance

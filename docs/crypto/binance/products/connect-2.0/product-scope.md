@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/connect-2.0/product-scope
 api_type: Guide
-updated_at: 2026-12-06 18:33:04.297776
+updated_at: 2026-12-07 18:35:28.099471
 ---
 
 # Product Scope

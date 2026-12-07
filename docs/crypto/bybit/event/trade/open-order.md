@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/event/trade/open-order
 api_type: Trading
-updated_at: 2026-12-06 18:51:05.671902
+updated_at: 2026-12-07 18:53:43.497068
 ---
 
 # Get Event Contract Active Orders

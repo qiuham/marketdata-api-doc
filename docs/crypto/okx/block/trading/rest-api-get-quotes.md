@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#block-trading-rest-api-get-quotes
 anchor_id: block-trading-rest-api-get-quotes
 api_type: REST
-updated_at: 2026-12-06 18:59:33.650403
+updated_at: 2026-12-07 19:02:42.091655
 ---
 
 # Get quotes

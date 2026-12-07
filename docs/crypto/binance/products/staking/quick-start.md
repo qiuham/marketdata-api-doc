@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/staking/quick-start
 api_type: Guide
-updated_at: 2026-12-06 18:28:44.702323
+updated_at: 2026-12-07 18:31:06.710379
 ---
 
 # Quick Start

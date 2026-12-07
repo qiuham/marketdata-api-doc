@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/notifications
 api_type: Guide
-updated_at: 2026-12-06 19:00:43.339568
+updated_at: 2026-12-07 19:03:50.760659
 ---
 
 # Notifications
@@ -122,8 +122,8 @@ Deribit provides two main categories of channels:
 >
 > * **[User Orders](https://docs.deribit.com/subscriptions/user/userordersinstrument_nameinterval.md)** (`user.orders.{instrument_name}.{interval}`) - Your order updates
 > * **[User Trades](https://docs.deribit.com/subscriptions/user/usertradesinstrument_nameinterval.md)** (`user.trades.{instrument_name}.{interval}`) - Your trade executions
-> * **[User Portfolio](https://docs.deribit.com/subscriptions/user/userportfoliocurrency.md)** (`user.portfolio.{currency}`) - Account balance and position updates
-> * **[User Changes](https://docs.deribit.com/subscriptions/user/userchangesinstrument_nameinterval.md)** (`user.changes.{instrument_name}.{interval}`) - Order and position changes
+> * **[User Portfolio](https://docs.deribit.com/subscriptions/user/userportfoliocurrency.md)** (`user.portfolio.{currency}`) - Account balance, margin, P\&L, and Greeks totals (no per-instrument positions)
+> * **[User Changes](https://docs.deribit.com/subscriptions/user/userchangesinstrument_nameinterval.md)** (`user.changes.{instrument_name}.{interval}`) - Order, trade, and position changes. Use this channel for live position updates
 > * **[MMP Triggers](https://docs.deribit.com/subscriptions/user/usermmp_triggerindex_name.md)** (`user.mmp_trigger.{index_name}`) - Market Maker Protection triggers
 > * **[Access Log](https://docs.deribit.com/subscriptions/user/useraccess_log.md)** (`user.access_log`) - API access logging
 > * **[User Locks](https://docs.deribit.com/subscriptions/user/userlock.md)** (`user.lock`) - Account lock status
@@ -276,7 +276,7 @@ Receive notifications when your orders are filled:
 
 ### Portfolio Updates
 
-Monitor your account balance and positions:
+Monitor your account balance, margin, and P\&L. For per-instrument position updates, subscribe to `user.changes.*`, which includes a `positions` array:
 
 ```json theme={null}
 {

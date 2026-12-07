@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/changelog/index'
-updated_at: 2026-12-06
+updated_at: 2026-12-07
 ---
 
 # API Changelog
@@ -26,6 +26,14 @@ Predictions and Margin exchanges. Use the entry tags to filter by API
 surface (`REST`, `WebSocket`, `FIX`) or exchange (`Predictions`, `Margin`).
 FIX API changes, previously tracked on a separate page, now live here under
 the `FIX` tag.
+
+**December 10, 2026**
+
+Subscribers to `market_lifecycle_v2` receive `event_finalized` once every market in an
+event has settled, after the `settled` message for the last one. The message includes the
+`event_ticker` and `finalized_ts` in Unix seconds. Multivariate (`KXMVE`) and cover
+(`KXRFQ`) events are not included. See the
+[market lifecycle channel](https://docs.kalshi.com/websockets/market-and-event-lifecycle.md).
 
 **December 10, 2026**
 

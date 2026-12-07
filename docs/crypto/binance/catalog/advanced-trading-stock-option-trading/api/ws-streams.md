@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/advanced-trading-stock-option-trading/api/ws-streams
 api_type: WebSocket Streams
-updated_at: 2026-12-06 18:49:40.629375
+updated_at: 2026-12-07 18:52:12.244574
 ---
 
 # Stock Option Trading WebSocket Streams

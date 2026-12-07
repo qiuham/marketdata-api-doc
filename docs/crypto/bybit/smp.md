@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/smp
 api_type: REST
-updated_at: 2026-12-06 18:52:34.662232
+updated_at: 2026-12-07 18:55:22.568210
 ---
 
 # Self Match Prevention

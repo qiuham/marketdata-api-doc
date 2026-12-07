@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/creating-member
 api_type: Starbase
-updated_at: 2026-12-06 19:00:44.932007
+updated_at: 2026-12-07 19:03:52.418182
 ---
 
 # Creating and Assigning a Member

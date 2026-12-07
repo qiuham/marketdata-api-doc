@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#financial-product-dual-investment-post-request-for-redeem-quote
 anchor_id: financial-product-dual-investment-post-request-for-redeem-quote
 api_type: API
-updated_at: 2026-12-06 18:59:38.979381
+updated_at: 2026-12-07 19:02:47.201663
 ---
 
 # POST / Request for redeem quote

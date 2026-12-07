@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/earn/byusdt/yield
 api_type: REST
-updated_at: 2026-12-06 18:51:24.388829
+updated_at: 2026-12-07 18:54:04.834858
 ---
 
 # Get Daily Yield Records

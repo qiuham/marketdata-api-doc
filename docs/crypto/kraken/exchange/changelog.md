@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/changelog'
-updated_at: 2026-12-06
+updated_at: 2026-12-07
 ---
 
 # Release notes
@@ -18,6 +18,14 @@ updated_at: 2026-12-06
 > A history of changes to Kraken's Exchange APIs
 
 ## 2026
+
+### 10 December 2026 — Derivatives
+
+* `GET /instruments` and `GET /trading/instruments` no longer return `feeScheduleUid`
+* `GET /accounts` adds `spotMarginPnl` (unrealised Spot margin PnL in USD) and `futuresPnl` (unrealised derivatives price PnL in USD, excluding funding) to the flex account. Both are included in `pnl`, which is the combined unrealised Spot margin and derivatives price PnL in USD, excluding funding
+* `POST /orders/status` now returns the `error` of a rejected order. It was always `null` before
+* A trigger that fired and whose order was refused now reads `REJECTED` in `POST /orders/status`, with the reason in `error`. It previously kept reading `TRIGGER_PLACED`
+* On [Maker Protection](https://docs.kraken.com/exchange/guides/futures/maker-protection.md#what-is-measured-again-at-release) markets, an order held by the protection can now be refused at release with `maxOpenInterestViolation` if other trading during the window has filled the contract's open-interest cap. It was previously checked only when the hold opened. Your own share of the open interest (`maxOpenInterestShare`) is still checked only then
 
 ### 4 December 2026 — US Perps
 
@@ -38,6 +46,13 @@ updated_at: 2026-12-06
 | FIX drop copy | 4011 | `colo-london.vip-fix.kraken.com` | `eu-west-2-<shard>.vip-fix.kraken.com` |
 | SBE market data, incremental feed | 4500 | `colo-london.vip-sbe.kraken.com` | `eu-west-2-<shard>.vip-sbe.kraken.com` |
 | SBE market data, snapshots | 4501 | `colo-london.vip-sbe.kraken.com` | `eu-west-2-<shard>.vip-sbe.kraken.com` |
+
+### 3 December 2026 — Derivatives
+
+* `GET /feeschedules/volumes` always returns an empty `volumesByFeeSchedule`
+* Accounts on the extended topology (an Organization's accounts, and any secondary account) are no longer listed by `GET /subaccounts`, and cannot use `POST /transfer` or `POST /transfer/subaccount`: the request fails with `transferFailed`. `POST /withdrawal` refuses them too. Only the legacy subaccounts of the current master account are listed
+* [Maker Protection](https://docs.kraken.com/exchange/guides/futures/maker-protection.md#reduce-only-orders): a held placement no longer counts in your reduce-only measures until it is released. Your resting reduce-only orders are no longer cancelled or trimmed when the hold opens, only once the held order fills. A reduce-only order placed while a closing order of yours is held is accepted, and is cancelled or trimmed about one window later if that order's fills leave it nothing to close; it was previously refused at once with `wouldNotReducePosition`
+* A held reduce-only order is measured against your position again at release, and is cut, or refused with `wouldNotReducePosition`, if the position has shrunk during the window. A held order's price is also checked against the tick size again at release (`invalidPrice`)
 
 ### 3 December 2026 — Spot REST v1
 

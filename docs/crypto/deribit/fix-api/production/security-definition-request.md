@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/security-definition-request
 api_type: FIX
-updated_at: 2026-12-06 19:00:44.867800
+updated_at: 2026-12-07 19:03:52.386049
 ---
 
 # Security Definition Request(c) (Production FIX API)

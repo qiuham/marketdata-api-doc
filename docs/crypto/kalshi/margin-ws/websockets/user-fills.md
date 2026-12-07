@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/margin-ws/websockets/user-fills'
-updated_at: 2026-12-06
+updated_at: 2026-12-07
 ---
 
 # User Fills

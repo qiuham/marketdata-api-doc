@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/resources/error-codes'
-updated_at: 2026-12-06
+updated_at: 2026-12-07
 ---
 
 # 错误码

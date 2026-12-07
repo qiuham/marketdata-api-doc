@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#affiliate-rest-api-get-performance-summary
 anchor_id: affiliate-rest-api-get-performance-summary
 api_type: REST
-updated_at: 2026-12-06 18:59:39.124542
+updated_at: 2026-12-07 19:02:47.349872
 ---
 
 # Get performance summary
@@ -42,8 +42,10 @@ begin | String | Conditional | Custom stats-window start, Unix timestamp in mill
 end | String | Conditional | Custom stats-window end, Unix timestamp in millisecond format. Required when `periodType=custom`, together with `begin`. Inclusive.  
   
 When `periodType=custom`, supply both `begin` and `end`. Supplying only one returns `50014`.  
-For all other `periodType` values, server-defined windows are used and any `begin` / `end` passed alongside are ignored.  
+For all other `periodType` values, server-defined windows are used; passing `begin` or `end` together with an explicit non-`custom` `periodType` is rejected as a parameter error.  
 `periodType` / `begin` / `end` filter the statistics window for all summary fields (`inviteeCnt`, `depAmt`, `details.*`). `uTime` always reflects the latest data snapshot regardless of the window.
+
+Query parameters not listed above are rejected as a parameter error.
 
 > Response Example
     
@@ -139,8 +141,10 @@ begin | String | 条件必填 | 自定义统计窗口起始时间，Unix时间�
 end | String | 条件必填 | 自定义统计窗口结束时间，Unix时间戳的毫秒数格式。当 `periodType=custom` 时必填，需与 `begin` 同时传入。包含端点。  
   
 当 `periodType=custom` 时，需同时传 `begin` 和 `end`，仅传一个会返回 `50014`。  
-其他 `periodType` 值使用服务端预设窗口，与之同时传入的 `begin` / `end` 将被忽略。  
+其他 `periodType` 值使用服务端预设窗口；显式传入非 `custom` 的 `periodType` 时若同时传入 `begin` 或 `end`，将作为参数错误被拒绝。  
 `periodType` / `begin` / `end` 仅作用于 `inviteeCnt`、`depAmt`、`details.*` 等汇总字段，`uTime` 始终返回最新数据快照时间，与窗口无关。
+
+传入上表未列出的请求参数将作为参数错误被拒绝。
 
 > 返回结果
     

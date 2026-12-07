@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/location/startLocationUpdate
 api_type: Guide
-updated_at: 2026-12-06 18:46:13.698324
+updated_at: 2026-12-07 18:48:49.752574
 ---
 
 # bn.startLocationUpdate

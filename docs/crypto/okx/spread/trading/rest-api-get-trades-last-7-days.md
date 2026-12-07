@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#spread-trading-rest-api-get-trades-last-7-days
 anchor_id: spread-trading-rest-api-get-trades-last-7-days
 api_type: REST
-updated_at: 2026-12-06 18:59:34.437090
+updated_at: 2026-12-07 19:02:42.834933
 ---
 
 # Get trades (last 7 days)

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/bab-token/apis-spec
 api_type: Guide
-updated_at: 2026-12-06 18:33:36.530920
+updated_at: 2026-12-07 18:36:01.849643
 ---
 
 # APIs Spec

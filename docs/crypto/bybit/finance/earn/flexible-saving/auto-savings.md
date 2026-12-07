@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/earn/flexible-saving/auto-savings
 api_type: REST
-updated_at: 2026-12-06 18:51:29.507560
+updated_at: 2026-12-07 18:54:10.530532
 ---
 
 # Get/Set Auto Savings Settings

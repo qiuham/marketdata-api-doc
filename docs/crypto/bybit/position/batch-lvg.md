@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/position/batch-lvg
 api_type: Position
-updated_at: 2026-12-06 18:52:13.900395
+updated_at: 2026-12-07 18:54:59.838987
 ---
 
 # Get Futures Leverage

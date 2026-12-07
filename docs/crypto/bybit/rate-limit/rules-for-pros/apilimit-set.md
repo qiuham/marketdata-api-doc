@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/rate-limit/rules-for-pros/apilimit-set
 api_type: REST
-updated_at: 2026-12-06 18:52:20.846282
+updated_at: 2026-12-07 18:55:07.750076
 ---
 
 # Set Rate Limit

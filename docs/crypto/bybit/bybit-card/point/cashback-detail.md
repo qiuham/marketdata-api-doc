@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/bybit-card/point/cashback-detail
 api_type: REST
-updated_at: 2026-12-06 18:50:57.200486
+updated_at: 2026-12-07 18:53:34.256590
 ---
 
 # Query Cashback Detail

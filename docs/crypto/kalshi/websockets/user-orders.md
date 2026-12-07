@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/websockets/user-orders'
-updated_at: 2026-12-06
+updated_at: 2026-12-07
 ---
 
 # User Orders
@@ -273,7 +273,7 @@ operations:
             type:
               type: string
               const: user_order
-              x-parser-schema-id: <anonymous-schema-420>
+              x-parser-schema-id: <anonymous-schema-424>
             sid:
               type: integer
               description: >-
@@ -309,12 +309,12 @@ operations:
                   type: string
                   description: Unique order identifier
                   format: uuid
-                  x-parser-schema-id: <anonymous-schema-422>
+                  x-parser-schema-id: <anonymous-schema-426>
                 user_id:
                   type: string
                   description: User identifier
                   format: uuid
-                  x-parser-schema-id: <anonymous-schema-423>
+                  x-parser-schema-id: <anonymous-schema-427>
                 ticker:
                   type: string
                   description: Unique market identifier
@@ -324,7 +324,7 @@ operations:
                   type: integer
                   description: Identifier for the exchange shard where the order resides
                   x-rust-type: i32
-                  x-parser-schema-id: <anonymous-schema-424>
+                  x-parser-schema-id: <anonymous-schema-428>
                 status:
                   type: string
                   description: Current order status
@@ -333,7 +333,7 @@ operations:
                     - canceled
                     - executed
                     - unknown
-                  x-parser-schema-id: <anonymous-schema-425>
+                  x-parser-schema-id: <anonymous-schema-429>
                 side: &ref_1
                   type: string
                   description: Market side
@@ -348,7 +348,7 @@ operations:
                     Deprecated. Use `outcome_side` (or `book_side`) instead. See
                     [Order direction](/getting_started/order_direction). This
                     field will not be removed before May 14, 2026.
-                  x-parser-schema-id: <anonymous-schema-426>
+                  x-parser-schema-id: <anonymous-schema-430>
                 outcome_side: *ref_1
                 book_side:
                   type: string
@@ -365,64 +365,64 @@ operations:
                   description: Yes price in fixed-point dollars (4 decimals)
                   x-rust-type: common::types::Price
                   x-rust-serialize-with: ws::dto::serde_money::serialize_price_dollars
-                  x-parser-schema-id: <anonymous-schema-427>
+                  x-parser-schema-id: <anonymous-schema-431>
                 fill_count_fp:
                   type: string
                   description: Number of contracts filled in fixed-point (2 decimals)
                   x-rust-type: common::types::Amount
                   x-rust-serialize-with: ws::dto::serde_money::serialize_amount_fixed_point_count
-                  x-parser-schema-id: <anonymous-schema-428>
+                  x-parser-schema-id: <anonymous-schema-432>
                 remaining_count_fp:
                   type: string
                   description: Number of contracts remaining in fixed-point (2 decimals)
                   x-rust-type: common::types::Amount
                   x-rust-serialize-with: ws::dto::serde_money::serialize_amount_fixed_point_count
-                  x-parser-schema-id: <anonymous-schema-429>
+                  x-parser-schema-id: <anonymous-schema-433>
                 initial_count_fp:
                   type: string
                   description: Initial number of contracts in fixed-point (2 decimals)
                   x-rust-type: common::types::Amount
                   x-rust-serialize-with: ws::dto::serde_money::serialize_amount_fixed_point_count
-                  x-parser-schema-id: <anonymous-schema-430>
+                  x-parser-schema-id: <anonymous-schema-434>
                 taker_fill_cost_dollars:
                   type: string
                   description: Taker fill cost in fixed-point dollars (6 decimals)
                   x-rust-type: common::types::Value
                   x-rust-serialize-with: ws::dto::serde_money::serialize_value_microcent_dollars
-                  x-parser-schema-id: <anonymous-schema-431>
+                  x-parser-schema-id: <anonymous-schema-435>
                 maker_fill_cost_dollars:
                   type: string
                   description: Maker fill cost in fixed-point dollars (6 decimals)
                   x-rust-type: common::types::Value
                   x-rust-serialize-with: ws::dto::serde_money::serialize_value_microcent_dollars
-                  x-parser-schema-id: <anonymous-schema-432>
+                  x-parser-schema-id: <anonymous-schema-436>
                 taker_fees_dollars:
                   type: string
                   description: Taker fees in fixed-point dollars (6 decimals).
                   x-rust-type: common::types::Value
                   x-rust-serialize-with: ws::dto::serde_money::serialize_value_microcent_dollars
-                  x-parser-schema-id: <anonymous-schema-433>
+                  x-parser-schema-id: <anonymous-schema-437>
                 maker_fees_dollars:
                   type: string
                   description: Maker fees in fixed-point dollars (6 decimals).
                   x-rust-type: common::types::Value
                   x-rust-serialize-with: ws::dto::serde_money::serialize_value_microcent_dollars
-                  x-parser-schema-id: <anonymous-schema-434>
+                  x-parser-schema-id: <anonymous-schema-438>
                 client_order_id:
                   type: string
                   description: Client-provided order identifier
-                  x-parser-schema-id: <anonymous-schema-435>
+                  x-parser-schema-id: <anonymous-schema-439>
                 order_group_id:
                   type: string
                   description: Order group identifier, if applicable
-                  x-parser-schema-id: <anonymous-schema-436>
+                  x-parser-schema-id: <anonymous-schema-440>
                 self_trade_prevention_type:
                   type: string
                   description: Self-trade prevention type
                   enum:
                     - taker_at_cross
                     - maker
-                  x-parser-schema-id: <anonymous-schema-437>
+                  x-parser-schema-id: <anonymous-schema-441>
                 created_time:
                   type: *ref_2
                   x-rust-type: common::types::Timestamp
@@ -432,7 +432,7 @@ operations:
                     Deprecated - Order creation time in RFC3339 format,
                     truncated to milliseconds. Use created_ts_ms instead.
                   format: date-time
-                  x-parser-schema-id: <anonymous-schema-438>
+                  x-parser-schema-id: <anonymous-schema-442>
                 last_update_time:
                   type: string
                   x-rust-type: common::types::Timestamp
@@ -442,7 +442,7 @@ operations:
                     Deprecated - Last update time in RFC3339 format, truncated
                     to milliseconds. Use last_updated_ts_ms instead.
                   format: date-time
-                  x-parser-schema-id: <anonymous-schema-439>
+                  x-parser-schema-id: <anonymous-schema-443>
                 expiration_time:
                   type: string
                   x-rust-type: common::types::Timestamp
@@ -452,22 +452,22 @@ operations:
                     Deprecated - Order expiration time in RFC3339 format,
                     truncated to milliseconds. Use expiration_ts_ms instead.
                   format: date-time
-                  x-parser-schema-id: <anonymous-schema-440>
+                  x-parser-schema-id: <anonymous-schema-444>
                 expiration_ts_ms:
                   type: integer
                   description: Order expiration time as a Unix timestamp in milliseconds
                   format: int64
-                  x-parser-schema-id: <anonymous-schema-441>
+                  x-parser-schema-id: <anonymous-schema-445>
                 created_ts_ms:
                   type: *ref_3
                   description: Order creation time as a Unix timestamp in milliseconds
                   format: int64
-                  x-parser-schema-id: <anonymous-schema-442>
+                  x-parser-schema-id: <anonymous-schema-446>
                 last_updated_ts_ms:
                   type: integer
                   description: Last update time as a Unix timestamp in milliseconds
                   format: int64
-                  x-parser-schema-id: <anonymous-schema-443>
+                  x-parser-schema-id: <anonymous-schema-447>
                 last_update_reason:
                   type: string
                   description: >-
@@ -489,8 +489,8 @@ operations:
                 subaccount_number:
                   type: integer
                   description: Subaccount number (0 for primary, 1-63 for subaccounts)
-                  x-parser-schema-id: <anonymous-schema-444>
-              x-parser-schema-id: <anonymous-schema-421>
+                  x-parser-schema-id: <anonymous-schema-448>
+              x-parser-schema-id: <anonymous-schema-425>
             sending_ts_ms:
               type: integer
               format: int64

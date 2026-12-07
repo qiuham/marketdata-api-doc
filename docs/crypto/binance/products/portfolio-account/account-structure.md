@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/portfolio-account/account-structure
 api_type: Guide
-updated_at: 2026-12-06 18:30:03.174513
+updated_at: 2026-12-07 18:32:22.679800
 ---
 
 # Account Structure

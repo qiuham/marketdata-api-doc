@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/deposit/master-deposit-addr
 api_type: REST
-updated_at: 2026-12-06 18:50:34.175171
+updated_at: 2026-12-07 18:53:09.013780
 ---
 
 # Get Master Deposit Address

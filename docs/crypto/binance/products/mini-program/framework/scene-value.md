@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/scene-value
 api_type: Guide
-updated_at: 2026-12-06 18:38:06.020588
+updated_at: 2026-12-07 18:40:31.187034
 ---
 
 # Scene Value

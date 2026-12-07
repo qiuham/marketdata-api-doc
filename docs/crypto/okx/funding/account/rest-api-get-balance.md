@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#funding-account-rest-api-get-balance
 anchor_id: funding-account-rest-api-get-balance
 api_type: REST
-updated_at: 2026-12-06 18:59:37.002090
+updated_at: 2026-12-07 19:02:45.267914
 ---
 
 # Get balance

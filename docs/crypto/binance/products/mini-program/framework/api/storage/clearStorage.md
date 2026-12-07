@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/storage/clearStorage
 api_type: Guide
-updated_at: 2026-12-06 18:44:20.843604
+updated_at: 2026-12-07 18:46:59.324916
 ---
 
 # bn.clearStorage

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-websocket-account-channel
 anchor_id: trading-account-websocket-account-channel
 api_type: WebSocket
-updated_at: 2026-12-06 18:59:27.728665
+updated_at: 2026-12-07 19:02:36.471399
 ---
 
 # Account channel

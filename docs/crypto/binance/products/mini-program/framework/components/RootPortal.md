@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/RootPortal
 api_type: Guide
-updated_at: 2026-12-06 18:42:47.234087
+updated_at: 2026-12-07 18:45:18.470693
 ---
 
 # root-portal

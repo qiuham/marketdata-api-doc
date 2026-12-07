@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/event/trade/order-list
 api_type: Trading
-updated_at: 2026-12-06 18:51:05.734122
+updated_at: 2026-12-07 18:53:43.554904
 ---
 
 # Get Event Contract Order History
