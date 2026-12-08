@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/getting_started/pagination'
-updated_at: 2026-12-07
+updated_at: 2026-12-08
 ---
 
 # Understanding Pagination
@@ -131,10 +131,10 @@ Most list endpoints support these pagination parameters:
 The following endpoints support cursor-based pagination:
 
 * [Get Markets](https://docs.kalshi.com/api-reference/market/get-markets.md) - `/markets`
-* [Get Events](https://docs.kalshi.com/api-reference/market/get-events) - `/events`
+* [Get Events](https://docs.kalshi.com/api-reference/events/get-events.md) - `/events`
 * [Get Trades](https://docs.kalshi.com/api-reference/market/get-trades.md) - `/markets/trades`
 * [Get Fills](https://docs.kalshi.com/api-reference/portfolio/get-fills.md) - `/portfolio/fills`
-* [Get Orders](https://docs.kalshi.com/api-reference/portfolio/get-orders) - `/portfolio/orders`
+* [Get Orders](https://docs.kalshi.com/api-reference/orders/get-orders.md) - `/portfolio/orders`
 
 `GET /series` is not paginated: it takes no `limit` or `cursor` and returns every matching series in one response.
 

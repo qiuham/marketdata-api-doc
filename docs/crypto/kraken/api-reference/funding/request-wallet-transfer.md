@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/funding/request-wallet-transfer'
-updated_at: 2026-12-07
+updated_at: 2026-12-08
 ---
 
 # Request Wallet Transfer

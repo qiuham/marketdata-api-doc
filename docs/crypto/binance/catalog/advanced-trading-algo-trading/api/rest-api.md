@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/advanced-trading-algo-trading/api/rest-api
 api_type: REST
-updated_at: 2026-12-07 18:52:08.500714
+updated_at: 2026-12-08 18:51:34.014715
 ---
 
 # Algo Trading REST API

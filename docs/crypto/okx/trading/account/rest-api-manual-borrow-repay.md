@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-manual-borrow-repay
 anchor_id: trading-account-rest-api-manual-borrow-repay
 api_type: REST
-updated_at: 2026-12-07 19:02:35.957903
+updated_at: 2026-12-08 19:00:43.325426
 ---
 
 # Manual borrow / repay

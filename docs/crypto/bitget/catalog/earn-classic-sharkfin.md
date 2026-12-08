@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/earn-classic-sharkfin
 api_type: REST
-updated_at: 2026-12-07 19:05:50.464840
+updated_at: 2026-12-08 19:04:32.157823
 ---
 
 # Classic Earn SharkFin

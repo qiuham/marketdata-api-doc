@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/websocket/double-win-offer
 api_type: WebSocket
-updated_at: 2026-12-07 18:54:00.750450
+updated_at: 2026-12-08 18:53:09.836120
 ---
 
 # Double Win Offers

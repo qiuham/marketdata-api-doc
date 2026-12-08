@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/sdks-tools/integrations/chatgpt
 api_type: Guide
-updated_at: 2026-12-07 18:29:31.054649
+updated_at: 2026-12-08 18:29:10.427966
 ---
 
 # Binance for ChatGPT

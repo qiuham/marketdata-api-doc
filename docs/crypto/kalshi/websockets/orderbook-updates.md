@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/websockets/orderbook-updates'
-updated_at: 2026-12-07
+updated_at: 2026-12-08
 ---
 
 # Orderbook Updates
@@ -22,6 +22,7 @@ updated_at: 2026-12-07
 - Market specification required:
   - Use `market_ticker` (string) for a single market
   - Use `market_tickers` (array of strings) for multiple markets
+  - A first `subscribe` without a market returns error code 2; on an existing subscription, a command without one returns error code 14
   - `market_id`/`market_ids` are not supported for this channel and never select a market. A first `subscribe` that gives only `market_id`/`market_ids` is acknowledged with `subscribed` but receives no snapshots or deltas. On an existing subscription, a `subscribe`, `add_markets` or `delete_markets` that gives only IDs returns `ok` and changes nothing, so the markets already subscribed keep streaming; `get_snapshot` with only IDs returns error code 14
 - Sends `orderbook_snapshot` first, then incremental `orderbook_delta` updates
 - Supports `update_subscription` with `add_markets` / `delete_markets` / `get_snapshot` actions
@@ -74,6 +75,7 @@ description: >
   - Market specification required:
     - Use `market_ticker` (string) for a single market
     - Use `market_tickers` (array of strings) for multiple markets
+    - A first `subscribe` without a market returns error code 2; on an existing subscription, a command without one returns error code 14
     - `market_id`/`market_ids` are not supported for this channel and never select a market. A first `subscribe` that gives only `market_id`/`market_ids` is acknowledged with `subscribed` but receives no snapshots or deltas. On an existing subscription, a `subscribe`, `add_markets` or `delete_markets` that gives only IDs returns `ok` and changes nothing, so the markets already subscribed keep streaming; `get_snapshot` with only IDs returns error code 14
   - Sends `orderbook_snapshot` first, then incremental `orderbook_delta` updates
 

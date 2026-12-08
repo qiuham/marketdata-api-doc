@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/bybit-card/point/balance
 api_type: REST
-updated_at: 2026-12-07 18:53:34.195854
+updated_at: 2026-12-08 18:52:48.095015
 ---
 
 # Query Point Balance

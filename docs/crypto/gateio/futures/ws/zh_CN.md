@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/futures/ws/zh_CN
 api_type: WebSocket
-updated_at: 2026-12-07 19:01:46.379422
+updated_at: 2026-12-08 19:00:08.740000
 ---
 
 # Gate Futures WebSocket v4.0.0
@@ -54,6 +54,12 @@ WARNING
 如果你使用老的服务地址(`wss://fx-ws.gateio.ws/v4/ws` 或 `wss://fx-ws-testnet.gateio.ws/v4/ws`), 将默认是 BTC 结算的 websocket 服务.
 
 ##  变更日志
+
+2026-12-04
+
+  * `futures.order_place` 的 `rpi_taker_access` 对 1.0 用户与 3.0 用户使用同一套规则。详见 RPI 流动性接入（Speed Bump）。
+  * `futures.balances` 的 JSON 推送增加 `contract`，表示这笔账单对应的合约市场。没有合约市场，或值为空、`-` 时不输出。PB 和 SBE 没有该字段。
+  * 模拟盘 `futures.orders` 的 SBE 增加 `updateId64`。这是兼容升级，不是破坏性升级：schema version 1 的解码器仍能解开同一条订单帧。正式环境仍是 schema version 1，没有该字段。详见 模拟盘 futures.orders 的 updateId64。
 
 2026-11-26
 
@@ -1026,6 +1032,16 @@ WebSocket 认证使用与 HTTP API 相同的签名计算方法，但具有 以�
     * 不传入`sbe_schema_id`则默认使用最新的schema版本
     * 传入不合法的`sbe_schema_id`在连接之后会返回系统通知，并将`sbe_schema_id`调整为最新的schema版本
     * 传入旧版本的`sbe_schema_id`在连接之后会返回系统通知，提醒更新新版本的`SBE` `schema`，依旧使用客户端指定的旧版本`schema`
+
+###  模拟盘 futures.orders 的 updateId64
+
+模拟盘 `futures.orders` 使用 [gate_fex_ws_testnet_latest.xml ](https://github.com/gate/gatews/blob/master/sbe/schemas/testnet/gate_fex_ws_testnet_latest.xml)。该 schema 为 version 2，`semanticVersion` 为 `1.1.0`，在结果组末尾追加 `updateId64`。这是兼容升级，不是破坏性升级。schema version 1 的解码器仍能解开同一条订单帧。正式环境 [gate_fex_ws_latest.xml ](https://github.com/gate/gatews/blob/master/sbe/schemas/prod/gate_fex_ws_latest.xml) 仍是 schema version 1，没有该字段。
+
+  * schema id 仍为 1，`templateId` 仍为 10。只有订单帧的消息头 `version` 为 2，其他通道仍是 1。
+  * `updateId64` 是字段 31，类型 int64，`sinceVersion` 为 2，写在 `user` 之后。完整 `update_id` 写在这里。
+  * 原 `updateId`（字段 10，int8）保留。超出 -128 到 127 时仍夹到边界。
+  * 用 schema version 1 的解码器解 `version` 为 2 的订单帧时，会跳过这 8 个字节，后面的字符串仍对齐。
+  * JSON 和 PB 的 `update_id` 不变，仍是完整整数。
 
 无效的sbe_schema_id的系统通知
     
@@ -10290,6 +10306,8 @@ WARNING
 
 **通知余额更新信息**
 
+JSON 推送可带 `contract`。PB 与 SBE 不包含该字段。
+
 ###  推送参数
 
   * channel
@@ -10327,6 +10345,7 @@ pv_dnw: 仓位体验券充值提现
 fee: 手续费  
 `user` | String | 用户 ID  
 `currency` | String | 币种  
+`contract` | String | 这笔账单对应的合约市场。没有合约市场，或值为空、`-` 时不输出。仅 JSON  
       
     
     {
@@ -10343,7 +10362,8 @@ fee: 手续费
           "time_ms": 1547199246123,
           "type": "fee",
           "user": "211xxx",
-          "currency": "btc"
+          "currency": "btc",
+          "contract": "BTC_USDT"
         }
       ]
     }
@@ -10376,7 +10396,8 @@ OMS 3.0 连接在请求 Header `timeUnit: microsecond` 开启后，在原有字�
           "time_us": 1547199246123000,
           "type": "fee",
           "user": "211xxx",
-          "currency": "btc"
+          "currency": "btc",
+          "contract": "BTC_USDT"
         }
       ]
     }
@@ -10410,7 +10431,8 @@ OMS 3.0 连接在请求 Header `timeUnit: microsecond` 开启后，在原有字�
           "time_us": 1547199246123000,
           "type": "fee",
           "user": "211xxx",
-          "currency": "btc"
+          "currency": "btc",
+          "contract": "BTC_USDT"
         }
       ]
     }
@@ -14087,6 +14109,8 @@ WebSocket api 操作认证使用与 Gate APIv4 API 相同的签名计算方法�
 ##  RPI 流动性接入（Speed Bump）
 
 API 用户可在支持的普通单笔请求中传入 JSON 布尔值 `rpi_taker_access: true`，接受平台等待后获取本笔订单的 RPI（Retail Price Improvement）吃单资格。该参数不用于创建 RPI 挂单。
+
+1.0 用户与 3.0 用户都支持该字段，校验、等待和资格下发使用同一套规则。
 
 ###  参数
 
@@ -17790,4 +17814,4 @@ OMS 3.0 连接在请求 Header `timeUnit: microsecond` 开启后，在原有字�
     }
     
 
-Last Updated: 11/26/2026, 4:00:54 PM
+Last Updated: 12/4/2026, 6:24:45 AM

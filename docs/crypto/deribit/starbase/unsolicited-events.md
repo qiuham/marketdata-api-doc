@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/unsolicited-events
 api_type: Starbase
-updated_at: 2026-12-07 19:03:52.714787
+updated_at: 2026-12-08 19:02:09.362012
 ---
 
 # Starbase Unsolicited Events
@@ -155,7 +155,7 @@ Unsolicited event sent when one or more speed-bumped quote sides complete the sp
 
 ### MassQuoteMmpTriggered (320)
 
-Event generated when a mass quote Market Maker Protection limit is triggered. Followed by one or more OrdersCanceled messages.
+Event generated when a mass quote Market Maker Protection limit is triggered. Followed by one or more OrdersCanceled messages. Sent only on the order entry gateways that serve the product group of the event's currency pair.
 
 | Field | Name | Type | Length | Description |
 | - | - | - | - | - |
@@ -170,7 +170,7 @@ Event generated when a mass quote Market Maker Protection limit is triggered. Fo
 
 ### OrdersMmpTriggered (322)
 
-Event generated when an orders Market Maker Protection limit is triggered. Followed by one or more OrdersCanceled messages.
+Event generated when an orders Market Maker Protection limit is triggered. Followed by one or more OrdersCanceled messages. Sent only on the order entry gateways that serve the product group of the event's currency pair.
 
 | Field | Name | Type | Length | Description |
 | - | - | - | - | - |
@@ -185,7 +185,7 @@ Event generated when an orders Market Maker Protection limit is triggered. Follo
 
 ### MassQuoteMmpUnfrozen (324)
 
-Event generated when a mass quote Market Maker Protection group is unfrozen, either in response to a reset request or because the `frozenUntil` timer elapsed.
+Event generated when a mass quote Market Maker Protection group is unfrozen, either in response to a reset request or because the `frozenUntil` timer elapsed. Sent only on the order entry gateways that serve the product group of the event's currency pair.
 
 | Field | Name | Type | Length | Description |
 | - | - | - | - | - |
@@ -196,7 +196,7 @@ Event generated when a mass quote Market Maker Protection group is unfrozen, eit
 
 ### OrdersMmpUnfrozen (326)
 
-Event generated when an orders Market Maker Protection group is unfrozen, either in response to a reset request or because the `frozenUntil` timer elapsed.
+Event generated when an orders Market Maker Protection group is unfrozen, either in response to a reset request or because the `frozenUntil` timer elapsed. Sent only on the order entry gateways that serve the product group of the event's currency pair.
 
 | Field | Name | Type | Length | Description |
 | - | - | - | - | - |

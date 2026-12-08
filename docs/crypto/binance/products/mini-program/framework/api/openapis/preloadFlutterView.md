@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/openapis/preloadFlutterView
 api_type: Guide
-updated_at: 2026-12-07 18:47:27.892635
+updated_at: 2026-12-08 18:46:55.923015
 ---
 
 # bn.preloadFlutterView

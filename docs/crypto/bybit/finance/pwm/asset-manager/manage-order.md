@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/pwm/asset-manager/manage-order
 api_type: REST
-updated_at: 2026-12-07 18:54:14.249418
+updated_at: 2026-12-08 18:53:21.055907
 ---
 
 # Manage Order

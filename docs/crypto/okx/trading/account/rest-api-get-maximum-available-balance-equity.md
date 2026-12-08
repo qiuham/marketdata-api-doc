@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-get-maximum-available-balance-equity
 anchor_id: trading-account-rest-api-get-maximum-available-balance-equity
 api_type: REST
-updated_at: 2026-12-07 19:02:35.784617
+updated_at: 2026-12-08 19:00:43.204780
 ---
 
 # Get maximum available balance/equity

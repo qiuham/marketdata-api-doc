@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/sdks-tools/connectors/fix-python
 api_type: FIX
-updated_at: 2026-12-07 18:29:44.208214
+updated_at: 2026-12-08 18:29:22.619812
 ---
 
 # FIX (Python)

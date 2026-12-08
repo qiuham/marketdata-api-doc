@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/managing-withdrawals-api
 api_type: Guide
-updated_at: 2026-12-07 19:03:50.444396
+updated_at: 2026-12-08 19:01:50.722987
 ---
 
 # Managing Withdrawals

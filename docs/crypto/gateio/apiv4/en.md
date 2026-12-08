@@ -2,12 +2,12 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en
 api_type: REST
-updated_at: 2026-12-07 18:59:59.309227
+updated_at: 2026-12-08 18:58:23.324021
 ---
 
-# Gate API v4.106.189
+# Gate API v4.106.191
 
-v4.106.189 · Stable
+v4.106.191 · Stable
 
 
 Welcome to Gate API APIv4 provides operations related to spot, margin, and contract trading, including public interfaces for querying market data and authenticated private interfaces for implementing API-based automated trading.
@@ -102,6 +102,22 @@ DANGER
 Even if you submit a problem, you should not submit the API key information to customer service or others, otherwise there will be serious asset risk. If it has been accidentally leaked, please delete the existing API and rebuild it.
 
 #  Changelog
+
+**v4.106.191**
+
+2026-12-07
+
+  * The OpenAPI responses for `GET /spot/currency_pairs` and `GET /spot/currency_pairs/{currency_pair}` add `trade_bases`, an optional, nullable array of supported actual base currencies.
+  * The request schemas for `POST /spot/orders` and `POST /spot/batch_orders` add the string field `trade_base` for the actual base currency.
+  * The response schemas for `POST /spot/orders`, `GET /spot/orders`, `GET /spot/orders/{order_id}`, `PATCH /spot/orders/{order_id}`, `DELETE /spot/orders/{order_id}`, and `POST /spot/cross_liquidate_orders` add the optional string field `trade_base`. `GET /spot/open_orders` adds the same field to each order in `orders[]`.
+  * The response schemas for `GET /spot/trades` and `GET /spot/my_trades` add the optional string field `trade_base` for the actual base currency of a fill.
+  * The OpenAPI definition of `DELETE /spot/orders` adds the optional string query parameter `trade_base` for filtering by actual base currency.
+
+**v4.106.190**
+
+2026-12-05
+
+  * The public OpenAPI response schema for `POST /futures/{settle}/batch_cancel_orders` now includes the optional string field `contract` described in `v4.106.188`.
 
 **v4.106.189**
 
@@ -1072,6 +1088,8 @@ Even if you submit a problem, you should not submit the API key information to c
 
   * Update API documentation: add spot rate limit rules section, including existing rate limit rules, new rate limit rules, and fill ratio calculation formula
   * Add P2P Merchant API endpoints: `POST /p2p/merchant/account/get_user_info` (get account information), `POST /p2p/merchant/account/get_counterparty_user_info` (get counterparty information), `POST /p2p/merchant/account/get_myself_payment` (get payment methods list), `POST /p2p/merchant/transaction/get_pending_transaction_list` (get pending orders), `POST /p2p/merchant/transaction/get_completed_transaction_list` (get completed/historical orders), `POST /p2p/merchant/transaction/get_transaction_details` (get order details), `POST /p2p/merchant/transaction/confirm-payment` (confirm payment), `POST /p2p/merchant/transaction/confirm-receipt` (confirm receipt), `POST /p2p/merchant/transaction/cancel` (cancel order), `POST /p2p/merchant/books/place_biz_push_order` (place ad order), `POST /p2p/merchant/books/ads_update_status` (update ad status), `POST /p2p/merchant/books/ads_detail` (get ad details), `POST /p2p/merchant/books/my_ads_list` (get my ads list), `POST /p2p/merchant/chat/get_chats_list` (get chat history), `POST /p2p/merchant/chat/send_chat_message` (send text message), `POST /p2p/merchant/chat/upload_chat_file` (upload chat file)
+
+##  Earlier releases
 
 **v4.106.17**
 

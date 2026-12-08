@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/stockoptions
 api_type: REST
-updated_at: 2026-12-07 19:00:34.536027
+updated_at: 2026-12-08 18:58:56.738821
 ---
 
 # Stock options
@@ -1452,6 +1452,13 @@ client_order_id | body | string | Optional | Custom closing order identifier. Ge
 \- market: Market order, executed at available market prices.  
 \- limit: Limit order, requiring price.
 
+####  Enumerated Values
+
+Enumerated ValuesParameter | Value  
+---|---  
+order_type | market  
+order_type | limit  
+  
 ####  Request Body Schema
 
 `order_type` is optional. Omitted or empty values close at market; only `market` and `limit` are supported.
@@ -1910,8 +1917,6 @@ Enumerated ValuesParameter | Value
 ---|---  
 side | 1  
 side | 2  
-order_type | market  
-order_type | limit  
 time_in_force | day  
 time_in_force | gtc  
   
@@ -3091,7 +3096,38 @@ Code samples
 
 #  Schemas
 
-##  StockOptionOrderDetailResponse
+##  StockOptionClosePositionRequest
+
+`order_type` is optional. Omitted or empty values close at market; only `market` and `limit` are supported.
+
+Type | Constraints  
+---|---  
+object | required: ["symbol","quantity"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+symbol | string | Required |  | Option contract symbol to close, with an available position.  
+quantity | string | Required |  | Quantity to close as a positive decimal string. Must not exceed the available position and must satisfy the contract's minimum, maximum and quantity increment rules.  
+order_type | string | Optional | enum: ["market","limit"] | Order type.  
+\- market: Market order, executed at available market prices.  
+\- limit: Limit order, requiring price.  
+price | string | Optional |  | Positive limit closing price as a plain decimal string, up to 64 characters, without scientific notation. Ignored for market closing orders.  
+client_order_id | string | Optional |  | Custom closing order identifier. Generated automatically when omitted or whitespace-only.  
+      
+    
+    {
+      "symbol": "string",
+      "quantity": "string",
+      "order_type": "market",
+      "price": "1.00",
+      "client_order_id": "string"
+    }
+    
+    
+
+##  StockOptionOrderHistoryResponse
 
 Type | Constraints  
 ---|---  
@@ -3111,715 +3147,6 @@ label | string | Required |  | Business error label. Empty on successful request
 message | string | Optional |  | Error message. Omitted on successful requests.  
 data | any|null | Required | nullable: true | Business response data.  
 timestamp | integer(int64) | Required |  | Server timestamp in milliseconds.  
-  
-**allOf[1]**
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-data | object | Required |  | Order details for a current or finished order.  
-  
-**allOf[1] / data**
-
-Order details for a current or finished order.
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-order_id | string | Optional |  | Order ID.  
-symbol | string | Optional |  | Full option contract symbol.  
-symbol_display | string | Optional |  | Option contract name for display.  
-underlying | string | Optional |  | Option underlying symbol.  
-side | integer | Optional | enum: [1,2] | Order side.  
-\- 1: Sell.  
-\- 2: Buy.  
-order_type | string | Optional | enum: ["market","limit"] | Order type.  
-\- market: Market order, executed at available market prices.  
-\- limit: Limit order, requiring price.  
-status | integer | Optional |  | Order status in order details. The details endpoint does not filter by status.  
-\- 1: New, validated and awaiting processing.  
-\- 2: Partially filled, with a remaining unfilled quantity.  
-\- 3: Filled, terminal.  
-\- 4: Cancelled, terminal; the order may have been partially filled.  
-\- 5: Rejected, terminal.  
-Current orders include only 1 and 2; order history includes only 3, 4 and 5.  
-status_desc | string | Optional |  | Human-readable order status description in the requested language.  
-time_in_force | string | Optional | enum: ["day","gtc"] | Time in force. Limit orders support day and gtc; market orders support only day.  
-\- day: Valid for the day; the unfilled portion is cancelled when that day's validity period ends.  
-\- gtc: Good until cancelled.  
-Closing orders always use day.  
-quantity | string | Optional |  | Order quantity.  
-filled_quantity | string | Optional |  | Filled quantity.  
-price | string | Optional |  | Order price.  
-time_setup | integer(int64) | Optional |  | Order creation time.  
-avg_fill_price | string | Optional |  | Average fill price.  
-fee | string | Optional |  | Trading fee.  
-time_done | integer(int64) | Optional |  | Order completion time.  
-      
-    
-    {
-      "label": "",
-      "message": "invalid argument",
-      "data": {
-        "order_id": "string",
-        "symbol": "string",
-        "symbol_display": "string",
-        "underlying": "string",
-        "side": 1,
-        "order_type": "market",
-        "status": 0,
-        "status_desc": "string",
-        "time_in_force": "day",
-        "quantity": "string",
-        "filled_quantity": "string",
-        "price": "string",
-        "time_setup": 0,
-        "avg_fill_price": "string",
-        "fee": "string",
-        "time_done": 0
-      },
-      "timestamp": 1785919118845
-    }
-    
-    
-
-##  StockOptionExpirationListResponse
-
-Type | Constraints  
----|---  
-allOf |   
-  
-**allOf[0]**
-
-Type | Constraints  
----|---  
-object | required: ["label","data","timestamp"]  
-  
-**allOf[1]**
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-data | object | Required |  |   
-  
-**allOf[1] / data**
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-underlying | string | Optional |  | Option underlying symbol.  
-list | array | Optional |  | List of query results.  
-  
-**allOf[1] / data / list**
-
-List of query results.
-
-Type | Constraints  
----|---  
-array |   
-  
-**allOf[1] / data / list / items**
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-expiration_date | string(date) | Optional |  | Option expiration date in YYYY-MM-DD format.  
-expiration_date_ts | integer(int64) | Optional |  | Unix timestamp of the expiration date.  
-      
-    
-    {
-      "label": "",
-      "message": "invalid argument",
-      "data": {
-        "underlying": "string",
-        "list": [
-          {}
-        ]
-      },
-      "timestamp": 1785919118845
-    }
-    
-    
-
-##  StockOptionOptionChainResponse
-
-Type | Constraints  
----|---  
-allOf |   
-  
-**allOf[0]**
-
-Type | Constraints  
----|---  
-object | required: ["label","data","timestamp"]  
-  
-**allOf[1]**
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-data | object | Required |  |   
-  
-**allOf[1] / data**
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-underlying | string | Optional |  | Option underlying symbol.  
-expiration_date | string(date) | Optional |  | Option expiration date in YYYY-MM-DD format.  
-expiration_date_ts | integer(int64) | Optional |  | Unix timestamp of the expiration date.  
-index_price | string | Optional |  | Underlying index price; empty when no valid value is available.  
-list | array | Optional |  | List of query results.  
-  
-**allOf[1] / data / list**
-
-List of query results.
-
-Type | Constraints  
----|---  
-array |   
-  
-**allOf[1] / data / list / items**
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-symbol | string | Optional |  | Full option contract symbol.  
-symbol_display | string | Optional |  | Option contract name for display.  
-strike_price | string | Optional |  | Strike price.  
-option_type | string | Optional | enum: ["call","put"] | Option type.  
-\- call: Call option.  
-\- put: Put option.  
-bid | string | Optional |  | Best bid price.  
-ask | string | Optional |  | Best ask price.  
-mark_price | string | Optional |  | Mark price.  
-mark_iv | string | Optional |  | Mark implied volatility.  
-last | string | Optional |  | Last traded price.  
-display_price | string | Optional |  | Display price.  
-breakeven_price | string | Optional |  | Breakeven price.  
-to_breakeven_pct | string | Optional |  | Percentage distance to the breakeven price.  
-today_change_pct | string | Optional |  | Price change percentage today.  
-open_interest | string | Optional |  | Open interest.  
-position | string | Optional |  | Position quantity.  
-delta | string | Optional |  | Option delta.  
-gamma | string | Optional |  | Option gamma.  
-theta | string | Optional |  | Option theta.  
-vega | string | Optional |  | Option vega.  
-rho | string | Optional |  | Option rho.  
-trade_status | string | Optional | enum: ["open","closed"] | Current contract trading status.  
-\- open: Within trading hours, with both the contract and underlying tradable.  
-\- closed: Not tradable, including outside trading hours, an inactive contract or a disabled underlying.  
-trade_mode | integer | Optional | enum: [0,4] | Current trading mode.  
-\- 0: Trading disabled.  
-\- 4: Buying and selling allowed; regular accounts still require sufficient available long positions to sell.  
-      
-    
-    {
-      "label": "",
-      "message": "invalid argument",
-      "data": {
-        "underlying": "string",
-        "expiration_date": "2026-12-03",
-        "expiration_date_ts": 0,
-        "index_price": "string",
-        "list": [
-          {}
-        ]
-      },
-      "timestamp": 1785919118845
-    }
-    
-    
-
-##  StockOptionPutOrderRequest
-
-Type | Constraints  
----|---  
-object | required: ["symbol","side","order_type","time_in_force","quantity"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-symbol | string | Required |  | Full option contract symbol to trade, obtained from the contract list or option chain.  
-side | integer | Required | enum: [1,2] | Order side.  
-\- 1: Sell.  
-\- 2: Buy.  
-order_type | string | Required | enum: ["market","limit"] | Order type.  
-\- market: Market order, executed at available market prices.  
-\- limit: Limit order, requiring price.  
-time_in_force | string | Required | enum: ["day","gtc"] | Time in force. Limit orders support day and gtc; market orders support only day.  
-\- day: Valid for the day; the unfilled portion is cancelled when that day's validity period ends.  
-\- gtc: Good until cancelled.  
-Closing orders always use day.  
-price | string | Optional |  | Limit order price as a positive plain decimal string, up to 64 characters, without scientific notation. Required for limit orders and ignored for market orders.  
-quantity | string | Required |  | Order quantity as a positive decimal string within the contract's minimum and maximum order quantities.  
-client_order_id | string | Optional | maxLength: 30 | Optional custom order identifier, up to 30 UTF-8 bytes. Generated automatically when omitted or whitespace-only.  
-      
-    
-    {
-      "symbol": "AAPL260814P00130000",
-      "side": 1,
-      "order_type": "market",
-      "time_in_force": "day",
-      "price": "1.00",
-      "quantity": "1",
-      "client_order_id": "string"
-    }
-    
-    
-
-##  StockOptionUpdateOrderResponse
-
-Type | Constraints  
----|---  
-allOf |   
-  
-**allOf[0]**
-
-Type | Constraints  
----|---  
-object | required: ["label","data","timestamp"]  
-  
-**allOf[1]**
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-data | object | Required |  |   
-  
-**allOf[1] / data**
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-id | string | Optional |  | Order ID.  
-      
-    
-    {
-      "label": "",
-      "message": "invalid argument",
-      "data": {
-        "id": "string"
-      },
-      "timestamp": 1785919118845
-    }
-    
-    
-
-##  StockOptionCancelAllOrdersRequest
-
-Filters for cancelling limit orders in bulk. side is 1 (sell) or 2 (buy); omit it to include both sides.
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-underlying | string | Optional |  | Option underlying symbol. Empty or omitted values disable underlying filtering.  
-symbol | string | Optional |  | Option contract symbol. Empty or omitted values disable contract filtering.  
-side | integer | Optional | enum: [1,2] | Order side filter.  
-Omit to query both sides.  
-\- 1: Sell orders only.  
-\- 2: Buy orders only.  
-      
-    
-    {
-      "underlying": "AAPL",
-      "symbol": "string",
-      "side": 1
-    }
-    
-    
-
-##  StockOptionOrderListResponse
-
-Type | Constraints  
----|---  
-allOf |   
-  
-**allOf[0]**
-
-Type | Constraints  
----|---  
-object | required: ["label","data","timestamp"]  
-  
-**allOf[1]**
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-data | object | Required |  |   
-  
-**allOf[1] / data**
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-list | array | Optional |  | List of query results.  
-  
-**allOf[1] / data / list**
-
-List of query results.
-
-Type | Constraints  
----|---  
-array |   
-  
-**allOf[1] / data / list / items**
-
-Current unfinished orders, excluding filled, cancelled and rejected terminal orders.
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-order_id | string | Optional |  | Order ID.  
-symbol | string | Optional |  | Full option contract symbol.  
-symbol_display | string | Optional |  | Option contract name for display.  
-underlying | string | Optional |  | Option underlying symbol.  
-side | integer | Optional | enum: [1,2] | Order side.  
-\- 1: Sell.  
-\- 2: Buy.  
-order_type | string | Optional | enum: ["market","limit"] | Order type.  
-\- market: Market order, executed at available market prices.  
-\- limit: Limit order, requiring price.  
-status | integer | Optional | enum: [1,2] | Current order status:  
-\- 1: New, validated and awaiting processing.  
-\- 2: Partially filled, with a remaining unfilled quantity.  
-status_desc | string | Optional |  | Human-readable order status description in the requested language.  
-time_in_force | string | Optional | enum: ["day","gtc"] | Time in force. Limit orders support day and gtc; market orders support only day.  
-\- day: Valid for the day; the unfilled portion is cancelled when that day's validity period ends.  
-\- gtc: Good until cancelled.  
-Closing orders always use day.  
-quantity | string | Optional |  | Order quantity.  
-filled_quantity | string | Optional |  | Filled quantity.  
-price | string | Optional |  | Order price.  
-time_setup | integer(int64) | Optional |  | Order creation time.  
-      
-    
-    {
-      "label": "",
-      "message": "invalid argument",
-      "data": {
-        "list": [
-          {}
-        ]
-      },
-      "timestamp": 1785919118845
-    }
-    
-    
-
-##  StockOptionUpdateOrderRequest
-
-Type | Constraints  
----|---  
-object | required: ["price","quantity"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-price | string | Required |  | New limit price, required, as a positive plain decimal string up to 64 characters, without scientific notation.  
-quantity | string | Required |  | New total order quantity as a positive decimal string, not the remaining unfilled quantity. Must be at least filled_quantity.  
-      
-    
-    {
-      "price": "1.25",
-      "quantity": "2"
-    }
-    
-    
-
-##  StockOptionSymbolListResponse
-
-Type | Constraints  
----|---  
-allOf |   
-  
-**allOf[0]**
-
-Type | Constraints  
----|---  
-object | required: ["label","data","timestamp"]  
-  
-**allOf[1]**
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-data | object | Required |  |   
-  
-**allOf[1] / data**
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-list | array | Optional |  | List of query results.  
-  
-**allOf[1] / data / list**
-
-List of query results.
-
-Type | Constraints  
----|---  
-array |   
-  
-**allOf[1] / data / list / items**
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-underlying | string | Optional |  | Option underlying symbol.  
-description | string | Optional |  | Underlying description.  
-descs | array | Optional |  | Underlying descriptions in multiple languages.  
-icon_link | string | Optional |  | Underlying icon URL.  
-price_precision | integer | Optional |  | Number of decimal places for prices.  
-min_order_volume | string | Optional |  | Minimum order quantity.  
-max_order_volume | string | Optional |  | Maximum order quantity.  
-step_order_volume | string | Optional |  | Order quantity increment.  
-  
-**allOf[1] / data / list / items / descs**
-
-Underlying descriptions in multiple languages.
-
-Type | Constraints  
----|---  
-array |   
-  
-**allOf[1] / data / list / items / descs / items**
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-lang | string | Optional |  | Language code.  
-value | string | Optional |  | Underlying description in this language.  
-      
-    
-    {
-      "label": "",
-      "message": "invalid argument",
-      "data": {
-        "list": [
-          {}
-        ]
-      },
-      "timestamp": 1785919118845
-    }
-    
-    
-
-##  StockOptionConfigResponse
-
-Type | Constraints  
----|---  
-allOf |   
-  
-**allOf[0]**
-
-Type | Constraints  
----|---  
-object | required: ["label","data","timestamp"]  
-  
-**allOf[1]**
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-data | object | Required |  |   
-  
-**allOf[1] / data**
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-sec | string | Optional |  | SEC fee rate.  
-min_sec | string | Optional |  | Minimum SEC fee.  
-max_sec | string | Optional |  | Maximum SEC fee; empty means no limit.  
-taf | string | Optional |  | TAF fee rate.  
-min_taf | string | Optional |  | Minimum TAF fee.  
-max_taf | string | Optional |  | Maximum TAF fee.  
-occ | string | Optional |  | OCC fee.  
-orf | string | Optional |  | ORF fee.  
-cat | string | Optional |  | CAT fee.  
-      
-    
-    {
-      "label": "",
-      "message": "invalid argument",
-      "data": {
-        "sec": "0.0000206",
-        "min_sec": "0.01",
-        "max_sec": "",
-        "taf": "0.00279",
-        "min_taf": "0.01",
-        "max_taf": "9.79",
-        "occ": "0.025",
-        "orf": "0.012",
-        "cat": "0.0003"
-      },
-      "timestamp": 1785919118845
-    }
-    
-    
-
-##  StockOptionCancelOrderResponse
-
-Type | Constraints  
----|---  
-allOf |   
-  
-**allOf[0]**
-
-Type | Constraints  
----|---  
-object | required: ["label","data","timestamp"]  
-  
-**allOf[1]**
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-data | object | Required |  |   
-  
-**allOf[1] / data**
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-id | string | Optional |  | Order ID.  
-      
-    
-    {
-      "label": "",
-      "message": "invalid argument",
-      "data": {
-        "id": "string"
-      },
-      "timestamp": 1785919118845
-    }
-    
-    
-
-##  StockOptionContractListResponse
-
-Type | Constraints  
----|---  
-allOf |   
-  
-**allOf[0]**
-
-Type | Constraints  
----|---  
-object | required: ["label","data","timestamp"]  
   
 **allOf[1]**
 
@@ -3857,6 +3184,8 @@ array |
   
 **allOf[1] / data / list / items**
 
+Finished orders, including only filled, cancelled and rejected terminal orders.
+
 Type | Constraints  
 ---|---  
 object |   
@@ -3865,30 +3194,32 @@ object |
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
+order_id | string | Optional |  | Order ID.  
 symbol | string | Optional |  | Full option contract symbol.  
 symbol_display | string | Optional |  | Option contract name for display.  
 underlying | string | Optional |  | Option underlying symbol.  
-exchange | string | Optional |  | Trading market.  
-expiration_date | string(date) | Optional |  | Option expiration date in YYYY-MM-DD format.  
-settlement_date | string(date) | Optional |  | Option settlement date in YYYY-MM-DD format.  
-strike_price | string | Optional |  | Strike price.  
-option_type | string | Optional | enum: ["call","put"] | Option type.  
-\- call: Call option.  
-\- put: Put option.  
-multiplier | string | Optional |  | Contract multiplier.  
-open_interest | string | Optional |  | Open interest.  
-quote_currency | string | Optional |  | Quote currency.  
-settlement_type | string | Optional |  | Settlement type.  
-trade_status | string | Optional | enum: ["open","closed"] | Current contract trading status.  
-\- open: Within trading hours, with both the contract and underlying tradable.  
-\- closed: Not tradable, including outside trading hours, an inactive contract or a disabled underlying.  
-trade_mode | integer | Optional | enum: [0,4] | Current trading mode.  
-\- 0: Trading disabled.  
-\- 4: Buying and selling allowed; regular accounts still require sufficient available long positions to sell.  
-price_precision | integer | Optional |  | Number of decimal places for prices.  
-min_order_volume | string | Optional |  | Minimum order quantity.  
-max_order_volume | string | Optional |  | Maximum order quantity.  
-step_order_volume | string | Optional |  | Order quantity increment.  
+side | integer | Optional | enum: [1,2] | Order side.  
+\- 1: Sell.  
+\- 2: Buy.  
+order_type | string | Optional | enum: ["market","limit"] | Order type.  
+\- market: Market order, executed at available market prices.  
+\- limit: Limit order, requiring price.  
+status | integer | Optional | enum: [3,4,5] | Historical order status:  
+\- 3: Filled.  
+\- 4: Cancelled; the order may have been partially filled.  
+\- 5: Rejected.  
+status_desc | string | Optional |  | Human-readable order status description in the requested language.  
+time_in_force | string | Optional | enum: ["day","gtc"] | Time in force. Limit orders support day and gtc; market orders support only day.  
+\- day: Valid for the day; the unfilled portion is cancelled when that day's validity period ends.  
+\- gtc: Good until cancelled.  
+Closing orders always use day.  
+quantity | string | Optional |  | Order quantity.  
+filled_quantity | string | Optional |  | Filled quantity.  
+price | string | Optional |  | Order price.  
+time_setup | integer(int64) | Optional |  | Order creation time.  
+avg_fill_price | string | Optional |  | Average fill price.  
+fee | string | Optional |  | Trading fee.  
+time_done | integer(int64) | Optional |  | Order completion time.  
       
     
     {
@@ -4014,7 +3345,66 @@ step_order_volume | string | Optional |  | Order quantity increment.
     
     
 
-##  StockOptionCancelAllOrdersResponse
+##  StockOptionPutOrderRequest
+
+Type | Constraints  
+---|---  
+object | required: ["symbol","side","order_type","time_in_force","quantity"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+symbol | string | Required |  | Full option contract symbol to trade, obtained from the contract list or option chain.  
+side | integer | Required | enum: [1,2] | Order side.  
+\- 1: Sell.  
+\- 2: Buy.  
+order_type | string | Required | enum: ["market","limit"] | Order type.  
+\- market: Market order, executed at available market prices.  
+\- limit: Limit order, requiring price.  
+time_in_force | string | Required | enum: ["day","gtc"] | Time in force. Limit orders support day and gtc; market orders support only day.  
+\- day: Valid for the day; the unfilled portion is cancelled when that day's validity period ends.  
+\- gtc: Good until cancelled.  
+Closing orders always use day.  
+price | string | Optional |  | Limit order price as a positive plain decimal string, up to 64 characters, without scientific notation. Required for limit orders and ignored for market orders.  
+quantity | string | Required |  | Order quantity as a positive decimal string within the contract's minimum and maximum order quantities.  
+client_order_id | string | Optional | maxLength: 30 | Optional custom order identifier, up to 30 UTF-8 bytes. Generated automatically when omitted or whitespace-only.  
+      
+    
+    {
+      "symbol": "AAPL260814P00130000",
+      "side": 1,
+      "order_type": "market",
+      "time_in_force": "day",
+      "price": "1.00",
+      "quantity": "1",
+      "client_order_id": "string"
+    }
+    
+    
+
+##  StockOptionUpdateOrderRequest
+
+Type | Constraints  
+---|---  
+object | required: ["price","quantity"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+price | string | Required |  | New limit price, required, as a positive plain decimal string up to 64 characters, without scientific notation.  
+quantity | string | Required |  | New total order quantity as a positive decimal string, not the remaining unfilled quantity. Must be at least filled_quantity.  
+      
+    
+    {
+      "price": "1.25",
+      "quantity": "2"
+    }
+    
+    
+
+##  StockOptionSymbolListResponse
 
 Type | Constraints  
 ---|---  
@@ -4048,40 +3438,368 @@ object |
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-success | boolean | Optional |  | Whether the cancellation request succeeded.  
+list | array | Optional |  | List of query results.  
+  
+**allOf[1] / data / list**
+
+List of query results.
+
+Type | Constraints  
+---|---  
+array |   
+  
+**allOf[1] / data / list / items**
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+underlying | string | Optional |  | Option underlying symbol.  
+description | string | Optional |  | Underlying description.  
+descs | array | Optional |  | Underlying descriptions in multiple languages.  
+icon_link | string | Optional |  | Underlying icon URL.  
+price_precision | integer | Optional |  | Number of decimal places for prices.  
+min_order_volume | string | Optional |  | Minimum order quantity.  
+max_order_volume | string | Optional |  | Maximum order quantity.  
+step_order_volume | string | Optional |  | Order quantity increment.  
+  
+**allOf[1] / data / list / items / descs**
+
+Underlying descriptions in multiple languages.
+
+Type | Constraints  
+---|---  
+array |   
+  
+**allOf[1] / data / list / items / descs / items**
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+lang | string | Optional |  | Language code.  
+value | string | Optional |  | Underlying description in this language.  
       
     
     {
       "label": "",
       "message": "invalid argument",
       "data": {
-        "success": true
+        "list": [
+          {}
+        ]
       },
       "timestamp": 1785919118845
     }
     
     
 
-##  StockOptionPositionPnlPriceType
-
-Price type for position PnL.
-
-  * latest: Last traded price; used when omitted or empty.
-  * mark: Mark price.
+##  StockOptionClosePositionResponse
 
 Type | Constraints  
 ---|---  
-string | default: "latest"  
+allOf |   
   
-**Enumerated Values**
+**allOf[0]**
 
-Value  
----  
-"latest"  
-"mark"  
+Type | Constraints  
+---|---  
+object | required: ["label","data","timestamp"]  
+  
+**allOf[1]**
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+data | object | Required |  |   
+  
+**allOf[1] / data**
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+order_id | string | Optional |  | Order ID.  
       
     
-    "latest"
+    {
+      "label": "",
+      "message": "invalid argument",
+      "data": {
+        "order_id": "string"
+      },
+      "timestamp": 1785919118845
+    }
+    
+    
+
+##  StockOptionUpdateOrderResponse
+
+Type | Constraints  
+---|---  
+allOf |   
+  
+**allOf[0]**
+
+Type | Constraints  
+---|---  
+object | required: ["label","data","timestamp"]  
+  
+**allOf[1]**
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+data | object | Required |  |   
+  
+**allOf[1] / data**
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+id | string | Optional |  | Order ID.  
+      
+    
+    {
+      "label": "",
+      "message": "invalid argument",
+      "data": {
+        "id": "string"
+      },
+      "timestamp": 1785919118845
+    }
+    
+    
+
+##  StockOptionCancelOrderResponse
+
+Type | Constraints  
+---|---  
+allOf |   
+  
+**allOf[0]**
+
+Type | Constraints  
+---|---  
+object | required: ["label","data","timestamp"]  
+  
+**allOf[1]**
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+data | object | Required |  |   
+  
+**allOf[1] / data**
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+id | string | Optional |  | Order ID.  
+      
+    
+    {
+      "label": "",
+      "message": "invalid argument",
+      "data": {
+        "id": "string"
+      },
+      "timestamp": 1785919118845
+    }
+    
+    
+
+##  StockOptionOrderListResponse
+
+Type | Constraints  
+---|---  
+allOf |   
+  
+**allOf[0]**
+
+Type | Constraints  
+---|---  
+object | required: ["label","data","timestamp"]  
+  
+**allOf[1]**
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+data | object | Required |  |   
+  
+**allOf[1] / data**
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+list | array | Optional |  | List of query results.  
+  
+**allOf[1] / data / list**
+
+List of query results.
+
+Type | Constraints  
+---|---  
+array |   
+  
+**allOf[1] / data / list / items**
+
+Current unfinished orders, excluding filled, cancelled and rejected terminal orders.
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+order_id | string | Optional |  | Order ID.  
+symbol | string | Optional |  | Full option contract symbol.  
+symbol_display | string | Optional |  | Option contract name for display.  
+underlying | string | Optional |  | Option underlying symbol.  
+side | integer | Optional | enum: [1,2] | Order side.  
+\- 1: Sell.  
+\- 2: Buy.  
+order_type | string | Optional | enum: ["market","limit"] | Order type.  
+\- market: Market order, executed at available market prices.  
+\- limit: Limit order, requiring price.  
+status | integer | Optional | enum: [1,2] | Current order status:  
+\- 1: New, validated and awaiting processing.  
+\- 2: Partially filled, with a remaining unfilled quantity.  
+status_desc | string | Optional |  | Human-readable order status description in the requested language.  
+time_in_force | string | Optional | enum: ["day","gtc"] | Time in force. Limit orders support day and gtc; market orders support only day.  
+\- day: Valid for the day; the unfilled portion is cancelled when that day's validity period ends.  
+\- gtc: Good until cancelled.  
+Closing orders always use day.  
+quantity | string | Optional |  | Order quantity.  
+filled_quantity | string | Optional |  | Filled quantity.  
+price | string | Optional |  | Order price.  
+time_setup | integer(int64) | Optional |  | Order creation time.  
+      
+    
+    {
+      "label": "",
+      "message": "invalid argument",
+      "data": {
+        "list": [
+          {}
+        ]
+      },
+      "timestamp": 1785919118845
+    }
+    
+    
+
+##  StockOptionConfigResponse
+
+Type | Constraints  
+---|---  
+allOf |   
+  
+**allOf[0]**
+
+Type | Constraints  
+---|---  
+object | required: ["label","data","timestamp"]  
+  
+**allOf[1]**
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+data | object | Required |  |   
+  
+**allOf[1] / data**
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+sec | string | Optional |  | SEC fee rate.  
+min_sec | string | Optional |  | Minimum SEC fee.  
+max_sec | string | Optional |  | Maximum SEC fee; empty means no limit.  
+taf | string | Optional |  | TAF fee rate.  
+min_taf | string | Optional |  | Minimum TAF fee.  
+max_taf | string | Optional |  | Maximum TAF fee.  
+occ | string | Optional |  | OCC fee.  
+orf | string | Optional |  | ORF fee.  
+cat | string | Optional |  | CAT fee.  
+      
+    
+    {
+      "label": "",
+      "message": "invalid argument",
+      "data": {
+        "sec": "0.0000206",
+        "min_sec": "0.01",
+        "max_sec": "",
+        "taf": "0.00279",
+        "min_taf": "0.01",
+        "max_taf": "9.79",
+        "occ": "0.025",
+        "orf": "0.012",
+        "cat": "0.0003"
+      },
+      "timestamp": 1785919118845
+    }
     
     
 
@@ -4133,7 +3851,30 @@ id | string | Optional |  | Order ID.
     
     
 
-##  StockOptionClosePositionResponse
+##  StockOptionPositionPnlPriceType
+
+Price type for position PnL.
+
+  * latest: Last traded price; used when omitted or empty.
+  * mark: Mark price.
+
+Type | Constraints  
+---|---  
+string | default: "latest"  
+  
+**Enumerated Values**
+
+Value  
+---  
+"latest"  
+"mark"  
+      
+    
+    "latest"
+    
+    
+
+##  StockOptionContractListResponse
 
 Type | Constraints  
 ---|---  
@@ -4167,14 +3908,481 @@ object |
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-order_id | string | Optional |  | Order ID.  
+total | integer(int64) | Optional |  | Total number of matching records.  
+total_page | integer | Optional |  | Total number of pages.  
+list | array | Optional |  | List of query results.  
+  
+**allOf[1] / data / list**
+
+List of query results.
+
+Type | Constraints  
+---|---  
+array |   
+  
+**allOf[1] / data / list / items**
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+symbol | string | Optional |  | Full option contract symbol.  
+symbol_display | string | Optional |  | Option contract name for display.  
+underlying | string | Optional |  | Option underlying symbol.  
+exchange | string | Optional |  | Trading market.  
+expiration_date | string(date) | Optional |  | Option expiration date in YYYY-MM-DD format.  
+settlement_date | string(date) | Optional |  | Option settlement date in YYYY-MM-DD format.  
+strike_price | string | Optional |  | Strike price.  
+option_type | string | Optional | enum: ["call","put"] | Option type.  
+\- call: Call option.  
+\- put: Put option.  
+multiplier | string | Optional |  | Contract multiplier.  
+open_interest | string | Optional |  | Open interest.  
+quote_currency | string | Optional |  | Quote currency.  
+settlement_type | string | Optional |  | Settlement type.  
+trade_status | string | Optional | enum: ["open","closed"] | Current contract trading status.  
+\- open: Within trading hours, with both the contract and underlying tradable.  
+\- closed: Not tradable, including outside trading hours, an inactive contract or a disabled underlying.  
+trade_mode | integer | Optional | enum: [0,4] | Current trading mode.  
+\- 0: Trading disabled.  
+\- 4: Buying and selling allowed; regular accounts still require sufficient available long positions to sell.  
+price_precision | integer | Optional |  | Number of decimal places for prices.  
+min_order_volume | string | Optional |  | Minimum order quantity.  
+max_order_volume | string | Optional |  | Maximum order quantity.  
+step_order_volume | string | Optional |  | Order quantity increment.  
       
     
     {
       "label": "",
       "message": "invalid argument",
       "data": {
-        "order_id": "string"
+        "total": 0,
+        "total_page": 0,
+        "list": [
+          {}
+        ]
+      },
+      "timestamp": 1785919118845
+    }
+    
+    
+
+##  StockOptionApiResponse
+
+Type | Constraints  
+---|---  
+object | required: ["label","data","timestamp"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+label | string | Required |  | Business error label. Empty on successful requests.  
+message | string | Optional |  | Error message. Omitted on successful requests.  
+data | any|null | Required | nullable: true | Business response data.  
+timestamp | integer(int64) | Required |  | Server timestamp in milliseconds.  
+      
+    
+    {
+      "label": "",
+      "message": "invalid argument",
+      "data": null,
+      "timestamp": 1785919118845
+    }
+    
+    
+
+##  StockOptionCancelAllOrdersResponse
+
+Type | Constraints  
+---|---  
+allOf |   
+  
+**allOf[0]**
+
+Type | Constraints  
+---|---  
+object | required: ["label","data","timestamp"]  
+  
+**allOf[1]**
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+data | object | Required |  |   
+  
+**allOf[1] / data**
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+success | boolean | Optional |  | Whether the cancellation request succeeded.  
+      
+    
+    {
+      "label": "",
+      "message": "invalid argument",
+      "data": {
+        "success": true
+      },
+      "timestamp": 1785919118845
+    }
+    
+    
+
+##  StockOptionCancelAllOrdersRequest
+
+Filters for cancelling limit orders in bulk. side is 1 (sell) or 2 (buy); omit it to include both sides.
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+underlying | string | Optional |  | Option underlying symbol. Empty or omitted values disable underlying filtering.  
+symbol | string | Optional |  | Option contract symbol. Empty or omitted values disable contract filtering.  
+side | integer | Optional | enum: [1,2] | Order side filter.  
+Omit to query both sides.  
+\- 1: Sell orders only.  
+\- 2: Buy orders only.  
+      
+    
+    {
+      "underlying": "AAPL",
+      "symbol": "string",
+      "side": 1
+    }
+    
+    
+
+##  StockOptionOptionType
+
+Option type.
+
+  * call: Call option.
+  * put: Put option.
+
+Type | Constraints  
+---|---  
+string |   
+  
+**Enumerated Values**
+
+Value  
+---  
+"call"  
+"put"  
+      
+    
+    "call"
+    
+    
+
+##  StockOptionOptionChainResponse
+
+Type | Constraints  
+---|---  
+allOf |   
+  
+**allOf[0]**
+
+Type | Constraints  
+---|---  
+object | required: ["label","data","timestamp"]  
+  
+**allOf[1]**
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+data | object | Required |  |   
+  
+**allOf[1] / data**
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+underlying | string | Optional |  | Option underlying symbol.  
+expiration_date | string(date) | Optional |  | Option expiration date in YYYY-MM-DD format.  
+expiration_date_ts | integer(int64) | Optional |  | Unix timestamp of the expiration date.  
+index_price | string | Optional |  | Underlying index price; empty when no valid value is available.  
+list | array | Optional |  | List of query results.  
+  
+**allOf[1] / data / list**
+
+List of query results.
+
+Type | Constraints  
+---|---  
+array |   
+  
+**allOf[1] / data / list / items**
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+symbol | string | Optional |  | Full option contract symbol.  
+symbol_display | string | Optional |  | Option contract name for display.  
+strike_price | string | Optional |  | Strike price.  
+option_type | string | Optional | enum: ["call","put"] | Option type.  
+\- call: Call option.  
+\- put: Put option.  
+bid | string | Optional |  | Best bid price.  
+ask | string | Optional |  | Best ask price.  
+mark_price | string | Optional |  | Mark price.  
+mark_iv | string | Optional |  | Mark implied volatility.  
+last | string | Optional |  | Last traded price.  
+display_price | string | Optional |  | Display price.  
+breakeven_price | string | Optional |  | Breakeven price.  
+to_breakeven_pct | string | Optional |  | Percentage distance to the breakeven price.  
+today_change_pct | string | Optional |  | Price change percentage today.  
+open_interest | string | Optional |  | Open interest.  
+position | string | Optional |  | Position quantity.  
+delta | string | Optional |  | Option delta.  
+gamma | string | Optional |  | Option gamma.  
+theta | string | Optional |  | Option theta.  
+vega | string | Optional |  | Option vega.  
+rho | string | Optional |  | Option rho.  
+trade_status | string | Optional | enum: ["open","closed"] | Current contract trading status.  
+\- open: Within trading hours, with both the contract and underlying tradable.  
+\- closed: Not tradable, including outside trading hours, an inactive contract or a disabled underlying.  
+trade_mode | integer | Optional | enum: [0,4] | Current trading mode.  
+\- 0: Trading disabled.  
+\- 4: Buying and selling allowed; regular accounts still require sufficient available long positions to sell.  
+      
+    
+    {
+      "label": "",
+      "message": "invalid argument",
+      "data": {
+        "underlying": "string",
+        "expiration_date": "2026-12-08",
+        "expiration_date_ts": 0,
+        "index_price": "string",
+        "list": [
+          {}
+        ]
+      },
+      "timestamp": 1785919118845
+    }
+    
+    
+
+##  StockOptionOrderListSide
+
+Order side filter. Omit to query both sides.
+
+  * 1: Sell orders only.
+  * 2: Buy orders only.
+
+Type | Constraints  
+---|---  
+integer |   
+  
+**Enumerated Values**
+
+Value  
+---  
+1  
+2  
+      
+    
+    1
+    
+    
+
+##  StockOptionExpirationListResponse
+
+Type | Constraints  
+---|---  
+allOf |   
+  
+**allOf[0]**
+
+Type | Constraints  
+---|---  
+object | required: ["label","data","timestamp"]  
+  
+**allOf[1]**
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+data | object | Required |  |   
+  
+**allOf[1] / data**
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+underlying | string | Optional |  | Option underlying symbol.  
+list | array | Optional |  | List of query results.  
+  
+**allOf[1] / data / list**
+
+List of query results.
+
+Type | Constraints  
+---|---  
+array |   
+  
+**allOf[1] / data / list / items**
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+expiration_date | string(date) | Optional |  | Option expiration date in YYYY-MM-DD format.  
+expiration_date_ts | integer(int64) | Optional |  | Unix timestamp of the expiration date.  
+      
+    
+    {
+      "label": "",
+      "message": "invalid argument",
+      "data": {
+        "underlying": "string",
+        "list": [
+          {}
+        ]
+      },
+      "timestamp": 1785919118845
+    }
+    
+    
+
+##  StockOptionOrderDetailResponse
+
+Type | Constraints  
+---|---  
+allOf |   
+  
+**allOf[0]**
+
+Type | Constraints  
+---|---  
+object | required: ["label","data","timestamp"]  
+  
+**allOf[1]**
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+data | object | Required |  | Order details for a current or finished order.  
+  
+**allOf[1] / data**
+
+Order details for a current or finished order.
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+order_id | string | Optional |  | Order ID.  
+symbol | string | Optional |  | Full option contract symbol.  
+symbol_display | string | Optional |  | Option contract name for display.  
+underlying | string | Optional |  | Option underlying symbol.  
+side | integer | Optional | enum: [1,2] | Order side.  
+\- 1: Sell.  
+\- 2: Buy.  
+order_type | string | Optional | enum: ["market","limit"] | Order type.  
+\- market: Market order, executed at available market prices.  
+\- limit: Limit order, requiring price.  
+status | integer | Optional |  | Order status in order details. The details endpoint does not filter by status.  
+\- 1: New, validated and awaiting processing.  
+\- 2: Partially filled, with a remaining unfilled quantity.  
+\- 3: Filled, terminal.  
+\- 4: Cancelled, terminal; the order may have been partially filled.  
+\- 5: Rejected, terminal.  
+Current orders include only 1 and 2; order history includes only 3, 4 and 5.  
+status_desc | string | Optional |  | Human-readable order status description in the requested language.  
+time_in_force | string | Optional | enum: ["day","gtc"] | Time in force. Limit orders support day and gtc; market orders support only day.  
+\- day: Valid for the day; the unfilled portion is cancelled when that day's validity period ends.  
+\- gtc: Good until cancelled.  
+Closing orders always use day.  
+quantity | string | Optional |  | Order quantity.  
+filled_quantity | string | Optional |  | Filled quantity.  
+price | string | Optional |  | Order price.  
+time_setup | integer(int64) | Optional |  | Order creation time.  
+avg_fill_price | string | Optional |  | Average fill price.  
+fee | string | Optional |  | Trading fee.  
+time_done | integer(int64) | Optional |  | Order completion time.  
+      
+    
+    {
+      "label": "",
+      "message": "invalid argument",
+      "data": {
+        "order_id": "string",
+        "symbol": "string",
+        "symbol_display": "string",
+        "underlying": "string",
+        "side": 1,
+        "order_type": "market",
+        "status": 0,
+        "status_desc": "string",
+        "time_in_force": "day",
+        "quantity": "string",
+        "filled_quantity": "string",
+        "price": "string",
+        "time_setup": 0,
+        "avg_fill_price": "string",
+        "fee": "string",
+        "time_done": 0
       },
       "timestamp": 1785919118845
     }
@@ -4270,206 +4478,3 @@ object |
       },
       "timestamp": 1785919118845
     }
-    
-    
-
-##  StockOptionApiResponse
-
-Type | Constraints  
----|---  
-object | required: ["label","data","timestamp"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-label | string | Required |  | Business error label. Empty on successful requests.  
-message | string | Optional |  | Error message. Omitted on successful requests.  
-data | any|null | Required | nullable: true | Business response data.  
-timestamp | integer(int64) | Required |  | Server timestamp in milliseconds.  
-      
-    
-    {
-      "label": "",
-      "message": "invalid argument",
-      "data": null,
-      "timestamp": 1785919118845
-    }
-    
-    
-
-##  StockOptionOptionType
-
-Option type.
-
-  * call: Call option.
-  * put: Put option.
-
-Type | Constraints  
----|---  
-string |   
-  
-**Enumerated Values**
-
-Value  
----  
-"call"  
-"put"  
-      
-    
-    "call"
-    
-    
-
-##  StockOptionClosePositionRequest
-
-`order_type` is optional. Omitted or empty values close at market; only `market` and `limit` are supported.
-
-Type | Constraints  
----|---  
-object | required: ["symbol","quantity"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-symbol | string | Required |  | Option contract symbol to close, with an available position.  
-quantity | string | Required |  | Quantity to close as a positive decimal string. Must not exceed the available position and must satisfy the contract's minimum, maximum and quantity increment rules.  
-order_type | string | Optional | enum: ["market","limit"] | Order type.  
-\- market: Market order, executed at available market prices.  
-\- limit: Limit order, requiring price.  
-price | string | Optional |  | Positive limit closing price as a plain decimal string, up to 64 characters, without scientific notation. Ignored for market closing orders.  
-client_order_id | string | Optional |  | Custom closing order identifier. Generated automatically when omitted or whitespace-only.  
-      
-    
-    {
-      "symbol": "string",
-      "quantity": "string",
-      "order_type": "market",
-      "price": "1.00",
-      "client_order_id": "string"
-    }
-    
-    
-
-##  StockOptionOrderHistoryResponse
-
-Type | Constraints  
----|---  
-allOf |   
-  
-**allOf[0]**
-
-Type | Constraints  
----|---  
-object | required: ["label","data","timestamp"]  
-  
-**allOf[1]**
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-data | object | Required |  |   
-  
-**allOf[1] / data**
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-total | integer(int64) | Optional |  | Total number of matching records.  
-total_page | integer | Optional |  | Total number of pages.  
-list | array | Optional |  | List of query results.  
-  
-**allOf[1] / data / list**
-
-List of query results.
-
-Type | Constraints  
----|---  
-array |   
-  
-**allOf[1] / data / list / items**
-
-Finished orders, including only filled, cancelled and rejected terminal orders.
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-order_id | string | Optional |  | Order ID.  
-symbol | string | Optional |  | Full option contract symbol.  
-symbol_display | string | Optional |  | Option contract name for display.  
-underlying | string | Optional |  | Option underlying symbol.  
-side | integer | Optional | enum: [1,2] | Order side.  
-\- 1: Sell.  
-\- 2: Buy.  
-order_type | string | Optional | enum: ["market","limit"] | Order type.  
-\- market: Market order, executed at available market prices.  
-\- limit: Limit order, requiring price.  
-status | integer | Optional | enum: [3,4,5] | Historical order status:  
-\- 3: Filled.  
-\- 4: Cancelled; the order may have been partially filled.  
-\- 5: Rejected.  
-status_desc | string | Optional |  | Human-readable order status description in the requested language.  
-time_in_force | string | Optional | enum: ["day","gtc"] | Time in force. Limit orders support day and gtc; market orders support only day.  
-\- day: Valid for the day; the unfilled portion is cancelled when that day's validity period ends.  
-\- gtc: Good until cancelled.  
-Closing orders always use day.  
-quantity | string | Optional |  | Order quantity.  
-filled_quantity | string | Optional |  | Filled quantity.  
-price | string | Optional |  | Order price.  
-time_setup | integer(int64) | Optional |  | Order creation time.  
-avg_fill_price | string | Optional |  | Average fill price.  
-fee | string | Optional |  | Trading fee.  
-time_done | integer(int64) | Optional |  | Order completion time.  
-      
-    
-    {
-      "label": "",
-      "message": "invalid argument",
-      "data": {
-        "total": 0,
-        "total_page": 0,
-        "list": [
-          {}
-        ]
-      },
-      "timestamp": 1785919118845
-    }
-    
-    
-
-##  StockOptionOrderListSide
-
-Order side filter. Omit to query both sides.
-
-  * 1: Sell orders only.
-  * 2: Buy orders only.
-
-Type | Constraints  
----|---  
-integer |   
-  
-**Enumerated Values**
-
-Value  
----  
-1  
-2  
-      
-    
-    1

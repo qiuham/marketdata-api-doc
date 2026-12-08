@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/otc
 api_type: REST
-updated_at: 2026-12-07 19:00:23.998097
+updated_at: 2026-12-08 18:58:46.857178
 ---
 
 # OTC
@@ -2674,36 +2674,9 @@ Code samples
 
 #  Schemas
 
-##  OtcMarkOrderPaidRequest
+##  OtcBankPersonalSupplementMultipartRequest
 
-Request body for marking a fiat order as paid (deposit confirmation). Must include the user's payment receipt (consistent with §3.2). **`payment_receipt_file_key` is required**; the order primary key for this path is `order_id`. When accessed via the Pay gateway using `client_order_id`, the gateway's rewritten field prevails.
-
-Type | Constraints  
----|---  
-object | required: ["order_id","payment_receipt_file_key"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-order_id | string | Required |  | Order ID  
-client_order_id | string | Optional |  | Client order ID (used by some gateway/Inner Pay paths, optional)  
-payment_receipt_file_key | string | Required |  | User payment receipt: **required**. Recommended: call `POST /otc/upload/pre_upload` (`scene=general`) to upload to the temporary bucket, then pass the returned **base64 file_key unchanged** (do not decode); the server moves to the production bucket and persists. Still compatible with legacy production-bucket base64 keys. Single file; jpg/jpeg/png/pdf; ≤10MB.  
-payment_receipt | string | Optional |  | Alias compatible with `payment_receipt_file_key` (depends on the gateway's external field name)  
-      
-    
-    {
-      "order_id": "203",
-      "client_order_id": "",
-      "payment_receipt_file_key": "b3RjX3RlbXAvMTIzNDU2Nzg5MC9nZW5lcmFsLzIwMjYwODMxMjEwMDEyMzQ1Njc4LnBuZw==",
-      "payment_receipt": ""
-    }
-    
-    
-
-##  OtcBankEnterpriseSupplementMultipartRequest
-
-Enterprise supplement `multipart/form-data`. File field names: `certificate`, `share_holders`, `passport`, `share_holding_structure`; optional `funds_statement`, `additional`. Optional string field `relationship_proof` (JSON) is merged into the request.
+Personal supplement `multipart/form-data`. File field names are fixed: `id_document_front`, `id_document_back`, `address_proof` (aligned with the checklist `code`); the optional string field `relationship_proof` (JSON text) is merged with the upload result.
 
 Type | Constraints  
 ---|---  
@@ -2713,14 +2686,10 @@ object | required: ["bank_id"]
 
 Name | Type | Required in this object | Constraints | Description  
 ---|---|---|---|---  
-uid | string | false |  |   
 bank_id | string | true |  |   
-certificate | string | false |  | Business license / registration certificate file content (multipart file field, binary/Base64)  
-share_holders | string | false |  | Register of shareholders file content (multipart file field, binary/Base64)  
-passport | string | false |  | Legal representative / shareholder passport file content (multipart file field, binary/Base64)  
-share_holding_structure | string | false |  | Ownership structure chart file content (multipart file field, binary/Base64)  
-funds_statement | string | false |  | Proof-of-funds file content (multipart file field, binary/Base64, optional)  
-additional | string | false |  | Other supplementary material file content (multipart file field, binary/Base64, optional)  
+id_document_front | string | false |  | ID document front-side file content (multipart file field, binary/Base64)  
+id_document_back | string | false |  | ID document back-side file content (multipart file field, binary/Base64)  
+address_proof | string | false |  | Proof-of-address file content (multipart file field, binary/Base64)  
 relationship_proof | string | false |  | Optional. JSON string of relationship_proof.  
   
 **anyOf[0]**
@@ -2733,7 +2702,171 @@ any | required: ["relationship_proof"]
 
 Type | Constraints  
 ---|---  
-any | required: ["certificate","share_holders","passport","share_holding_structure"]  
+any | required: ["id_document_front","id_document_back","address_proof"]  
+      
+    
+    {}
+    
+    
+
+##  OtcActionResponse
+
+OtcActionResponse
+
+Type | Constraints  
+---|---  
+object | required: ["code","message","timestamp"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+code | integer | Required |  |   
+message | string | Required |  |   
+timestamp | integer | Required |  |   
+      
+    
+    {
+      "code": 0,
+      "message": "string",
+      "timestamp": 0
+    }
+    
+    
+
+##  OtcQuoteResponse
+
+OtcQuoteResponse
+
+Type | Constraints  
+---|---  
+object | required: ["code","message","data","timestamp"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+code | integer | Required |  |   
+message | string | Required |  |   
+data | object | Required | required: ["type","pay_coin","get_coin","pay_amount","get_amount","rate","rate_reci","promotion_code","side","order_type","quote_token"] |   
+timestamp | integer | Required |  | Server Unix timestamp in seconds  
+  
+**data**
+
+OtcQuoteResult
+
+Type | Constraints  
+---|---  
+object | required: ["type","pay_coin","get_coin","pay_amount","get_amount","rate","rate_reci","promotion_code","side","order_type","quote_token"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+type | string | Required |  | BUY (on-ramp) or SELL (off-ramp)  
+pay_coin | string | Required |  | Payment currency  
+get_coin | string | Required |  | Currency  
+pay_amount | string | Required |  | Payment amount  
+get_amount | string | Required |  | Redemption Amount  
+rate | string | Required |  | Exchange rate  
+rate_reci | string | Required |  | Reciprocal of the exchange rate  
+promotion_code | string | Required |  | Promotion code  
+side | string | Required |  | Quote method  
+order_type | string | Required |  | Order type: FIAT (fiat) / STABLE (stablecoin)  
+quote_token | string | Required |  | Quote token required when placing an order  
+validity_period | string | Optional |  | Quote validity period (seconds)  
+refresh_limit | integer | Optional |  | Quote refresh limit  
+refresh_limit_msg | string | Optional |  | Quote refresh limit message  
+      
+    
+    {
+      "code": 0,
+      "message": "string",
+      "data": {
+        "type": "string",
+        "pay_coin": "string",
+        "get_coin": "string",
+        "pay_amount": "string",
+        "get_amount": "string",
+        "rate": "string",
+        "rate_reci": "string",
+        "promotion_code": "string",
+        "side": "string",
+        "order_type": "string",
+        "quote_token": "string",
+        "validity_period": "string",
+        "refresh_limit": 0,
+        "refresh_limit_msg": "string"
+      },
+      "timestamp": 0
+    }
+    
+    
+
+##  OtcStableCoinOrderCreateResponse
+
+OtcStableCoinOrderCreateResponse
+
+Type | Constraints  
+---|---  
+object | required: ["code","message","timestamp"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+code | integer | Required |  | Business code; 0 indicates success  
+message | string | Required |  | Message  
+timestamp | integer | Required |  | Server Unix timestamp in seconds  
+      
+    
+    {
+      "code": 0,
+      "message": "string",
+      "timestamp": 0
+    }
+    
+    
+
+##  OtcBankCreateMultipartRequest
+
+Inner create-bank-card `multipart/form-data`. Account-opening proof file (choose one):
+
+  * **Pre-upload** : `documentation_file_key` \+ `file_type` (call `POST /otc/upload/pre_upload` first, `scene=bank`);
+  * **Multipart direct upload** : `documentation_file` file field.
+
+Type | Constraints  
+---|---  
+object | required: ["bank_account_name","bank_name","bank_country","bank_address","iban","swift"]  
+  
+**Properties**
+
+Name | Type | Required in this object | Constraints | Description  
+---|---|---|---|---  
+bank_account_name | string | true |  |   
+bank_name | string | true |  |   
+bank_country | string | true |  |   
+bank_address | string | true |  |   
+iban | string | true |  |   
+swift | string | true |  |   
+remittance_line_number | string | false |  |   
+agent_bank_name | string | false |  |   
+agent_bank_swift | string | false |  |   
+documentation_file | string | false |  | Multipart direct upload; mutually exclusive with documentation_file_key  
+documentation_file_key | string | false |  | Pre-upload mode; file_key returned by pre_upload (plaintext or base64 accepted)  
+file_type | string | false |  | Required when using documentation_file_key; plaintext MIME or its base64  
+  
+**oneOf[0]**
+
+Type | Constraints  
+---|---  
+any | required: ["documentation_file"]  
+  
+**oneOf[1]**
+
+Type | Constraints  
+---|---  
+any | required: ["documentation_file_key","file_type"]  
       
     
     {}
@@ -2831,172 +2964,6 @@ create_time | string | Required |  | Created time
         "status": "string",
         "create_time": "string"
       }
-    }
-    
-    
-
-##  OtcActionResponse
-
-OtcActionResponse
-
-Type | Constraints  
----|---  
-object | required: ["code","message","timestamp"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-code | integer | Required |  |   
-message | string | Required |  |   
-timestamp | integer | Required |  |   
-      
-    
-    {
-      "code": 0,
-      "message": "string",
-      "timestamp": 0
-    }
-    
-    
-
-##  OtcStableCoinOrderListResponse
-
-OtcStableCoinOrderListResponse
-
-Type | Constraints  
----|---  
-object | required: ["code","message","data"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-code | integer | Required |  |   
-message | string | Required |  |   
-data | object | Required | required: ["total","page_size","page_number","total_page","lists"] |   
-  
-**data**
-
-OtcStableCoinOrderListResult
-
-Type | Constraints  
----|---  
-object | required: ["total","page_size","page_number","total_page","lists"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-total | integer | Required |  |   
-page_size | integer | Required |  |   
-page_number | integer | Required |  |   
-total_page | integer | Required |  |   
-lists | array | Required |  |   
-  
-**data / lists**
-
-Type | Constraints  
----|---  
-array |   
-  
-**data / lists / items**
-
-OtcStableCoinOrderListItem
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-id | integer | Optional |  | Order ID  
-trade_no | string | Optional |  | Transaction reference number  
-pay_coin | string | Optional |  | Payment currency  
-pay_icon | string | Optional |  | Payment currency icon  
-pay_amount | string | Optional |  | Payment amount  
-get_coin | string | Optional |  | Received currency  
-get_icon | string | Optional |  | Received currency icon  
-get_amount | string | Optional |  | Received amount  
-rate | string | Optional |  | Exchange rate  
-rate_reci | string | Optional |  | Reciprocal of the exchange rate  
-status | string | Optional |  | PROCESSING: in progress / DONE: completed / FAILED: failed  
-create_timest | integer | Optional |  | Created time  
-create_time | string | Optional |  | Created time  
-      
-    
-    {
-      "code": 0,
-      "message": "string",
-      "data": {
-        "total": 0,
-        "page_size": 0,
-        "page_number": 0,
-        "total_page": 0,
-        "lists": [
-          {}
-        ]
-      }
-    }
-    
-    
-
-##  OtcQuoteRequest
-
-Fiat and Stablecoin Quote Request Body
-
-Type | Constraints  
----|---  
-object | required: ["side","pay_coin","get_coin"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-side | string | Required |  | PAY: specify the payment amount (`pay_amount` is required); GET: specify the receive amount (`get_amount` is required).  
-pay_coin | string | Required |  | Payment currency. Supported currencies are available on the OTC web quote page.  
-get_coin | string | Required |  | Receive currency. Supported currencies are available on the OTC web quote page.  
-pay_amount | string | Optional |  | User payment currency amount  
-get_amount | string | Optional |  | Amount of currency received by the user  
-create_quote_token | string | Optional |  | Create quote token: 0: quote preview only; 1: generate quote token for order placement.  
-promotion_code | string | Optional |  | Promotion code  
-      
-    
-    {
-      "side": "PAY",
-      "pay_coin": "USDT",
-      "get_coin": "USD",
-      "pay_amount": "30000",
-      "get_amount": "30000",
-      "create_quote_token": "0",
-      "promotion_code": ""
-    }
-    
-    
-
-##  OtcStableCoinOrderCreateResponse
-
-OtcStableCoinOrderCreateResponse
-
-Type | Constraints  
----|---  
-object | required: ["code","message","timestamp"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-code | integer | Required |  | Business code; 0 indicates success  
-message | string | Required |  | Message  
-timestamp | integer | Required |  | Server Unix timestamp in seconds  
-      
-    
-    {
-      "code": 0,
-      "message": "string",
-      "timestamp": 0
     }
     
     
@@ -3115,21 +3082,29 @@ icon | string | Required |  |
     
     
 
-##  OtcBankIdRequest
+##  OtcMarkOrderPaidRequest
+
+Request body for marking a fiat order as paid (deposit confirmation). Must include the user's payment receipt (consistent with §3.2). **`payment_receipt_file_key` is required**; the order primary key for this path is `order_id`. When accessed via the Pay gateway using `client_order_id`, the gateway's rewritten field prevails.
 
 Type | Constraints  
 ---|---  
-object | required: ["bank_id"]  
+object | required: ["order_id","payment_receipt_file_key"]  
   
 **Properties**
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-bank_id | string | Required |  | Bank card ID  
+order_id | string | Required |  | Order ID  
+client_order_id | string | Optional |  | Client order ID (used by some gateway/Inner Pay paths, optional)  
+payment_receipt_file_key | string | Required |  | User payment receipt: **required**. Recommended: call `POST /otc/upload/pre_upload` (`scene=general`) to upload to the temporary bucket, then pass the returned **base64 file_key unchanged** (do not decode); the server moves to the production bucket and persists. Still compatible with legacy production-bucket base64 keys. Single file; jpg/jpeg/png/pdf; ≤10MB.  
+payment_receipt | string | Optional |  | Alias compatible with `payment_receipt_file_key` (depends on the gateway's external field name)  
       
     
     {
-      "bank_id": "string"
+      "order_id": "203",
+      "client_order_id": "",
+      "payment_receipt_file_key": "b3RjX3RlbXAvMTIzNDU2Nzg5MC9nZW5lcmFsLzIwMjYwODMxMjEwMDEyMzQ1Njc4LnBuZw==",
+      "payment_receipt": ""
     }
     
     
@@ -3154,6 +3129,108 @@ default: "general" | Business scene, optional, defaults to general; determines t
     {
       "content_type": "aW1hZ2UvcG5n",
       "scene": "bank"
+    }
+    
+    
+
+##  OtcBankIdRequest
+
+Type | Constraints  
+---|---  
+object | required: ["bank_id"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+bank_id | string | Required |  | Bank card ID  
+      
+    
+    {
+      "bank_id": "string"
+    }
+    
+    
+
+##  OtcStableCoinOrderListResponse
+
+OtcStableCoinOrderListResponse
+
+Type | Constraints  
+---|---  
+object | required: ["code","message","data"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+code | integer | Required |  |   
+message | string | Required |  |   
+data | object | Required | required: ["total","page_size","page_number","total_page","lists"] |   
+  
+**data**
+
+OtcStableCoinOrderListResult
+
+Type | Constraints  
+---|---  
+object | required: ["total","page_size","page_number","total_page","lists"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+total | integer | Required |  |   
+page_size | integer | Required |  |   
+page_number | integer | Required |  |   
+total_page | integer | Required |  |   
+lists | array | Required |  |   
+  
+**data / lists**
+
+Type | Constraints  
+---|---  
+array |   
+  
+**data / lists / items**
+
+OtcStableCoinOrderListItem
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+id | integer | Optional |  | Order ID  
+trade_no | string | Optional |  | Transaction reference number  
+pay_coin | string | Optional |  | Payment currency  
+pay_icon | string | Optional |  | Payment currency icon  
+pay_amount | string | Optional |  | Payment amount  
+get_coin | string | Optional |  | Received currency  
+get_icon | string | Optional |  | Received currency icon  
+get_amount | string | Optional |  | Received amount  
+rate | string | Optional |  | Exchange rate  
+rate_reci | string | Optional |  | Reciprocal of the exchange rate  
+status | string | Optional |  | PROCESSING: in progress / DONE: completed / FAILED: failed  
+create_timest | integer | Optional |  | Created time  
+create_time | string | Optional |  | Created time  
+      
+    
+    {
+      "code": 0,
+      "message": "string",
+      "data": {
+        "total": 0,
+        "page_size": 0,
+        "page_number": 0,
+        "total_page": 0,
+        "lists": [
+          {}
+        ]
+      }
     }
     
     
@@ -3192,6 +3269,62 @@ timestamp | integer | Required |  | Response timestamp (in seconds)
           "X-Amz-Signature": "string"
         },
         "expires_in": 0
+      },
+      "timestamp": 0
+    }
+    
+    
+
+##  OtcStableCoinOrderDetailResponse
+
+OtcStableCoinOrderDetailResponse
+
+Type | Constraints  
+---|---  
+object | required: ["code","message","data","timestamp"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+code | integer | Required |  | 0 means success, 10010400 means an invalid parameter, and 71100008 means the order lookup failed  
+message | string | Required |  | Response message  
+data | OtcStableCoinOrderDetail | Required | required: ["id","trade_no","pay_coin","get_coin","pay_amount","get_amount","rate","status","create_time","order_type","order_type_text"] | Online stablecoin order details with amounts and exchange rate scaled by 10^8  
+timestamp | integer(int64) | Required |  | Response timestamp (in seconds)  
+  
+**data**
+
+OtcStableCoinOrderDetail
+
+Online stablecoin order details with amounts and exchange rate scaled by 10^8
+
+Type | Constraints  
+---|---  
+OtcStableCoinOrderDetail | required: ["id","trade_no","pay_coin","get_coin","pay_amount","get_amount","rate","status","create_time","order_type","order_type_text"]  
+      
+    
+    {
+      "code": 0,
+      "message": "string",
+      "data": {
+        "id": 0,
+        "uid": 0,
+        "trade_no": "string",
+        "source": "string",
+        "pay_coin": "string",
+        "get_coin": "string",
+        "pay_amount": "string",
+        "get_amount": "string",
+        "actual_get_amount": "string",
+        "rate": "string",
+        "status": "PROCESSING",
+        "transfer_status": "string",
+        "client_order_id": "string",
+        "paid_time": "string",
+        "create_time": "string",
+        "update_time": "string",
+        "order_type": "1",
+        "order_type_text": "Online"
       },
       "timestamp": 0
     }
@@ -3257,155 +3390,6 @@ OtcBankSupplementChecklistItem | required: ["description"]
     
     
 
-##  OtcUploadPreUploadData
-
-Pre-upload credentials and S3 direct-upload parameters
-
-Type | Constraints  
----|---  
-object | required: ["file_key","url","fields","expires_in"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-file_key | string | Required |  | Base64 temporary object path; pass back **unchanged** on business submit—do not decode  
-url | string | Required |  | S3 direct upload URL  
-fields | OtcUploadPreUploadPolicyFields | Required | required: ["key","Content-Type","X-Amz-Credential","X-Amz-Algorithm","X-Amz-Date","Policy","X-Amz-Signature"] | S3 POST Policy signature fields; send unchanged as form-data during direct upload  
-expires_in | integer | Required |  | Policy validity period in seconds; currently 5400 (90 minutes); aligns with `expiration` in `fields.Policy`; call this endpoint again after expiry  
-      
-    
-    {
-      "file_key": "string",
-      "url": "string",
-      "fields": {
-        "key": "string",
-        "Content-Type": "string",
-        "X-Amz-Credential": "string",
-        "X-Amz-Algorithm": "string",
-        "X-Amz-Date": "string",
-        "Policy": "string",
-        "X-Amz-Signature": "string"
-      },
-      "expires_in": 0
-    }
-    
-    
-
-##  OtcQuoteResponse
-
-OtcQuoteResponse
-
-Type | Constraints  
----|---  
-object | required: ["code","message","data","timestamp"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-code | integer | Required |  |   
-message | string | Required |  |   
-data | object | Required | required: ["type","pay_coin","get_coin","pay_amount","get_amount","rate","rate_reci","promotion_code","side","order_type","quote_token"] |   
-timestamp | integer | Required |  | Server Unix timestamp in seconds  
-  
-**data**
-
-OtcQuoteResult
-
-Type | Constraints  
----|---  
-object | required: ["type","pay_coin","get_coin","pay_amount","get_amount","rate","rate_reci","promotion_code","side","order_type","quote_token"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-type | string | Required |  | BUY (on-ramp) or SELL (off-ramp)  
-pay_coin | string | Required |  | Payment currency  
-get_coin | string | Required |  | Currency  
-pay_amount | string | Required |  | Payment amount  
-get_amount | string | Required |  | Redemption Amount  
-rate | string | Required |  | Exchange rate  
-rate_reci | string | Required |  | Reciprocal of the exchange rate  
-promotion_code | string | Required |  | Promotion code  
-side | string | Required |  | Quote method  
-order_type | string | Required |  | Order type: FIAT (fiat) / STABLE (stablecoin)  
-quote_token | string | Required |  | Quote token required when placing an order  
-validity_period | string | Optional |  | Quote validity period (seconds)  
-refresh_limit | integer | Optional |  | Quote refresh limit  
-refresh_limit_msg | string | Optional |  | Quote refresh limit message  
-      
-    
-    {
-      "code": 0,
-      "message": "string",
-      "data": {
-        "type": "string",
-        "pay_coin": "string",
-        "get_coin": "string",
-        "pay_amount": "string",
-        "get_amount": "string",
-        "rate": "string",
-        "rate_reci": "string",
-        "promotion_code": "string",
-        "side": "string",
-        "order_type": "string",
-        "quote_token": "string",
-        "validity_period": "string",
-        "refresh_limit": 0,
-        "refresh_limit_msg": "string"
-      },
-      "timestamp": 0
-    }
-    
-    
-
-##  OtcBankCreateMultipartRequest
-
-Inner create-bank-card `multipart/form-data`. Account-opening proof file (choose one):
-
-  * **Pre-upload** : `documentation_file_key` \+ `file_type` (call `POST /otc/upload/pre_upload` first, `scene=bank`);
-  * **Multipart direct upload** : `documentation_file` file field.
-
-Type | Constraints  
----|---  
-object | required: ["bank_account_name","bank_name","bank_country","bank_address","iban","swift"]  
-  
-**Properties**
-
-Name | Type | Required in this object | Constraints | Description  
----|---|---|---|---  
-bank_account_name | string | true |  |   
-bank_name | string | true |  |   
-bank_country | string | true |  |   
-bank_address | string | true |  |   
-iban | string | true |  |   
-swift | string | true |  |   
-remittance_line_number | string | false |  |   
-agent_bank_name | string | false |  |   
-agent_bank_swift | string | false |  |   
-documentation_file | string | false |  | Multipart direct upload; mutually exclusive with documentation_file_key  
-documentation_file_key | string | false |  | Pre-upload mode; file_key returned by pre_upload (plaintext or base64 accepted)  
-file_type | string | false |  | Required when using documentation_file_key; plaintext MIME or its base64  
-  
-**oneOf[0]**
-
-Type | Constraints  
----|---  
-any | required: ["documentation_file"]  
-  
-**oneOf[1]**
-
-Type | Constraints  
----|---  
-any | required: ["documentation_file_key","file_type"]  
-      
-    
-    {}
-    
-    
-
 ##  OtcBankCreateResponse
 
 Bank card created successfully (Inner returns bank_id and status).
@@ -3449,79 +3433,36 @@ status | integer | Required |  | Review status (e.g., pending review).
     
     
 
-##  OtcOrderRequest
+##  OtcQuoteRequest
 
-Fiat Order Request Body
+Fiat and Stablecoin Quote Request Body
 
 Type | Constraints  
 ---|---  
-object | required: ["type","side","crypto_currency","fiat_currency","crypto_amount","fiat_amount","quote_token","bank_id"]  
+object | required: ["side","pay_coin","get_coin"]  
   
 **Properties**
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-type | string | Required |  | BUY for on-ramp, SELL for off-ramp  
-side | string | Required |  | The side returned by the quote endpoint (used for order validation). For backward compatibility, `FIAT`/`CRYPTO` or `PAY`/`GET` are accepted; new integrations should use the value returned by the quote response.  
-crypto_currency | string | Required |  | Cryptocurrency (supported currencies can be queried from the OTC web fiat quote page)  
-fiat_currency | string | Required |  | Fiat currency (supported currencies can be queried from the OTC web fiat quote page)  
-crypto_amount | string | Required |  | Amount of cryptocurrency  
-fiat_amount | string | Required |  | Fiat amount  
+side | string | Required |  | PAY: specify the payment amount (`pay_amount` is required); GET: specify the receive amount (`get_amount` is required).  
+pay_coin | string | Required |  | Payment currency. Supported currencies are available on the OTC web quote page.  
+get_coin | string | Required |  | Receive currency. Supported currencies are available on the OTC web quote page.  
+pay_amount | string | Optional |  | User payment currency amount  
+get_amount | string | Optional |  | Amount of currency received by the user  
+create_quote_token | string | Optional |  | Create quote token: 0: quote preview only; 1: generate quote token for order placement.  
 promotion_code | string | Optional |  | Promotion code  
-quote_token | string | Required |  | Parameter returned by the quote API  
-bank_id | string | Required |  | Bank card ID used to place the order. Select one from the list returned by `GET /otc/bank/list`; the default card has `is_default=1`.  
-receive_type | string | Optional | enum: ["YOU","GATE","RECIPIENT","PERSON","VA"] | Optional remittance designation. If provided, choose a value for your account type:  
-Corporate accounts: `YOU` (remit in your company's name), `GATE` (remit in Gate's name), `RECIPIENT` (remit in the recipient's name), or `VA` (remit via a virtual account).  
-Individual accounts: `GATE` (remit in Gate's name), `PERSON` (remit in your own name), or `VA` (remit via a virtual account).  
       
     
     {
-      "type": "BUY",
-      "side": "FIAT",
-      "crypto_currency": "USDT",
-      "fiat_currency": "USD",
-      "crypto_amount": "30000",
-      "fiat_amount": "30000",
-      "promotion_code": "",
-      "quote_token": "",
-      "bank_id": "2",
-      "receive_type": "GATE"
+      "side": "PAY",
+      "pay_coin": "USDT",
+      "get_coin": "USD",
+      "pay_amount": "30000",
+      "get_amount": "30000",
+      "create_quote_token": "0",
+      "promotion_code": ""
     }
-    
-    
-
-##  OtcBankPersonalSupplementMultipartRequest
-
-Personal supplement `multipart/form-data`. File field names are fixed: `id_document_front`, `id_document_back`, `address_proof` (aligned with the checklist `code`); the optional string field `relationship_proof` (JSON text) is merged with the upload result.
-
-Type | Constraints  
----|---  
-object | required: ["bank_id"]  
-  
-**Properties**
-
-Name | Type | Required in this object | Constraints | Description  
----|---|---|---|---  
-bank_id | string | true |  |   
-id_document_front | string | false |  | ID document front-side file content (multipart file field, binary/Base64)  
-id_document_back | string | false |  | ID document back-side file content (multipart file field, binary/Base64)  
-address_proof | string | false |  | Proof-of-address file content (multipart file field, binary/Base64)  
-relationship_proof | string | false |  | Optional. JSON string of relationship_proof.  
-  
-**anyOf[0]**
-
-Type | Constraints  
----|---  
-any | required: ["relationship_proof"]  
-  
-**anyOf[1]**
-
-Type | Constraints  
----|---  
-any | required: ["id_document_front","id_document_back","address_proof"]  
-      
-    
-    {}
     
     
 
@@ -3638,91 +3579,82 @@ is_default | integer | Optional |  | Whether it is the default bank card. 1 - Ye
     
     
 
-##  OtcStableCoinOrderDetailResponse
+##  OtcBankEnterpriseSupplementMultipartRequest
 
-OtcStableCoinOrderDetailResponse
+Enterprise supplement `multipart/form-data`. File field names: `certificate`, `share_holders`, `passport`, `share_holding_structure`; optional `funds_statement`, `additional`. Optional string field `relationship_proof` (JSON) is merged into the request.
 
 Type | Constraints  
 ---|---  
-object | required: ["code","message","data","timestamp"]  
+object | required: ["bank_id"]  
+  
+**Properties**
+
+Name | Type | Required in this object | Constraints | Description  
+---|---|---|---|---  
+uid | string | false |  |   
+bank_id | string | true |  |   
+certificate | string | false |  | Business license / registration certificate file content (multipart file field, binary/Base64)  
+share_holders | string | false |  | Register of shareholders file content (multipart file field, binary/Base64)  
+passport | string | false |  | Legal representative / shareholder passport file content (multipart file field, binary/Base64)  
+share_holding_structure | string | false |  | Ownership structure chart file content (multipart file field, binary/Base64)  
+funds_statement | string | false |  | Proof-of-funds file content (multipart file field, binary/Base64, optional)  
+additional | string | false |  | Other supplementary material file content (multipart file field, binary/Base64, optional)  
+relationship_proof | string | false |  | Optional. JSON string of relationship_proof.  
+  
+**anyOf[0]**
+
+Type | Constraints  
+---|---  
+any | required: ["relationship_proof"]  
+  
+**anyOf[1]**
+
+Type | Constraints  
+---|---  
+any | required: ["certificate","share_holders","passport","share_holding_structure"]  
+      
+    
+    {}
+    
+    
+
+##  OtcOrderRequest
+
+Fiat Order Request Body
+
+Type | Constraints  
+---|---  
+object | required: ["type","side","crypto_currency","fiat_currency","crypto_amount","fiat_amount","quote_token","bank_id"]  
   
 **Properties**
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-code | integer | Required |  | 0 means success, 10010400 means an invalid parameter, and 71100008 means the order lookup failed  
-message | string | Required |  | Response message  
-data | OtcStableCoinOrderDetail | Required | required: ["id","trade_no","pay_coin","get_coin","pay_amount","get_amount","rate","status","create_time","order_type","order_type_text"] | Online stablecoin order details with amounts and exchange rate scaled by 10^8  
-timestamp | integer(int64) | Required |  | Response timestamp (in seconds)  
-  
-**data**
-
-OtcStableCoinOrderDetail
-
-Online stablecoin order details with amounts and exchange rate scaled by 10^8
-
-Type | Constraints  
----|---  
-OtcStableCoinOrderDetail | required: ["id","trade_no","pay_coin","get_coin","pay_amount","get_amount","rate","status","create_time","order_type","order_type_text"]  
+type | string | Required |  | BUY for on-ramp, SELL for off-ramp  
+side | string | Required |  | The side returned by the quote endpoint (used for order validation). For backward compatibility, `FIAT`/`CRYPTO` or `PAY`/`GET` are accepted; new integrations should use the value returned by the quote response.  
+crypto_currency | string | Required |  | Cryptocurrency (supported currencies can be queried from the OTC web fiat quote page)  
+fiat_currency | string | Required |  | Fiat currency (supported currencies can be queried from the OTC web fiat quote page)  
+crypto_amount | string | Required |  | Amount of cryptocurrency  
+fiat_amount | string | Required |  | Fiat amount  
+promotion_code | string | Optional |  | Promotion code  
+quote_token | string | Required |  | Parameter returned by the quote API  
+bank_id | string | Required |  | Bank card ID used to place the order. Select one from the list returned by `GET /otc/bank/list`; the default card has `is_default=1`.  
+receive_type | string | Optional | enum: ["YOU","GATE","RECIPIENT","PERSON","VA"] | Optional remittance designation. If provided, choose a value for your account type:  
+Corporate accounts: `YOU` (remit in your company's name), `GATE` (remit in Gate's name), `RECIPIENT` (remit in the recipient's name), or `VA` (remit via a virtual account).  
+Individual accounts: `GATE` (remit in Gate's name), `PERSON` (remit in your own name), or `VA` (remit via a virtual account).  
       
     
     {
-      "code": 0,
-      "message": "string",
-      "data": {
-        "id": 0,
-        "uid": 0,
-        "trade_no": "string",
-        "source": "string",
-        "pay_coin": "string",
-        "get_coin": "string",
-        "pay_amount": "string",
-        "get_amount": "string",
-        "actual_get_amount": "string",
-        "rate": "string",
-        "status": "PROCESSING",
-        "transfer_status": "string",
-        "client_order_id": "string",
-        "paid_time": "string",
-        "create_time": "string",
-        "update_time": "string",
-        "order_type": "1",
-        "order_type_text": "Online"
-      },
-      "timestamp": 0
-    }
-    
-    
-
-##  OtcUploadPreUploadPolicyFields
-
-S3 POST Policy signature fields; send unchanged as form-data during direct upload
-
-Type | Constraints  
----|---  
-object | required: ["key","Content-Type","X-Amz-Credential","X-Amz-Algorithm","X-Amz-Date","Policy","X-Amz-Signature"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-key | string | Required |  | Plaintext temporary object path, identical to base64_decode(file_key)  
-Content-Type | string | Required |  | Must match the decoded content_type from the pre-upload request  
-X-Amz-Credential | string | Required |  | AWS temporary credential and scope; submit them unchanged during direct upload  
-X-Amz-Algorithm | string | Required |  | AWS signing algorithm; submit it unchanged during direct upload  
-X-Amz-Date | string | Required |  | AWS signing timestamp; submit it unchanged during direct upload  
-Policy | string | Required |  | Base64-encoded S3 POST Policy; submit it unchanged during direct upload  
-X-Amz-Signature | string | Required |  | S3 POST Policy signature; submit it unchanged during direct upload  
-      
-    
-    {
-      "key": "string",
-      "Content-Type": "string",
-      "X-Amz-Credential": "string",
-      "X-Amz-Algorithm": "string",
-      "X-Amz-Date": "string",
-      "Policy": "string",
-      "X-Amz-Signature": "string"
+      "type": "BUY",
+      "side": "FIAT",
+      "crypto_currency": "USDT",
+      "fiat_currency": "USD",
+      "crypto_amount": "30000",
+      "fiat_amount": "30000",
+      "promotion_code": "",
+      "quote_token": "",
+      "bank_id": "2",
+      "receive_type": "GATE"
     }
     
     
@@ -3784,6 +3716,41 @@ order_type_text | string | Required | enum: ["Online"] | Order type label. Alway
     
     
 
+##  OtcUploadPreUploadData
+
+Pre-upload credentials and S3 direct-upload parameters
+
+Type | Constraints  
+---|---  
+object | required: ["file_key","url","fields","expires_in"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+file_key | string | Required |  | Base64 temporary object path; pass back **unchanged** on business submit—do not decode  
+url | string | Required |  | S3 direct upload URL  
+fields | OtcUploadPreUploadPolicyFields | Required | required: ["key","Content-Type","X-Amz-Credential","X-Amz-Algorithm","X-Amz-Date","Policy","X-Amz-Signature"] | S3 POST Policy signature fields; send unchanged as form-data during direct upload  
+expires_in | integer | Required |  | Policy validity period in seconds; currently 5400 (90 minutes); aligns with `expiration` in `fields.Policy`; call this endpoint again after expiry  
+      
+    
+    {
+      "file_key": "string",
+      "url": "string",
+      "fields": {
+        "key": "string",
+        "Content-Type": "string",
+        "X-Amz-Credential": "string",
+        "X-Amz-Algorithm": "string",
+        "X-Amz-Date": "string",
+        "Policy": "string",
+        "X-Amz-Signature": "string"
+      },
+      "expires_in": 0
+    }
+    
+    
+
 ##  OtcBankSupplementChecklistItem
 
 Supplementary document item
@@ -3801,4 +3768,37 @@ description | string | Required |  | Supplementary document submission descripti
     
     {
       "description": "string"
+    }
+    
+    
+
+##  OtcUploadPreUploadPolicyFields
+
+S3 POST Policy signature fields; send unchanged as form-data during direct upload
+
+Type | Constraints  
+---|---  
+object | required: ["key","Content-Type","X-Amz-Credential","X-Amz-Algorithm","X-Amz-Date","Policy","X-Amz-Signature"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+key | string | Required |  | Plaintext temporary object path, identical to base64_decode(file_key)  
+Content-Type | string | Required |  | Must match the decoded content_type from the pre-upload request  
+X-Amz-Credential | string | Required |  | AWS temporary credential and scope; submit them unchanged during direct upload  
+X-Amz-Algorithm | string | Required |  | AWS signing algorithm; submit it unchanged during direct upload  
+X-Amz-Date | string | Required |  | AWS signing timestamp; submit it unchanged during direct upload  
+Policy | string | Required |  | Base64-encoded S3 POST Policy; submit it unchanged during direct upload  
+X-Amz-Signature | string | Required |  | S3 POST Policy signature; submit it unchanged during direct upload  
+      
+    
+    {
+      "key": "string",
+      "Content-Type": "string",
+      "X-Amz-Credential": "string",
+      "X-Amz-Algorithm": "string",
+      "X-Amz-Date": "string",
+      "Policy": "string",
+      "X-Amz-Signature": "string"
     }

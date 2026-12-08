@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/agent-native/llms-txt
 api_type: Guide
-updated_at: 2026-12-07 18:29:18.619775
+updated_at: 2026-12-08 18:28:58.544992
 ---
 
 # llms.txt

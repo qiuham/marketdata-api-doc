@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/rest-scopes
 api_type: Trading
-updated_at: 2026-12-07 18:59:22.936058
+updated_at: 2026-12-08 18:57:46.958034
 ---
 
 # Advanced Trade Scope & Permissions

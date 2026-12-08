@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/getting_started/quick_start_websockets'
-updated_at: 2026-12-07
+updated_at: 2026-12-08
 ---
 
 # Quick Start: WebSockets
@@ -246,12 +246,13 @@ async def subscribe_to_markets(self, channels, market_tickers):
     await self.ws.send(json.dumps(subscription_message))
     self.message_id += 1
 
-# Example usage:
-# Subscribe to orderbook updates
-await subscribe_to_markets(["orderbook_delta"], ["KXFUT24-LSV", "KXHARRIS24-LSV"])
+async def subscribe_examples(self):
+    """Example usage, from another async method of the same class"""
+    # Subscribe to orderbook updates
+    await self.subscribe_to_markets(["orderbook_delta"], ["KXFUT24-LSV", "KXHARRIS24-LSV"])
 
-# Subscribe to trade feed
-await subscribe_to_markets(["trade"], ["KXFUT24-LSV"])
+    # Subscribe to trade feed
+    await self.subscribe_to_markets(["trade"], ["KXFUT24-LSV"])
 ```
 
 ## Connection Lifecycle

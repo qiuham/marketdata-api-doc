@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/wallet/private-set_clearance_originator
 api_type: JSON-RPC
-updated_at: 2026-12-07 19:03:56.692511
+updated_at: 2026-12-08 19:02:29.100671
 ---
 
 # private/set_clearance_originator

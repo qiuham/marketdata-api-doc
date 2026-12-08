@@ -2,12 +2,12 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN
 api_type: REST
-updated_at: 2026-12-07 19:00:46.570354
+updated_at: 2026-12-08 18:59:09.834889
 ---
 
-# Gate API v4.106.189
+# Gate API v4.106.191
 
-v4.106.189 · Stable
+v4.106.191 · Stable
 
 
 欢迎使用 Gate API APIv4 接口提供了现货、杠杆、合约交易相关的操作，包括公共接口查询市场行情，以及需要认证的私有接口， 实现基于 API 的自动交易。
@@ -104,6 +104,22 @@ DANGER
 即使是提交问题，也切勿将API key信息提交给客服及他人，否则会有严重的资产风险。如果已经不小心泄漏，请将已有API删除并重新生成。
 
 #  Changelog
+
+**v4.106.191**
+
+2026-12-07
+
+  * `GET /spot/currency_pairs` 和 `GET /spot/currency_pairs/{currency_pair}` 的 OpenAPI 响应新增 `trade_bases`，为可选、可空的字符串数组，列出支持的实际交易基础币。
+  * `POST /spot/orders` 和 `POST /spot/batch_orders` 的请求结构新增字符串字段 `trade_base`，用于指定实际交易基础币。
+  * `POST /spot/orders`、`GET /spot/orders`、`GET /spot/orders/{order_id}`、`PATCH /spot/orders/{order_id}`、`DELETE /spot/orders/{order_id}` 和 `POST /spot/cross_liquidate_orders` 的响应结构新增可选字符串字段 `trade_base`。`GET /spot/open_orders` 在 `orders[]` 的每笔订单中新增相同字段。
+  * `GET /spot/trades` 和 `GET /spot/my_trades` 的响应结构新增可选字符串字段 `trade_base`，表示本笔成交的实际交易基础币。
+  * `DELETE /spot/orders` 的 OpenAPI 定义新增可选字符串查询参数 `trade_base`，用于按实际交易基础币筛选。
+
+**v4.106.190**
+
+2026-12-05
+
+  * 在 `POST /futures/{settle}/batch_cancel_orders` 的公开 OpenAPI 响应结构中补齐 `v4.106.188` 已说明的可选字符串字段 `contract`。
 
 **v4.106.189**
 

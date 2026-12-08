@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/fix-margin/order-entry'
-updated_at: 2026-12-07
+updated_at: 2026-12-08
 ---
 
 # Order Entry
@@ -21,7 +21,7 @@ updated_at: 2026-12-07
 
 | Tag | Name | Type | Required | Description |
 | - | - | - | - | - |
-| 11 | ClOrderID | String | Y | Client order identifier for idempotency. UUID format is preferred. |
+| 11 | ClOrdID | String | Y | Client order identifier for idempotency. UUID format is preferred. |
 | 18 | ExecInst | Char | N | Execution instruction flags. Supported values: `6 = Post Only`, `E = Reduce Only` (IOC or FOK only) |
 | 38 | OrderQty | Decimal | Y | Markets with [decimal order entry](https://docs.kalshi.com/margin/decimal-order-entry.md#rollout-timeline) accept quantities in increments of 0.01 contracts. Other markets require whole contracts. |
 | 40 | OrdType | Char | Y | Supported values: `2 = Limit` |
@@ -71,11 +71,11 @@ are unchanged.
 
 | Tag | Name | Type | Required | Description |
 | - | - | - | - | - |
-| 11 | ClOrderID | String | Y | Unique modification request identifier |
+| 11 | ClOrdID | String | Y | Unique modification request identifier |
 | 37 | OrderID | String | N | Kalshi exchange order identifier |
 | 38 | OrderQty | Decimal | Y | New total quantity for the order |
 | 40 | OrdType | Char | Y | Supported value: `2 = Limit` |
-| 41 | OrigClOrdID | String | Y | ClOrderID of the order to modify |
+| 41 | OrigClOrdID | String | Y | ClOrdID of the order to modify |
 | 44 | Price | Decimal | N | New fixed-point dollar price. Omit to keep the current limit price. A supplied price, including zero, is subject to the market’s price rules. |
 | 50 | SenderSubID | String | N | Header field identifying the operator performing this modification; printable ASCII, max 16 characters. |
 | 54 | Side | Char | Y | Must match the original order side |
@@ -93,9 +93,9 @@ Cancel all remaining quantity of an existing order.
 
 | Tag | Name | Type | Required | Description |
 | - | - | - | - | - |
-| 11 | ClOrderID | String | Y | Unique cancel request identifier |
+| 11 | ClOrdID | String | Y | Unique cancel request identifier |
 | 37 | OrderID | String | N | Kalshi exchange order identifier |
-| 41 | OrigClOrdID | String | Y | ClOrderID of the order to cancel |
+| 41 | OrigClOrdID | String | Y | ClOrdID of the order to cancel |
 | 50 | SenderSubID | String | N | Header field identifying the operator performing this cancel; printable ASCII, max 16 characters. |
 | 54 | Side | Char | Y | Must match the original order side |
 | 55 | Symbol | String | Y | Must match the original margin market ticker |
@@ -117,7 +117,7 @@ the original Day value.
 | Tag | Name | Type | Required | Description |
 | - | - | - | - | - |
 | 6 | AvgPx | Decimal | Y | Average fill price in fixed-point dollars |
-| 11 | ClOrderID | String | Y | ClOrderID from the last change-making request |
+| 11 | ClOrdID | String | Y | ClOrdID from the last change-making request |
 | 14 | CumQty | Decimal | Y | Total quantity filled so far |
 | 17 | ExecID | String | Y | Unique sequenced identifier for this report message |
 | 30 | LastMkt | String | C | ExecID sequence that produced the report. See [Drop Copy](https://docs.kalshi.com/fix-margin/drop-copy.md). |
@@ -126,7 +126,7 @@ the original Day value.
 | 37 | OrderID | String | Y | Exchange order identifier |
 | 38 | OrderQty | Decimal | Y | Order quantity. By default this is `LeavesQty + CumQty`; if `21008=Y`, it remains the original order quantity. |
 | 39 | OrdStatus | Char | Y | Current status of the order after this event |
-| 41 | OrigClOrdID | String | C | Previous ClOrderID for replaced/canceled orders |
+| 41 | OrigClOrdID | String | C | Previous ClOrdID for replaced/canceled orders |
 | 44 | Price | Decimal | C | Limit price in fixed-point dollars |
 | 54 | Side | Char | Y | Original order side |
 | 55 | Symbol | String | Y | Margin market ticker |
@@ -244,7 +244,7 @@ Exchange-returned amend and cancel failures are returned as OrderCancelReject (3
 | `SELF_CROSS_ATTEMPT` | Invalid price increment |
 | `NOT_FOUND` | Unknown order |
 | `ORDER_ID_CLIENT_ORDER_ID_MISMATCH`, `ORDER_SIDE_MISMATCH`, `ORDER_TICKER_MISMATCH` | Unknown order |
-| `ORDER_ALREADY_EXISTS` (the request's `ClOrderID` is already in use) | Duplicate ClOrdID |
+| `ORDER_ALREADY_EXISTS` (the request's `ClOrdID` is already in use) | Duplicate ClOrdID |
 | `AMEND_ORDER_NO_OP` (the replace changes nothing) | Other |
 | `EXCHANGE_PAUSED`, `TRADING_PAUSED` | Other |
 | `TAG <n>` ([field validation](#field-validation-rejects)) | Other |
@@ -302,7 +302,7 @@ With an API key restricted to one subaccount, `530=1` cancels only that subaccou
 
 | Tag | Name | Description |
 | - | - | - |
-| 11 | ClOrderID | Unique request ID |
+| 11 | ClOrdID | Unique request ID |
 | 530 | MassCancelRequestType | Cancel for session\<6> or Cancel orders for a security\<1> |
 | 55 | Symbol | Market ticker. Required when `530=1`. |
 | 448 | PartyID | Only applicable for FCM entities. Customer-account identifier. With `530=1`, cancels only that customer account's orders in the market. |
@@ -316,7 +316,7 @@ Response to mass cancel request.
 
 | Tag | Name | Description |
 | - | - | - |
-| 11 | ClOrderID | Request ID |
+| 11 | ClOrdID | Request ID |
 | 37 | OrderID | Operation ID |
 | 55 | Symbol | Market ticker, echoed when `530=1` |
 | 531 | MassCancelResponse | Cancel orders for a security\<1>, Cancel for session\<6>, or Rejected\<0> |
@@ -341,8 +341,8 @@ Every event carries `CorporateActionNoticeID<20190>`, the `id` of the matching n
 | 58 | Text | String | Always | Human-readable action; the split ratio or old and new tickers where applicable. |
 | 292 | CorporateAction | MultipleCharValue | Splits and ticker changes | Action code in the table below. |
 | 1174 | SecurityTradingEvent | Int | Always | `9`=CorporateAction, indicating that the action occurred. |
-| 730 | SettlementPrice | Price | Final settlement | Settlement price per contract. |
-| 731 | SettlementPriceType | Int | With 730 | `1`=Final. |
+| 730 | SettlPrice | Price | Final settlement | Settlement price per contract. |
+| 731 | SettlPriceType | Int | With 730 | `1`=Final. |
 
 | Action | CorporateAction (292) |
 | - | - |

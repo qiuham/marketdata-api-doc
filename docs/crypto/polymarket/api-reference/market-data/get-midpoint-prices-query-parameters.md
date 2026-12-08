@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/api-reference/market-data/get-midpoint-prices-query-parameters'
-updated_at: 2026-12-07
+updated_at: 2026-12-08
 ---
 
 # Get midpoint prices (query parameters)

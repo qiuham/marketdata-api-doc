@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/onchainpay-x402/introduction
 api_type: Guide
-updated_at: 2026-12-07 18:32:25.437315
+updated_at: 2026-12-08 18:31:59.327249
 ---
 
 # Agentic Payments

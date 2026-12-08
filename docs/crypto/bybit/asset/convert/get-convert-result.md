@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/convert/get-convert-result
 api_type: REST
-updated_at: 2026-12-07 18:53:07.196314
+updated_at: 2026-12-08 18:52:25.821605
 ---
 
 # Get Convert Status

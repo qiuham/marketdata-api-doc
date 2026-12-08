@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#block-trading-rest-api-get-public-single-leg-transactions-of-block-trades
 anchor_id: block-trading-rest-api-get-public-single-leg-transactions-of-block-trades
 api_type: REST
-updated_at: 2026-12-07 19:02:42.160309
+updated_at: 2026-12-08 19:00:47.731874
 ---
 
 # Get public single-leg transactions of block trades

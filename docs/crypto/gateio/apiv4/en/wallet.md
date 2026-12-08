@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/wallet
 api_type: Account
-updated_at: 2026-12-07 19:00:38.255896
+updated_at: 2026-12-08 18:59:00.913177
 ---
 
 # Wallet
@@ -3293,145 +3293,6 @@ Code samples
 
 #  Schemas
 
-##  DepositRecord
-
-Type | Constraints  
----|---  
-object | required: ["currency","amount","chain"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-id | string | Optional | readOnly: true | Record ID  
-txid | string | Optional | readOnly: true | Hash record of the withdrawal  
-timestamp | string | Optional | readOnly: true | Operation time  
-amount | string | Required |  | Token amount  
-currency | string | Required |  | Currency name  
-address | string | Optional |  | Withdrawal address. Required for withdrawals  
-memo | string | Optional |  | Additional remarks with regards to the withdrawal  
-status | string | Optional | readOnly: true | Transaction Status  
-  
-\- BLOCKED: Deposit Blocked  
-\- DEP_CREDITED: Deposit Credited, Withdrawal Pending Unlock  
-\- DONE: Funds Credited to Spot Account  
-\- INVALID: Invalid Transaction  
-\- MANUAL: Manual Review Required  
-\- PEND: Processing  
-\- REVIEW: Under Compliance Review  
-\- TRACK: Tracking Block Confirmations, Pending Spot Account Credit  
-refund_status | string | Optional | readOnly: true | Blocked deposit refund status. This field is returned only when the deposit record has a blocked deposit refund record with a non-empty refund status. Not returned when there is no refund record or the refund status is empty  
-\- REFUNDING: Refund in progress  
-\- REFUNDED: Refund completed  
-\- REFUND_FAILED: Refund failed  
-\- REJECTED: Refund rejected  
-chain | string | Required |  | Name of the chain used in withdrawals  
-      
-    
-    {
-      "id": "string",
-      "txid": "string",
-      "timestamp": "string",
-      "amount": "string",
-      "currency": "string",
-      "address": "string",
-      "memo": "string",
-      "status": "string",
-      "refund_status": "string",
-      "chain": "string"
-    }
-    
-    
-
-##  SubAccountTransferRecordItem
-
-Type | Constraints  
----|---  
-object | required: ["currency","sub_account","direction","amount"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-timest | string | Optional | readOnly: true | Transfer timestamp  
-uid | string | Optional | readOnly: true | Main account user ID  
-sub_account | string | Required |  | Sub account user ID  
-sub_account_type | string | Optional | default: "spot" | Target sub-account trading account: spot - spot account, futures - perpetual contract account, delivery - delivery contract account, options - options account  
-currency | string | Required |  | Transfer currency name  
-amount | string | Required |  | Transfer Amount  
-direction | string | Required |  | Transfer direction: to - transfer into sub-account, from - transfer out from sub-account  
-source | string | Optional | readOnly: true | Source of the transfer operation  
-client_order_id | string | Optional |  | Customer-defined ID to prevent duplicate transfers. Can be a combination of letters (case-sensitive), numbers, hyphens '-', and underscores '_'. Can be pure letters or pure numbers with length between 1-64 characters  
-status | string | Optional |  | Sub-account transfer record status, currently only 'success'  
-      
-    
-    {
-      "timest": "string",
-      "uid": "string",
-      "sub_account": "string",
-      "sub_account_type": "spot",
-      "currency": "string",
-      "amount": "string",
-      "direction": "string",
-      "source": "string",
-      "client_order_id": "string",
-      "status": "string"
-    }
-    
-    
-
-##  TransferOrderStatus
-
-TransferOrderStatus
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-tx_id | string | Optional |  | Order ID  
-status | string | Optional |  | Transfer status: PENDING - Processing, SUCCESS - Transfer successful, FAIL - Transfer failed, PARTIAL_SUCCESS - Partially successful (this status appears when transferring between sub-accounts)  
-      
-    
-    {
-      "tx_id": "string",
-      "status": "string"
-    }
-    
-    
-
-##  SmallBalanceHistory
-
-Small Balance Conversion
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-id | string | Optional | readOnly: true | Order ID  
-currency | string | Optional | readOnly: true | Currency  
-amount | string | Optional | readOnly: true | Swap Amount  
-gt_amount | string | Optional | readOnly: true | GT amount  
-create_time | integer(int64) | Optional | readOnly: true | Exchange time (in seconds)  
-      
-    
-    {
-      "id": "string",
-      "currency": "string",
-      "amount": "string",
-      "gt_amount": "string",
-      "create_time": 0
-    }
-    
-    
-
 ##  SubAccountFuturesBalance
 
 Type | Constraints  
@@ -3589,36 +3450,30 @@ cross_settle | string | Optional |  | Represents the value of profit settlement 
     
     
 
-##  SubAccountTransfer
+##  DepositAddress
 
 Type | Constraints  
 ---|---  
-object | required: ["currency","sub_account","direction","amount"]  
+object | required: ["currency","address"]  
   
 **Properties**
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-sub_account | string | Required |  | Sub account user ID  
-sub_account_type | string | Optional | default: "spot" | Target sub-account trading account: spot - spot account, futures - perpetual contract account, delivery - delivery contract account, options - options account  
-currency | string | Required |  | Transfer currency name  
-amount | string | Required |  | Transfer Amount, supports up to 8 decimal places, must be greater than 0  
-direction | string | Required |  | Transfer direction: to - transfer into sub-account, from - transfer out from sub-account  
-client_order_id | string | Optional |  | Customer-defined ID to prevent duplicate transfers. Can be a combination of letters (case-sensitive), numbers, hyphens '-', and underscores '_'. Can be pure letters or pure numbers with length between 1-64 characters  
-      
-    
-    {
-      "sub_account": "string",
-      "sub_account_type": "spot",
-      "currency": "string",
-      "amount": "string",
-      "direction": "string",
-      "client_order_id": "string"
-    }
-    
-    
+currency | string | Required |  | Currency detail  
+address | string | Required |  | Deposit address  
+min_deposit_amount | string | Optional |  | Minimum Deposit Amount  
+multichain_addresses | array | Optional |  |   
+  
+**multichain_addresses**
 
-##  SavedAddress
+Type | Constraints  
+---|---  
+array |   
+  
+**multichain_addresses / items**
+
+MultiChainAddressItem
 
 Type | Constraints  
 ---|---  
@@ -3628,21 +3483,28 @@ object |
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-currency | string | Optional |  | Currency  
-chain | string | Optional |  | Chain name  
-address | string | Optional |  | Address  
-name | string | Optional |  | Name  
-tag | string | Optional |  | Tag  
-verified | string | Optional |  | Whether to pass the verification 0-unverified, 1-verified  
+chain | string | Optional |  | Name of the chain  
+address | string | Optional |  | Deposit address  
+payment_id | string | Optional |  | A memo required when depositing certain currencies, such as a Tag or Memo.  
+payment_name | string | Optional |  | Note type, `Tag` or `Memo`  
+obtain_failed | integer | Optional |  | Whether address retrieval failed: 0 means success; 1 means failure and retrieval may need to be retried.  
+min_confirms | integer | Optional |  | Minimum Confirmation Count  
       
     
     {
       "currency": "string",
-      "chain": "string",
       "address": "string",
-      "name": "string",
-      "tag": "string",
-      "verified": "string"
+      "min_deposit_amount": "string",
+      "multichain_addresses": [
+        {
+          "chain": "string",
+          "address": "string",
+          "payment_id": "string",
+          "payment_name": "string",
+          "obtain_failed": 0,
+          "min_confirms": 0
+        }
+      ]
     }
     
     
@@ -3705,30 +3567,7 @@ readOnly: true | Currency pair for margin transfers; otherwise, null
     
     
 
-##  DepositAddress
-
-Type | Constraints  
----|---  
-object | required: ["currency","address"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-currency | string | Required |  | Currency detail  
-address | string | Required |  | Deposit address  
-min_deposit_amount | string | Optional |  | Minimum Deposit Amount  
-multichain_addresses | array | Optional |  |   
-  
-**multichain_addresses**
-
-Type | Constraints  
----|---  
-array |   
-  
-**multichain_addresses / items**
-
-MultiChainAddressItem
+##  UidPushOrder
 
 Type | Constraints  
 ---|---  
@@ -3738,33 +3577,41 @@ object |
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-chain | string | Optional |  | Name of the chain  
-address | string | Optional |  | Deposit address  
-payment_id | string | Optional |  | A memo required when depositing certain currencies, such as a Tag or Memo.  
-payment_name | string | Optional |  | Note type, `Tag` or `Memo`  
-obtain_failed | integer | Optional |  | Whether address retrieval failed: 0 means success; 1 means failure and retrieval may need to be retried.  
-min_confirms | integer | Optional |  | Minimum Confirmation Count  
+id | integer(int64) | Optional |  | Order ID  
+push_uid | integer(int64) | Optional |  | Initiator User ID  
+receive_uid | integer(int64) | Optional |  | Recipient User ID  
+currency | string | Optional |  | Currency name  
+amount | string | Optional |  | Transfer amount  
+create_time | integer(int64) | Optional |  | Created time  
+status | string | Optional |  | Withdrawal status:  
+  
+\- CREATING: Creating  
+\- PENDING: Waiting for recipient (Please contact the recipient to accept the transfer on Gate official website)  
+\- CANCELLING: Cancelling  
+\- CANCELLED: Cancelled  
+\- REFUSING: Refusing  
+\- REFUSED: Refused  
+\- RECEIVING: Receiving  
+\- RECEIVED: Success  
+message | string | Optional |  | PENDING reason tips  
+transaction_type | string | Optional |  | Order Type  
       
     
     {
+      "id": 0,
+      "push_uid": 0,
+      "receive_uid": 0,
       "currency": "string",
-      "address": "string",
-      "min_deposit_amount": "string",
-      "multichain_addresses": [
-        {
-          "chain": "string",
-          "address": "string",
-          "payment_id": "string",
-          "payment_name": "string",
-          "obtain_failed": 0,
-          "min_confirms": 0
-        }
-      ]
+      "amount": "string",
+      "create_time": 0,
+      "status": "string",
+      "message": "string",
+      "transaction_type": "string"
     }
     
     
 
-##  SubAccountMarginBalance
+##  SubAccountBalance
 
 Type | Constraints  
 ---|---  
@@ -3775,19 +3622,53 @@ object |
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
 uid | string | Optional |  | User ID  
-available | array | Optional |  | Margin account balances  
+available | object | Optional |  | Available balances of currencies  
+locking | object | Optional |  | Locked amount by currency  
   
 **available**
 
-Margin account balances
+Available balances of currencies
 
 Type | Constraints  
 ---|---  
-array |   
+object |   
   
-**available / items**
+**available / additionalProperties**
 
-Margin account information for a trading pair. `base` corresponds to base currency account information, `quote` corresponds to quote currency account information
+Type | Constraints  
+---|---  
+string |   
+  
+**locking**
+
+Locked amount by currency
+
+Type | Constraints  
+---|---  
+object |   
+  
+**locking / additionalProperties**
+
+Type | Constraints  
+---|---  
+string |   
+      
+    
+    {
+      "uid": "string",
+      "available": {
+        "property1": "string",
+        "property2": "string"
+      },
+      "locking": {
+        "property1": "string",
+        "property2": "string"
+      }
+    }
+    
+    
+
+##  WithdrawStatus
 
 Type | Constraints  
 ---|---  
@@ -3797,18 +3678,182 @@ object |
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-currency_pair | string | Optional |  | Currency pair  
-account_type | string | Optional |  | Account Type mmr: maintenance margin rate account;inactive: market not activated  
-leverage | string | Optional |  | User's current market leverage multiplier  
+currency | string | Optional |  | Currency  
+name | string | Optional |  | Currency name  
+name_cn | string | Optional |  | Currency Chinese name  
+deposit | string | Optional |  | Deposit fee  
+withdraw_percent | string | Optional |  | Withdrawal fee rate percentage  
+withdraw_fix | string | Optional |  | Fixed withdrawal fee  
+withdraw_day_limit | string | Optional |  | Daily allowed withdrawal amount  
+withdraw_amount_mini | string | Optional |  | Minimum withdrawal amount  
+withdraw_day_limit_remain | string | Optional |  | Daily withdrawal amount left  
+withdraw_eachtime_limit | string | Optional |  | Maximum amount for each withdrawal  
+withdraw_fix_on_chains | object | Optional |  | Fixed withdrawal fee on multiple chains  
+withdraw_percent_on_chains | object | Optional |  | Percentage withdrawal fee on multiple chains  
+  
+**withdraw_fix_on_chains**
+
+Fixed withdrawal fee on multiple chains
+
+Type | Constraints  
+---|---  
+object |   
+  
+**withdraw_fix_on_chains / additionalProperties**
+
+Type | Constraints  
+---|---  
+string |   
+  
+**withdraw_percent_on_chains**
+
+Percentage withdrawal fee on multiple chains
+
+Type | Constraints  
+---|---  
+object |   
+  
+**withdraw_percent_on_chains / additionalProperties**
+
+Type | Constraints  
+---|---  
+string |   
+      
+    
+    {
+      "currency": "string",
+      "name": "string",
+      "name_cn": "string",
+      "deposit": "string",
+      "withdraw_percent": "string",
+      "withdraw_fix": "string",
+      "withdraw_day_limit": "string",
+      "withdraw_amount_mini": "string",
+      "withdraw_day_limit_remain": "string",
+      "withdraw_eachtime_limit": "string",
+      "withdraw_fix_on_chains": {
+        "property1": "string",
+        "property2": "string"
+      },
+      "withdraw_percent_on_chains": {
+        "property1": "string",
+        "property2": "string"
+      }
+    }
+    
+    
+
+##  WithdrawalRecord
+
+Type | Constraints  
+---|---  
+object | required: ["currency","amount","chain"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+id | string | Optional | readOnly: true | Record ID  
+txid | string | Optional | readOnly: true | Hash record of the withdrawal  
+block_number | string | Optional | readOnly: true | Block Number  
+withdraw_order_id | string | Optional |  | Client order id, up to 32 length and can only include 0-9, A-Z, a-z, underscore(_), hyphen(-) or dot(.)  
+timestamp | string | Optional | readOnly: true | Operation time  
+amount | string | Required |  | Token amount  
+fee | string | Optional | readOnly: true | fee  
+currency | string | Required |  | Currency name  
+address | string | Optional |  | Withdrawal address  
+type | string | Optional |  | Business Type  
+fail_reason | string | Optional |  | Reason for withdrawal failure. Has a value when status = CANCEL, empty for all other statuses  
+timestamp2 | string | Optional |  | Withdrawal final time, i.e.: withdrawal cancellation time or withdrawal success time  
+When status = CANCEL, corresponds to cancellation time  
+When status = DONE, it is the withdrawal success time  
+memo | string | Optional |  | Additional remarks with regards to the withdrawal  
+status | string | Optional | readOnly: true | Transaction Status  
+  
+\- BCODE: Deposit Code Operation  
+\- CANCEL: Cancelled  
+\- CANCELPEND: Withdrawal Cancellation Pending  
+\- DONE: Completed  
+\- EXTPEND: Sent and Waiting for Confirmation  
+\- FAIL: On-Chain Failure Pending Confirmation  
+\- FVERIFY: Facial Verification in Progress  
+\- LOCKED: Wallet-Side Order Locked  
+\- MANUAL: Pending Manual Review  
+\- REJECT: Rejected  
+\- REQUEST: Request in Progress  
+\- REVIEW: Under Review  
+chain | string | Required |  | Name of the chain used in withdrawals  
+      
+    
+    {
+      "id": "string",
+      "txid": "string",
+      "block_number": "string",
+      "withdraw_order_id": "string",
+      "timestamp": "string",
+      "amount": "string",
+      "fee": "string",
+      "currency": "string",
+      "address": "string",
+      "type": "string",
+      "fail_reason": "string",
+      "timestamp2": "string",
+      "memo": "string",
+      "status": "string",
+      "chain": "string"
+    }
+    
+    
+
+##  SubAccountCrossMarginBalance
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+uid | string | Optional |  | User ID  
+available | object | Optional |  |   
+  
+**available**
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+user_id | integer(int64) | Optional |  | Cross margin account user ID. 0 means this sub-account has not yet opened a cross margin account  
 locked | boolean | Optional |  | Whether the account is locked  
-risk | string | Optional |  | Deprecated  
-mmr | string | Optional |  | Current Maintenance Margin Rate of the account  
-base | object | Optional |  | Currency account information  
-quote | object | Optional |  | Currency account information  
+balances | object | Optional |  |   
+total | string | Optional |  | Total account value in USDT, i.e., the sum of all currencies' `(available+freeze)*price*discount`  
+borrowed | string | Optional |  | Total borrowed value in USDT, i.e., the sum of all currencies' `borrowed*price*discount`  
+borrowed_net | string | Optional |  | Total borrowed value in USDT * leverage factor  
+net | string | Optional |  | Total net assets in USDT  
+leverage | string | Optional |  | Leverage multiplier  
+interest | string | Optional |  | Total unpaid interest in USDT, i.e., the sum of all currencies' `interest*price*discount`  
+risk | string | Optional |  | Risk rate. When it falls below 110%, liquidation will be triggered. Calculation formula: `total / (borrowed+interest)`  
+total_initial_margin | string | Optional |  | Total initial margin  
+total_margin_balance | string | Optional |  | Total margin balance  
+total_maintenance_margin | string | Optional |  | Total maintenance margin  
+total_initial_margin_rate | string | Optional |  | Total initial margin rate  
+total_maintenance_margin_rate | string | Optional |  | Total maintenance margin rate  
+total_available_margin | string | Optional |  | Total available margin  
   
-**available / items / base**
+**available / balances**
 
-Currency account information
+Type | Constraints  
+---|---  
+object |   
+  
+**available / balances / additionalProperties**
+
+CrossMarginBalance
 
 Type | Constraints  
 ---|---  
@@ -3818,27 +3863,103 @@ object |
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-currency | string | Optional |  | Currency name  
-available | string | Optional |  | Amount available for margin trading, available = margin + borrowed  
-locked | string | Optional |  | Frozen funds, such as amounts already placed in margin market for order trading  
-borrowed | string | Optional |  | Borrowed funds  
+available | string | Optional |  | Available balance  
+freeze | string | Optional |  | Locked balance  
+borrowed | string | Optional |  | Borrowed balance  
 interest | string | Optional |  | Unpaid interest  
       
     
     {
       "uid": "string",
-      "available": [
-        {
-          "currency_pair": "string",
-          "account_type": "string",
-          "leverage": "string",
-          "locked": true,
-          "risk": "string",
-          "mmr": "string",
-          "base": {},
-          "quote": {}
-        }
-      ]
+      "available": {
+        "user_id": 0,
+        "locked": true,
+        "balances": {
+          "property1": {},
+          "property2": {}
+        },
+        "total": "string",
+        "borrowed": "string",
+        "borrowed_net": "string",
+        "net": "string",
+        "leverage": "string",
+        "interest": "string",
+        "risk": "string",
+        "total_initial_margin": "string",
+        "total_margin_balance": "string",
+        "total_maintenance_margin": "string",
+        "total_initial_margin_rate": "string",
+        "total_maintenance_margin_rate": "string",
+        "total_available_margin": "string"
+      }
+    }
+    
+    
+
+##  ConvertSmallBalance
+
+Small Balance Conversion
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+currency | array | Optional |  | Currency to be converted  
+is_all | boolean | Optional |  | Whether to convert all  
+  
+**currency**
+
+Currency to be converted
+
+Type | Constraints  
+---|---  
+array |   
+  
+**currency / items**
+
+Type | Constraints  
+---|---  
+string |   
+      
+    
+    {
+      "currency": [
+        "string"
+      ],
+      "is_all": true
+    }
+    
+    
+
+##  SubAccountTransfer
+
+Type | Constraints  
+---|---  
+object | required: ["currency","sub_account","direction","amount"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+sub_account | string | Required |  | Sub account user ID  
+sub_account_type | string | Optional | default: "spot" | Target sub-account trading account: spot - spot account, futures - perpetual contract account, delivery - delivery contract account, options - options account  
+currency | string | Required |  | Transfer currency name  
+amount | string | Required |  | Transfer Amount, supports up to 8 decimal places, must be greater than 0  
+direction | string | Required |  | Transfer direction: to - transfer into sub-account, from - transfer out from sub-account  
+client_order_id | string | Optional |  | Customer-defined ID to prevent duplicate transfers. Can be a combination of letters (case-sensitive), numbers, hyphens '-', and underscores '_'. Can be pure letters or pure numbers with length between 1-64 characters  
+      
+    
+    {
+      "sub_account": "string",
+      "sub_account_type": "spot",
+      "currency": "string",
+      "amount": "string",
+      "direction": "string",
+      "client_order_id": "string"
     }
     
     
@@ -4009,125 +4130,6 @@ is_tag | integer | Optional |  | Whether to Include Tag
     
     
 
-##  WithdrawStatus
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-currency | string | Optional |  | Currency  
-name | string | Optional |  | Currency name  
-name_cn | string | Optional |  | Currency Chinese name  
-deposit | string | Optional |  | Deposit fee  
-withdraw_percent | string | Optional |  | Withdrawal fee rate percentage  
-withdraw_fix | string | Optional |  | Fixed withdrawal fee  
-withdraw_day_limit | string | Optional |  | Daily allowed withdrawal amount  
-withdraw_amount_mini | string | Optional |  | Minimum withdrawal amount  
-withdraw_day_limit_remain | string | Optional |  | Daily withdrawal amount left  
-withdraw_eachtime_limit | string | Optional |  | Maximum amount for each withdrawal  
-withdraw_fix_on_chains | object | Optional |  | Fixed withdrawal fee on multiple chains  
-withdraw_percent_on_chains | object | Optional |  | Percentage withdrawal fee on multiple chains  
-  
-**withdraw_fix_on_chains**
-
-Fixed withdrawal fee on multiple chains
-
-Type | Constraints  
----|---  
-object |   
-  
-**withdraw_fix_on_chains / additionalProperties**
-
-Type | Constraints  
----|---  
-string |   
-  
-**withdraw_percent_on_chains**
-
-Percentage withdrawal fee on multiple chains
-
-Type | Constraints  
----|---  
-object |   
-  
-**withdraw_percent_on_chains / additionalProperties**
-
-Type | Constraints  
----|---  
-string |   
-      
-    
-    {
-      "currency": "string",
-      "name": "string",
-      "name_cn": "string",
-      "deposit": "string",
-      "withdraw_percent": "string",
-      "withdraw_fix": "string",
-      "withdraw_day_limit": "string",
-      "withdraw_amount_mini": "string",
-      "withdraw_day_limit_remain": "string",
-      "withdraw_eachtime_limit": "string",
-      "withdraw_fix_on_chains": {
-        "property1": "string",
-        "property2": "string"
-      },
-      "withdraw_percent_on_chains": {
-        "property1": "string",
-        "property2": "string"
-      }
-    }
-    
-    
-
-##  UidPushOrder
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-id | integer(int64) | Optional |  | Order ID  
-push_uid | integer(int64) | Optional |  | Initiator User ID  
-receive_uid | integer(int64) | Optional |  | Recipient User ID  
-currency | string | Optional |  | Currency name  
-amount | string | Optional |  | Transfer amount  
-create_time | integer(int64) | Optional |  | Created time  
-status | string | Optional |  | Withdrawal status:  
-  
-\- CREATING: Creating  
-\- PENDING: Waiting for recipient (Please contact the recipient to accept the transfer on Gate official website)  
-\- CANCELLING: Cancelling  
-\- CANCELLED: Cancelled  
-\- REFUSING: Refusing  
-\- REFUSED: Refused  
-\- RECEIVING: Receiving  
-\- RECEIVED: Success  
-message | string | Optional |  | PENDING reason tips  
-transaction_type | string | Optional |  | Order Type  
-      
-    
-    {
-      "id": 0,
-      "push_uid": 0,
-      "receive_uid": 0,
-      "currency": "string",
-      "amount": "string",
-      "create_time": 0,
-      "status": "string",
-      "message": "string",
-      "transaction_type": "string"
-    }
-    
-    
-
 ##  SmallBalance
 
 Small Balance Conversion
@@ -4155,93 +4157,39 @@ convertible_to_gt | string | Optional |  | Estimated conversion to GT
     
     
 
-##  SubAccountCrossMarginBalance
+##  SubAccountTransferRecordItem
 
 Type | Constraints  
 ---|---  
-object |   
+object | required: ["currency","sub_account","direction","amount"]  
   
 **Properties**
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-uid | string | Optional |  | User ID  
-available | object | Optional |  |   
-  
-**available**
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-user_id | integer(int64) | Optional |  | Cross margin account user ID. 0 means this sub-account has not yet opened a cross margin account  
-locked | boolean | Optional |  | Whether the account is locked  
-balances | object | Optional |  |   
-total | string | Optional |  | Total account value in USDT, i.e., the sum of all currencies' `(available+freeze)*price*discount`  
-borrowed | string | Optional |  | Total borrowed value in USDT, i.e., the sum of all currencies' `borrowed*price*discount`  
-borrowed_net | string | Optional |  | Total borrowed value in USDT * leverage factor  
-net | string | Optional |  | Total net assets in USDT  
-leverage | string | Optional |  | Leverage multiplier  
-interest | string | Optional |  | Total unpaid interest in USDT, i.e., the sum of all currencies' `interest*price*discount`  
-risk | string | Optional |  | Risk rate. When it falls below 110%, liquidation will be triggered. Calculation formula: `total / (borrowed+interest)`  
-total_initial_margin | string | Optional |  | Total initial margin  
-total_margin_balance | string | Optional |  | Total margin balance  
-total_maintenance_margin | string | Optional |  | Total maintenance margin  
-total_initial_margin_rate | string | Optional |  | Total initial margin rate  
-total_maintenance_margin_rate | string | Optional |  | Total maintenance margin rate  
-total_available_margin | string | Optional |  | Total available margin  
-  
-**available / balances**
-
-Type | Constraints  
----|---  
-object |   
-  
-**available / balances / additionalProperties**
-
-CrossMarginBalance
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-available | string | Optional |  | Available balance  
-freeze | string | Optional |  | Locked balance  
-borrowed | string | Optional |  | Borrowed balance  
-interest | string | Optional |  | Unpaid interest  
+timest | string | Optional | readOnly: true | Transfer timestamp  
+uid | string | Optional | readOnly: true | Main account user ID  
+sub_account | string | Required |  | Sub account user ID  
+sub_account_type | string | Optional | default: "spot" | Target sub-account trading account: spot - spot account, futures - perpetual contract account, delivery - delivery contract account, options - options account  
+currency | string | Required |  | Transfer currency name  
+amount | string | Required |  | Transfer Amount  
+direction | string | Required |  | Transfer direction: to - transfer into sub-account, from - transfer out from sub-account  
+source | string | Optional | readOnly: true | Source of the transfer operation  
+client_order_id | string | Optional |  | Customer-defined ID to prevent duplicate transfers. Can be a combination of letters (case-sensitive), numbers, hyphens '-', and underscores '_'. Can be pure letters or pure numbers with length between 1-64 characters  
+status | string | Optional |  | Sub-account transfer record status, currently only 'success'  
       
     
     {
+      "timest": "string",
       "uid": "string",
-      "available": {
-        "user_id": 0,
-        "locked": true,
-        "balances": {
-          "property1": {},
-          "property2": {}
-        },
-        "total": "string",
-        "borrowed": "string",
-        "borrowed_net": "string",
-        "net": "string",
-        "leverage": "string",
-        "interest": "string",
-        "risk": "string",
-        "total_initial_margin": "string",
-        "total_margin_balance": "string",
-        "total_maintenance_margin": "string",
-        "total_initial_margin_rate": "string",
-        "total_maintenance_margin_rate": "string",
-        "total_available_margin": "string"
-      }
+      "sub_account": "string",
+      "sub_account_type": "spot",
+      "currency": "string",
+      "amount": "string",
+      "direction": "string",
+      "source": "string",
+      "client_order_id": "string",
+      "status": "string"
     }
     
     
@@ -4332,7 +4280,7 @@ rpi_mm | integer | Optional |  | RPI MM Level
     
     
 
-##  ConvertSmallBalance
+##  SmallBalanceHistory
 
 Small Balance Conversion
 
@@ -4344,34 +4292,24 @@ object |
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-currency | array | Optional |  | Currency to be converted  
-is_all | boolean | Optional |  | Whether to convert all  
-  
-**currency**
-
-Currency to be converted
-
-Type | Constraints  
----|---  
-array |   
-  
-**currency / items**
-
-Type | Constraints  
----|---  
-string |   
+id | string | Optional | readOnly: true | Order ID  
+currency | string | Optional | readOnly: true | Currency  
+amount | string | Optional | readOnly: true | Swap Amount  
+gt_amount | string | Optional | readOnly: true | GT amount  
+create_time | integer(int64) | Optional | readOnly: true | Exchange time (in seconds)  
       
     
     {
-      "currency": [
-        "string"
-      ],
-      "is_all": true
+      "id": "string",
+      "currency": "string",
+      "amount": "string",
+      "gt_amount": "string",
+      "create_time": 0
     }
     
     
 
-##  SubAccountBalance
+##  SubAccountMarginBalance
 
 Type | Constraints  
 ---|---  
@@ -4382,53 +4320,98 @@ object |
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
 uid | string | Optional |  | User ID  
-available | object | Optional |  | Available balances of currencies  
-locking | object | Optional |  | Locked amount by currency  
+available | array | Optional |  | Margin account balances  
   
 **available**
 
-Available balances of currencies
+Margin account balances
+
+Type | Constraints  
+---|---  
+array |   
+  
+**available / items**
+
+Margin account information for a trading pair. `base` corresponds to base currency account information, `quote` corresponds to quote currency account information
 
 Type | Constraints  
 ---|---  
 object |   
   
-**available / additionalProperties**
+**Properties**
 
-Type | Constraints  
----|---  
-string |   
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+currency_pair | string | Optional |  | Currency pair  
+account_type | string | Optional |  | Account Type mmr: maintenance margin rate account;inactive: market not activated  
+leverage | string | Optional |  | User's current market leverage multiplier  
+locked | boolean | Optional |  | Whether the account is locked  
+risk | string | Optional |  | Deprecated  
+mmr | string | Optional |  | Current Maintenance Margin Rate of the account  
+base | object | Optional |  | Currency account information  
+quote | object | Optional |  | Currency account information  
   
-**locking**
+**available / items / base**
 
-Locked amount by currency
+Currency account information
 
 Type | Constraints  
 ---|---  
 object |   
   
-**locking / additionalProperties**
+**Properties**
 
-Type | Constraints  
----|---  
-string |   
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+currency | string | Optional |  | Currency name  
+available | string | Optional |  | Amount available for margin trading, available = margin + borrowed  
+locked | string | Optional |  | Frozen funds, such as amounts already placed in margin market for order trading  
+borrowed | string | Optional |  | Borrowed funds  
+interest | string | Optional |  | Unpaid interest  
       
     
     {
       "uid": "string",
-      "available": {
-        "property1": "string",
-        "property2": "string"
-      },
-      "locking": {
-        "property1": "string",
-        "property2": "string"
-      }
+      "available": [
+        {
+          "currency_pair": "string",
+          "account_type": "string",
+          "leverage": "string",
+          "locked": true,
+          "risk": "string",
+          "mmr": "string",
+          "base": {},
+          "quote": {}
+        }
+      ]
     }
     
     
 
-##  WithdrawalRecord
+##  TransferOrderStatus
+
+TransferOrderStatus
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+tx_id | string | Optional |  | Order ID  
+status | string | Optional |  | Transfer status: PENDING - Processing, SUCCESS - Transfer successful, FAIL - Transfer failed, PARTIAL_SUCCESS - Partially successful (this status appears when transferring between sub-accounts)  
+      
+    
+    {
+      "tx_id": "string",
+      "status": "string"
+    }
+    
+    
+
+##  DepositRecord
 
 Type | Constraints  
 ---|---  
@@ -4440,52 +4423,69 @@ Name | Type | Required | Constraints | Description
 ---|---|---|---|---  
 id | string | Optional | readOnly: true | Record ID  
 txid | string | Optional | readOnly: true | Hash record of the withdrawal  
-block_number | string | Optional | readOnly: true | Block Number  
-withdraw_order_id | string | Optional |  | Client order id, up to 32 length and can only include 0-9, A-Z, a-z, underscore(_), hyphen(-) or dot(.)  
 timestamp | string | Optional | readOnly: true | Operation time  
 amount | string | Required |  | Token amount  
-fee | string | Optional | readOnly: true | fee  
 currency | string | Required |  | Currency name  
-address | string | Optional |  | Withdrawal address  
-type | string | Optional |  | Business Type  
-fail_reason | string | Optional |  | Reason for withdrawal failure. Has a value when status = CANCEL, empty for all other statuses  
-timestamp2 | string | Optional |  | Withdrawal final time, i.e.: withdrawal cancellation time or withdrawal success time  
-When status = CANCEL, corresponds to cancellation time  
-When status = DONE, it is the withdrawal success time  
+address | string | Optional |  | Withdrawal address. Required for withdrawals  
 memo | string | Optional |  | Additional remarks with regards to the withdrawal  
 status | string | Optional | readOnly: true | Transaction Status  
   
-\- BCODE: Deposit Code Operation  
-\- CANCEL: Cancelled  
-\- CANCELPEND: Withdrawal Cancellation Pending  
-\- DONE: Completed  
-\- EXTPEND: Sent and Waiting for Confirmation  
-\- FAIL: On-Chain Failure Pending Confirmation  
-\- FVERIFY: Facial Verification in Progress  
-\- LOCKED: Wallet-Side Order Locked  
-\- MANUAL: Pending Manual Review  
-\- REJECT: Rejected  
-\- REQUEST: Request in Progress  
-\- REVIEW: Under Review  
+\- BLOCKED: Deposit Blocked  
+\- DEP_CREDITED: Deposit Credited, Withdrawal Pending Unlock  
+\- DONE: Funds Credited to Spot Account  
+\- INVALID: Invalid Transaction  
+\- MANUAL: Manual Review Required  
+\- PEND: Processing  
+\- REVIEW: Under Compliance Review  
+\- TRACK: Tracking Block Confirmations, Pending Spot Account Credit  
+refund_status | string | Optional | readOnly: true | Blocked deposit refund status. This field is returned only when the deposit record has a blocked deposit refund record with a non-empty refund status. Not returned when there is no refund record or the refund status is empty  
+\- REFUNDING: Refund in progress  
+\- REFUNDED: Refund completed  
+\- REFUND_FAILED: Refund failed  
+\- REJECTED: Refund rejected  
 chain | string | Required |  | Name of the chain used in withdrawals  
       
     
     {
       "id": "string",
       "txid": "string",
-      "block_number": "string",
-      "withdraw_order_id": "string",
       "timestamp": "string",
       "amount": "string",
-      "fee": "string",
       "currency": "string",
       "address": "string",
-      "type": "string",
-      "fail_reason": "string",
-      "timestamp2": "string",
       "memo": "string",
       "status": "string",
+      "refund_status": "string",
       "chain": "string"
+    }
+    
+    
+
+##  SavedAddress
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+currency | string | Optional |  | Currency  
+chain | string | Optional |  | Chain name  
+address | string | Optional |  | Address  
+name | string | Optional |  | Name  
+tag | string | Optional |  | Tag  
+verified | string | Optional |  | Whether to pass the verification 0-unverified, 1-verified  
+      
+    
+    {
+      "currency": "string",
+      "chain": "string",
+      "address": "string",
+      "name": "string",
+      "tag": "string",
+      "verified": "string"
     }
     
     

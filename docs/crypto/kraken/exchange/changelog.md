@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/changelog'
-updated_at: 2026-12-07
+updated_at: 2026-12-08
 ---
 
 # Release notes
@@ -26,6 +26,14 @@ updated_at: 2026-12-07
 * `POST /orders/status` now returns the `error` of a rejected order. It was always `null` before
 * A trigger that fired and whose order was refused now reads `REJECTED` in `POST /orders/status`, with the reason in `error`. It previously kept reading `TRIGGER_PLACED`
 * On [Maker Protection](https://docs.kraken.com/exchange/guides/futures/maker-protection.md#what-is-measured-again-at-release) markets, an order held by the protection can now be refused at release with `maxOpenInterestViolation` if other trading during the window has filled the contract's open-interest cap. It was previously checked only when the hold opened. Your own share of the open interest (`maxOpenInterestShare`) is still checked only then
+
+### 8 December 2026 — Spot REST v1
+
+* Filtering [`Assets`](https://docs.kraken.com/api-reference/market-data/get-asset-info) by `asset` or [`AssetPairs`](https://docs.kraken.com/api-reference/market-data/get-tradable-asset-pairs) by `pair` with the SPV name of a tokenized asset now returns the SPV entry. It used to return the rebased `x` entry
+* `Assets`: `asset=AAPLSPV` now returns `AAPLSPV` with `altname: "AAPLSPV"` and no `token_multiplier` (was `AAPLx` with `altname: "AAPLx"` and `token_multiplier`)
+* `AssetPairs`: `pair=AAPLSPVUSD` now returns `AAPLSPVUSD` with `altname: "AAPLSPVUSD"`, `wsname: "AAPLSPV/USD"` and `base: "AAPLSPV"` (was `AAPLxUSD` with `altname: "AAPLxUSD"`, `wsname: "AAPLx/USD"` and `base: "AAPLx"`)
+* A request that names both entries now returns both: `asset=AAPLSPV,AAPLx` returns `AAPLSPV` and `AAPLx` (was `AAPLx` only), and `pair=AAPLSPVUSD,AAPLxUSD` returns both pairs (was `EQuery:Unknown asset pair`)
+* Filters by the rebased `x` names, full listings and all other fields are unchanged. If you filter by an SPV name and read the rebased entry or `token_multiplier` from the response, filter by the `x` name instead
 
 ### 4 December 2026 — US Perps
 

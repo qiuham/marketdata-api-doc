@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/getting_started/rfqs'
-updated_at: 2026-12-07
+updated_at: 2026-12-08
 ---
 
 # Request for Quote (RFQ)
@@ -42,7 +42,8 @@ ID and can recognize it across RFQs.
 
 Set `obscure_creator_id: true` when creating an RFQ over REST, or
 `ObscureCreatorId` (`21034`) to `Y` in the FIX `NoRelatedSym` group, to hide that
-identifier from other users.
+identifier from other users. RFQs on cover markets (tickers starting with `KXRFQ`)
+are always obscured, whether or not the request asks.
 
 Obscured creator fields display the shared placeholder
 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`.
@@ -88,7 +89,7 @@ costs and budgets work.
 
 ## Quotes
 
-Each quote has two prices: `yes_bid` (price per YES contract) and `no_bid` (price per NO contract). These are typically different. Either can be `"0.00"` to decline that side, but not both. Each bid must be below `$1`, and a quote with both bids above `$0.75` is rejected as a likely pricing mistake. Over REST these return `400`: `invalid_parameters` for the `$0.75` rule, `both_yes_bid_and_no_bid_must_be_less_than_100` for a bid of `$1` or more, and `both_yes_bid_and_no_bid_cannot_be_zero` for two zero bids.
+Each quote has two prices: `yes_bid` (price per YES contract) and `no_bid` (price per NO contract). These are typically different. Either can be `"0.00"` to decline that side, but not both. Each bid must be below `$1`, and a quote with both bids above `$0.75` is rejected as a likely pricing mistake. Over REST each of these returns `400` `invalid_parameters`; for a bid of `$1` or more and for two zero bids, `details` gives the reason.
 
 Quoters do not specify a size. Each quote is implicitly for the full RFQ amount (`contracts_fp`, or whatever count `target_cost_dollars` resolves to at the quoted prices).
 
@@ -116,7 +117,7 @@ The exchange designates certain markets as High Volatility Markets (HVM). All co
 | **Confirmation window** | 30 s | 3 s |
 | **Execution timer** | 15 s | 1 s |
 
-After acceptance, the maker has the confirmation window to confirm. Upon confirmation, the platform begins the execution timer. At the end of the timer, orders are entered into the book. Fills appear in `GET /portfolio/fills`. Match on `creator_order_id` (maker) or `rfq_creator_order_id` (requester).
+After acceptance, the maker has the confirmation window to confirm. Upon confirmation, the platform begins the execution timer. At the end of the timer, orders are entered into the book. Fills appear in `GET /portfolio/fills`. Match a fill's `order_id` against the executed quote's `creator_order_id` (maker) or `rfq_creator_order_id` (requester), or against `order_id` on the WebSocket `quote_executed` message.
 
 An open RFQ is closed automatically about 3 hours after it was created, and its open quotes are cancelled. A new quote does not extend that time. An RFQ with a confirmed quote is left to execute. The close arrives as `rfq_deleted` on the WebSocket channel.
 
@@ -185,7 +186,7 @@ These are the REST `code` values. FIX reports the same conditions in uppercase, 
 
 | Error | What's going on |
 | - | - |
-| `400` `invalid_parameters` | Price not on a valid step, or a quote with both bids above `$0.75` |
+| `400` `invalid_parameters` | Price not on a valid step, a bid of `$1` or more, two zero bids, or a quote with both bids above `$0.75` |
 | `409` `rfq_closed` | RFQ was deleted, expired, or already executed |
 | `400` `expired` | The quote or RFQ is no longer in a state that allows this action |
 | `400` `insufficient_balance` | Not enough funds for the trade |
@@ -193,6 +194,7 @@ These are the REST `code` values. FIX reports the same conditions in uppercase, 
 | `409` `already_exists` | You already have an open RFQ on this market ticker and did not set `replace_existing` |
 | `429` `open_rfq_limit_exceeded` | You have too many open RFQs (the limit is about 100 per subaccount) and did not set `replace_existing`. Retrying does not help until some close |
 | `400` `rfq_market_not_open` | The market is not open for RFQs |
+| `403` `rfq_creation_blocked` | Your account is blocked from creating RFQs. Retrying does not help; contact support |
 | `429` `too_many_requests` | Usually your Write budget is exhausted. RFQ creation can cost more when few of your RFQs are accepted; see [Unaccepted RFQs](#unaccepted-rfqs). Creating an RFQ batch also returns this when you are at your open-batch limit and did not set `replace_existing`; retrying does not help until a batch closes |
 
 

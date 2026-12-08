@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/convert-small-balance/confirm-quote
 api_type: REST
-updated_at: 2026-12-07 18:53:03.569754
+updated_at: 2026-12-08 18:52:22.415849
 ---
 
 # Confirm a Quote

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/order/batch-place
 api_type: Trading
-updated_at: 2026-12-07 18:54:51.585294
+updated_at: 2026-12-08 18:53:51.856546
 ---
 
 # Batch Place Order

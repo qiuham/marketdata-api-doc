@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/websockets/market-positions'
-updated_at: 2026-12-07
+updated_at: 2026-12-08
 ---
 
 # Market Positions
@@ -21,11 +21,12 @@ updated_at: 2026-12-07
 - Authentication required
 - Market specification optional (omit to receive all positions)
 - Filters are by `market_ticker`/`market_tickers` only; `market_id`/`market_ids` are not supported
+- Supports `update_subscription` with `add_markets` / `delete_markets`
 - Updates sent when your position changes due to trades, settlements, etc.
 - Messages carry no `seq` and are not ordered against the `fill` channel: the position update for a trade can arrive after its `fill` message. Do not assume your position is current when a fill arrives
 
 **Monetary Values:**
-All monetary values are returned as fixed-point dollar strings (`_dollars` suffix).
+All monetary values are returned as fixed-point dollar strings with 6 decimals (`_dollars` suffix).
 
 **Use case:** Portfolio tracking, position monitoring, P&L calculations
 
@@ -50,6 +51,8 @@ description: >
   - Filters are by `market_ticker`/`market_tickers` only;
   `market_id`/`market_ids` are not supported
 
+  - Supports `update_subscription` with `add_markets` / `delete_markets`
+
   - Updates sent when your position changes due to trades, settlements, etc.
 
   - Messages carry no `seq` and are not ordered against the `fill` channel: the
@@ -59,8 +62,8 @@ description: >
 
   **Monetary Values:**
 
-  All monetary values are returned as fixed-point dollar strings (`_dollars`
-  suffix).
+  All monetary values are returned as fixed-point dollar strings with 6 decimals
+  (`_dollars` suffix).
 
 
   **Use case:** Portfolio tracking, position monitoring, P&L calculations
@@ -248,13 +251,13 @@ operations:
             "sending_ts_ms": 1669149841234,
             "sid": 14,
             "msg": {
-              "user_id": "user123",
+              "user_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
               "market_ticker": "FED-23DEC-T3.00",
               "position_fp": "100.00",
-              "position_cost_dollars": "50.0000",
-              "realized_pnl_dollars": "10.0000",
-              "fees_paid_dollars": "1.0000",
-              "position_fee_cost_dollars": "0.5000",
+              "position_cost_dollars": "50.000000",
+              "realized_pnl_dollars": "10.000000",
+              "fees_paid_dollars": "1.000000",
+              "position_fee_cost_dollars": "0.500000",
               "volume_fp": "15.00"
             }
           }

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/websocket/private/wallet
 api_type: WebSocket
-updated_at: 2026-12-07 18:55:47.940380
+updated_at: 2026-12-08 18:54:40.142081
 ---
 
 # Wallet

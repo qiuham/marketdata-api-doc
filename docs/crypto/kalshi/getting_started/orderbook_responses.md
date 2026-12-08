@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/getting_started/orderbook_responses'
-updated_at: 2026-12-07
+updated_at: 2026-12-08
 ---
 
 # Orderbook Responses
@@ -19,7 +19,7 @@ updated_at: 2026-12-07
 
 ## Getting Orderbook Data
 
-The [Get Market Orderbook](https://docs.kalshi.com/api-reference/market/get-market-order-book) endpoint returns the current state of bids for a specific market.
+The [Get Market Orderbook](https://docs.kalshi.com/api-reference/market/get-market-orderbook.md) endpoint returns the current state of bids for a specific market.
 
 ### Request Format
 

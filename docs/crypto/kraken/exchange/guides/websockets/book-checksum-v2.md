@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/guides/websockets/book-checksum-v2'
-updated_at: 2026-12-07
+updated_at: 2026-12-08
 ---
 
 # Book checksum (WebSocket v2)
@@ -37,7 +37,8 @@ Checksum verification is optional. You can validate on every update or periodica
 from decimal import Decimal
 
 async for bytes in websocket:
-    message = json.loads(bytes, parse_float=Decimal)
+    # parse_int too: a price with no decimals (for example 1371) is a JSON integer
+    message = json.loads(bytes, parse_float=Decimal, parse_int=Decimal)
     self.on_message(message)
 
 def digits(value: Decimal) -> str:
@@ -45,6 +46,12 @@ def digits(value: Decimal) -> str:
     # (str(Decimal("0.00000010")) gives "1.0E-7")
     return format(value, "f").replace(".", "").lstrip("0")
 ```
+
+If you format the numbers yourself, write each price with the pair's `ws_display_price_precision` decimals and each quantity with its `qty_precision` decimals. Both values are in the [`instrument`](https://docs.kraken.com/exchange/api-reference/spot-websocket-v2/instrument) channel. Subscribe with `include_tokenized_assets: true` to get tokenized pairs. When `ws_display_price_precision` is `0`, the price has no decimal point.
+
+> [!NOTE]
+>
+> `price_precision`, and `pair_decimals` and `lot_decimals` from the REST `AssetPairs` endpoint, define the precision of orders and are not suitable for the checksum. On tokenized `x` pairs, they differ from the decimals used in the `book` channel. For example, `TSLAx/USD` has a `price_precision` of `2`, while its book prices have 5 decimals (`411.64000`).
 
 ### Algorithm
 

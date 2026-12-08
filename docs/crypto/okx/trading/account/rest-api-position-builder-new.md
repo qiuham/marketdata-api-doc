@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-position-builder-new
 anchor_id: trading-account-rest-api-position-builder-new
 api_type: REST
-updated_at: 2026-12-07 19:02:36.023897
+updated_at: 2026-12-08 19:00:43.369144
 ---
 
 # Position builder (new)

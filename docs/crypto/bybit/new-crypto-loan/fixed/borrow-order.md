@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/new-crypto-loan/fixed/borrow-order
 api_type: REST
-updated_at: 2026-12-07 18:54:41.679583
+updated_at: 2026-12-08 18:53:43.964389
 ---
 
 # Get Borrow Order Info

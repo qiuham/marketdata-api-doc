@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/fix/schemas/introduction
 api_type: FIX
-updated_at: 2026-12-07 18:44:48.062598
+updated_at: 2026-12-08 18:44:26.728933
 ---
 
 # FIX

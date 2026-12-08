@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-copy-trading-post-amend-profit-sharing-ratio
 anchor_id: order-book-trading-copy-trading-post-amend-profit-sharing-ratio
 api_type: API
-updated_at: 2026-12-07 19:02:40.751709
+updated_at: 2026-12-08 19:00:46.709024
 ---
 
 # POST / Amend profit sharing ratio

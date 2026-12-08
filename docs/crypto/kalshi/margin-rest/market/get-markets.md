@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/margin-rest/market/get-markets'
-updated_at: 2026-12-07
+updated_at: 2026-12-08
 ---
 
 # Get Markets
@@ -74,6 +74,24 @@ paths:
             $ref: '#/components/schemas/MarginMarketStatus'
           x-go-type-skip-optional-pointer: true
           description: Filter by market status (e.g. active, inactive, finalized)
+        - name: tickers
+          in: query
+          required: false
+          description: >-
+            Comma-separated list of margin market tickers to return (maximum
+            100). Tickers that are not margin markets are ignored.
+          schema:
+            type: array
+            items:
+              type: string
+              minLength: 1
+              maxLength: 200
+            maxItems: 100
+          style: form
+          explode: false
+          x-go-type-skip-optional-pointer: true
+          x-oapi-codegen-extra-tags:
+            validate: omitempty,max=100,dive,required,max=200
       responses:
         '200':
           description: Markets retrieved successfully

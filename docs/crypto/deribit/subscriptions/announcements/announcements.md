@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/announcements/announcements
 api_type: WebSocket
-updated_at: 2026-12-07 19:03:50.794955
+updated_at: 2026-12-08 19:01:52.833628
 ---
 
 # announcements

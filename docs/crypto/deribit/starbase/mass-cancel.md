@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/mass-cancel
 api_type: Starbase
-updated_at: 2026-12-07 19:03:52.640443
+updated_at: 2026-12-08 19:02:08.670849
 ---
 
 # Starbase Mass Cancel Messages
@@ -74,6 +74,6 @@ Reject generated in case a `MassCancelRequest` or `MassQuoteCancelRequest` is un
 
 - [Mass Cancel](https://docs.deribit.com/api-reference/portfolio-management/mass-cancel.md)
 - [Mass Quotes](https://docs.deribit.com/starbase/mass-quotes.md)
-- [Cancel on Disconnect](https://docs.deribit.com/starbase/cancel-on-disconnect.md)
 - [Starbase API Changelog](https://docs.deribit.com/changelogs/starbase.md)
+- [Cancel on Disconnect](https://docs.deribit.com/starbase/cancel-on-disconnect.md)
 - [Starbase Market Maker Protection (MMP)](https://docs.deribit.com/starbase/mmp.md)

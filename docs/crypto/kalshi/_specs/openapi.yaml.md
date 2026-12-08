@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/openapi.yaml'
-updated_at: 2026-12-07
+updated_at: 2026-12-08
 ---
 
 # openapi.yaml
@@ -2535,7 +2535,7 @@ paths:
     post:
       operationId: CreateRFQ
       summary: Create RFQ
-      description: ' Endpoint for creating a new RFQ. You can have a maximum of 100 open RFQs at a time. Creating one more returns 429 with code `open_rfq_limit_exceeded`; unlike request-rate limiting, retrying does not help until some of your RFQs close or expire. An RFQ on a market that is not open returns 400 with code `rfq_market_not_open`.'
+      description: ' Endpoint for creating a new RFQ. You can have a maximum of 100 open RFQs at a time. Creating one more returns 429 with code `open_rfq_limit_exceeded`; unlike request-rate limiting, retrying does not help until some of your RFQs close or expire. An RFQ on a market that is not open returns 400 with code `rfq_market_not_open`. An account blocked from creating RFQs gets 403 with code `rfq_creation_blocked`.'
       tags:
         - communications
       security:
@@ -2559,6 +2559,8 @@ paths:
           $ref: '#/components/responses/BadRequestError'
         '401':
           $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
         '409':
           $ref: '#/components/responses/ConflictError'
         '429':
@@ -2832,7 +2834,8 @@ paths:
         contracts_fp or target_cost_dollars, or set one on the batch for every
         child that has none; every child must be sized the same way, by
         contracts or by target cost. rest_remainder must be false, and FCM
-        members cannot create RFQ batches yet (403 rfq_batch_unavailable).
+        members cannot create RFQ batches yet (403 rfq_batch_unavailable). An
+        account blocked from creating RFQs gets 403 rfq_creation_blocked.
         Makers also see each child as an ordinary RFQ, with rfq_batch_id set,
         and can quote it as a single RFQ; its best quote counts toward the
         batch's.

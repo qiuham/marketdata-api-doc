@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/futures/set-intraday-margin-settings
 api_type: REST
-updated_at: 2026-12-07 18:59:21.001854
+updated_at: 2026-12-08 18:57:45.105401
 ---
 
 # Set Intraday Margin Setting

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/websocket/dual-asset-offer
 api_type: WebSocket
-updated_at: 2026-12-07 18:54:00.808559
+updated_at: 2026-12-08 18:53:09.885414
 ---
 
 # Dual Asset Offers

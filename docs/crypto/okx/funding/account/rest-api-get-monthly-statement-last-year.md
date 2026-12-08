@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#funding-account-rest-api-get-monthly-statement-last-year
 anchor_id: funding-account-rest-api-get-monthly-statement-last-year
 api_type: REST
-updated_at: 2026-12-07 19:02:45.504526
+updated_at: 2026-12-08 19:00:50.130391
 ---
 
 # Get monthly statement (last year)

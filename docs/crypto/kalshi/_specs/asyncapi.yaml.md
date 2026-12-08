@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/asyncapi.yaml'
-updated_at: 2026-12-07
+updated_at: 2026-12-08
 ---
 
 # asyncapi.yaml
@@ -41,7 +41,7 @@ info:
     | Code | Error | Description |
     |------|-------|-------------|
     | 1 | Unable to process message | General processing error |
-    | 2 | Params required | Missing params object in command |
+    | 2 | Params required | Missing params object in command, or a first `orderbook_delta` subscribe without a market |
     | 3 | Channels required | Missing channels array in subscribe |
     | 4 | Subscription IDs required | Missing sids in unsubscribe |
     | 5 | Unknown command | Invalid command name |
@@ -219,6 +219,7 @@ channels:
       - Market specification required:
         - Use `market_ticker` (string) for a single market
         - Use `market_tickers` (array of strings) for multiple markets
+        - A first `subscribe` without a market returns error code 2; on an existing subscription, a command without one returns error code 14
         - `market_id`/`market_ids` are not supported for this channel and never select a market. A first `subscribe` that gives only `market_id`/`market_ids` is acknowledged with `subscribed` but receives no snapshots or deltas. On an existing subscription, a `subscribe`, `add_markets` or `delete_markets` that gives only IDs returns `ok` and changes nothing, so the markets already subscribed keep streaming; `get_snapshot` with only IDs returns error code 14
       - Sends `orderbook_snapshot` first, then incremental `orderbook_delta` updates
       - Supports `update_subscription` with `add_markets` / `delete_markets` / `get_snapshot` actions
@@ -282,7 +283,8 @@ channels:
 
       **Requirements:**
       - No additional channel-level authentication beyond the authenticated WebSocket connection
-      - Market specification optional (omit to receive all trades)
+      - Market specification optional via `market_ticker`/`market_tickers` (omit to receive trades in all markets except those whose ticker starts with `KXRFQ`, which are sent only to subscriptions that name them)
+      - Supports `update_subscription` with `add_markets` / `delete_markets`
       - Updates sent immediately after trade execution
       - A repeated `subscribe` or an `update_subscription` without `market_ticker`/`market_tickers` returns error code 14. That error and error code 13 on this channel carry no `id`
 
@@ -318,11 +320,12 @@ channels:
       - Authentication required
       - Market specification optional (omit to receive all positions)
       - Filters are by `market_ticker`/`market_tickers` only; `market_id`/`market_ids` are not supported
+      - Supports `update_subscription` with `add_markets` / `delete_markets`
       - Updates sent when your position changes due to trades, settlements, etc.
       - Messages carry no `seq` and are not ordered against the `fill` channel: the position update for a trade can arrive after its `fill` message. Do not assume your position is current when a fill arrives
 
       **Monetary Values:**
-      All monetary values are returned as fixed-point dollar strings (`_dollars` suffix).
+      All monetary values are returned as fixed-point dollar strings with 6 decimals (`_dollars` suffix).
 
       **Use case:** Portfolio tracking, position monitoring, P&L calculations
     messages:
@@ -465,7 +468,7 @@ channels:
       **Requirements:**
       - Authentication required
       - Market specification optional via `market_tickers` (omit to receive all orders)
-      - Supports `update_subscription` with `add_markets` / `delete_markets` actions
+      - Supports `update_subscription` with `add_markets` / `delete_markets` actions. These, and a repeated `subscribe`, read only `market_tickers`; a singular `market_ticker` is ignored there and the command returns `ok` without changing the filter
       - Updates sent when your orders are created, filled, canceled, or otherwise updated
 
       **Use case:** Tracking your resting orders, fills, and cancellations in real time
@@ -1900,7 +1903,7 @@ components:
         | Code | Error | Description |
         |------|-------|-------------|
         | 1 | Unable to process message | General processing error |
-        | 2 | Params required | Missing params object in command |
+        | 2 | Params required | Missing params object in command, or a first `orderbook_delta` subscribe without a market |
         | 3 | Channels required | Missing channels array in subscribe |
         | 4 | Subscription IDs required | Missing sids in unsubscribe |
         | 5 | Unknown command | Invalid command name |
@@ -2561,13 +2564,13 @@ components:
             sending_ts_ms: 1669149841234
             sid: 14
             msg:
-              user_id: "user123"
+              user_id: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
               market_ticker: "FED-23DEC-T3.00"
               position_fp: "100.00"
-              position_cost_dollars: "50.0000"
-              realized_pnl_dollars: "10.0000"
-              fees_paid_dollars: "1.0000"
-              position_fee_cost_dollars: "0.5000"
+              position_cost_dollars: "50.000000"
+              realized_pnl_dollars: "10.000000"
+              fees_paid_dollars: "1.000000"
+              position_fee_cost_dollars: "0.500000"
               volume_fp: "15.00"
 
     orderGroupUpdates:
@@ -3590,7 +3593,7 @@ components:
               description: |
                 Error code identifying the type of error:
                 - 1: Unable to process message - General processing error
-                - 2: Params required - Missing params object in command
+                - 2: Params required - Missing params object in command, or a first orderbook_delta subscribe without a market
                 - 3: Channels required - Missing channels array in subscribe
                 - 4: Subscription IDs required - Missing sids in unsubscribe
                 - 5: Unknown command - Invalid command name
@@ -4120,7 +4123,7 @@ components:
               $ref: '#/components/schemas/marketSide'
               deprecated: true
               description: |
-                Deprecated. Use `taker_outcome_side` (or `taker_book_side`) instead. See [Order direction](/getting_started/order_direction). This field will not be removed before May 14, 2026.
+                Deprecated. Use `taker_outcome_side` (or `taker_book_side`) instead. See [Order direction](/getting_started/order_direction). This field will not be removed before May 28, 2026.
             taker_outcome_side:
               $ref: '#/components/schemas/marketSide'
               description: |
@@ -4128,13 +4131,13 @@ components:
 
                 `taker_outcome_side` describes directional exposure only; it does not change the trade's price. A trade at price `p` with `taker_outcome_side=no` is matched against the maker at the same price `p` with the opposite direction — both parties trade at the same price.
 
-                `taker_outcome_side` and `taker_book_side` will become the canonical way to determine trade direction. The legacy `taker_side` field will be deprecated in a future release — please migrate to these new fields.
+                `taker_outcome_side` and `taker_book_side` will become the canonical way to determine trade direction. The legacy `taker_side` field is deprecated — please migrate to these new fields.
             taker_book_side:
               $ref: '#/components/schemas/bookSide'
               description: |
                 Same directional bit as taker_outcome_side in book vocabulary. 'bid' is equivalent to taker_outcome_side 'yes'; 'ask' is equivalent to taker_outcome_side 'no'.
 
-                `taker_outcome_side` and `taker_book_side` will become the canonical way to determine trade direction. The legacy `taker_side` field will be deprecated in a future release — please migrate to these new fields.
+                `taker_outcome_side` and `taker_book_side` will become the canonical way to determine trade direction. The legacy `taker_side` field is deprecated — please migrate to these new fields.
             is_block_trade:
               type: boolean
               description: True if the trade was matched off book as a block trade
@@ -4188,7 +4191,7 @@ components:
               $ref: '#/components/schemas/marketSide'
               deprecated: true
               description: |
-                Deprecated. Use `outcome_side` (or `book_side`) instead. See [Order direction](/getting_started/order_direction). This field will not be removed before May 14, 2026.
+                Deprecated. Use `outcome_side` (or `book_side`) instead. See [Order direction](/getting_started/order_direction). This field will not be removed before May 28, 2026.
             ts:
               type: integer
               deprecated: true
@@ -4217,7 +4220,7 @@ components:
               $ref: '#/components/schemas/orderAction'
               deprecated: true
               description: |
-                Deprecated. Use `outcome_side` (or `book_side`) instead. See [Order direction](/getting_started/order_direction). This field will not be removed before May 14, 2026.
+                Deprecated. Use `outcome_side` (or `book_side`) instead. See [Order direction](/getting_started/order_direction). This field will not be removed before May 28, 2026.
             post_position_fp:
               type: string
               description: Fixed-point position after the fill (2 decimals)
@@ -4227,7 +4230,7 @@ components:
               $ref: '#/components/schemas/marketSide'
               deprecated: true
               description: |
-                Deprecated. Use `outcome_side` (or `book_side`) instead. See [Order direction](/getting_started/order_direction). This field will not be removed before May 14, 2026.
+                Deprecated. Use `outcome_side` (or `book_side`) instead. See [Order direction](/getting_started/order_direction). This field will not be removed before May 28, 2026.
             outcome_side:
               $ref: '#/components/schemas/marketSide'
               description: |
@@ -4235,13 +4238,13 @@ components:
 
                 `outcome_side` describes directional exposure only; it does not change the fill's price. A fill at price `p` with `outcome_side=no` is matched against an order at the same price `p` with `outcome_side=yes` — both parties trade at the same price, just on opposite directions.
 
-                `outcome_side` and `book_side` will become the canonical way to determine fill direction. The legacy `action` and `side` fields will be deprecated in a future release — please migrate to these new fields.
+                `outcome_side` and `book_side` will become the canonical way to determine fill direction. The legacy `action`, `side` and `purchased_side` fields are deprecated — please migrate to these new fields.
             book_side:
               $ref: '#/components/schemas/bookSide'
               description: |
                 Same directional bit as outcome_side in book vocabulary. 'bid' is equivalent to outcome_side 'yes'; 'ask' is equivalent to outcome_side 'no'.
 
-                `outcome_side` and `book_side` will become the canonical way to determine fill direction. The legacy `action` and `side` fields will be deprecated in a future release — please migrate to these new fields.
+                `outcome_side` and `book_side` will become the canonical way to determine fill direction. The legacy `action`, `side` and `purchased_side` fields are deprecated — please migrate to these new fields.
             subaccount:
               type: integer
               description: Optional subaccount number for the fill
@@ -4812,12 +4815,12 @@ components:
               $ref: '#/components/schemas/marketSide'
               deprecated: true
               description: |
-                Deprecated. Use `outcome_side` (or `book_side`) instead. See [Order direction](/getting_started/order_direction). This field will not be removed before May 14, 2026.
+                Deprecated. Use `outcome_side` (or `book_side`) instead. See [Order direction](/getting_started/order_direction). This field will not be removed before May 28, 2026.
             is_yes:
               type: boolean
               deprecated: true
               description: |
-                Deprecated. Use `outcome_side` (or `book_side`) instead. See [Order direction](/getting_started/order_direction). This field will not be removed before May 14, 2026.
+                Deprecated. Use `outcome_side` (or `book_side`) instead. See [Order direction](/getting_started/order_direction). This field will not be removed before May 28, 2026.
             outcome_side:
               $ref: '#/components/schemas/marketSide'
               description: |
@@ -4825,13 +4828,13 @@ components:
 
                 `outcome_side` describes directional exposure only; it does not change the order's price. An order at price `p` with `outcome_side=no` is matched by an order at the same price `p` with `outcome_side=yes` — both parties trade at the same price, just on opposite directions.
 
-                `outcome_side` and `book_side` will become the canonical way to determine order direction. The legacy `action`, `side`, and `is_yes` fields will be deprecated in a future release — please migrate to these new fields.
+                `outcome_side` and `book_side` will become the canonical way to determine order direction. The legacy `side` and `is_yes` fields are deprecated — please migrate to these new fields.
             book_side:
               $ref: '#/components/schemas/bookSide'
               description: |
                 Same directional bit as outcome_side in book vocabulary. 'bid' is equivalent to outcome_side 'yes'; 'ask' is equivalent to outcome_side 'no'.
 
-                `outcome_side` and `book_side` will become the canonical way to determine order direction. The legacy `action`, `side`, and `is_yes` fields will be deprecated in a future release — please migrate to these new fields.
+                `outcome_side` and `book_side` will become the canonical way to determine order direction. The legacy `side` and `is_yes` fields are deprecated — please migrate to these new fields.
             yes_price_dollars:
               type: string
               description: Yes price in fixed-point dollars (4 decimals)

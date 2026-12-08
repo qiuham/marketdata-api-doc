@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/liquidity-mining/add-liquidity
 api_type: REST
-updated_at: 2026-12-07 18:53:54.952274
+updated_at: 2026-12-08 18:53:05.290713
 ---
 
 # Add Liquidity

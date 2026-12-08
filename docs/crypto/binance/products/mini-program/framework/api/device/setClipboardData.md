@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/device/setClipboardData
 api_type: Guide
-updated_at: 2026-12-07 18:50:09.869845
+updated_at: 2026-12-08 18:49:29.804865
 ---
 
 # bn.setClipboardData

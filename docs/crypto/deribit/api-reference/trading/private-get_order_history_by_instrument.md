@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/trading/private-get_order_history_by_instrument
 api_type: JSON-RPC
-updated_at: 2026-12-07 19:03:56.030757
+updated_at: 2026-12-08 19:02:25.673557
 ---
 
 # private/get_order_history_by_instrument

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/trading/private-get_open_orders_by_label
 api_type: JSON-RPC
-updated_at: 2026-12-07 19:03:55.965585
+updated_at: 2026-12-08 19:02:25.400856
 ---
 
 # private/get_open_orders_by_label

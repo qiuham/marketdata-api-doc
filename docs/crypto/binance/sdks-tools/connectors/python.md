@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/sdks-tools/connectors/python
 api_type: Guide
-updated_at: 2026-12-07 18:29:35.986236
+updated_at: 2026-12-08 18:29:15.498822
 ---
 
 # Python

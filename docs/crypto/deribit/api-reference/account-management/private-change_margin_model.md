@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-change_margin_model
 api_type: JSON-RPC
-updated_at: 2026-12-07 19:03:53.244631
+updated_at: 2026-12-08 19:02:11.709187
 ---
 
 # private/change_margin_model

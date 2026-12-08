@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/institutional-loan/quick-start
 api_type: Guide
-updated_at: 2026-12-07 18:33:14.482950
+updated_at: 2026-12-08 18:32:50.837802
 ---
 
 # Quick Start

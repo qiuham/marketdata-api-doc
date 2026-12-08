@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/fix-margin/authentication'
-updated_at: 2026-12-07
+updated_at: 2026-12-08
 ---
 
 # Authentication & Sessions
@@ -72,7 +72,7 @@ PreHashString = SendingTime + SOH + MsgType + SOH + MsgSeqNum + SOH + SenderComp
 
 > [!WARNING]
 >
-> The SendingTime in the PreHashString must match exactly the value in field 52 of the Logon message. SendingTime must be within 30 seconds of the server's current time, or the message will be rejected with `SessionRejectReason<373>=10`.
+> The SendingTime in the PreHashString must match exactly the value in field 52 of the Logon message. SendingTime must be less than 120 seconds from the server's current time. A Logon outside that window is not answered with a Reject (35=3): the server closes the connection. After logon, a message outside that window is rejected with `SessionRejectReason<373>=10` and the server then sends a Logout (35=5). The check is not applied to messages received while the server is waiting for a retransmission it requested from you.
 
 ```python Python (Ed25519) theme={null}
 from base64 import b64encode

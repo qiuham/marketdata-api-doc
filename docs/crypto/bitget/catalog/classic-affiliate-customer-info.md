@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/classic-affiliate-customer-info
 api_type: REST
-updated_at: 2026-12-07 19:05:33.117268
+updated_at: 2026-12-08 19:04:15.206723
 ---
 
 # Classic Affiliate Customer Info API

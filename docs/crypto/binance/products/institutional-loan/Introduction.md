@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/institutional-loan/Introduction
 api_type: Guide
-updated_at: 2026-12-07 18:33:22.135729
+updated_at: 2026-12-08 18:32:58.999503
 ---
 
 # Introduction

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#overview-websocket-notification
 anchor_id: overview-websocket-notification
 api_type: WebSocket
-updated_at: 2026-12-07 19:02:34.291687
+updated_at: 2026-12-08 19:00:42.179773
 ---
 
 # Notification

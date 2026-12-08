@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/crypto-loan/ltv-adjust-history
 api_type: REST
-updated_at: 2026-12-07 18:53:37.864559
+updated_at: 2026-12-08 18:52:51.364334
 ---
 
 # Get Loan LTV Adjustment History

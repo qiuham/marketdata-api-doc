@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api
 api_type: REST
-updated_at: 2026-12-07 18:51:51.885900
+updated_at: 2026-12-08 18:51:13.097556
 ---
 
 # Spot REST API

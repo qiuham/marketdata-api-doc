@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/api-reference/trade/post-multiple-orders'
-updated_at: 2026-12-07
+updated_at: 2026-12-08
 ---
 
 # 批量提交订单

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-recurring-buy-ws-recurring-buy-orders-channel
 anchor_id: order-book-trading-recurring-buy-ws-recurring-buy-orders-channel
 api_type: WebSocket
-updated_at: 2026-12-07 19:02:40.443192
+updated_at: 2026-12-08 19:00:46.490777
 ---
 
 # WS / Recurring buy orders channel

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/security-definition
 api_type: FIX
-updated_at: 2026-12-07 19:03:52.391181
+updated_at: 2026-12-08 19:02:07.369161
 ---
 
 # Security Definition(d) (Production FIX API)

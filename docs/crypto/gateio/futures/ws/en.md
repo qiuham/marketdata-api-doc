@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/futures/ws/en
 api_type: WebSocket
-updated_at: 2026-12-07 19:01:44.365362
+updated_at: 2026-12-08 19:00:06.435640
 ---
 
 # Gate Futures WebSocket v4.0.0
@@ -54,6 +54,12 @@ WARNING
 If you use old server urls(`wss://fx-ws.gateio.ws/v4/ws` or `wss://fx-ws-testnet.gateio.ws/v4/ws`), we will use BTC contract for you.
 
 ##  Changelog
+
+2026-12-04
+
+  * `rpi_taker_access` on `futures.order_place` uses the same rules for 1.0 users and 3.0 users. See RPI liquidity access (Speed Bump).
+  * JSON pushes on `futures.balances` add `contract`, the contract market for that balance change. The field is omitted when there is no contract market, or when the value is empty or `-`. PB and SBE do not include this field.
+  * TestNet SBE for `futures.orders` adds `updateId64`. This is a compatible extension, not a breaking change: a schema version 1 decoder can still decode the same order frame. Production stays on schema version 1 and does not include this field. See TestNet updateId64 for futures.orders.
 
 2026-11-26
 
@@ -981,6 +987,16 @@ Code example
     * If `sbe_schema_id` is omitted, the latest schema version is used by default
     * An invalid `sbe_schema_id` will trigger a system notification after connection and be adjusted to the latest schema version
     * An outdated `sbe_schema_id` will trigger a system notification after connection reminding you to upgrade to the latest SBE schema; the connection will still use the client-specified old schema version
+
+###  TestNet updateId64 for futures.orders
+
+TestNet `futures.orders` uses [gate_fex_ws_testnet_latest.xml ](https://github.com/gate/gatews/blob/master/sbe/schemas/testnet/gate_fex_ws_testnet_latest.xml). That schema is version 2, `semanticVersion` `1.1.0`, and appends `updateId64` at the end of the result group. This is a compatible extension, not a breaking change. A schema version 1 decoder can still decode the same order frame. Production [gate_fex_ws_latest.xml ](https://github.com/gate/gatews/blob/master/sbe/schemas/prod/gate_fex_ws_latest.xml) stays on schema version 1 and does not include this field.
+
+  * The schema id remains 1 and `templateId` remains 10. Only order frames set message header `version` to 2. Other channels stay on version 1.
+  * `updateId64` is field 31, type int64, `sinceVersion` 2, placed after `user`. It carries the full `update_id`.
+  * The original `updateId` (field 10, int8) stays. Values outside -128 to 127 are still clamped to that range.
+  * A schema version 1 decoder skips these 8 bytes on an order frame whose `version` is 2, and the following strings stay aligned.
+  * JSON and PB `update_id` are unchanged and remain the full integer.
 
 System notification for invalid sbe_schema_id
     
@@ -10310,6 +10326,8 @@ The above command returns JSON structured like this:
 
 **Notify balances update.**
 
+JSON updates may include `contract`. PB and SBE do not include this field.
+
 ###  Notify
 
   * channel
@@ -10347,6 +10365,7 @@ pv_dnw: deposit and withdraw position experience vouchers
 fee: trade fee  
 `user` | String | User id  
 `currency` | String | Transfer unit  
+`contract` | String | Contract market for this balance change. Omitted when there is no contract market, or when the value is empty or `-`. JSON only  
 
     
     
@@ -10364,7 +10383,8 @@ fee: trade fee
           "time_ms": 1547199246123,
           "type": "fee",
           "user": "211xxx",
-          "currency": "btc"
+          "currency": "btc",
+          "contract": "BTC_USDT"
         }
       ]
     }
@@ -10397,7 +10417,8 @@ On an OMS 3.0 connection with the request header `timeUnit: microsecond`, micros
           "time_us": 1547199246123000,
           "type": "fee",
           "user": "211xxx",
-          "currency": "btc"
+          "currency": "btc",
+          "contract": "BTC_USDT"
         }
       ]
     }
@@ -10431,7 +10452,8 @@ On an OMS 3.0 connection with the request header `timeUnit: microsecond`, micros
           "time_us": 1547199246123000,
           "type": "fee",
           "user": "211xxx",
-          "currency": "btc"
+          "currency": "btc",
+          "contract": "BTC_USDT"
         }
       ]
     }
@@ -14044,6 +14066,8 @@ Field | Type | Description
 ##  RPI liquidity access (Speed Bump)
 
 API users can send the JSON boolean `rpi_taker_access: true` in a supported ordinary single-order request to accept the platform wait and obtain RPI (Retail Price Improvement) taker eligibility for that order. This parameter does not create RPI maker orders.
+
+1.0 users and 3.0 users both support this field. Validation, the wait, and eligibility use the same rules.
 
 ###  Parameter
 
@@ -17748,4 +17772,4 @@ Order status notification example
     }
     
 
-Last Updated: 11/26/2026, 4:00:54 PM
+Last Updated: 12/4/2026, 6:24:45 AM

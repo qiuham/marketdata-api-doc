@@ -10,19 +10,20 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/getting_started/market_settlement'
-updated_at: 2026-12-07
+updated_at: 2026-12-08
 ---
 
 # Market Settlement
 
 > How market outcomes are determined and positions are resolved
 
-Settlement occurs when a market's outcome is determined. Positions are automatically resolved and funds transferred.
+Settlement occurs after a market's outcome is determined. Positions are automatically resolved and funds transferred. See [Market Lifecycle](https://docs.kalshi.com/getting_started/market_lifecycle.md#determination-and-settlement) for the statuses a market passes through on the way.
 
 ## How It Works
 
 * **Yes outcome**: Yes contract holders receive \$1 per contract
 * **No outcome**: No contract holders receive \$1 per contract
+* **Scalar outcome**: Yes contract holders receive the market's settlement value per contract, and No contract holders receive \$1 minus that value
 * Only net positions are settled (after netting)
 * Markets with a settlement floor can pay YES holders part of the payout before settlement. See [Settlement Bounds](https://docs.kalshi.com/getting_started/settlement_bounds.md)
 
@@ -32,7 +33,9 @@ Markets typically settle shortly after expiration, but timing can vary based on 
 
 ## Fees
 
-Settlement fees are zero for simple yes/no determinations but may apply for sub-cent scalar settlement. The actual payout (`CollateralAmountChange`) is rounded to whole cents. `CollateralAmountChange + MiscFeeAmt` equals the pre-rounding settlement value.
+Settlement fees are zero for simple yes/no determinations but may apply for scalar settlement. When a payout would leave your available balance finer than your account's balance precision, the balance is rounded down to that precision (`$0.0001` for direct members, `$0.01` for non-direct members; see [Fee Rounding](https://docs.kalshi.com/getting_started/fee_rounding.md)) and the remainder is charged as a settlement fee. When markets of an event with collateral return (a `collateral_return_type` of `MECNET` or `DIRECNET`) settle together, direct members, and non-direct members' subaccounts with netting enabled, are rounded across those markets rather than one market at a time. This is done separately for each subaccount, so each subaccount's settlement fees across those markets total less than one unit of balance precision. The fee reported for a market is never negative: either each market reports its own rounding fee, or the total is reported on one of the markets and the others report zero, in which case a single market's payout need not be a multiple of your balance precision.
+
+In every case the reported payout (`CollateralAmountChange`) is net of the reported fee (`MiscFeeAmt`), so for each market `CollateralAmountChange + MiscFeeAmt` equals that market's pre-rounding settlement value to within `$0.0001`.
 
 ## Protocol-Specific Details
 

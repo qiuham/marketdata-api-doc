@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/rebate
 api_type: Earn
-updated_at: 2026-12-07 19:00:27.323642
+updated_at: 2026-12-08 18:58:50.009633
 ---
 
 # Rebate
@@ -1996,6 +1996,175 @@ Code samples
 
 #  Schemas
 
+##  PartnerApplicationResponse
+
+Type | Constraints  
+---|---  
+allOf |   
+  
+**allOf[0]**
+
+Type | Constraints  
+---|---  
+object | required: ["code","message","data","timestamp"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+code | integer | Required |  | Error Code, 0 Indicates Success  
+message | string | Required |  | Error message description  
+data | object | Required |  | Response data  
+timestamp | integer(int64) | Required |  | Unix timestamp  
+  
+**allOf[1]**
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+data | object | Required |  |   
+  
+**allOf[1] / data**
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+id | integer | Optional |  | Application record ID  
+uid | integer | Optional |  | User ID  
+language | string | Optional |  | Language code  
+country_id | integer | Optional |  | Country ID  
+firstname | string | Optional |  | First name  
+lastname | string | Optional |  | Last name  
+email | string(email) | Optional |  | Email address  
+join_uid | integer | Optional |  | Joined user ID  
+join_country_id | integer | Optional |  | Joined country ID  
+identity_comment | string | Optional |  | Identity description  
+promotion_channels | string | Optional |  | Promotion channels, separated by |  
+contact_details | string | Optional |  | Contact details (JSON string)  
+know_details | string | Optional |  | Learn more  
+question_lang | string | Optional |  | Question language  
+create_timest | string(date-time) | Optional |  | Created time  
+update_timest | string(date-time) | Optional |  | Update time  
+apply_type | integer | Optional |  | Application type  
+audit_status | integer | Optional |  | Review status (0 - pending, 1 - approved, 2 - rejected)  
+edit_counts | integer | Optional |  | Edit count  
+proof_images | string | Optional |  | Proof image path  
+proof_videos | string | Optional |  | Proof video path  
+proof_url | string(uri) | Optional |  | Proof link  
+audit_reason | integer | Optional |  | Review reason code  
+channel_type | integer | Optional |  | Channel type  
+region | string | Optional |  | Region  
+phone | string | Optional |  | Phone number  
+telegram | string | Optional |  | Telegram account  
+other_contact | object | Optional |  | Other contact information  
+proof_images_url_list | array | Optional |  | List of proof image URLs  
+proof_videos_url_list | array | Optional |  | List of proof video URLs  
+apply_msg | string | Optional |  | Application message  
+jump_url | string | Optional |  | Redirect URL  
+  
+**allOf[1] / data / other_contact**
+
+OtherContact
+
+Other contact information
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+type | integer | Optional |  | Contact type  
+value | string | Optional |  | Contact value  
+  
+**allOf[1] / data / proof_images_url_list**
+
+List of proof image URLs
+
+Type | Constraints  
+---|---  
+array |   
+  
+**allOf[1] / data / proof_images_url_list / items**
+
+Type | Constraints  
+---|---  
+string(uri) |   
+  
+**allOf[1] / data / proof_videos_url_list**
+
+List of proof video URLs
+
+Type | Constraints  
+---|---  
+array |   
+  
+**allOf[1] / data / proof_videos_url_list / items**
+
+Type | Constraints  
+---|---  
+string(uri) |   
+      
+    
+    {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "id": 64779,
+        "uid": 19669134,
+        "language": "cn",
+        "country_id": 37,
+        "firstname": "交易员",
+        "lastname": "",
+        "email": "992937821@qq.com",
+        "join_uid": 19669134,
+        "join_country_id": 0,
+        "identity_comment": "内容创作者",
+        "promotion_channels": "19|15|1",
+        "contact_details": "{\"4\":\"992937821\",\"2\":\"13169503913\"}",
+        "know_details": "",
+        "question_lang": "cn",
+        "create_timest": "2026-03-16 02:22:28",
+        "update_timest": "2026-03-16 02:22:28",
+        "apply_type": 1,
+        "audit_status": 0,
+        "edit_counts": 1,
+        "proof_images": "rebate/gateio/referral/apply_partner/69b76933b6583",
+        "proof_videos": "",
+        "proof_url": "https://mp.weixin.qq.com/s/zotzOCVoxKeukzM7hY4VWA",
+        "audit_reason": 0,
+        "channel_type": 3,
+        "region": "cn",
+        "phone": "13169503913",
+        "telegram": "",
+        "other_contact": {
+          "type": 4,
+          "value": "992937821"
+        },
+        "proof_images_url_list": [
+          "https://gateio-service-private.gateio.services/rebate/gateio/referral/apply_partner/69b76933b6583?..."
+        ],
+        "proof_videos_url_list": [],
+        "apply_msg": "您的代理申请已成功提交，正在审核中，我们将于 1-3 个工作日内完成审核并与您取得联系",
+        "jump_url": "/referral/affiliate/program-application"
+      },
+      "timestamp": 1773637797
+    }
+    
+    
+
 ##  AgencyCommissionHistory
 
 Type | Constraints  
@@ -2106,6 +2275,198 @@ ref_uid | integer(int64) | Optional |  | Inviter user ID
     
     
 
+##  PartnerTransactionHistory
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+total | integer(int64) | Optional |  | Total  
+list | array | Optional |  | List of transaction history  
+  
+**list**
+
+List of transaction history
+
+Type | Constraints  
+---|---  
+array |   
+  
+**list / items**
+
+PartnerTransaction
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+transaction_time | integer(int64) | Optional |  | Transaction Time. (unix timestamp)  
+user_id | integer(int64) | Optional |  | User ID  
+group_name | string | Optional |  | Group name  
+fee | string | Optional |  | Fee  
+fee_asset | string | Optional |  | Fee currency  
+currency_pair | string | Optional |  | Currency pair  
+amount | string | Optional |  | Transaction amount  
+amount_asset | string | Optional |  | Transaction amount currency  
+source | string | Optional |  | Commission source: SPOT - Spot commission, FUTURES - Futures commission  
+      
+    
+    {
+      "total": 0,
+      "list": [
+        {
+          "transaction_time": 0,
+          "user_id": 0,
+          "group_name": "string",
+          "fee": "string",
+          "fee_asset": "string",
+          "currency_pair": "string",
+          "amount": "string",
+          "amount_asset": "string",
+          "source": "string"
+        }
+      ]
+    }
+    
+    
+
+##  RebateUserInfo
+
+Retrieve user rebate information
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+invite_uid | integer(int64) | Optional |  | My inviter's UID  
+      
+    
+    {
+      "invite_uid": 0
+    }
+    
+    
+
+##  PartnerSubList
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+total | integer(int64) | Optional |  | Total  
+list | array | Optional |  | Subordinate list  
+  
+**list**
+
+Subordinate list
+
+Type | Constraints  
+---|---  
+array |   
+  
+**list / items**
+
+PartnerSub
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+user_id | integer(int64) | Optional |  | User ID  
+user_join_time | integer(int64) | Optional |  | Time when user joined the system, Unix timestamp in seconds  
+type | integer(int64) | Optional |  | Type (1-Sub-agent 2-Indirect direct customer 3-Direct direct customer)  
+      
+    
+    {
+      "total": 0,
+      "list": [
+        {
+          "user_id": 0,
+          "user_join_time": 0,
+          "type": 0
+        }
+      ]
+    }
+    
+    
+
+##  PartnerCommissionHistory
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+total | integer(int64) | Optional |  | Total  
+list | array | Optional |  | List of commission history  
+  
+**list**
+
+List of commission history
+
+Type | Constraints  
+---|---  
+array |   
+  
+**list / items**
+
+PartnerCommission
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+commission_time | integer(int64) | Optional |  | Commission time (Unix timestamp in seconds)  
+user_id | integer(int64) | Optional |  | User ID  
+group_name | string | Optional |  | Group name  
+commission_amount | string | Optional |  | Commission amount  
+commission_asset | string | Optional |  | Commission Asset  
+source | string | Optional |  | Commission source: SPOT - Spot commission, FUTURES - Futures commission  
+      
+    
+    {
+      "total": 0,
+      "list": [
+        {
+          "commission_time": 0,
+          "user_id": 0,
+          "group_name": "string",
+          "commission_amount": "string",
+          "commission_asset": "string",
+          "source": "string"
+        }
+      ]
+    }
+    
+    
+
 ##  PartnerDataAggregatedResponse
 
 Type | Constraints  
@@ -2117,15 +2478,6 @@ allOf |
 Type | Constraints  
 ---|---  
 object | required: ["code","message","data","timestamp"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-code | integer | Required |  | Error Code, 0 Indicates Success  
-message | string | Required |  | Error message description  
-data | object | Required |  | Response data  
-timestamp | integer(int64) | Required |  | Unix timestamp  
   
 **allOf[1]**
 
@@ -2240,174 +2592,6 @@ source | string | Optional |  | Commission source: SPOT - Spot commission, FUTUR
           "amount": "string",
           "amount_asset": "string",
           "source": "string"
-        }
-      ]
-    }
-    
-    
-
-##  PartnerTransactionHistory
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-total | integer(int64) | Optional |  | Total  
-list | array | Optional |  | List of transaction history  
-  
-**list**
-
-List of transaction history
-
-Type | Constraints  
----|---  
-array |   
-  
-**list / items**
-
-PartnerTransaction
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-transaction_time | integer(int64) | Optional |  | Transaction Time. (unix timestamp)  
-user_id | integer(int64) | Optional |  | User ID  
-group_name | string | Optional |  | Group name  
-fee | string | Optional |  | Fee  
-fee_asset | string | Optional |  | Fee currency  
-currency_pair | string | Optional |  | Currency pair  
-amount | string | Optional |  | Transaction amount  
-amount_asset | string | Optional |  | Transaction amount currency  
-source | string | Optional |  | Commission source: SPOT - Spot commission, FUTURES - Futures commission  
-      
-    
-    {
-      "total": 0,
-      "list": [
-        {
-          "transaction_time": 0,
-          "user_id": 0,
-          "group_name": "string",
-          "fee": "string",
-          "fee_asset": "string",
-          "currency_pair": "string",
-          "amount": "string",
-          "amount_asset": "string",
-          "source": "string"
-        }
-      ]
-    }
-    
-    
-
-##  RebateUserInfo
-
-Retrieve user rebate information
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-invite_uid | integer(int64) | Optional |  | My inviter's UID  
-      
-    
-    {
-      "invite_uid": 0
-    }
-    
-    
-
-##  BrokerCommission
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-total | integer(int64) | Optional |  | Total  
-list | array | Optional |  | List of commission history  
-  
-**list**
-
-List of commission history
-
-Type | Constraints  
----|---  
-array |   
-  
-**list / items**
-
-BrokerCommissionItem
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-commission_time | integer(int64) | Optional |  | Commission time (Unix timestamp in seconds)  
-user_id | integer(int64) | Optional |  | User ID  
-group_name | string | Optional |  | Group name  
-amount | string | Optional |  | The amount of commission rebates  
-fee | string | Optional |  | Fee  
-fee_asset | string | Optional |  | Fee currency  
-rebate_fee | string | Optional |  | The income from rebates, converted to USDT  
-source | string | Optional |  | Commission transaction type: Spot, Futures, Options, Alpha、TradFi  
-currency_pair | string | Optional |  | Currency pair  
-sub_broker_info | object | Optional |  | Sub-broker information  
-alpha_contract_addr | string | Optional |  | Alpha contract address  
-  
-**list / items / sub_broker_info**
-
-Sub-broker information
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-user_id | integer(int64) | Optional |  | Sub-broker user ID  
-original_commission_rate | string | Optional |  | Sub-broker original commission rate  
-relative_commission_rate | string | Optional |  | Sub-broker relative commission rate  
-commission_rate | string | Optional |  | Sub-broker actual commission rate  
-      
-    
-    {
-      "total": 0,
-      "list": [
-        {
-          "commission_time": 0,
-          "user_id": 0,
-          "group_name": "string",
-          "amount": "string",
-          "fee": "string",
-          "fee_asset": "string",
-          "rebate_fee": "string",
-          "source": "string",
-          "currency_pair": "string",
-          "sub_broker_info": {},
-          "alpha_contract_addr": "string"
         }
       ]
     }
@@ -2619,167 +2803,7 @@ timestamp | integer(int64) | Required |  | Unix timestamp
     
     
 
-##  PartnerApplicationResponse
-
-Type | Constraints  
----|---  
-allOf |   
-  
-**allOf[0]**
-
-Type | Constraints  
----|---  
-object | required: ["code","message","data","timestamp"]  
-  
-**allOf[1]**
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-data | object | Required |  |   
-  
-**allOf[1] / data**
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-id | integer | Optional |  | Application record ID  
-uid | integer | Optional |  | User ID  
-language | string | Optional |  | Language code  
-country_id | integer | Optional |  | Country ID  
-firstname | string | Optional |  | First name  
-lastname | string | Optional |  | Last name  
-email | string(email) | Optional |  | Email address  
-join_uid | integer | Optional |  | Joined user ID  
-join_country_id | integer | Optional |  | Joined country ID  
-identity_comment | string | Optional |  | Identity description  
-promotion_channels | string | Optional |  | Promotion channels, separated by |  
-contact_details | string | Optional |  | Contact details (JSON string)  
-know_details | string | Optional |  | Learn more  
-question_lang | string | Optional |  | Question language  
-create_timest | string(date-time) | Optional |  | Created time  
-update_timest | string(date-time) | Optional |  | Update time  
-apply_type | integer | Optional |  | Application type  
-audit_status | integer | Optional |  | Review status (0 - pending, 1 - approved, 2 - rejected)  
-edit_counts | integer | Optional |  | Edit count  
-proof_images | string | Optional |  | Proof image path  
-proof_videos | string | Optional |  | Proof video path  
-proof_url | string(uri) | Optional |  | Proof link  
-audit_reason | integer | Optional |  | Review reason code  
-channel_type | integer | Optional |  | Channel type  
-region | string | Optional |  | Region  
-phone | string | Optional |  | Phone number  
-telegram | string | Optional |  | Telegram account  
-other_contact | object | Optional |  | Other contact information  
-proof_images_url_list | array | Optional |  | List of proof image URLs  
-proof_videos_url_list | array | Optional |  | List of proof video URLs  
-apply_msg | string | Optional |  | Application message  
-jump_url | string | Optional |  | Redirect URL  
-  
-**allOf[1] / data / other_contact**
-
-OtherContact
-
-Other contact information
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-type | integer | Optional |  | Contact type  
-value | string | Optional |  | Contact value  
-  
-**allOf[1] / data / proof_images_url_list**
-
-List of proof image URLs
-
-Type | Constraints  
----|---  
-array |   
-  
-**allOf[1] / data / proof_images_url_list / items**
-
-Type | Constraints  
----|---  
-string(uri) |   
-  
-**allOf[1] / data / proof_videos_url_list**
-
-List of proof video URLs
-
-Type | Constraints  
----|---  
-array |   
-  
-**allOf[1] / data / proof_videos_url_list / items**
-
-Type | Constraints  
----|---  
-string(uri) |   
-      
-    
-    {
-      "code": 0,
-      "message": "success",
-      "data": {
-        "id": 64779,
-        "uid": 19669134,
-        "language": "cn",
-        "country_id": 37,
-        "firstname": "交易员",
-        "lastname": "",
-        "email": "992937821@qq.com",
-        "join_uid": 19669134,
-        "join_country_id": 0,
-        "identity_comment": "内容创作者",
-        "promotion_channels": "19|15|1",
-        "contact_details": "{\"4\":\"992937821\",\"2\":\"13169503913\"}",
-        "know_details": "",
-        "question_lang": "cn",
-        "create_timest": "2026-03-16 02:22:28",
-        "update_timest": "2026-03-16 02:22:28",
-        "apply_type": 1,
-        "audit_status": 0,
-        "edit_counts": 1,
-        "proof_images": "rebate/gateio/referral/apply_partner/69b76933b6583",
-        "proof_videos": "",
-        "proof_url": "https://mp.weixin.qq.com/s/zotzOCVoxKeukzM7hY4VWA",
-        "audit_reason": 0,
-        "channel_type": 3,
-        "region": "cn",
-        "phone": "13169503913",
-        "telegram": "",
-        "other_contact": {
-          "type": 4,
-          "value": "992937821"
-        },
-        "proof_images_url_list": [
-          "https://gateio-service-private.gateio.services/rebate/gateio/referral/apply_partner/69b76933b6583?..."
-        ],
-        "proof_videos_url_list": [],
-        "apply_msg": "您的代理申请已成功提交，正在审核中，我们将于 1-3 个工作日内完成审核并与您取得联系",
-        "jump_url": "/referral/affiliate/program-application"
-      },
-      "timestamp": 1773637797
-    }
-    
-    
-
-##  PartnerCommissionHistory
+##  BrokerCommission
 
 Type | Constraints  
 ---|---  
@@ -2802,7 +2826,7 @@ array |
   
 **list / items**
 
-PartnerCommission
+BrokerCommissionItem
 
 Type | Constraints  
 ---|---  
@@ -2815,9 +2839,31 @@ Name | Type | Required | Constraints | Description
 commission_time | integer(int64) | Optional |  | Commission time (Unix timestamp in seconds)  
 user_id | integer(int64) | Optional |  | User ID  
 group_name | string | Optional |  | Group name  
-commission_amount | string | Optional |  | Commission amount  
-commission_asset | string | Optional |  | Commission Asset  
-source | string | Optional |  | Commission source: SPOT - Spot commission, FUTURES - Futures commission  
+amount | string | Optional |  | The amount of commission rebates  
+fee | string | Optional |  | Fee  
+fee_asset | string | Optional |  | Fee currency  
+rebate_fee | string | Optional |  | The income from rebates, converted to USDT  
+source | string | Optional |  | Commission transaction type: Spot, Futures, Options, Alpha、TradFi  
+currency_pair | string | Optional |  | Currency pair  
+sub_broker_info | object | Optional |  | Sub-broker information  
+alpha_contract_addr | string | Optional |  | Alpha contract address  
+  
+**list / items / sub_broker_info**
+
+Sub-broker information
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+user_id | integer(int64) | Optional |  | Sub-broker user ID  
+original_commission_rate | string | Optional |  | Sub-broker original commission rate  
+relative_commission_rate | string | Optional |  | Sub-broker relative commission rate  
+commission_rate | string | Optional |  | Sub-broker actual commission rate  
       
     
     {
@@ -2827,60 +2873,14 @@ source | string | Optional |  | Commission source: SPOT - Spot commission, FUTUR
           "commission_time": 0,
           "user_id": 0,
           "group_name": "string",
-          "commission_amount": "string",
-          "commission_asset": "string",
-          "source": "string"
-        }
-      ]
-    }
-    
-    
-
-##  PartnerSubList
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-total | integer(int64) | Optional |  | Total  
-list | array | Optional |  | Subordinate list  
-  
-**list**
-
-Subordinate list
-
-Type | Constraints  
----|---  
-array |   
-  
-**list / items**
-
-PartnerSub
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-user_id | integer(int64) | Optional |  | User ID  
-user_join_time | integer(int64) | Optional |  | Time when user joined the system, Unix timestamp in seconds  
-type | integer(int64) | Optional |  | Type (1-Sub-agent 2-Indirect direct customer 3-Direct direct customer)  
-      
-    
-    {
-      "total": 0,
-      "list": [
-        {
-          "user_id": 0,
-          "user_join_time": 0,
-          "type": 0
+          "amount": "string",
+          "fee": "string",
+          "fee_asset": "string",
+          "rebate_fee": "string",
+          "source": "string",
+          "currency_pair": "string",
+          "sub_broker_info": {},
+          "alpha_contract_addr": "string"
         }
       ]
     }

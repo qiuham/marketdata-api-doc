@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/portfolios
 api_type: Guide
-updated_at: 2026-12-07 18:59:22.727859
+updated_at: 2026-12-08 18:57:46.718374
 ---
 
 # Advanced Trade Portfolios

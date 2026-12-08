@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-get_tradingview_chart_data
 api_type: JSON-RPC
-updated_at: 2026-12-07 19:03:55.302933
+updated_at: 2026-12-08 19:02:21.775209
 ---
 
 # public/get_tradingview_chart_data

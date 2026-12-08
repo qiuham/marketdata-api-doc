@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#status-ws-status-channel
 anchor_id: status-ws-status-channel
 api_type: WebSocket
-updated_at: 2026-12-07 19:02:47.486915
+updated_at: 2026-12-08 19:00:51.500473
 ---
 
 # WS / Status channel

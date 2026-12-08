@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-trade-post-place-easy-convert
 anchor_id: order-book-trading-trade-post-place-easy-convert
 api_type: API
-updated_at: 2026-12-07 19:02:38.396561
+updated_at: 2026-12-08 19:00:45.056433
 ---
 
 # POST / Place easy convert

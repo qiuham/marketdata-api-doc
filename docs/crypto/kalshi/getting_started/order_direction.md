@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/getting_started/order_direction'
-updated_at: 2026-12-07
+updated_at: 2026-12-08
 ---
 
 # Order direction (outcome_side and book_side)
@@ -73,8 +73,9 @@ removal date. New integrations should read only `outcome_side` and
 
 ## Orderbook pricing convention
 
-The `orderbook_delta` and `orderbook_snapshot` WebSocket channels are an
-exception to the price-doesn't-change rule above. By default, no-side
+The `orderbook_delta` and `orderbook_snapshot` messages on the
+`orderbook_delta` WebSocket channel are an exception to the
+price-doesn't-change rule above. By default, no-side
 deltas and snapshot levels are reported in **no-leg pricing**: a no-side
 delta at `price_dollars=0.30` corresponds to a market offer of "no at
 30c", which would match against "yes at 70c". The yes-side and no-side

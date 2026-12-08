@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/CheckboxGroup
 api_type: Guide
-updated_at: 2026-12-07 18:46:17.624805
+updated_at: 2026-12-08 18:45:49.294870
 ---
 
 # CheckboxGroup

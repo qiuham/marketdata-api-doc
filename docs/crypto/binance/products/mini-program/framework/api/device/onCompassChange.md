@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/device/onCompassChange
 api_type: Guide
-updated_at: 2026-12-07 18:50:18.700252
+updated_at: 2026-12-08 18:49:38.070373
 ---
 
 # bn.onCompassChange

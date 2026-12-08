@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/error-code/websocket
 api_type: WebSocket
-updated_at: 2026-12-07 19:05:03.239571
+updated_at: 2026-12-08 19:03:45.884022
 ---
 
 # WebSocket Error Code

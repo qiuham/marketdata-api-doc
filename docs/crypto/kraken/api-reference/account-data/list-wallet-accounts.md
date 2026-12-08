@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/account-data/list-wallet-accounts'
-updated_at: 2026-12-07
+updated_at: 2026-12-08
 ---
 
 # List Wallet Accounts

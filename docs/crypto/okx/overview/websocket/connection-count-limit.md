@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#overview-websocket-connection-count-limit
 anchor_id: overview-websocket-connection-count-limit
 api_type: WebSocket
-updated_at: 2026-12-07 19:02:34.242377
+updated_at: 2026-12-08 19:00:42.147814
 ---
 
 # Connection count limit

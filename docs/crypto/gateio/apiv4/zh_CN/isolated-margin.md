@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN/isolated-margin
 api_type: REST
-updated_at: 2026-12-07 19:01:05.932589
+updated_at: 2026-12-08 18:59:28.664034
 ---
 
 # Isolated-Margin
@@ -1986,7 +1986,9 @@ WARNING
 
 #  模型
 
-##  MarginAccountBook
+##  MarginTransferable
+
+MarginTransferable
 
 类型 | 约束  
 ---|---  
@@ -1996,25 +1998,42 @@ object |
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-id | string | Optional |  | 账户变更记录 ID  
-time | string | Optional |  | 账户变更时间戳  
-time_ms | integer(int64) | Optional |  | 账户变更时间戳，毫秒单位  
-currency | string | Optional |  | 变更币种  
-currency_pair | string | Optional |  | 账户交易对  
-change | string | Optional |  | 变更金额，正数表示转入，负数表示转出  
-balance | string | Optional |  | 变更后账户余额  
-type | string | Optional |  | 账户变更类型 , 详见[资产流水类型](/docs/developers/apiv4/zh_CN/#资产流水类型)  
+currency | string | Optional |  | 币种信息  
+currency_pair | string | Optional |  | 交易对  
+amount | string | Optional |  | 最大可转出的额度  
       
     
     {
-      "id": "string",
-      "time": "string",
-      "time_ms": 0,
       "currency": "string",
       "currency_pair": "string",
-      "change": "string",
-      "balance": "string",
-      "type": "string"
+      "amount": "string"
+    }
+    
+    
+
+##  FundingAccount
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+currency | string | Optional |  | 账户货币名称  
+available | string | Optional |  | 理财账户可以用于借出的资金，与现货账户里对应币种的 `available` 保持一致  
+locked | string | Optional |  | 冻结资金数额，如正在借出的资金  
+lent | string | Optional |  | 已借出但仍未归还的资金数额  
+total_lent | string | Optional |  | 用于借出的资金总额, total_lent = lent + locked  
+      
+    
+    {
+      "currency": "string",
+      "available": "string",
+      "locked": "string",
+      "lent": "string",
+      "total_lent": "string"
     }
     
     
@@ -2079,27 +2098,25 @@ currency_pair | string | Required |  | 交易对
     
     
 
-##  MarginTransferable
+##  MarginMarketLeverage
 
-MarginTransferable
+市场杠杆设置
 
 类型 | 约束  
 ---|---  
-object |   
+object | required: ["market","leverage"]  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-currency | string | Optional |  | 币种信息  
-currency_pair | string | Optional |  | 交易对  
-amount | string | Optional |  | 最大可转出的额度  
+currency_pair | string | Optional |  | 市场  
+leverage | string | Required |  | 杠杆倍数  
       
     
     {
-      "currency": "string",
       "currency_pair": "string",
-      "amount": "string"
+      "leverage": "string"
     }
     
     
@@ -2126,25 +2143,27 @@ string |
     
     
 
-##  MarginMarketLeverage
+##  MaxUniBorrowable
 
-市场杠杆设置
+MaxUniBorrowable
 
 类型 | 约束  
 ---|---  
-object | required: ["market","leverage"]  
+object | required: ["currency","borrowable"]  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-currency_pair | string | Optional |  | 市场  
-leverage | string | Required |  | 杠杆倍数  
+currency | string | Required | readOnly: true | 币种  
+currency_pair | string | Optional | readOnly: true | 交易对  
+borrowable | string | Required | readOnly: true | 最大可借  
       
     
     {
+      "currency": "string",
       "currency_pair": "string",
-      "leverage": "string"
+      "borrowable": "string"
     }
     
     
@@ -2178,56 +2197,6 @@ create_time | integer(int64) | Optional | readOnly: true | 创建时间戳
       "status": 0,
       "type": "string",
       "create_time": 0
-    }
-    
-    
-
-##  MarginLeverageTier
-
-市场梯度信息
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-upper_limit | string | Optional |  | 最大借币限额。由用户设置的杠杆倍数决定，杠杆倍数越低，借币限额越大  
-mmr | string | Optional |  | 维持保证金率。在梯度保证金要求规则(https://www.gate.com/zh/help/trade/margin-trading/42357)下，维持保证金率为一个综合值  
-leverage | string | Optional |  | 当下可开的最大杠杆倍数。由用户当前的负债规模决定，负债规模越大，可开的最大杠杆倍数越低  
-      
-    
-    {
-      "upper_limit": "string",
-      "mmr": "string",
-      "leverage": "string"
-    }
-    
-    
-
-##  MaxUniBorrowable
-
-MaxUniBorrowable
-
-类型 | 约束  
----|---  
-object | required: ["currency","borrowable"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-currency | string | Required | readOnly: true | 币种  
-currency_pair | string | Optional | readOnly: true | 交易对  
-borrowable | string | Required | readOnly: true | 最大可借  
-      
-    
-    {
-      "currency": "string",
-      "currency_pair": "string",
-      "borrowable": "string"
     }
     
     
@@ -2295,33 +2264,6 @@ create_time | integer(int64) | Optional | readOnly: true | 创建时间戳
     
     
 
-##  FundingAccount
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-currency | string | Optional |  | 账户货币名称  
-available | string | Optional |  | 理财账户可以用于借出的资金，与现货账户里对应币种的 `available` 保持一致  
-locked | string | Optional |  | 冻结资金数额，如正在借出的资金  
-lent | string | Optional |  | 已借出但仍未归还的资金数额  
-total_lent | string | Optional |  | 用于借出的资金总额, total_lent = lent + locked  
-      
-    
-    {
-      "currency": "string",
-      "available": "string",
-      "locked": "string",
-      "lent": "string",
-      "total_lent": "string"
-    }
-    
-    
-
 ##  MarginAccount
 
 某交易对的杠杆账户信息，`base` 对应交易货币的账户信息，`quote` 对应计价货币的账户信息
@@ -2383,4 +2325,62 @@ interest | string | Optional |  | 未还利息
         "borrowed": "string",
         "interest": "string"
       }
+    }
+    
+    
+
+##  MarginLeverageTier
+
+市场梯度信息
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+upper_limit | string | Optional |  | 最大借币限额。由用户设置的杠杆倍数决定，杠杆倍数越低，借币限额越大  
+mmr | string | Optional |  | 维持保证金率。在梯度保证金要求规则(https://www.gate.com/zh/help/trade/margin-trading/42357)下，维持保证金率为一个综合值  
+leverage | string | Optional |  | 当下可开的最大杠杆倍数。由用户当前的负债规模决定，负债规模越大，可开的最大杠杆倍数越低  
+      
+    
+    {
+      "upper_limit": "string",
+      "mmr": "string",
+      "leverage": "string"
+    }
+    
+    
+
+##  MarginAccountBook
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+id | string | Optional |  | 账户变更记录 ID  
+time | string | Optional |  | 账户变更时间戳  
+time_ms | integer(int64) | Optional |  | 账户变更时间戳，毫秒单位  
+currency | string | Optional |  | 变更币种  
+currency_pair | string | Optional |  | 账户交易对  
+change | string | Optional |  | 变更金额，正数表示转入，负数表示转出  
+balance | string | Optional |  | 变更后账户余额  
+type | string | Optional |  | 账户变更类型 , 详见[资产流水类型](/docs/developers/apiv4/zh_CN/#资产流水类型)  
+      
+    
+    {
+      "id": "string",
+      "time": "string",
+      "time_ms": 0,
+      "currency": "string",
+      "currency_pair": "string",
+      "change": "string",
+      "balance": "string",
+      "type": "string"
     }

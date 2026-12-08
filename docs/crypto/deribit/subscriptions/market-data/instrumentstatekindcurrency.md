@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/market-data/instrumentstatekindcurrency
 api_type: WebSocket
-updated_at: 2026-12-07 19:03:51.121089
+updated_at: 2026-12-08 19:01:56.205854
 ---
 
 # instrument.state.(kind).(currency)

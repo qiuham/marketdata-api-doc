@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/isolated-margin
 api_type: REST
-updated_at: 2026-12-07 19:00:17.341640
+updated_at: 2026-12-08 18:58:40.473822
 ---
 
 # Isolated-Margin
@@ -1982,96 +1982,49 @@ Code samples
 
 #  Schemas
 
-##  UniLoan
+##  EstimateRate
 
-Borrowing
+Estimate current hourly lending rates, returned by currency
 
 Type | Constraints  
 ---|---  
 object |   
   
+**additionalProperties**
+
+Type | Constraints  
+---|---  
+string |   
+      
+    
+    {
+      "property1": "string",
+      "property2": "string"
+    }
+    
+    
+
+##  MaxUniBorrowable
+
+MaxUniBorrowable
+
+Type | Constraints  
+---|---  
+object | required: ["currency","borrowable"]  
+  
 **Properties**
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-currency | string | Optional | readOnly: true | Currency  
+currency | string | Required | readOnly: true | Currency  
 currency_pair | string | Optional | readOnly: true | Currency pair  
-amount | string | Optional | readOnly: true | Amount to Repay  
-type | string | Optional | readOnly: true | Loan type: platform borrowing - platform, margin borrowing - margin  
-create_time | integer(int64) | Optional | readOnly: true | Created time  
-update_time | integer(int64) | Optional | readOnly: true | Last Update Time  
+borrowable | string | Required | readOnly: true | Maximum borrowable  
       
     
     {
       "currency": "string",
       "currency_pair": "string",
-      "amount": "string",
-      "type": "string",
-      "create_time": 0,
-      "update_time": 0
-    }
-    
-    
-
-##  UniLoanRecord
-
-Borrowing Records
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-type | string | Optional | readOnly: true | Type: `borrow` \- borrow, `repay` \- repay  
-currency_pair | string | Optional | readOnly: true | Currency pair  
-currency | string | Optional | readOnly: true | Currency  
-amount | string | Optional | readOnly: true | Borrow or repayment amount  
-create_time | integer(int64) | Optional | readOnly: true | Created time  
-      
-    
-    {
-      "type": "string",
-      "currency_pair": "string",
-      "currency": "string",
-      "amount": "string",
-      "create_time": 0
-    }
-    
-    
-
-##  UniCurrencyPair
-
-Currency pair of the loan
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-currency_pair | string | Optional | readOnly: true | Currency pair  
-base_min_borrow_amount | string | Optional | readOnly: true | Minimum borrow amount of base currency  
-quote_min_borrow_amount | string | Optional | readOnly: true | Minimum borrow amount of quote currency  
-leverage | string | Optional | readOnly: true | Leverage multiplier  
-status | string | Optional |  | Status  
-  
-\- enabled: Enabled  
-\- disabled: Disabled  
-delisted_time | number(int64) | Optional |  | Delisting Time  
-      
-    
-    {
-      "currency_pair": "string",
-      "base_min_borrow_amount": "string",
-      "quote_min_borrow_amount": "string",
-      "leverage": "string",
-      "status": "string",
-      "delisted_time": 0
+      "borrowable": "string"
     }
     
     
@@ -2105,6 +2058,143 @@ create_time | integer(int64) | Optional | readOnly: true | Created time
       "status": 0,
       "type": "string",
       "create_time": 0
+    }
+    
+    
+
+##  UniLoan
+
+Borrowing
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+currency | string | Optional | readOnly: true | Currency  
+currency_pair | string | Optional | readOnly: true | Currency pair  
+amount | string | Optional | readOnly: true | Amount to Repay  
+type | string | Optional | readOnly: true | Loan type: platform borrowing - platform, margin borrowing - margin  
+create_time | integer(int64) | Optional | readOnly: true | Created time  
+update_time | integer(int64) | Optional | readOnly: true | Last Update Time  
+      
+    
+    {
+      "currency": "string",
+      "currency_pair": "string",
+      "amount": "string",
+      "type": "string",
+      "create_time": 0,
+      "update_time": 0
+    }
+    
+    
+
+##  CreateUniLoan
+
+Borrow or repay
+
+Type | Constraints  
+---|---  
+object | required: ["currency_pair","currency","amount","type"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+currency | string | Required |  | Currency  
+type | string | Required | enum: ["borrow","repay"] | Loan Type margin: margin borrowing  
+amount | string | Required |  | Borrow or repayment amount  
+repaid_all | boolean | Optional |  | Full repayment. For repayment operations only. When `true`, overrides `amount` and repays the full amount  
+currency_pair | string | Required |  | Currency pair  
+      
+    
+    {
+      "currency": "string",
+      "type": "borrow",
+      "amount": "string",
+      "repaid_all": true,
+      "currency_pair": "string"
+    }
+    
+    
+
+##  FundingAccount
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+currency | string | Optional |  | Currency name  
+available | string | Optional |  | Available assets to lend, which is identical to spot account `available`  
+locked | string | Optional |  | Locked amount. i.e. amount in `open` loans  
+lent | string | Optional |  | Outstanding loan amount yet to be repaid  
+total_lent | string | Optional |  | Amount used for lending. total_lent = lent + locked  
+      
+    
+    {
+      "currency": "string",
+      "available": "string",
+      "locked": "string",
+      "lent": "string",
+      "total_lent": "string"
+    }
+    
+    
+
+##  MarginTransferable
+
+MarginTransferable
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+currency | string | Optional |  | Currency detail  
+currency_pair | string | Optional |  | Currency pair  
+amount | string | Optional |  | Max transferable amount  
+      
+    
+    {
+      "currency": "string",
+      "currency_pair": "string",
+      "amount": "string"
+    }
+    
+    
+
+##  MarginLeverageTier
+
+Market gradient information
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+upper_limit | string | Optional |  | Maximum borrowing limit. Determined by the leverage you set; the lower the leverage, the larger the borrowing limit.  
+mmr | string | Optional |  | Maintenance margin rate.Under tiered margin requirements(https://www.gate.com/en/help/trade/margin-trading/42357), the maintenance margin rate is a composite value.  
+leverage | string | Optional |  | the maximum permissible leverage given to the current debt level; the higher the debt level, the lower the maximum leverage.  
+      
+    
+    {
+      "upper_limit": "string",
+      "mmr": "string",
+      "leverage": "string"
     }
     
     
@@ -2174,31 +2264,54 @@ interest | string | Optional |  | Unpaid interest
     
     
 
-##  CreateUniLoan
+##  UniLoanRecord
 
-Borrow or repay
+Borrowing Records
 
 Type | Constraints  
 ---|---  
-object | required: ["currency_pair","currency","amount","type"]  
+object |   
   
 **Properties**
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-currency | string | Required |  | Currency  
-type | string | Required | enum: ["borrow","repay"] | Loan Type margin: margin borrowing  
-amount | string | Required |  | Borrow or repayment amount  
-repaid_all | boolean | Optional |  | Full repayment. For repayment operations only. When `true`, overrides `amount` and repays the full amount  
-currency_pair | string | Required |  | Currency pair  
+type | string | Optional | readOnly: true | Type: `borrow` \- borrow, `repay` \- repay  
+currency_pair | string | Optional | readOnly: true | Currency pair  
+currency | string | Optional | readOnly: true | Currency  
+amount | string | Optional | readOnly: true | Borrow or repayment amount  
+create_time | integer(int64) | Optional | readOnly: true | Created time  
       
     
     {
+      "type": "string",
+      "currency_pair": "string",
       "currency": "string",
-      "type": "borrow",
       "amount": "string",
-      "repaid_all": true,
-      "currency_pair": "string"
+      "create_time": 0
+    }
+    
+    
+
+##  MarginMarketLeverage
+
+Market leverage settings
+
+Type | Constraints  
+---|---  
+object | required: ["market","leverage"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+currency_pair | string | Optional |  | Market  
+leverage | string | Required |  | Leverage multiplier  
+      
+    
+    {
+      "currency_pair": "string",
+      "leverage": "string"
     }
     
     
@@ -2236,147 +2349,34 @@ type | string | Optional |  | Account book type. Please refer to [account book t
     
     
 
-##  EstimateRate
+##  UniCurrencyPair
 
-Estimate current hourly lending rates, returned by currency
+Currency pair of the loan
 
 Type | Constraints  
 ---|---  
 object |   
   
-**additionalProperties**
-
-Type | Constraints  
----|---  
-string |   
-      
-    
-    {
-      "property1": "string",
-      "property2": "string"
-    }
-    
-    
-
-##  MaxUniBorrowable
-
-MaxUniBorrowable
-
-Type | Constraints  
----|---  
-object | required: ["currency","borrowable"]  
-  
 **Properties**
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-currency | string | Required | readOnly: true | Currency  
 currency_pair | string | Optional | readOnly: true | Currency pair  
-borrowable | string | Required | readOnly: true | Maximum borrowable  
-      
-    
-    {
-      "currency": "string",
-      "currency_pair": "string",
-      "borrowable": "string"
-    }
-    
-    
-
-##  MarginTransferable
-
-MarginTransferable
-
-Type | Constraints  
----|---  
-object |   
+base_min_borrow_amount | string | Optional | readOnly: true | Minimum borrow amount of base currency  
+quote_min_borrow_amount | string | Optional | readOnly: true | Minimum borrow amount of quote currency  
+leverage | string | Optional | readOnly: true | Leverage multiplier  
+status | string | Optional |  | Status  
   
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-currency | string | Optional |  | Currency detail  
-currency_pair | string | Optional |  | Currency pair  
-amount | string | Optional |  | Max transferable amount  
-      
-    
-    {
-      "currency": "string",
-      "currency_pair": "string",
-      "amount": "string"
-    }
-    
-    
-
-##  FundingAccount
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-currency | string | Optional |  | Currency name  
-available | string | Optional |  | Available assets to lend, which is identical to spot account `available`  
-locked | string | Optional |  | Locked amount. i.e. amount in `open` loans  
-lent | string | Optional |  | Outstanding loan amount yet to be repaid  
-total_lent | string | Optional |  | Amount used for lending. total_lent = lent + locked  
-      
-    
-    {
-      "currency": "string",
-      "available": "string",
-      "locked": "string",
-      "lent": "string",
-      "total_lent": "string"
-    }
-    
-    
-
-##  MarginLeverageTier
-
-Market gradient information
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-upper_limit | string | Optional |  | Maximum borrowing limit. Determined by the leverage you set; the lower the leverage, the larger the borrowing limit.  
-mmr | string | Optional |  | Maintenance margin rate.Under tiered margin requirements(https://www.gate.com/en/help/trade/margin-trading/42357), the maintenance margin rate is a composite value.  
-leverage | string | Optional |  | the maximum permissible leverage given to the current debt level; the higher the debt level, the lower the maximum leverage.  
-      
-    
-    {
-      "upper_limit": "string",
-      "mmr": "string",
-      "leverage": "string"
-    }
-    
-    
-
-##  MarginMarketLeverage
-
-Market leverage settings
-
-Type | Constraints  
----|---  
-object | required: ["market","leverage"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-currency_pair | string | Optional |  | Market  
-leverage | string | Required |  | Leverage multiplier  
+\- enabled: Enabled  
+\- disabled: Disabled  
+delisted_time | number(int64) | Optional |  | Delisting Time  
       
     
     {
       "currency_pair": "string",
-      "leverage": "string"
+      "base_min_borrow_amount": "string",
+      "quote_min_borrow_amount": "string",
+      "leverage": "string",
+      "status": "string",
+      "delisted_time": 0
     }

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/FlutterText
 api_type: Guide
-updated_at: 2026-12-07 18:45:48.713233
+updated_at: 2026-12-08 18:45:22.253218
 ---
 
 # Text

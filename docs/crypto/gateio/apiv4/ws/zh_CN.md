@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/ws/zh_CN
 api_type: WebSocket
-updated_at: 2026-12-07 19:00:45.620394
+updated_at: 2026-12-08 18:59:07.813167
 ---
 
 # Spot WebSocket v4.0.0
@@ -39,6 +39,10 @@ TIP
 SDK 的源代码 在 [gatews ](https://github.com/gate/gatews) GitHub 仓库。
 
 ##  变更历史
+
+2026-12-04
+
+  * `spot.order_place` 的 `rpi_taker_access` 对 1.0 用户与 3.0 用户使用同一套规则。详见 RPI 流动性接入（Speed Bump）。
 
 2026-11-26
 
@@ -9276,6 +9280,8 @@ OMS 3.0 用户可以在部分交易请求里声明客户端发送时间和允许
 
 API 用户可在支持的普通单笔请求中传入 JSON 布尔值 `rpi_taker_access: true`，接受平台等待后获取本笔订单的 RPI（Retail Price Improvement）吃单资格。该参数不用于创建 RPI 挂单。
 
+1.0 用户与 3.0 用户都支持该字段，校验、等待和资格下发使用同一套规则。
+
 ###  参数
 
 写在 `spot.order_place` 单笔请求的 `payload.req_param` 里。`req_param` 为数组时是批量下单，不处理该字段。
@@ -13517,4 +13523,4 @@ OMS 3.0 连接在请求 Header `timeUnit: microsecond` 开启后，在原有字�
     }
     
 
-Last Updated: 11/26/2026, 4:00:54 PM
+Last Updated: 12/4/2026, 6:24:45 AM

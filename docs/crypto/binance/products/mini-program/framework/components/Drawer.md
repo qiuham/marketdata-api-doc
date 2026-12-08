@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/Drawer
 api_type: Guide
-updated_at: 2026-12-07 18:46:11.558675
+updated_at: 2026-12-08 18:45:43.778244
 ---
 
 # Drawer

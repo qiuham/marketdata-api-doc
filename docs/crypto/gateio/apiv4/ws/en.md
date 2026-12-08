@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/ws/en
 api_type: WebSocket
-updated_at: 2026-12-07 19:00:43.021171
+updated_at: 2026-12-08 18:59:05.926914
 ---
 
 # Spot WebSocket v4.0.0
@@ -37,6 +37,10 @@ We provide WebSocket SDK to help developers with service integration.
 The SDK's source code are available in [gatews ](https://github.com/gate/gatews) GitHub repository.
 
 ##  Changelog
+
+2026-12-04
+
+  * `rpi_taker_access` on `spot.order_place` uses the same rules for 1.0 users and 3.0 users. See RPI liquidity access (Speed Bump).
 
 2026-11-26
 
@@ -9232,6 +9236,8 @@ Send the timeout fields with an order. Cancel, amend, and cancel-by-pair use the
 
 API users can send the JSON boolean `rpi_taker_access: true` in a supported ordinary single-order request to accept the platform wait and obtain RPI (Retail Price Improvement) taker eligibility for that order. This parameter does not create RPI maker orders.
 
+1.0 users and 3.0 users both support this field. Validation, the wait, and eligibility use the same rules.
+
 ###  Parameter
 
 Set it in `payload.req_param` of a single `spot.order_place` request. When `req_param` is an array, the request is a batch and the field is ignored.
@@ -13476,4 +13482,4 @@ Responses example
     }
     
 
-Last Updated: 11/26/2026, 4:00:54 PM
+Last Updated: 12/4/2026, 6:24:45 AM

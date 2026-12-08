@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/abandon/asset-info
 api_type: REST
-updated_at: 2026-12-07 18:52:30.395164
+updated_at: 2026-12-08 18:51:56.138682
 ---
 
 # Get Asset Info

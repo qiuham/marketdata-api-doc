@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/json-rpc-overview
 api_type: Guide
-updated_at: 2026-12-07 19:03:53.123008
+updated_at: 2026-12-08 19:02:11.000112
 ---
 
 # JSON-RPC 2.0 Protocol

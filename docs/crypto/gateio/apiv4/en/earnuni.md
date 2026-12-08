@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/earnuni
 api_type: Earn
-updated_at: 2026-12-07 19:00:12.727534
+updated_at: 2026-12-08 18:58:36.110698
 ---
 
 # EarnUni
@@ -1235,28 +1235,24 @@ update_time | integer(int64) | Optional | readOnly: true | Lending Order Last Up
     
     
 
-##  CreateUniLend
+##  PatchUniLend
 
-Create lending or redemption
+PatchUniLend
 
 Type | Constraints  
 ---|---  
-object | required: ["currency","amount","type"]  
+object |   
   
 **Properties**
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-currency | string | Required |  | Currency name  
-amount | string | Required |  | Amount to deposit into lending pool  
-type | string | Required | enum: ["lend","redeem"] | Operation type: lend - Lend, redeem - Redeem  
-min_rate | string | Optional |  | Minimum interest rate. If set too high, lending may fail and no interest will be earned. Required for lending operations.  
+currency | string | Optional |  | Currency name  
+min_rate | string | Optional |  | Minimum hourly interest rate.  
       
     
     {
       "currency": "string",
-      "amount": "string",
-      "type": "lend",
       "min_rate": "string"
     }
     
@@ -1287,52 +1283,6 @@ min_rate | string | Optional | readOnly: true | Minimum rate (Hourly)
       "max_lend_amount": "string",
       "max_rate": "string",
       "min_rate": "string"
-    }
-    
-    
-
-##  UniCurrencyInterest
-
-UniCurrencyInterest
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-currency | string | Optional | readOnly: true | Currency  
-interest_status | string | Optional | readOnly: true | Interest status: interest_dividend - Normal dividend, interest_reinvest - Interest reinvestment  
-      
-    
-    {
-      "currency": "string",
-      "interest_status": "string"
-    }
-    
-    
-
-##  UniLendInterest
-
-UniLendInterest
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-currency | string | Optional | readOnly: true | Currency  
-interest | string | Optional | readOnly: true | Interest income  
-      
-    
-    {
-      "currency": "string",
-      "interest": "string"
     }
     
     
@@ -1401,9 +1351,36 @@ create_time | integer(int64) | Optional | readOnly: true | Created time
     
     
 
-##  PatchUniLend
+##  CreateUniLend
 
-PatchUniLend
+Create lending or redemption
+
+Type | Constraints  
+---|---  
+object | required: ["currency","amount","type"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+currency | string | Required |  | Currency name  
+amount | string | Required |  | Amount to deposit into lending pool  
+type | string | Required | enum: ["lend","redeem"] | Operation type: lend - Lend, redeem - Redeem  
+min_rate | string | Optional |  | Minimum interest rate. If set too high, lending may fail and no interest will be earned. Required for lending operations.  
+      
+    
+    {
+      "currency": "string",
+      "amount": "string",
+      "type": "lend",
+      "min_rate": "string"
+    }
+    
+    
+
+##  UniLendInterest
+
+UniLendInterest
 
 Type | Constraints  
 ---|---  
@@ -1413,11 +1390,34 @@ object |
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-currency | string | Optional |  | Currency name  
-min_rate | string | Optional |  | Minimum hourly interest rate.  
+currency | string | Optional | readOnly: true | Currency  
+interest | string | Optional | readOnly: true | Interest income  
       
     
     {
       "currency": "string",
-      "min_rate": "string"
+      "interest": "string"
+    }
+    
+    
+
+##  UniCurrencyInterest
+
+UniCurrencyInterest
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+currency | string | Optional | readOnly: true | Currency  
+interest_status | string | Optional | readOnly: true | Interest status: interest_dividend - Normal dividend, interest_reinvest - Interest reinvestment  
+      
+    
+    {
+      "currency": "string",
+      "interest_status": "string"
     }

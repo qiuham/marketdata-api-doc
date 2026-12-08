@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/perps_asyncapi.yaml'
-updated_at: 2026-12-07
+updated_at: 2026-12-08
 ---
 
 # perps_asyncapi.yaml
@@ -39,6 +39,49 @@ info:
     - `corporate_actions`
     - `market_lifecycle_v2`
     - `exchange_status`
+
+    ## Error Codes Reference
+
+    When a command fails, the server responds with an error message containing a numeric code.
+    Numbering is shared with the Predictions WebSocket API, so the list is not contiguous.
+
+    | Code | Error | Description |
+    |------|-------|-------------|
+    | 1 | Unable to process message | The message could not be decoded or processed, including a binary frame sent on a binary-data connection |
+    | 2 | Params required | Missing params object in command, or a first `orderbook_delta` subscribe that names no market |
+    | 3 | Channels required | Missing channels array in subscribe |
+    | 4 | Subscription IDs required | Missing sids in unsubscribe |
+    | 5 | Unknown command | Invalid command name |
+    | 7 | Unknown subscription ID | Subscription ID not found. An `unsubscribe` listing several `sids` still unsubscribes the ones that exist, then returns this error for the rest |
+    | 8 | Unknown channel name | Invalid channel in subscribe, or a channel that has no binary encoding requested on a binary-data connection |
+    | 9 | Authentication required | Your API key is not entitled to this channel: a key limited to market data on `fill`, `user_orders` or `order_group_updates` |
+    | 10 | Channel error | Channel-specific error |
+    | 11 | Invalid parameter | Malformed parameter value, a market ticker that does not exist (returned in `market_ticker`), or update_interval_ms differs from the existing orderbook subscription (the message is then `update_interval_ms cannot change on an existing subscription`) |
+    | 12 | Exactly one subscription ID is required | For update_subscription |
+    | 13 | Unsupported action | Invalid action for update_subscription on that channel |
+    | 14 | Market Ticker required | Missing market specification, including a repeated `orderbook_delta` subscribe that names no market |
+    | 15 | Action required | Missing action in update_subscription |
+    | 18 | Command timeout | Server timed out while processing command |
+    | 25 | Subscription buffer overflow | The subscription fell too far behind and was ended |
+    | 26 | Subscription market limit exceeded | The command would take an `orderbook_delta` subscription over 500,000 markets. No markets from the command are added |
+    | 27 | Too many requests | `subscribe` / `add_markets` commands for an `orderbook_delta` subscription were sent too fast. The command is not applied; wait briefly and send it again |
+    | 29 | update_interval_ms must be 0, 100 or 1000 | Invalid update_interval_ms on orderbook_delta |
+
+    ## Terminal Errors
+
+    Codes 10 and 25 on a running subscription are terminal. They end that subscription, not the connection.
+    The server sends the `error` with that subscription's `sid` and no `id`, then an `unsubscribed` message for the same `sid`.
+    Your other subscriptions keep running. Subscribe to the channel again to get a new `sid`.
+
+    Code 10 can also answer a `subscribe` that could not be opened. That `error` carries the command's `id`
+    and no `sid`, no subscription was created, and no `unsubscribed` follows.
+
+    ## Disconnects
+
+    Subscriptions and `sid` values do not carry over to a new connection; subscribe again after reconnecting.
+    If a message is still waiting to be written to your socket 15 seconds after the server received it, the server
+    closes the connection with close code `1008` and reason `WebSocket server delivery exceeded 15 seconds`.
+    Read from the socket continuously and move slow work off the reading path.
   contact:
     name: Kalshi Support
     url: https://kalshi.com
@@ -82,8 +125,15 @@ channels:
     title: WebSocket Connection
     description: |
       Main WebSocket connection endpoint.
-      Authentication is required during the WebSocket handshake. Clients requesting binary data
+      Authentication is required during the WebSocket handshake: send the `KALSHI-ACCESS-KEY`,
+      `KALSHI-ACCESS-SIGNATURE` and `KALSHI-ACCESS-TIMESTAMP` headers, signing the timestamp followed by
+      `GET` and the path `/trade-api/ws/v2/margin`. Clients requesting binary data
       should verify the HTTP 101 response echoes `Sec-WebSocket-Protocol: kalshi.margin.sbe.v1`.
+
+      **One subscription per channel:** a connection holds at most one subscription to each channel. A `subscribe` naming a channel
+      you are already subscribed to does not create a second subscription or return `subscribed`. It is applied to the existing `sid`:
+      on channels with a market filter it adds the listed markets and returns `ok`, or returns an `error`. To change other parameters,
+      `unsubscribe`, wait for `unsubscribed`, then `subscribe` again.
     bindings:
       ws:
         method: GET
@@ -136,8 +186,10 @@ channels:
 
       Requirements:
       - authenticated connection
-      - market specification required via `market_ticker` or `market_tickers`
-      - sends `orderbook_snapshot` first, then incremental `orderbook_delta` updates
+      - market specification required via `market_ticker` or `market_tickers`; a first `subscribe` that names no market returns error code 2. On an existing subscription, a repeated `subscribe` with the existing `update_interval_ms`, or an `update_subscription`, that names no market returns error code 14
+      - sends `orderbook_snapshot` first, then incremental `orderbook_delta` updates. A snapshot omits `bid` or `ask` when that side of the book is empty
+      - `delta` is the signed change in resting contracts at `price` on `side`. `client_order_id`, `subaccount`, `subaccount_type` and `last_update_reason` are present only on deltas caused by your own orders
+      - supports `update_subscription` with `add_markets` and `delete_markets`
       - supports `get_snapshot` on `update_subscription` to request a fresh snapshot without changing the subscribed markets. Apply every returned snapshot as a replacement for that market's local book
       - each connection has one `orderbook_delta` subscription. A repeated `subscribe` adds new markets to its existing `sid` and sends no snapshot for markets already subscribed
       - a repeated `subscribe` must use the existing `update_interval_ms` (omitting it means `0`); a different valid interval returns error code 11 without adding markets. Use `update_subscription` with `add_markets` to add markets without respecifying the interval. To change it, `unsubscribe`, wait for `unsubscribed`, then `subscribe` again
@@ -189,6 +241,7 @@ channels:
       Requirements:
       - no additional channel-level auth beyond the authenticated WebSocket connection
       - receives every margin market; `market_ticker` filters are not supported
+      - no snapshot on subscribe; a market's state is sent only when it next changes
     messages:
       marketLifecycleV2:
         $ref: '#/components/messages/marketLifecycleV2'
@@ -214,6 +267,8 @@ channels:
       - no additional channel-level auth beyond the authenticated WebSocket connection
       - market specification optional
       - supports `market_ticker`/`market_tickers`
+      - supports `update_subscription` with `add_markets` and `delete_markets` on a subscription that names markets. A subscription that names no markets cannot be updated; `update_subscription` and a repeated `subscribe` return error code 13
+      - messages carry no `seq`
     messages:
       ticker:
         $ref: '#/components/messages/ticker'
@@ -222,11 +277,12 @@ channels:
     address: trade
     title: Public Trades
     description: |
-      Public notifications for executed margin trades.
+      Public notifications for executed margin trades. `taker_side` is `bid` when the taker bought and `ask` when the taker sold.
 
       Requirements:
       - no additional channel-level auth beyond the authenticated WebSocket connection
       - market specification optional via `market_ticker` or `market_tickers`
+      - supports `update_subscription` with `add_markets` and `delete_markets`
     messages:
       trade:
         $ref: '#/components/messages/trade'
@@ -235,12 +291,13 @@ channels:
     address: fill
     title: User Fills
     description: |
-      Private fill notifications for the authenticated user on the margin exchange.
+      Private fill notifications for the authenticated user on the margin exchange. `side` is `bid` when you bought and `ask` when you sold.
 
       Requirements:
       - authenticated connection
       - market specification optional via `market_ticker` or `market_tickers`
       - supports `update_subscription` with `add_markets` and `delete_markets`
+      - messages carry no `seq`
     messages:
       fill:
         $ref: '#/components/messages/fill'
@@ -253,8 +310,9 @@ channels:
 
       Requirements:
       - authenticated connection
-      - market specification optional via `market_tickers`
-      - supports `update_subscription` with `add_markets` and `delete_markets`
+      - market specification optional via `market_ticker` or `market_tickers` on the initial `subscribe`
+      - supports `update_subscription` with `add_markets` and `delete_markets`; these, and a repeated `subscribe`, read only `market_tickers`
+      - messages carry no `seq`
     messages:
       userOrder:
         $ref: '#/components/messages/userOrder'
@@ -814,7 +872,11 @@ components:
 
     sequenceNumber:
       type: integer
-      description: Sequential number that should be checked if you want to guarantee you received all the messages. Used for snapshot/delta consistency
+      description: |
+        Sequential number that should be checked if you want to guarantee you received all the messages. Used for snapshot/delta consistency.
+        Each subscription (`sid`) has its own sequence, starting at 1 and increasing by 1 with every message that carries `seq`.
+        On channels whose data messages carry `seq`, `ok` and `error` responses sent on that `sid` also take a sequence number.
+        `ticker`, `fill` and `user_orders` data messages carry no `seq`; on every channel the final `unsubscribed` does.
       minimum: 1
 
     marketTicker:
@@ -917,6 +979,7 @@ components:
               default: false
             skip_ticker_ack:
               type: boolean
+              description: If true, `ok` responses on `orderbook_delta`, `ticker`, `trade`, `fill` and `user_orders` subscriptions omit the `market_tickers` list.
               default: false
             update_interval_ms:
               type: integer
@@ -1669,5 +1732,7 @@ components:
     apiKey:
       type: apiKey
       in: user
-      description: API key authentication required for margin WebSocket connections.
+      description: |
+        API key authentication required for margin WebSocket connections.
+        The API key headers are provided during the WebSocket handshake.
 ```

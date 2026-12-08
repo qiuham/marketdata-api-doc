@@ -2,12 +2,67 @@
 exchange: deribit
 source_url: https://docs.deribit.com/changelogs/starbase
 api_type: Changelog
-updated_at: 2026-12-07 19:03:50.739625
+updated_at: 2026-12-08 19:01:51.470910
 ---
 
 # Starbase API Changelog
 
 > Release notes for the Deribit Starbase binary and REST APIs covering new messages, protocol changes, performance updates, and compatibility notes.
+
+**Starbase Update 10.12.2026**
+
+> [!NOTE]
+>
+> Production release on Thursday 10 December 2026. Schema version `24` has been available on testnet since 24 November 2026 and schema version `25` since 4 December 2026.
+
+## API Changes
+
+This release brings order entry schema versions `24` (multi-part fill messages) and `25` (cancel source on `OrdersCanceled`) to production. Both are additive.
+
+### Order Entry
+
+**Multi-part fill messages.** Order entry messages that carry fills are now kept under a maximum message size of 60,000 bytes. When the fills of an aggressing order, amend, mass quote or speed-bump release do not fit in one message, the first message carries the final order or quote state and as many fills as fit. The remaining fills follow immediately in new continuation messages. This works like the existing `isLastMessage` flag on `OrdersCanceled` for mass cancels.
+
+This is a preventative change: no order on production has exceeded the message size limit so far.
+
+* `NewOrderResponse` (200), `AmendOrderResponse` (210) and `OrderPlaced` (312) continue in the new `OrderFillsContinued` (316), matched by `orderId`
+* `MassQuoteResponse` (230) and `MassQuoteOrdersPlaced` (314) continue in the new `MassQuoteFillsContinued` (318), matched by `mmpGroupId` (and `correlationId` after a `MassQuoteResponse`)
+* `messageFlags.isLastMessage` is set on the last message of the response. A response that fits in one message has it set on that message
+* A fill and its legs are always in the same message
+* Resting-order fills in `OrderFilled` (300) are unchanged: a large maker fill event is sent as several self-contained `OrderFilled` messages, without a flag
+
+> [!WARNING]
+>
+> **Move to schema version `24`.** Sessions below version `24` do not receive the continuation messages. If a response overflows, they receive only the first message: its order state (`totalFilled`, `status`) covers every fill, but its fills groups hold only the fills that fit. Trading is not affected otherwise. Deribit recommends that all clients move to version `24` as soon as possible.
+
+**Cancel source on `OrdersCanceled`.** `OrdersCanceled` (310) now identifies the cancel request that caused a cancel. When one session cancels an order that another session submitted, the submitting session's `OrdersCanceled` carries the `correlationId` of that cancel request and the API key of the session that sent it. A client with several sessions can match it to the `CancelOrderResponse` on the cancelling session, and tell its own cancel apart from a cancel made elsewhere, for example in the web interface.
+
+* `cancelCorrelationId`: `correlationId` of the cancel request. For a cancel sent from another SBE session, it is the `correlationId` of that session's `CancelOrderRequest` or `CancelOrderByIdRequest`, the same value as on its `CancelOrderResponse`. For a cancel sent another way, it is an ID assigned by the gateway or system that sent the cancel
+* `cancelApiKeyId`: ID of the API key of the session that sent the cancel request. Null when there is none
+* Both fields are null on every other `OrdersCanceled`, for example after a mass cancel, an MMP trigger, a disconnect, an expiry or a liquidation
+* Routing is unchanged: the cancelling session receives `CancelOrderResponse` (220), and the submitting session receives `OrdersCanceled` with `cancelReason` = `12` (`BY_REQUEST`)
+
+> [!NOTE]
+>
+> **`OrdersCanceled` layout at schema version `25`.** On a session that negotiates schema version `25` or later, every `OrdersCanceled` has the new layout: the root block is 29 bytes instead of 17, and the `orders` group starts 12 bytes later. Size the root block from the message header `version`, which is `25` on these messages. Sessions below `25` receive the unchanged layout, without the two fields.
+
+### Schema
+
+The production order entry SBE schema is updated to version `25` (`semanticVersion` remains `1.5`). The same schema is available now as the [testnet](https://docs.deribit.com/specifications/deribit-sbe-xmls/deribit-sbe-order-api-testnet.xml) order entry XML. All changes are additive.
+
+Version `24`:
+
+* `NewOrderResponse` (200), `AmendOrderResponse` (210), `MassQuoteResponse` (230), `OrderPlaced` (312) and `MassQuoteOrdersPlaced` (314): new `messageFlags` field (`MultiPartEventFlags`, `uint8`, bit 0 `isLastMessage`) at the end of the root block, before the repeating groups
+* New message `OrderFillsContinued` (316)
+* New message `MassQuoteFillsContinued` (318)
+
+Version `25`:
+
+* `OrdersCanceled` (310): new optional fields `cancelCorrelationId` (`int64`) and `cancelApiKeyId` (`int32`) at the end of the root block, after `flags` and before the `orders` group
+
+Schema version `23` (the `SPEED_BUMPED` reject reason) is released to production on 8 December 2026, see below.
+
+See [Multi-part fill messages](https://docs.deribit.com/starbase/upcoming/binary-api-reference.md#multi-part-fill-messages), [OrderFillsContinued (316)](https://docs.deribit.com/starbase/upcoming/unsolicited-events.md#orderfillscontinued-316), [MassQuoteFillsContinued (318)](https://docs.deribit.com/starbase/upcoming/unsolicited-events.md#massquotefillscontinued-318), [OrdersCanceled (310)](https://docs.deribit.com/starbase/upcoming/unsolicited-events.md#orderscanceled-310) and [Cross-session cancels](https://docs.deribit.com/starbase/upcoming/cancelling-order.md#cross-session-cancels).
 
 **Starbase Update 08.12.2026**
 
@@ -60,72 +115,13 @@ The same rule applies to orders and quotes submitted through the JSON-RPC API: [
 
 See [Amending speed-bumped orders and quotes](https://docs.deribit.com/starbase/upcoming/speed-bumps.md#amending-speed-bumped-orders-and-quotes), [Amending an Order](https://docs.deribit.com/starbase/upcoming/amending-order.md), [Mass Quotes](https://docs.deribit.com/starbase/upcoming/mass-quotes.md) and [Rejection Reason Codes](https://docs.deribit.com/starbase/upcoming/binary-api-reference.md#rejection-reason-codes).
 
-**Starbase Testnet Update 04.12.2026**
+## Fixes
 
-> [!NOTE]
->
-> Available on testnet from 4 December 2026. The production release date will be announced in this changelog. Production is not affected until then.
+**MMP events are sent only on gateways serving the currency pair.** `MassQuoteMmpTriggered` (320), `OrdersMmpTriggered` (322), `MassQuoteMmpUnfrozen` (324) and `OrdersMmpUnfrozen` (326) are now sent only on the order entry gateways that serve the product group of the event's currency pair. Previously, depending on the gateway, a session could also receive MMP events for currency pairs of other product groups, for example ETH triggers on a session connected only to the BTC gateways.
 
-## API Changes
-
-### Order Entry
-
-**Cancel source on `OrdersCanceled`.** `OrdersCanceled` (310) now identifies the cancel request that caused a cancel. When one session cancels an order that another session submitted, the submitting session's `OrdersCanceled` carries the `correlationId` of that cancel request and the API key of the session that sent it. A client with several sessions can match it to the `CancelOrderResponse` on the cancelling session, and tell its own cancel apart from a cancel made elsewhere, for example in the web interface.
-
-* `cancelCorrelationId`: `correlationId` of the cancel request. For a cancel sent from another SBE session, it is the `correlationId` of that session's `CancelOrderRequest` or `CancelOrderByIdRequest`, the same value as on its `CancelOrderResponse`. For a cancel sent another way, it is an ID assigned by the gateway or system that sent the cancel
-* `cancelApiKeyId`: ID of the API key of the session that sent the cancel request. Null when there is none
-* Both fields are null on every other `OrdersCanceled`, for example after a mass cancel, an MMP trigger, a disconnect, an expiry or a liquidation
-* Routing is unchanged: the cancelling session receives `CancelOrderResponse` (220), and the submitting session receives `OrdersCanceled` with `cancelReason` = `12` (`BY_REQUEST`)
-
-> [!NOTE]
->
-> **`OrdersCanceled` layout at schema version `25`.** On a session that negotiates schema version `25` or later, every `OrdersCanceled` has the new layout: the root block is 29 bytes instead of 17, and the `orders` group starts 12 bytes later. Size the root block from the message header `version`, which is `25` on these messages. Sessions below `25` receive the unchanged layout, without the two fields.
-
-### Schema
-
-The order entry SBE schema has been updated to version `25` (`semanticVersion` remains `1.5`). The update is available as the [testnet](https://docs.deribit.com/specifications/deribit-sbe-xmls/deribit-sbe-order-api-testnet.xml) order entry XML. The change is additive.
-
-* `OrdersCanceled` (310): new optional fields `cancelCorrelationId` (`int64`) and `cancelApiKeyId` (`int32`) at the end of the root block, after `flags` and before the `orders` group
-
-Schema version `23` (the `SPEED_BUMPED` reject reason) is released to production on 8 December 2026. The production release date of schema versions `24` and `25` will be announced in this changelog.
-
-See [OrdersCanceled (310)](https://docs.deribit.com/starbase/upcoming/unsolicited-events.md#orderscanceled-310) and [Cross-session cancels](https://docs.deribit.com/starbase/upcoming/cancelling-order.md#cross-session-cancels).
-
-**Starbase Testnet Update 24.11.2026**
-
-> [!NOTE]
->
-> Available on testnet from 24 November 2026. The production release date will be announced in this changelog. Production is not affected until then.
-
-## API Changes
-
-### Order Entry
-
-**Multi-part fill messages.** Order entry messages that carry fills are now kept under a maximum message size of 60,000 bytes. When the fills of an aggressing order, amend, mass quote or speed-bump release do not fit in one message, the first message carries the final order or quote state and as many fills as fit. The remaining fills follow immediately in new continuation messages. This works like the existing `isLastMessage` flag on `OrdersCanceled` for mass cancels.
-
-This is a preventative change: no order on production has exceeded the message size limit so far.
-
-* `NewOrderResponse` (200), `AmendOrderResponse` (210) and `OrderPlaced` (312) continue in the new `OrderFillsContinued` (316), matched by `orderId`
-* `MassQuoteResponse` (230) and `MassQuoteOrdersPlaced` (314) continue in the new `MassQuoteFillsContinued` (318), matched by `mmpGroupId` (and `correlationId` after a `MassQuoteResponse`)
-* `messageFlags.isLastMessage` is set on the last message of the response. A response that fits in one message has it set on that message
-* A fill and its legs are always in the same message
-* Resting-order fills in `OrderFilled` (300) are unchanged: a large maker fill event is sent as several self-contained `OrderFilled` messages, without a flag
-
-> [!WARNING]
->
-> **Move to schema version `24`.** Sessions below version `24` do not receive the continuation messages. If a response overflows, they receive only the first message: its order state (`totalFilled`, `status`) covers every fill, but its fills groups hold only the fills that fit. Trading is not affected otherwise. Deribit recommends that all clients move to version `24` as soon as possible.
-
-### Schema
-
-The order entry SBE schema has been updated to version `24` (`semanticVersion` remains `1.5`). The update is available as the [testnet](https://docs.deribit.com/specifications/deribit-sbe-xmls/deribit-sbe-order-api-testnet.xml) order entry XML. All changes are additive.
-
-* `NewOrderResponse` (200), `AmendOrderResponse` (210), `MassQuoteResponse` (230), `OrderPlaced` (312) and `MassQuoteOrdersPlaced` (314): new `messageFlags` field (`MultiPartEventFlags`, `uint8`, bit 0 `isLastMessage`) at the end of the root block, before the repeating groups
-* New message `OrderFillsContinued` (316)
-* New message `MassQuoteFillsContinued` (318)
-
-Schema version `23` (the `SPEED_BUMPED` reject reason) is unchanged and is released to production on 8 December 2026.
-
-See [Multi-part fill messages](https://docs.deribit.com/starbase/upcoming/binary-api-reference.md#multi-part-fill-messages), [OrderFillsContinued (316)](https://docs.deribit.com/starbase/upcoming/unsolicited-events.md#orderfillscontinued-316) and [MassQuoteFillsContinued (318)](https://docs.deribit.com/starbase/upcoming/unsolicited-events.md#massquotefillscontinued-318).
+* Sessions on the gateways of the event's product group receive MMP events as before
+* No schema or message layout change. The MMP triggers and the resulting cancels are unchanged: `OrdersCanceled` for the cancelled orders and quotes is still sent as before
+* To receive MMP events for a currency pair, connect to the gateway pair that serves its product group. See [Gateway Connectivity](https://docs.deribit.com/starbase/gateway-connectivity.md)
 
 **Starbase Update 18.11.2026**
 

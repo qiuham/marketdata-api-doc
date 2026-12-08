@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/withdrawal
 api_type: Account
-updated_at: 2026-12-07 19:00:40.779918
+updated_at: 2026-12-08 18:59:03.266194
 ---
 
 # Withdrawal
@@ -495,6 +495,25 @@ Code samples
 
 #  Schemas
 
+##  UidPushWithdrawalResp
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+id | string | Optional |  | Order ID  
+      
+    
+    {
+      "id": "string"
+    }
+    
+    
+
 ##  LedgerRecord
 
 Type | Constraints  
@@ -573,25 +592,6 @@ amount | string | Required |  | Transfer amount
       "receive_uid": 0,
       "currency": "string",
       "amount": "string"
-    }
-    
-    
-
-##  UidPushWithdrawalResp
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-id | string | Optional |  | Order ID  
-      
-    
-    {
-      "id": "string"
     }
     
     

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/user-data-stream
 api_type: WebSocket
-updated_at: 2026-12-07 18:31:40.186878
+updated_at: 2026-12-08 18:31:15.399697
 ---
 
 # User Data Streams for Binance

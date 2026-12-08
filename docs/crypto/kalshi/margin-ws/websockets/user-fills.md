@@ -10,17 +10,18 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/margin-ws/websockets/user-fills'
-updated_at: 2026-12-07
+updated_at: 2026-12-08
 ---
 
 # User Fills
 
-> Private fill notifications for the authenticated user on the margin exchange.
+> Private fill notifications for the authenticated user on the margin exchange. `side` is `bid` when you bought and `ask` when you sold.
 
 Requirements:
 - authenticated connection
 - market specification optional via `market_ticker` or `market_tickers`
 - supports `update_subscription` with `add_markets` and `delete_markets`
+- messages carry no `seq`
 
 
 
@@ -30,13 +31,20 @@ Requirements:
 ````yaml perps_asyncapi.yaml fill
 id: fill
 title: User Fills
-description: |
+description: >
   Private fill notifications for the authenticated user on the margin exchange.
+  `side` is `bid` when you bought and `ask` when you sold.
+
 
   Requirements:
+
   - authenticated connection
+
   - market specification optional via `market_ticker` or `market_tickers`
+
   - supports `update_subscription` with `add_markets` and `delete_markets`
+
+  - messages carry no `seq`
 servers:
   - id: production
     protocol: wss
@@ -314,7 +322,9 @@ securitySchemes:
   - id: apiKey
     name: apiKey
     type: apiKey
-    description: API key authentication required for margin WebSocket connections.
+    description: |
+      API key authentication required for margin WebSocket connections.
+      The API key headers are provided during the WebSocket handshake.
     in: user
     extensions: []
 

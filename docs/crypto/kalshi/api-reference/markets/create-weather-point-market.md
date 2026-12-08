@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/markets/create-weather-point-market'
-updated_at: 2026-12-07
+updated_at: 2026-12-08
 ---
 
 # Create Weather Point Market

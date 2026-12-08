@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/p2p
 api_type: REST
-updated_at: 2026-12-07 19:05:51.839192
+updated_at: 2026-12-08 19:04:33.526479
 ---
 
 # P2P

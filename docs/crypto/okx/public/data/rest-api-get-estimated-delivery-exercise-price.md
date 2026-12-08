@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data-rest-api-get-estimated-delivery-exercise-price
 anchor_id: public-data-rest-api-get-estimated-delivery-exercise-price
 api_type: REST
-updated_at: 2026-12-07 19:02:43.750447
+updated_at: 2026-12-08 19:00:48.893461
 ---
 
 # Get estimated delivery/exercise price

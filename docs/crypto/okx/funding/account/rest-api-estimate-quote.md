@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#funding-account-rest-api-estimate-quote
 anchor_id: funding-account-rest-api-estimate-quote
 api_type: REST
-updated_at: 2026-12-07 19:02:45.536615
+updated_at: 2026-12-08 19:00:50.154081
 ---
 
 # Estimate quote

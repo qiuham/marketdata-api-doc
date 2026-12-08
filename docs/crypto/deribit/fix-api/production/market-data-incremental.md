@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/market-data-incremental
 api_type: FIX
-updated_at: 2026-12-07 19:03:51.882112
+updated_at: 2026-12-08 19:02:06.093344
 ---
 
 # Market Data Incremental Refresh(X) (Production FIX API)

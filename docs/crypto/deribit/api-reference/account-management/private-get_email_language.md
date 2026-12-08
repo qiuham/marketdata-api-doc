@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-get_email_language
 api_type: JSON-RPC
-updated_at: 2026-12-07 19:03:53.598193
+updated_at: 2026-12-08 19:02:12.859742
 ---
 
 # private/get_email_language

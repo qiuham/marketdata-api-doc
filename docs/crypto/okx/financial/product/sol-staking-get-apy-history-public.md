@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#financial-product-sol-staking-get-apy-history-public
 anchor_id: financial-product-sol-staking-get-apy-history-public
 api_type: API
-updated_at: 2026-12-07 19:02:46.688681
+updated_at: 2026-12-08 19:00:50.925879
 ---
 
 # GET / APY history (Public)

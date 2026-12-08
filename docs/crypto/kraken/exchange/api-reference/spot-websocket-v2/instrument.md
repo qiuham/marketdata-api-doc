@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/api-reference/spot-websocket-v2/instrument'
-updated_at: 2026-12-07
+updated_at: 2026-12-08
 ---
 
 # Instruments
@@ -245,7 +245,7 @@ Maximum precision used for order quantities.
 
 **ws\_display\_price\_precision** `integer`
 
-Recommended display precision for prices in WebSocket feeds.
+Number of decimals of `price` in the [`book`](https://docs.kraken.com/exchange/api-reference/spot-websocket-v2/book) channel, used by the [book checksum](https://docs.kraken.com/exchange/guides/websockets/book-checksum-v2.md). Can be larger than `price_precision`.
 
 **status** `string`
 

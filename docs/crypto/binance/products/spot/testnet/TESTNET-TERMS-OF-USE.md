@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/testnet/TESTNET-TERMS-OF-USE
 api_type: Guide
-updated_at: 2026-12-07 18:38:42.288895
+updated_at: 2026-12-08 18:38:21.340523
 ---
 
 # SPOT Testnet Terms of Use

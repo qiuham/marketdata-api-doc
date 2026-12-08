@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/account/transaction-log
 api_type: Account
-updated_at: 2026-12-07 18:52:46.032962
+updated_at: 2026-12-08 18:52:07.967744
 ---
 
 # Get Transaction Log

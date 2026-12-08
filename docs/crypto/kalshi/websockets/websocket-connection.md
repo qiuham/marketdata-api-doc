@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/websockets/websocket-connection'
-updated_at: 2026-12-07
+updated_at: 2026-12-08
 ---
 
 # WebSocket Connection
@@ -2346,7 +2346,8 @@ operations:
 
                       - 1: Unable to process message - General processing error
 
-                      - 2: Params required - Missing params object in command
+                      - 2: Params required - Missing params object in command,
+                      or a first orderbook_delta subscribe without a market
 
                       - 3: Channels required - Missing channels array in
                       subscribe
@@ -2500,7 +2501,8 @@ operations:
 
                     - 1: Unable to process message - General processing error
 
-                    - 2: Params required - Missing params object in command
+                    - 2: Params required - Missing params object in command, or
+                    a first orderbook_delta subscribe without a market
 
                     - 3: Channels required - Missing channels array in subscribe
 

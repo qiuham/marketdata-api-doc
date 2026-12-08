@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-get_user_locks
 api_type: JSON-RPC
-updated_at: 2026-12-07 19:03:53.760314
+updated_at: 2026-12-08 19:02:13.698268
 ---
 
 # private/get_user_locks

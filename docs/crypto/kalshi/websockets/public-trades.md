@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/websockets/public-trades'
-updated_at: 2026-12-07
+updated_at: 2026-12-08
 ---
 
 # Public Trades
@@ -19,7 +19,8 @@ updated_at: 2026-12-07
 
 **Requirements:**
 - No additional channel-level authentication beyond the authenticated WebSocket connection
-- Market specification optional (omit to receive all trades)
+- Market specification optional via `market_ticker`/`market_tickers` (omit to receive trades in all markets except those whose ticker starts with `KXRFQ`, which are sent only to subscriptions that name them)
+- Supports `update_subscription` with `add_markets` / `delete_markets`
 - Updates sent immediately after trade execution
 - A repeated `subscribe` or an `update_subscription` without `market_ticker`/`market_tickers` returns error code 14. That error and error code 13 on this channel carry no `id`
 
@@ -42,7 +43,11 @@ description: >
   - No additional channel-level authentication beyond the authenticated
   WebSocket connection
 
-  - Market specification optional (omit to receive all trades)
+  - Market specification optional via `market_ticker`/`market_tickers` (omit to
+  receive trades in all markets except those whose ticker starts with `KXRFQ`,
+  which are sent only to subscriptions that name them)
+
+  - Supports `update_subscription` with `add_markets` / `delete_markets`
 
   - Updates sent immediately after trade execution
 

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/location/chooseLocation
 api_type: Guide
-updated_at: 2026-12-07 18:48:57.146967
+updated_at: 2026-12-08 18:48:19.586751
 ---
 
 # bn.chooseLocation

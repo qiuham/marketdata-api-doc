@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/changelog/index'
-updated_at: 2026-12-07
+updated_at: 2026-12-08
 ---
 
 # API Changelog
@@ -29,11 +29,31 @@ the `FIX` tag.
 
 **December 10, 2026**
 
+Send `SecurityStatusRequest` (`35=e`) with `263=3` to receive the current
+status of a market before its live updates. See [Security Status](https://docs.kalshi.com/fix/market-data.md#security-status).
+
+**December 10, 2026**
+
+`GET /margin/markets` accepts up to 100 comma-separated market tickers in the
+`tickers` query parameter and returns only those markets. It combines with
+`status`, and tickers that are not perps markets are ignored.
+
+**December 10, 2026**
+
 Subscribers to `market_lifecycle_v2` receive `event_finalized` once every market in an
 event has settled, after the `settled` message for the last one. The message includes the
 `event_ticker` and `finalized_ts` in Unix seconds. Multivariate (`KXMVE`) and cover
 (`KXRFQ`) events are not included. See the
 [market lifecycle channel](https://docs.kalshi.com/websockets/market-and-event-lifecycle.md).
+
+**December 10, 2026**
+
+An account can be blocked from creating RFQs. `POST /communications/rfqs` then returns `403` with code
+`rfq_creation_blocked`. Retrying does not help; contact support for help. The account's open RFQs, quotes
+and orders are not affected.
+
+On FIX, the `QuoteRequestReject` (AG) `Text<58>` is `RFQ_CREATION_BLOCKED` and
+`QuoteRequestRejectReason<658>` is `99` (Other).
 
 **December 10, 2026**
 

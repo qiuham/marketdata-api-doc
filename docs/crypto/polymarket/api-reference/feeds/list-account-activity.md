@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/api-reference/feeds/list-account-activity'
-updated_at: 2026-12-07
+updated_at: 2026-12-08
 ---
 
 # List account activity

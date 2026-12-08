@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#error-code
 anchor_id: error-code
 api_type: API
-updated_at: 2026-12-07 19:02:47.632321
+updated_at: 2026-12-08 19:00:51.607445
 ---
 
 # Error Code

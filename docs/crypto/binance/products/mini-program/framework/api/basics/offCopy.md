@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/basics/offCopy
 api_type: Guide
-updated_at: 2026-12-07 18:50:59.167224
+updated_at: 2026-12-08 18:50:17.468304
 ---
 
 # bn.offCopy

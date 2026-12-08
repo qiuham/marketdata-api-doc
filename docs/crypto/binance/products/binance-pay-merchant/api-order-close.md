@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-order-close
 api_type: Guide
-updated_at: 2026-12-07 18:37:17.228456
+updated_at: 2026-12-08 18:36:56.066097
 ---
 
 # Close Order

@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/fix/connectivity'
-updated_at: 2026-12-07
+updated_at: 2026-12-08
 ---
 
 # Connectivity
@@ -19,7 +19,7 @@ updated_at: 2026-12-07
 
 ## Endpoints
 
-The endpoint tables below list classic FIX ports. For SBE, request the dedicated binary port for each product and session type. A client sends and receives SBE on the same TLS socket. Market data and nonpersistent order entry use separate sockets. [Binary FIX connections and ports](https://docs.kalshi.com/fix/binary-data.md#connections-and-ports)
+The endpoint tables below list classic FIX ports. The Demo tab also gives the public Predictions maker RFQ port for SBE. For other SBE connections, use the dedicated port assigned for your product and session type. A client sends and receives SBE on the same TLS socket. Market data and nonpersistent order entry use separate sockets. [Binary FIX connections and ports](https://docs.kalshi.com/fix/binary-data.md#connections-and-ports)
 
 > [tab] Production
 >
@@ -50,6 +50,8 @@ The endpoint tables below list classic FIX ports. For SBE, request the dedicated
 > | Post Trade | 8231 | KalshiPT | Read-only stream for market settlement reports and position resolution. Contact [institutional@kalshi.com](mailto:institutional@kalshi.com) for access |
 > | RFQ | 8232 | KalshiRFQ | Market maker session for receiving RFQ broadcasts, submitting quotes, and managing quote lifecycle |
 > | Market Data | 8233 | KalshiMD | Order book snapshots and incremental updates. Available only on market data host |
+>
+> **Predictions maker RFQs over SBE:** Connect to `fix.demo.kalshi.co:8236` over TLS with server name `fix.demo.kalshi.co` and target `KalshiRFQ`. Use maker profile 5 and Logon templates 10/11. Individual and batch quote commands and their reports travel over the same socket. [Maker RFQ wire guide](https://docs.kalshi.com/fix/binary-data.md#rfq-market-makers)
 
 Historical replay through `EventResendRequest` (`35=U1`) on both `KalshiNR` and `KalshiDC` requires [account allowlisting](https://docs.kalshi.com/fix/drop-copy.md). NR users can log in and trade without replay access.
 
