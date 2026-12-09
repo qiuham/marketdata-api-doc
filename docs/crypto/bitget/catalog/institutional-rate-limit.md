@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/institutional-rate-limit
 api_type: REST
-updated_at: 2026-12-08 19:04:32.830923
+updated_at: 2026-12-09 19:08:28.312508
 ---
 
 # Institutional Rate Limit

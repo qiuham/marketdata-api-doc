@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/classic/websocket/margin/cross/private/Margin-Cross-Account-Assets
 api_type: WebSocket
-updated_at: 2026-12-08 19:03:19.371802
+updated_at: 2026-12-09 19:07:06.850551
 ---
 
 # Cross-Margin Account Channel

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/alpha/prediction/sports-timeline-stages
 api_type: REST
-updated_at: 2026-12-08 18:52:17.368246
+updated_at: 2026-12-09 18:53:29.929108
 ---
 
 # Get Sports Timeline Stages

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/views/createSelectorQuery
 api_type: Guide
-updated_at: 2026-12-08 18:46:11.195469
+updated_at: 2026-12-09 18:47:13.160497
 ---
 
 # bn.createSelectorQuery

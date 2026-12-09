@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/margin-rest/funding/get-historical-funding-rates'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Get Historical Funding Rates
@@ -155,9 +155,11 @@ components:
       type: string
       description: >-
         Fixed-point US dollar string. Most request fields accept 2-4 decimal
-        places (e.g., "0.56", "0.5600"); responses emit up to 6. Valid quote
-        intervals for a given market are constrained by that market's price
-        level structure.
+        places (e.g., "0.56", "0.5600"); responses emit up to 6. Order prices
+        for a given market must fall on that market's price grid. `tick_size` is
+        the smallest increment on that grid; a market can use a larger increment
+        in some price ranges, so a multiple of `tick_size` is not always a valid
+        price.
       example: '0.5600'
   responses:
     BadRequestError:

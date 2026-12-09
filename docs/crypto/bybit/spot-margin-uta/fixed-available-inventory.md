@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/spot-margin-uta/fixed-available-inventory
 api_type: REST
-updated_at: 2026-12-08 18:54:20.125802
+updated_at: 2026-12-09 18:56:07.751008
 ---
 
 # Get Fixed-Rate Available Inventory

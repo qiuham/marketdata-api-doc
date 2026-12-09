@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/trading/private-get_margins
 api_type: JSON-RPC
-updated_at: 2026-12-08 19:02:24.793139
+updated_at: 2026-12-09 19:06:23.511541
 ---
 
 # private/get_margins

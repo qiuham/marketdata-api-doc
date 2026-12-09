@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-grid-trading-ws-contract-grid-algo-orders-channel
 anchor_id: order-book-trading-grid-trading-ws-contract-grid-algo-orders-channel
 api_type: WebSocket
-updated_at: 2026-12-08 19:00:45.929053
+updated_at: 2026-12-09 19:04:35.323620
 ---
 
 # WS / Contract grid algo orders channel

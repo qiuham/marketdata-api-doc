@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/order-mass-status-request
 api_type: FIX
-updated_at: 2026-12-08 19:02:06.210759
+updated_at: 2026-12-09 19:06:09.660619
 ---
 
 # Order Mass Status Request(AF) (Production FIX API)

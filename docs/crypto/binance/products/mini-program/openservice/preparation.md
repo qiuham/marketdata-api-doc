@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/openservice/preparation
 api_type: Guide
-updated_at: 2026-12-08 18:39:37.854548
+updated_at: 2026-12-09 18:40:32.700891
 ---
 
 # Preparation

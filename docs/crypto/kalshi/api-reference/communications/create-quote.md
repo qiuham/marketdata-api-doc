@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/communications/create-quote'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Create Quote
@@ -98,8 +98,12 @@ paths:
           $ref: '#/components/responses/BadRequestError'
         '401':
           $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
         '409':
           $ref: '#/components/responses/CreateQuoteConflict'
+        '429':
+          $ref: '#/components/responses/RateLimitError'
         '500':
           $ref: '#/components/responses/InternalServerError'
       security:
@@ -124,11 +128,15 @@ components:
         yes_bid:
           $ref: '#/components/schemas/FixedPointDollars'
           type: string
-          description: The bid price for YES contracts, in dollars
+          description: >-
+            The bid price for YES contracts, in dollars. Must be below 1.00. A
+            zero bid declines this side; yes_bid and no_bid cannot both be zero.
         no_bid:
           $ref: '#/components/schemas/FixedPointDollars'
           type: string
-          description: The bid price for NO contracts, in dollars
+          description: >-
+            The bid price for NO contracts, in dollars. Must be below 1.00. A
+            zero bid declines this side; yes_bid and no_bid cannot both be zero.
         rest_remainder:
           type: boolean
           description: Whether to rest the remainder of the quote after execution
@@ -194,6 +202,12 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/ErrorResponse'
+    ForbiddenError:
+      description: Forbidden - insufficient permissions
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
     CreateQuoteConflict:
       description: >-
         The quote conflicts with the RFQ state or quoting is restricted for the
@@ -206,6 +220,14 @@ components:
           schema:
             type: integer
             minimum: 0
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    RateLimitError:
+      description: >-
+        Rate limit exceeded. The default cost is 10 tokens per request. Use GET
+        /trade-api/v2/account/endpoint_costs to list non-default endpoint costs.
       content:
         application/json:
           schema:

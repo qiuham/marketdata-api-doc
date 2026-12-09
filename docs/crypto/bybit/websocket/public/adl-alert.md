@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/websocket/public/adl-alert
 api_type: WebSocket
-updated_at: 2026-12-08 18:54:40.190496
+updated_at: 2026-12-09 18:56:32.243717
 ---
 
 # ADL Alert

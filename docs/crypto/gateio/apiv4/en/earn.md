@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/earn
 api_type: Earn
-updated_at: 2026-12-08 18:58:34.388970
+updated_at: 2026-12-09 19:01:36.502450
 ---
 
 # Earn
@@ -5659,31 +5659,6 @@ Code samples
 
 #  Schemas
 
-##  DualGetBalance
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-user_asset_usdt | string | Optional |  | User Assets in USDT Equivalent  
-user_asset_btc | string | Optional |  | User Assets in BTC Equivalent  
-user_total_interest_usdt | string | Optional |  | Total User Interest in USDT Equivalent  
-user_total_interest_btc | string | Optional |  | Total User Interest in BTC Equivalent  
-      
-    
-    {
-      "user_asset_usdt": "string",
-      "user_asset_btc": "string",
-      "user_total_interest_usdt": "string",
-      "user_total_interest_btc": "string"
-    }
-    
-    
-
 ##  AutoInvestPlanUpdate
 
 Request to update an auto-invest plan. The current model contains plan_id, fund_source, and fund_flow.
@@ -5705,6 +5680,258 @@ fund_flow | string | Optional |  | Fund Flow Direction Spotauto_invest or Flexib
       "plan_id": 0,
       "fund_source": "string",
       "fund_flow": "string"
+    }
+    
+    
+
+##  DualOrderRefundPreview
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+create_timest | integer(int64) | Optional |  | Order creation timestamp  
+delivery_timest | integer(int64) | Optional |  | Order delivery timestamp  
+exercise_price | string | Optional |  | Strike price  
+invest_amount | string | Optional |  | Investment amount  
+invest_currency | string | Optional |  | Investment Token  
+name | string | Optional |  | Order name identifier  
+order_id | integer(int64) | Optional |  | Order ID  
+req_id | string | Optional |  | Request ID used for redemption, returned by GET /earn/dual/order-refund-preview. The request to POST /earn/dual/order-refund requires order_id and req_id.  
+refund_service_charge | integer(int64) | Optional |  | Refund fee  
+settle_price | string | Optional |  | Settlement price  
+settlement_amount | string | Optional |  | Settlement amount  
+settlement_currency | string | Optional |  | Settlement currency  
+settlement_interest | string | Optional |  | Settlement interest  
+settlement_principle | string | Optional |  | Settlement principal  
+type | string | Optional |  | `call`: sell high; `put`: buy low  
+money_back_timest | integer(int64) | Optional |  | Redemption time  
+      
+    
+    {
+      "create_timest": 0,
+      "delivery_timest": 0,
+      "exercise_price": "string",
+      "invest_amount": "string",
+      "invest_currency": "string",
+      "name": "string",
+      "order_id": 0,
+      "req_id": "string",
+      "refund_service_charge": 0,
+      "settle_price": "string",
+      "settlement_amount": "string",
+      "settlement_currency": "string",
+      "settlement_interest": "string",
+      "settlement_principle": "string",
+      "type": "string",
+      "money_back_timest": 0
+    }
+    
+    
+
+##  DualProjectRecommend
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+id | integer(int64) | Optional |  | Product ID  
+category | integer(int32) | Optional |  | Strategy category  
+type | string | Optional |  | `call`: sell high; `put`: buy low  
+invest_currency | string | Optional |  | Investment Token  
+exercise_currency | string | Optional |  | Strike Token  
+apy_display | string | Optional |  | Annual Yield  
+exercise_price | string | Optional |  | Strike price  
+delivery_timest | integer(int64) | Optional |  | Settlement time  
+min_amount | string | Optional |  | Minimum investment amount  
+max_amount | string | Optional |  | Maximum investment amount  
+min_copies | integer(int64) | Optional |  | Minimum Units  
+max_copies | integer(int64) | Optional |  | Maximum Units  
+invest_days | integer(int64) | Optional |  | Lock-up days  
+invest_hours | string | Optional |  | Lock-up hours  
+      
+    
+    {
+      "id": 0,
+      "category": 0,
+      "type": "string",
+      "invest_currency": "string",
+      "exercise_currency": "string",
+      "apy_display": "string",
+      "exercise_price": "string",
+      "delivery_timest": 0,
+      "min_amount": "string",
+      "max_amount": "string",
+      "min_copies": 0,
+      "max_copies": 0,
+      "invest_days": 0,
+      "invest_hours": "string"
+    }
+    
+    
+
+##  EarnFixedTermPreRedeemRequest
+
+Type | Constraints  
+---|---  
+object | required: ["order_id"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+order_id | string | Required |  | Order ID  
+      
+    
+    {
+      "order_id": "5862476630"
+    }
+    
+    
+
+##  DualOrderRefundParams
+
+Dual-currency order early redemption request
+
+Type | Constraints  
+---|---  
+object | required: ["order_id","req_id"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+order_id | string | Required |  | Order ID  
+req_id | string | Required |  | Request ID returned by order-refund-preview  
+      
+    
+    {
+      "order_id": "string",
+      "req_id": "string"
+    }
+    
+    
+
+##  AutoInvestPlanAddPosition
+
+Add position immediatelyRequest
+
+Type | Constraints  
+---|---  
+object | required: ["plan_id","amount"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+plan_id | integer(int64) | Required |  | Plan ID  
+amount | string | Required |  | Amount  
+      
+    
+    {
+      "plan_id": 0,
+      "amount": "string"
+    }
+    
+    
+
+##  PlaceDualInvestmentOrderParams
+
+Dual Investment Order
+
+Type | Constraints  
+---|---  
+object | required: ["plan_id","amount"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+plan_id | string | Required |  | Product ID  
+amount | string | Required |  | Subscription amount  
+text | string | Optional |  | Order custom information. Users can set custom ID with this field. Custom fields must meet the following conditions:  
+  
+1\. Must start with `t-`  
+2\. Excluding `t-`, length cannot exceed 28 bytes  
+3\. Can only contain numbers, letters, underscore(_), hyphen(-) or dot(.)  
+      
+    
+    {
+      "plan_id": "string",
+      "amount": "string",
+      "text": "string"
+    }
+    
+    
+
+##  AutoInvestPlanCreateResp
+
+Create auto invest planResponse
+
+Type | Constraints  
+---|---  
+object | required: ["id"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+id | integer(int64) | Required |  | Plan ID  
+amount | string | Optional |  | Per PeriodAuto InvestAmount  
+money | string | Optional |  | Quote currency  
+next_time | integer(int64) | Optional |  | Next execution time  
+period_type | string | Optional |  | Cycle type  
+period_day | integer(int64) | Optional |  | Cycle day  
+period_hour | integer(int64) | Optional |  | CycleHours  
+fund_flow | string | Optional |  | Fund Flow Direction  
+fund_source | string | Optional |  | Fund source  
+      
+    
+    {
+      "id": 0,
+      "amount": "string",
+      "money": "string",
+      "next_time": 0,
+      "period_type": "string",
+      "period_day": 0,
+      "period_hour": 0,
+      "fund_flow": "string",
+      "fund_source": "string"
+    }
+    
+    
+
+##  AutoInvestCoinsItem
+
+Currency item supporting auto invest
+
+Type | Constraints  
+---|---  
+object | required: ["key","value","asset_icon_url"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+key | string | Required |  | Currency code  
+value | string | Required |  | Currency name  
+asset_icon_url | string | Required |  | Currency icon URL  
+sort | integer(int64) | Optional |  | Sort  
+      
+    
+    {
+      "key": "string",
+      "value": "string",
+      "asset_icon_url": "string",
+      "sort": 0
     }
     
     
@@ -5800,103 +6027,196 @@ lend_amount | string | Required |  | LendingQuantity
     
     
 
-##  AutoInvestPlanListInfoResp
+##  SwapCoin
 
-Auto invest planListPaginatedResponse
+Blockchain Mining
 
 Type | Constraints  
 ---|---  
-object | required: ["page","page_size","page_count","total_count","list"]  
+object | required: ["coin","side","amount"]  
   
 **Properties**
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-page | integer(int64) | Required |  | page number  
-page_size | integer(int64) | Required |  | Items per page  
-page_count | integer(int64) | Required |  | Total pages  
-total_count | integer(int64) | Required |  | Total entries  
-list | array | Required |  | PlanList  
-  
-**list**
-
-PlanList
-
-Type | Constraints  
----|---  
-array |   
-  
-**list / items**
-
-Auto invest planDetails
-
-Type | Constraints  
----|---  
-object | required: ["id","name","create_time","update_time","user_id","money","amount","period_type","period_day","period_hour","portfolio","next_time","period","fund_source","fund_flow"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-id | integer(int64) | Required |  | Plan ID  
-version | integer(int64) | Optional |  | PlanVersion  
-name | string | Required |  | Plan name  
-create_time | integer(int64) | Required |  | Creation time (Unix timestamp)  
-update_time | integer(int64) | Required |  | Update time (Unix timestamp)  
-user_id | integer(int64) | Required |  | User ID  
-money | string | Required |  | Quote Currency  
-amount | string | Required |  | Per PeriodInvestment amount  
-period_type | string | Required |  | Cycle type（e.g., monthly）  
-period_day | integer(int64) | Required |  | Cycle day  
-period_hour | integer(int64) | Required |  | CycleHours  
-portfolio | array | Required |  | Portfolio  
-next_time | integer(int64) | Required |  | Next execution time (Unix timestamp)  
-period | integer(int64) | Required |  | Executed periods  
-fund_source | string | Required |  | Fund source（spot/earn）  
-fund_flow | string | Required |  | Fund flow direction (auto_invest/earn)  
-  
-**list / items / portfolio**
-
-Portfolio
-
-Type | Constraints  
----|---  
-array |   
-  
-**list / items / portfolio / items**
-
-Auto invest plan portfolio item
-
-Type | Constraints  
----|---  
-object | required: ["asset","ratio","cum_invest","cum_hold","cum_redeem","avg_price","redeem_status","lend_amount"]  
+coin | string | Required |  | Currency  
+side | integer | Required |  | 0 - Stake 1 - Redeem  
+amount | string | Required |  | Size  
+pid | integer | Optional |  | DeFi-type Mining Protocol Identifier  
       
     
     {
-      "page": 0,
-      "page_size": 0,
-      "page_count": 0,
-      "total_count": 0,
-      "list": [
-        {
-          "id": 0,
-          "version": 0,
-          "name": "string",
-          "create_time": 0,
-          "update_time": 0,
-          "user_id": 0,
-          "money": "string",
-          "amount": "string",
-          "period_type": "string",
-          "period_day": 0,
-          "period_hour": 0,
-          "portfolio": [],
-          "next_time": 0,
-          "period": 0,
-          "fund_source": "string",
-          "fund_flow": "string"
-        }
-      ]
+      "coin": "string",
+      "side": 0,
+      "amount": "string",
+      "pid": 0
+    }
+    
+    
+
+##  ListEarnFixedTermLendsResponse
+
+Type | Constraints  
+---|---  
+object | required: ["code","message","data","timestamp"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+code | integer | Required |  | Return code, 0 means success  
+message | string | Required |  | Response message  
+data | object | Required | required: ["list","total"] | Subscription order list data  
+timestamp | integer | Required |  | Response timestamp (in seconds)  
+  
+**data**
+
+Subscription order list data
+
+Type | Constraints  
+---|---  
+object | required: ["list","total"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+list | array | Required |  | Subscription order list  
+total | integer | Required |  | Total Records  
+  
+**data / list**
+
+Subscription order list
+
+Type | Constraints  
+---|---  
+array |   
+  
+**data / list / items**
+
+Fixed-term earn subscription order
+
+Type | Constraints  
+---|---  
+FixedTermLendOrder |   
+      
+    
+    {
+      "code": 0,
+      "message": "string",
+      "data": {
+        "list": [
+          {}
+        ],
+        "total": 0
+      },
+      "timestamp": 0
+    }
+    
+    
+
+##  DualGetPlans
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+id | integer(int32) | Optional |  | Product ID  
+instrument_name | string | Optional |  | Product Name  
+type | string | Optional |  | `call`: sell high; `put`: buy low  
+invest_currency | string | Optional |  | Investment Token  
+exercise_currency | string | Optional |  | Strike Token  
+exercise_price | number(double) | Optional |  | Strike price  
+delivery_time | integer(int32) | Optional |  | Settlement time  
+apy_display | string | Optional |  | Annual Yield  
+min_amount | string | Optional |  | Minimum investment amount  
+start_time | integer(int32) | Optional |  | Start Time  
+end_time | integer(int32) | Optional |  | End time  
+status | string | Optional |  | Status:  
+  
+`NOTSTARTED` \- Not started  
+`ONGOING` \- In progress  
+`ENDED` \- Ended  
+      
+    
+    {
+      "id": 0,
+      "instrument_name": "string",
+      "type": "string",
+      "invest_currency": "string",
+      "exercise_currency": "string",
+      "exercise_price": 0,
+      "delivery_time": 0,
+      "apy_display": "string",
+      "min_amount": "string",
+      "start_time": 0,
+      "end_time": 0,
+      "status": "string"
+    }
+    
+    
+
+##  ListEarnFixedTermProductsResponse
+
+Type | Constraints  
+---|---  
+object | required: ["code","message","data","timestamp"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+code | integer | Required |  | Return code, 0 means success  
+message | string | Required |  | Response message  
+data | object | Required | required: ["list","total"] | Product list data  
+timestamp | integer | Required |  | Response timestamp (in seconds)  
+  
+**data**
+
+Product list data
+
+Type | Constraints  
+---|---  
+object | required: ["list","total"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+list | array | Required |  | Product list  
+total | integer | Required |  | Total Records  
+  
+**data / list**
+
+Product list
+
+Type | Constraints  
+---|---  
+array |   
+  
+**data / list / items**
+
+Fixed-term earn product
+
+Type | Constraints  
+---|---  
+FixedTermProduct |   
+      
+    
+    {
+      "code": 0,
+      "message": "string",
+      "data": {
+        "list": [
+          {}
+        ],
+        "total": 0
+      },
+      "timestamp": 0
     }
     
     
@@ -5968,942 +6288,6 @@ ratio | string | Required |  | The proportion of this currency in the portfolio�
     
     
 
-##  DualGetOrders
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-id | integer(int32) | Optional |  | Order ID  
-plan_id | integer(int32) | Optional |  | Product ID  
-invest_amount | string | Optional |  | Investment Quantity  
-settlement_amount | string | Optional |  | Settlement Quantity  
-create_time | integer(int32) | Optional |  | Created time  
-complete_time | integer(int32) | Optional |  | Completed Time  
-status | string | Optional |  | Status:  
-  
-`INIT`-Created  
-`SETTLEMENT_SUCCESS`-Settlement Success  
-`SETTLEMENT_PROCESSING`-Settlement Processing  
-`CANCELED`-Canceled  
-`FAILED`-Failed  
-invest_currency | string | Optional |  | Investment Token  
-exercise_currency | string | Optional |  | Strike Token  
-exercise_price | string | Optional |  | Strike price  
-settlement_price | string | Optional |  | Settlement price  
-settlement_currency | string | Optional |  | Settlement currency  
-apy_display | string | Optional |  | Annual Yield  
-apy_settlement | string | Optional |  | Settlement Annual Yield  
-delivery_time | integer(int32) | Optional |  | Settlement time  
-text | string | Optional |  | Custom order information  
-      
-    
-    {
-      "id": 0,
-      "plan_id": 0,
-      "invest_amount": "string",
-      "settlement_amount": "string",
-      "create_time": 0,
-      "complete_time": 0,
-      "status": "string",
-      "invest_currency": "string",
-      "exercise_currency": "string",
-      "exercise_price": "string",
-      "settlement_price": "string",
-      "settlement_currency": "string",
-      "apy_display": "string",
-      "apy_settlement": "string",
-      "delivery_time": 0,
-      "text": "string"
-    }
-    
-    
-
-##  OrderListStruct
-
-Type | Constraints  
----|---  
-object | required: ["page","pageSize","pageCount","totalCount","list"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-page | integer | Required |  | Page  
-pageSize | integer | Required |  | Items per page  
-pageCount | integer | Required |  | Total pages  
-totalCount | integer | Required |  | Total entries  
-list | array | Required |  |   
-  
-**list**
-
-Type | Constraints  
----|---  
-array |   
-  
-**list / items**
-
-Type | Constraints  
----|---  
-object | required: ["pid","coin","amount","type","status","redeem_stamp","createStamp","exchange_amount","fee"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-pid | integer | Required |  | Product ID  
-coin | string | Required |  | Staked and redeemed currencies  
-amount | string | Required |  | Amount  
-type | integer | Required |  | Type 0-Staking 1-Redemption  
-status | integer | Required |  | Status. 1 - success, 3 - delayed redemption in progress, 6 - redemption cancellation order  
-redeem_stamp | integer | Required |  | Redemption credit time  
-createStamp | integer | Required |  | Order time  
-exchange_amount | string | Required |  | Exchange rate  
-fee | string | Required |  | fee  
-      
-    
-    {
-      "page": 0,
-      "pageSize": 0,
-      "pageCount": 0,
-      "totalCount": 0,
-      "list": [
-        {
-          "pid": 0,
-          "coin": "string",
-          "amount": "string",
-          "type": 0,
-          "status": 0,
-          "redeem_stamp": 0,
-          "createStamp": 0,
-          "exchange_amount": "string",
-          "fee": "string"
-        }
-      ]
-    }
-    
-    
-
-##  FindCoinStruct
-
-Type | Constraints  
----|---  
-array |   
-  
-**items**
-
-Type | Constraints  
----|---  
-object | required: ["pid","currencyRewards","exchangeRate","redeemPeriod","protocolName","maxStakeAmount","minStakeAmount","estimateApr","currency","isDefi","productType","exchangeRateReserve"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-pid | integer | Required |  | Product ID  
-productType | integer | Required |  | Project type 0-voucher 1-locked position 2-US Treasury bond  
-isDefi | integer | Required |  | Is DEFI protocol 0-no 1-yes  
-currency | string | Required |  | Staked currencies (multiple entries separated by commas)  
-estimateApr | string | Required |  | Estimated yield rate  
-minStakeAmount | string | Required |  | Minimum staked amount  
-maxStakeAmount | string | Required |  | Maximum staked amount  
-protocolName | string | Required |  | Protocol name  
-redeemPeriod | string | Required |  | Redemption period (days)  
-exchangeRate | string | Required |  | Exchange rate  
-exchangeRateReserve | string | Required |  | Reverse exchange rate  
-extraInterest | array | Optional |  | Additional rewards  
-currencyRewards | array | Required |  | Reward currency information  
-  
-**items / extraInterest**
-
-Additional rewards
-
-Type | Constraints  
----|---  
-array |   
-  
-**items / extraInterest / items**
-
-Type | Constraints  
----|---  
-object | required: ["start_time","segment_interest","end_time","reward_coin"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-start_time | string | Required |  | Start timestamp  
-end_time | string | Required |  | End Timestamp  
-reward_coin | string | Required |  | Additional reward currency  
-segment_interest | array | Required |  | Tiered reward information  
-  
-**items / extraInterest / items / segment_interest**
-
-Tiered reward information
-
-Type | Constraints  
----|---  
-array |   
-  
-**items / extraInterest / items / segment_interest / items**
-
-Type | Constraints  
----|---  
-object | required: ["money_min","money_rate","money_max"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-money_min | string | Required |  | Tiered lower value  
-money_max | string | Required |  | Tiered upper value  
-money_rate | string | Required |  | Tiered interest rate  
-  
-**items / currencyRewards**
-
-Reward currency information
-
-Type | Constraints  
----|---  
-array |   
-  
-**items / currencyRewards / items**
-
-Type | Constraints  
----|---  
-object | required: ["apr","reward_delay_days","reward_coin","interest_delay_days"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-apr | string | Required |  | Base interest rate  
-reward_coin | string | Required |  | Reward currency  
-reward_delay_days | string | Required |  | Dividend day -1 indicates dividends are distributed upon redemption  
-interest_delay_days | string | Required |  | Interest accrual day  
-      
-    
-    [
-      {
-        "pid": 0,
-        "productType": 0,
-        "isDefi": 0,
-        "currency": "string",
-        "estimateApr": "string",
-        "minStakeAmount": "string",
-        "maxStakeAmount": "string",
-        "protocolName": "string",
-        "redeemPeriod": "string",
-        "exchangeRate": "string",
-        "exchangeRateReserve": "string",
-        "extraInterest": [
-          {}
-        ],
-        "currencyRewards": [
-          {}
-        ]
-      }
-    ]
-    
-    
-
-##  ListEarnFixedTermProductsResponse
-
-Type | Constraints  
----|---  
-object | required: ["code","message","data","timestamp"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-code | integer | Required |  | Return code, 0 means success  
-message | string | Required |  | Response message  
-data | object | Required | required: ["list","total"] | Product list data  
-timestamp | integer | Required |  | Response timestamp (in seconds)  
-  
-**data**
-
-Product list data
-
-Type | Constraints  
----|---  
-object | required: ["list","total"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-list | array | Required |  | Product list  
-total | integer | Required |  | Total Records  
-  
-**data / list**
-
-Product list
-
-Type | Constraints  
----|---  
-array |   
-  
-**data / list / items**
-
-Fixed-term earn product
-
-Type | Constraints  
----|---  
-FixedTermProduct |   
-      
-    
-    {
-      "code": 0,
-      "message": "string",
-      "data": {
-        "list": [
-          {}
-        ],
-        "total": 0
-      },
-      "timestamp": 0
-    }
-    
-    
-
-##  FixedTermLendRequest
-
-Subscription request
-
-Type | Constraints  
----|---  
-object | required: ["product_id","amount"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-product_id | integer | Required |  | Product ID  
-amount | string | Required |  | Subscription amount  
-year_rate | string | Optional |  | Annual interest rate  
-reinvest_status | integer | Optional |  | Auto-renewal status: 0 for disabled, 1 for enabled  
-redeem_account_type | integer | Optional |  | Redemption payout account type: 1 for spot account  
-financial_rate_id | integer | Optional |  | Interest rate boost coupon ID, 0 means not used  
-sub_business | integer | Optional |  | Sub-business type  
-      
-    
-    {
-      "product_id": 0,
-      "amount": "string",
-      "year_rate": "string",
-      "reinvest_status": 0,
-      "redeem_account_type": 0,
-      "financial_rate_id": 0,
-      "sub_business": 0
-    }
-    
-    
-
-##  CreateEarnFixedTermPreRedeemResponse
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-code | integer | Optional |  | Return code, 0 means success  
-message | string | Optional |  | Response message  
-data | object | Optional |  | Redemption result (empty object on success)  
-timestamp | integer | Optional |  | Response timestamp (in seconds)  
-      
-    
-    {
-      "code": 0,
-      "message": "string",
-      "data": {},
-      "timestamp": 0
-    }
-    
-    
-
-##  SwapCoin
-
-Blockchain Mining
-
-Type | Constraints  
----|---  
-object | required: ["coin","side","amount"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-coin | string | Required |  | Currency  
-side | integer | Required |  | 0 - Stake 1 - Redeem  
-amount | string | Required |  | Size  
-pid | integer | Optional |  | DeFi-type Mining Protocol Identifier  
-      
-    
-    {
-      "coin": "string",
-      "side": 0,
-      "amount": "string",
-      "pid": 0
-    }
-    
-    
-
-##  PlaceDualStockInvestmentOrderParams
-
-Stock dual investment order request
-
-Type | Constraints  
----|---  
-object | required: ["plan_id","amount"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-plan_id | string | Required |  | Product ID  
-amount | string | Required |  | Subscription amount  
-text | string | Optional |  | Order custom information. Users can set custom ID with this field. Custom fields must meet the following conditions:  
-  
-1\. Must start with `t-`  
-2\. Excluding `t-`, length cannot exceed 28 bytes  
-3\. Can only contain numbers, letters, underscore(_), hyphen(-) or dot(.)  
-hit_spot | integer | Optional | enum: [0,1] | Whether to use the spot account to fund a buy-low (put) subscription. `1` selects the account; omitted or other values leave it unselected.  
-hit_stock | integer | Optional | enum: [0,1] | Whether to use the stock account to fund a buy-low (put) subscription. `1` selects the account; omitted or other values leave it unselected.  
-hit_simple | integer | Optional | enum: [0,1] | Whether to use the Simple Earn account to fund a buy-low (put) subscription. `1` selects the account; omitted or other values leave it unselected.  
-      
-    
-    {
-      "plan_id": "string",
-      "amount": "string",
-      "text": "string",
-      "hit_spot": 1,
-      "hit_stock": 0,
-      "hit_simple": 0
-    }
-    
-    
-
-##  PlaceDualInvestmentOrder
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-id | integer(int32) | Optional |  | Order ID  
-plan_id | integer(int32) | Optional |  | Product ID  
-invest_amount | string | Optional |  | Investment Quantity  
-settlement_amount | string | Optional |  | Settlement Quantity  
-create_time | integer(int32) | Optional |  | Created time  
-complete_time | integer(int32) | Optional |  | Completed Time  
-status | string | Optional |  | Status:  
-  
-`INIT`-Created  
-`SETTLEMENT_SUCCESS`-Settlement Success  
-`SETTLEMENT_PROCESSING`-Settlement Processing  
-`CANCELED`-Canceled  
-`FAILED`-Failed  
-invest_currency | string | Optional |  | Investment Token  
-exercise_currency | string | Optional |  | Strike Token  
-exercise_price | string | Optional |  | Strike price  
-settlement_price | string | Optional |  | Settlement price  
-settlement_currency | string | Optional |  | Settlement currency  
-apy_display | string | Optional |  | Annual Yield  
-apy_settlement | string | Optional |  | Settlement Annual Yield  
-delivery_time | integer(int32) | Optional |  | Settlement time  
-text | string | Optional |  | Custom order information  
-      
-    
-    {
-      "id": 0,
-      "plan_id": 0,
-      "invest_amount": "string",
-      "settlement_amount": "string",
-      "create_time": 0,
-      "complete_time": 0,
-      "status": "string",
-      "invest_currency": "string",
-      "exercise_currency": "string",
-      "exercise_price": "string",
-      "settlement_price": "string",
-      "settlement_currency": "string",
-      "apy_display": "string",
-      "apy_settlement": "string",
-      "delivery_time": 0,
-      "text": "string"
-    }
-    
-    
-
-##  AutoInvestConfigItem
-
-Investment currency configuration item
-
-Type | Constraints  
----|---  
-object | required: ["coin","max_limit"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-coin | string | Required |  | Currency  
-max_limit | string | Required |  | InvestmentLimit  
-      
-    
-    {
-      "coin": "string",
-      "max_limit": "string"
-    }
-    
-    
-
-##  AutoInvestPlanRecordsResp
-
-PlanExecutionRecordPaginatedResponse
-
-Type | Constraints  
----|---  
-object | required: ["page","page_size","total_page","total","list"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-page | integer(int64) | Required |  | page number  
-page_size | integer(int64) | Required |  | Items per page  
-total_page | integer(int64) | Required |  | TotalPage number  
-total | integer(int64) | Required |  | Total entries  
-list | array | Required |  |   
-  
-**list**
-
-Type | Constraints  
----|---  
-array |   
-  
-**list / items**
-
-Plan execution record item
-
-Type | Constraints  
----|---  
-object | required: ["id","type","money","user_id","plan_id","plan_version","amount","create_time","update_time","status","status_type","side","status_message"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-id | integer(int64) | Required |  | Record ID  
-type | string | Required |  | Type  
-money | string | Required |  | SourceCurrency  
-user_id | integer(int64) | Required |  | User ID  
-plan_id | integer(int64) | Required |  | Plan ID  
-plan_version | integer(int64) | Required |  | PlanVersion  
-amount | string | Required |  | Investment amount  
-create_time | integer(int64) | Required |  | Investment time  
-update_time | integer(int64) | Required |  | Update time  
-status | string | Required |  | Status  
-status_type | integer(int64) | Required |  | Status enum  
-side | integer(int64) | Required |  | 2 = Buy, Other = Sell  
-status_message | string | Required |  | Status description  
-detail | string | Optional |  | Details  
-asset | string | Optional |  | Currency  
-      
-    
-    {
-      "page": 0,
-      "page_size": 0,
-      "total_page": 0,
-      "total": 0,
-      "list": [
-        {
-          "id": 0,
-          "type": "string",
-          "money": "string",
-          "user_id": 0,
-          "plan_id": 0,
-          "plan_version": 0,
-          "amount": "string",
-          "create_time": 0,
-          "update_time": 0,
-          "status": "string",
-          "status_type": 0,
-          "side": 0,
-          "status_message": "string",
-          "detail": "string",
-          "asset": "string"
-        }
-      ]
-    }
-    
-    
-
-##  AutoInvestPlanCreateResp
-
-Create auto invest planResponse
-
-Type | Constraints  
----|---  
-object | required: ["id"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-id | integer(int64) | Required |  | Plan ID  
-amount | string | Optional |  | Per PeriodAuto InvestAmount  
-money | string | Optional |  | Quote currency  
-next_time | integer(int64) | Optional |  | Next execution time  
-period_type | string | Optional |  | Cycle type  
-period_day | integer(int64) | Optional |  | Cycle day  
-period_hour | integer(int64) | Optional |  | CycleHours  
-fund_flow | string | Optional |  | Fund Flow Direction  
-fund_source | string | Optional |  | Fund source  
-      
-    
-    {
-      "id": 0,
-      "amount": "string",
-      "money": "string",
-      "next_time": 0,
-      "period_type": "string",
-      "period_day": 0,
-      "period_hour": 0,
-      "fund_flow": "string",
-      "fund_source": "string"
-    }
-    
-    
-
-##  DualProjectRecommend
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-id | integer(int64) | Optional |  | Product ID  
-category | integer(int32) | Optional |  | Strategy category  
-type | string | Optional |  | `call`: sell high; `put`: buy low  
-invest_currency | string | Optional |  | Investment Token  
-exercise_currency | string | Optional |  | Strike Token  
-apy_display | string | Optional |  | Annual Yield  
-exercise_price | string | Optional |  | Strike price  
-delivery_timest | integer(int64) | Optional |  | Settlement time  
-min_amount | string | Optional |  | Minimum investment amount  
-max_amount | string | Optional |  | Maximum investment amount  
-min_copies | integer(int64) | Optional |  | Minimum Units  
-max_copies | integer(int64) | Optional |  | Maximum Units  
-invest_days | integer(int64) | Optional |  | Lock-up days  
-invest_hours | string | Optional |  | Lock-up hours  
-      
-    
-    {
-      "id": 0,
-      "category": 0,
-      "type": "string",
-      "invest_currency": "string",
-      "exercise_currency": "string",
-      "apy_display": "string",
-      "exercise_price": "string",
-      "delivery_timest": 0,
-      "min_amount": "string",
-      "max_amount": "string",
-      "min_copies": 0,
-      "max_copies": 0,
-      "invest_days": 0,
-      "invest_hours": "string"
-    }
-    
-    
-
-##  FixedTermProduct
-
-Fixed-term earn product
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-id | integer | Optional |  | Product ID  
-name | string | Optional |  | Product name  
-asset | string | Optional |  | Currency  
-lock_up_period | integer | Optional |  | Lock-up period (in days)  
-min_lend_amount | string | Optional |  | Minimum earn amount  
-user_max_lend_amount | string | Optional |  | User maximum earn limit  
-total_lend_amount | string | Optional |  | Platform earn limit  
-year_rate | string | Optional |  | Annual interest rate  
-type | integer | Optional |  | Product type: 1 for regular, 2 for VIP  
-pre_redeem | integer | Optional |  | Whether early redemption is supported: 0 for not supported, 1 for supported  
-reinvest | integer | Optional |  | Whether auto-renewal is supported: 0 for not supported, 1 for supported  
-redeem_account | integer | Optional |  | Whether fixed-to-flexible conversion is supported: 0 for not supported, 1 for supported  
-min_vip | integer | Optional |  | Minimum VIP level requirement, 0-16, 0 means no restriction  
-max_vip | integer | Optional |  | Maximum VIP level requirement (0-16), 0 means no restriction  
-status | integer | Optional |  | Product status: 1 for unlisted, 2 for listed, 3 for delisted  
-create_time | string | Optional |  | Created time  
-user_max_lend_volume | string | Optional |  | User maximum earn amount  
-user_total_amount | string | Optional |  | Total amount the user has invested in earn products  
-sale_status | integer | Optional |  | Sale status: 1 for on sale, 2 for sold out  
-      
-    
-    {
-      "id": 0,
-      "name": "string",
-      "asset": "string",
-      "lock_up_period": 0,
-      "min_lend_amount": "string",
-      "user_max_lend_amount": "string",
-      "total_lend_amount": "string",
-      "year_rate": "string",
-      "type": 0,
-      "pre_redeem": 0,
-      "reinvest": 0,
-      "redeem_account": 0,
-      "min_vip": 0,
-      "max_vip": 0,
-      "status": 0,
-      "create_time": "string",
-      "user_max_lend_volume": "string",
-      "user_total_amount": "string",
-      "sale_status": 0
-    }
-    
-    
-
-##  EarnFixedTermPreRedeemRequest
-
-Type | Constraints  
----|---  
-object | required: ["order_id"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-order_id | string | Required |  | Order ID  
-      
-    
-    {
-      "order_id": "5862476630"
-    }
-    
-    
-
-##  PlaceDualInvestmentOrderParams
-
-Dual Investment Order
-
-Type | Constraints  
----|---  
-object | required: ["plan_id","amount"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-plan_id | string | Required |  | Product ID  
-amount | string | Required |  | Subscription amount  
-text | string | Optional |  | Order custom information. Users can set custom ID with this field. Custom fields must meet the following conditions:  
-  
-1\. Must start with `t-`  
-2\. Excluding `t-`, length cannot exceed 28 bytes  
-3\. Can only contain numbers, letters, underscore(_), hyphen(-) or dot(.)  
-      
-    
-    {
-      "plan_id": "string",
-      "amount": "string",
-      "text": "string"
-    }
-    
-    
-
-##  AutoInvestMinInvestAmountResp
-
-AvailableInvestmentMinimumAmountResponse
-
-Type | Constraints  
----|---  
-object | required: ["min_amount"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-min_amount | string | Required |  | MinimumAmount  
-      
-    
-    {
-      "min_amount": "string"
-    }
-    
-    
-
-##  CreateEarnFixedTermLendResponse
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-code | integer | Optional |  | Return code, 0 means success  
-message | string | Optional |  | Response message  
-data | object | Optional |  | Subscription result  
-timestamp | integer | Optional |  | Response timestamp (in seconds)  
-  
-**data**
-
-Subscription result
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-order_id | integer(int64) | Optional |  | Subscription order ID  
-      
-    
-    {
-      "code": 0,
-      "message": "string",
-      "data": {
-        "order_id": 0
-      },
-      "timestamp": 0
-    }
-    
-    
-
-##  DualGetPlans
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-id | integer(int32) | Optional |  | Product ID  
-instrument_name | string | Optional |  | Product Name  
-type | string | Optional |  | `call`: sell high; `put`: buy low  
-invest_currency | string | Optional |  | Investment Token  
-exercise_currency | string | Optional |  | Strike Token  
-exercise_price | number(double) | Optional |  | Strike price  
-delivery_time | integer(int32) | Optional |  | Settlement time  
-apy_display | string | Optional |  | Annual Yield  
-min_amount | string | Optional |  | Minimum investment amount  
-start_time | integer(int32) | Optional |  | Start Time  
-end_time | integer(int32) | Optional |  | End time  
-status | string | Optional |  | Status:  
-  
-`NOTSTARTED` \- Not started  
-`ONGOING` \- In progress  
-`ENDED` \- Ended  
-      
-    
-    {
-      "id": 0,
-      "instrument_name": "string",
-      "type": "string",
-      "invest_currency": "string",
-      "exercise_currency": "string",
-      "exercise_price": 0,
-      "delivery_time": 0,
-      "apy_display": "string",
-      "min_amount": "string",
-      "start_time": 0,
-      "end_time": 0,
-      "status": "string"
-    }
-    
-    
-
-##  ListEarnFixedTermProductsByAssetResponse
-
-Type | Constraints  
----|---  
-object | required: ["code","message","data","timestamp"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-code | integer | Required |  | Return code, 0 means success  
-message | string | Required |  | Response message  
-data | object | Required | required: ["list"] | Product list data  
-timestamp | integer | Required |  | Response timestamp (in seconds)  
-  
-**data**
-
-Product list data
-
-Type | Constraints  
----|---  
-object | required: ["list"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-list | array | Required |  | Product list  
-  
-**data / list**
-
-Product list
-
-Type | Constraints  
----|---  
-array |   
-  
-**data / list / items**
-
-Fixed-term earn product (compact)
-
-Type | Constraints  
----|---  
-FixedTermProductSimple |   
-      
-    
-    {
-      "code": 0,
-      "message": "string",
-      "data": {
-        "list": [
-          {}
-        ]
-      },
-      "timestamp": 0
-    }
-    
-    
-
 ##  AwardListStruct
 
 Type | Constraints  
@@ -6969,68 +6353,7 @@ should_bonus_stamp | integer | Required |  | Scheduled distribution timestamp
     
     
 
-##  ListEarnFixedTermLendsResponse
-
-Type | Constraints  
----|---  
-object | required: ["code","message","data","timestamp"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-code | integer | Required |  | Return code, 0 means success  
-message | string | Required |  | Response message  
-data | object | Required | required: ["list","total"] | Subscription order list data  
-timestamp | integer | Required |  | Response timestamp (in seconds)  
-  
-**data**
-
-Subscription order list data
-
-Type | Constraints  
----|---  
-object | required: ["list","total"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-list | array | Required |  | Subscription order list  
-total | integer | Required |  | Total Records  
-  
-**data / list**
-
-Subscription order list
-
-Type | Constraints  
----|---  
-array |   
-  
-**data / list / items**
-
-Fixed-term earn subscription order
-
-Type | Constraints  
----|---  
-FixedTermLendOrder |   
-      
-    
-    {
-      "code": 0,
-      "message": "string",
-      "data": {
-        "list": [
-          {}
-        ],
-        "total": 0
-      },
-      "timestamp": 0
-    }
-    
-    
-
-##  SwapCoinStruct
+##  PlaceDualInvestmentOrder
 
 Type | Constraints  
 ---|---  
@@ -7040,96 +6363,105 @@ object |
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-id | integer | Optional |  | Order ID  
-pid | integer | Optional |  | Product ID  
-uid | integer | Optional |  | User ID  
-coin | string | Optional |  | Currency  
-type | integer | Optional |  | Type 0-Staking 1-Redemption  
-subtype | string | Optional |  | SubType  
-amount | string | Optional |  | Amount  
-exchange_rate | string | Optional |  | Exchange ratio  
-exchange_amount | string | Optional |  | Redemption Amount  
-updateStamp | integer | Optional |  | Update timestamp  
-createStamp | integer | Optional |  | Transaction timestamp  
-status | integer | Optional |  | status 1-success  
-protocol_type | integer | Optional |  | DEFI Protocol Type  
-client_order_id | string | Optional |  | Reference ID  
-source | string | Optional |  | Order Origin  
+id | integer(int32) | Optional |  | Order ID  
+plan_id | integer(int32) | Optional |  | Product ID  
+invest_amount | string | Optional |  | Investment Quantity  
+settlement_amount | string | Optional |  | Settlement Quantity  
+create_time | integer(int32) | Optional |  | Created time  
+complete_time | integer(int32) | Optional |  | Completed Time  
+status | string | Optional |  | Status:  
+  
+`INIT`-Created  
+`SETTLEMENT_SUCCESS`-Settlement Success  
+`SETTLEMENT_PROCESSING`-Settlement Processing  
+`CANCELED`-Canceled  
+`FAILED`-Failed  
+invest_currency | string | Optional |  | Investment Token  
+exercise_currency | string | Optional |  | Strike Token  
+exercise_price | string | Optional |  | Strike price  
+settlement_price | string | Optional |  | Settlement price  
+settlement_currency | string | Optional |  | Settlement currency  
+apy_display | string | Optional |  | Annual Yield  
+apy_settlement | string | Optional |  | Settlement Annual Yield  
+delivery_time | integer(int32) | Optional |  | Settlement time  
+text | string | Optional |  | Custom order information  
       
     
     {
       "id": 0,
-      "pid": 0,
-      "uid": 0,
-      "coin": "string",
-      "type": 0,
-      "subtype": "string",
-      "amount": "string",
-      "exchange_rate": "string",
-      "exchange_amount": "string",
-      "updateStamp": 0,
-      "createStamp": 0,
-      "status": 0,
-      "protocol_type": 0,
-      "client_order_id": "string",
-      "source": "string"
+      "plan_id": 0,
+      "invest_amount": "string",
+      "settlement_amount": "string",
+      "create_time": 0,
+      "complete_time": 0,
+      "status": "string",
+      "invest_currency": "string",
+      "exercise_currency": "string",
+      "exercise_price": "string",
+      "settlement_price": "string",
+      "settlement_currency": "string",
+      "apy_display": "string",
+      "apy_settlement": "string",
+      "delivery_time": 0,
+      "text": "string"
     }
     
     
 
-##  ListEarnFixedTermHistoryResponse
+##  FixedTermLendRequest
+
+Subscription request
 
 Type | Constraints  
 ---|---  
-object |   
+object | required: ["product_id","amount"]  
   
 **Properties**
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-code | integer | Optional |  | Return code, 0 means success  
-message | string | Optional |  | Response message  
-data | object | Optional |  |   
-timestamp | integer | Optional |  | Response timestamp (in seconds)  
-  
-**data**
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-list | array | Optional |  |   
-total | integer | Optional |  | Total Records  
-  
-**data / list**
-
-Type | Constraints  
----|---  
-array |   
-  
-**data / list / items**
-
-Fixed-term earn history records
-
-Type | Constraints  
----|---  
-FixedTermHistoryRecord | required: ["id","user_id","asset","product_id","status","create_time","create_at"]  
+product_id | integer | Required |  | Product ID  
+amount | string | Required |  | Subscription amount  
+year_rate | string | Optional |  | Annual interest rate  
+reinvest_status | integer | Optional |  | Auto-renewal status: 0 for disabled, 1 for enabled  
+redeem_account_type | integer | Optional |  | Redemption payout account type: 1 for spot account  
+financial_rate_id | integer | Optional |  | Interest rate boost coupon ID, 0 means not used  
+sub_business | integer | Optional |  | Sub-business type  
       
     
     {
-      "code": 0,
-      "message": "string",
-      "data": {
-        "list": [
-          {}
-        ],
-        "total": 0
-      },
-      "timestamp": 0
+      "product_id": 0,
+      "amount": "string",
+      "year_rate": "string",
+      "reinvest_status": 0,
+      "redeem_account_type": 0,
+      "financial_rate_id": 0,
+      "sub_business": 0
+    }
+    
+    
+
+##  DualGetBalance
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+user_asset_usdt | string | Optional |  | User Assets in USDT Equivalent  
+user_asset_btc | string | Optional |  | User Assets in BTC Equivalent  
+user_total_interest_usdt | string | Optional |  | Total User Interest in USDT Equivalent  
+user_total_interest_btc | string | Optional |  | Total User Interest in BTC Equivalent  
+      
+    
+    {
+      "user_asset_usdt": "string",
+      "user_asset_btc": "string",
+      "user_total_interest_usdt": "string",
+      "user_total_interest_btc": "string"
     }
     
     
@@ -7179,84 +6511,6 @@ ratio | string | Required |  | Ratio，e.g.100
           "ratio": "string"
         }
       ]
-    }
-    
-    
-
-##  AutoInvestOrderItem
-
-Auto invest order item
-
-Type | Constraints  
----|---  
-object | required: ["id","type","amount","plan_id","side","asset","record_id","total_money","market","price","create_time","total","fund_flow","error_code","error_msg","status"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-id | integer(int64) | Required |  | Order ID  
-type | string | Required |  | Type  
-amount | string | Required |  | Size  
-plan_id | integer(int64) | Required |  | Plan ID  
-side | integer(int64) | Required |  | direction  
-asset | string | Required |  | Currency  
-record_id | integer(int64) | Required |  | Record ID  
-total_money | string | Required |  | TotalAmount  
-market | string | Required |  | Currency pair  
-price | string | Required |  | Price  
-create_time | integer(int64) | Required |  | Creation time (Unix timestamp)  
-total | string | Required |  | Total  
-fund_flow | string | Required |  | Fund Flow Direction  
-error_code | integer(int64) | Required |  | Error code  
-error_msg | string | Required |  | Error message  
-status | integer(int64) | Required |  | Status  
-      
-    
-    {
-      "id": 0,
-      "type": "string",
-      "amount": "string",
-      "plan_id": 0,
-      "side": 0,
-      "asset": "string",
-      "record_id": 0,
-      "total_money": "string",
-      "market": "string",
-      "price": "string",
-      "create_time": 0,
-      "total": "string",
-      "fund_flow": "string",
-      "error_code": 0,
-      "error_msg": "string",
-      "status": 0
-    }
-    
-    
-
-##  AutoInvestCoinsItem
-
-Currency item supporting auto invest
-
-Type | Constraints  
----|---  
-object | required: ["key","value","asset_icon_url"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-key | string | Required |  | Currency code  
-value | string | Required |  | Currency name  
-asset_icon_url | string | Required |  | Currency icon URL  
-sort | integer(int64) | Optional |  | Sort  
-      
-    
-    {
-      "key": "string",
-      "value": "string",
-      "asset_icon_url": "string",
-      "sort": 0
     }
     
     
@@ -7387,48 +6641,23 @@ amount | string | Required |  |
     
     
 
-##  DualOrderRefundParams
+##  AutoInvestPlanStop
 
-Dual-currency order early redemption request
-
-Type | Constraints  
----|---  
-object | required: ["order_id","req_id"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-order_id | string | Required |  | Order ID  
-req_id | string | Required |  | Request ID returned by order-refund-preview  
-      
-    
-    {
-      "order_id": "string",
-      "req_id": "string"
-    }
-    
-    
-
-##  AutoInvestPlanAddPosition
-
-Add position immediatelyRequest
+StopAuto invest planRequest
 
 Type | Constraints  
 ---|---  
-object | required: ["plan_id","amount"]  
+object | required: ["plan_id"]  
   
 **Properties**
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
 plan_id | integer(int64) | Required |  | Plan ID  
-amount | string | Required |  | Amount  
       
     
     {
-      "plan_id": 0,
-      "amount": "string"
+      "plan_id": 0
     }
     
     
@@ -7458,7 +6687,7 @@ effective_time_duration | integer(int64) | Optional |  | Effective duration in s
     
     
 
-##  DualOrderRefundPreview
+##  SwapCoinStruct
 
 Type | Constraints  
 ---|---  
@@ -7468,113 +6697,817 @@ object |
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-create_timest | integer(int64) | Optional |  | Order creation timestamp  
-delivery_timest | integer(int64) | Optional |  | Order delivery timestamp  
-exercise_price | string | Optional |  | Strike price  
-invest_amount | string | Optional |  | Investment amount  
-invest_currency | string | Optional |  | Investment Token  
-name | string | Optional |  | Order name identifier  
-order_id | integer(int64) | Optional |  | Order ID  
-req_id | string | Optional |  | Request ID used for redemption, returned by GET /earn/dual/order-refund-preview. The request to POST /earn/dual/order-refund requires order_id and req_id.  
-refund_service_charge | integer(int64) | Optional |  | Refund fee  
-settle_price | string | Optional |  | Settlement price  
-settlement_amount | string | Optional |  | Settlement amount  
-settlement_currency | string | Optional |  | Settlement currency  
-settlement_interest | string | Optional |  | Settlement interest  
-settlement_principle | string | Optional |  | Settlement principal  
-type | string | Optional |  | `call`: sell high; `put`: buy low  
-money_back_timest | integer(int64) | Optional |  | Redemption time  
+id | integer | Optional |  | Order ID  
+pid | integer | Optional |  | Product ID  
+uid | integer | Optional |  | User ID  
+coin | string | Optional |  | Currency  
+type | integer | Optional |  | Type 0-Staking 1-Redemption  
+subtype | string | Optional |  | SubType  
+amount | string | Optional |  | Amount  
+exchange_rate | string | Optional |  | Exchange ratio  
+exchange_amount | string | Optional |  | Redemption Amount  
+updateStamp | integer | Optional |  | Update timestamp  
+createStamp | integer | Optional |  | Transaction timestamp  
+status | integer | Optional |  | status 1-success  
+protocol_type | integer | Optional |  | DEFI Protocol Type  
+client_order_id | string | Optional |  | Reference ID  
+source | string | Optional |  | Order Origin  
       
     
     {
-      "create_timest": 0,
-      "delivery_timest": 0,
-      "exercise_price": "string",
-      "invest_amount": "string",
-      "invest_currency": "string",
-      "name": "string",
-      "order_id": 0,
-      "req_id": "string",
-      "refund_service_charge": 0,
-      "settle_price": "string",
-      "settlement_amount": "string",
-      "settlement_currency": "string",
-      "settlement_interest": "string",
-      "settlement_principle": "string",
-      "type": "string",
-      "money_back_timest": 0
+      "id": 0,
+      "pid": 0,
+      "uid": 0,
+      "coin": "string",
+      "type": 0,
+      "subtype": "string",
+      "amount": "string",
+      "exchange_rate": "string",
+      "exchange_amount": "string",
+      "updateStamp": 0,
+      "createStamp": 0,
+      "status": 0,
+      "protocol_type": 0,
+      "client_order_id": "string",
+      "source": "string"
     }
     
     
 
-##  AutoInvestPlanStop
+##  AutoInvestPlanRecordsResp
 
-StopAuto invest planRequest
+PlanExecutionRecordPaginatedResponse
 
 Type | Constraints  
 ---|---  
-object | required: ["plan_id"]  
+object | required: ["page","page_size","total_page","total","list"]  
   
 **Properties**
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
+page | integer(int64) | Required |  | page number  
+page_size | integer(int64) | Required |  | Items per page  
+total_page | integer(int64) | Required |  | TotalPage number  
+total | integer(int64) | Required |  | Total entries  
+list | array | Required |  |   
+  
+**list**
+
+Type | Constraints  
+---|---  
+array |   
+  
+**list / items**
+
+Plan execution record item
+
+Type | Constraints  
+---|---  
+object | required: ["id","type","money","user_id","plan_id","plan_version","amount","create_time","update_time","status","status_type","side","status_message"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+id | integer(int64) | Required |  | Record ID  
+type | string | Required |  | Type  
+money | string | Required |  | SourceCurrency  
+user_id | integer(int64) | Required |  | User ID  
 plan_id | integer(int64) | Required |  | Plan ID  
+plan_version | integer(int64) | Required |  | PlanVersion  
+amount | string | Required |  | Investment amount  
+create_time | integer(int64) | Required |  | Investment time  
+update_time | integer(int64) | Required |  | Update time  
+status | string | Required |  | Status  
+status_type | integer(int64) | Required |  | Status enum  
+side | integer(int64) | Required |  | 2 = Buy, Other = Sell  
+status_message | string | Required |  | Status description  
+detail | string | Optional |  | Details  
+asset | string | Optional |  | Currency  
       
     
     {
-      "plan_id": 0
+      "page": 0,
+      "page_size": 0,
+      "total_page": 0,
+      "total": 0,
+      "list": [
+        {
+          "id": 0,
+          "type": "string",
+          "money": "string",
+          "user_id": 0,
+          "plan_id": 0,
+          "plan_version": 0,
+          "amount": "string",
+          "create_time": 0,
+          "update_time": 0,
+          "status": "string",
+          "status_type": 0,
+          "side": 0,
+          "status_message": "string",
+          "detail": "string",
+          "asset": "string"
+        }
+      ]
     }
     
     
 
-##  FixedTermHistoryRecord
+##  CreateEarnFixedTermLendResponse
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+code | integer | Optional |  | Return code, 0 means success  
+message | string | Optional |  | Response message  
+data | object | Optional |  | Subscription result  
+timestamp | integer | Optional |  | Response timestamp (in seconds)  
+  
+**data**
+
+Subscription result
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+order_id | integer(int64) | Optional |  | Subscription order ID  
+      
+    
+    {
+      "code": 0,
+      "message": "string",
+      "data": {
+        "order_id": 0
+      },
+      "timestamp": 0
+    }
+    
+    
+
+##  OrderListStruct
+
+Type | Constraints  
+---|---  
+object | required: ["page","pageSize","pageCount","totalCount","list"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+page | integer | Required |  | Page  
+pageSize | integer | Required |  | Items per page  
+pageCount | integer | Required |  | Total pages  
+totalCount | integer | Required |  | Total entries  
+list | array | Required |  |   
+  
+**list**
+
+Type | Constraints  
+---|---  
+array |   
+  
+**list / items**
+
+Type | Constraints  
+---|---  
+object | required: ["pid","coin","amount","type","status","redeem_stamp","createStamp","exchange_amount","fee"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+pid | integer | Required |  | Product ID  
+coin | string | Required |  | Staked and redeemed currencies  
+amount | string | Required |  | Amount  
+type | integer | Required |  | Type 0-Staking 1-Redemption  
+status | integer | Required |  | Status. 1 - success, 3 - delayed redemption in progress, 6 - redemption cancellation order  
+redeem_stamp | integer | Required |  | Redemption credit time  
+createStamp | integer | Required |  | Order time  
+exchange_amount | string | Required |  | Exchange rate  
+fee | string | Required |  | fee  
+      
+    
+    {
+      "page": 0,
+      "pageSize": 0,
+      "pageCount": 0,
+      "totalCount": 0,
+      "list": [
+        {
+          "pid": 0,
+          "coin": "string",
+          "amount": "string",
+          "type": 0,
+          "status": 0,
+          "redeem_stamp": 0,
+          "createStamp": 0,
+          "exchange_amount": "string",
+          "fee": "string"
+        }
+      ]
+    }
+    
+    
+
+##  AutoInvestPlanListInfoResp
+
+Auto invest planListPaginatedResponse
+
+Type | Constraints  
+---|---  
+object | required: ["page","page_size","page_count","total_count","list"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+page | integer(int64) | Required |  | page number  
+page_size | integer(int64) | Required |  | Items per page  
+page_count | integer(int64) | Required |  | Total pages  
+total_count | integer(int64) | Required |  | Total entries  
+list | array | Required |  | PlanList  
+  
+**list**
+
+PlanList
+
+Type | Constraints  
+---|---  
+array |   
+  
+**list / items**
+
+Auto invest planDetails
+
+Type | Constraints  
+---|---  
+object | required: ["id","name","create_time","update_time","user_id","money","amount","period_type","period_day","period_hour","portfolio","next_time","period","fund_source","fund_flow"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+id | integer(int64) | Required |  | Plan ID  
+version | integer(int64) | Optional |  | PlanVersion  
+name | string | Required |  | Plan name  
+create_time | integer(int64) | Required |  | Creation time (Unix timestamp)  
+update_time | integer(int64) | Required |  | Update time (Unix timestamp)  
+user_id | integer(int64) | Required |  | User ID  
+money | string | Required |  | Quote Currency  
+amount | string | Required |  | Per PeriodInvestment amount  
+period_type | string | Required |  | Cycle type（e.g., monthly）  
+period_day | integer(int64) | Required |  | Cycle day  
+period_hour | integer(int64) | Required |  | CycleHours  
+portfolio | array | Required |  | Portfolio  
+next_time | integer(int64) | Required |  | Next execution time (Unix timestamp)  
+period | integer(int64) | Required |  | Executed periods  
+fund_source | string | Required |  | Fund source（spot/earn）  
+fund_flow | string | Required |  | Fund flow direction (auto_invest/earn)  
+  
+**list / items / portfolio**
+
+Portfolio
+
+Type | Constraints  
+---|---  
+array |   
+  
+**list / items / portfolio / items**
+
+Auto invest plan portfolio item
+
+Type | Constraints  
+---|---  
+object | required: ["asset","ratio","cum_invest","cum_hold","cum_redeem","avg_price","redeem_status","lend_amount"]  
+      
+    
+    {
+      "page": 0,
+      "page_size": 0,
+      "page_count": 0,
+      "total_count": 0,
+      "list": [
+        {
+          "id": 0,
+          "version": 0,
+          "name": "string",
+          "create_time": 0,
+          "update_time": 0,
+          "user_id": 0,
+          "money": "string",
+          "amount": "string",
+          "period_type": "string",
+          "period_day": 0,
+          "period_hour": 0,
+          "portfolio": [],
+          "next_time": 0,
+          "period": 0,
+          "fund_source": "string",
+          "fund_flow": "string"
+        }
+      ]
+    }
+    
+    
+
+##  AutoInvestOrderItem
+
+Auto invest order item
+
+Type | Constraints  
+---|---  
+object | required: ["id","type","amount","plan_id","side","asset","record_id","total_money","market","price","create_time","total","fund_flow","error_code","error_msg","status"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+id | integer(int64) | Required |  | Order ID  
+type | string | Required |  | Type  
+amount | string | Required |  | Size  
+plan_id | integer(int64) | Required |  | Plan ID  
+side | integer(int64) | Required |  | direction  
+asset | string | Required |  | Currency  
+record_id | integer(int64) | Required |  | Record ID  
+total_money | string | Required |  | TotalAmount  
+market | string | Required |  | Currency pair  
+price | string | Required |  | Price  
+create_time | integer(int64) | Required |  | Creation time (Unix timestamp)  
+total | string | Required |  | Total  
+fund_flow | string | Required |  | Fund Flow Direction  
+error_code | integer(int64) | Required |  | Error code  
+error_msg | string | Required |  | Error message  
+status | integer(int64) | Required |  | Status  
+      
+    
+    {
+      "id": 0,
+      "type": "string",
+      "amount": "string",
+      "plan_id": 0,
+      "side": 0,
+      "asset": "string",
+      "record_id": 0,
+      "total_money": "string",
+      "market": "string",
+      "price": "string",
+      "create_time": 0,
+      "total": "string",
+      "fund_flow": "string",
+      "error_code": 0,
+      "error_msg": "string",
+      "status": 0
+    }
+    
+    
+
+##  AutoInvestMinInvestAmountResp
+
+AvailableInvestmentMinimumAmountResponse
+
+Type | Constraints  
+---|---  
+object | required: ["min_amount"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+min_amount | string | Required |  | MinimumAmount  
+      
+    
+    {
+      "min_amount": "string"
+    }
+    
+    
+
+##  PlaceDualStockInvestmentOrderParams
+
+Stock dual investment order request
+
+Type | Constraints  
+---|---  
+object | required: ["plan_id","amount"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+plan_id | string | Required |  | Product ID  
+amount | string | Required |  | Subscription amount  
+text | string | Optional |  | Order custom information. Users can set custom ID with this field. Custom fields must meet the following conditions:  
+  
+1\. Must start with `t-`  
+2\. Excluding `t-`, length cannot exceed 28 bytes  
+3\. Can only contain numbers, letters, underscore(_), hyphen(-) or dot(.)  
+hit_spot | integer | Optional | enum: [0,1] | Whether to use the spot account to fund a buy-low (put) subscription. `1` selects the account; omitted or other values leave it unselected.  
+hit_stock | integer | Optional | enum: [0,1] | Whether to use the stock account to fund a buy-low (put) subscription. `1` selects the account; omitted or other values leave it unselected.  
+hit_simple | integer | Optional | enum: [0,1] | Whether to use the Simple Earn account to fund a buy-low (put) subscription. `1` selects the account; omitted or other values leave it unselected.  
+      
+    
+    {
+      "plan_id": "string",
+      "amount": "string",
+      "text": "string",
+      "hit_spot": 1,
+      "hit_stock": 0,
+      "hit_simple": 0
+    }
+    
+    
+
+##  AutoInvestConfigItem
+
+Investment currency configuration item
+
+Type | Constraints  
+---|---  
+object | required: ["coin","max_limit"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+coin | string | Required |  | Currency  
+max_limit | string | Required |  | InvestmentLimit  
+      
+    
+    {
+      "coin": "string",
+      "max_limit": "string"
+    }
+    
+    
+
+##  CreateEarnFixedTermPreRedeemResponse
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+code | integer | Optional |  | Return code, 0 means success  
+message | string | Optional |  | Response message  
+data | object | Optional |  | Redemption result (empty object on success)  
+timestamp | integer | Optional |  | Response timestamp (in seconds)  
+      
+    
+    {
+      "code": 0,
+      "message": "string",
+      "data": {},
+      "timestamp": 0
+    }
+    
+    
+
+##  DualGetOrders
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+id | integer(int32) | Optional |  | Order ID  
+plan_id | integer(int32) | Optional |  | Product ID  
+invest_amount | string | Optional |  | Investment Quantity  
+settlement_amount | string | Optional |  | Settlement Quantity  
+create_time | integer(int32) | Optional |  | Created time  
+complete_time | integer(int32) | Optional |  | Completed Time  
+status | string | Optional |  | Status:  
+  
+`INIT`-Created  
+`SETTLEMENT_SUCCESS`-Settlement Success  
+`SETTLEMENT_PROCESSING`-Settlement Processing  
+`CANCELED`-Canceled  
+`FAILED`-Failed  
+invest_currency | string | Optional |  | Investment Token  
+exercise_currency | string | Optional |  | Strike Token  
+exercise_price | string | Optional |  | Strike price  
+settlement_price | string | Optional |  | Settlement price  
+settlement_currency | string | Optional |  | Settlement currency  
+apy_display | string | Optional |  | Annual Yield  
+apy_settlement | string | Optional |  | Settlement Annual Yield  
+delivery_time | integer(int32) | Optional |  | Settlement time  
+text | string | Optional |  | Custom order information  
+      
+    
+    {
+      "id": 0,
+      "plan_id": 0,
+      "invest_amount": "string",
+      "settlement_amount": "string",
+      "create_time": 0,
+      "complete_time": 0,
+      "status": "string",
+      "invest_currency": "string",
+      "exercise_currency": "string",
+      "exercise_price": "string",
+      "settlement_price": "string",
+      "settlement_currency": "string",
+      "apy_display": "string",
+      "apy_settlement": "string",
+      "delivery_time": 0,
+      "text": "string"
+    }
+    
+    
+
+##  ListEarnFixedTermHistoryResponse
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+code | integer | Optional |  | Return code, 0 means success  
+message | string | Optional |  | Response message  
+data | object | Optional |  |   
+timestamp | integer | Optional |  | Response timestamp (in seconds)  
+  
+**data**
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+list | array | Optional |  |   
+total | integer | Optional |  | Total Records  
+  
+**data / list**
+
+Type | Constraints  
+---|---  
+array |   
+  
+**data / list / items**
 
 Fixed-term earn history records
 
 Type | Constraints  
 ---|---  
-object | required: ["id","user_id","asset","product_id","status","create_time","create_at"]  
+FixedTermHistoryRecord | required: ["id","user_id","asset","product_id","status","create_time","create_at"]  
+      
+    
+    {
+      "code": 0,
+      "message": "string",
+      "data": {
+        "list": [
+          {}
+        ],
+        "total": 0
+      },
+      "timestamp": 0
+    }
+    
+    
+
+##  ListEarnFixedTermProductsByAssetResponse
+
+Type | Constraints  
+---|---  
+object | required: ["code","message","data","timestamp"]  
   
 **Properties**
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-id | integer | Required |  | Record ID  
-order_id | integer(int64) | Optional |  | Order ID  
-user_id | integer(int64) | Required |  | User ID  
-asset | string | Required |  | Currency  
-uniq_time | string | Optional |  | Unique time identifier (date)  
-bonus_id | integer | Optional |  | Reward campaign ID  
-product_id | integer | Required |  | Product ID  
-bonus_asset | string | Optional |  | Reward currency  
-total_principal | string | Optional |  | Total principal  
-amount | string | Optional |  | Amount  
-asset_price | string | Optional |  | Currency price  
-status | integer | Required |  | Status  
-detail | string | Optional |  | Detail description  
-create_time | string | Required |  | Created time  
-create_at | integer | Required |  | Creation timestamp (in seconds)  
-lock_up_period | integer | Optional |  | Term  
+code | integer | Required |  | Return code, 0 means success  
+message | string | Required |  | Response message  
+data | object | Required | required: ["list"] | Product list data  
+timestamp | integer | Required |  | Response timestamp (in seconds)  
+  
+**data**
+
+Product list data
+
+Type | Constraints  
+---|---  
+object | required: ["list"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+list | array | Required |  | Product list  
+  
+**data / list**
+
+Product list
+
+Type | Constraints  
+---|---  
+array |   
+  
+**data / list / items**
+
+Fixed-term earn product (compact)
+
+Type | Constraints  
+---|---  
+FixedTermProductSimple |   
+      
+    
+    {
+      "code": 0,
+      "message": "string",
+      "data": {
+        "list": [
+          {}
+        ]
+      },
+      "timestamp": 0
+    }
+    
+    
+
+##  FindCoinStruct
+
+Type | Constraints  
+---|---  
+array |   
+  
+**items**
+
+Type | Constraints  
+---|---  
+object | required: ["pid","currencyRewards","exchangeRate","redeemPeriod","protocolName","maxStakeAmount","minStakeAmount","estimateApr","currency","isDefi","productType","exchangeRateReserve"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+pid | integer | Required |  | Product ID  
+productType | integer | Required |  | Project type 0-voucher 1-locked position 2-US Treasury bond  
+isDefi | integer | Required |  | Is DEFI protocol 0-no 1-yes  
+currency | string | Required |  | Staked currencies (multiple entries separated by commas)  
+estimateApr | string | Required |  | Estimated yield rate  
+minStakeAmount | string | Required |  | Minimum staked amount  
+maxStakeAmount | string | Required |  | Maximum staked amount  
+protocolName | string | Required |  | Protocol name  
+redeemPeriod | string | Required |  | Redemption period (days)  
+exchangeRate | string | Required |  | Exchange rate  
+exchangeRateReserve | string | Required |  | Reverse exchange rate  
+extraInterest | array | Optional |  | Additional rewards  
+currencyRewards | array | Required |  | Reward currency information  
+  
+**items / extraInterest**
+
+Additional rewards
+
+Type | Constraints  
+---|---  
+array |   
+  
+**items / extraInterest / items**
+
+Type | Constraints  
+---|---  
+object | required: ["start_time","segment_interest","end_time","reward_coin"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+start_time | string | Required |  | Start timestamp  
+end_time | string | Required |  | End Timestamp  
+reward_coin | string | Required |  | Additional reward currency  
+segment_interest | array | Required |  | Tiered reward information  
+  
+**items / extraInterest / items / segment_interest**
+
+Tiered reward information
+
+Type | Constraints  
+---|---  
+array |   
+  
+**items / extraInterest / items / segment_interest / items**
+
+Type | Constraints  
+---|---  
+object | required: ["money_min","money_rate","money_max"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+money_min | string | Required |  | Tiered lower value  
+money_max | string | Required |  | Tiered upper value  
+money_rate | string | Required |  | Tiered interest rate  
+  
+**items / currencyRewards**
+
+Reward currency information
+
+Type | Constraints  
+---|---  
+array |   
+  
+**items / currencyRewards / items**
+
+Type | Constraints  
+---|---  
+object | required: ["apr","reward_delay_days","reward_coin","interest_delay_days"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+apr | string | Required |  | Base interest rate  
+reward_coin | string | Required |  | Reward currency  
+reward_delay_days | string | Required |  | Dividend day -1 indicates dividends are distributed upon redemption  
+interest_delay_days | string | Required |  | Interest accrual day  
+      
+    
+    [
+      {
+        "pid": 0,
+        "productType": 0,
+        "isDefi": 0,
+        "currency": "string",
+        "estimateApr": "string",
+        "minStakeAmount": "string",
+        "maxStakeAmount": "string",
+        "protocolName": "string",
+        "redeemPeriod": "string",
+        "exchangeRate": "string",
+        "exchangeRateReserve": "string",
+        "extraInterest": [
+          {}
+        ],
+        "currencyRewards": [
+          {}
+        ]
+      }
+    ]
+    
+    
+
+##  FixedTermProductSimple
+
+Fixed-term earn product (compact)
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+id | integer | Optional |  | Product ID  
+asset | string | Optional |  | Currency  
+lock_up_period | integer | Optional |  | Lock-up period (in days)  
+year_rate | string | Optional |  | Annual interest rate  
+type | integer | Optional |  | Product type: 1 for regular, 2 for VIP  
+pre_redeem | integer | Optional |  | Whether early redemption is supported: 0 for not supported, 1 for supported  
+reinvest | integer | Optional |  | Whether auto-renewal is supported: 0 for not supported, 1 for supported  
+simple_earn | integer | Optional |  | Whether fixed-to-flexible conversion is supported: 0 for not supported, 1 for supported  
+min_vip | integer | Optional |  | Minimum VIP level requirement, 0 means no restriction  
+max_vip | integer | Optional |  | Maximum VIP level requirement, 0 means no restriction  
+sale_status | integer | Optional |  | Sale status: 1 for on sale, 2 for sold out  
       
     
     {
       "id": 0,
-      "order_id": 0,
-      "user_id": 0,
       "asset": "string",
-      "uniq_time": "string",
-      "bonus_id": 0,
-      "product_id": 0,
-      "bonus_asset": "string",
-      "total_principal": "string",
-      "amount": "string",
-      "asset_price": "string",
-      "status": 0,
-      "detail": "string",
-      "create_time": "string",
-      "create_at": 0,
-      "lock_up_period": 0
+      "lock_up_period": 0,
+      "year_rate": "string",
+      "type": 0,
+      "pre_redeem": 0,
+      "reinvest": 0,
+      "simple_earn": 0,
+      "min_vip": 0,
+      "max_vip": 0,
+      "sale_status": 0
     }
     
     
@@ -7702,9 +7635,9 @@ icon | string | Optional |  | Currency icon URL
     
     
 
-##  FixedTermProductSimple
+##  FixedTermProduct
 
-Fixed-term earn product (compact)
+Fixed-term earn product
 
 Type | Constraints  
 ---|---  
@@ -7715,83 +7648,46 @@ object |
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
 id | integer | Optional |  | Product ID  
+name | string | Optional |  | Product name  
 asset | string | Optional |  | Currency  
 lock_up_period | integer | Optional |  | Lock-up period (in days)  
+min_lend_amount | string | Optional |  | Minimum earn amount  
+user_max_lend_amount | string | Optional |  | User maximum earn limit  
+total_lend_amount | string | Optional |  | Platform earn limit  
 year_rate | string | Optional |  | Annual interest rate  
 type | integer | Optional |  | Product type: 1 for regular, 2 for VIP  
 pre_redeem | integer | Optional |  | Whether early redemption is supported: 0 for not supported, 1 for supported  
 reinvest | integer | Optional |  | Whether auto-renewal is supported: 0 for not supported, 1 for supported  
-simple_earn | integer | Optional |  | Whether fixed-to-flexible conversion is supported: 0 for not supported, 1 for supported  
-min_vip | integer | Optional |  | Minimum VIP level requirement, 0 means no restriction  
-max_vip | integer | Optional |  | Maximum VIP level requirement, 0 means no restriction  
+redeem_account | integer | Optional |  | Whether fixed-to-flexible conversion is supported: 0 for not supported, 1 for supported  
+min_vip | integer | Optional |  | Minimum VIP level requirement, 0-16, 0 means no restriction  
+max_vip | integer | Optional |  | Maximum VIP level requirement (0-16), 0 means no restriction  
+status | integer | Optional |  | Product status: 1 for unlisted, 2 for listed, 3 for delisted  
+create_time | string | Optional |  | Created time  
+user_max_lend_volume | string | Optional |  | User maximum earn amount  
+user_total_amount | string | Optional |  | Total amount the user has invested in earn products  
 sale_status | integer | Optional |  | Sale status: 1 for on sale, 2 for sold out  
       
     
     {
       "id": 0,
+      "name": "string",
       "asset": "string",
       "lock_up_period": 0,
+      "min_lend_amount": "string",
+      "user_max_lend_amount": "string",
+      "total_lend_amount": "string",
       "year_rate": "string",
       "type": 0,
       "pre_redeem": 0,
       "reinvest": 0,
-      "simple_earn": 0,
+      "redeem_account": 0,
       "min_vip": 0,
       "max_vip": 0,
-      "sale_status": 0
-    }
-    
-    
-
-##  FixedTermCouponInfo
-
-Interest rate boost coupon information
-
-Type | Constraints  
----|---  
-object | required: ["id","business","user_id","asset","order_id","financial_rate_id","buy_limit_low","buy_limit_high","rate_day","rate_ratio","coupon_days","coupon_principal","coupon_year_rate","coupon_interest","status","finish_time","create_time"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-id | integer | Required |  | Interest rate boost coupon record ID  
-business | integer | Required |  | Business Type  
-user_id | integer(int64) | Required |  | User ID  
-asset | string | Required |  | Currency  
-order_id | integer(int64) | Required |  | Associated order ID  
-financial_rate_id | integer | Required |  | Interest rate boost coupon ID  
-buy_limit_low | string | Required |  | Minimum subscription amount for interest rate boost coupon  
-buy_limit_high | string | Required |  | Maximum subscription amount for interest rate boost coupon  
-rate_day | integer | Required |  | Interest rate boost days  
-rate_ratio | string | Required |  | Interest rate boost percentage  
-coupon_days | integer | Required |  | Actual interest rate boost days  
-coupon_principal | string | Required |  | Principal for interest rate boost calculation  
-coupon_year_rate | string | Required |  | Interest rate boost APR  
-coupon_interest | string | Required |  | Interest generated from rate boost  
-status | integer | Required |  | Status: 1 for active, 2 for settled  
-finish_time | string | Required |  | Settlement time  
-create_time | string | Required |  | Created time  
-      
-    
-    {
-      "id": 0,
-      "business": 0,
-      "user_id": 0,
-      "asset": "string",
-      "order_id": 0,
-      "financial_rate_id": 0,
-      "buy_limit_low": "string",
-      "buy_limit_high": "string",
-      "rate_day": 0,
-      "rate_ratio": "string",
-      "coupon_days": 0,
-      "coupon_principal": "string",
-      "coupon_year_rate": "string",
-      "coupon_interest": "string",
       "status": 0,
-      "finish_time": "string",
-      "create_time": "string"
+      "create_time": "string",
+      "user_max_lend_volume": "string",
+      "user_total_amount": "string",
+      "sale_status": 0
     }
     
     
@@ -7873,6 +7769,59 @@ LadderApr | required: ["apr","left","right"]
     
     
 
+##  FixedTermCouponInfo
+
+Interest rate boost coupon information
+
+Type | Constraints  
+---|---  
+object | required: ["id","business","user_id","asset","order_id","financial_rate_id","buy_limit_low","buy_limit_high","rate_day","rate_ratio","coupon_days","coupon_principal","coupon_year_rate","coupon_interest","status","finish_time","create_time"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+id | integer | Required |  | Interest rate boost coupon record ID  
+business | integer | Required |  | Business Type  
+user_id | integer(int64) | Required |  | User ID  
+asset | string | Required |  | Currency  
+order_id | integer(int64) | Required |  | Associated order ID  
+financial_rate_id | integer | Required |  | Interest rate boost coupon ID  
+buy_limit_low | string | Required |  | Minimum subscription amount for interest rate boost coupon  
+buy_limit_high | string | Required |  | Maximum subscription amount for interest rate boost coupon  
+rate_day | integer | Required |  | Interest rate boost days  
+rate_ratio | string | Required |  | Interest rate boost percentage  
+coupon_days | integer | Required |  | Actual interest rate boost days  
+coupon_principal | string | Required |  | Principal for interest rate boost calculation  
+coupon_year_rate | string | Required |  | Interest rate boost APR  
+coupon_interest | string | Required |  | Interest generated from rate boost  
+status | integer | Required |  | Status: 1 for active, 2 for settled  
+finish_time | string | Required |  | Settlement time  
+create_time | string | Required |  | Created time  
+      
+    
+    {
+      "id": 0,
+      "business": 0,
+      "user_id": 0,
+      "asset": "string",
+      "order_id": 0,
+      "financial_rate_id": 0,
+      "buy_limit_low": "string",
+      "buy_limit_high": "string",
+      "rate_day": 0,
+      "rate_ratio": "string",
+      "coupon_days": 0,
+      "coupon_principal": "string",
+      "coupon_year_rate": "string",
+      "coupon_interest": "string",
+      "status": 0,
+      "finish_time": "string",
+      "create_time": "string"
+    }
+    
+    
+
 ##  FixedTermProductInfo
 
 Product configuration
@@ -7898,6 +7847,57 @@ max_vip | integer | Required |  | Maximum VIP level requirement, 0 means no rest
       "redeem_account": 0,
       "min_vip": 0,
       "max_vip": 0
+    }
+    
+    
+
+##  FixedTermHistoryRecord
+
+Fixed-term earn history records
+
+Type | Constraints  
+---|---  
+object | required: ["id","user_id","asset","product_id","status","create_time","create_at"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+id | integer | Required |  | Record ID  
+order_id | integer(int64) | Optional |  | Order ID  
+user_id | integer(int64) | Required |  | User ID  
+asset | string | Required |  | Currency  
+uniq_time | string | Optional |  | Unique time identifier (date)  
+bonus_id | integer | Optional |  | Reward campaign ID  
+product_id | integer | Required |  | Product ID  
+bonus_asset | string | Optional |  | Reward currency  
+total_principal | string | Optional |  | Total principal  
+amount | string | Optional |  | Amount  
+asset_price | string | Optional |  | Currency price  
+status | integer | Required |  | Status  
+detail | string | Optional |  | Detail description  
+create_time | string | Required |  | Created time  
+create_at | integer | Required |  | Creation timestamp (in seconds)  
+lock_up_period | integer | Optional |  | Term  
+      
+    
+    {
+      "id": 0,
+      "order_id": 0,
+      "user_id": 0,
+      "asset": "string",
+      "uniq_time": "string",
+      "bonus_id": 0,
+      "product_id": 0,
+      "bonus_asset": "string",
+      "total_principal": "string",
+      "amount": "string",
+      "asset_price": "string",
+      "status": 0,
+      "detail": "string",
+      "create_time": "string",
+      "create_at": 0,
+      "lock_up_period": 0
     }
     
     

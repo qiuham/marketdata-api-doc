@@ -2,12 +2,12 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN
 api_type: REST
-updated_at: 2026-12-08 18:59:09.834889
+updated_at: 2026-12-09 19:02:11.124203
 ---
 
-# Gate API v4.106.191
+# Gate API v4.106.193
 
-v4.106.191 · Stable
+v4.106.193 · Stable
 
 
 欢迎使用 Gate API APIv4 接口提供了现货、杠杆、合约交易相关的操作，包括公共接口查询市场行情，以及需要认证的私有接口， 实现基于 API 的自动交易。
@@ -104,6 +104,18 @@ DANGER
 即使是提交问题，也切勿将API key信息提交给客服及他人，否则会有严重的资产风险。如果已经不小心泄漏，请将已有API删除并重新生成。
 
 #  Changelog
+
+**v4.106.193**
+
+2026-12-09
+
+  * `GET /stock/symbols` 和 `GET /stock/symbols/detail` 的响应新增可选字符串字段 `data.list[].isin`，表示该股票的国际证券识别码（ISIN）。
+
+**v4.106.192**
+
+2026-12-09
+
+  * `GET /spot/currencies` 和 `GET /spot/currencies/{currency}` 的响应新增可选字符串字段 `tokenized_security_info.isin`（股票正股 ISIN）和 `tokenized_security_info.token_isin`（股票代币 ISIN）。
 
 **v4.106.191**
 
@@ -4236,6 +4248,12 @@ _没有_ 使用 URL 编码的请求参数，请求参数在参与计算签名时
     
 
 #  常见问题
+
+  * 如何查询某个币种在所选链上是否支持充值或提现？
+
+充值或提现前，调用 [`GET /wallet/currency_chains`](/docs/developers/apiv4/zh_CN/wallet/#opIdlistCurrencyChains)，传入币种并在返回结果中找到所选的 `chain`。确认 `is_disabled` 为 `0`，再按操作确认 `is_deposit_disabled`（充值）或 `is_withdraw_disabled`（提现）为 `0`。
+
+这些状态可能变化，Gate 不会就此另行发布公告。使用已有充值地址或已查到的提现手续费和额度时，仍应在操作前查询当前状态。
 
   * `POST /wallet/transfers` 的操作记录怎么查询？
 

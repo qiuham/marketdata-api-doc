@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/api-reference/trade/post-multiple-orders'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # 批量提交订单
@@ -205,6 +205,14 @@ paths:
                   summary: Closed only mode violation
                   value:
                     error: '''0x1234...'' address in closed only mode'
+                missing_approval:
+                  summary: Missing on-chain trading approval (rejects whole batch)
+                  value:
+                    error: >-
+                      not enough balance / allowance: the allowance is not
+                      enough -> spender:
+                      0xE111180000d2663C0091e4f400237545B87B996B, missing
+                      approvals: UsdcExchange
         '401':
           description: Unauthorized - Invalid API key or authentication failed
           content:

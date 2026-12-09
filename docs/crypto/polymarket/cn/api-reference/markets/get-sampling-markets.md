@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/api-reference/markets/get-sampling-markets'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # 获取抽样市场
@@ -130,9 +130,17 @@ components:
         maker_base_fee:
           type: integer
           format: int64
+          deprecated: true
+          description: >-
+            Deprecated. Legacy maker base fee, `1000` when the market charges
+            fees. Not a fee rate; read the market's fee schedule instead.
         taker_base_fee:
           type: integer
           format: int64
+          deprecated: true
+          description: >-
+            Deprecated. Legacy taker base fee, `1000` when the market charges
+            fees. Not a fee rate; read the market's fee schedule instead.
         notifications_enabled:
           type: boolean
         neg_risk:

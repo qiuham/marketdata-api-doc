@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/system-status
 api_type: REST
-updated_at: 2026-12-08 18:54:28.133956
+updated_at: 2026-12-09 18:56:17.881013
 ---
 
 # Get System Status

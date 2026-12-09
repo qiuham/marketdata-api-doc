@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/router
 api_type: Guide
-updated_at: 2026-12-08 18:40:12.448910
+updated_at: 2026-12-09 18:41:06.923709
 ---
 
 # Router

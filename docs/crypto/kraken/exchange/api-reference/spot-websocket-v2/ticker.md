@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/api-reference/spot-websocket-v2/ticker'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Ticker
@@ -186,6 +186,12 @@ Example: `2022-12-25T09:30:59.123456Z`
 
 The ticker data timestamp.
 
+**trades** `integer`
+
+Example: `4821`
+
+Number of trades in the rolling 24-hour window, excluding block trades. If the pair has not traded in the last 24 hours, its most recent trade is still counted, so the value is `1`.
+
 **volume** `float`
 
 24-hour traded volume (in base currency terms).
@@ -322,6 +328,7 @@ The ticker data timestamp.
             "last": 0.10035,
             "volume": 997038.98383185,
             "vwap": 0.10148,
+            "trades": 4821,
             "low": 0.09979,
             "high": 0.10285,
             "change": -0.00017,
@@ -346,6 +353,7 @@ The ticker data timestamp.
             "last": 0.10035,
             "volume": 997038.98383185,
             "vwap": 0.10148,
+            "trades": 4821,
             "low": 0.09979,
             "high": 0.10285,
             "change": -0.00017,

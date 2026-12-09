@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/websockets/orderbook-updates'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Orderbook Updates
@@ -22,7 +22,7 @@ updated_at: 2026-12-08
 - Market specification required:
   - Use `market_ticker` (string) for a single market
   - Use `market_tickers` (array of strings) for multiple markets
-  - A first `subscribe` without a market returns error code 2; on an existing subscription, a command without one returns error code 14
+  - A first `subscribe` without a market returns error code 2. On an existing subscription, a repeated `subscribe` checks `update_interval_ms` before the market: an invalid value returns error code 29 and a valid value that differs from the existing interval returns error code 11, whether or not a market is named. A repeated `subscribe` with the existing interval, or an `update_subscription`, without a market returns error code 14. These channel rules apply to commands that pass command validation; a command that fails validation returns that validation error instead (see the error code table)
   - `market_id`/`market_ids` are not supported for this channel and never select a market. A first `subscribe` that gives only `market_id`/`market_ids` is acknowledged with `subscribed` but receives no snapshots or deltas. On an existing subscription, a `subscribe`, `add_markets` or `delete_markets` that gives only IDs returns `ok` and changes nothing, so the markets already subscribed keep streaming; `get_snapshot` with only IDs returns error code 14
 - Sends `orderbook_snapshot` first, then incremental `orderbook_delta` updates
 - Supports `update_subscription` with `add_markets` / `delete_markets` / `get_snapshot` actions
@@ -75,7 +75,7 @@ description: >
   - Market specification required:
     - Use `market_ticker` (string) for a single market
     - Use `market_tickers` (array of strings) for multiple markets
-    - A first `subscribe` without a market returns error code 2; on an existing subscription, a command without one returns error code 14
+    - A first `subscribe` without a market returns error code 2. On an existing subscription, a repeated `subscribe` checks `update_interval_ms` before the market: an invalid value returns error code 29 and a valid value that differs from the existing interval returns error code 11, whether or not a market is named. A repeated `subscribe` with the existing interval, or an `update_subscription`, without a market returns error code 14. These channel rules apply to commands that pass command validation; a command that fails validation returns that validation error instead (see the error code table)
     - `market_id`/`market_ids` are not supported for this channel and never select a market. A first `subscribe` that gives only `market_id`/`market_ids` is acknowledged with `subscribed` but receives no snapshots or deltas. On an existing subscription, a `subscribe`, `add_markets` or `delete_markets` that gives only IDs returns `ok` and changes nothing, so the markets already subscribed keep streaming; `get_snapshot` with only IDs returns error code 14
   - Sends `orderbook_snapshot` first, then incremental `orderbook_delta` updates
 

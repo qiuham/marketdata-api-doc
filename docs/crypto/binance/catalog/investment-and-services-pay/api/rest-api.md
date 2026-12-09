@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/investment-and-services-pay/api/rest-api
 api_type: REST
-updated_at: 2026-12-08 18:51:48.248486
+updated_at: 2026-12-09 18:52:53.646535
 ---
 
 # Binance Pay REST API
@@ -55,7 +55,7 @@ Operation ID: `getPayTradeHistory`
 | code | string |  | 例: `000000` |
 | message | string |  | 例: `success` |
 | data | object[] |  |  |
-| data[].orderType | string |  | Order type. Enum: PAY, PAY_REFUND, C2C, CRYPTO_BOX, CRYPTO_BOX_RF, C2C_HOLDING, C2C_HOLDING_RF, PAYOUT, REMITTANCE.<br>交易类型。枚举值：PAY、PAY_REFUND、C2C、CRYPTO_BOX、CRYPTO_BOX_RF、C2C_HOLDING、C2C_HOLDING_RF、PAYOUT、REMITTANCE。<br>例: `C2C` |
+| data[].orderType | string |  | Order type. Enum: PAY, PAY_REFUND, C2C, CRYPTO_BOX, CRYPTO_BOX_RF, C2C_HOLDING, C2C_HOLDING_RF, PAYOUT, REMITTANCE, SEND_MULTIPLE_V2.<br>交易类型。枚举值：PAY、PAY_REFUND、C2C、CRYPTO_BOX、CRYPTO_BOX_RF、C2C_HOLDING、C2C_HOLDING_RF、PAYOUT、REMITTANCE、SEND_MULTIPLE_V2。<br>例: `C2C` |
 | data[].transactionId | string |  | Transaction ID.<br>流水编号。<br>例: `M_P_71505104267788288` |
 | data[].transactionTime | integer (int64) |  | Trade timestamp.<br>交易时间戳。<br>例: `1610090460133` |
 | data[].amount | string |  | Order amount (up to 8 decimal places). Positive means income; negative means expenditure.<br>订单金额，最多 8 位小数。正数表示收入，负数表示支出。<br>例: `23.72469206` |

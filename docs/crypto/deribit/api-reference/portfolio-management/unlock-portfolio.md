@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/portfolio-management/unlock-portfolio
 api_type: JSON-RPC
-updated_at: 2026-12-08 19:02:09.684116
+updated_at: 2026-12-09 19:06:12.649574
 ---
 
 # Unlock Portfolio

@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/markets/get-concert-cancellation-market-availability'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Get Concert Cancellation Market Availability

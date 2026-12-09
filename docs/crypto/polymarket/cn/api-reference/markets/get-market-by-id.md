@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/api-reference/markets/get-market-by-id'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # 按 ID 获取市场
@@ -334,9 +334,19 @@ components:
         makerBaseFee:
           type: integer
           nullable: true
+          deprecated: true
+          description: >-
+            Deprecated. Legacy maker base fee, `1000` when the market charges
+            fees. Not a fee rate; use `feesEnabled` to check whether the market
+            charges fees and `feeSchedule` for the rate.
         takerBaseFee:
           type: integer
           nullable: true
+          deprecated: true
+          description: >-
+            Deprecated. Legacy taker base fee, `1000` when the market charges
+            fees. Not a fee rate; use `feesEnabled` to check whether the market
+            charges fees and `feeSchedule` for the rate.
         customLiveness:
           type: integer
           nullable: true
@@ -491,6 +501,9 @@ components:
         feesEnabled:
           type: boolean
           nullable: true
+          description: >-
+            Whether the market charges trading fees. Read the rate from
+            `feeSchedule`.
         feeSchedule:
           $ref: '#/components/schemas/FeeSchedule'
     ImageOptimization:

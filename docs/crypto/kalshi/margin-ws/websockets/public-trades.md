@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/margin-ws/websockets/public-trades'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Public Trades
@@ -21,6 +21,8 @@ Requirements:
 - no additional channel-level auth beyond the authenticated WebSocket connection
 - market specification optional via `market_ticker` or `market_tickers`
 - supports `update_subscription` with `add_markets` and `delete_markets`
+- a repeated `subscribe` or an `update_subscription` without `market_ticker`/`market_tickers` returns error code 14. That error and error code 13 on this channel carry no `id`
+- an empty market filter means all markets, so adding markets to a subscription created without a filter narrows it: after `add_markets`, or a repeated `subscribe` naming markets, it receives only those markets. Removing the last market with `delete_markets` removes the filter, and the subscription receives trades in every market again
 
 
 
@@ -43,6 +45,16 @@ description: >
   - market specification optional via `market_ticker` or `market_tickers`
 
   - supports `update_subscription` with `add_markets` and `delete_markets`
+
+  - a repeated `subscribe` or an `update_subscription` without
+  `market_ticker`/`market_tickers` returns error code 14. That error and error
+  code 13 on this channel carry no `id`
+
+  - an empty market filter means all markets, so adding markets to a
+  subscription created without a filter narrows it: after `add_markets`, or a
+  repeated `subscribe` naming markets, it receives only those markets. Removing
+  the last market with `delete_markets` removes the filter, and the subscription
+  receives trades in every market again
 servers:
   - id: production
     protocol: wss

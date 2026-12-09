@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/Image
 api_type: Guide
-updated_at: 2026-12-08 18:45:13.986828
+updated_at: 2026-12-09 18:46:13.832314
 ---
 
 # image

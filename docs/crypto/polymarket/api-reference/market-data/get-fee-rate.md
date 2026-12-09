@@ -10,13 +10,18 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/api-reference/market-data/get-fee-rate'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Get fee rate
 
-> Retrieves the base fee rate for a specific token ID.
-The fee rate can be provided either as a query parameter or as a path parameter.
+> Deprecated. Returns the market's legacy base fee, which only shows whether
+the market charges fees: `1000` when it does, `0` when it does not. It is
+not the rate charged on trades. To check whether a market charges fees,
+use Gamma's `feesEnabled`, or check that `fd` is present on
+`GET /clob-markets/{condition_id}`. For the rate, see
+[Trading Fees](/market-data/market-details#trading-fees).
+The token ID can be provided either as a query parameter or as a path parameter.
 
 
 
@@ -58,9 +63,21 @@ paths:
         - Market Data
       summary: Get fee rate
       description: >
-        Retrieves the base fee rate for a specific token ID.
+        Deprecated. Returns the market's legacy base fee, which only shows
+        whether
 
-        The fee rate can be provided either as a query parameter or as a path
+        the market charges fees: `1000` when it does, `0` when it does not. It
+        is
+
+        not the rate charged on trades. To check whether a market charges fees,
+
+        use Gamma's `feesEnabled`, or check that `fd` is present on
+
+        `GET /clob-markets/{condition_id}`. For the rate, see
+
+        [Trading Fees](/market-data/market-details#trading-fees).
+
+        The token ID can be provided either as a query parameter or as a path
         parameter.
       operationId: getFeeRate
       parameters:
@@ -79,7 +96,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/FeeRate'
               example:
-                base_fee: 30
+                base_fee: 1000
         '400':
           description: Bad request - Invalid token id
           content:
@@ -104,6 +121,7 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
               example:
                 error: Internal server error
+      deprecated: true
       security: []
 components:
   schemas:
@@ -115,8 +133,11 @@ components:
         base_fee:
           type: integer
           format: int64
-          description: Base fee in basis points
-          example: 30
+          deprecated: true
+          description: >-
+            Deprecated. `1000` when the market charges fees, `0` when it does
+            not. Not a fee rate; read the market's fee schedule instead.
+          example: 1000
     ErrorResponse:
       type: object
       required:

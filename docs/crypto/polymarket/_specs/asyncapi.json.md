@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/asyncapi.json'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # asyncapi.json
@@ -783,7 +783,8 @@ Source: https://docs.polymarket.com/asyncapi.json
           },
           "fee_rate_bps": {
             "type": "string",
-            "description": "Fee rate in basis points"
+            "deprecated": true,
+            "description": "Deprecated. Always `0`; it does not show the fee charged. Fees are set at match time from the market's fee schedule."
           },
           "side": {
             "type": "string",

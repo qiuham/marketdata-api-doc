@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/websocket/private/Modify-Order-Channel
 api_type: WebSocket
-updated_at: 2026-12-08 19:03:59.431429
+updated_at: 2026-12-09 19:07:45.951369
 ---
 
 # Modify Order Channel

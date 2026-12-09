@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/network/connectSocket
 api_type: Guide
-updated_at: 2026-12-08 18:47:38.432215
+updated_at: 2026-12-09 18:48:46.060034
 ---
 
 # bn.connectSocket

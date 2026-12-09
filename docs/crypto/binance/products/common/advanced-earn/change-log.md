@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/common/advanced-earn/change-log
 api_type: Changelog
-updated_at: 2026-12-08 18:43:59.033780
+updated_at: 2026-12-09 18:43:50.592762
 ---
 
 # Change Log

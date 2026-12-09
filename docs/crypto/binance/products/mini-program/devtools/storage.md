@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/devtools/storage
 api_type: Guide
-updated_at: 2026-12-08 18:40:37.648721
+updated_at: 2026-12-09 18:41:30.298114
 ---
 
 # Storage Panel

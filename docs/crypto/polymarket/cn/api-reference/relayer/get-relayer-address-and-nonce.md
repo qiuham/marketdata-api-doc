@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/api-reference/relayer/get-relayer-address-and-nonce'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # 获取 Relayer 地址和 Nonce

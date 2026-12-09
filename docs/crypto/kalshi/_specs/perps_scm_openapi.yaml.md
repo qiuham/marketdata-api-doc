@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/perps_scm_openapi.yaml'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # perps_scm_openapi.yaml
@@ -58,7 +58,7 @@ paths:
 
       parameters:
         - { name: start_date, in: query, required: true, schema: { type: string, format: date } }
-        - { name: end_date,   in: query, required: true, schema: { type: string, format: date }, description: "Must be within 90 days of start_date." }
+        - { name: end_date,   in: query, required: true, schema: { type: string, format: date }, description: "Exclusive end of the range. Must be after start_date and within 90 days of it." }
       responses:
         '200':
           description: Successful response
@@ -101,7 +101,7 @@ paths:
         a settlement obligation at $0.
 
       parameters:
-        - { name: limit, in: query, required: false, schema: { type: integer, default: 20, maximum: 100 }, description: Number of results per page. }
+        - { name: limit, in: query, required: false, schema: { type: integer, default: 20, maximum: 100 }, description: 'Number of results per page. A value below 1 or above 100 is not rejected: the request returns 20 results per page.' }
         - { name: cursor, in: query, required: false, schema: { type: string }, description: Opaque cursor from a previous response to fetch the next page. }
         - { name: settlement_start_ts, in: query, required: false, schema: { type: string, format: date-time }, description: Inclusive lower bound on settlement time. }
         - { name: settlement_end_ts, in: query, required: false, schema: { type: string, format: date-time }, description: Inclusive upper bound on settlement time. }
@@ -249,14 +249,9 @@ paths:
       summary: Get Large Trader Positions
       description: >-
         Positions of the authenticated clearing member that meet the CFTC
-        large-trader reporting level for a settlement day (25 contracts in
-        every market; each row's reportable_threshold carries it), plus exit-day
-        positions that were reportable on the prior settlement day and are now
-        below the threshold.
-        Members with reportable positions are subject to their own CFTC Part 17
-        large-trader reporting obligations; this endpoint provides the position
-        data needed to meet them. Empty when no positions meet the reporting
-        level and no prior-day reportable positions need exit reporting. See the
+        large-trader reporting level of 25 reporting contracts on a settlement
+        day, plus positions that were reportable the prior settlement day and
+        have since fallen below it (exit_day). See the
         [CFTC's Large Trader Reporting Program](https://www.cftc.gov/IndustryOversight/MarketSurveillance/LargeTraderReportingProgram/index.htm).
 
       parameters:
@@ -1069,9 +1064,9 @@ components:
             type: object
             properties:
               market_ticker: { type: string }
-              position: { type: integer, description: "Signed contract count; positive long, negative short. Can be below the reportable threshold when exit_day is true." }
+              position: { type: integer, description: "Signed count of reporting contracts; positive long, negative short. One reporting contract is `reporting_contract_size` / `contract_size` contracts on the Trade API's `GET /margin/markets/{ticker}`. Can be below the reportable threshold when exit_day is true." }
               exit_day: { type: boolean, description: True when this row is included because the same market was reportable on the prior settlement day but is now below the reportable threshold. }
-              reportable_threshold: { type: integer, format: int64, description: 'CFTC reporting level for this market, in contracts; 25 in every market. A position of at least this size in either direction is reportable.' }
+              reportable_threshold: { type: integer, format: int64, description: 'CFTC reporting level for this market, in reporting contracts; 25 in every market. A position of at least this size in either direction is reportable.' }
     EstimatePortfolioMaintenanceMarginPosition:
       type: object
       required: [market_ticker]
@@ -1166,7 +1161,7 @@ components:
           items: { $ref: '#/components/schemas/ObligationEntry' }
         cursor:
           type: string
-          description: Opaque cursor; pass as the `cursor` query param to fetch the next page. Absent when there are no more results.
+          description: Opaque cursor; pass as the `cursor` query param to fetch the next page until it is absent. The final page may be empty.
 
     GetObligationSettlementDetailsResponse:
       type: object
@@ -1177,7 +1172,7 @@ components:
           items: { $ref: '#/components/schemas/SettlementDetail' }
         cursor:
           type: string
-          description: Opaque cursor; pass as the `cursor` query param to fetch the next page. Absent when there are no more results.
+          description: Opaque cursor; pass as the `cursor` query param to fetch the next page until it is absent. The final page may be empty.
 
     GetObligationFundingPaymentsResponse:
       type: object
@@ -1188,7 +1183,7 @@ components:
           items: { $ref: '#/components/schemas/FundingPaymentDetail' }
         cursor:
           type: string
-          description: Opaque cursor; pass as the `cursor` query param to fetch the next page. Absent when there are no more results.
+          description: Opaque cursor; pass as the `cursor` query param to fetch the next page until it is absent. The final page may be empty.
 
     GetObligationCorporateActionPaymentsResponse:
       type: object
@@ -1218,7 +1213,7 @@ components:
           items: { $ref: '#/components/schemas/MemberFundingPayment' }
         cursor:
           type: string
-          description: Opaque cursor; pass as the `cursor` query param to fetch the next page. Absent when there are no more results.
+          description: Opaque cursor; pass as the `cursor` query param to fetch the next page until it is absent. The final page may be empty.
 
     GetObligationMaintenanceMarginDetailsResponse:
       type: object
@@ -1229,7 +1224,7 @@ components:
           items: { $ref: '#/components/schemas/MaintenanceMarginDetail' }
         cursor:
           type: string
-          description: Opaque cursor; pass as the `cursor` query param to fetch the next page. Absent when there are no more results.
+          description: Opaque cursor; pass as the `cursor` query param to fetch the next page until it is absent. The final page may be empty.
 
     MarketSettlementEstimate:
       type: object
@@ -1276,7 +1271,7 @@ components:
       properties:
         user_breakdown:
           $ref: '#/components/schemas/SettlementEstimate'
-          description: Estimated next settlement for this asset class. Null when the member has no activity in this asset class.
+          description: Estimated next settlement for this asset class.
         subtrader_breakdowns:
           type: object
           description: Map of subtrader ID to that portfolio's settlement estimate.
@@ -1484,7 +1479,7 @@ components:
           description: RSA or Ed25519 public key in PEM format. Signatures on the institution's requests verify against it with the key's algorithm.
         fcm_subtrader_id:
           type: string
-          description: The subtrader to bind, spelled {your_account_id}_{suffix} with a suffix of 1-16 characters of [a-z0-9]. Must already exist and belong to you.
+          description: The subtrader to bind, spelled {your_account_id}_{suffix} with a suffix of 1-16 characters of [A-Za-z0-9]. Must already exist and belong to you.
 
     CreateMarginFcmApiKeyResponse:
       type: object
@@ -1505,7 +1500,7 @@ components:
           description: Name identifying the key's purpose, e.g. the institution it is issued to.
         fcm_subtrader_id:
           type: string
-          description: The subtrader to bind, spelled {your_account_id}_{suffix} with a suffix of 1-16 characters of [a-z0-9]. Must already exist and belong to you.
+          description: The subtrader to bind, spelled {your_account_id}_{suffix} with a suffix of 1-16 characters of [A-Za-z0-9]. Must already exist and belong to you.
 
     GenerateMarginFcmApiKeyResponse:
       type: object

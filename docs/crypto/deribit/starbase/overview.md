@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/overview
 api_type: Starbase
-updated_at: 2026-12-08 19:02:07.426444
+updated_at: 2026-12-09 19:06:11.023223
 ---
 
 # Starbase API Overview

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/tm-onchain/appeal-list
 api_type: REST
-updated_at: 2026-12-08 18:54:29.975558
+updated_at: 2026-12-09 18:56:19.859920
 ---
 
 # Get Appeal List

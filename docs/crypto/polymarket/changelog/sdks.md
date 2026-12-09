@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/changelog/sdks'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # SDK Changelog
@@ -19,7 +19,13 @@ updated_at: 2026-12-08
 
 > [tab] TypeScript
 >
-> ### `@polymarket/client 0.21.0`
+> ### `@polymarket/client 0.22.0`
+>
+> * Added `sequence` to market `book` events and price changes. Use it to detect missed book updates.
+> * The order book `hash` is now optional.
+> * Order auto-approval now ignores a `404` from the balance and allowance refresh.
+>
+> ### `0.21.0`
 >
 > * Breaking change: RTDS is removed from the SDK. The old comments, Binance, Chainlink, Chainlink TWAP and Pyth equity price topics are gone, along with their types and the deprecated RTDS endpoint. Use the PolyBolt price topics with a `SecureClient` instead. There is no replacement for 30-second TWAP or live comment events, but you can still read comments with `listComments()`. See the [migration guide](https://docs.polymarket.com/migrate/rtds-to-polybolt.md#migrate-sdks-to-polybolt).
 >
@@ -648,7 +654,13 @@ updated_at: 2026-12-08
 
 > [tab] Python
 >
-> ### `polymarket-client 0.21.0`
+> ### `polymarket-client 0.22.0`
+>
+> * Added `sequence` to market book events and price changes. Use it to detect missed book updates.
+> * The order book `hash` is now optional.
+> * Order auto-approval now ignores a `404` from the balance and allowance refresh.
+>
+> ### `0.21.0`
 >
 > * Breaking change: RTDS is removed from the SDK. The old comments, crypto price, Chainlink TWAP and equity price stream specs are gone, along with the RTDS endpoint setting. Use the PolyBolt price specs with `AsyncSecureClient` instead. There is no replacement for 30-second TWAP or live comment events, but you can still read comments with `list_comments()`. See the [migration guide](https://docs.polymarket.com/migrate/rtds-to-polybolt.md#migrate-sdks-to-polybolt).
 >

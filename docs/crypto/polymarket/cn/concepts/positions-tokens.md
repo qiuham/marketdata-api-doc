@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/concepts/positions-tokens'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # 持仓与代币
@@ -130,7 +130,7 @@ flowchart TD
 
 ### 持仓奖励
 
-Polymarket 会根据你在符合条件的市场中的持仓总价值，支付年化 **4.00%** 的持仓奖励。系统每小时随机抽样一次持仓总价值，并每日发放奖励。奖励率可以调整。
+Polymarket 会根据你在符合条件的市场中的持仓总价值，按 **5% 的年化奖励率**支付持仓奖励。系统每小时随机抽样一次持仓总价值，并每日发放奖励。奖励率并非固定，Polymarket 可自行调整。
 
 ### 示例：结算前卖出
 

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/margin-trading/change-log
 api_type: Changelog
-updated_at: 2026-12-08 18:32:42.559722
+updated_at: 2026-12-09 18:33:35.691207
 ---
 
 # Change Log
@@ -11,9 +11,13 @@ updated_at: 2026-12-08 18:32:42.559722
 
 Effective at **2026-12-03 (UTC)**
 
-- New endpoint `GET /sapi/v2/margin/capital-flow`: query cross / isolated margin capital flow. The
-  request parameters and response fields are the same as `GET /sapi/v1/margin/capital-flow`. The
-  response is sorted by `timestamp` in descending order.
+- New endpoint `GET /sapi/v2/margin/capital-flow`: query cross / isolated margin capital flow. Note
+  the differences from v1 when migrating:
+  - The response is an object `{ "rows": [...], "nextFromId": ... }` instead of an array, sorted by
+    `id` in descending order. `nextFromId` is returned when a page is full (rows equal `limit`);
+    when it is absent there is no more data.
+  - When `fromId` is set, data with `id` less than `fromId` is returned (v1 returns `id` greater
+    than `fromId`).
 - `GET /sapi/v1/margin/capital-flow` will be deprecated at a later date (date TBD). Please migrate
   to `GET /sapi/v2/margin/capital-flow`.
 
@@ -772,8 +776,10 @@ ISOLATED MARGIN
 
 生效时间: **2026-12-03 (UTC)**
 
-- 新增接口 `GET /sapi/v2/margin/capital-flow`：查询全仓/逐仓资金流水。请求参数和响应字段与
-  `GET /sapi/v1/margin/capital-flow` 一致，响应按 `timestamp` 倒序输出。
+- 新增接口 `GET /sapi/v2/margin/capital-flow`：查询全仓/逐仓资金流水。从 v1 迁移时请注意以下差异：
+  - 响应为对象 `{ "rows": [...], "nextFromId": ... }`，而非数组，按 `id` 倒序输出。`nextFromId`
+    在本页已满（条数等于 `limit`）时返回；未返回即表示没有更多数据。
+  - 设置 `fromId` 时，返回 `id` 小于 `fromId` 的数据（v1 返回 `id` 大于 `fromId` 的数据）。
 - `GET /sapi/v1/margin/capital-flow` 将在未来下线（日期待定），建议迁移至
   `GET /sapi/v2/margin/capital-flow`。
 

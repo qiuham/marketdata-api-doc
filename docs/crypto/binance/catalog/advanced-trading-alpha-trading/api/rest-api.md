@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/advanced-trading-alpha-trading/api/rest-api
 api_type: REST
-updated_at: 2026-12-08 18:51:34.802716
+updated_at: 2026-12-09 18:52:43.770741
 ---
 
 # Alpha Trading REST API

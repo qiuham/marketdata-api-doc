@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/nex/overview'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # NEX Sandbox
@@ -30,8 +30,10 @@ problems in the core design.
 
 > [!TIP]
 >
-> NEX is a drop-in replacement for the CLOB API, with no breaking changes. Use
-> your existing integration with the sandbox configuration and credentials.
+> NEX serves the same CLOB API routes and payloads. Use your existing
+> integration with the sandbox configuration and credentials. [How NEX
+> Works](https://docs.polymarket.com/nex/whats-different.md) explains order execution, settlement and market
+> data.
 
 ## Early Results
 
@@ -50,8 +52,8 @@ show faster order processing and higher capacity than the current CLOB.
 
 The sandbox runs on Polygon Amoy (`80002`) with test pUSD and bot-provided
 liquidity. Its books are separate from production. This is an early beta, and
-we'll be actively updating it as we fix issues and improve performance. We're
-aiming to release NEX before the end of 2026.
+we'll be actively updating it as we fix issues and improve performance. The
+production launch is scheduled for **December 14, 2026**.
 
 [Request access](https://docs.polymarket.com/nex/get-access.md) through public IP allowlisting or AWS
 PrivateLink. For the best latency results, use PrivateLink in AWS London, in the

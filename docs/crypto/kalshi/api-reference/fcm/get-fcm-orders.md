@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/fcm/get-fcm-orders'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Get FCM Orders
@@ -18,6 +18,7 @@ updated_at: 2026-12-08
 > Endpoint for FCM members to get orders for their subtraders.
 This endpoint requires FCM member access level. At least one of `subtrader_id` or
 `client_order_ids` is required; supplying both returns only the orders matching both filters.
+`ticker` and `event_ticker` cannot be combined; supplying both returns 400.
 API keys bound to a single FCM subtrader may also call this endpoint: `subtrader_id` may be
 omitted and defaults to the key's bound subtrader, and if supplied it must equal the bound
 subtrader or the request is rejected.
@@ -91,6 +92,9 @@ paths:
         `client_order_ids` is required; supplying both returns only the orders
         matching both filters.
 
+        `ticker` and `event_ticker` cannot be combined; supplying both returns
+        400.
+
         API keys bound to a single FCM subtrader may also call this endpoint:
         `subtrader_id` may be
 
@@ -128,16 +132,16 @@ paths:
         - name: min_ts
           in: query
           description: >-
-            Restricts the response to orders after a timestamp, formatted as a
-            Unix Timestamp
+            Restricts the response to orders created at or after a timestamp,
+            formatted as a Unix Timestamp
           schema:
             type: integer
             format: int64
         - name: max_ts
           in: query
           description: >-
-            Restricts the response to orders before a timestamp, formatted as a
-            Unix Timestamp
+            Restricts the response to orders created at or before a timestamp,
+            formatted as a Unix Timestamp
           schema:
             type: integer
             format: int64
@@ -257,7 +261,7 @@ components:
           description: >
             Deprecated. Use `outcome_side` (or `book_side`) instead. See [Order
             direction](/getting_started/order_direction). This field will not be
-            removed before May 14, 2026.
+            removed before May 28, 2026.
         action:
           type: string
           enum:
@@ -268,7 +272,7 @@ components:
           description: >
             Deprecated. Use `outcome_side` (or `book_side`) instead. See [Order
             direction](/getting_started/order_direction). This field will not be
-            removed before May 14, 2026.
+            removed before May 28, 2026.
         outcome_side:
           type: string
           enum:
@@ -286,10 +290,9 @@ components:
             opposite directions.
 
 
-            `outcome_side` and `book_side` will become the canonical way to
-            determine order direction. The legacy `action`, `side`, and `is_yes`
-            fields will be deprecated in a future release — please migrate to
-            these new fields.
+            `outcome_side` and `book_side` are the canonical way to determine
+            order direction. The legacy `action` and `side` fields are
+            deprecated — please migrate to these fields.
         book_side:
           $ref: '#/components/schemas/BookSide'
           description: >
@@ -298,10 +301,9 @@ components:
             outcome_side 'no'.
 
 
-            `outcome_side` and `book_side` will become the canonical way to
-            determine order direction. The legacy `action`, `side`, and `is_yes`
-            fields will be deprecated in a future release — please migrate to
-            these new fields.
+            `outcome_side` and `book_side` are the canonical way to determine
+            order direction. The legacy `action` and `side` fields are
+            deprecated — please migrate to these fields.
         type:
           type: string
           enum:
@@ -367,7 +369,8 @@ components:
           type: boolean
           description: >-
             If this flag is set to true, the order will be canceled if the order
-            is open and trading on the exchange is paused for any reason.
+            is open and trading on the exchange is paused for any reason. Set on
+            order creation; order reads do not currently return it.
         subaccount_number:
           type: integer
           nullable: true

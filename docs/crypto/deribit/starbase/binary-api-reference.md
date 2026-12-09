@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/binary-api-reference
 api_type: Starbase
-updated_at: 2026-12-08 19:02:40.294648
+updated_at: 2026-12-09 19:06:11.360386
 ---
 
 # Binary API Reference
@@ -15,8 +15,8 @@ updated_at: 2026-12-08 19:02:40.294648
 >
 > Schema definition for SBE order entry.
 >
-> * [Production](https://docs.deribit.com/specifications/deribit-sbe-xmls/deribit-sbe-order-api.xml), latest version 22 (semantic version 1.5)
-> * [Testnet](https://docs.deribit.com/specifications/deribit-sbe-xmls/deribit-sbe-order-api-testnet.xml), latest version 22 (semantic version 1.5)
+> * [Production](https://docs.deribit.com/specifications/deribit-sbe-xmls/deribit-sbe-order-api.xml), latest version 23 (semantic version 1.5)
+> * [Testnet](https://docs.deribit.com/specifications/deribit-sbe-xmls/deribit-sbe-order-api-testnet.xml), latest version 25 (semantic version 1.5)
 
 > [card] SBE Market Data API XML
 >
@@ -38,7 +38,7 @@ updated_at: 2026-12-08 19:02:40.294648
 
 ## Historical XMLs
 
-Previous versions of the SBE Order API schema. Each XML is the final state of that semantic version.
+Previous versions of the SBE Order API schema. Up to semantic version 1.4, each XML is the final state of that semantic version. Semantic version 1.5 has one XML per released schema version. Schema versions 18, 20 and 21 were released together with the next listed version. The current schemas are in [Downloads](#downloads).
 
 | Semantic version | Schema version | Release date | Download |
 | - | - | - | - |
@@ -47,6 +47,13 @@ Previous versions of the SBE Order API schema. Each XML is the final state of th
 | 1.2 | 9 | [2026-07-15](https://docs.deribit.com/changelogs/starbase.md#starbase-release-15-07-2026-v1-2) | [deribit-sbe-order-api-v1.2.xml](https://docs.deribit.com/specifications/deribit-sbe-xmls/historical/deribit-sbe-order-api-v1.2.xml) |
 | 1.3 | 11 | [2026-07-21](https://docs.deribit.com/changelogs/starbase.md#starbase-release-21-07-2026-v1-3) | [deribit-sbe-order-api-v1.3.xml](https://docs.deribit.com/specifications/deribit-sbe-xmls/historical/deribit-sbe-order-api-v1.3.xml) |
 | 1.4 | 12 | [2026-08-04](https://docs.deribit.com/changelogs/starbase.md#starbase-release-04-08-2026-v1-4) | [deribit-sbe-order-api-v1.4.xml](https://docs.deribit.com/specifications/deribit-sbe-xmls/historical/deribit-sbe-order-api-v1.4.xml) |
+| 1.5 | 13 | [2026-08-07](https://docs.deribit.com/changelogs/starbase.md#starbase-release-07-08-2026-v1-5) | [deribit-sbe-order-api-v1.5-schema-13.xml](https://docs.deribit.com/specifications/deribit-sbe-xmls/historical/deribit-sbe-order-api-v1.5-schema-13.xml) |
+| 1.5 | 14 | [2026-08-11](https://docs.deribit.com/changelogs/starbase.md#starbase-release-11-08-2026) | [deribit-sbe-order-api-v1.5-schema-14.xml](https://docs.deribit.com/specifications/deribit-sbe-xmls/historical/deribit-sbe-order-api-v1.5-schema-14.xml) |
+| 1.5 | 15 | [2026-08-25](https://docs.deribit.com/changelogs/starbase.md#starbase-update-25-08-2026) | [deribit-sbe-order-api-v1.5-schema-15.xml](https://docs.deribit.com/specifications/deribit-sbe-xmls/historical/deribit-sbe-order-api-v1.5-schema-15.xml) |
+| 1.5 | 16 | [2026-09-10](https://docs.deribit.com/changelogs/starbase.md#starbase-update-10-09-2026) | [deribit-sbe-order-api-v1.5-schema-16.xml](https://docs.deribit.com/specifications/deribit-sbe-xmls/historical/deribit-sbe-order-api-v1.5-schema-16.xml) |
+| 1.5 | 17 | [2026-09-22](https://docs.deribit.com/changelogs/starbase.md#starbase-update-22-09-2026) | [deribit-sbe-order-api-v1.5-schema-17.xml](https://docs.deribit.com/specifications/deribit-sbe-xmls/historical/deribit-sbe-order-api-v1.5-schema-17.xml) |
+| 1.5 | 19 | [2026-10-13](https://docs.deribit.com/changelogs/starbase.md#starbase-update-13-10-2026) | [deribit-sbe-order-api-v1.5-schema-19.xml](https://docs.deribit.com/specifications/deribit-sbe-xmls/historical/deribit-sbe-order-api-v1.5-schema-19.xml) |
+| 1.5 | 22 | [2026-10-29](https://docs.deribit.com/changelogs/starbase.md#starbase-update-29-10-2026) | [deribit-sbe-order-api-v1.5-schema-22.xml](https://docs.deribit.com/specifications/deribit-sbe-xmls/historical/deribit-sbe-order-api-v1.5-schema-22.xml) |
 
 ## What is SBE?
 
@@ -215,6 +222,7 @@ Reject messages in the Starbase Binary API include a `reason` field that indicat
 | `29` | `MEMBER_SPEED_BUMP_LIMIT_EXCEEDED` | Member has too many live speed-bumped orders. The default cap is 50 per member per speed bump configuration. See [Member Speed Bump Limit](https://docs.deribit.com/starbase/speed-bumps.md#member-speed-bump-limit) |
 | `30` | `MMP_MIN_FREEZE_TIME_NOT_ELAPSED` | MMP minimum freeze duration not yet elapsed |
 | `31` | `CANCEL_ONLY` | Only cancel-only orders can be submitted. While global algo cancel-only mode is active, new algo parent submissions are rejected with this reason. Added in schema version `18`. |
+| `34` | `SPEED_BUMPED` | The order or quote side is queued in the speed bump and cannot be amended. Used in `AmendOrderReject` and in `MassQuoteResponse` with status `1` (Unmodified). Added in schema version `23`. See [Amending speed-bumped orders and quotes](https://docs.deribit.com/starbase/upcoming/speed-bumps.md#amending-speed-bumped-orders-and-quotes) |
 
 These rejection reason codes are used in the following reject messages:
 

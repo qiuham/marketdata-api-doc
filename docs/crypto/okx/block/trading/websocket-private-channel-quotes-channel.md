@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#block-trading-websocket-private-channel-quotes-channel
 anchor_id: block-trading-websocket-private-channel-quotes-channel
 api_type: WebSocket
-updated_at: 2026-12-08 19:00:47.795007
+updated_at: 2026-12-09 19:04:37.666998
 ---
 
 # Quotes channel

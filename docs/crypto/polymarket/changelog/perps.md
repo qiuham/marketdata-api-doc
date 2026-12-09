@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/changelog/perps'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Perps Changelog
@@ -18,6 +18,30 @@ updated_at: 2026-12-08
 > Recent changes to the Polymarket Perps API and platform
 
 Notable changes to the Polymarket Perps API.
+
+**Dec 9, 2026**
+
+Pre-IPO new listing quoting bonus
+
+Added [listing bonus
+terms](https://docs.polymarket.com/perps/liquidity-rewards.md#pre-ipo-new-listing-quoting-bonus): \$5,000
+total per firm per listing for the top two qualifying firms, paid in pUSD
+after the seven-day window. Firms must qualify on all seven days and are
+ranked by average daily uptime, with depth within 50 bps breaking ties.
+
+**Dec 8, 2026**
+
+Liquidity reward allocations and upcoming December 10 delistings
+
+Updated [Liquidity Rewards](https://docs.polymarket.com/perps/liquidity-rewards.md) with the shared
+\$10,000/day Pre-IPO and \$5,000/day Compute pools, category qualification,
+and the 50% taker-fee discount. The market lists show the allocations after
+the December 10 delistings: 28 markets at \$325/day each and 42 at \$100/day
+each. Tier 4 is retired, and ANT moves to the \$325/day group.
+
+Added a [delisting notice](https://docs.polymarket.com/perps/market-delistings-december-2026.md) for the 15
+markets scheduled to leave on December 10, 2026 at 12:00 PM ET (17:00 UTC).
+Positions remaining open at the deadline will be automatically closed.
 
 **Dec 7, 2026**
 

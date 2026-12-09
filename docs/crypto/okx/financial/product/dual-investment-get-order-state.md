@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#financial-product-dual-investment-get-order-state
 anchor_id: financial-product-dual-investment-get-order-state
 api_type: API
-updated_at: 2026-12-08 19:00:51.313231
+updated_at: 2026-12-09 19:04:42.059469
 ---
 
 # GET / Order state

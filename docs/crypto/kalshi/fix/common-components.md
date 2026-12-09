@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/fix/common-components'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Common Components
@@ -38,10 +38,10 @@ Every FIX message begins with the following fields:
 | 8 | BeginString | String | Y | Always `FIXT.1.1` |
 | 9 | BodyLength | Int | Y | Message length in bytes, from the tag after BodyLength up to (but not including) the CheckSum field. Must be the second field. |
 | 35 | MsgType | String | Y | Identifies the message type. Must be the third field. |
-| 49 | SenderCompID | String | Y | Your FIX API Key (UUID format) when sending; `Kalshi` when receiving. |
+| 49 | SenderCompID | String | Y | Your FIX API Key (UUID format) when sending; the session identifier (e.g. `KalshiRT`, `KalshiNR`) when receiving. |
 | 56 | TargetCompID | String | Y | Session identifier (e.g. `KalshiRT`, `KalshiNR`) when sending; your API key when receiving. |
 | 34 | MsgSeqNum | Int | Y | Monotonically increasing sequence number, starting at 1. |
-| 52 | SendingTime | UTCTimestamp | Y | Time the message was sent, in UTC. Format: `YYYYMMDD-HH:MM:SS.mmm`. Must be within 30 seconds of server time or the message is rejected (`SessionRejectReason=10`). |
+| 52 | SendingTime | UTCTimestamp | Y | Time the message was sent, in UTC. Format: `YYYYMMDD-HH:MM:SS.mmm`. Must be within 120 seconds of server time. On an established session a message outside that window is rejected (`SessionRejectReason=10`) and the server then logs the session out; a Logon outside it fails as described in [Authentication](https://docs.kalshi.com/fix/authentication.md#signature-generation). The check is not applied to messages received while the server is waiting for a retransmission it requested from you. |
 | 43 | PossDupFlag | Boolean | N | `Y` if the message is a possible duplicate of a previously sent message (used during retransmission). |
 | 97 | PossResend | Boolean | N | `Y` if the message may contain information that has already been sent under a different sequence number. |
 | 122 | OrigSendingTime | UTCTimestamp | N | Original SendingTime of a message being resent. Required when `PossDupFlag=Y`. |
@@ -136,6 +136,13 @@ After an EventResendRequest, the server replays the matching historical order up
 | U8 | QuoteConfirmStatus | KalshiRFQ | Server -> Client |
 | UE | RFQCancel | KalshiRT | Client -> Server |
 | UB | RFQCancelStatus | KalshiRT | Server -> Client |
+| URB | RFQBatchRequest | KalshiRFQ | Server -> Client |
+| URS | RFQBatchCancelStatus | KalshiRFQ | Server -> Client |
+| UQB | BatchQuote | KalshiRFQ | Client -> Server |
+| UQS | BatchQuoteStatusReport | KalshiRFQ | Server -> Client |
+| UQX | BatchQuoteCancel | KalshiRFQ | Client -> Server |
+| UQC | BatchQuoteConfirm | KalshiRFQ | Client -> Server |
+| UQD | BatchQuoteConfirmStatus | KalshiRFQ | Server -> Client |
 
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

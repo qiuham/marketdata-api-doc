@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/options
 api_type: Trading
-updated_at: 2026-12-08 18:58:45.685624
+updated_at: 2026-12-09 19:01:47.205374
 ---
 
 # Options
@@ -4057,154 +4057,6 @@ Code samples
 
 #  Schemas
 
-##  OptionsPositionClose
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-time | number(double) | Optional | readOnly: true | Position close time  
-contract | string | Optional | readOnly: true | Options contract name  
-side | string | Optional | enum: ["long","short"]  
-readOnly: true | Position side  
-  
-\- `long`: Long position  
-\- `short`: Short position  
-pnl | string | Optional | readOnly: true | PnL  
-text | string | Optional | readOnly: true | Source of close order. See `order.text` field for specific values  
-settle_size | string | Optional | readOnly: true | Settlement size  
-      
-    
-    {
-      "time": 0,
-      "contract": "string",
-      "side": "long",
-      "pnl": "string",
-      "text": "string",
-      "settle_size": "string"
-    }
-    
-    
-
-##  OptionsAccount
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-user | integer(int64) | Optional |  | User ID  
-total | string | Optional |  | Account balance, invalid for unified account  
-position_value | string | Optional |  | Position value, long position value is positive, short position value is negative  
-equity | string | Optional |  | Account equity = balance + option position value, invalid for unified account  
-short_enabled | boolean | Optional |  | If the account is allowed to short  
-mmp_enabled | boolean | Optional |  | Whether to enable MMP  
-liq_triggered | boolean | Optional |  | Whether the account is in a liquidation state  
-margin_mode | integer(int32) | Optional | enum: [0,1,2,3] | This field indicates the margin mode used by the unified account:  
-  
-\- 0: Classic Spot Margin Mode  
-\- 1: Cross-Currency Margin Mode  
-\- 2: Portfolio Margin Mode  
-\- 3: Single-Currency Margin Mode  
-unrealised_pnl | string | Optional |  | Unrealized PnL, for reference only. Position unrealized PnL = (mark price - average entry price) × position quantity. Position quantity is measured in currency units, negative for shorts and positive for longs.  
-init_margin | string | Optional |  | Initial position margin  
-maint_margin | string | Optional |  | Position maintenance margin  
-order_margin | string | Optional |  | Order margin of unfinished orders  
-ask_order_margin | string | Optional |  | Margin for outstanding sell orders  
-bid_order_margin | string | Optional |  | Margin for outstanding buy orders  
-available | string | Optional |  | Available balance to transfer out or trade  
-point | string | Optional |  | Point card amount  
-currency | string | Optional |  | Settlement currency  
-orders_limit | integer(int32) | Optional |  | Maximum number of outstanding orders  
-position_notional_limit | string | Optional |  | Notional value upper limit, including the nominal value of positions and outstanding orders  
-      
-    
-    {
-      "user": 0,
-      "total": "string",
-      "position_value": "string",
-      "equity": "string",
-      "short_enabled": true,
-      "mmp_enabled": true,
-      "liq_triggered": true,
-      "margin_mode": 0,
-      "unrealised_pnl": "string",
-      "init_margin": "string",
-      "maint_margin": "string",
-      "order_margin": "string",
-      "ask_order_margin": "string",
-      "bid_order_margin": "string",
-      "available": "string",
-      "point": "string",
-      "currency": "string",
-      "orders_limit": 0,
-      "position_notional_limit": "string"
-    }
-    
-    
-
-##  OptionsTrade
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-id | integer(int64) | Optional |  | Fill ID  
-create_time | integer(int64) | Optional |  | Fill Time  
-contract | string | Optional |  | Options contract name  
-size | integer(int64) | Optional |  | Trading size  
-price | string | Optional |  | Transaction Price (Quoted Currency, Unit: Underlying Option Price)  
-      
-    
-    {
-      "id": 0,
-      "create_time": 0,
-      "contract": "string",
-      "size": 0,
-      "price": "string"
-    }
-    
-    
-
-##  CountdownCancelAllOptionsTask
-
-CountdownCancelAllOptionsTask
-
-Countdown cancel task details
-
-Type | Constraints  
----|---  
-object | required: ["timeout"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-timeout | integer(int32) | Required |  | Countdown time in seconds  
-At least 5 seconds, 0 means cancel countdown  
-contract | string | Optional |  | Options contract name  
-underlying | string | Optional |  | Underlying  
-      
-    
-    {
-      "timeout": 0,
-      "contract": "string",
-      "underlying": "string"
-    }
-    
-    
-
 ##  OptionsPosition
 
 Options contract position details
@@ -4278,234 +4130,6 @@ is_liq | boolean | Optional |  | Whether the close order is from liquidation
     
     
 
-##  OptionsMMP
-
-MMP Settings
-
-Type | Constraints  
----|---  
-object | required: ["underlying","window","frozen_period","qty_limit","delta_limit"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-underlying | string | Required |  | Underlying  
-window | integer(int32) | Required |  | Time window (milliseconds), between 1-5000, 0 means disable MMP  
-frozen_period | integer(int32) | Required |  | Freeze duration (milliseconds), 0 means always frozen, need to call reset API to unfreeze  
-qty_limit | string | Required |  | Trading volume upper limit (positive number, up to 2 decimal places)  
-delta_limit | string | Required |  | Upper limit of net delta value (positive number, up to 2 decimal places)  
-trigger_time_ms | integer(int64) | Optional | readOnly: true | Trigger freeze time (milliseconds), 0 means no freeze is triggered  
-frozen_until_ms | integer(int64) | Optional | readOnly: true | Unfreeze time (milliseconds). If the freeze duration is not configured, there will be no unfreeze time after the freeze is triggered  
-      
-    
-    {
-      "underlying": "string",
-      "window": 0,
-      "frozen_period": 0,
-      "qty_limit": "string",
-      "delta_limit": "string",
-      "trigger_time_ms": 0,
-      "frozen_until_ms": 0
-    }
-    
-    
-
-##  AmendOptionsOrderRequest
-
-AmendOptionsOrderRequest
-
-Order Modification Request Body
-
-Type | Constraints  
----|---  
-object | required: ["contract","price","size"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-contract | string | Required |  | Options contract name  
-price | string | Required |  | Order Price  
-size | integer(int64) | Required |  | Trade amount  
-      
-    
-    {
-      "contract": "string",
-      "price": "string",
-      "size": 0
-    }
-    
-    
-
-##  OptionsOrderBook
-
-Type | Constraints  
----|---  
-object | required: ["asks","bids"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-id | integer(int64) | Optional |  | Order Book ID. Increases by 1 on every order book change. Set `with_id=true` to include this field in response  
-current | number(double) | Optional |  | Response data generation timestamp  
-update | number(double) | Optional |  | Order book changed timestamp  
-asks | array | Required |  | Ask Depth  
-bids | array | Required |  | Bid Depth  
-  
-**asks**
-
-Ask Depth
-
-Type | Constraints  
----|---  
-array |   
-  
-**asks / items**
-
-options_order_book_item
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-p | string | Optional |  | Price (quote currency)  
-s | integer(int64) | Optional |  | Size  
-  
-**bids**
-
-Bid Depth
-
-Type | Constraints  
----|---  
-array |   
-  
-**bids / items**
-
-options_order_book_item
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-p | string | Optional |  | Price (quote currency)  
-s | integer(int64) | Optional |  | Size  
-      
-    
-    {
-      "id": 0,
-      "current": 0,
-      "update": 0,
-      "asks": [
-        {
-          "p": "string",
-          "s": 0
-        }
-      ],
-      "bids": [
-        {
-          "p": "string",
-          "s": 0
-        }
-      ]
-    }
-    
-    
-
-##  OptionsMyTrade
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-id | integer(int64) | Optional |  | Fill ID  
-create_time | number(double) | Optional |  | Fill Time  
-contract | string | Optional |  | Options contract name  
-order_id | integer(int64) | Optional |  | Related order ID  
-size | integer(int64) | Optional |  | Trading size  
-price | string | Optional |  | Trade price (quote currency)  
-underlying_price | string | Optional |  | The forward futures price corresponding to the delivery date  
-role | string | Optional | enum: ["taker","maker"] | Trade role. taker - taker, maker - maker  
-      
-    
-    {
-      "id": 0,
-      "create_time": 0,
-      "contract": "string",
-      "order_id": 0,
-      "size": 0,
-      "price": "string",
-      "underlying_price": "string",
-      "role": "taker"
-    }
-    
-    
-
-##  OptionsCandlestick
-
-data point in every timestamp
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-t | number(double) | Optional |  | Unix timestamp in seconds  
-v | integer(int64) | Optional |  | size volume (contract size). Only returned if `contract` is not prefixed  
-c | string | Optional |  | Close price (quote currency, unit: underlying corresponding option price)  
-h | string | Optional |  | Highest price (quote currency, unit: underlying corresponding option price)  
-l | string | Optional |  | Lowest price (quote currency, unit: underlying corresponding option price)  
-o | string | Optional |  | Open price (quote currency, unit: underlying corresponding option price)  
-      
-    
-    {
-      "t": 0,
-      "v": 0,
-      "c": "string",
-      "h": "string",
-      "l": "string",
-      "o": "string"
-    }
-    
-    
-
-##  TriggerTime
-
-triggerTime
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-triggerTime | integer(int64) | Optional |  | Timestamp when countdown ends, in milliseconds  
-      
-    
-    {
-      "triggerTime": "1660039145000"
-    }
-    
-    
-
 ##  OptionsMySettlements
 
 Type | Constraints  
@@ -4537,123 +4161,6 @@ realised_pnl | string | Optional |  | Accumulated profit and loss from opening p
       "settle_profit": "string",
       "fee": "string",
       "realised_pnl": "string"
-    }
-    
-    
-
-##  OptionsAccountBook
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-time | number(double) | Optional |  | Change time  
-change | string | Optional |  | Amount changed (USDT)  
-balance | string | Optional |  | Account total balance after change (USDT)  
-type | string | Optional |  | Changing Type:  
-\- dnw: Deposit & Withdraw  
-\- prem: Trading premium  
-\- fee: Trading fee  
-\- set: settlement  
-\- refr: Referrer rebate  
-\- point_dnw: point_fee: POINT Trading fee  
-\- point_refr: POINT Referrer rebate  
-text | string | Optional |  | Remark  
-      
-    
-    {
-      "time": 0,
-      "change": "string",
-      "balance": "string",
-      "type": "string",
-      "text": "string"
-    }
-    
-    
-
-##  OptionsMMPReset
-
-MMP Reset
-
-Type | Constraints  
----|---  
-object | required: ["underlying"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-underlying | string | Required |  | Underlying  
-window | integer(int32) | Optional | readOnly: true | Time window (milliseconds), between 1-5000, 0 means disable MMP  
-frozen_period | integer(int32) | Optional | readOnly: true | Freeze duration (milliseconds), 0 means always frozen, need to call reset API to unfreeze  
-qty_limit | string | Optional | readOnly: true | Trading volume upper limit (positive number, up to 2 decimal places)  
-delta_limit | string | Optional | readOnly: true | Upper limit of net delta value (positive number, up to 2 decimal places)  
-trigger_time_ms | integer(int64) | Optional | readOnly: true | Trigger freeze time (milliseconds), 0 means no freeze is triggered  
-frozen_until_ms | integer(int64) | Optional | readOnly: true | Unfreeze time (milliseconds). If the freeze duration is not configured, there will be no unfreeze time after the freeze is triggered  
-      
-    
-    {
-      "underlying": "string",
-      "window": 0,
-      "frozen_period": 0,
-      "qty_limit": "string",
-      "delta_limit": "string",
-      "trigger_time_ms": 0,
-      "frozen_until_ms": 0
-    }
-    
-    
-
-##  OptionsUnderlying
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-name | string | Optional |  | Underlying name  
-index_price | string | Optional |  | Spot index price (quote currency)  
-      
-    
-    {
-      "name": "string",
-      "index_price": "string"
-    }
-    
-    
-
-##  OptionsSettlement
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-time | number(double) | Optional |  | Last configuration update time  
-contract | string | Optional |  | Options contract name  
-profit | string | Optional |  | Settlement profit per contract (quote currency)  
-fee | string | Optional |  | Settlement fee per contract (quote currency)  
-strike_price | string | Optional |  | Strike price (quote currency)  
-settle_price | string | Optional |  | Settlement price (quote currency)  
-      
-    
-    {
-      "time": 0,
-      "contract": "string",
-      "profit": "string",
-      "fee": "string",
-      "strike_price": "string",
-      "settle_price": "string"
     }
     
     
@@ -4762,6 +4269,375 @@ refr | string | Optional | readOnly: true | Referrer rebate
     
     
 
+##  OptionsTrade
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+id | integer(int64) | Optional |  | Fill ID  
+create_time | integer(int64) | Optional |  | Fill Time  
+contract | string | Optional |  | Options contract name  
+size | integer(int64) | Optional |  | Trading size  
+price | string | Optional |  | Transaction Price (Quoted Currency, Unit: Underlying Option Price)  
+      
+    
+    {
+      "id": 0,
+      "create_time": 0,
+      "contract": "string",
+      "size": 0,
+      "price": "string"
+    }
+    
+    
+
+##  OptionsAccount
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+user | integer(int64) | Optional |  | User ID  
+total | string | Optional |  | Account balance, invalid for unified account  
+position_value | string | Optional |  | Position value, long position value is positive, short position value is negative  
+equity | string | Optional |  | Account equity = balance + option position value, invalid for unified account  
+short_enabled | boolean | Optional |  | If the account is allowed to short  
+mmp_enabled | boolean | Optional |  | Whether to enable MMP  
+liq_triggered | boolean | Optional |  | Whether the account is in a liquidation state  
+margin_mode | integer(int32) | Optional | enum: [0,1,2,3] | This field indicates the margin mode used by the unified account:  
+  
+\- 0: Classic Spot Margin Mode  
+\- 1: Cross-Currency Margin Mode  
+\- 2: Portfolio Margin Mode  
+\- 3: Single-Currency Margin Mode  
+unrealised_pnl | string | Optional |  | Unrealized PnL, for reference only. Position unrealized PnL = (mark price - average entry price) × position quantity. Position quantity is measured in currency units, negative for shorts and positive for longs.  
+init_margin | string | Optional |  | Initial position margin  
+maint_margin | string | Optional |  | Position maintenance margin  
+order_margin | string | Optional |  | Order margin of unfinished orders  
+ask_order_margin | string | Optional |  | Margin for outstanding sell orders  
+bid_order_margin | string | Optional |  | Margin for outstanding buy orders  
+available | string | Optional |  | Available balance to transfer out or trade  
+point | string | Optional |  | Point card amount  
+currency | string | Optional |  | Settlement currency  
+orders_limit | integer(int32) | Optional |  | Maximum number of outstanding orders  
+position_notional_limit | string | Optional |  | Notional value upper limit, including the nominal value of positions and outstanding orders  
+      
+    
+    {
+      "user": 0,
+      "total": "string",
+      "position_value": "string",
+      "equity": "string",
+      "short_enabled": true,
+      "mmp_enabled": true,
+      "liq_triggered": true,
+      "margin_mode": 0,
+      "unrealised_pnl": "string",
+      "init_margin": "string",
+      "maint_margin": "string",
+      "order_margin": "string",
+      "ask_order_margin": "string",
+      "bid_order_margin": "string",
+      "available": "string",
+      "point": "string",
+      "currency": "string",
+      "orders_limit": 0,
+      "position_notional_limit": "string"
+    }
+    
+    
+
+##  OptionsPositionClose
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+time | number(double) | Optional | readOnly: true | Position close time  
+contract | string | Optional | readOnly: true | Options contract name  
+side | string | Optional | enum: ["long","short"]  
+readOnly: true | Position side  
+  
+\- `long`: Long position  
+\- `short`: Short position  
+pnl | string | Optional | readOnly: true | PnL  
+text | string | Optional | readOnly: true | Source of close order. See `order.text` field for specific values  
+settle_size | string | Optional | readOnly: true | Settlement size  
+      
+    
+    {
+      "time": 0,
+      "contract": "string",
+      "side": "long",
+      "pnl": "string",
+      "text": "string",
+      "settle_size": "string"
+    }
+    
+    
+
+##  OptionsUnderlyingTicker
+
+Options underlying detail
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+trade_put | integer(int64) | Optional |  | Total put options trades amount in last 24h  
+trade_call | integer(int64) | Optional |  | Total call options trades amount in last 24h  
+index_price | string | Optional |  | Index price (quote currency)  
+      
+    
+    {
+      "trade_put": 0,
+      "trade_call": 0,
+      "index_price": "string"
+    }
+    
+    
+
+##  AmendOptionsOrderRequest
+
+AmendOptionsOrderRequest
+
+Order Modification Request Body
+
+Type | Constraints  
+---|---  
+object | required: ["contract","price","size"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+contract | string | Required |  | Options contract name  
+price | string | Required |  | Order Price  
+size | integer(int64) | Required |  | Trade amount  
+      
+    
+    {
+      "contract": "string",
+      "price": "string",
+      "size": 0
+    }
+    
+    
+
+##  OptionsSettlement
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+time | number(double) | Optional |  | Last configuration update time  
+contract | string | Optional |  | Options contract name  
+profit | string | Optional |  | Settlement profit per contract (quote currency)  
+fee | string | Optional |  | Settlement fee per contract (quote currency)  
+strike_price | string | Optional |  | Strike price (quote currency)  
+settle_price | string | Optional |  | Settlement price (quote currency)  
+      
+    
+    {
+      "time": 0,
+      "contract": "string",
+      "profit": "string",
+      "fee": "string",
+      "strike_price": "string",
+      "settle_price": "string"
+    }
+    
+    
+
+##  OptionsCandlestick
+
+data point in every timestamp
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+t | number(double) | Optional |  | Unix timestamp in seconds  
+v | integer(int64) | Optional |  | size volume (contract size). Only returned if `contract` is not prefixed  
+c | string | Optional |  | Close price (quote currency, unit: underlying corresponding option price)  
+h | string | Optional |  | Highest price (quote currency, unit: underlying corresponding option price)  
+l | string | Optional |  | Lowest price (quote currency, unit: underlying corresponding option price)  
+o | string | Optional |  | Open price (quote currency, unit: underlying corresponding option price)  
+      
+    
+    {
+      "t": 0,
+      "v": 0,
+      "c": "string",
+      "h": "string",
+      "l": "string",
+      "o": "string"
+    }
+    
+    
+
+##  OptionsOrderBook
+
+Type | Constraints  
+---|---  
+object | required: ["asks","bids"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+id | integer(int64) | Optional |  | Order Book ID. Increases by 1 on every order book change. Set `with_id=true` to include this field in response  
+current | number(double) | Optional |  | Response data generation timestamp  
+update | number(double) | Optional |  | Order book changed timestamp  
+asks | array | Required |  | Ask Depth  
+bids | array | Required |  | Bid Depth  
+  
+**asks**
+
+Ask Depth
+
+Type | Constraints  
+---|---  
+array |   
+  
+**asks / items**
+
+options_order_book_item
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+p | string | Optional |  | Price (quote currency)  
+s | integer(int64) | Optional |  | Size  
+  
+**bids**
+
+Bid Depth
+
+Type | Constraints  
+---|---  
+array |   
+  
+**bids / items**
+
+options_order_book_item
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+p | string | Optional |  | Price (quote currency)  
+s | integer(int64) | Optional |  | Size  
+      
+    
+    {
+      "id": 0,
+      "current": 0,
+      "update": 0,
+      "asks": [
+        {
+          "p": "string",
+          "s": 0
+        }
+      ],
+      "bids": [
+        {
+          "p": "string",
+          "s": 0
+        }
+      ]
+    }
+    
+    
+
+##  OptionsMMP
+
+MMP Settings
+
+Type | Constraints  
+---|---  
+object | required: ["underlying","window","frozen_period","qty_limit","delta_limit"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+underlying | string | Required |  | Underlying  
+window | integer(int32) | Required |  | Time window (milliseconds), between 1-5000, 0 means disable MMP  
+frozen_period | integer(int32) | Required |  | Freeze duration (milliseconds), 0 means always frozen, need to call reset API to unfreeze  
+qty_limit | string | Required |  | Trading volume upper limit (positive number, up to 2 decimal places)  
+delta_limit | string | Required |  | Upper limit of net delta value (positive number, up to 2 decimal places)  
+trigger_time_ms | integer(int64) | Optional | readOnly: true | Trigger freeze time (milliseconds), 0 means no freeze is triggered  
+frozen_until_ms | integer(int64) | Optional | readOnly: true | Unfreeze time (milliseconds). If the freeze duration is not configured, there will be no unfreeze time after the freeze is triggered  
+      
+    
+    {
+      "underlying": "string",
+      "window": 0,
+      "frozen_period": 0,
+      "qty_limit": "string",
+      "delta_limit": "string",
+      "trigger_time_ms": 0,
+      "frozen_until_ms": 0
+    }
+    
+    
+
+##  OptionsUnderlying
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+name | string | Optional |  | Underlying name  
+index_price | string | Optional |  | Spot index price (quote currency)  
+      
+    
+    {
+      "name": "string",
+      "index_price": "string"
+    }
+    
+    
+
 ##  OptionsTicker
 
 Options contract details
@@ -4817,9 +4693,35 @@ rho | string | Optional |  | Rho
     
     
 
-##  OptionsUnderlyingTicker
+##  CountdownCancelAllOptionsTask
 
-Options underlying detail
+CountdownCancelAllOptionsTask
+
+Countdown cancel task details
+
+Type | Constraints  
+---|---  
+object | required: ["timeout"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+timeout | integer(int32) | Required |  | Countdown time in seconds  
+At least 5 seconds, 0 means cancel countdown  
+contract | string | Optional |  | Options contract name  
+underlying | string | Optional |  | Underlying  
+      
+    
+    {
+      "timeout": 0,
+      "contract": "string",
+      "underlying": "string"
+    }
+    
+    
+
+##  OptionsMyTrade
 
 Type | Constraints  
 ---|---  
@@ -4829,15 +4731,113 @@ object |
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-trade_put | integer(int64) | Optional |  | Total put options trades amount in last 24h  
-trade_call | integer(int64) | Optional |  | Total call options trades amount in last 24h  
-index_price | string | Optional |  | Index price (quote currency)  
+id | integer(int64) | Optional |  | Fill ID  
+create_time | number(double) | Optional |  | Fill Time  
+contract | string | Optional |  | Options contract name  
+order_id | integer(int64) | Optional |  | Related order ID  
+size | integer(int64) | Optional |  | Trading size  
+price | string | Optional |  | Trade price (quote currency)  
+underlying_price | string | Optional |  | The forward futures price corresponding to the delivery date  
+role | string | Optional | enum: ["taker","maker"] | Trade role. taker - taker, maker - maker  
       
     
     {
-      "trade_put": 0,
-      "trade_call": 0,
-      "index_price": "string"
+      "id": 0,
+      "create_time": 0,
+      "contract": "string",
+      "order_id": 0,
+      "size": 0,
+      "price": "string",
+      "underlying_price": "string",
+      "role": "taker"
+    }
+    
+    
+
+##  OptionsMMPReset
+
+MMP Reset
+
+Type | Constraints  
+---|---  
+object | required: ["underlying"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+underlying | string | Required |  | Underlying  
+window | integer(int32) | Optional | readOnly: true | Time window (milliseconds), between 1-5000, 0 means disable MMP  
+frozen_period | integer(int32) | Optional | readOnly: true | Freeze duration (milliseconds), 0 means always frozen, need to call reset API to unfreeze  
+qty_limit | string | Optional | readOnly: true | Trading volume upper limit (positive number, up to 2 decimal places)  
+delta_limit | string | Optional | readOnly: true | Upper limit of net delta value (positive number, up to 2 decimal places)  
+trigger_time_ms | integer(int64) | Optional | readOnly: true | Trigger freeze time (milliseconds), 0 means no freeze is triggered  
+frozen_until_ms | integer(int64) | Optional | readOnly: true | Unfreeze time (milliseconds). If the freeze duration is not configured, there will be no unfreeze time after the freeze is triggered  
+      
+    
+    {
+      "underlying": "string",
+      "window": 0,
+      "frozen_period": 0,
+      "qty_limit": "string",
+      "delta_limit": "string",
+      "trigger_time_ms": 0,
+      "frozen_until_ms": 0
+    }
+    
+    
+
+##  OptionsAccountBook
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+time | number(double) | Optional |  | Change time  
+change | string | Optional |  | Amount changed (USDT)  
+balance | string | Optional |  | Account total balance after change (USDT)  
+type | string | Optional |  | Changing Type:  
+\- dnw: Deposit & Withdraw  
+\- prem: Trading premium  
+\- fee: Trading fee  
+\- set: settlement  
+\- refr: Referrer rebate  
+\- point_dnw: point_fee: POINT Trading fee  
+\- point_refr: POINT Referrer rebate  
+text | string | Optional |  | Remark  
+      
+    
+    {
+      "time": 0,
+      "change": "string",
+      "balance": "string",
+      "type": "string",
+      "text": "string"
+    }
+    
+    
+
+##  TriggerTime
+
+triggerTime
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+triggerTime | integer(int64) | Optional |  | Timestamp when countdown ends, in milliseconds  
+      
+    
+    {
+      "triggerTime": "1660039145000"
     }
     
     

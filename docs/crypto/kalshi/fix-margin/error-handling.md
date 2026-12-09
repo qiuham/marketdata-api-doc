@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/fix-margin/error-handling'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Error Handling
@@ -129,7 +129,7 @@ In OrderCancelReject (35=9):
 
 ```fix theme={null}
 // Sent
-8=FIXT.1.1|35=D|11=456|38=10|55=BTC-PERP|44=19.5000|...
+8=FIXT.1.1|35=D|11=456|38=10|55=KXBTCPERP|44=63000.0000|...
 
 // Response: ExecutionReport (Rejected)
 8=FIXT.1.1|35=8|11=456|150=8|39=8|58=EXCHANGE_PAUSED|103=2|...
@@ -156,7 +156,7 @@ In OrderCancelReject (35=9):
 
 **Fix**:
 
-* **KalshiNR, KalshiDC**: Set `ResetSeqNumFlag<141>=Y` on every Logon. These sessions require it; Logon will be rejected without it.
+* **KalshiNR, KalshiDC, KalshiMD**: Set `ResetSeqNumFlag<141>=Y` on every Logon and start at `MsgSeqNum<34>=1`. These sessions keep no sequence state between connections, so the server always expects 1.
 * **KalshiRT**: If you don't need to recover missed messages, set `ResetSeqNumFlag<141>=Y` to reset both sides to 1. If you do need retransmission continuity, ensure your local sequence store matches the server's state.
 
 If using QuickFIX, set `ResetOnLogon=Y` in your session config for non-retransmission sessions.
@@ -167,13 +167,13 @@ If using QuickFIX, set `ResetOnLogon=Y` in your session config for non-retransmi
 
 **Cause**: The client's clock is 120 seconds or more off from the server. Sync your system clock via NTP.
 
-### Duplicate Session ("already exists")
+### Duplicate Session (already exists)
 
 **Symptom**: Logout (35=5) immediately after Logon with `Text<58>="already exists"`.
 
 **Cause**: Another FIX connection is already active with the same API key, on any TargetCompID. Only one connection is allowed per API key. This can also occur if a previous connection was not cleanly closed and the server hasn't yet detected the disconnect.
 
-**Fix**: Ensure the previous session is fully disconnected before reconnecting. If the prior connection was lost unexpectedly, wait for the server's heartbeat timeout to expire (up to 60 seconds depending on your `HeartbeatInt` setting) before retrying. Use separate API keys for concurrent connections.
+**Fix**: Ensure the previous session is fully disconnected before reconnecting. If the prior connection was lost unexpectedly, the server normally detects it at its idle timeout (twice your `HeartbeatInt`, so about 60 seconds with `HeartbeatInt=30`) and then releases the key. That is not an upper bound: if the server could not release the old session itself, for example after a server-side failure, the key stays held until that session expires, which can take up to eight times your `HeartbeatInt` (twice with cancel-on-disconnect), plus a short cleanup delay. If Logon is still rejected with `already exists`, retry with backoff until it is accepted. Use separate API keys for concurrent connections.
 
 ### Logon Signature Rejected
 

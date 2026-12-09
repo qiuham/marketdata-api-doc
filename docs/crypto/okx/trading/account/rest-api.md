@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api
 anchor_id: trading-account-rest-api
 api_type: REST
-updated_at: 2026-12-08 19:00:43.009117
+updated_at: 2026-12-09 19:04:31.596538
 ---
 
 # REST API
@@ -1887,7 +1887,8 @@ feeType | String | Fee type
 `0`: fee is charged in the currency you receive from the trade  
 `1`: fee is always charged in the quote currency of the trading pair  
 level | String | The user level of the current real trading volume on the platform, e.g `Lv1`, which means regular user level.  
-levelTmp | String | Temporary experience user level of special users, e.g `Lv1`  
+levelTmp | String | ~~Temporary experience user level of special users, e.g`Lv1`~~  
+(Deprecated)  
 ctIsoMode | String | Contract isolated margin trading settings  
 `automatic`: Auto transfers  
 `autonomy`: Manual transfers  
@@ -8138,7 +8139,8 @@ feeType | String | 手续费类型
 `0`：手续费以获取币种收取  
 `1`：手续费以计价币种收取  
 level | String | 当前在平台上真实交易量的用户等级，如 `Lv1`，代表普通用户等级。  
-levelTmp | String | 特约用户的临时体验用户等级，如 `Lv1`  
+levelTmp | String | ~~特约用户的临时体验用户等级，如`Lv1`~~  
+已废弃  
 ctIsoMode | String | 衍生品的逐仓保证金划转模式  
 `automatic`：开仓划转  
 `autonomy`：自主划转  

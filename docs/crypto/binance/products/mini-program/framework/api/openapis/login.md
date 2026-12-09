@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/openapis/login
 api_type: Guide
-updated_at: 2026-12-08 18:46:58.679450
+updated_at: 2026-12-09 18:48:03.258045
 ---
 
 # bn.login

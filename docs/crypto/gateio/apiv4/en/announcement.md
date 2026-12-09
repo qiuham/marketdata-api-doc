@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/announcement
 api_type: REST
-updated_at: 2026-12-08 18:58:26.164871
+updated_at: 2026-12-09 19:01:27.388208
 ---
 
 # Announcement
@@ -272,51 +272,6 @@ AnnouncementArticleListData | required: ["list","total"]
     
     
 
-##  AnnouncementArticleListRequest
-
-AnnouncementArticleListRequest
-
-Announcement article list query
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-title_query | string | Optional |  | Article title to use when querying announcements.  
-page | string | Optional |  | Page number. Optional. Pass as a string, for example "1".  
-size | string | Optional |  | Number of articles to return per page. Optional. Pass as a string, for example "5".  
-tags | string | Optional |  | Article tags  
-timer | string | Optional |  | Query announcements from the last N days, with N passed as a string. For example, on the 10th, pass "10" to query announcements from the 1st through the 10th.  
-cate_name | string | Optional |  | Announcement category name.  
-cate_level | string | Optional |  | Category level, passed as a string: "1" or "2".  
-sub_website_id | string | Optional | default: "0" | Subsite ID, passed as a string: "0" for the main site or "177" for the Turkey site. Defaults to "0".  
-pinned | integer | Optional | default: 1 | Whether to include pinned articles: 1 to include them or 0 to exclude them. Defaults to 1.  
-update_after | integer | Optional |  | Query announcement articles updated after this timestamp.  
-lang | string | Optional |  | Language code, for example "cn".  
-filter_empty_content | integer | Optional | default: 1 | Whether to exclude articles with empty content in the current language: 0 to keep them or 1 to exclude them. Defaults to 1.  
-      
-    
-    {
-      "title_query": "string",
-      "page": "1",
-      "size": "5",
-      "tags": "string",
-      "timer": "string",
-      "cate_name": "string",
-      "cate_level": "string",
-      "sub_website_id": "0",
-      "pinned": 1,
-      "update_after": 0,
-      "lang": "cn",
-      "filter_empty_content": 1
-    }
-    
-    
-
 ##  AnnouncementArticleListData
 
 AnnouncementArticleListData
@@ -374,6 +329,51 @@ AnnouncementArticle | required: ["id","title","brief","created","updated","relea
         }
       ],
       "total": 0
+    }
+    
+    
+
+##  AnnouncementArticleListRequest
+
+AnnouncementArticleListRequest
+
+Announcement article list query
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+title_query | string | Optional |  | Article title to use when querying announcements.  
+page | string | Optional |  | Page number. Optional. Pass as a string, for example "1".  
+size | string | Optional |  | Number of articles to return per page. Optional. Pass as a string, for example "5".  
+tags | string | Optional |  | Article tags  
+timer | string | Optional |  | Query announcements from the last N days, with N passed as a string. For example, on the 10th, pass "10" to query announcements from the 1st through the 10th.  
+cate_name | string | Optional |  | Announcement category name.  
+cate_level | string | Optional |  | Category level, passed as a string: "1" or "2".  
+sub_website_id | string | Optional | default: "0" | Subsite ID, passed as a string: "0" for the main site or "177" for the Turkey site. Defaults to "0".  
+pinned | integer | Optional | default: 1 | Whether to include pinned articles: 1 to include them or 0 to exclude them. Defaults to 1.  
+update_after | integer | Optional |  | Query announcement articles updated after this timestamp.  
+lang | string | Optional |  | Language code, for example "cn".  
+filter_empty_content | integer | Optional | default: 1 | Whether to exclude articles with empty content in the current language: 0 to keep them or 1 to exclude them. Defaults to 1.  
+      
+    
+    {
+      "title_query": "string",
+      "page": "1",
+      "size": "5",
+      "tags": "string",
+      "timer": "string",
+      "cate_name": "string",
+      "cate_level": "string",
+      "sub_website_id": "0",
+      "pinned": 1,
+      "update_after": 0,
+      "lang": "cn",
+      "filter_empty_content": 1
     }
     
     

@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/margin-rest/risk/get-risk-parameters'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Get Risk Parameters

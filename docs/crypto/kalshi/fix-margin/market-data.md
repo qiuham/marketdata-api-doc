@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/fix-margin/market-data'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Market Data
@@ -51,15 +51,15 @@ Snapshot and snapshot-plus-updates requests can contain up to 1,000 unique symbo
 Trades-only subscriptions send no book snapshots. Trades-only snapshot requests (`263=0` with only `269=2`) are rejected.
 
 ```fix Example snapshot request theme={null}
-8=FIXT.1.1|35=V|49=your-api-key|56=KalshiMD|263=0|146=1|55=BTC-PERP|
+8=FIXT.1.1|35=V|49=your-api-key|56=KalshiMD|263=0|146=1|55=KXBTCPERP|
 ```
 
 ```fix Example snapshot-plus-updates subscription theme={null}
-8=FIXT.1.1|35=V|49=your-api-key|56=KalshiMD|263=1|146=1|55=BTC-PERP|
+8=FIXT.1.1|35=V|49=your-api-key|56=KalshiMD|263=1|146=1|55=KXBTCPERP|
 ```
 
 ```fix Example cancel a symbol theme={null}
-8=FIXT.1.1|35=V|49=your-api-key|56=KalshiMD|263=2|146=1|55=BTC-PERP|
+8=FIXT.1.1|35=V|49=your-api-key|56=KalshiMD|263=2|146=1|55=KXBTCPERP|
 ```
 
 ```fix Example cancel all subscriptions theme={null}
@@ -81,7 +81,7 @@ Sent in response to a snapshot request and immediately after a snapshot-plus-upd
 | 273 | MDEntryTime | UTC Time | Y | Repeating group field. UTC snapshot capture time in `HH:MM:SS.sss` format. |
 
 ```fix Example snapshot response theme={null}
-8=FIXT.1.1|35=W|49=KalshiMD|56=your-api-key|55=BTC-PERP|268=2|269=0|270=19.5000|271=10.00|272=20260817|273=16:00:00.123|269=1|270=19.5100|271=5.00|272=20260817|273=16:00:00.123|
+8=FIXT.1.1|35=W|49=KalshiMD|56=your-api-key|55=KXBTCPERP|268=2|269=0|270=63000.0000|271=10.00|272=20260817|273=16:00:00.123|269=1|270=63001.0000|271=5.00|272=20260817|273=16:00:00.123|
 ```
 
 ## Market Data Incremental Refresh (35=X)
@@ -105,11 +105,11 @@ Sent after a subscribed market's aggregated book levels change or a trade occurs
 | 79 | AllocAccount | Integer | C | Book entries only. Subaccount number of your order. `0` identifies a primary or non-numeric account. |
 
 ```fix Example incremental update theme={null}
-8=FIXT.1.1|35=X|49=KalshiMD|56=your-api-key|268=1|279=1|55=BTC-PERP|269=0|270=19.5000|271=15.00|272=20260817|273=16:00:00.456|11=my-order-123|79=3|
+8=FIXT.1.1|35=X|49=KalshiMD|56=your-api-key|268=1|279=1|55=KXBTCPERP|269=0|270=63000.0000|271=15.00|272=20260817|273=16:00:00.456|11=my-order-123|79=3|
 ```
 
 ```fix Example trade update theme={null}
-8=FIXT.1.1|35=X|49=KalshiMD|56=your-api-key|268=1|279=0|55=BTC-PERP|269=2|270=19.5000|271=3.00|272=20260817|273=16:00:00.789|2446=1|1003=02cfae92-12f4-4bc6-b613-4806e3604514|
+8=FIXT.1.1|35=X|49=KalshiMD|56=your-api-key|268=1|279=0|55=KXBTCPERP|269=2|270=63000.0000|271=3.00|272=20260817|273=16:00:00.789|2446=1|1003=02cfae92-12f4-4bc6-b613-4806e3604514|
 ```
 
 ## Market Data Request Reject (35=Y)

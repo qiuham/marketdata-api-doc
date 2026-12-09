@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/get-obligation-settlement-details'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Get Obligation Settlement Details
@@ -123,7 +123,7 @@ components:
           type: string
           description: >-
             Opaque cursor; pass as the `cursor` query param to fetch the next
-            page. Absent when there are no more results.
+            page until it is absent. The final page may be empty.
     SettlementDetail:
       type: object
       required:

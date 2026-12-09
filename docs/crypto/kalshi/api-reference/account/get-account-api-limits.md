@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/account/get-account-api-limits'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Get Account API Limits
@@ -160,8 +160,8 @@ components:
         level:
           type: string
           description: >-
-            API usage level this grant confers (for example, expert, premier,
-            paragon, prime, or prestige).
+            API usage level this grant confers (for example, advanced, expert,
+            premier, paragon, prime, or prestige).
           example: prestige
         expires_ts:
           type: integer
@@ -174,7 +174,8 @@ components:
           type: string
           description: >-
             How the grant was created: "volume" (earned from trading volume) or
-            "manual" (assigned by Kalshi).
+            "manual" (assigned by Kalshi, or created by Upgrade Account API
+            Usage Level).
     ExchangeInstance:
       type: string
       enum:

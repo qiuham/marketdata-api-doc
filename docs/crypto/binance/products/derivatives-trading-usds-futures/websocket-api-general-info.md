@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/websocket-api-general-info
 api_type: WebSocket
-updated_at: 2026-12-08 18:33:32.586609
+updated_at: 2026-12-09 18:34:30.619134
 ---
 
 # WebSocket API General Info

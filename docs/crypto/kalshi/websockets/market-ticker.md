@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/websockets/market-ticker'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Market Ticker
@@ -23,6 +23,7 @@ updated_at: 2026-12-08
 - Supports `market_ticker`/`market_tickers` and `market_id`/`market_ids`
 - Changes are combined and sent on a flush scheduled every second: each flush sends one message per changed market, carrying its current values, so intermediate values are not sent. This is a schedule, not a guaranteed minimum gap; two updates for one market can arrive less than a second apart. For every trade or book change, use the `trade` or `orderbook_delta` channel
 - A subscription created without a market filter cannot be changed: `update_subscription` and a repeated `subscribe` return error code 13. To filter, or to receive `KXRFQ` markets, `unsubscribe` and `subscribe` again with a market filter
+- On a subscription created with a market filter, removing its last market with `delete_markets` removes the filter: it then receives all markets except those whose ticker starts with `KXRFQ`, and still accepts `update_subscription`
 
 **Use case:** Displaying current market prices and statistics
 
@@ -59,6 +60,11 @@ description: >
   `update_subscription` and a repeated `subscribe` return error code 13. To
   filter, or to receive `KXRFQ` markets, `unsubscribe` and `subscribe` again
   with a market filter
+
+  - On a subscription created with a market filter, removing its last market
+  with `delete_markets` removes the filter: it then receives all markets except
+  those whose ticker starts with `KXRFQ`, and still accepts
+  `update_subscription`
 
 
   **Use case:** Displaying current market prices and statistics

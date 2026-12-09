@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/hk-stocks/introduction
 api_type: Guide
-updated_at: 2026-12-08 18:33:15.582645
+updated_at: 2026-12-09 18:34:04.994701
 ---
 
 # Introduction
@@ -16,7 +16,7 @@ endpoint family. All endpoints live under the `/sapi/v1/equity-hk/*` prefix, wit
 
 | Group             | Endpoints                                                                                                                                      |
 | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| Market Data       | Exchange Info, Tokenized Assets, Latest Quote, FX Rate, Depth Snapshot (L2, whitelist)                                                         |
+| Market Data       | Exchange Info, Tokenized Assets, Latest Quote, FX Rate                                                                                         |
 | Trade             | Place Order, Order Preview, Max Buy Quantity, Cancel Order, Cancel All Orders, Current Open Orders, Order History, Order Detail, Trade History |
 | Tokenized         | Mint, Redeem, Convert Status, Convert History                                                                                                  |
 | Account           | Sign Disclaimer (Unsettled balance: see [General Info](./general-info.md#unsettled-balance))                                                   |
@@ -69,7 +69,7 @@ pitfalls.
 
 | 分组       | 接口                                                                               |
 | ---------- | ---------------------------------------------------------------------------------- |
-| 行情接口   | 交易规则与 Symbol 列表、代币化资产列表、最新报价、汇率查询、L2 深度快照（白名单）  |
+| 行情接口   | 交易规则与 Symbol 列表、代币化资产列表、最新报价、汇率查询                         |
 | 交易接口   | 下单、下单预览、最大可买量、撤单、全部撤单、当前挂单、订单历史、订单详情、成交历史 |
 | 代币化接口 | 铸造、赎回、转换状态查询、转换历史                                                 |
 | 账户接口   | 签署 Disclaimer（未结算资产见[基本信息](./general-info.md#未结算资产)）            |

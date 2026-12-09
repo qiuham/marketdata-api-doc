@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/margin-rest/market/get-trades'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Get Trades
@@ -105,14 +105,18 @@ paths:
           schema:
             type: integer
             format: int64
-          description: Filter trades after this Unix timestamp
+          description: >-
+            Return trades executed at or after this Unix timestamp, in seconds.
+            A millisecond value is rejected with 400.
         - name: max_ts
           in: query
           required: false
           schema:
             type: integer
             format: int64
-          description: Filter trades before this Unix timestamp
+          description: >-
+            Return trades executed before this Unix timestamp, in seconds. A
+            millisecond value is rejected with 400.
         - $ref: '#/components/parameters/IsBlockTradeQuery'
       responses:
         '200':

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api
 api_type: REST
-updated_at: 2026-12-08 18:51:28.143722
+updated_at: 2026-12-09 18:52:38.887231
 ---
 
 # Margin REST API
@@ -330,15 +330,15 @@ Operation ID: `queryCrossIsolatedMarginCapitalFlow`
 | [].symbol | string |  | symbol.<br>交易对.<br>例: `BTCUSDT` |
 | [].type | string |  | type.<br>类型.<br>例: `BORROW` |
 | [].amount | string |  | amount.<br>数量.<br>例: `101` |
-| [].note | string |  | note.<br>备注.<br>枚举: `INSTITUTIONAL_LOAN_TRANSFER`, `INSTITUTIONAL_LOAN_BORROW`, `INSTITUTIONAL_LOAN_REPAY`<br>例: `INSTITUTIONAL_LOAN_TRANSFER` |
+| [].note | string |  | Note. Only returned when applicable; absent otherwise.<br>备注。仅在适用时返回，否则不返回该字段。<br>枚举: `INSTITUTIONAL_LOAN_TRANSFER`, `INSTITUTIONAL_LOAN_BORROW`, `INSTITUTIONAL_LOAN_REPAY`<br>例: `INSTITUTIONAL_LOAN_TRANSFER` |
 
 ## Query Cross Isolated Margin Capital Flow V2 (USER_DATA)（查询全仓/逐仓资金流水 V2 (USER_DATA)）
 
 `GET /sapi/v2/margin/capital-flow`
 
-Query Cross Isolated Margin Capital Flow. The request parameters and the response fields are the same as `GET /sapi/v1/margin/capital-flow`, and the response is sorted by `timestamp` in descending order. `v1` will be deprecated at a later date (date TBD); please migrate to `v2`.
+Query Cross Isolated Margin Capital Flow. The response is sorted by `id` in descending order. `v1` will be deprecated at a later date (date TBD); please migrate to `v2`.
 
-查询全仓/逐仓资金流水。请求参数和响应字段与 `GET /sapi/v1/margin/capital-flow` 一致，响应按 `timestamp` 倒序输出。`v1` 将在未来下线（日期待定），建议迁移至 `v2`。
+查询全仓/逐仓资金流水。响应按 `id` 倒序输出。`v1` 将在未来下线（日期待定），建议迁移至 `v2`。
 
 Operation ID: `queryCrossIsolatedMarginCapitalFlowV2`
 
@@ -352,7 +352,7 @@ Operation ID: `queryCrossIsolatedMarginCapitalFlowV2`
 | type | query | string |  | 枚举: `TRANSFER`, `BORROW`, `REPAY`, `BUY_INCOME`, `BUY_EXPENSE`, `SELL_INCOME`, `SELL_EXPENSE`, `TRADING_COMMISSION`, `BUY_LIQUIDATION`, `SELL_LIQUIDATION`, `REPAY_LIQUIDATION`, `OTHER_LIQUIDATION`, `LIQUIDATION_FEE`, `SMALL_BALANCE_CONVERT`, `COMMISSION_RETURN`, `SMALL_CONVERT`<br>例: `TRANSFER` |
 | startTime | query | integer (int64) |  | Only supports 查询 数据 from the past 90 days.<br>例: `1623319461670` |
 | endTime | query | integer (int64) |  | 例: `1641782889000` |
-| fromId | query | integer (int64) |  | 如设置 `fromId`，将返回所查询时间范围内 `id` 大于 `fromId` 的数据。否则将返回该时间范围内的最新数据。`fromId` 不会扩展查询的时间范围。<br>例: `1` |
+| fromId | query | integer (int64) |  | 如设置 `fromId`，将返回所查询时间范围内 `id` 小于 `fromId` 的数据（按 `id` 倒序）。否则将返回该时间范围内的最新数据。`fromId` 不会扩展查询的时间范围。<br>例: `1` |
 | limit | query | integer (int64) |  | 限制 on the number of 数据 records returned per 请求. ;<br>默认: `500`<br>例: `500` |
 | recvWindow | query | integer (int64) |  | 赋值不能大于 60000<br>例: `5000` |
 | timestamp | query | integer (int64) | 是 | Unix timestamp in milliseconds used to sign the request. The value must reflect the current client time and is validated by the server for signed endpoints.<br>用于请求签名的 Unix 时间戳，单位为毫秒. 该值必须反映客户端当前时间，并会在签名接口中由服务器进行校验.<br>例: `1770736694138` |
@@ -361,14 +361,40 @@ Operation ID: `queryCrossIsolatedMarginCapitalFlowV2`
 
 | 字段 | 类型 | 必填 | 说明 |
 |---|---|---|---|
-| [].id | integer (int64) |  | id.<br>字段说明：ID.<br>例: `123456` |
-| [].tranId | integer (int64) |  | tran Id.<br>字段说明：tran ID.<br>例: `123123` |
-| [].timestamp | integer (int64) |  | timestamp.<br>时间戳.<br>例: `1691116657000` |
-| [].asset | string |  | asset.<br>资产.<br>例: `USDT` |
-| [].symbol | string |  | symbol.<br>交易对.<br>例: `BTCUSDT` |
-| [].type | string |  | type.<br>类型.<br>例: `BORROW` |
-| [].amount | string |  | amount.<br>数量.<br>例: `101` |
-| [].note | string |  | note.<br>备注.<br>枚举: `INSTITUTIONAL_LOAN_TRANSFER`, `INSTITUTIONAL_LOAN_BORROW`, `INSTITUTIONAL_LOAN_REPAY`<br>例: `INSTITUTIONAL_LOAN_TRANSFER` |
+| rows | object[] |  |  |
+| rows[].id | integer (int64) |  | id.<br>字段说明：ID.<br>例: `123456` |
+| rows[].tranId | integer (int64) |  | tran Id.<br>字段说明：tran ID.<br>例: `123123` |
+| rows[].timestamp | integer (int64) |  | timestamp.<br>时间戳.<br>例: `1691116657000` |
+| rows[].asset | string |  | asset.<br>资产.<br>例: `USDT` |
+| rows[].symbol | string |  | Trading pair. Only returned for isolated margin.<br>交易对. 仅逐仓返回.<br>例: `BTCUSDT` |
+| rows[].type | string |  | type.<br>类型.<br>例: `BORROW` |
+| rows[].amount | string |  | amount.<br>数量.<br>例: `101` |
+| rows[].note | string |  | Note. Only returned when applicable; absent otherwise.<br>备注。仅在适用时返回，否则不返回该字段。<br>枚举: `INSTITUTIONAL_LOAN_TRANSFER`, `INSTITUTIONAL_LOAN_BORROW`, `INSTITUTIONAL_LOAN_REPAY`<br>例: `INSTITUTIONAL_LOAN_TRANSFER` |
+| nextFromId | integer (int64) |  | The `id` to pass as `fromId` to fetch the next page.<br><br>It is returned when the number of rows in this page equals `limit`, i.e. the page is full. It is not returned when the page has fewer rows than `limit`.<br><br>- **Not returned**: there is no more data. Stop paging.<br>- **Returned**: there may be more data. Request the next page with `fromId` set to this value. If the page happened to be the last one and was exactly full, the next request returns an empty `rows` array; treat that as the end.<br>下一页请求时用作 `fromId` 的 `id`。<br><br>当本页返回的条数等于 `limit`（即本页已满）时返回；本页条数少于 `limit` 时不返回。<br><br>- **未返回**：说明没有更多数据，无需继续翻页。<br>- **已返回**：可能还有更多数据，请将 `fromId` 设为该值请求下一页。如果本页恰好是最后一页且刚好满页，下一次请求会返回空的 `rows` 数组，此时视为已到末尾。<br>例: `198349527891` |
+
+```json
+{
+  "rows": [
+    {
+      "id": 198349527892,
+      "tranId": 436853160728,
+      "timestamp": 1796043146000,
+      "asset": "USDT",
+      "type": "SELL_INCOME",
+      "amount": "9.568"
+    },
+    {
+      "id": 198349527891,
+      "tranId": 436853160728,
+      "timestamp": 1796043146000,
+      "asset": "BTC",
+      "type": "SELL_EXPENSE",
+      "amount": "-0.00016"
+    }
+  ],
+  "nextFromId": 198349527891
+}
+```
 
 ## Query Cross Margin Account Details (USER_DATA)（查询全仓杠杆账户详情 (USER_DATA)）
 

@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/events/get-event'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Get Event
@@ -147,11 +147,13 @@ components:
           description: Data for the event.
         markets:
           type: array
+          deprecated: true
           description: >-
             Data for the markets in this event. This field is deprecated in
             favour of the "markets" field inside the event. Which will be filled
             with the same value if you use the query parameter
-            "with_nested_markets=true".
+            "with_nested_markets=true"; this top-level field is then an empty
+            array.
           items:
             $ref: '#/components/schemas/Market'
     EventData:
@@ -374,7 +376,11 @@ components:
             - disputed
             - amended
             - finalized
-          description: The current status of the market in its lifecycle.
+          description: >-
+            The current status of the market in its lifecycle. See [Market
+            Lifecycle](https://docs.kalshi.com/getting_started/market_lifecycle)
+            for what each status means and how the `status` filter values of
+            `GET /markets` map to these values.
         yes_bid_dollars:
           $ref: '#/components/schemas/FixedPointDollars'
           description: Price for the highest YES buy offer on this market in dollars
@@ -516,11 +522,6 @@ components:
           nullable: true
           x-omitempty: true
           description: Maximum expiration value that leads to a YES settlement
-        functional_strike:
-          type: string
-          nullable: true
-          x-omitempty: true
-          description: Mapping from expiration values to settlement values
         custom_strike:
           type: object
           nullable: true

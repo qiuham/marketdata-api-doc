@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/nex/websocket-feeds'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # WebSocket Feeds
@@ -42,7 +42,9 @@ Send this after connecting. Replace `OUTCOME_ID` with the identifier from your
 ```
 
 You'll receive a book snapshot followed by updates. See the
-[Market Channel reference](https://docs.polymarket.com/api-reference/wss/market.md) for event schemas.
+[Market Channel reference](https://docs.polymarket.com/api-reference/wss/market.md) for event schemas, and
+[Market Feed Sequencing](https://docs.polymarket.com/nex/market-feed-sequencing.md) to detect missed book
+updates.
 
 ## User Feed
 

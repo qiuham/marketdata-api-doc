@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/device/offDeviceOrientationChange
 api_type: Guide
-updated_at: 2026-12-08 18:49:45.376322
+updated_at: 2026-12-09 18:50:58.829576
 ---
 
 # bn.offDeviceOrientationChange

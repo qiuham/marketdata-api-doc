@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/event/market/instrument-info
 api_type: Market Data
-updated_at: 2026-12-08 18:52:54.594128
+updated_at: 2026-12-09 18:54:18.175947
 ---
 
 # Get Instrument Info

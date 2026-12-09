@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#spread-trading-rest-api-get-spreads-public
 anchor_id: spread-trading-rest-api-get-spreads-public
 api_type: REST
-updated_at: 2026-12-08 19:00:48.237253
+updated_at: 2026-12-09 19:04:38.214509
 ---
 
 # Get Spreads (Public)

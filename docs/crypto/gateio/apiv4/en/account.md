@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/account
 api_type: Account
-updated_at: 2026-12-08 18:58:23.324977
+updated_at: 2026-12-09 19:01:24.852970
 ---
 
 # Account
@@ -1256,25 +1256,6 @@ Code samples
 
 #  Schemas
 
-##  AddSTPGroupUsersRequest
-
-Type | Constraints  
----|---  
-array |   
-  
-**items**
-
-Type | Constraints  
----|---  
-integer(int64) |   
-      
-    
-    [
-      0
-    ]
-    
-    
-
 ##  AccountDetail
 
 AccountDetail
@@ -1352,31 +1333,6 @@ mode | integer(int32) | Optional |  | Mode: 1 - Classic mode, 2 - Legacy unified
         "mode": 0
       },
       "copy_trading_role": 0
-    }
-    
-    
-
-##  AccountRateLimit
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-tier | string | Optional | readOnly: true | Frequency limit level (For detailed frequency limit rules, see [Transaction ratio frequency limit](/docs/developers/apiv4/en/#rate-limit-based-on-fill-ratio))  
-ratio | string | Optional |  | Fill rate  
-main_ratio | string | Optional | readOnly: true | Total fill ratio of main account  
-updated_at | string | Optional | readOnly: true | Update time  
-      
-    
-    {
-      "tier": "string",
-      "ratio": "string",
-      "main_ratio": "string",
-      "updated_at": "string"
     }
     
     
@@ -1518,6 +1474,29 @@ mode | integer(int32) | Optional |  | Mode: 1 - Classic mode, 2 - Legacy unified
     
     
 
+##  StpGroupUser
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+user_id | integer(int64) | Optional |  | User ID  
+stp_id | integer(int64) | Optional | readOnly: true | STP Group ID  
+create_time | integer(int64) | Optional | readOnly: true | Created time  
+      
+    
+    {
+      "user_id": 0,
+      "stp_id": 0,
+      "create_time": 0
+    }
+    
+    
+
 ##  StpGroup
 
 Type | Constraints  
@@ -1562,7 +1541,7 @@ enabled | boolean | Required |  | Whether GT fee deduction is enabled
     
     
 
-##  StpGroupUser
+##  AccountRateLimit
 
 Type | Constraints  
 ---|---  
@@ -1572,13 +1551,34 @@ object |
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-user_id | integer(int64) | Optional |  | User ID  
-stp_id | integer(int64) | Optional | readOnly: true | STP Group ID  
-create_time | integer(int64) | Optional | readOnly: true | Created time  
+tier | string | Optional | readOnly: true | Frequency limit level (For detailed frequency limit rules, see [Transaction ratio frequency limit](/docs/developers/apiv4/en/#rate-limit-based-on-fill-ratio))  
+ratio | string | Optional |  | Fill rate  
+main_ratio | string | Optional | readOnly: true | Total fill ratio of main account  
+updated_at | string | Optional | readOnly: true | Update time  
       
     
     {
-      "user_id": 0,
-      "stp_id": 0,
-      "create_time": 0
+      "tier": "string",
+      "ratio": "string",
+      "main_ratio": "string",
+      "updated_at": "string"
     }
+    
+    
+
+##  AddSTPGroupUsersRequest
+
+Type | Constraints  
+---|---  
+array |   
+  
+**items**
+
+Type | Constraints  
+---|---  
+integer(int64) |   
+      
+    
+    [
+      0
+    ]

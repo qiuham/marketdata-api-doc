@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/trading/realtime-order-updates'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Real-Time Order Updates
@@ -113,7 +113,7 @@ provide condition IDs to follow selected markets.
 > >   makerAddress?: string | null;
 > >   matchedAmount: DecimalString;
 > >   price: DecimalString;
-> >   feeRateBps?: DecimalString | null;
+> >   feeRateBps?: DecimalString | null; // deprecated, not the fee charged
 > >   assetId: ClobAssetId;
 > >   outcome?: string | null;
 > >   outcomeIndex?: number | null;
@@ -130,7 +130,7 @@ provide condition IDs to follow selected markets.
 > >     assetId: ClobAssetId;
 > >     side: OrderSide;
 > >     size: DecimalString;
-> >     feeRateBps?: DecimalString | null;
+> >     feeRateBps?: DecimalString | null; // deprecated, not the fee charged
 > >     price: DecimalString;
 > >     status:
 > >       | "TRADE_STATUS_MATCHED"
@@ -270,7 +270,7 @@ provide condition IDs to follow selected markets.
 > >     maker_address: str | None
 > >     matched_amount: Decimal
 > >     price: Decimal
-> >     fee_rate_bps: Decimal | None
+> >     fee_rate_bps: Decimal | None  # deprecated, not the fee charged
 > >     asset_id: ClobAssetId
 > >     outcome: str | None
 > >     outcome_index: int | None
@@ -283,7 +283,7 @@ provide condition IDs to follow selected markets.
 > >     asset_id: ClobAssetId
 > >     side: Literal["BUY", "SELL"]
 > >     size: Decimal
-> >     fee_rate_bps: Decimal | None
+> >     fee_rate_bps: Decimal | None  # deprecated, not the fee charged
 > >     price: Decimal
 > >     status: Literal[
 > >         "MATCHED",

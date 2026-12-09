@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/incentive-programs/get-incentives'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Get Incentives
@@ -173,7 +173,9 @@ components:
             $ref: '#/components/schemas/IncentiveProgram'
         next_cursor:
           type: string
-          description: Cursor for pagination to get the next page of results
+          description: >-
+            Cursor for pagination to get the next page of results. Pass it as
+            `cursor`. Empty when there are no more results.
     ErrorResponse:
       type: object
       properties:

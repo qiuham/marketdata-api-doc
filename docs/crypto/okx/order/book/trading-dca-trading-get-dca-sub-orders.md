@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-dca-trading-get-dca-sub-orders
 anchor_id: order-book-trading-dca-trading-get-dca-sub-orders
 api_type: API
-updated_at: 2026-12-08 19:00:46.073120
+updated_at: 2026-12-09 19:04:35.508879
 ---
 
 # GET / DCA sub orders

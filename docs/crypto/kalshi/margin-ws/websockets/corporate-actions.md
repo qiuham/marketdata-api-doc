@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/margin-ws/websockets/corporate-actions'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Corporate Actions
@@ -27,6 +27,7 @@ Requirements:
 - market specification optional via `market_ticker` or `market_tickers`; filters follow ticker changes
 - no snapshot on subscribe; `GET /trade-api/v2/margin/corporate_actions` lists upcoming and recent notices
 - supports `update_subscription` with `add_markets` and `delete_markets`
+- an empty market filter means all markets, so adding markets to a subscription created without a filter narrows it: after `add_markets`, or a repeated `subscribe` naming markets, it receives only those markets. Removing the last market with `delete_markets` removes the filter, and the subscription receives every market again
 
 
 
@@ -64,6 +65,12 @@ description: >
   upcoming and recent notices
 
   - supports `update_subscription` with `add_markets` and `delete_markets`
+
+  - an empty market filter means all markets, so adding markets to a
+  subscription created without a filter narrows it: after `add_markets`, or a
+  repeated `subscribe` naming markets, it receives only those markets. Removing
+  the last market with `delete_markets` removes the filter, and the subscription
+  receives every market again
 servers:
   - id: production
     protocol: wss

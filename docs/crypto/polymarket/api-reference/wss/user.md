@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/api-reference/wss/user'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # User Channel
@@ -558,6 +558,10 @@ operations:
                 required: true
               - name: fee_rate_bps
                 type: string
+                description: >-
+                  Deprecated. Always `0`; it does not show the fee charged. Fees
+                  are set at match time from the market's fee schedule.
+                deprecated: true
                 required: false
               - name: status
                 type: string
@@ -614,6 +618,11 @@ operations:
                     required: true
                   - name: fee_rate_bps
                     type: string
+                    description: >-
+                      Deprecated. Empty or `0`; it does not show the fee
+                      charged. Fees are set at match time from the market's fee
+                      schedule.
+                    deprecated: true
                     required: false
                   - name: asset_id
                     type: string
@@ -693,6 +702,10 @@ operations:
               x-parser-schema-id: <anonymous-schema-40>
             fee_rate_bps:
               type: string
+              deprecated: true
+              description: >-
+                Deprecated. Always `0`; it does not show the fee charged. Fees
+                are set at match time from the market's fee schedule.
               x-parser-schema-id: <anonymous-schema-41>
             status:
               type: string
@@ -757,6 +770,11 @@ operations:
                     x-parser-schema-id: <anonymous-schema-56>
                   fee_rate_bps:
                     type: string
+                    deprecated: true
+                    description: >-
+                      Deprecated. Empty or `0`; it does not show the fee
+                      charged. Fees are set at match time from the market's fee
+                      schedule.
                     x-parser-schema-id: <anonymous-schema-57>
                   asset_id:
                     type: string

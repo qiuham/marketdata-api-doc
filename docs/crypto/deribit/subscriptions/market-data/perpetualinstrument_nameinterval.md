@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/market-data/perpetualinstrument_nameinterval
 api_type: WebSocket
-updated_at: 2026-12-08 19:01:55.305056
+updated_at: 2026-12-09 19:05:59.701195
 ---
 
 # perpetual.(instrument_name).(interval)

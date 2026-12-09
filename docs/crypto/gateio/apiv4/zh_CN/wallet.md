@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN/wallet
 api_type: Account
-updated_at: 2026-12-08 18:59:48.199633
+updated_at: 2026-12-09 19:02:50.802611
 ---
 
 # Wallet
@@ -18,6 +18,8 @@ GET `/wallet/currency_chains`
 _查询币种支持的链_
 
 流通性或者价值极低的币种不支持api操作，请通过Web或App页面进行查询以及处理
+
+**注意** ：币种在各条链上的启用状态及充值、提现可用性可能变化。Gate 不会就本接口返回的这些状态变更另行发布公告。充值或提现前，请通过本接口查询该币种在所选链上的当前状态。
 
 ### 参数
 
@@ -110,6 +112,8 @@ GET`/wallet/deposit_address`
 GET `/wallet/deposit_address`
 
 _获取币种充值地址_
+
+**注意** ：即使已获取充值地址，所选链的充值可用性仍可能变化。Gate 不会就这些变更另行发布公告。充值前，请通过 [`GET /wallet/currency_chains` ](https://www.gate.com/docs/developers/apiv4/zh_CN/wallet/#opIdlistCurrencyChains) 确认该币种在所选链上可充值。
 
 ### 参数
 
@@ -242,7 +246,9 @@ GET `/wallet/withdrawals`
 
 _获取提现记录_
 
-记录查询时间范围不允许超过 30 天
+记录查询时间范围不允许超过 30 天。
+
+记录中的 `status` 表示该笔交易的处理状态。查询币种在所选链上的当前充提可用性，请使用 [`GET /wallet/currency_chains` ](https://www.gate.com/docs/developers/apiv4/zh_CN/wallet/#opIdlistCurrencyChains)。
 
 ### 参数
 
@@ -408,7 +414,9 @@ GET `/wallet/deposits`
 
 _获取充值记录_
 
-记录查询时间范围不允许超过 30 天
+记录查询时间范围不允许超过 30 天。
+
+记录中的 `status` 表示该笔交易的处理状态。查询币种在所选链上的当前充提可用性，请使用 [`GET /wallet/currency_chains` ](https://www.gate.com/docs/developers/apiv4/zh_CN/wallet/#opIdlistCurrencyChains)。
 
 ### 参数
 
@@ -1343,6 +1351,8 @@ GET `/wallet/withdraw_status`
 _查询币种提现手续费与额度信息，可按 currency 筛选。_
 
 流通性或者价值极低的币种不支持api操作，请通过Web或App页面进行查询以及处理
+
+链级提现可用性可能变化，Gate 不会就这些变更另行发布公告。查询提现手续费和额度后，提交提现前请通过 [`GET /wallet/currency_chains` ](https://www.gate.com/docs/developers/apiv4/zh_CN/wallet/#opIdlistCurrencyChains) 确认该币种在所选链上可提现。
 
 ### 参数
 
@@ -3314,406 +3324,6 @@ WARNING
 
 #  模型
 
-##  DepositRecord
-
-类型 | 约束  
----|---  
-object | required: ["currency","amount","chain"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-id | string | Optional | readOnly: true | 交易记录 ID  
-txid | string | Optional | readOnly: true | 区块转账哈希记录  
-timestamp | string | Optional | readOnly: true | 操作时间  
-amount | string | Required |  | 币的数量  
-currency | string | Required |  | 币种名称  
-address | string | Optional |  | 提现地址。提现操作必填  
-memo | string | Optional |  | 转账memo等备注信息  
-status | string | Optional | readOnly: true | 交易状态  
-  
-\- BLOCKED: 拒绝充值  
-\- DEP_CREDITED: 充值到账，提现未解锁  
-\- DONE: 已经给账户增加资金  
-\- INVALID: 无效数据  
-\- MANUAL: 转人工审核  
-\- PEND: 处理中  
-\- REVIEW: 充值审核中(合规审查)  
-\- TRACK: 跟踪确认数，等待给用户添加资金(现货)  
-refund_status | string | Optional | readOnly: true | 拦截充值的退款状态。仅当充值记录存在拦截充值退款记录且退款状态非空时返回该字段，无退款记录或退款状态为空时不返回  
-  
-\- REFUNDING: 退款中  
-\- REFUNDED: 退款完成  
-\- REFUND_FAILED: 退款失败  
-\- REJECTED: 退款被拒绝  
-chain | string | Required |  | 提现的链名称  
-      
-    
-    {
-      "id": "string",
-      "txid": "string",
-      "timestamp": "string",
-      "amount": "string",
-      "currency": "string",
-      "address": "string",
-      "memo": "string",
-      "status": "string",
-      "refund_status": "string",
-      "chain": "string"
-    }
-    
-    
-
-##  AccountTransferDetail
-
-交易账户划转订单详情
-
-类型 | 约束  
----|---  
-object | required: ["tx_id","status","currency","amount","from_account","to_account","settle","currency_pair"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-tx_id | string | Required | readOnly: true | 划转操作单号  
-status | string | Required | enum: ["pending","success","fail"]  
-readOnly: true | 划转状态：  
-  
-\- `pending`：处理中  
-\- `success`：划转成功  
-\- `fail`：划转失败  
-currency | string | Required | readOnly: true | 划转币种  
-amount | string | Required | readOnly: true | 划转数量  
-from_account | string | Required | enum: ["spot","margin","futures","delivery","options","unknown"]  
-readOnly: true | 转出账户类型：  
-  
-\- `spot`：现货账户  
-\- `margin`：杠杆账户  
-\- `futures`：永续合约账户  
-\- `delivery`：交割合约账户  
-\- `options`：期权账户  
-\- `unknown`：无法识别的账户类型  
-to_account | string | Required | enum: ["spot","margin","futures","delivery","options","unknown"]  
-readOnly: true | 转入账户类型：  
-  
-\- `spot`：现货账户  
-\- `margin`：杠杆账户  
-\- `futures`：永续合约账户  
-\- `delivery`：交割合约账户  
-\- `options`：期权账户  
-\- `unknown`：无法识别的账户类型  
-settle | string|null | Required | nullable: true  
-readOnly: true | futures、delivery、options 划转时返回结算币种，否则返回 null  
-currency_pair | string|null | Required | nullable: true  
-readOnly: true | margin 划转时返回交易对，否则返回 null  
-      
-    
-    {
-      "tx_id": "string",
-      "status": "pending",
-      "currency": "string",
-      "amount": "string",
-      "from_account": "spot",
-      "to_account": "spot",
-      "settle": "string",
-      "currency_pair": "string"
-    }
-    
-    
-
-##  SubAccountFuturesBalance
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-uid | string | Optional |  | 用户 ID  
-available | object | Optional |  | 各结算账户信息  
-  
-**available**
-
-各结算账户信息
-
-类型 | 约束  
----|---  
-object |   
-  
-**available / additionalProperties**
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-total | string | Optional |  | 钱包余额，只适用于经典合约账户。钱包余额为所有历史已发生的资金流水之和，包括历史转入转出、平仓结算、手续费支出等，不包含仓位的未实现盈亏。total = SUM(history_dnw, history_pnl, history_fee, history_refr, history_fund)  
-unrealised_pnl | string | Optional |  | 未实现盈亏  
-position_margin | string | Optional |  | 已废弃  
-order_margin | string | Optional |  | 所有未完成订单的起始保证金  
-available | string | Optional |  | 指的是逐仓可用的转出或交易的额度，统一账户下包含授信额度的逐仓可用额度(有包含体验金,体验金无法转出,所以要转出,转出金额需要扣除体验金)  
-point | string | Optional |  | 点卡数额  
-currency | string | Optional |  | 结算币种  
-in_dual_mode | boolean | Optional |  | 是否为双向持仓模式  
-enable_credit | boolean | Optional |  | 是否开启统一账户模式  
-position_initial_margin | string | Optional |  | 头寸占用的起始保证金，适用于统一账户模式  
-maintenance_margin | string | Optional |  | 头寸占用的维持保证金，适用于新经典账户保证金模式和统一账户模式  
-bonus | string | Optional |  | 体验金  
-enable_evolved_classic | boolean | Optional |  | 已废弃  
-cross_order_margin | string | Optional |  | 全仓挂单保证金，适用于新经典账户保证金模式  
-cross_initial_margin | string | Optional |  | 全仓初始保证金，适用于新经典账户保证金模式  
-cross_maintenance_margin | string | Optional |  | 全仓维持保证金，适用于新经典账户保证金模式  
-cross_unrealised_pnl | string | Optional |  | 全仓未实现盈亏，适用于新经典账户保证金模式  
-cross_available | string | Optional |  | 全仓可用额度，适用于新经典账户保证金模式  
-cross_margin_balance | string | Optional |  | 全仓保证金余额，适用于新经典账户保证金模式  
-cross_mmr | string | Optional |  | 全仓维持保证金率，适用于新经典账户保证金模式  
-cross_imr | string | Optional |  | 全仓初始保证金率，适用于新经典账户保证金模式  
-isolated_position_margin | string | Optional |  | 逐仓仓位保证金，适用于新经典账户保证金模式  
-enable_new_dual_mode | boolean | Optional |  | 已废弃  
-margin_mode | integer | Optional |  | 保证金模式，0-经典保证金模式，1-跨币种保证金模式，2-组合保证金模式，3-单币种保证金模式  
-enable_tiered_mm | boolean | Optional |  | 是否开启梯度式计算维持保证金  
-enable_dual_plus | boolean | Optional |  | 是否支持分仓模式  
-position_mode | string | Optional |  | 持仓模式 single-单向持仓 dual-双向持仓 dual_plus-分仓  
-history | object | Optional |  | 累计统计数据  
-  
-**available / additionalProperties / history**
-
-累计统计数据
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-dnw | string | Optional |  | 累计转入转出  
-pnl | string | Optional |  | 累计交易盈亏  
-fee | string | Optional |  | 累计手续费  
-refr | string | Optional |  | 累计获取的推荐人返佣  
-fund | string | Optional |  | 累计资金费用  
-point_dnw | string | Optional |  | 累计点卡转入转出  
-point_fee | string | Optional |  | 累计点卡抵扣手续费  
-point_refr | string | Optional |  | 累计获取的点卡推荐人返佣  
-bonus_dnw | string | Optional |  | 累计体验金转入转出  
-bonus_offset | string | Optional |  | 累计体验金抵扣  
-cross_settle | string | Optional |  | 代表统一账户模式下，合约账户盈利被结算到现货数值。负数代表从合约结算到现货的，正数代表从现货结算到合约的。此数值为累计值  
-      
-    
-    {
-      "uid": "string",
-      "available": {
-        "property1": {
-          "total": "string",
-          "unrealised_pnl": "string",
-          "position_margin": "string",
-          "order_margin": "string",
-          "available": "string",
-          "point": "string",
-          "currency": "string",
-          "in_dual_mode": true,
-          "enable_credit": true,
-          "position_initial_margin": "string",
-          "maintenance_margin": "string",
-          "bonus": "string",
-          "enable_evolved_classic": true,
-          "cross_order_margin": "string",
-          "cross_initial_margin": "string",
-          "cross_maintenance_margin": "string",
-          "cross_unrealised_pnl": "string",
-          "cross_available": "string",
-          "cross_margin_balance": "string",
-          "cross_mmr": "string",
-          "cross_imr": "string",
-          "isolated_position_margin": "string",
-          "enable_new_dual_mode": true,
-          "margin_mode": 0,
-          "enable_tiered_mm": true,
-          "enable_dual_plus": true,
-          "position_mode": "string",
-          "history": {}
-        },
-        "property2": {
-          "total": "string",
-          "unrealised_pnl": "string",
-          "position_margin": "string",
-          "order_margin": "string",
-          "available": "string",
-          "point": "string",
-          "currency": "string",
-          "in_dual_mode": true,
-          "enable_credit": true,
-          "position_initial_margin": "string",
-          "maintenance_margin": "string",
-          "bonus": "string",
-          "enable_evolved_classic": true,
-          "cross_order_margin": "string",
-          "cross_initial_margin": "string",
-          "cross_maintenance_margin": "string",
-          "cross_unrealised_pnl": "string",
-          "cross_available": "string",
-          "cross_margin_balance": "string",
-          "cross_mmr": "string",
-          "cross_imr": "string",
-          "isolated_position_margin": "string",
-          "enable_new_dual_mode": true,
-          "margin_mode": 0,
-          "enable_tiered_mm": true,
-          "enable_dual_plus": true,
-          "position_mode": "string",
-          "history": {}
-        }
-      }
-    }
-    
-    
-
-##  SmallBalance
-
-小额兑换币种
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-currency | string | Optional |  | 币种  
-available_balance | string | Optional |  | 可转换金额  
-estimated_as_btc | string | Optional |  | 预计用 BTC 计价金额  
-convertible_to_gt | string | Optional |  | 预计可转换成多少 GT  
-      
-    
-    {
-      "currency": "string",
-      "available_balance": "string",
-      "estimated_as_btc": "string",
-      "convertible_to_gt": "string"
-    }
-    
-    
-
-##  ConvertSmallBalance
-
-小额兑换币种
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-currency | array | Optional |  | 需要被兑换的币种  
-is_all | boolean | Optional |  | 是否全部兑换  
-  
-**currency**
-
-需要被兑换的币种
-
-类型 | 约束  
----|---  
-array |   
-  
-**currency / items**
-
-类型 | 约束  
----|---  
-string |   
-      
-    
-    {
-      "currency": [
-        "string"
-      ],
-      "is_all": true
-    }
-    
-    
-
-##  TradeFee
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-user_id | integer(int64) | Optional |  | 用户 ID  
-taker_fee | string | Optional |  | 现货 taker 费率  
-maker_fee | string | Optional |  | 现货 maker 费率  
-rpi_maker_fee | string | Optional |  | 现货 RPI MM maker 费率  
-gt_discount | boolean | Optional |  | 是否开启 GT 抵扣折扣  
-gt_taker_fee | string | Optional |  | GT 抵扣 taker 费率，未开启 GT 抵扣则为 0  
-gt_maker_fee | string | Optional |  | GT 抵扣 maker 费率，未开启 GT 抵扣则为 0  
-loan_fee | string | Optional |  | 杠杆理财的费率  
-point_type | string | Optional |  | 点卡类型，0 - 初版点卡，1 - 202009 启用的新点卡  
-futures_taker_fee | string | Optional |  | 合约 taker 费率  
-futures_maker_fee | string | Optional |  | 合约 maker 费率  
-futures_rpi_maker_fee | string | Optional |  | 合约 RPI MM maker 费率  
-delivery_taker_fee | string | Optional |  | 交割合约 taker 费率  
-delivery_maker_fee | string | Optional |  | 交割合约 maker 费率  
-debit_fee | integer | Optional |  | 费率抵扣类型 , 1 - GT抵扣 , 2 - 点卡抵扣 , 3 - VIP费率  
-rpi_mm | integer | Optional |  | RPI MM等级  
-      
-    
-    {
-      "user_id": 0,
-      "taker_fee": "string",
-      "maker_fee": "string",
-      "rpi_maker_fee": "string",
-      "gt_discount": true,
-      "gt_taker_fee": "string",
-      "gt_maker_fee": "string",
-      "loan_fee": "string",
-      "point_type": "string",
-      "futures_taker_fee": "string",
-      "futures_maker_fee": "string",
-      "futures_rpi_maker_fee": "string",
-      "delivery_taker_fee": "string",
-      "delivery_maker_fee": "string",
-      "debit_fee": 0,
-      "rpi_mm": 0
-    }
-    
-    
-
-##  TransferOrderStatus
-
-TransferOrderStatus
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-tx_id | string | Optional |  | 操作单号  
-status | string | Optional |  | 划转状态，PENDING - 处理中，SUCCESS - 划转成功，FAIL - 划转失败，PARTIAL_SUCCESS - 部分成功（子子划转时会出现此状态）  
-      
-    
-    {
-      "tx_id": "string",
-      "status": "string"
-    }
-    
-    
-
 ##  SmallBalanceHistory
 
 小额兑换币种
@@ -3739,129 +3349,6 @@ create_time | integer(int64) | Optional | readOnly: true | 兑换时间(秒)
       "amount": "string",
       "gt_amount": "string",
       "create_time": 0
-    }
-    
-    
-
-##  DepositAddress
-
-类型 | 约束  
----|---  
-object | required: ["currency","address"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-currency | string | Required |  | 币种信息  
-address | string | Required |  | 充值地址  
-min_deposit_amount | string | Optional |  | 最小充值额度  
-multichain_addresses | array | Optional |  |   
-  
-**multichain_addresses**
-
-类型 | 约束  
----|---  
-array |   
-  
-**multichain_addresses / items**
-
-MultiChainAddressItem
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-chain | string | Optional |  | 链的名称  
-address | string | Optional |  | 充值地址  
-payment_id | string | Optional |  | 部分币种充值时必须填写的备注，例如 Tag 或 Memo。  
-payment_name | string | Optional |  | 备注类型, `Tag` 或 `Memo`  
-obtain_failed | integer | Optional |  | 地址获取是否失败：0 获取成功；1 获取失败，可能需要重新获取。  
-min_confirms | integer | Optional |  | 最小确认数  
-      
-    
-    {
-      "currency": "string",
-      "address": "string",
-      "min_deposit_amount": "string",
-      "multichain_addresses": [
-        {
-          "chain": "string",
-          "address": "string",
-          "payment_id": "string",
-          "payment_name": "string",
-          "obtain_failed": 0,
-          "min_confirms": 0
-        }
-      ]
-    }
-    
-    
-
-##  SavedAddress
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-currency | string | Optional |  | 币种  
-chain | string | Optional |  | 链名称  
-address | string | Optional |  | 地址  
-name | string | Optional |  | 名称  
-tag | string | Optional |  | 标签  
-verified | string | Optional |  | 是否通过验证 0-未验证, 1-已验正  
-      
-    
-    {
-      "currency": "string",
-      "chain": "string",
-      "address": "string",
-      "name": "string",
-      "tag": "string",
-      "verified": "string"
-    }
-    
-    
-
-##  CurrencyChain
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-chain | string | Optional |  | 链名称  
-name_cn | string | Optional |  | 链的中文名称  
-name_en | string | Optional |  | 链的英文名称  
-contract_address | string | Optional |  | 币种智能合约地址，如果没有地址则为空字串  
-is_disabled | integer(int32) | Optional |  | 是否禁用，0 表示未禁用  
-is_deposit_disabled | integer(int32) | Optional |  | 充值是否禁用，0 表示未禁用  
-is_withdraw_disabled | integer(int32) | Optional |  | 提现是否禁用，0 表示未禁用  
-decimal | string | Optional |  | 提币精度  
-is_tag | integer | Optional |  | 是否包含tag  
-      
-    
-    {
-      "chain": "string",
-      "name_cn": "string",
-      "name_en": "string",
-      "contract_address": "string",
-      "is_disabled": 0,
-      "is_deposit_disabled": 0,
-      "is_withdraw_disabled": 0,
-      "decimal": "string",
-      "is_tag": 0
     }
     
     
@@ -3924,6 +3411,130 @@ chain | string | Required |  | 提现的链名称
       "memo": "string",
       "status": "string",
       "chain": "string"
+    }
+    
+    
+
+##  UidPushOrder
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+id | integer(int64) | Optional |  | 订单 ID  
+push_uid | integer(int64) | Optional |  | 发起方用户ID  
+receive_uid | integer(int64) | Optional |  | 接收方用户ID  
+currency | string | Optional |  | 币种名称  
+amount | string | Optional |  | 转账数量  
+create_time | integer(int64) | Optional |  | 创建时间  
+status | string | Optional |  | 提现状态:  
+  
+\- CREATING: 创建中  
+\- PENDING: 等待接收 (请联系对方在 Gate 官网接受转帐)  
+\- CANCELLING: 撤销中  
+\- CANCELLED: 已撤销  
+\- REFUSING: 拒绝中  
+\- REFUSED: 已拒绝  
+\- RECEIVING: 正在接收  
+\- RECEIVED: 成功  
+message | string | Optional |  | PENDING原因提示  
+transaction_type | string | Optional |  | 订单类型  
+      
+    
+    {
+      "id": 0,
+      "push_uid": 0,
+      "receive_uid": 0,
+      "currency": "string",
+      "amount": "string",
+      "create_time": 0,
+      "status": "string",
+      "message": "string",
+      "transaction_type": "string"
+    }
+    
+    
+
+##  DepositRecord
+
+类型 | 约束  
+---|---  
+object | required: ["currency","amount","chain"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+id | string | Optional | readOnly: true | 交易记录 ID  
+txid | string | Optional | readOnly: true | 区块转账哈希记录  
+timestamp | string | Optional | readOnly: true | 操作时间  
+amount | string | Required |  | 币的数量  
+currency | string | Required |  | 币种名称  
+address | string | Optional |  | 提现地址。提现操作必填  
+memo | string | Optional |  | 转账memo等备注信息  
+status | string | Optional | readOnly: true | 交易状态  
+  
+\- BLOCKED: 拒绝充值  
+\- DEP_CREDITED: 充值到账，提现未解锁  
+\- DONE: 已经给账户增加资金  
+\- INVALID: 无效数据  
+\- MANUAL: 转人工审核  
+\- PEND: 处理中  
+\- REVIEW: 充值审核中(合规审查)  
+\- TRACK: 跟踪确认数，等待给用户添加资金(现货)  
+refund_status | string | Optional | readOnly: true | 拦截充值的退款状态。仅当充值记录存在拦截充值退款记录且退款状态非空时返回该字段，无退款记录或退款状态为空时不返回  
+  
+\- REFUNDING: 退款中  
+\- REFUNDED: 退款完成  
+\- REFUND_FAILED: 退款失败  
+\- REJECTED: 退款被拒绝  
+chain | string | Required |  | 提现的链名称  
+      
+    
+    {
+      "id": "string",
+      "txid": "string",
+      "timestamp": "string",
+      "amount": "string",
+      "currency": "string",
+      "address": "string",
+      "memo": "string",
+      "status": "string",
+      "refund_status": "string",
+      "chain": "string"
+    }
+    
+    
+
+##  SubAccountTransfer
+
+类型 | 约束  
+---|---  
+object | required: ["currency","sub_account","direction","amount"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+sub_account | string | Required |  | 子账号用户 ID  
+sub_account_type | string | Optional | default: "spot" | 操作的子账号交易账户， spot - 现货账户， futures - 永续合约账户， delivery - 交割合约账户, options - 期权账户  
+currency | string | Required |  | 转账货币名称  
+amount | string | Required |  | 划转金额，最多支持8位小数，必须大于0  
+direction | string | Required |  | 资金流向，to - 转入子账号, from - 转出子账号  
+client_order_id | string | Optional |  | 客户自定义ID，防止重复划转，字母（区分大小写）、数字、连字符'-'和下划线'_'的组合，可以是纯字母、纯数字且长度要在1-64位之间  
+      
+    
+    {
+      "sub_account": "string",
+      "sub_account_type": "spot",
+      "currency": "string",
+      "amount": "string",
+      "direction": "string",
+      "client_order_id": "string"
     }
     
     
@@ -4044,31 +3655,112 @@ interest | string | Optional |  | 未还利息
     
     
 
-##  SubAccountTransfer
+##  CurrencyChain
 
 类型 | 约束  
 ---|---  
-object | required: ["currency","sub_account","direction","amount"]  
+object |   
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-sub_account | string | Required |  | 子账号用户 ID  
-sub_account_type | string | Optional | default: "spot" | 操作的子账号交易账户， spot - 现货账户， futures - 永续合约账户， delivery - 交割合约账户, options - 期权账户  
-currency | string | Required |  | 转账货币名称  
-amount | string | Required |  | 划转金额，最多支持8位小数，必须大于0  
-direction | string | Required |  | 资金流向，to - 转入子账号, from - 转出子账号  
-client_order_id | string | Optional |  | 客户自定义ID，防止重复划转，字母（区分大小写）、数字、连字符'-'和下划线'_'的组合，可以是纯字母、纯数字且长度要在1-64位之间  
+chain | string | Optional |  | 链名称  
+name_cn | string | Optional |  | 链的中文名称  
+name_en | string | Optional |  | 链的英文名称  
+contract_address | string | Optional |  | 币种智能合约地址，如果没有地址则为空字串  
+is_disabled | integer(int32) | Optional |  | 是否禁用，0 表示未禁用  
+is_deposit_disabled | integer(int32) | Optional |  | 充值是否禁用，0 表示未禁用  
+is_withdraw_disabled | integer(int32) | Optional |  | 提现是否禁用，0 表示未禁用  
+decimal | string | Optional |  | 提币精度  
+is_tag | integer | Optional |  | 是否包含tag  
       
     
     {
-      "sub_account": "string",
-      "sub_account_type": "spot",
+      "chain": "string",
+      "name_cn": "string",
+      "name_en": "string",
+      "contract_address": "string",
+      "is_disabled": 0,
+      "is_deposit_disabled": 0,
+      "is_withdraw_disabled": 0,
+      "decimal": "string",
+      "is_tag": 0
+    }
+    
+    
+
+##  WithdrawStatus
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+currency | string | Optional |  | 币种  
+name | string | Optional |  | 币种名称  
+name_cn | string | Optional |  | 币种中文名称  
+deposit | string | Optional |  | 充值手续费  
+withdraw_percent | string | Optional |  | 提现手续费率百分比  
+withdraw_fix | string | Optional |  | 固定提现手续费用  
+withdraw_day_limit | string | Optional |  | 日提现额度  
+withdraw_amount_mini | string | Optional |  | 最少提现额度  
+withdraw_day_limit_remain | string | Optional |  | 剩余日提现额度  
+withdraw_eachtime_limit | string | Optional |  | 单次最多提现额度  
+withdraw_fix_on_chains | object | Optional |  | 多链的固定提现手续费用  
+withdraw_percent_on_chains | object | Optional |  | 多链的百分比提现手续费用  
+  
+**withdraw_fix_on_chains**
+
+多链的固定提现手续费用
+
+类型 | 约束  
+---|---  
+object |   
+  
+**withdraw_fix_on_chains / additionalProperties**
+
+类型 | 约束  
+---|---  
+string |   
+  
+**withdraw_percent_on_chains**
+
+多链的百分比提现手续费用
+
+类型 | 约束  
+---|---  
+object |   
+  
+**withdraw_percent_on_chains / additionalProperties**
+
+类型 | 约束  
+---|---  
+string |   
+      
+    
+    {
       "currency": "string",
-      "amount": "string",
-      "direction": "string",
-      "client_order_id": "string"
+      "name": "string",
+      "name_cn": "string",
+      "deposit": "string",
+      "withdraw_percent": "string",
+      "withdraw_fix": "string",
+      "withdraw_day_limit": "string",
+      "withdraw_amount_mini": "string",
+      "withdraw_day_limit_remain": "string",
+      "withdraw_eachtime_limit": "string",
+      "withdraw_fix_on_chains": {
+        "property1": "string",
+        "property2": "string"
+      },
+      "withdraw_percent_on_chains": {
+        "property1": "string",
+        "property2": "string"
+      }
     }
     
     
@@ -4110,7 +3802,30 @@ status | string | Optional |  | 子账户划转记录状态，目前只有succes
     
     
 
-##  UidPushOrder
+##  DepositAddress
+
+类型 | 约束  
+---|---  
+object | required: ["currency","address"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+currency | string | Required |  | 币种信息  
+address | string | Required |  | 充值地址  
+min_deposit_amount | string | Optional |  | 最小充值额度  
+multichain_addresses | array | Optional |  |   
+  
+**multichain_addresses**
+
+类型 | 约束  
+---|---  
+array |   
+  
+**multichain_addresses / items**
+
+MultiChainAddressItem
 
 类型 | 约束  
 ---|---  
@@ -4120,36 +3835,111 @@ object |
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-id | integer(int64) | Optional |  | 订单 ID  
-push_uid | integer(int64) | Optional |  | 发起方用户ID  
-receive_uid | integer(int64) | Optional |  | 接收方用户ID  
-currency | string | Optional |  | 币种名称  
-amount | string | Optional |  | 转账数量  
-create_time | integer(int64) | Optional |  | 创建时间  
-status | string | Optional |  | 提现状态:  
-  
-\- CREATING: 创建中  
-\- PENDING: 等待接收 (请联系对方在 Gate 官网接受转帐)  
-\- CANCELLING: 撤销中  
-\- CANCELLED: 已撤销  
-\- REFUSING: 拒绝中  
-\- REFUSED: 已拒绝  
-\- RECEIVING: 正在接收  
-\- RECEIVED: 成功  
-message | string | Optional |  | PENDING原因提示  
-transaction_type | string | Optional |  | 订单类型  
+chain | string | Optional |  | 链的名称  
+address | string | Optional |  | 充值地址  
+payment_id | string | Optional |  | 部分币种充值时必须填写的备注，例如 Tag 或 Memo。  
+payment_name | string | Optional |  | 备注类型, `Tag` 或 `Memo`  
+obtain_failed | integer | Optional |  | 地址获取是否失败：0 获取成功；1 获取失败，可能需要重新获取。  
+min_confirms | integer | Optional |  | 最小确认数  
       
     
     {
-      "id": 0,
-      "push_uid": 0,
-      "receive_uid": 0,
       "currency": "string",
-      "amount": "string",
-      "create_time": 0,
-      "status": "string",
-      "message": "string",
-      "transaction_type": "string"
+      "address": "string",
+      "min_deposit_amount": "string",
+      "multichain_addresses": [
+        {
+          "chain": "string",
+          "address": "string",
+          "payment_id": "string",
+          "payment_name": "string",
+          "obtain_failed": 0,
+          "min_confirms": 0
+        }
+      ]
+    }
+    
+    
+
+##  TransferOrderStatus
+
+TransferOrderStatus
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+tx_id | string | Optional |  | 操作单号  
+status | string | Optional |  | 划转状态，PENDING - 处理中，SUCCESS - 划转成功，FAIL - 划转失败，PARTIAL_SUCCESS - 部分成功（子子划转时会出现此状态）  
+      
+    
+    {
+      "tx_id": "string",
+      "status": "string"
+    }
+    
+    
+
+##  ConvertSmallBalance
+
+小额兑换币种
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+currency | array | Optional |  | 需要被兑换的币种  
+is_all | boolean | Optional |  | 是否全部兑换  
+  
+**currency**
+
+需要被兑换的币种
+
+类型 | 约束  
+---|---  
+array |   
+  
+**currency / items**
+
+类型 | 约束  
+---|---  
+string |   
+      
+    
+    {
+      "currency": [
+        "string"
+      ],
+      "is_all": true
+    }
+    
+    
+
+##  TransactionID
+
+TransactionID
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+tx_id | integer(int64) | Optional |  | 操作单号  
+      
+    
+    {
+      "tx_id": 0
     }
     
     
@@ -4345,37 +4135,6 @@ object |
     
     
 
-##  SubAccountToSubAccount
-
-类型 | 约束  
----|---  
-object | required: ["currency","sub_account_from","sub_account_from_type","sub_account_to","sub_account_to_type","amount"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-currency | string | Required |  | 转账货币名称  
-sub_account_type | string | Optional |  | 转出的子账号交易账户 (已弃用, 改用 `sub_account_from_type` 和 `sub_account_to_type`)  
-sub_account_from | string | Required |  | 转出子账号用户 ID  
-sub_account_from_type | string | Required |  | 转出的子账号交易账户, spot - 现货账户, futures - 永续合约账户, delivery - 交割合约账户  
-sub_account_to | string | Required |  | 转入子账号用户 ID  
-sub_account_to_type | string | Required |  | 转入的子账号交易账户, spot - 现货账户, futures - 永续合约账户, delivery - 交割合约账户  
-amount | string | Required |  | 划转金额，最多支持8位小数，必须大于0  
-      
-    
-    {
-      "currency": "string",
-      "sub_account_type": "string",
-      "sub_account_from": "string",
-      "sub_account_from_type": "string",
-      "sub_account_to": "string",
-      "sub_account_to_type": "string",
-      "amount": "string"
-    }
-    
-    
-
 ##  SubAccountBalance
 
 类型 | 约束  
@@ -4433,28 +4192,7 @@ string |
     
     
 
-##  TransactionID
-
-TransactionID
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-tx_id | integer(int64) | Optional |  | 操作单号  
-      
-    
-    {
-      "tx_id": 0
-    }
-    
-    
-
-##  WithdrawStatus
+##  SavedAddress
 
 类型 | 约束  
 ---|---  
@@ -4465,64 +4203,336 @@ object |
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
 currency | string | Optional |  | 币种  
-name | string | Optional |  | 币种名称  
-name_cn | string | Optional |  | 币种中文名称  
-deposit | string | Optional |  | 充值手续费  
-withdraw_percent | string | Optional |  | 提现手续费率百分比  
-withdraw_fix | string | Optional |  | 固定提现手续费用  
-withdraw_day_limit | string | Optional |  | 日提现额度  
-withdraw_amount_mini | string | Optional |  | 最少提现额度  
-withdraw_day_limit_remain | string | Optional |  | 剩余日提现额度  
-withdraw_eachtime_limit | string | Optional |  | 单次最多提现额度  
-withdraw_fix_on_chains | object | Optional |  | 多链的固定提现手续费用  
-withdraw_percent_on_chains | object | Optional |  | 多链的百分比提现手续费用  
-  
-**withdraw_fix_on_chains**
-
-多链的固定提现手续费用
-
-类型 | 约束  
----|---  
-object |   
-  
-**withdraw_fix_on_chains / additionalProperties**
-
-类型 | 约束  
----|---  
-string |   
-  
-**withdraw_percent_on_chains**
-
-多链的百分比提现手续费用
-
-类型 | 约束  
----|---  
-object |   
-  
-**withdraw_percent_on_chains / additionalProperties**
-
-类型 | 约束  
----|---  
-string |   
+chain | string | Optional |  | 链名称  
+address | string | Optional |  | 地址  
+name | string | Optional |  | 名称  
+tag | string | Optional |  | 标签  
+verified | string | Optional |  | 是否通过验证 0-未验证, 1-已验正  
       
     
     {
       "currency": "string",
+      "chain": "string",
+      "address": "string",
       "name": "string",
-      "name_cn": "string",
-      "deposit": "string",
-      "withdraw_percent": "string",
-      "withdraw_fix": "string",
-      "withdraw_day_limit": "string",
-      "withdraw_amount_mini": "string",
-      "withdraw_day_limit_remain": "string",
-      "withdraw_eachtime_limit": "string",
-      "withdraw_fix_on_chains": {
-        "property1": "string",
-        "property2": "string"
-      },
-      "withdraw_percent_on_chains": {
-        "property1": "string",
-        "property2": "string"
+      "tag": "string",
+      "verified": "string"
+    }
+    
+    
+
+##  SmallBalance
+
+小额兑换币种
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+currency | string | Optional |  | 币种  
+available_balance | string | Optional |  | 可转换金额  
+estimated_as_btc | string | Optional |  | 预计用 BTC 计价金额  
+convertible_to_gt | string | Optional |  | 预计可转换成多少 GT  
+      
+    
+    {
+      "currency": "string",
+      "available_balance": "string",
+      "estimated_as_btc": "string",
+      "convertible_to_gt": "string"
+    }
+    
+    
+
+##  SubAccountToSubAccount
+
+类型 | 约束  
+---|---  
+object | required: ["currency","sub_account_from","sub_account_from_type","sub_account_to","sub_account_to_type","amount"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+currency | string | Required |  | 转账货币名称  
+sub_account_type | string | Optional |  | 转出的子账号交易账户 (已弃用, 改用 `sub_account_from_type` 和 `sub_account_to_type`)  
+sub_account_from | string | Required |  | 转出子账号用户 ID  
+sub_account_from_type | string | Required |  | 转出的子账号交易账户, spot - 现货账户, futures - 永续合约账户, delivery - 交割合约账户  
+sub_account_to | string | Required |  | 转入子账号用户 ID  
+sub_account_to_type | string | Required |  | 转入的子账号交易账户, spot - 现货账户, futures - 永续合约账户, delivery - 交割合约账户  
+amount | string | Required |  | 划转金额，最多支持8位小数，必须大于0  
+      
+    
+    {
+      "currency": "string",
+      "sub_account_type": "string",
+      "sub_account_from": "string",
+      "sub_account_from_type": "string",
+      "sub_account_to": "string",
+      "sub_account_to_type": "string",
+      "amount": "string"
+    }
+    
+    
+
+##  SubAccountFuturesBalance
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+uid | string | Optional |  | 用户 ID  
+available | object | Optional |  | 各结算账户信息  
+  
+**available**
+
+各结算账户信息
+
+类型 | 约束  
+---|---  
+object |   
+  
+**available / additionalProperties**
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+total | string | Optional |  | 钱包余额，只适用于经典合约账户。钱包余额为所有历史已发生的资金流水之和，包括历史转入转出、平仓结算、手续费支出等，不包含仓位的未实现盈亏。total = SUM(history_dnw, history_pnl, history_fee, history_refr, history_fund)  
+unrealised_pnl | string | Optional |  | 未实现盈亏  
+position_margin | string | Optional |  | 已废弃  
+order_margin | string | Optional |  | 所有未完成订单的起始保证金  
+available | string | Optional |  | 指的是逐仓可用的转出或交易的额度，统一账户下包含授信额度的逐仓可用额度(有包含体验金,体验金无法转出,所以要转出,转出金额需要扣除体验金)  
+point | string | Optional |  | 点卡数额  
+currency | string | Optional |  | 结算币种  
+in_dual_mode | boolean | Optional |  | 是否为双向持仓模式  
+enable_credit | boolean | Optional |  | 是否开启统一账户模式  
+position_initial_margin | string | Optional |  | 头寸占用的起始保证金，适用于统一账户模式  
+maintenance_margin | string | Optional |  | 头寸占用的维持保证金，适用于新经典账户保证金模式和统一账户模式  
+bonus | string | Optional |  | 体验金  
+enable_evolved_classic | boolean | Optional |  | 已废弃  
+cross_order_margin | string | Optional |  | 全仓挂单保证金，适用于新经典账户保证金模式  
+cross_initial_margin | string | Optional |  | 全仓初始保证金，适用于新经典账户保证金模式  
+cross_maintenance_margin | string | Optional |  | 全仓维持保证金，适用于新经典账户保证金模式  
+cross_unrealised_pnl | string | Optional |  | 全仓未实现盈亏，适用于新经典账户保证金模式  
+cross_available | string | Optional |  | 全仓可用额度，适用于新经典账户保证金模式  
+cross_margin_balance | string | Optional |  | 全仓保证金余额，适用于新经典账户保证金模式  
+cross_mmr | string | Optional |  | 全仓维持保证金率，适用于新经典账户保证金模式  
+cross_imr | string | Optional |  | 全仓初始保证金率，适用于新经典账户保证金模式  
+isolated_position_margin | string | Optional |  | 逐仓仓位保证金，适用于新经典账户保证金模式  
+enable_new_dual_mode | boolean | Optional |  | 已废弃  
+margin_mode | integer | Optional |  | 保证金模式，0-经典保证金模式，1-跨币种保证金模式，2-组合保证金模式，3-单币种保证金模式  
+enable_tiered_mm | boolean | Optional |  | 是否开启梯度式计算维持保证金  
+enable_dual_plus | boolean | Optional |  | 是否支持分仓模式  
+position_mode | string | Optional |  | 持仓模式 single-单向持仓 dual-双向持仓 dual_plus-分仓  
+history | object | Optional |  | 累计统计数据  
+  
+**available / additionalProperties / history**
+
+累计统计数据
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+dnw | string | Optional |  | 累计转入转出  
+pnl | string | Optional |  | 累计交易盈亏  
+fee | string | Optional |  | 累计手续费  
+refr | string | Optional |  | 累计获取的推荐人返佣  
+fund | string | Optional |  | 累计资金费用  
+point_dnw | string | Optional |  | 累计点卡转入转出  
+point_fee | string | Optional |  | 累计点卡抵扣手续费  
+point_refr | string | Optional |  | 累计获取的点卡推荐人返佣  
+bonus_dnw | string | Optional |  | 累计体验金转入转出  
+bonus_offset | string | Optional |  | 累计体验金抵扣  
+cross_settle | string | Optional |  | 代表统一账户模式下，合约账户盈利被结算到现货数值。负数代表从合约结算到现货的，正数代表从现货结算到合约的。此数值为累计值  
+      
+    
+    {
+      "uid": "string",
+      "available": {
+        "property1": {
+          "total": "string",
+          "unrealised_pnl": "string",
+          "position_margin": "string",
+          "order_margin": "string",
+          "available": "string",
+          "point": "string",
+          "currency": "string",
+          "in_dual_mode": true,
+          "enable_credit": true,
+          "position_initial_margin": "string",
+          "maintenance_margin": "string",
+          "bonus": "string",
+          "enable_evolved_classic": true,
+          "cross_order_margin": "string",
+          "cross_initial_margin": "string",
+          "cross_maintenance_margin": "string",
+          "cross_unrealised_pnl": "string",
+          "cross_available": "string",
+          "cross_margin_balance": "string",
+          "cross_mmr": "string",
+          "cross_imr": "string",
+          "isolated_position_margin": "string",
+          "enable_new_dual_mode": true,
+          "margin_mode": 0,
+          "enable_tiered_mm": true,
+          "enable_dual_plus": true,
+          "position_mode": "string",
+          "history": {}
+        },
+        "property2": {
+          "total": "string",
+          "unrealised_pnl": "string",
+          "position_margin": "string",
+          "order_margin": "string",
+          "available": "string",
+          "point": "string",
+          "currency": "string",
+          "in_dual_mode": true,
+          "enable_credit": true,
+          "position_initial_margin": "string",
+          "maintenance_margin": "string",
+          "bonus": "string",
+          "enable_evolved_classic": true,
+          "cross_order_margin": "string",
+          "cross_initial_margin": "string",
+          "cross_maintenance_margin": "string",
+          "cross_unrealised_pnl": "string",
+          "cross_available": "string",
+          "cross_margin_balance": "string",
+          "cross_mmr": "string",
+          "cross_imr": "string",
+          "isolated_position_margin": "string",
+          "enable_new_dual_mode": true,
+          "margin_mode": 0,
+          "enable_tiered_mm": true,
+          "enable_dual_plus": true,
+          "position_mode": "string",
+          "history": {}
+        }
       }
+    }
+    
+    
+
+##  AccountTransferDetail
+
+交易账户划转订单详情
+
+类型 | 约束  
+---|---  
+object | required: ["tx_id","status","currency","amount","from_account","to_account","settle","currency_pair"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+tx_id | string | Required | readOnly: true | 划转操作单号  
+status | string | Required | enum: ["pending","success","fail"]  
+readOnly: true | 划转状态：  
+  
+\- `pending`：处理中  
+\- `success`：划转成功  
+\- `fail`：划转失败  
+currency | string | Required | readOnly: true | 划转币种  
+amount | string | Required | readOnly: true | 划转数量  
+from_account | string | Required | enum: ["spot","margin","futures","delivery","options","unknown"]  
+readOnly: true | 转出账户类型：  
+  
+\- `spot`：现货账户  
+\- `margin`：杠杆账户  
+\- `futures`：永续合约账户  
+\- `delivery`：交割合约账户  
+\- `options`：期权账户  
+\- `unknown`：无法识别的账户类型  
+to_account | string | Required | enum: ["spot","margin","futures","delivery","options","unknown"]  
+readOnly: true | 转入账户类型：  
+  
+\- `spot`：现货账户  
+\- `margin`：杠杆账户  
+\- `futures`：永续合约账户  
+\- `delivery`：交割合约账户  
+\- `options`：期权账户  
+\- `unknown`：无法识别的账户类型  
+settle | string|null | Required | nullable: true  
+readOnly: true | futures、delivery、options 划转时返回结算币种，否则返回 null  
+currency_pair | string|null | Required | nullable: true  
+readOnly: true | margin 划转时返回交易对，否则返回 null  
+      
+    
+    {
+      "tx_id": "string",
+      "status": "pending",
+      "currency": "string",
+      "amount": "string",
+      "from_account": "spot",
+      "to_account": "spot",
+      "settle": "string",
+      "currency_pair": "string"
+    }
+    
+    
+
+##  TradeFee
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+user_id | integer(int64) | Optional |  | 用户 ID  
+taker_fee | string | Optional |  | 现货 taker 费率  
+maker_fee | string | Optional |  | 现货 maker 费率  
+rpi_maker_fee | string | Optional |  | 现货 RPI MM maker 费率  
+gt_discount | boolean | Optional |  | 是否开启 GT 抵扣折扣  
+gt_taker_fee | string | Optional |  | GT 抵扣 taker 费率，未开启 GT 抵扣则为 0  
+gt_maker_fee | string | Optional |  | GT 抵扣 maker 费率，未开启 GT 抵扣则为 0  
+loan_fee | string | Optional |  | 杠杆理财的费率  
+point_type | string | Optional |  | 点卡类型，0 - 初版点卡，1 - 202009 启用的新点卡  
+futures_taker_fee | string | Optional |  | 合约 taker 费率  
+futures_maker_fee | string | Optional |  | 合约 maker 费率  
+futures_rpi_maker_fee | string | Optional |  | 合约 RPI MM maker 费率  
+delivery_taker_fee | string | Optional |  | 交割合约 taker 费率  
+delivery_maker_fee | string | Optional |  | 交割合约 maker 费率  
+debit_fee | integer | Optional |  | 费率抵扣类型 , 1 - GT抵扣 , 2 - 点卡抵扣 , 3 - VIP费率  
+rpi_mm | integer | Optional |  | RPI MM等级  
+      
+    
+    {
+      "user_id": 0,
+      "taker_fee": "string",
+      "maker_fee": "string",
+      "rpi_maker_fee": "string",
+      "gt_discount": true,
+      "gt_taker_fee": "string",
+      "gt_maker_fee": "string",
+      "loan_fee": "string",
+      "point_type": "string",
+      "futures_taker_fee": "string",
+      "futures_maker_fee": "string",
+      "futures_rpi_maker_fee": "string",
+      "delivery_taker_fee": "string",
+      "delivery_maker_fee": "string",
+      "debit_fee": 0,
+      "rpi_mm": 0
     }

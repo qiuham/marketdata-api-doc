@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/trading/manage-orders'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Manage Orders
@@ -583,7 +583,7 @@ position size, or audit what actually matched.
 >   price: DecimalString;
 >   matchedAmount: DecimalString;
 >   outcome: string;
->   feeRateBps: DecimalString | null;
+>   feeRateBps: DecimalString | null; // deprecated, not the fee charged
 > };
 >
 > type ClobTrade = {
@@ -599,7 +599,7 @@ position size, or audit what actually matched.
 >   size: DecimalString;
 >   outcome: string;
 >   status: string;
->   feeRateBps: DecimalString;
+>   feeRateBps: DecimalString; // deprecated, not the fee charged
 >   bucketIndex: number;
 >   transactionHash: string;
 >   makerOrders: MakerOrder[];
@@ -693,7 +693,7 @@ position size, or audit what actually matched.
 >     price: Decimal
 >     matched_amount: Decimal
 >     outcome: str
->     fee_rate_bps: Decimal | None
+>     fee_rate_bps: Decimal | None  # deprecated, not the fee charged
 >
 > class ClobTrade:
 >     id: str
@@ -708,7 +708,7 @@ position size, or audit what actually matched.
 >     size: Decimal
 >     outcome: str
 >     status: str
->     fee_rate_bps: Decimal
+>     fee_rate_bps: Decimal  # deprecated, not the fee charged
 >     bucket_index: int
 >     transaction_hash: str
 >     maker_orders: tuple[MakerOrder, ...]
@@ -785,7 +785,7 @@ position size, or audit what actually matched.
 >   price: string;
 >   matched_amount: string;
 >   outcome: string;
->   fee_rate_bps: string;
+>   fee_rate_bps: string; // deprecated, not the fee charged
 > };
 >
 > type Trade = {
@@ -801,7 +801,7 @@ position size, or audit what actually matched.
 >   size: string;
 >   outcome: string;
 >   status: string;
->   fee_rate_bps?: string;
+>   fee_rate_bps?: string; // deprecated, not the fee charged
 >   bucket_index: number;
 >   transaction_hash?: string;
 >   maker_orders?: MakerOrder[];

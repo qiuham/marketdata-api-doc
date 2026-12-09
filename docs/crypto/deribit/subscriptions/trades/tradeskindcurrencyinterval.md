@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/trades/tradeskindcurrencyinterval
 api_type: WebSocket
-updated_at: 2026-12-08 19:01:58.088637
+updated_at: 2026-12-09 19:06:02.913102
 ---
 
 # trades.(kind).(currency).(interval)

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/alpha/trade/trade-redeem
 api_type: Trading
-updated_at: 2026-12-08 18:52:20.572057
+updated_at: 2026-12-09 18:53:34.113126
 ---
 
 # Execute Redeem

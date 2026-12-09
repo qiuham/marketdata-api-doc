@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/underlying-tiers
 api_type: Starbase
-updated_at: 2026-12-08 19:02:10.012478
+updated_at: 2026-12-09 19:06:13.116056
 ---
 
 # Underlying Tiers

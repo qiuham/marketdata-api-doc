@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/api-reference/update-leverage-for-multiple-instruments'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # 批量更新杠杆

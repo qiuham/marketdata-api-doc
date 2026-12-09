@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/classic/sdk/php
 api_type: Guide
-updated_at: 2026-12-08 19:03:08.602837
+updated_at: 2026-12-09 19:06:56.096730
 ---
 
 # PHP

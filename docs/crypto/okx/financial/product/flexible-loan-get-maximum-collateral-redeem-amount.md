@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#financial-product-flexible-loan-get-maximum-collateral-redeem-amount
 anchor_id: financial-product-flexible-loan-get-maximum-collateral-redeem-amount
 api_type: API
-updated_at: 2026-12-08 19:00:51.178685
+updated_at: 2026-12-09 19:04:41.886863
 ---
 
 # GET / Maximum collateral redeem amount

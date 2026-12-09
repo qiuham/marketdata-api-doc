@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-enable_affiliate_program
 api_type: JSON-RPC
-updated_at: 2026-12-08 19:02:12.272526
+updated_at: 2026-12-09 19:06:14.684832
 ---
 
 # private/enable_affiliate_program

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/Text
 api_type: Guide
-updated_at: 2026-12-08 18:44:35.411585
+updated_at: 2026-12-09 18:45:33.797487
 ---
 
 # Text

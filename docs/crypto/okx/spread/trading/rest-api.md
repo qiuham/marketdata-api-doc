@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#spread-trading-rest-api
 anchor_id: spread-trading-rest-api
 api_type: REST
-updated_at: 2026-12-08 19:00:48.136006
+updated_at: 2026-12-09 19:04:38.083671
 ---
 
 # REST API

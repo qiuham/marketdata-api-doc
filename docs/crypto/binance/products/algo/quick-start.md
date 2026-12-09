@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/algo/quick-start
 api_type: Guide
-updated_at: 2026-12-08 18:37:33.909061
+updated_at: 2026-12-09 18:38:28.334469
 ---
 
 # Quick Start

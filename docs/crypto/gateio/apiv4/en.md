@@ -2,12 +2,12 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en
 api_type: REST
-updated_at: 2026-12-08 18:58:23.324021
+updated_at: 2026-12-09 19:01:24.588137
 ---
 
-# Gate API v4.106.191
+# Gate API v4.106.193
 
-v4.106.191 · Stable
+v4.106.193 · Stable
 
 
 Welcome to Gate API APIv4 provides operations related to spot, margin, and contract trading, including public interfaces for querying market data and authenticated private interfaces for implementing API-based automated trading.
@@ -102,6 +102,18 @@ DANGER
 Even if you submit a problem, you should not submit the API key information to customer service or others, otherwise there will be serious asset risk. If it has been accidentally leaked, please delete the existing API and rebuild it.
 
 #  Changelog
+
+**v4.106.193**
+
+2026-12-09
+
+  * The responses of `GET /stock/symbols` and `GET /stock/symbols/detail` add the optional string field `data.list[].isin`, the stock’s International Securities Identification Number (ISIN).
+
+**v4.106.192**
+
+2026-12-09
+
+  * The responses of `GET /spot/currencies` and `GET /spot/currencies/{currency}` add the optional string fields `tokenized_security_info.isin` for the underlying stock's ISIN and `tokenized_security_info.token_isin` for the stock token's ISIN.
 
 **v4.106.191**
 
@@ -4229,6 +4241,12 @@ Signature generated
     
 
 #  FAQ
+
+  * How can I check whether a currency supports deposits or withdrawals on a given network?
+
+Before depositing or withdrawing, call [`GET /wallet/currency_chains`](/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) with the currency and find the selected `chain` in the response. Check that `is_disabled` is `0` and that `is_deposit_disabled` (for deposits) or `is_withdraw_disabled` (for withdrawals) is also `0`.
+
+These statuses can change, and Gate does not issue separate announcements for such changes. Check the current status before proceeding, even if you already have a deposit address or have checked withdrawal fees and limits.
 
   * How to retrieve `POST /wallet/transfers` history?
 

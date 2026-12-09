@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/api-reference/update-your-builder-display-name'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Update your builder display name

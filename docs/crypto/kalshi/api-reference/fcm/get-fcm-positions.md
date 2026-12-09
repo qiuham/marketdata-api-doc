@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/fcm/get-fcm-positions'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Get FCM Positions
@@ -122,8 +122,10 @@ paths:
         - name: count_filter
           in: query
           description: >-
-            Restricts the positions to those with any of following fields with
-            non-zero values, as a comma separated list
+            Comma-separated filters combined with OR: `position` (non-zero net
+            contracts), `total_traded` (any contracts traded, including fully
+            exited positions). Any other value returns 400. Omit for no count
+            filter.
           schema:
             type: string
         - name: settlement_status

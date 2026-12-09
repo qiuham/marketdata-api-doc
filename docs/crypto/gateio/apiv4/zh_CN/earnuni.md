@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN/earnuni
 api_type: Earn
-updated_at: 2026-12-08 18:59:22.662387
+updated_at: 2026-12-09 19:02:24.747404
 ---
 
 # EarnUni
@@ -1195,6 +1195,29 @@ WARNING
 
 #  模型
 
+##  UniCurrencyInterest
+
+UniCurrencyInterest
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+currency | string | Optional | readOnly: true | 币种  
+interest_status | string | Optional | readOnly: true | 利息状态; interest_dividend - 正常派息, interest_reinvest - 利息复投  
+      
+    
+    {
+      "currency": "string",
+      "interest_status": "string"
+    }
+    
+    
+
 ##  UniLendInterest
 
 UniLendInterest
@@ -1257,6 +1280,89 @@ update_time | integer(int64) | Optional | readOnly: true | 理财最新修改时
     
     
 
+##  PatchUniLend
+
+PatchUniLend
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+currency | string | Optional |  | 币种名称  
+min_rate | string | Optional |  | 最低小时利率。  
+      
+    
+    {
+      "currency": "string",
+      "min_rate": "string"
+    }
+    
+    
+
+##  UniInterestRecord
+
+派息记录
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+status | integer | Optional | readOnly: true | 状态 0 - 失败 , 1 - 成功  
+currency | string | Optional | readOnly: true | 币种  
+actual_rate | string | Optional | readOnly: true | 真实利率  
+interest | string | Optional | readOnly: true | 利息  
+interest_status | string | Optional | readOnly: true | 利息状态; interest_dividend - 正常派息, interest_reinvest - 利息复投  
+create_time | integer(int64) | Optional | readOnly: true | 创建时间戳  
+      
+    
+    {
+      "status": 0,
+      "currency": "string",
+      "actual_rate": "string",
+      "interest": "string",
+      "interest_status": "string",
+      "create_time": 0
+    }
+    
+    
+
+##  UniCurrency
+
+借贷币种
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+currency | string | Optional | readOnly: true | 币种名称  
+min_lend_amount | string | Optional | readOnly: true | 最小借出数量,单位该币种  
+max_lend_amount | string | Optional | readOnly: true | 累计最大借出数量，单位USDT  
+max_rate | string | Optional | readOnly: true | 最大利率（小时）  
+min_rate | string | Optional | readOnly: true | 最小利率（小时）  
+      
+    
+    {
+      "currency": "string",
+      "min_lend_amount": "string",
+      "max_lend_amount": "string",
+      "max_rate": "string",
+      "min_rate": "string"
+    }
+    
+    
+
 ##  CreateUniLend
 
 创建理财或赎回
@@ -1312,111 +1418,5 @@ create_time | integer(int64) | Optional | readOnly: true | 创建时间戳
       "last_lent_amount": "string",
       "last_frozen_amount": "string",
       "type": "string",
-      "create_time": 0
-    }
-    
-    
-
-##  UniCurrency
-
-借贷币种
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-currency | string | Optional | readOnly: true | 币种名称  
-min_lend_amount | string | Optional | readOnly: true | 最小借出数量,单位该币种  
-max_lend_amount | string | Optional | readOnly: true | 累计最大借出数量，单位USDT  
-max_rate | string | Optional | readOnly: true | 最大利率（小时）  
-min_rate | string | Optional | readOnly: true | 最小利率（小时）  
-      
-    
-    {
-      "currency": "string",
-      "min_lend_amount": "string",
-      "max_lend_amount": "string",
-      "max_rate": "string",
-      "min_rate": "string"
-    }
-    
-    
-
-##  PatchUniLend
-
-PatchUniLend
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-currency | string | Optional |  | 币种名称  
-min_rate | string | Optional |  | 最低小时利率。  
-      
-    
-    {
-      "currency": "string",
-      "min_rate": "string"
-    }
-    
-    
-
-##  UniCurrencyInterest
-
-UniCurrencyInterest
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-currency | string | Optional | readOnly: true | 币种  
-interest_status | string | Optional | readOnly: true | 利息状态; interest_dividend - 正常派息, interest_reinvest - 利息复投  
-      
-    
-    {
-      "currency": "string",
-      "interest_status": "string"
-    }
-    
-    
-
-##  UniInterestRecord
-
-派息记录
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-status | integer | Optional | readOnly: true | 状态 0 - 失败 , 1 - 成功  
-currency | string | Optional | readOnly: true | 币种  
-actual_rate | string | Optional | readOnly: true | 真实利率  
-interest | string | Optional | readOnly: true | 利息  
-interest_status | string | Optional | readOnly: true | 利息状态; interest_dividend - 正常派息, interest_reinvest - 利息复投  
-create_time | integer(int64) | Optional | readOnly: true | 创建时间戳  
-      
-    
-    {
-      "status": 0,
-      "currency": "string",
-      "actual_rate": "string",
-      "interest": "string",
-      "interest_status": "string",
       "create_time": 0
     }

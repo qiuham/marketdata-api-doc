@@ -10,7 +10,7 @@ provider_name: Bitfinex
 product: api
 product_id: bitfinex
 source_url: 'https://docs.bitfinex.com/reference/honey-framework'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Honey Framework

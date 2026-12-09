@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/api-keys/generate-api-key'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Generate API Key
@@ -152,8 +152,12 @@ components:
             subtrader must already exist. A bound key is the institution's
             trading credential for that subtrader - FIX order-entry and
             market-data sessions, plus margin WebSocket sessions scoped to the
-            subtrader's own data - and is denied on every REST endpoint,
-            including key management. Mutually exclusive with subaccount.
+            subtrader's own data. On REST it can only read its own subtrader's
+            data through `GET /fcm/orders`, `GET /fcm/positions`, `GET
+            /fcm/subtraders/event_contract_daily_cap` and the Perps `GET
+            /margin/fcm/subtraders/risk_controls`; every other authenticated
+            endpoint, including key management, is denied. Mutually exclusive
+            with subaccount.
     GenerateApiKeyResponse:
       type: object
       required:

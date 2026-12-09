@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/getting_started/quick_start_websockets'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Quick Start: WebSockets
@@ -463,7 +463,7 @@ To run this example:
 1. Replace `KEY_ID` with your API key ID
 2. Replace `PRIVATE_KEY_PATH` with the path to your private key file
 3. Replace `MARKET_TICKER` with any open market ticker
-4. Run with Python 3.7+
+4. Run with Python 3.9+ and `websockets` 14.0 or later
 
 ## Next Steps
 

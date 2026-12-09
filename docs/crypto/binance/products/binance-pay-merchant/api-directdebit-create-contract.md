@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-directdebit-create-contract
 api_type: Guide
-updated_at: 2026-12-08 18:37:07.142225
+updated_at: 2026-12-09 18:37:58.190355
 ---
 
 # Direct Debit/Pre Authorization Create Contract

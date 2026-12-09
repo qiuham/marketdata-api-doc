@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/get-margin-reports'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Get Margin Reports
@@ -82,7 +82,9 @@ paths:
           schema:
             type: string
             format: date
-          description: Must be within 90 days of start_date.
+          description: >-
+            Exclusive end of the range. Must be after start_date and within 90
+            days of it.
       responses:
         '200':
           description: Successful response

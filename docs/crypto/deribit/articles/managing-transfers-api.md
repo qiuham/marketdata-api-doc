@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/managing-transfers-api
 api_type: Guide
-updated_at: 2026-12-08 19:01:50.655201
+updated_at: 2026-12-09 19:05:58.440770
 ---
 
 # Managing Transfers

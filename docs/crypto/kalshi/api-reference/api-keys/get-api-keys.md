@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/api-keys/get-api-keys'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Get API Keys
@@ -84,8 +84,9 @@ paths:
           required: false
           description: >-
             Return only API keys bound to this FCM subtrader. Spelled
-            {your_user_id}_{suffix}; only FCM members hold bound keys. Omit to
-            return every key.
+            {your_user_id}_{suffix}; only FCM members hold bound keys. An ID
+            that is not one of your own subtraders in that form returns 400.
+            Omit to return every key.
           schema:
             type: string
       responses:
@@ -164,8 +165,12 @@ components:
             If set, the API key is bound to this single FCM subtrader
             ({fcm_user_id}_{suffix}) and is usable only as that institution's
             trading credential - FIX sessions and subtrader-scoped margin
-            WebSocket sessions; every REST endpoint is denied. Absent/null means
-            the key carries no subtrader binding.
+            WebSocket sessions. On REST it can only read its own subtrader's
+            data through `GET /fcm/orders`, `GET /fcm/positions`, `GET
+            /fcm/subtraders/event_contract_daily_cap` and the Perps `GET
+            /margin/fcm/subtraders/risk_controls`; every other authenticated
+            endpoint is denied. Absent/null means the key carries no subtrader
+            binding.
     ApiKeyType:
       type: string
       enum:

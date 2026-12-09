@@ -10,12 +10,12 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/communications/propose-block-trade'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Propose Block Trade
 
->  Endpoint for creating a block trade proposal.
+>  Endpoint for creating a block trade proposal. The size must be at least 25,000 contracts, or 50,000 contracts on a market whose event is in the Sports category. The price must be on the market's price grid, the expiration must be in the future, and the buyer and seller must be different accounts; a proposal that breaks one of these returns 400. A caller that is not enabled to propose block trades gets 403.
 
 
 
@@ -76,7 +76,7 @@ paths:
       tags:
         - communications
       summary: Propose Block Trade
-      description: ' Endpoint for creating a block trade proposal.'
+      description: ' Endpoint for creating a block trade proposal. The size must be at least 25,000 contracts, or 50,000 contracts on a market whose event is in the Sports category. The price must be on the market''s price grid, the expiration must be in the future, and the buyer and seller must be different accounts; a proposal that breaks one of these returns 400. A caller that is not enabled to propose block trades gets 403.'
       operationId: ProposeBlockTrade
       requestBody:
         required: true
@@ -97,6 +97,8 @@ paths:
           $ref: '#/components/responses/UnauthorizedError'
         '403':
           $ref: '#/components/responses/ForbiddenError'
+        '429':
+          $ref: '#/components/responses/RateLimitError'
         '500':
           $ref: '#/components/responses/InternalServerError'
       security:
@@ -163,14 +165,18 @@ components:
           type: integer
           format: int64
           minimum: 1
-          description: Price in centi-cents
+          description: >-
+            Price per contract in centi-cents, hundredths of a cent (5000 is
+            $0.50). Must be on the market's price grid.
           x-oapi-codegen-extra-tags:
             validate: required,gt=0
         centicount:
           type: integer
           format: int64
           minimum: 1
-          description: Number of contracts in centicounts
+          description: >-
+            Number of contracts in centicounts, hundredths of a contract
+            (2500000 is 25,000 contracts)
           x-oapi-codegen-extra-tags:
             validate: required,gt=0
         maker_side:
@@ -222,6 +228,14 @@ components:
             $ref: '#/components/schemas/ErrorResponse'
     ForbiddenError:
       description: Forbidden - insufficient permissions
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    RateLimitError:
+      description: >-
+        Rate limit exceeded. The default cost is 10 tokens per request. Use GET
+        /trade-api/v2/account/endpoint_costs to list non-default endpoint costs.
       content:
         application/json:
           schema:

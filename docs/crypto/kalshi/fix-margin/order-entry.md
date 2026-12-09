@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/fix-margin/order-entry'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Order Entry
@@ -34,7 +34,7 @@ updated_at: 2026-12-08
 | 448 | PartyID | String | N | Only applicable for FCM entities. Customer-account or subaccount identifier. |
 | 452 | PartyRole | Integer | N | Only applicable for FCM entities. Supported value: `24 = Customer Account` |
 | 453 | NoPartyIDs | Integer | N | Only applicable for FCM entities. Currently only `1` is supported. |
-| 79 | AllocAccount | Integer | N | Subaccount number (0-63). Alternative to NoPartyIDs. |
+| 79 | AllocAccount | Integer | N | Subaccount number (0-63). Alternative to NoPartyIDs: when NoPartyIDs is present, AllocAccount is ignored. |
 | 526 | SecondaryClOrdID | UUID | N | [Order group](https://docs.kalshi.com/getting_started/order_groups.md) identifier. |
 | 2964 | SelfTradePreventionType | Integer | N | Supported values: `1 = Taker At Cross`, `2 = Maker` |
 | 21006 | CancelOrderOnPause | Boolean | N | Cancel the order if trading pauses |
@@ -44,9 +44,9 @@ updated_at: 2026-12-08
 > `SenderSubID<50>` is captured on an ordinary NewOrderSingle and, per action, on OrderCancelRequest and OrderCancelReplaceRequest; it is ignored on RFQ quote acceptance. The operator on a NewOrderSingle sticks to the order: fills and other lifecycle reports emit it as the PartyRole=12 party. Cancel and Cancel/Replace acknowledgements instead emit the operator sent on that request — the operator who performed the action — falling back to the order's creating operator when the request carried none. Do not send tag 50 on Logon: Kalshi rejects that Logon.
 
 ```fix Example New Margin Order theme={null}
-8=FIXT.1.1|9=200|35=D|34=5|52=20230809-12:34:56.789|49=your-api-key|56=KalshiNR|
-11=550e8400-e29b-41d4-a716-446655440000|38=10.00|40=2|54=1|55=BTC-PERP|44=19.5000|
-59=1|10=123|
+8=FIXT.1.1|9=154|35=D|34=5|52=20230809-12:34:56.789|49=your-api-key|56=KalshiNR|
+11=550e8400-e29b-41d4-a716-446655440000|38=10.00|40=2|54=1|55=KXBTCPERP|44=63000.0000|
+59=1|10=229|
 ```
 
 ## Order Cancel/Replace Request (35=G)
@@ -141,6 +141,8 @@ the original Day value.
 | 452 | PartyRole | Integer | N | `24 = Customer Account`, `12 = Executing Trader` |
 | 453 | NoPartyIDs | Integer | N | Up to 2 when both customer account and operator are present. |
 | 79 | AllocAccount | Integer | C | Subaccount number |
+| 828 | TrdType | Integer | C | `1`=Block trade. Present only on `ExecType = Trade` reports for block trades |
+| 2964 | SelfTradePreventionType | Integer | Y | The order's self-trade prevention type: `1 = Taker At Cross`, `2 = Maker`. `0` when it is not known, as on a Rejected report |
 | 715 | ClearingBusinessDate | LocalMktDate | C | Clearing date (`YYYYMMDD`). Each date covers the interval from 4:00 p.m. ET on the prior calendar day (inclusive) to 4:00 p.m. ET on that date (exclusive), including weekends and holidays. Present only for `ExecType = Trade` |
 
 ### Order Status (39)
@@ -231,7 +233,7 @@ Some field checks on NewOrderSingle, OrderCancelRequest, and OrderCancelReplaceR
 
 For example, on NewOrderSingle `58=TAG 44` means `Price<44>` could not be accepted, `58=TAG 59` means an unsupported `TimeInForce` and `58=TAG 18` an unsupported `ExecInst` combination. Correct the field and resubmit.
 
-This covers only some checks. Other unacceptable values are still answered with a session-level Reject (35=3) naming the tag in `RefTagID<371>`, and no order response follows: for example a malformed `ClOrdID<11>` or `OrigClOrdID<41>`, an `AllocAccount<79>` outside 0-63, or a `Price<44>` on OrderCancelReplaceRequest that does not fit the price format. Handle both responses for every order message.
+This covers only some checks. Other unacceptable values are still answered with a session-level Reject (35=3) naming the tag in `RefTagID<371>`, and no order response follows: for example a malformed `ClOrdID<11>` or `OrigClOrdID<41>`, an `AllocAccount<79>` outside 0-63 when `NoPartyIDs<453>` is absent (with a party group, `AllocAccount` is not read), or a `Price<44>` on OrderCancelReplaceRequest that does not fit the price format. Handle both responses for every order message.
 
 ### OrderCancelReject (35=9)
 

@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/margin-ws/websockets/market-ticker'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Market Ticker
@@ -33,6 +33,7 @@ Requirements:
 - market specification optional
 - supports `market_ticker`/`market_tickers`
 - supports `update_subscription` with `add_markets` and `delete_markets` on a subscription that names markets. A subscription that names no markets cannot be updated; `update_subscription` and a repeated `subscribe` return error code 13
+- on a subscription that names markets, removing its last market with `delete_markets` removes the filter: it then receives every market and still accepts `update_subscription`
 - messages carry no `seq`
 
 
@@ -87,6 +88,10 @@ description: >
   subscription that names markets. A subscription that names no markets cannot
   be updated; `update_subscription` and a repeated `subscribe` return error code
   13
+
+  - on a subscription that names markets, removing its last market with
+  `delete_markets` removes the filter: it then receives every market and still
+  accepts `update_subscription`
 
   - messages carry no `seq`
 servers:

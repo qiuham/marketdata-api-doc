@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/spot
 api_type: Trading
-updated_at: 2026-12-08 18:58:54.025784
+updated_at: 2026-12-09 19:01:55.220837
 ---
 
 # Spot
@@ -17,7 +17,7 @@ GET `/spot/currencies`
 
 _Query all currency information_
 
-When a currency is associated with multiple blockchains, use `chains` to view information about each chain, such as deposit and withdrawal status and chain identifiers.
+`chains` lists the networks for the currency and the deposit and withdrawal status on each network. Gate does not issue separate announcements for changes to these network-level statuses. Before depositing or withdrawing, use [`GET /wallet/currency_chains` ](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to check current availability for the currency on the selected network.
 
 ### Responses
 
@@ -106,6 +106,8 @@ Name | Type | Required | Constraints | Description
 underlying | string | Optional |  | Underlying stock symbol for the stock token  
 current_multiplier | string | Optional |  | Latest split multiplier for the stock token. This field applies only to stock tokens that have undergone a split.  
 For example, `current_multiplier = 2` for AAPLX means the underlying stock underwent a 2-for-1 split. Two AAPLX tokens on Gate equal two AAPL shares or one on-chain AAPLX token.  
+isin | string | Optional |  | ISIN of the underlying stock  
+token_isin | string | Optional |  | ISIN of the stock token  
   
 **items / category**
 
@@ -205,6 +207,8 @@ GET `/spot/currencies/{currency}`
 
 _Query single currency information_
 
+`chains` lists the networks for the currency and the deposit and withdrawal status on each network. Gate does not issue separate announcements for changes to these network-level statuses. Before depositing or withdrawing, use [`GET /wallet/currency_chains` ](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to check current availability for the currency on the selected network.
+
 ### Parameters
 
 ParametersName | In | Type | Required | Description  
@@ -292,6 +296,8 @@ Name | Type | Required | Constraints | Description
 underlying | string | Optional |  | Underlying stock symbol for the stock token  
 current_multiplier | string | Optional |  | Latest split multiplier for the stock token. This field applies only to stock tokens that have undergone a split.  
 For example, `current_multiplier = 2` for AAPLX means the underlying stock underwent a 2-for-1 split. Two AAPLX tokens on Gate equal two AAPL shares or one on-chain AAPLX token.  
+isin | string | Optional |  | ISIN of the underlying stock  
+token_isin | string | Optional |  | ISIN of the stock token  
   
 **category**
 
@@ -8218,6 +8224,650 @@ Code samples
 
 #  Schemas
 
+##  SpotPovOrder
+
+Spot POV order details
+
+Type | Constraints  
+---|---  
+object | required: ["id","currency_pair","side","amount","participation_rate","ttl","status","create_time_ms"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+id | string | Required | readOnly: true | Order ID  
+currency_pair | string | Required | readOnly: true | Currency pair  
+side | string | Required | readOnly: true | Buy or sell order  
+amount | string | Required | readOnly: true | Trade amount  
+participation_rate | integer | Required | readOnly: true | Target participation rate as a percentage. Allowed values: 5, 10, 20, and 40  
+ttl | string | Required | readOnly: true | Time to live. Valid values: 1h, 6h, 12h, 1d, 2d, 3d, 4d, 5d, 6d, and 7d  
+limit_price | string | Optional | readOnly: true | Limit price. If omitted, the market price is used  
+trigger_price | string | Optional | readOnly: true | Trigger price. If omitted, the order is triggered immediately  
+status | string | Required | readOnly: true | Order status  
+  
+\- CREATED: Created  
+\- CANCELING: Canceling  
+\- RUNNING: Running  
+\- COMPLETED: Completed  
+\- EXPIRED: Expired  
+\- TERMINATED: Terminated  
+terminated_as | string | Optional | readOnly: true | Order termination reason code  
+start_time_ms | integer(int64) | Optional | readOnly: true | Order execution start time in milliseconds  
+end_time_ms | integer(int64) | Optional | readOnly: true | Order execution end time in milliseconds  
+expire_time_ms | integer(int64) | Optional | readOnly: true | Order expiration time in milliseconds  
+create_time_ms | integer(int64) | Required | readOnly: true | Creation time of order (in milliseconds)  
+update_time_ms | integer(int64) | Optional | readOnly: true | Last modification time of order (in milliseconds)  
+text | string | Optional |  | Order custom information. Users can set custom ID with this field. Custom fields must meet the following conditions:  
+  
+1\. Must start with `t-`  
+2\. Excluding `t-`, length cannot exceed 28 bytes  
+3\. Can only contain numbers, letters, underscore(_), hyphen(-) or dot(.)  
+      
+    
+    {
+      "id": "string",
+      "currency_pair": "string",
+      "side": "string",
+      "amount": "string",
+      "participation_rate": 0,
+      "ttl": "string",
+      "limit_price": "string",
+      "trigger_price": "string",
+      "status": "string",
+      "terminated_as": "string",
+      "start_time_ms": 0,
+      "end_time_ms": 0,
+      "expire_time_ms": 0,
+      "create_time_ms": 0,
+      "update_time_ms": 0,
+      "text": "string"
+    }
+    
+    
+
+##  OrderPatch
+
+Spot order details
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+currency_pair | string | Optional |  | Currency pair  
+account | string | Optional |  | Specify query account  
+amount | string | Optional |  | Trading quantity. Either `amount` or `price` must be specified  
+price | string | Optional |  | Trading price. Either `amount` or `price` must be specified  
+amend_text | string | Optional | maxLength: 31 | Custom info during order amendment  
+action_mode | string | Optional |  | Processing Mode:  
+When placing an order, different fields are returned based on action_mode. This field is only valid during the request and is not included in the response result  
+ACK: Asynchronous mode, only returns key order fields  
+RESULT: No clearing information  
+FULL: Full mode (default)  
+stop_profit | object|null | Optional | nullable: true | Take profit for limit orders. Pass {} to cancel take profit; pass null to leave take profit unchanged.  
+stop_loss | object|null | Optional | nullable: true | Stop loss for limit orders. Pass {} to cancel stop loss; pass null to leave stop loss unchanged.  
+  
+**stop_profit**
+
+PatchSpotOrderStopProfit
+
+Take profit for limit orders. Pass {} to cancel take profit; pass null to leave take profit unchanged.
+
+Type | Constraints  
+---|---  
+object|null | nullable: true  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+trigger_price | string | Optional |  | Take profit trigger price  
+When `side == "buy"`, `trigger_price` must be greater than `price`  
+When `side == "sell"`, `trigger_price` must be less than `price`  
+order_price | string | Optional |  | Take profit order price  
+  
+**stop_loss**
+
+PatchSpotOrderStopLoss
+
+Stop loss for limit orders. Pass {} to cancel stop loss; pass null to leave stop loss unchanged.
+
+Type | Constraints  
+---|---  
+object|null | nullable: true  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+trigger_price | string | Optional |  | Stop loss trigger price  
+When `side == "buy"`, `trigger_price` must be less than `price`  
+When `side == "sell"`, `trigger_price` must be greater than `price`  
+order_price | string | Optional |  | Stop-loss order price  
+      
+    
+    {
+      "currency_pair": "string",
+      "account": "string",
+      "amount": "string",
+      "price": "string",
+      "amend_text": "string",
+      "action_mode": "string",
+      "stop_profit": {
+        "trigger_price": "string",
+        "order_price": "string"
+      },
+      "stop_loss": {
+        "trigger_price": "string",
+        "order_price": "string"
+      }
+    }
+    
+    
+
+##  CurrencyPair
+
+Spot currency pair
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+id | string | Optional |  | Currency pair  
+base | string | Optional |  | Base currency  
+base_name | string | Optional |  | Base currency name  
+quote | string | Optional |  | Quote currency  
+quote_name | string | Optional |  | Quote currency name  
+trade_bases | array|null | Optional | nullable: true | Actual base currencies supported by this trading pair. A null value means that the pair does not use a unified base currency.  
+trade_quotes | array|null | Optional | nullable: true | Quote currencies supported by the unified market; null means that the market does not support unified quote currencies  
+fee | string | Optional |  | Trading fee rate(deprecated)  
+min_base_amount | string | Optional |  | Minimum amount of base currency to trade, `null` means no limit  
+min_quote_amount | string | Optional |  | Minimum amount of quote currency to trade, `null` means no limit  
+max_base_amount | string | Optional |  | Maximum amount of base currency to trade, `null` means no limit  
+max_quote_amount | string | Optional |  | Maximum amount of quote currency to trade, `null` means no limit  
+amount_precision | integer | Optional |  | Quantity precision  
+precision | integer | Optional |  | Price precision  
+trade_status | string | Optional | enum: ["untradable","buyable","sellable","tradable"] | Trading status  
+  
+\- untradable: cannot be traded  
+\- buyable: can be bought  
+\- sellable: can be sold  
+\- tradable: can be bought and sold  
+sell_start | integer(int64) | Optional |  | Sell start unix timestamp in seconds  
+buy_start | integer(int64) | Optional |  | Buy start unix timestamp in seconds  
+delisting_time | integer(int64) | Optional |  | Expected delisting time as a Unix timestamp in seconds.  
+type | string | Optional |  | Trading pair type, normal: normal, premarket: pre-market  
+trade_url | string | Optional |  | Transaction link  
+st_tag | boolean | Optional |  | Whether the trading pair is in ST risk assessment, false - No, true - Yes  
+up_rate | string | Optional |  | Maximum Quote Rise Percentage  
+down_rate | string | Optional |  | Maximum Quote Decline Percentage  
+slippage | string | Optional |  | Maximum supported slippage ratio for Spot Market Order Placement, calculated based on the latest market price at the time of order placement as the benchmark (Example: 0.03 means 3%)  
+market_order_max_stock | string | Optional |  | Maximum market order quantity. `null` or `0` means no limit  
+market_order_max_money | string | Optional |  | Maximum market order amount. `null` or `0` means no limit  
+  
+**trade_bases**
+
+Actual base currencies supported by this trading pair. A null value means that the pair does not use a unified base currency.
+
+Type | Constraints  
+---|---  
+array|null | nullable: true  
+  
+**trade_bases / items**
+
+Type | Constraints  
+---|---  
+string |   
+  
+**trade_quotes**
+
+Quote currencies supported by the unified market; null means that the market does not support unified quote currencies
+
+Type | Constraints  
+---|---  
+array|null | nullable: true  
+  
+**trade_quotes / items**
+
+Type | Constraints  
+---|---  
+string |   
+      
+    
+    {
+      "id": "string",
+      "base": "string",
+      "base_name": "string",
+      "quote": "string",
+      "quote_name": "string",
+      "trade_bases": [
+        "string"
+      ],
+      "trade_quotes": [
+        "string"
+      ],
+      "fee": "string",
+      "min_base_amount": "string",
+      "min_quote_amount": "string",
+      "max_base_amount": "string",
+      "max_quote_amount": "string",
+      "amount_precision": 0,
+      "precision": 0,
+      "trade_status": "untradable",
+      "sell_start": 0,
+      "buy_start": 0,
+      "delisting_time": 0,
+      "type": "string",
+      "trade_url": "string",
+      "st_tag": true,
+      "up_rate": "string",
+      "down_rate": "string",
+      "slippage": "string",
+      "market_order_max_stock": "string",
+      "market_order_max_money": "string"
+    }
+    
+    
+
+##  SpotPriceTriggeredOrder
+
+Spot price order details
+
+Type | Constraints  
+---|---  
+object | required: ["trigger","put","market"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+trigger | SpotPriceTrigger | Required | required: ["price","rule"] |   
+put | SpotPricePutOrder | Required | required: ["side","price","amount","account","time_in_force"] |   
+id | integer(int64) | Optional | readOnly: true | Auto order ID  
+user | integer | Optional | readOnly: true | User ID  
+market | string | Required |  | Market  
+ctime | integer(int64) | Optional | readOnly: true | Created time  
+ftime | integer(int64) | Optional | readOnly: true | End time  
+fired_order_id | integer(int64) | Optional | readOnly: true | ID of the order created after trigger  
+status | string | Optional | readOnly: true | Status  
+  
+\- open: Running  
+\- cancelled: Manually cancelled  
+\- finish: Successfully completed  
+\- failed: Failed to execute  
+\- expired: Expired  
+reason | string | Optional | readOnly: true | Additional description of how the order was completed  
+      
+    
+    {
+      "trigger": {
+        "price": "string",
+        "rule": ">=",
+        "expiration": 0
+      },
+      "put": {
+        "type": "limit",
+        "side": "buy",
+        "price": "string",
+        "amount": "string",
+        "account": "normal",
+        "time_in_force": "gtc",
+        "auto_borrow": false,
+        "auto_repay": false,
+        "text": "string"
+      },
+      "id": 0,
+      "user": 0,
+      "market": "string",
+      "ctime": 0,
+      "ftime": 0,
+      "fired_order_id": 0,
+      "status": "string",
+      "reason": "string"
+    }
+    
+    
+
+##  Trade
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+id | string | Optional |  | Fill ID  
+create_time | string | Optional |  | Fill Time  
+create_time_ms | string | Optional |  | Trading time, with millisecond precision  
+currency_pair | string | Optional |  | Currency pair  
+side | string | Optional | enum: ["buy","sell"] | Buy or sell order  
+role | string | Optional | enum: ["taker","maker"] | Trade role, not returned in public endpoints  
+amount | string | Optional |  | Trade amount  
+price | string | Optional |  | Trade price.  
+order_id | string | Optional |  | Related order ID, not returned in public endpoints  
+fee | string | Optional |  | Fee deducted, not returned in public endpoints  
+fee_currency | string | Optional |  | Fee currency unit, not returned in public endpoints  
+point_fee | string | Optional |  | Points used to deduct fee, not returned in public endpoints  
+gt_fee | string | Optional |  | GT used to deduct fee, not returned in public endpoints  
+amend_text | string | Optional |  | The custom data that the user remarked when amending the order  
+sequence_id | string | Optional |  | Consecutive trade ID within a single market.  
+Used to track and identify trades in the specific market  
+text | string | Optional |  | Order's Custom Information. This field is not returned by public interfaces.  
+The scenarios pm_liquidate, comb_margin_liquidate, and scm_liquidate represent full-account forced liquidation orders.  
+liquidate represents isolated-account forced liquidation orders.  
+deal | string | Optional |  | Total Executed Value  
+trade_base | string | Optional |  | Actual base currency of this fill.  
+trade_quote | string | Optional |  | Actual quote currency used for the trade  
+      
+    
+    {
+      "id": "string",
+      "create_time": "string",
+      "create_time_ms": "string",
+      "currency_pair": "string",
+      "side": "buy",
+      "role": "taker",
+      "amount": "string",
+      "price": "string",
+      "order_id": "string",
+      "fee": "string",
+      "fee_currency": "string",
+      "point_fee": "string",
+      "gt_fee": "string",
+      "amend_text": "string",
+      "sequence_id": "string",
+      "text": "string",
+      "deal": "string",
+      "trade_base": "string",
+      "trade_quote": "string"
+    }
+    
+    
+
+##  SpotAccountBook
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+id | string | Optional |  | Balance change record ID  
+time | integer(int64) | Optional |  | The timestamp of the change (in milliseconds)  
+currency | string | Optional |  | Currency changed  
+change | string | Optional |  | Amount changed. Positive value means transferring in, while negative out  
+balance | string | Optional |  | Balance after change  
+type | string | Optional |  | Account change type; deprecated (see `code` for account change type encoding)  
+code | string | Optional |  | Account change code, see [Asset Record Code] (Asset Record Code)  
+text | string | Optional |  | Additional information  
+      
+    
+    {
+      "id": "string",
+      "time": 0,
+      "currency": "string",
+      "change": "string",
+      "balance": "string",
+      "type": "string",
+      "code": "string",
+      "text": "string"
+    }
+    
+    
+
+##  OrderCancel
+
+Spot order details
+
+Type | Constraints  
+---|---  
+object | required: ["currency_pair","side","amount"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+id | string | Optional | readOnly: true | Order ID  
+text | string | Optional |  | User defined information. If not empty, must follow the rules below:  
+  
+1\. prefixed with `t-`  
+2\. no longer than 28 bytes without `t-` prefix  
+3\. can only include 0-9, A-Z, a-z, underscore(_), hyphen(-) or dot(.)  
+  
+Besides user defined information, reserved contents are listed below, denoting how the order is created:  
+  
+\- 101: from android  
+\- 102: from IOS  
+\- 103: from IPAD  
+\- 104: from webapp  
+\- 3: from web  
+\- 2: from apiv2  
+\- apiv4: from apiv4  
+amend_text | string | Optional | readOnly: true | The custom data that the user remarked when amending the order  
+succeeded | boolean | Optional |  | Request execution result  
+label | string | Optional |  | Error label, if any, otherwise an empty string  
+message | string | Optional |  | Detailed error message, if any, otherwise an empty string  
+create_time | string | Optional | readOnly: true | Creation time of order  
+update_time | string | Optional | readOnly: true | Last modification time of order  
+create_time_ms | integer(int64) | Optional | readOnly: true | Creation time of order (in milliseconds)  
+update_time_ms | integer(int64) | Optional | readOnly: true | Last modification time of order (in milliseconds)  
+status | string | Optional | enum: ["open","closed","cancelled"]  
+readOnly: true | Order status  
+  
+\- `open`: to be filled  
+\- `closed`: closed order  
+\- `cancelled`: cancelled  
+currency_pair | string | Required |  | Currency pair  
+type | string | Optional | enum: ["limit","market"]  
+default: "limit" | Order Type   
+  
+\- limit : Limit Order  
+\- market : Market Order  
+account | string | Optional | default: "spot" | Account type, spot - spot account, margin - leveraged account, unified - unified account  
+side | string | Required | enum: ["buy","sell"] | Buy or sell order  
+amount | string | Required |  | Trading quantity  
+When `type` is `limit`, it refers to the base currency (the currency being traded), such as `BTC` in `BTC_USDT`  
+When `type` is `market`, it refers to different currencies based on the side:  
+\- `side`: `buy` refers to quote currency, `BTC_USDT` means `USDT`  
+\- `side`: `sell` refers to base currency, `BTC_USDT` means `BTC`  
+price | string | Optional |  | Trading price, required when `type`=`limit`  
+time_in_force | string | Optional | enum: ["gtc","ioc","poc","fok"]  
+default: "gtc" | Time in force  
+  
+\- gtc: GoodTillCancelled  
+\- ioc: ImmediateOrCancelled, taker only  
+\- poc: PendingOrCancelled, makes a post-only order that always enjoys a maker fee  
+\- fok: FillOrKill, fill either completely or none  
+Only `ioc` and `fok` are supported when `type`=`market`  
+iceberg | string | Optional |  | Amount to display for the iceberg order. Null or 0 for normal orders. Hiding all amount is not supported  
+auto_borrow | boolean | Optional | writeOnly: true | Used in margin or cross margin trading to allow automatic loan of insufficient amount if balance is not enough  
+auto_repay | boolean | Optional |  | Enable or disable automatic repayment for automatic borrow loan generated by cross margin order. Default is disabled. Note that:  
+  
+1\. This field is only effective for cross margin orders. Margin account does not support setting auto repayment for orders.  
+2\. `auto_borrow` and `auto_repay` can be both set to true in one order  
+left | string | Optional | readOnly: true | Amount left to fill  
+filled_amount | string | Optional | readOnly: true | Amount filled  
+fill_price | string | Optional | readOnly: true | Total filled in quote currency. Deprecated in favor of `filled_total`  
+filled_total | string | Optional | readOnly: true | Total filled in quote currency  
+avg_deal_price | string | Optional | readOnly: true | Average fill price  
+fee | string | Optional | readOnly: true | Fee deducted  
+fee_currency | string | Optional | readOnly: true | Fee currency unit  
+point_fee | string | Optional | readOnly: true | Points used to deduct fee  
+gt_fee | string | Optional | readOnly: true | GT used to deduct fee  
+gt_maker_fee | string | Optional | readOnly: true | GT amount used to deduct maker fee  
+gt_taker_fee | string | Optional | readOnly: true | GT amount used to deduct taker fee  
+gt_discount | boolean | Optional | readOnly: true | Whether GT fee deduction is enabled  
+rebated_fee | string | Optional | readOnly: true | Rebated fee  
+rebated_fee_currency | string | Optional | readOnly: true | Rebated fee currency unit  
+stp_id | integer | Optional | readOnly: true | Orders between users in the same `stp_id` group are not allowed to be self-traded  
+  
+1\. If the `stp_id` of two orders being matched is non-zero and equal, they will not be executed. Instead, the corresponding strategy will be executed based on the `stp_act` of the taker.  
+2\. `stp_id` returns `0` by default for orders that have not been set for `STP group`  
+stp_act | string | Optional | enum: ["cn","co","cb","-"] | Self-Trading Prevention Action. Users can use this field to set self-trade prevention strategies  
+  
+1\. After users join the `STP Group`, they can pass `stp_act` to limit the user's self-trade prevention strategy. If `stp_act` is not passed, the default is `cn` strategy.  
+2\. When the user does not join the `STP group`, an error will be returned when passing the `stp_act` parameter.  
+3\. If the user did not use `stp_act` when placing the order, `stp_act` will return '-'  
+  
+\- cn: Cancel newest, cancel new orders and keep old ones  
+\- co: Cancel oldest, cancel old orders and keep new ones  
+\- cb: Cancel both, both old and new orders will be cancelled  
+finish_as | string | Optional | enum: ["open","filled","cancelled","ioc","stp"]  
+readOnly: true | How the order was finished.  
+  
+\- open: processing  
+\- filled: filled totally  
+\- cancelled: manually cancelled  
+\- ioc: time in force is `IOC`, finish immediately  
+\- stp: cancelled because self trade prevention  
+action_mode | string | Optional | writeOnly: true | Processing Mode:  
+When placing an order, different fields are returned based on action_mode. This field is only valid during the request and is not included in the response result  
+ACK: Asynchronous mode, only returns key order fields  
+RESULT: No clearing information  
+FULL: Full mode (default)  
+      
+    
+    {
+      "id": "string",
+      "text": "string",
+      "amend_text": "string",
+      "succeeded": true,
+      "label": "string",
+      "message": "string",
+      "create_time": "string",
+      "update_time": "string",
+      "create_time_ms": 0,
+      "update_time_ms": 0,
+      "status": "open",
+      "currency_pair": "string",
+      "type": "limit",
+      "account": "spot",
+      "side": "buy",
+      "amount": "string",
+      "price": "string",
+      "time_in_force": "gtc",
+      "iceberg": "string",
+      "auto_borrow": true,
+      "auto_repay": true,
+      "left": "string",
+      "filled_amount": "string",
+      "fill_price": "string",
+      "filled_total": "string",
+      "avg_deal_price": "string",
+      "fee": "string",
+      "fee_currency": "string",
+      "point_fee": "string",
+      "gt_fee": "string",
+      "gt_maker_fee": "string",
+      "gt_taker_fee": "string",
+      "gt_discount": true,
+      "rebated_fee": "string",
+      "rebated_fee_currency": "string",
+      "stp_id": 0,
+      "stp_act": "cn",
+      "finish_as": "open",
+      "action_mode": "string"
+    }
+    
+    
+
+##  BatchAmendItem
+
+Order information that needs to be modified
+
+Type | Constraints  
+---|---  
+object | required: ["order_id","currency_pair"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+order_id | string | Required |  | The order ID returned upon successful creation or the custom ID specified by the user during creation (i.e., the 'text' field)  
+currency_pair | string | Required |  | Currency pair  
+account | string | Optional |  | Default spot, unified account and warehouse-by-store leverage account  
+amount | string | Optional |  | Trading Quantity. Only one of `amount` or `price` can be specified  
+price | string | Optional |  | Trading Price. Only one of `amount` or `price` can be specified  
+amend_text | string | Optional | maxLength: 31 | Custom info during order amendment  
+action_mode | string | Optional |  | Processing Mode:  
+When placing an order, different fields are returned based on action_mode. This field is only valid during the request and is not included in the response result  
+ACK: Asynchronous mode, only returns key order fields  
+RESULT: No clearing information  
+FULL: Full mode (default)  
+stop_profit | object|null | Optional | nullable: true | Take profit for limit orders. Pass {} to cancel take profit; pass null to leave take profit unchanged.  
+stop_loss | object|null | Optional | nullable: true | Stop loss for limit orders. Pass {} to cancel stop loss; pass null to leave stop loss unchanged.  
+  
+**stop_profit**
+
+PatchSpotOrderStopProfit
+
+Take profit for limit orders. Pass {} to cancel take profit; pass null to leave take profit unchanged.
+
+Type | Constraints  
+---|---  
+object|null | nullable: true  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+trigger_price | string | Optional |  | Take profit trigger price  
+When `side == "buy"`, `trigger_price` must be greater than `price`  
+When `side == "sell"`, `trigger_price` must be less than `price`  
+order_price | string | Optional |  | Take profit order price  
+  
+**stop_loss**
+
+PatchSpotOrderStopLoss
+
+Stop loss for limit orders. Pass {} to cancel stop loss; pass null to leave stop loss unchanged.
+
+Type | Constraints  
+---|---  
+object|null | nullable: true  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+trigger_price | string | Optional |  | Stop loss trigger price  
+When `side == "buy"`, `trigger_price` must be less than `price`  
+When `side == "sell"`, `trigger_price` must be greater than `price`  
+order_price | string | Optional |  | Stop-loss order price  
+      
+    
+    {
+      "order_id": "string",
+      "currency_pair": "string",
+      "account": "string",
+      "amount": "string",
+      "price": "string",
+      "amend_text": "string",
+      "action_mode": "string",
+      "stop_profit": {
+        "trigger_price": "string",
+        "order_price": "string"
+      },
+      "stop_loss": {
+        "trigger_price": "string",
+        "order_price": "string"
+      }
+    }
+    
+    
+
 ##  BatchOrder
 
 Batch order details
@@ -8410,6 +9060,757 @@ order_price | string | Optional |  | Stop-loss order price
     
     
 
+##  SpotFee
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+user_id | integer(int64) | Optional |  | User ID  
+taker_fee | string | Optional |  | taker fee rate  
+maker_fee | string | Optional |  | maker fee rate  
+rpi_maker_fee | string | Optional |  | RPI MM maker fee rate  
+gt_discount | boolean | Optional |  | Whether GT deduction discount is enabled  
+gt_taker_fee | string | Optional |  | Taker fee rate if using GT deduction. It will be 0 if GT deduction is disabled  
+gt_maker_fee | string | Optional |  | Maker fee rate with GT deduction. Returns 0 if GT deduction is disabled  
+loan_fee | string | Optional |  | Loan fee rate of margin lending  
+point_type | string | Optional |  | Point card type: 0 - Original version, 1 - New version since 202009  
+currency_pair | string | Optional |  | Currency pair  
+debit_fee | integer | Optional |  | Deduction types for rates, 1 - GT deduction, 2 - Point card deduction, 3 - VIP rates  
+rpi_mm | integer | Optional |  | RPI MM Level  
+      
+    
+    {
+      "user_id": 0,
+      "taker_fee": "string",
+      "maker_fee": "string",
+      "rpi_maker_fee": "string",
+      "gt_discount": true,
+      "gt_taker_fee": "string",
+      "gt_maker_fee": "string",
+      "loan_fee": "string",
+      "point_type": "string",
+      "currency_pair": "string",
+      "debit_fee": 0,
+      "rpi_mm": 0
+    }
+    
+    
+
+##  SystemTime
+
+SystemTime
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+server_time | integer(int64) | Optional |  | Server current time(ms)  
+      
+    
+    {
+      "server_time": 0
+    }
+    
+    
+
+##  LiquidateOrder
+
+Spot liquidation order details
+
+Type | Constraints  
+---|---  
+object | required: ["currency_pair","amount","price"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+text | string | Optional |  | Order custom information. Users can set custom ID with this field. Custom fields must meet the following conditions:  
+  
+1\. Must start with `t-`  
+2\. Excluding `t-`, length cannot exceed 28 bytes  
+3\. Can only contain numbers, letters, underscore(_), hyphen(-) or dot(.)  
+currency_pair | string | Required |  | Currency pair  
+amount | string | Required |  | Trade amount  
+price | string | Required |  | Order price  
+action_mode | string | Optional |  | Processing mode:  
+  
+Different fields are returned when placing an order based on action_mode. This field is only valid during the request and is not included in the response  
+`ACK`: Asynchronous mode, only returns key order fields  
+`RESULT`: No liquidation information  
+`FULL`: Full mode (default)  
+      
+    
+    {
+      "text": "string",
+      "currency_pair": "string",
+      "amount": "string",
+      "price": "string",
+      "action_mode": "string"
+    }
+    
+    
+
+##  CreateSpotOrder
+
+Single spot order request body
+
+Type | Constraints  
+---|---  
+object |   
+  
+**allOf[0]**
+
+Spot order details
+
+Type | Constraints  
+---|---  
+object | required: ["currency_pair","side","amount"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+id | string | Optional | readOnly: true | Order ID  
+text | string | Optional |  | User defined information. If not empty, must follow the rules below:  
+  
+1\. prefixed with `t-`  
+2\. no longer than 28 bytes without `t-` prefix  
+3\. can only include 0-9, A-Z, a-z, underscore(_), hyphen(-) or dot(.)  
+  
+Besides user defined information, reserved contents are listed below, denoting how the order is created:  
+  
+\- 101: from android  
+\- 102: from IOS  
+\- 103: from IPAD  
+\- 104: from webapp  
+\- 3: from web  
+\- 2: from apiv2  
+\- apiv4: from apiv4  
+pm_liquidate, comb_margin_liquidate, and scm_liquidate represent cross-margin liquidation orders  
+liquidate represents isolated-margin liquidation orders  
+amend_text | string | Optional | readOnly: true | The custom data that the user remarked when amending the order  
+create_time | string | Optional | readOnly: true | Creation time of order  
+update_time | string | Optional | readOnly: true | Last modification time of order  
+create_time_ms | integer(int64) | Optional | readOnly: true | Creation time of order (in milliseconds)  
+update_time_ms | integer(int64) | Optional | readOnly: true | Last modification time of order (in milliseconds)  
+status | string | Optional | enum: ["open","closed","cancelled"]  
+readOnly: true | Order status:  
+  
+\- `open`: pending  
+\- `closed`: ended  
+\- `cancelled`: cancelled  
+currency_pair | string | Required |  | Currency pair  
+trade_base | string | Optional |  | Actual base currency of the order. Required when placing an order on a unified base market. Choose a value from the pair's trade_bases. These markets support Spot accounts only and do not support order amendments. If both the base and quote currencies are unified, trade_quote is also required.  
+trade_quote | string | Optional |  | Actual quote currency used for the trade; can be specified only in a unified market  
+type | string | Optional | enum: ["limit","market"]  
+default: "limit" | Order Type   
+  
+\- limit : Limit Order  
+\- market : Market Order  
+account | string | Optional | default: "spot" | Account type, spot - spot account, margin - leveraged account, unified - unified account  
+side | string | Required | enum: ["buy","sell"] | Buy or sell order  
+amount | string | Required |  | Order amount.  
+  
+\- `type=limit`: measured in the base currency.  
+\- `type=market`: `side=buy` uses the quote currency; `side=sell` uses the base currency.  
+  
+For `BTC_USDT`, the base currency is `BTC` and the quote currency is `USDT`.  
+price | string | Optional |  | Trading price, required when `type`=`limit`  
+time_in_force | string | Optional | enum: ["gtc","ioc","poc","fok"]  
+default: "gtc" | Time in force:  
+  
+\- gtc: GoodTillCancelled  
+\- ioc: ImmediateOrCancelled, immediate execution or cancellation, taker-only  
+\- poc: PendingOrCancelled, post-only, maker-only  
+\- fok: FillOrKill, fill in full or cancel in full  
+  
+For `type=market`, only `ioc` and `fok` are supported.  
+iceberg | string | Optional |  | Displayed amount of an iceberg order. Omit this field or pass "0" for a regular order. Fully hidden orders are not supported.  
+auto_borrow | boolean | Optional | writeOnly: true | Used in margin or cross margin trading to allow automatic loan of insufficient amount if balance is not enough  
+auto_repay | boolean | Optional |  | Enable or disable automatic repayment for automatic borrow loan generated by cross margin order. Default is disabled. Note that:  
+  
+1\. This field is only effective for cross margin orders. Margin account does not support setting auto repayment for orders.  
+2\. `auto_borrow` and `auto_repay` can be both set to true in one order  
+left | string | Optional | readOnly: true | Amount left to fill  
+filled_amount | string | Optional | readOnly: true | Amount filled  
+fill_price | string | Optional | readOnly: true | Total filled in quote currency. Deprecated in favor of `filled_total`  
+filled_total | string | Optional | readOnly: true | Total filled in quote currency  
+avg_deal_price | string | Optional | readOnly: true | Average fill price  
+fee | string | Optional | readOnly: true | Fee deducted  
+fee_currency | string | Optional | readOnly: true | Fee currency unit  
+point_fee | string | Optional | readOnly: true | Points used to deduct fee  
+gt_fee | string | Optional | readOnly: true | GT used to deduct fee  
+gt_maker_fee | string | Optional | readOnly: true | GT amount used to deduct maker fee  
+gt_taker_fee | string | Optional | readOnly: true | GT amount used to deduct taker fee  
+gt_discount | boolean | Optional | readOnly: true | Whether GT fee deduction is enabled  
+rebated_fee | string | Optional | readOnly: true | Rebated fee  
+rebated_fee_currency | string | Optional | readOnly: true | Rebated fee currency unit  
+stp_id | integer | Optional | readOnly: true | Orders between users in the same `stp_id` group are not allowed to be self-traded  
+  
+1\. If the `stp_id` of two orders being matched is non-zero and equal, they will not be executed. Instead, the corresponding strategy will be executed based on the `stp_act` of the taker.  
+2\. `stp_id` returns `0` by default for orders that have not been set for `STP group`  
+stp_act | string | Optional | enum: ["cn","co","cb","-"] | Self-Trading Prevention Action. Users can use this field to set self-trade prevention strategies  
+  
+1\. After users join the `STP Group`, they can pass `stp_act` to limit the user's self-trade prevention strategy. If `stp_act` is not passed, the default is `cn` strategy.  
+2\. When the user does not join the `STP group`, an error will be returned when passing the `stp_act` parameter.  
+3\. If the user did not use `stp_act` when placing the order, `stp_act` will return '-'  
+  
+\- cn: Cancel newest, cancel new orders and keep old ones  
+\- co: Cancel oldest, cancel old orders and keep new ones  
+\- cb: Cancel both, both old and new orders will be cancelled  
+finish_as | string | Optional | enum: ["open","filled","cancelled","liquidate_cancelled","depth_not_enough","trader_not_enough","small","ioc","poc","fok","stp","price_protect_cancelled","unknown"]  
+readOnly: true | How the order finished:  
+  
+\- open: Pending processing  
+\- filled: Fully filled  
+\- cancelled: Cancelled by user  
+\- liquidate_cancelled: Cancelled by liquidation  
+\- small: Order size too small  
+\- depth_not_enough: Cancelled due to insufficient order book depth  
+\- trader_not_enough: Cancelled due to insufficient counterparty liquidity  
+\- ioc: Not filled immediately because time-in-force is IOC  
+\- poc: Post-only requirement not met because time-in-force is set to poc (maker-only); rejected after being detected as taker  
+\- fok: Not fully filled immediately because time-in-force is FOK  
+\- stp: Cancelled due to self-trade prevention  
+\- price_protect_cancelled: Cancelled due to price protection  
+\- unknown: Unknown  
+action_mode | string | Optional | writeOnly: true | Processing Mode:  
+When placing an order, different fields are returned based on action_mode. This field is only valid during the request and is not included in the response result  
+ACK: Asynchronous mode, only returns key order fields  
+RESULT: No clearing information  
+FULL: Full mode (default)  
+slippage | string | Optional | writeOnly: true | Maximum supported slippage ratio for Spot Market Order Placement, calculated based on the latest market price at the time of order placement as the benchmark (Example: 0.03 means 3%)  
+stop_profit | object|null | Optional | nullable: true | Take profit for limit orders. Pass {} to cancel take profit; pass null to leave take profit unchanged.  
+stop_loss | object|null | Optional | nullable: true | Stop loss for limit orders. Pass {} to cancel stop loss; pass null to leave stop loss unchanged.  
+use_earn | boolean|null | Optional | nullable: true | Redeem Simple Earn funds when placing an order  
+  
+**allOf[0] / stop_profit**
+
+SpotOrderStopProfit
+
+Take profit for limit orders. Pass {} to cancel take profit; pass null to leave take profit unchanged.
+
+Type | Constraints  
+---|---  
+object|null | nullable: true  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+trigger_price | string | Optional |  | Take profit trigger price  
+When `side == "buy"`, `trigger_price` must be greater than `price`  
+When `side == "sell"`, `trigger_price` must be less than `price`  
+order_price | string | Optional |  | Take profit order price  
+  
+**allOf[0] / stop_loss**
+
+SpotOrderStopLoss
+
+Stop loss for limit orders. Pass {} to cancel stop loss; pass null to leave stop loss unchanged.
+
+Type | Constraints  
+---|---  
+object|null | nullable: true  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+trigger_price | string | Optional |  | Stop loss trigger price  
+When `side == "buy"`, `trigger_price` must be less than `price`  
+When `side == "sell"`, `trigger_price` must be greater than `price`  
+order_price | string | Optional |  | Stop-loss order price  
+  
+**allOf[1]**
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+rpi_taker_access | boolean | Optional | default: false  
+writeOnly: true | Whether to request RPI taker eligibility for this order through Speed Bump.  
+Only orders with an effective `time_in_force` of `ioc` or `fok` are supported. An omitted value defaults to `ioc` for market orders and `gtc` for limit orders; the latter cannot use true.  
+true: accept the platform wait to obtain RPI taker eligibility for this order; false or omitted: preserve existing order behavior.  
+The platform sets the wait, initially 20 ms. This is not total request latency and does not guarantee a fill.  
+Single orders only. See [RPI liquidity access (Speed Bump)](/docs/developers/apiv4/en/#rpi-taker-access).  
+      
+    
+    {
+      "id": "string",
+      "text": "string",
+      "amend_text": "string",
+      "create_time": "string",
+      "update_time": "string",
+      "create_time_ms": 0,
+      "update_time_ms": 0,
+      "status": "open",
+      "currency_pair": "string",
+      "trade_base": "string",
+      "trade_quote": "string",
+      "type": "limit",
+      "account": "spot",
+      "side": "buy",
+      "amount": "string",
+      "price": "string",
+      "time_in_force": "gtc",
+      "iceberg": "string",
+      "auto_borrow": true,
+      "auto_repay": true,
+      "left": "string",
+      "filled_amount": "string",
+      "fill_price": "string",
+      "filled_total": "string",
+      "avg_deal_price": "string",
+      "fee": "string",
+      "fee_currency": "string",
+      "point_fee": "string",
+      "gt_fee": "string",
+      "gt_maker_fee": "string",
+      "gt_taker_fee": "string",
+      "gt_discount": true,
+      "rebated_fee": "string",
+      "rebated_fee_currency": "string",
+      "stp_id": 0,
+      "stp_act": "cn",
+      "finish_as": "open",
+      "action_mode": "string",
+      "slippage": "string",
+      "stop_profit": {
+        "trigger_price": "string",
+        "order_price": "string"
+      },
+      "stop_loss": {
+        "trigger_price": "string",
+        "order_price": "string"
+      },
+      "use_earn": true,
+      "rpi_taker_access": false
+    }
+    
+    
+
+##  SpotPovOrderCreator
+
+Spot POV order creation request
+
+Type | Constraints  
+---|---  
+object | required: ["currency_pair","side","amount","participation_rate","ttl"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+currency_pair | string | Required |  | Currency pair  
+side | string | Required | enum: ["buy","sell"] | Buy or sell order  
+amount | string | Required |  | Trade amount  
+participation_rate | integer | Required |  | Target participation rate as a percentage. Valid values: 5, 10, 20, and 40  
+ttl | string | Required |  | Time to live. Valid values: 1h, 6h, 12h, 1d, 2d, 3d, 4d, 5d, 6d, and 7d  
+limit_price | string | Optional |  | Limit price. If omitted, the market price is used  
+trigger_price | string | Optional |  | Trigger price. If omitted, the order is triggered immediately  
+text | string | Optional |  | Order custom information. Users can set custom ID with this field. Custom fields must meet the following conditions:  
+  
+1\. Must start with `t-`  
+2\. Excluding `t-`, length cannot exceed 28 bytes  
+3\. Can only contain numbers, letters, underscore(_), hyphen(-) or dot(.)  
+      
+    
+    {
+      "currency_pair": "string",
+      "side": "buy",
+      "amount": "string",
+      "participation_rate": 0,
+      "ttl": "string",
+      "limit_price": "string",
+      "trigger_price": "string",
+      "text": "string"
+    }
+    
+    
+
+##  CountdownCancelAllSpotTask
+
+CountdownCancelAllSpotTask
+
+Countdown cancel task details
+
+Type | Constraints  
+---|---  
+object | required: ["timeout"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+timeout | integer(int32) | Required |  | Countdown time in seconds  
+At least 5 seconds, 0 means cancel countdown  
+currency_pair | string | Optional |  | Currency pair  
+      
+    
+    {
+      "timeout": 0,
+      "currency_pair": "string"
+    }
+    
+    
+
+##  Currency
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+currency | string | Optional |  | Currency symbol  
+name | string | Optional |  | Currency name  
+delisted | boolean | Optional |  | Whether currency is de-listed  
+withdraw_disabled | boolean | Optional |  | Whether currency's withdrawal is disabled (deprecated)  
+withdraw_delayed | boolean | Optional |  | Whether currency's withdrawal is delayed (deprecated)  
+deposit_disabled | boolean | Optional |  | Whether currency's deposit is disabled (deprecated)  
+trade_disabled | boolean | Optional |  | Whether currency's trading is disabled  
+fixed_rate | string | Optional |  | Fixed fee rate. Only for fixed rate currencies, not valid for normal currencies  
+chain | string | Optional |  | The main chain corresponding to the coin  
+chains | array | Optional |  | All blockchains associated with this currency.  
+total_supply | string | Optional |  | Total supply  
+market_cap | string | Optional |  | Market cap  
+tokenized_security_info | object | Optional |  | Tokenized security information  
+category | array | Optional |  | Currency categories  
+\- stocks: Stocks  
+\- metals: Metals  
+\- indices: Indices  
+\- forex: Forex  
+\- commodities: Commodities  
+  
+**chains**
+
+All blockchains associated with this currency.
+
+Type | Constraints  
+---|---  
+array |   
+  
+**chains / items**
+
+SpotCurrencyChain
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+name | string | Optional |  | Blockchain name  
+addr | string | Optional |  | token address  
+withdraw_disabled | boolean | Optional |  | Whether currency's withdrawal is disabled  
+withdraw_delayed | boolean | Optional |  | Whether currency's withdrawal is delayed  
+deposit_disabled | boolean | Optional |  | Whether currency's deposit is disabled  
+  
+**tokenized_security_info**
+
+tokenizedSecurityInfo
+
+Tokenized security information
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+underlying | string | Optional |  | Underlying stock symbol for the stock token  
+current_multiplier | string | Optional |  | Latest split multiplier for the stock token. This field applies only to stock tokens that have undergone a split.  
+For example, `current_multiplier = 2` for AAPLX means the underlying stock underwent a 2-for-1 split. Two AAPLX tokens on Gate equal two AAPL shares or one on-chain AAPLX token.  
+isin | string | Optional |  | ISIN of the underlying stock  
+token_isin | string | Optional |  | ISIN of the stock token  
+  
+**category**
+
+Currency categories
+
+  * stocks: Stocks
+  * metals: Metals
+  * indices: Indices
+  * forex: Forex
+  * commodities: Commodities
+
+Type | Constraints  
+---|---  
+array |   
+  
+**category / items**
+
+Type | Constraints  
+---|---  
+string |   
+      
+    
+    {
+      "currency": "string",
+      "name": "string",
+      "delisted": true,
+      "withdraw_disabled": true,
+      "withdraw_delayed": true,
+      "deposit_disabled": true,
+      "trade_disabled": true,
+      "fixed_rate": "string",
+      "chain": "string",
+      "chains": [
+        {
+          "name": "string",
+          "addr": "string",
+          "withdraw_disabled": true,
+          "withdraw_delayed": true,
+          "deposit_disabled": true
+        }
+      ],
+      "total_supply": "string",
+      "market_cap": "string",
+      "tokenized_security_info": {
+        "underlying": "string",
+        "current_multiplier": "string",
+        "isin": "string",
+        "token_isin": "string"
+      },
+      "category": [
+        "string"
+      ]
+    }
+    
+    
+
+##  OrderBook
+
+Type | Constraints  
+---|---  
+object | required: ["asks","bids"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+id | integer(int64) | Optional |  | Order book ID, which is updated whenever the order book is changed. Valid only when `with_id` is set to `true`  
+current | integer(int64) | Optional |  | The timestamp of the response data being generated (in milliseconds)  
+update | integer(int64) | Optional |  | The timestamp of when the orderbook last changed (in milliseconds)  
+asks | array | Required |  | Ask Depth  
+bids | array | Required |  | Bid Depth  
+  
+**asks**
+
+Ask Depth
+
+Type | Constraints  
+---|---  
+array |   
+  
+**asks / items**
+
+Price and Quantity Pair
+
+Type | Constraints  
+---|---  
+array | minItems: 2  
+maxItems: 2  
+  
+**asks / items / items**
+
+Type | Constraints  
+---|---  
+string |   
+  
+**bids**
+
+Bid Depth
+
+Type | Constraints  
+---|---  
+array |   
+  
+**bids / items**
+
+Price and Quantity Pair
+
+Type | Constraints  
+---|---  
+array | minItems: 2  
+maxItems: 2  
+  
+**bids / items / items**
+
+Type | Constraints  
+---|---  
+string |   
+      
+    
+    {
+      "id": 0,
+      "current": 0,
+      "update": 0,
+      "asks": [
+        [
+          "string",
+          "string"
+        ]
+      ],
+      "bids": [
+        [
+          "string",
+          "string"
+        ]
+      ]
+    }
+    
+    
+
+##  TriggerTime
+
+triggerTime
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+triggerTime | integer(int64) | Optional |  | Timestamp when countdown ends, in milliseconds  
+      
+    
+    {
+      "triggerTime": "1660039145000"
+    }
+    
+    
+
+##  SpotAccount
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+currency | string | Optional |  | Currency detail  
+available | string | Optional |  | Available amount  
+locked | string | Optional |  | Locked amount, used in trading  
+update_id | integer(int64) | Optional |  | Version number  
+      
+    
+    {
+      "currency": "string",
+      "available": "string",
+      "locked": "string",
+      "update_id": 0
+    }
+    
+    
+
+##  OpenOrders
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+currency_pair | string | Optional |  | Currency pair  
+total | integer | Optional |  | Total number of open orders for this trading pair on the current page  
+orders | array | Optional |  |   
+  
+**orders**
+
+Type | Constraints  
+---|---  
+array |   
+  
+**orders / items**
+
+Spot order details
+
+Type | Constraints  
+---|---  
+object | required: ["currency_pair","side","amount"]  
+      
+    
+    {
+      "currency_pair": "string",
+      "total": 0,
+      "orders": [
+        {
+          "id": "string",
+          "text": "string",
+          "amend_text": "string",
+          "create_time": "string",
+          "update_time": "string",
+          "create_time_ms": 0,
+          "update_time_ms": 0,
+          "status": "open",
+          "currency_pair": "string",
+          "trade_base": "string",
+          "trade_quote": "string",
+          "type": "limit",
+          "account": "spot",
+          "side": "buy",
+          "amount": "string",
+          "price": "string",
+          "time_in_force": "gtc",
+          "iceberg": "string",
+          "auto_borrow": true,
+          "auto_repay": true,
+          "left": "string",
+          "filled_amount": "string",
+          "fill_price": "string",
+          "filled_total": "string",
+          "avg_deal_price": "string",
+          "fee": "string",
+          "fee_currency": "string",
+          "point_fee": "string",
+          "gt_fee": "string",
+          "gt_maker_fee": "string",
+          "gt_taker_fee": "string",
+          "gt_discount": true,
+          "rebated_fee": "string",
+          "rebated_fee_currency": "string",
+          "stp_id": 0,
+          "stp_act": "cn",
+          "finish_as": "open",
+          "action_mode": "string",
+          "slippage": "string",
+          "stop_profit": {},
+          "stop_loss": {},
+          "use_earn": true
+        }
+      ]
+    }
+    
+    
+
 ##  TriggerOrderResponse
 
 TriggerOrderResponse
@@ -8430,6 +9831,60 @@ Prefer this field to display the order ID or when a string unique identifier is 
     {
       "id": 0,
       "id_string": "string"
+    }
+    
+    
+
+##  SpotPricePutOrder
+
+Type | Constraints  
+---|---  
+object | required: ["side","price","amount","account","time_in_force"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+type | string | Optional | enum: ["limit","market"]  
+default: "limit" | Order type，default to `limit`  
+  
+\- limit : Limit Order  
+\- market : Market Order  
+side | string | Required | enum: ["buy","sell"] | Order side  
+  
+\- buy: buy side  
+\- sell: sell side  
+price | string | Required |  | Order price  
+amount | string | Required |  | Trading quantity, refers to the trading quantity of the trading currency, i.e., the currency that needs to be traded, for example, the quantity of BTC in BTC_USDT.  
+account | string | Required | enum: ["normal","margin","unified"]  
+default: "normal" | Trading account type. Unified account must be set to `unified`  
+  
+\- normal: spot trading  
+\- margin: margin trading  
+\- unified: unified account  
+time_in_force | string | Required | enum: ["gtc","ioc"]  
+default: "gtc" | time_in_force  
+  
+\- gtc: GoodTillCancelled  
+\- ioc: ImmediateOrCancelled, taker only  
+auto_borrow | boolean | Optional | default: false | Whether to borrow coins automatically  
+auto_repay | boolean | Optional | default: false | Whether to repay the loan automatically  
+text | string | Optional |  | The source of the order, including:  
+\- web: Web  
+\- api: API call  
+\- app: Mobile app  
+      
+    
+    {
+      "type": "limit",
+      "side": "buy",
+      "price": "string",
+      "amount": "string",
+      "account": "normal",
+      "time_in_force": "gtc",
+      "auto_borrow": false,
+      "auto_repay": false,
+      "text": "string"
     }
     
     
@@ -8652,7 +10107,33 @@ order_price | string | Optional |  | Stop-loss order price
     
     
 
-##  Trade
+##  SpotPriceTrigger
+
+Type | Constraints  
+---|---  
+object | required: ["price","rule"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+price | string | Required |  | Trigger price  
+rule | string | Required | enum: [">=","<="] | Price trigger condition  
+  
+\- `>=`: triggered when market price is greater than or equal to `price`  
+\- `<=`: triggered when market price is less than or equal to `price`  
+expiration | integer | Optional |  | Maximum wait time for trigger condition (in seconds). Order will be cancelled if timeout  
+      
+    
+    {
+      "price": "string",
+      "rule": ">=",
+      "expiration": 0
+    }
+    
+    
+
+##  SpotInsuranceHistory
 
 Type | Constraints  
 ---|---  
@@ -8662,50 +10143,47 @@ object |
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-id | string | Optional |  | Fill ID  
-create_time | string | Optional |  | Fill Time  
-create_time_ms | string | Optional |  | Trading time, with millisecond precision  
-currency_pair | string | Optional |  | Currency pair  
-side | string | Optional | enum: ["buy","sell"] | Buy or sell order  
-role | string | Optional | enum: ["taker","maker"] | Trade role, not returned in public endpoints  
-amount | string | Optional |  | Trade amount  
-price | string | Optional |  | Trade price.  
-order_id | string | Optional |  | Related order ID, not returned in public endpoints  
-fee | string | Optional |  | Fee deducted, not returned in public endpoints  
-fee_currency | string | Optional |  | Fee currency unit, not returned in public endpoints  
-point_fee | string | Optional |  | Points used to deduct fee, not returned in public endpoints  
-gt_fee | string | Optional |  | GT used to deduct fee, not returned in public endpoints  
-amend_text | string | Optional |  | The custom data that the user remarked when amending the order  
-sequence_id | string | Optional |  | Consecutive trade ID within a single market.  
-Used to track and identify trades in the specific market  
-text | string | Optional |  | Order's Custom Information. This field is not returned by public interfaces.  
-The scenarios pm_liquidate, comb_margin_liquidate, and scm_liquidate represent full-account forced liquidation orders.  
-liquidate represents isolated-account forced liquidation orders.  
-deal | string | Optional |  | Total Executed Value  
-trade_base | string | Optional |  | Actual base currency of this fill.  
-trade_quote | string | Optional |  | Actual quote currency used for the trade  
+currency | string | Optional |  | Currency  
+balance | string | Optional |  | Balance  
+time | integer(int64) | Optional |  | Creation time, timestamp, milliseconds  
       
     
     {
-      "id": "string",
-      "create_time": "string",
-      "create_time_ms": "string",
+      "currency": "string",
+      "balance": "string",
+      "time": 0
+    }
+    
+    
+
+##  CancelBatchOrder
+
+Info of order to be cancelled
+
+Type | Constraints  
+---|---  
+object | required: ["currency_pair","id"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+currency_pair | string | Required |  | Order currency pair  
+id | string | Required |  | Order ID or user custom ID.  
+Custom ID are accepted only within 30 minutes after order creation  
+account | string | Optional |  | If the canceled order is a unified account apikey, this field must be specified and set to `unified`  
+action_mode | string | Optional |  | Processing Mode:  
+When placing an order, different fields are returned based on action_mode. This field is only valid during the request and is not included in the response result  
+ACK: Asynchronous mode, only returns key order fields  
+RESULT: No clearing information  
+FULL: Full mode (default)  
+      
+    
+    {
       "currency_pair": "string",
-      "side": "buy",
-      "role": "taker",
-      "amount": "string",
-      "price": "string",
-      "order_id": "string",
-      "fee": "string",
-      "fee_currency": "string",
-      "point_fee": "string",
-      "gt_fee": "string",
-      "amend_text": "string",
-      "sequence_id": "string",
-      "text": "string",
-      "deal": "string",
-      "trade_base": "string",
-      "trade_quote": "string"
+      "id": "string",
+      "account": "string",
+      "action_mode": "string"
     }
     
     
@@ -8757,1472 +10235,4 @@ etf_leverage | string|null | Optional | nullable: true | ETF current leverage
       "etf_pre_net_value": "string",
       "etf_pre_timestamp": 0,
       "etf_leverage": "string"
-    }
-    
-    
-
-##  SpotPovOrderCreator
-
-Spot POV order creation request
-
-Type | Constraints  
----|---  
-object | required: ["currency_pair","side","amount","participation_rate","ttl"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-currency_pair | string | Required |  | Currency pair  
-side | string | Required | enum: ["buy","sell"] | Buy or sell order  
-amount | string | Required |  | Trade amount  
-participation_rate | integer | Required |  | Target participation rate as a percentage. Valid values: 5, 10, 20, and 40  
-ttl | string | Required |  | Time to live. Valid values: 1h, 6h, 12h, 1d, 2d, 3d, 4d, 5d, 6d, and 7d  
-limit_price | string | Optional |  | Limit price. If omitted, the market price is used  
-trigger_price | string | Optional |  | Trigger price. If omitted, the order is triggered immediately  
-text | string | Optional |  | Order custom information. Users can set custom ID with this field. Custom fields must meet the following conditions:  
-  
-1\. Must start with `t-`  
-2\. Excluding `t-`, length cannot exceed 28 bytes  
-3\. Can only contain numbers, letters, underscore(_), hyphen(-) or dot(.)  
-      
-    
-    {
-      "currency_pair": "string",
-      "side": "buy",
-      "amount": "string",
-      "participation_rate": 0,
-      "ttl": "string",
-      "limit_price": "string",
-      "trigger_price": "string",
-      "text": "string"
-    }
-    
-    
-
-##  BatchAmendItem
-
-Order information that needs to be modified
-
-Type | Constraints  
----|---  
-object | required: ["order_id","currency_pair"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-order_id | string | Required |  | The order ID returned upon successful creation or the custom ID specified by the user during creation (i.e., the 'text' field)  
-currency_pair | string | Required |  | Currency pair  
-account | string | Optional |  | Default spot, unified account and warehouse-by-store leverage account  
-amount | string | Optional |  | Trading Quantity. Only one of `amount` or `price` can be specified  
-price | string | Optional |  | Trading Price. Only one of `amount` or `price` can be specified  
-amend_text | string | Optional | maxLength: 31 | Custom info during order amendment  
-action_mode | string | Optional |  | Processing Mode:  
-When placing an order, different fields are returned based on action_mode. This field is only valid during the request and is not included in the response result  
-ACK: Asynchronous mode, only returns key order fields  
-RESULT: No clearing information  
-FULL: Full mode (default)  
-stop_profit | object|null | Optional | nullable: true | Take profit for limit orders. Pass {} to cancel take profit; pass null to leave take profit unchanged.  
-stop_loss | object|null | Optional | nullable: true | Stop loss for limit orders. Pass {} to cancel stop loss; pass null to leave stop loss unchanged.  
-  
-**stop_profit**
-
-PatchSpotOrderStopProfit
-
-Take profit for limit orders. Pass {} to cancel take profit; pass null to leave take profit unchanged.
-
-Type | Constraints  
----|---  
-object|null | nullable: true  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-trigger_price | string | Optional |  | Take profit trigger price  
-When `side == "buy"`, `trigger_price` must be greater than `price`  
-When `side == "sell"`, `trigger_price` must be less than `price`  
-order_price | string | Optional |  | Take profit order price  
-  
-**stop_loss**
-
-PatchSpotOrderStopLoss
-
-Stop loss for limit orders. Pass {} to cancel stop loss; pass null to leave stop loss unchanged.
-
-Type | Constraints  
----|---  
-object|null | nullable: true  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-trigger_price | string | Optional |  | Stop loss trigger price  
-When `side == "buy"`, `trigger_price` must be less than `price`  
-When `side == "sell"`, `trigger_price` must be greater than `price`  
-order_price | string | Optional |  | Stop-loss order price  
-      
-    
-    {
-      "order_id": "string",
-      "currency_pair": "string",
-      "account": "string",
-      "amount": "string",
-      "price": "string",
-      "amend_text": "string",
-      "action_mode": "string",
-      "stop_profit": {
-        "trigger_price": "string",
-        "order_price": "string"
-      },
-      "stop_loss": {
-        "trigger_price": "string",
-        "order_price": "string"
-      }
-    }
-    
-    
-
-##  SpotPriceTriggeredOrder
-
-Spot price order details
-
-Type | Constraints  
----|---  
-object | required: ["trigger","put","market"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-trigger | SpotPriceTrigger | Required | required: ["price","rule"] |   
-put | SpotPricePutOrder | Required | required: ["side","price","amount","account","time_in_force"] |   
-id | integer(int64) | Optional | readOnly: true | Auto order ID  
-user | integer | Optional | readOnly: true | User ID  
-market | string | Required |  | Market  
-ctime | integer(int64) | Optional | readOnly: true | Created time  
-ftime | integer(int64) | Optional | readOnly: true | End time  
-fired_order_id | integer(int64) | Optional | readOnly: true | ID of the order created after trigger  
-status | string | Optional | readOnly: true | Status  
-  
-\- open: Running  
-\- cancelled: Manually cancelled  
-\- finish: Successfully completed  
-\- failed: Failed to execute  
-\- expired: Expired  
-reason | string | Optional | readOnly: true | Additional description of how the order was completed  
-      
-    
-    {
-      "trigger": {
-        "price": "string",
-        "rule": ">=",
-        "expiration": 0
-      },
-      "put": {
-        "type": "limit",
-        "side": "buy",
-        "price": "string",
-        "amount": "string",
-        "account": "normal",
-        "time_in_force": "gtc",
-        "auto_borrow": false,
-        "auto_repay": false,
-        "text": "string"
-      },
-      "id": 0,
-      "user": 0,
-      "market": "string",
-      "ctime": 0,
-      "ftime": 0,
-      "fired_order_id": 0,
-      "status": "string",
-      "reason": "string"
-    }
-    
-    
-
-##  SystemTime
-
-SystemTime
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-server_time | integer(int64) | Optional |  | Server current time(ms)  
-      
-    
-    {
-      "server_time": 0
-    }
-    
-    
-
-##  OpenOrders
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-currency_pair | string | Optional |  | Currency pair  
-total | integer | Optional |  | Total number of open orders for this trading pair on the current page  
-orders | array | Optional |  |   
-  
-**orders**
-
-Type | Constraints  
----|---  
-array |   
-  
-**orders / items**
-
-Spot order details
-
-Type | Constraints  
----|---  
-object | required: ["currency_pair","side","amount"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-id | string | Optional | readOnly: true | Order ID  
-text | string | Optional |  | User defined information. If not empty, must follow the rules below:  
-  
-1\. prefixed with `t-`  
-2\. no longer than 28 bytes without `t-` prefix  
-3\. can only include 0-9, A-Z, a-z, underscore(_), hyphen(-) or dot(.)  
-  
-Besides user defined information, reserved contents are listed below, denoting how the order is created:  
-  
-\- 101: from android  
-\- 102: from IOS  
-\- 103: from IPAD  
-\- 104: from webapp  
-\- 3: from web  
-\- 2: from apiv2  
-\- apiv4: from apiv4  
-pm_liquidate, comb_margin_liquidate, and scm_liquidate represent cross-margin liquidation orders  
-liquidate represents isolated-margin liquidation orders  
-amend_text | string | Optional | readOnly: true | The custom data that the user remarked when amending the order  
-create_time | string | Optional | readOnly: true | Creation time of order  
-update_time | string | Optional | readOnly: true | Last modification time of order  
-create_time_ms | integer(int64) | Optional | readOnly: true | Creation time of order (in milliseconds)  
-update_time_ms | integer(int64) | Optional | readOnly: true | Last modification time of order (in milliseconds)  
-status | string | Optional | enum: ["open","closed","cancelled"]  
-readOnly: true | Order status:  
-  
-\- `open`: pending  
-\- `closed`: ended  
-\- `cancelled`: cancelled  
-currency_pair | string | Required |  | Currency pair  
-trade_base | string | Optional |  | Actual base currency of the order. Required when placing an order on a unified base market. Choose a value from the pair's trade_bases. These markets support Spot accounts only and do not support order amendments. If both the base and quote currencies are unified, trade_quote is also required.  
-trade_quote | string | Optional |  | Actual quote currency used for the trade; can be specified only in a unified market  
-type | string | Optional | enum: ["limit","market"]  
-default: "limit" | Order Type   
-  
-\- limit : Limit Order  
-\- market : Market Order  
-account | string | Optional | default: "spot" | Account type, spot - spot account, margin - leveraged account, unified - unified account  
-side | string | Required | enum: ["buy","sell"] | Buy or sell order  
-amount | string | Required |  | Order amount.  
-  
-\- `type=limit`: measured in the base currency.  
-\- `type=market`: `side=buy` uses the quote currency; `side=sell` uses the base currency.  
-  
-For `BTC_USDT`, the base currency is `BTC` and the quote currency is `USDT`.  
-price | string | Optional |  | Trading price, required when `type`=`limit`  
-time_in_force | string | Optional | enum: ["gtc","ioc","poc","fok"]  
-default: "gtc" | Time in force:  
-  
-\- gtc: GoodTillCancelled  
-\- ioc: ImmediateOrCancelled, immediate execution or cancellation, taker-only  
-\- poc: PendingOrCancelled, post-only, maker-only  
-\- fok: FillOrKill, fill in full or cancel in full  
-  
-For `type=market`, only `ioc` and `fok` are supported.  
-iceberg | string | Optional |  | Displayed amount of an iceberg order. Omit this field or pass "0" for a regular order. Fully hidden orders are not supported.  
-auto_borrow | boolean | Optional | writeOnly: true | Used in margin or cross margin trading to allow automatic loan of insufficient amount if balance is not enough  
-auto_repay | boolean | Optional |  | Enable or disable automatic repayment for automatic borrow loan generated by cross margin order. Default is disabled. Note that:  
-  
-1\. This field is only effective for cross margin orders. Margin account does not support setting auto repayment for orders.  
-2\. `auto_borrow` and `auto_repay` can be both set to true in one order  
-left | string | Optional | readOnly: true | Amount left to fill  
-filled_amount | string | Optional | readOnly: true | Amount filled  
-fill_price | string | Optional | readOnly: true | Total filled in quote currency. Deprecated in favor of `filled_total`  
-filled_total | string | Optional | readOnly: true | Total filled in quote currency  
-avg_deal_price | string | Optional | readOnly: true | Average fill price  
-fee | string | Optional | readOnly: true | Fee deducted  
-fee_currency | string | Optional | readOnly: true | Fee currency unit  
-point_fee | string | Optional | readOnly: true | Points used to deduct fee  
-gt_fee | string | Optional | readOnly: true | GT used to deduct fee  
-gt_maker_fee | string | Optional | readOnly: true | GT amount used to deduct maker fee  
-gt_taker_fee | string | Optional | readOnly: true | GT amount used to deduct taker fee  
-gt_discount | boolean | Optional | readOnly: true | Whether GT fee deduction is enabled  
-rebated_fee | string | Optional | readOnly: true | Rebated fee  
-rebated_fee_currency | string | Optional | readOnly: true | Rebated fee currency unit  
-stp_id | integer | Optional | readOnly: true | Orders between users in the same `stp_id` group are not allowed to be self-traded  
-  
-1\. If the `stp_id` of two orders being matched is non-zero and equal, they will not be executed. Instead, the corresponding strategy will be executed based on the `stp_act` of the taker.  
-2\. `stp_id` returns `0` by default for orders that have not been set for `STP group`  
-stp_act | string | Optional | enum: ["cn","co","cb","-"] | Self-Trading Prevention Action. Users can use this field to set self-trade prevention strategies  
-  
-1\. After users join the `STP Group`, they can pass `stp_act` to limit the user's self-trade prevention strategy. If `stp_act` is not passed, the default is `cn` strategy.  
-2\. When the user does not join the `STP group`, an error will be returned when passing the `stp_act` parameter.  
-3\. If the user did not use `stp_act` when placing the order, `stp_act` will return '-'  
-  
-\- cn: Cancel newest, cancel new orders and keep old ones  
-\- co: Cancel oldest, cancel old orders and keep new ones  
-\- cb: Cancel both, both old and new orders will be cancelled  
-finish_as | string | Optional | enum: ["open","filled","cancelled","liquidate_cancelled","depth_not_enough","trader_not_enough","small","ioc","poc","fok","stp","price_protect_cancelled","unknown"]  
-readOnly: true | How the order finished:  
-  
-\- open: Pending processing  
-\- filled: Fully filled  
-\- cancelled: Cancelled by user  
-\- liquidate_cancelled: Cancelled by liquidation  
-\- small: Order size too small  
-\- depth_not_enough: Cancelled due to insufficient order book depth  
-\- trader_not_enough: Cancelled due to insufficient counterparty liquidity  
-\- ioc: Not filled immediately because time-in-force is IOC  
-\- poc: Post-only requirement not met because time-in-force is set to poc (maker-only); rejected after being detected as taker  
-\- fok: Not fully filled immediately because time-in-force is FOK  
-\- stp: Cancelled due to self-trade prevention  
-\- price_protect_cancelled: Cancelled due to price protection  
-\- unknown: Unknown  
-action_mode | string | Optional | writeOnly: true | Processing Mode:  
-When placing an order, different fields are returned based on action_mode. This field is only valid during the request and is not included in the response result  
-ACK: Asynchronous mode, only returns key order fields  
-RESULT: No clearing information  
-FULL: Full mode (default)  
-slippage | string | Optional | writeOnly: true | Maximum supported slippage ratio for Spot Market Order Placement, calculated based on the latest market price at the time of order placement as the benchmark (Example: 0.03 means 3%)  
-stop_profit | object|null | Optional | nullable: true | Take profit for limit orders. Pass {} to cancel take profit; pass null to leave take profit unchanged.  
-stop_loss | object|null | Optional | nullable: true | Stop loss for limit orders. Pass {} to cancel stop loss; pass null to leave stop loss unchanged.  
-use_earn | boolean|null | Optional | nullable: true | Redeem Simple Earn funds when placing an order  
-  
-**orders / items / stop_profit**
-
-SpotOrderStopProfit
-
-Take profit for limit orders. Pass {} to cancel take profit; pass null to leave take profit unchanged.
-
-Type | Constraints  
----|---  
-object|null | nullable: true  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-trigger_price | string | Optional |  | Take profit trigger price  
-When `side == "buy"`, `trigger_price` must be greater than `price`  
-When `side == "sell"`, `trigger_price` must be less than `price`  
-order_price | string | Optional |  | Take profit order price  
-  
-**orders / items / stop_loss**
-
-SpotOrderStopLoss
-
-Stop loss for limit orders. Pass {} to cancel stop loss; pass null to leave stop loss unchanged.
-
-Type | Constraints  
----|---  
-object|null | nullable: true  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-trigger_price | string | Optional |  | Stop loss trigger price  
-When `side == "buy"`, `trigger_price` must be less than `price`  
-When `side == "sell"`, `trigger_price` must be greater than `price`  
-order_price | string | Optional |  | Stop-loss order price  
-      
-    
-    {
-      "currency_pair": "string",
-      "total": 0,
-      "orders": [
-        {
-          "id": "string",
-          "text": "string",
-          "amend_text": "string",
-          "create_time": "string",
-          "update_time": "string",
-          "create_time_ms": 0,
-          "update_time_ms": 0,
-          "status": "open",
-          "currency_pair": "string",
-          "trade_base": "string",
-          "trade_quote": "string",
-          "type": "limit",
-          "account": "spot",
-          "side": "buy",
-          "amount": "string",
-          "price": "string",
-          "time_in_force": "gtc",
-          "iceberg": "string",
-          "auto_borrow": true,
-          "auto_repay": true,
-          "left": "string",
-          "filled_amount": "string",
-          "fill_price": "string",
-          "filled_total": "string",
-          "avg_deal_price": "string",
-          "fee": "string",
-          "fee_currency": "string",
-          "point_fee": "string",
-          "gt_fee": "string",
-          "gt_maker_fee": "string",
-          "gt_taker_fee": "string",
-          "gt_discount": true,
-          "rebated_fee": "string",
-          "rebated_fee_currency": "string",
-          "stp_id": 0,
-          "stp_act": "cn",
-          "finish_as": "open",
-          "action_mode": "string",
-          "slippage": "string",
-          "stop_profit": {},
-          "stop_loss": {},
-          "use_earn": true
-        }
-      ]
-    }
-    
-    
-
-##  Currency
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-currency | string | Optional |  | Currency symbol  
-name | string | Optional |  | Currency name  
-delisted | boolean | Optional |  | Whether currency is de-listed  
-withdraw_disabled | boolean | Optional |  | Whether currency's withdrawal is disabled (deprecated)  
-withdraw_delayed | boolean | Optional |  | Whether currency's withdrawal is delayed (deprecated)  
-deposit_disabled | boolean | Optional |  | Whether currency's deposit is disabled (deprecated)  
-trade_disabled | boolean | Optional |  | Whether currency's trading is disabled  
-fixed_rate | string | Optional |  | Fixed fee rate. Only for fixed rate currencies, not valid for normal currencies  
-chain | string | Optional |  | The main chain corresponding to the coin  
-chains | array | Optional |  | All blockchains associated with this currency.  
-total_supply | string | Optional |  | Total supply  
-market_cap | string | Optional |  | Market cap  
-tokenized_security_info | object | Optional |  | Tokenized security information  
-category | array | Optional |  | Currency categories  
-\- stocks: Stocks  
-\- metals: Metals  
-\- indices: Indices  
-\- forex: Forex  
-\- commodities: Commodities  
-  
-**chains**
-
-All blockchains associated with this currency.
-
-Type | Constraints  
----|---  
-array |   
-  
-**chains / items**
-
-SpotCurrencyChain
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-name | string | Optional |  | Blockchain name  
-addr | string | Optional |  | token address  
-withdraw_disabled | boolean | Optional |  | Whether currency's withdrawal is disabled  
-withdraw_delayed | boolean | Optional |  | Whether currency's withdrawal is delayed  
-deposit_disabled | boolean | Optional |  | Whether currency's deposit is disabled  
-  
-**tokenized_security_info**
-
-tokenizedSecurityInfo
-
-Tokenized security information
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-underlying | string | Optional |  | Underlying stock symbol for the stock token  
-current_multiplier | string | Optional |  | Latest split multiplier for the stock token. This field applies only to stock tokens that have undergone a split.  
-For example, `current_multiplier = 2` for AAPLX means the underlying stock underwent a 2-for-1 split. Two AAPLX tokens on Gate equal two AAPL shares or one on-chain AAPLX token.  
-  
-**category**
-
-Currency categories
-
-  * stocks: Stocks
-  * metals: Metals
-  * indices: Indices
-  * forex: Forex
-  * commodities: Commodities
-
-Type | Constraints  
----|---  
-array |   
-  
-**category / items**
-
-Type | Constraints  
----|---  
-string |   
-      
-    
-    {
-      "currency": "string",
-      "name": "string",
-      "delisted": true,
-      "withdraw_disabled": true,
-      "withdraw_delayed": true,
-      "deposit_disabled": true,
-      "trade_disabled": true,
-      "fixed_rate": "string",
-      "chain": "string",
-      "chains": [
-        {
-          "name": "string",
-          "addr": "string",
-          "withdraw_disabled": true,
-          "withdraw_delayed": true,
-          "deposit_disabled": true
-        }
-      ],
-      "total_supply": "string",
-      "market_cap": "string",
-      "tokenized_security_info": {
-        "underlying": "string",
-        "current_multiplier": "string"
-      },
-      "category": [
-        "string"
-      ]
-    }
-    
-    
-
-##  LiquidateOrder
-
-Spot liquidation order details
-
-Type | Constraints  
----|---  
-object | required: ["currency_pair","amount","price"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-text | string | Optional |  | Order custom information. Users can set custom ID with this field. Custom fields must meet the following conditions:  
-  
-1\. Must start with `t-`  
-2\. Excluding `t-`, length cannot exceed 28 bytes  
-3\. Can only contain numbers, letters, underscore(_), hyphen(-) or dot(.)  
-currency_pair | string | Required |  | Currency pair  
-amount | string | Required |  | Trade amount  
-price | string | Required |  | Order price  
-action_mode | string | Optional |  | Processing mode:  
-  
-Different fields are returned when placing an order based on action_mode. This field is only valid during the request and is not included in the response  
-`ACK`: Asynchronous mode, only returns key order fields  
-`RESULT`: No liquidation information  
-`FULL`: Full mode (default)  
-      
-    
-    {
-      "text": "string",
-      "currency_pair": "string",
-      "amount": "string",
-      "price": "string",
-      "action_mode": "string"
-    }
-    
-    
-
-##  TriggerTime
-
-triggerTime
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-triggerTime | integer(int64) | Optional |  | Timestamp when countdown ends, in milliseconds  
-      
-    
-    {
-      "triggerTime": "1660039145000"
-    }
-    
-    
-
-##  SpotAccount
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-currency | string | Optional |  | Currency detail  
-available | string | Optional |  | Available amount  
-locked | string | Optional |  | Locked amount, used in trading  
-update_id | integer(int64) | Optional |  | Version number  
-      
-    
-    {
-      "currency": "string",
-      "available": "string",
-      "locked": "string",
-      "update_id": 0
-    }
-    
-    
-
-##  CreateSpotOrder
-
-Single spot order request body
-
-Type | Constraints  
----|---  
-object |   
-  
-**allOf[0]**
-
-Spot order details
-
-Type | Constraints  
----|---  
-object | required: ["currency_pair","side","amount"]  
-  
-**allOf[1]**
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-rpi_taker_access | boolean | Optional | default: false  
-writeOnly: true | Whether to request RPI taker eligibility for this order through Speed Bump.  
-Only orders with an effective `time_in_force` of `ioc` or `fok` are supported. An omitted value defaults to `ioc` for market orders and `gtc` for limit orders; the latter cannot use true.  
-true: accept the platform wait to obtain RPI taker eligibility for this order; false or omitted: preserve existing order behavior.  
-The platform sets the wait, initially 20 ms. This is not total request latency and does not guarantee a fill.  
-Single orders only. See [RPI liquidity access (Speed Bump)](/docs/developers/apiv4/en/#rpi-taker-access).  
-      
-    
-    {
-      "id": "string",
-      "text": "string",
-      "amend_text": "string",
-      "create_time": "string",
-      "update_time": "string",
-      "create_time_ms": 0,
-      "update_time_ms": 0,
-      "status": "open",
-      "currency_pair": "string",
-      "trade_base": "string",
-      "trade_quote": "string",
-      "type": "limit",
-      "account": "spot",
-      "side": "buy",
-      "amount": "string",
-      "price": "string",
-      "time_in_force": "gtc",
-      "iceberg": "string",
-      "auto_borrow": true,
-      "auto_repay": true,
-      "left": "string",
-      "filled_amount": "string",
-      "fill_price": "string",
-      "filled_total": "string",
-      "avg_deal_price": "string",
-      "fee": "string",
-      "fee_currency": "string",
-      "point_fee": "string",
-      "gt_fee": "string",
-      "gt_maker_fee": "string",
-      "gt_taker_fee": "string",
-      "gt_discount": true,
-      "rebated_fee": "string",
-      "rebated_fee_currency": "string",
-      "stp_id": 0,
-      "stp_act": "cn",
-      "finish_as": "open",
-      "action_mode": "string",
-      "slippage": "string",
-      "stop_profit": {
-        "trigger_price": "string",
-        "order_price": "string"
-      },
-      "stop_loss": {
-        "trigger_price": "string",
-        "order_price": "string"
-      },
-      "use_earn": true,
-      "rpi_taker_access": false
-    }
-    
-    
-
-##  CancelBatchOrder
-
-Info of order to be cancelled
-
-Type | Constraints  
----|---  
-object | required: ["currency_pair","id"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-currency_pair | string | Required |  | Order currency pair  
-id | string | Required |  | Order ID or user custom ID.  
-Custom ID are accepted only within 30 minutes after order creation  
-account | string | Optional |  | If the canceled order is a unified account apikey, this field must be specified and set to `unified`  
-action_mode | string | Optional |  | Processing Mode:  
-When placing an order, different fields are returned based on action_mode. This field is only valid during the request and is not included in the response result  
-ACK: Asynchronous mode, only returns key order fields  
-RESULT: No clearing information  
-FULL: Full mode (default)  
-      
-    
-    {
-      "currency_pair": "string",
-      "id": "string",
-      "account": "string",
-      "action_mode": "string"
-    }
-    
-    
-
-##  CountdownCancelAllSpotTask
-
-CountdownCancelAllSpotTask
-
-Countdown cancel task details
-
-Type | Constraints  
----|---  
-object | required: ["timeout"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-timeout | integer(int32) | Required |  | Countdown time in seconds  
-At least 5 seconds, 0 means cancel countdown  
-currency_pair | string | Optional |  | Currency pair  
-      
-    
-    {
-      "timeout": 0,
-      "currency_pair": "string"
-    }
-    
-    
-
-##  SpotAccountBook
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-id | string | Optional |  | Balance change record ID  
-time | integer(int64) | Optional |  | The timestamp of the change (in milliseconds)  
-currency | string | Optional |  | Currency changed  
-change | string | Optional |  | Amount changed. Positive value means transferring in, while negative out  
-balance | string | Optional |  | Balance after change  
-type | string | Optional |  | Account change type; deprecated (see `code` for account change type encoding)  
-code | string | Optional |  | Account change code, see [Asset Record Code] (Asset Record Code)  
-text | string | Optional |  | Additional information  
-      
-    
-    {
-      "id": "string",
-      "time": 0,
-      "currency": "string",
-      "change": "string",
-      "balance": "string",
-      "type": "string",
-      "code": "string",
-      "text": "string"
-    }
-    
-    
-
-##  SpotFee
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-user_id | integer(int64) | Optional |  | User ID  
-taker_fee | string | Optional |  | taker fee rate  
-maker_fee | string | Optional |  | maker fee rate  
-rpi_maker_fee | string | Optional |  | RPI MM maker fee rate  
-gt_discount | boolean | Optional |  | Whether GT deduction discount is enabled  
-gt_taker_fee | string | Optional |  | Taker fee rate if using GT deduction. It will be 0 if GT deduction is disabled  
-gt_maker_fee | string | Optional |  | Maker fee rate with GT deduction. Returns 0 if GT deduction is disabled  
-loan_fee | string | Optional |  | Loan fee rate of margin lending  
-point_type | string | Optional |  | Point card type: 0 - Original version, 1 - New version since 202009  
-currency_pair | string | Optional |  | Currency pair  
-debit_fee | integer | Optional |  | Deduction types for rates, 1 - GT deduction, 2 - Point card deduction, 3 - VIP rates  
-rpi_mm | integer | Optional |  | RPI MM Level  
-      
-    
-    {
-      "user_id": 0,
-      "taker_fee": "string",
-      "maker_fee": "string",
-      "rpi_maker_fee": "string",
-      "gt_discount": true,
-      "gt_taker_fee": "string",
-      "gt_maker_fee": "string",
-      "loan_fee": "string",
-      "point_type": "string",
-      "currency_pair": "string",
-      "debit_fee": 0,
-      "rpi_mm": 0
-    }
-    
-    
-
-##  SpotPovOrder
-
-Spot POV order details
-
-Type | Constraints  
----|---  
-object | required: ["id","currency_pair","side","amount","participation_rate","ttl","status","create_time_ms"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-id | string | Required | readOnly: true | Order ID  
-currency_pair | string | Required | readOnly: true | Currency pair  
-side | string | Required | readOnly: true | Buy or sell order  
-amount | string | Required | readOnly: true | Trade amount  
-participation_rate | integer | Required | readOnly: true | Target participation rate as a percentage. Allowed values: 5, 10, 20, and 40  
-ttl | string | Required | readOnly: true | Time to live. Valid values: 1h, 6h, 12h, 1d, 2d, 3d, 4d, 5d, 6d, and 7d  
-limit_price | string | Optional | readOnly: true | Limit price. If omitted, the market price is used  
-trigger_price | string | Optional | readOnly: true | Trigger price. If omitted, the order is triggered immediately  
-status | string | Required | readOnly: true | Order status  
-  
-\- CREATED: Created  
-\- CANCELING: Canceling  
-\- RUNNING: Running  
-\- COMPLETED: Completed  
-\- EXPIRED: Expired  
-\- TERMINATED: Terminated  
-terminated_as | string | Optional | readOnly: true | Order termination reason code  
-start_time_ms | integer(int64) | Optional | readOnly: true | Order execution start time in milliseconds  
-end_time_ms | integer(int64) | Optional | readOnly: true | Order execution end time in milliseconds  
-expire_time_ms | integer(int64) | Optional | readOnly: true | Order expiration time in milliseconds  
-create_time_ms | integer(int64) | Required | readOnly: true | Creation time of order (in milliseconds)  
-update_time_ms | integer(int64) | Optional | readOnly: true | Last modification time of order (in milliseconds)  
-text | string | Optional |  | Order custom information. Users can set custom ID with this field. Custom fields must meet the following conditions:  
-  
-1\. Must start with `t-`  
-2\. Excluding `t-`, length cannot exceed 28 bytes  
-3\. Can only contain numbers, letters, underscore(_), hyphen(-) or dot(.)  
-      
-    
-    {
-      "id": "string",
-      "currency_pair": "string",
-      "side": "string",
-      "amount": "string",
-      "participation_rate": 0,
-      "ttl": "string",
-      "limit_price": "string",
-      "trigger_price": "string",
-      "status": "string",
-      "terminated_as": "string",
-      "start_time_ms": 0,
-      "end_time_ms": 0,
-      "expire_time_ms": 0,
-      "create_time_ms": 0,
-      "update_time_ms": 0,
-      "text": "string"
-    }
-    
-    
-
-##  OrderCancel
-
-Spot order details
-
-Type | Constraints  
----|---  
-object | required: ["currency_pair","side","amount"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-id | string | Optional | readOnly: true | Order ID  
-text | string | Optional |  | User defined information. If not empty, must follow the rules below:  
-  
-1\. prefixed with `t-`  
-2\. no longer than 28 bytes without `t-` prefix  
-3\. can only include 0-9, A-Z, a-z, underscore(_), hyphen(-) or dot(.)  
-  
-Besides user defined information, reserved contents are listed below, denoting how the order is created:  
-  
-\- 101: from android  
-\- 102: from IOS  
-\- 103: from IPAD  
-\- 104: from webapp  
-\- 3: from web  
-\- 2: from apiv2  
-\- apiv4: from apiv4  
-amend_text | string | Optional | readOnly: true | The custom data that the user remarked when amending the order  
-succeeded | boolean | Optional |  | Request execution result  
-label | string | Optional |  | Error label, if any, otherwise an empty string  
-message | string | Optional |  | Detailed error message, if any, otherwise an empty string  
-create_time | string | Optional | readOnly: true | Creation time of order  
-update_time | string | Optional | readOnly: true | Last modification time of order  
-create_time_ms | integer(int64) | Optional | readOnly: true | Creation time of order (in milliseconds)  
-update_time_ms | integer(int64) | Optional | readOnly: true | Last modification time of order (in milliseconds)  
-status | string | Optional | enum: ["open","closed","cancelled"]  
-readOnly: true | Order status  
-  
-\- `open`: to be filled  
-\- `closed`: closed order  
-\- `cancelled`: cancelled  
-currency_pair | string | Required |  | Currency pair  
-type | string | Optional | enum: ["limit","market"]  
-default: "limit" | Order Type   
-  
-\- limit : Limit Order  
-\- market : Market Order  
-account | string | Optional | default: "spot" | Account type, spot - spot account, margin - leveraged account, unified - unified account  
-side | string | Required | enum: ["buy","sell"] | Buy or sell order  
-amount | string | Required |  | Trading quantity  
-When `type` is `limit`, it refers to the base currency (the currency being traded), such as `BTC` in `BTC_USDT`  
-When `type` is `market`, it refers to different currencies based on the side:  
-\- `side`: `buy` refers to quote currency, `BTC_USDT` means `USDT`  
-\- `side`: `sell` refers to base currency, `BTC_USDT` means `BTC`  
-price | string | Optional |  | Trading price, required when `type`=`limit`  
-time_in_force | string | Optional | enum: ["gtc","ioc","poc","fok"]  
-default: "gtc" | Time in force  
-  
-\- gtc: GoodTillCancelled  
-\- ioc: ImmediateOrCancelled, taker only  
-\- poc: PendingOrCancelled, makes a post-only order that always enjoys a maker fee  
-\- fok: FillOrKill, fill either completely or none  
-Only `ioc` and `fok` are supported when `type`=`market`  
-iceberg | string | Optional |  | Amount to display for the iceberg order. Null or 0 for normal orders. Hiding all amount is not supported  
-auto_borrow | boolean | Optional | writeOnly: true | Used in margin or cross margin trading to allow automatic loan of insufficient amount if balance is not enough  
-auto_repay | boolean | Optional |  | Enable or disable automatic repayment for automatic borrow loan generated by cross margin order. Default is disabled. Note that:  
-  
-1\. This field is only effective for cross margin orders. Margin account does not support setting auto repayment for orders.  
-2\. `auto_borrow` and `auto_repay` can be both set to true in one order  
-left | string | Optional | readOnly: true | Amount left to fill  
-filled_amount | string | Optional | readOnly: true | Amount filled  
-fill_price | string | Optional | readOnly: true | Total filled in quote currency. Deprecated in favor of `filled_total`  
-filled_total | string | Optional | readOnly: true | Total filled in quote currency  
-avg_deal_price | string | Optional | readOnly: true | Average fill price  
-fee | string | Optional | readOnly: true | Fee deducted  
-fee_currency | string | Optional | readOnly: true | Fee currency unit  
-point_fee | string | Optional | readOnly: true | Points used to deduct fee  
-gt_fee | string | Optional | readOnly: true | GT used to deduct fee  
-gt_maker_fee | string | Optional | readOnly: true | GT amount used to deduct maker fee  
-gt_taker_fee | string | Optional | readOnly: true | GT amount used to deduct taker fee  
-gt_discount | boolean | Optional | readOnly: true | Whether GT fee deduction is enabled  
-rebated_fee | string | Optional | readOnly: true | Rebated fee  
-rebated_fee_currency | string | Optional | readOnly: true | Rebated fee currency unit  
-stp_id | integer | Optional | readOnly: true | Orders between users in the same `stp_id` group are not allowed to be self-traded  
-  
-1\. If the `stp_id` of two orders being matched is non-zero and equal, they will not be executed. Instead, the corresponding strategy will be executed based on the `stp_act` of the taker.  
-2\. `stp_id` returns `0` by default for orders that have not been set for `STP group`  
-stp_act | string | Optional | enum: ["cn","co","cb","-"] | Self-Trading Prevention Action. Users can use this field to set self-trade prevention strategies  
-  
-1\. After users join the `STP Group`, they can pass `stp_act` to limit the user's self-trade prevention strategy. If `stp_act` is not passed, the default is `cn` strategy.  
-2\. When the user does not join the `STP group`, an error will be returned when passing the `stp_act` parameter.  
-3\. If the user did not use `stp_act` when placing the order, `stp_act` will return '-'  
-  
-\- cn: Cancel newest, cancel new orders and keep old ones  
-\- co: Cancel oldest, cancel old orders and keep new ones  
-\- cb: Cancel both, both old and new orders will be cancelled  
-finish_as | string | Optional | enum: ["open","filled","cancelled","ioc","stp"]  
-readOnly: true | How the order was finished.  
-  
-\- open: processing  
-\- filled: filled totally  
-\- cancelled: manually cancelled  
-\- ioc: time in force is `IOC`, finish immediately  
-\- stp: cancelled because self trade prevention  
-action_mode | string | Optional | writeOnly: true | Processing Mode:  
-When placing an order, different fields are returned based on action_mode. This field is only valid during the request and is not included in the response result  
-ACK: Asynchronous mode, only returns key order fields  
-RESULT: No clearing information  
-FULL: Full mode (default)  
-      
-    
-    {
-      "id": "string",
-      "text": "string",
-      "amend_text": "string",
-      "succeeded": true,
-      "label": "string",
-      "message": "string",
-      "create_time": "string",
-      "update_time": "string",
-      "create_time_ms": 0,
-      "update_time_ms": 0,
-      "status": "open",
-      "currency_pair": "string",
-      "type": "limit",
-      "account": "spot",
-      "side": "buy",
-      "amount": "string",
-      "price": "string",
-      "time_in_force": "gtc",
-      "iceberg": "string",
-      "auto_borrow": true,
-      "auto_repay": true,
-      "left": "string",
-      "filled_amount": "string",
-      "fill_price": "string",
-      "filled_total": "string",
-      "avg_deal_price": "string",
-      "fee": "string",
-      "fee_currency": "string",
-      "point_fee": "string",
-      "gt_fee": "string",
-      "gt_maker_fee": "string",
-      "gt_taker_fee": "string",
-      "gt_discount": true,
-      "rebated_fee": "string",
-      "rebated_fee_currency": "string",
-      "stp_id": 0,
-      "stp_act": "cn",
-      "finish_as": "open",
-      "action_mode": "string"
-    }
-    
-    
-
-##  SpotInsuranceHistory
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-currency | string | Optional |  | Currency  
-balance | string | Optional |  | Balance  
-time | integer(int64) | Optional |  | Creation time, timestamp, milliseconds  
-      
-    
-    {
-      "currency": "string",
-      "balance": "string",
-      "time": 0
-    }
-    
-    
-
-##  CurrencyPair
-
-Spot currency pair
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-id | string | Optional |  | Currency pair  
-base | string | Optional |  | Base currency  
-base_name | string | Optional |  | Base currency name  
-quote | string | Optional |  | Quote currency  
-quote_name | string | Optional |  | Quote currency name  
-trade_bases | array|null | Optional | nullable: true | Actual base currencies supported by this trading pair. A null value means that the pair does not use a unified base currency.  
-trade_quotes | array|null | Optional | nullable: true | Quote currencies supported by the unified market; null means that the market does not support unified quote currencies  
-fee | string | Optional |  | Trading fee rate(deprecated)  
-min_base_amount | string | Optional |  | Minimum amount of base currency to trade, `null` means no limit  
-min_quote_amount | string | Optional |  | Minimum amount of quote currency to trade, `null` means no limit  
-max_base_amount | string | Optional |  | Maximum amount of base currency to trade, `null` means no limit  
-max_quote_amount | string | Optional |  | Maximum amount of quote currency to trade, `null` means no limit  
-amount_precision | integer | Optional |  | Quantity precision  
-precision | integer | Optional |  | Price precision  
-trade_status | string | Optional | enum: ["untradable","buyable","sellable","tradable"] | Trading status  
-  
-\- untradable: cannot be traded  
-\- buyable: can be bought  
-\- sellable: can be sold  
-\- tradable: can be bought and sold  
-sell_start | integer(int64) | Optional |  | Sell start unix timestamp in seconds  
-buy_start | integer(int64) | Optional |  | Buy start unix timestamp in seconds  
-delisting_time | integer(int64) | Optional |  | Expected delisting time as a Unix timestamp in seconds.  
-type | string | Optional |  | Trading pair type, normal: normal, premarket: pre-market  
-trade_url | string | Optional |  | Transaction link  
-st_tag | boolean | Optional |  | Whether the trading pair is in ST risk assessment, false - No, true - Yes  
-up_rate | string | Optional |  | Maximum Quote Rise Percentage  
-down_rate | string | Optional |  | Maximum Quote Decline Percentage  
-slippage | string | Optional |  | Maximum supported slippage ratio for Spot Market Order Placement, calculated based on the latest market price at the time of order placement as the benchmark (Example: 0.03 means 3%)  
-market_order_max_stock | string | Optional |  | Maximum market order quantity. `null` or `0` means no limit  
-market_order_max_money | string | Optional |  | Maximum market order amount. `null` or `0` means no limit  
-  
-**trade_bases**
-
-Actual base currencies supported by this trading pair. A null value means that the pair does not use a unified base currency.
-
-Type | Constraints  
----|---  
-array|null | nullable: true  
-  
-**trade_bases / items**
-
-Type | Constraints  
----|---  
-string |   
-  
-**trade_quotes**
-
-Quote currencies supported by the unified market; null means that the market does not support unified quote currencies
-
-Type | Constraints  
----|---  
-array|null | nullable: true  
-  
-**trade_quotes / items**
-
-Type | Constraints  
----|---  
-string |   
-      
-    
-    {
-      "id": "string",
-      "base": "string",
-      "base_name": "string",
-      "quote": "string",
-      "quote_name": "string",
-      "trade_bases": [
-        "string"
-      ],
-      "trade_quotes": [
-        "string"
-      ],
-      "fee": "string",
-      "min_base_amount": "string",
-      "min_quote_amount": "string",
-      "max_base_amount": "string",
-      "max_quote_amount": "string",
-      "amount_precision": 0,
-      "precision": 0,
-      "trade_status": "untradable",
-      "sell_start": 0,
-      "buy_start": 0,
-      "delisting_time": 0,
-      "type": "string",
-      "trade_url": "string",
-      "st_tag": true,
-      "up_rate": "string",
-      "down_rate": "string",
-      "slippage": "string",
-      "market_order_max_stock": "string",
-      "market_order_max_money": "string"
-    }
-    
-    
-
-##  OrderPatch
-
-Spot order details
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-currency_pair | string | Optional |  | Currency pair  
-account | string | Optional |  | Specify query account  
-amount | string | Optional |  | Trading quantity. Either `amount` or `price` must be specified  
-price | string | Optional |  | Trading price. Either `amount` or `price` must be specified  
-amend_text | string | Optional | maxLength: 31 | Custom info during order amendment  
-action_mode | string | Optional |  | Processing Mode:  
-When placing an order, different fields are returned based on action_mode. This field is only valid during the request and is not included in the response result  
-ACK: Asynchronous mode, only returns key order fields  
-RESULT: No clearing information  
-FULL: Full mode (default)  
-stop_profit | object|null | Optional | nullable: true | Take profit for limit orders. Pass {} to cancel take profit; pass null to leave take profit unchanged.  
-stop_loss | object|null | Optional | nullable: true | Stop loss for limit orders. Pass {} to cancel stop loss; pass null to leave stop loss unchanged.  
-  
-**stop_profit**
-
-PatchSpotOrderStopProfit
-
-Take profit for limit orders. Pass {} to cancel take profit; pass null to leave take profit unchanged.
-
-Type | Constraints  
----|---  
-object|null | nullable: true  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-trigger_price | string | Optional |  | Take profit trigger price  
-When `side == "buy"`, `trigger_price` must be greater than `price`  
-When `side == "sell"`, `trigger_price` must be less than `price`  
-order_price | string | Optional |  | Take profit order price  
-  
-**stop_loss**
-
-PatchSpotOrderStopLoss
-
-Stop loss for limit orders. Pass {} to cancel stop loss; pass null to leave stop loss unchanged.
-
-Type | Constraints  
----|---  
-object|null | nullable: true  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-trigger_price | string | Optional |  | Stop loss trigger price  
-When `side == "buy"`, `trigger_price` must be less than `price`  
-When `side == "sell"`, `trigger_price` must be greater than `price`  
-order_price | string | Optional |  | Stop-loss order price  
-      
-    
-    {
-      "currency_pair": "string",
-      "account": "string",
-      "amount": "string",
-      "price": "string",
-      "amend_text": "string",
-      "action_mode": "string",
-      "stop_profit": {
-        "trigger_price": "string",
-        "order_price": "string"
-      },
-      "stop_loss": {
-        "trigger_price": "string",
-        "order_price": "string"
-      }
-    }
-    
-    
-
-##  OrderBook
-
-Type | Constraints  
----|---  
-object | required: ["asks","bids"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-id | integer(int64) | Optional |  | Order book ID, which is updated whenever the order book is changed. Valid only when `with_id` is set to `true`  
-current | integer(int64) | Optional |  | The timestamp of the response data being generated (in milliseconds)  
-update | integer(int64) | Optional |  | The timestamp of when the orderbook last changed (in milliseconds)  
-asks | array | Required |  | Ask Depth  
-bids | array | Required |  | Bid Depth  
-  
-**asks**
-
-Ask Depth
-
-Type | Constraints  
----|---  
-array |   
-  
-**asks / items**
-
-Price and Quantity Pair
-
-Type | Constraints  
----|---  
-array | minItems: 2  
-maxItems: 2  
-  
-**asks / items / items**
-
-Type | Constraints  
----|---  
-string |   
-  
-**bids**
-
-Bid Depth
-
-Type | Constraints  
----|---  
-array |   
-  
-**bids / items**
-
-Price and Quantity Pair
-
-Type | Constraints  
----|---  
-array | minItems: 2  
-maxItems: 2  
-  
-**bids / items / items**
-
-Type | Constraints  
----|---  
-string |   
-      
-    
-    {
-      "id": 0,
-      "current": 0,
-      "update": 0,
-      "asks": [
-        [
-          "string",
-          "string"
-        ]
-      ],
-      "bids": [
-        [
-          "string",
-          "string"
-        ]
-      ]
-    }
-    
-    
-
-##  SpotPricePutOrder
-
-Type | Constraints  
----|---  
-object | required: ["side","price","amount","account","time_in_force"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-type | string | Optional | enum: ["limit","market"]  
-default: "limit" | Order type，default to `limit`  
-  
-\- limit : Limit Order  
-\- market : Market Order  
-side | string | Required | enum: ["buy","sell"] | Order side  
-  
-\- buy: buy side  
-\- sell: sell side  
-price | string | Required |  | Order price  
-amount | string | Required |  | Trading quantity, refers to the trading quantity of the trading currency, i.e., the currency that needs to be traded, for example, the quantity of BTC in BTC_USDT.  
-account | string | Required | enum: ["normal","margin","unified"]  
-default: "normal" | Trading account type. Unified account must be set to `unified`  
-  
-\- normal: spot trading  
-\- margin: margin trading  
-\- unified: unified account  
-time_in_force | string | Required | enum: ["gtc","ioc"]  
-default: "gtc" | time_in_force  
-  
-\- gtc: GoodTillCancelled  
-\- ioc: ImmediateOrCancelled, taker only  
-auto_borrow | boolean | Optional | default: false | Whether to borrow coins automatically  
-auto_repay | boolean | Optional | default: false | Whether to repay the loan automatically  
-text | string | Optional |  | The source of the order, including:  
-\- web: Web  
-\- api: API call  
-\- app: Mobile app  
-      
-    
-    {
-      "type": "limit",
-      "side": "buy",
-      "price": "string",
-      "amount": "string",
-      "account": "normal",
-      "time_in_force": "gtc",
-      "auto_borrow": false,
-      "auto_repay": false,
-      "text": "string"
-    }
-    
-    
-
-##  SpotPriceTrigger
-
-Type | Constraints  
----|---  
-object | required: ["price","rule"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-price | string | Required |  | Trigger price  
-rule | string | Required | enum: [">=","<="] | Price trigger condition  
-  
-\- `>=`: triggered when market price is greater than or equal to `price`  
-\- `<=`: triggered when market price is less than or equal to `price`  
-expiration | integer | Optional |  | Maximum wait time for trigger condition (in seconds). Order will be cancelled if timeout  
-      
-    
-    {
-      "price": "string",
-      "rule": ">=",
-      "expiration": 0
     }

@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/fix-margin/authentication'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Authentication & Sessions
@@ -52,7 +52,7 @@ The initiator sends a Logon message. The acceptor responds with either a Logon (
 
 | Tag | Name | Description | Default |
 | - | - | - | - |
-| 141 | ResetSeqNumFlag | Reset sequence numbers on logon. **Must be Y for KalshiNR and KalshiDC.** | N |
+| 141 | ResetSeqNumFlag | Reset sequence numbers on logon. **Send Y on every session except KalshiRT**; those sessions start both sequence numbers at 1 on every connection. | N |
 | 8013 | CancelOrdersOnDisconnect | On any disconnection (including graceful logout), cancel the resting orders placed over FIX with this API key. Orders placed through REST or with another API key are not canceled. See the warning under Logout below. | N |
 | 20126 | ListenerSession | Listen-only session. **KalshiNR/KalshiRT only, requires SkipPendingExecReports=Y.** | N |
 | 20200 | MessageRetentionPeriod | How long session messages are stored for retransmission, max 72 hours. **KalshiRT only.** | 24 |
@@ -61,6 +61,7 @@ The initiator sends a Logon message. The acceptor responds with either a Logon (
 | 21012 | UseExpiredOrdStatus | Emit `Expired<C>` for expiry-style system cancellations instead of `Canceled<4>` | N |
 | 21007 | EnableIocCancelReport | Partially filled IOC orders produce a cancel report | N |
 | 21008 | PreserveOriginalOrderQty | `OrderQty` tag 38 always reflects original order quantity across states | N |
+| 21026 | AlwaysEmitNewBeforeTrade | Emit a standalone `New<0>` execution report before any `Trade<F>` report when both occur in the same matching cycle | N |
 
 ### Signature Generation
 
@@ -122,7 +123,7 @@ raw_data_value = b64encode(signature).decode('utf-8')
 
 ## Message Retransmission
 
-Message retransmission (ResendRequest, SequenceReset) is only supported on **KalshiRT**. `ResetSeqNumFlag<141>` must always be `Y` on KalshiNR and KalshiDC.
+Message retransmission (ResendRequest, SequenceReset) is only supported on **KalshiRT**. All other sessions keep no sequence state between connections: both sides start at 1 on every connection. Send `ResetSeqNumFlag<141>=Y` with `MsgSeqNum<34>=1` on every Logon to those sessions.
 
 The [drop copy session](https://docs.kalshi.com/fix-margin/drop-copy.md) provides an alternative way to query for missed execution reports. For a real-time streaming feed, see [Listener Sessions](https://docs.kalshi.com/fix-margin/listener-sessions.md).
 

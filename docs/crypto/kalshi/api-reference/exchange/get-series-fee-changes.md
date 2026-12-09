@@ -10,10 +10,14 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/exchange/get-series-fee-changes'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Get Series Fee Changes
+
+> Endpoint for getting scheduled changes to series fees, ordered by scheduled time, latest first. By default only changes that have not yet taken effect are returned; set `show_historical=true` to also return changes that have already taken effect.
+
+
 
 ## OpenAPI
 
@@ -72,17 +76,26 @@ paths:
       tags:
         - exchange
       summary: Get Series Fee Changes
+      description: >-
+        Endpoint for getting scheduled changes to series fees, ordered by
+        scheduled time, latest first. By default only changes that have not yet
+        taken effect are returned; set `show_historical=true` to also return
+        changes that have already taken effect.
       operationId: GetSeriesFeeChanges
       parameters:
         - name: series_ticker
           in: query
           required: false
+          description: >-
+            Only return fee changes for this series. Omit to return fee changes
+            for all series.
           schema:
             type: string
           x-go-type-skip-optional-pointer: true
         - name: show_historical
           in: query
           required: false
+          description: If true, also returns fee changes that have already taken effect.
           schema:
             type: boolean
             default: false

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/openapis/getWalletHub
 api_type: Guide
-updated_at: 2026-12-08 18:47:04.791243
+updated_at: 2026-12-09 18:48:09.913933
 ---
 
 # bn.getWalletHub

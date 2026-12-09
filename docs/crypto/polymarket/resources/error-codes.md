@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/resources/error-codes'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Error Codes
@@ -189,6 +189,15 @@ the order doesn't match the address associated with your API key.
 
 `'{address}' address in closed only mode`
 
+**400** `Bad Request`
+
+`not enough balance / allowance: the allowance is not enough -> spender:   {exchange}, missing approvals: {ids}` — The wallet is missing a required
+on-chain exchange approval (maximum pUSD allowance for buys, or
+`setApprovalForAll` for sells). On `POST /orders`, one order missing its
+approval rejects the whole request with HTTP `400` rather than returning a
+per-order error in a `200` array. See [Set Up Trading
+Approvals](https://docs.polymarket.com/trading/wallets-auth.md#set-up-trading-approvals).
+
 **503** `Service Unavailable`
 
 `Trading is currently cancel-only. New orders are not accepted, but cancels
@@ -224,7 +233,10 @@ All errors from `POST /order` apply, plus:
 `Too many orders in payload: {N}, max allowed: {M}` — The batch contains more
 orders than the maximum allowed per request.
 
-Per-order errors are returned in the `200` response array, with individual error messages for each failed order.
+Per-order errors are returned in the `200` response array, with individual error
+messages for each failed order. Request-level validation errors — including a
+missing on-chain trading approval on any order in the batch — reject the whole
+request with HTTP `400` instead.
 
 In post-only mode, non-post-only orders in a batch return per-order errors:
 

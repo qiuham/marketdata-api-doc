@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/api-reference/trade/post-a-new-order'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Post a new order
@@ -170,6 +170,14 @@ paths:
                     error: >-
                       order 0xabc... is invalid. Price (100) breaks minimum tick
                       size rule: 0.1
+                missing_approval:
+                  summary: Missing on-chain trading approval
+                  value:
+                    error: >-
+                      not enough balance / allowance: the allowance is not
+                      enough -> spender:
+                      0xE111180000d2663C0091e4f400237545B87B996B, missing
+                      approvals: UsdcExchange
         '401':
           description: Unauthorized - Invalid API key or authentication failed
           content:

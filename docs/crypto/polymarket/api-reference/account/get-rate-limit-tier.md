@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/api-reference/account/get-rate-limit-tier'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Get rate limit tier
@@ -94,6 +94,12 @@ paths:
                   order_burst: 600
                   cancel_burst: 1200
                   allow_negative: true
+                rate_limit_multiplier: 1
+                effective_limits:
+                  order_rate_per_sec: 400
+                  order_burst: 600
+                  cancel_rate_per_sec: 800
+                  cancel_burst: 1200
         '401':
           description: Unauthorized - Missing or invalid L2 credentials
           content:
@@ -148,6 +154,15 @@ components:
           example: 30
         tier_details:
           $ref: '#/components/schemas/RateLimitTierDetails'
+        rate_limit_multiplier:
+          type: number
+          description: >-
+            Global multiplier applied to every tier's limits, greater than 0 and
+            at most 1. See [Rate-Limit
+            Multiplier](/api-reference/trading-rate-limits#rate-limit-multiplier)
+          example: 1
+        effective_limits:
+          $ref: '#/components/schemas/RateLimitEffectiveLimits'
     ErrorResponse:
       type: object
       required:
@@ -194,6 +209,32 @@ components:
           type: boolean
           description: Whether the cancel bucket can carry a negative balance
           example: true
+    RateLimitEffectiveLimits:
+      type: object
+      description: >-
+        Your tier's limits after the rate-limit multiplier. These are the limits
+        enforced on your signer
+      properties:
+        order_rate_per_sec:
+          type: integer
+          description: Order bucket refill rate, in tokens per second, after the multiplier
+          example: 400
+        order_burst:
+          type: integer
+          description: Order bucket burst capacity, in tokens, after the multiplier
+          example: 600
+        cancel_rate_per_sec:
+          type: integer
+          description: >-
+            Cancel bucket refill rate, in tokens per second, after the
+            multiplier
+          example: 800
+        cancel_burst:
+          type: integer
+          description: >-
+            Cancel bucket burst capacity, in tokens. Not scaled by the
+            multiplier
+          example: 1200
   securitySchemes:
     polyApiKey:
       type: apiKey

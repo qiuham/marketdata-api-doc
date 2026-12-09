@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/vip-and-institutional-portfolio-account/api/rest-api
 api_type: REST
-updated_at: 2026-12-08 18:51:40.916379
+updated_at: 2026-12-09 18:52:48.215816
 ---
 
 # Portfolio Account REST API

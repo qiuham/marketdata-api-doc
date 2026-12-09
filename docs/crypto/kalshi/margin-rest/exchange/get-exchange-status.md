@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/margin-rest/exchange/get-exchange-status'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Get Exchange Status
@@ -119,8 +119,9 @@ components:
           type: string
           format: date-time
           description: >-
-            Estimated downtime for the current exchange maintenance window.
-            However, this is not guaranteed and can be extended.
+            Estimated time at which the exchange resumes from the current
+            maintenance window. However, this is not guaranteed and can be
+            extended.
           nullable: true
         exchange_index_statuses:
           type: array

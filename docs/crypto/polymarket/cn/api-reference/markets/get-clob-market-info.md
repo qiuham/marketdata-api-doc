@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/api-reference/markets/get-clob-market-info'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # 获取 CLOB 市场信息
@@ -123,13 +123,21 @@ components:
         mbf:
           type: integer
           format: int64
-          description: Maker base fee in basis points
-          example: 0
+          deprecated: true
+          description: >-
+            Deprecated. Legacy maker base fee, `1000` when the market charges
+            fees. Not a fee rate; use `fd`, which is present only when the
+            market charges fees.
+          example: 1000
         tbf:
           type: integer
           format: int64
-          description: Taker base fee in basis points
-          example: 0
+          deprecated: true
+          description: >-
+            Deprecated. Legacy taker base fee, `1000` when the market charges
+            fees. Not a fee rate; use `fd`, which is present only when the
+            market charges fees.
+          example: 1000
         rfqe:
           type: boolean
           description: Whether RFQ (Request for Quote) is enabled for this market

@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/perps_asyncapi.yaml'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # perps_asyncapi.yaml
@@ -56,15 +56,15 @@ info:
     | 8 | Unknown channel name | Invalid channel in subscribe, or a channel that has no binary encoding requested on a binary-data connection |
     | 9 | Authentication required | Your API key is not entitled to this channel: a key limited to market data on `fill`, `user_orders` or `order_group_updates` |
     | 10 | Channel error | Channel-specific error |
-    | 11 | Invalid parameter | Malformed parameter value, a market ticker that does not exist (returned in `market_ticker`), or update_interval_ms differs from the existing orderbook subscription (the message is then `update_interval_ms cannot change on an existing subscription`) |
+    | 11 | Invalid parameter | A parameter value the server rejects, such as a market ticker that does not exist (returned in `market_ticker`) or an `update_interval_ms` that differs from the existing orderbook subscription (the message is then `update_interval_ms cannot change on an existing subscription`) |
     | 12 | Exactly one subscription ID is required | For update_subscription |
-    | 13 | Unsupported action | Invalid action for update_subscription on that channel |
-    | 14 | Market Ticker required | Missing market specification, including a repeated `orderbook_delta` subscribe that names no market |
+    | 13 | Unsupported action | An update_subscription action the channel does not support. `market_lifecycle_v2` accepts every action on a command that passes validation, returns `ok` and changes nothing |
+    | 14 | Market Ticker required | Missing market specification, including a repeated `orderbook_delta` subscribe that uses the existing update_interval_ms and names no market. A repeated subscribe checks update_interval_ms before the market: an invalid value returns 29 and a different valid one returns 11 |
     | 15 | Action required | Missing action in update_subscription |
     | 18 | Command timeout | Server timed out while processing command |
     | 25 | Subscription buffer overflow | The subscription fell too far behind and was ended |
-    | 26 | Subscription market limit exceeded | The command would take an `orderbook_delta` subscription over 500,000 markets. No markets from the command are added |
-    | 27 | Too many requests | `subscribe` / `add_markets` commands for an `orderbook_delta` subscription were sent too fast. The command is not applied; wait briefly and send it again |
+    | 26 | Subscription market limit exceeded | The command would take an `orderbook_delta` subscription over 500,000 markets. No markets are added to that subscription |
+    | 27 | Too many requests | `subscribe` / `add_markets` commands for an `orderbook_delta` subscription were sent too fast. No markets are added to that subscription; wait briefly and send its markets again |
     | 29 | update_interval_ms must be 0, 100 or 1000 | Invalid update_interval_ms on orderbook_delta |
 
     ## Terminal Errors
@@ -132,8 +132,20 @@ channels:
 
       **One subscription per channel:** a connection holds at most one subscription to each channel. A `subscribe` naming a channel
       you are already subscribed to does not create a second subscription or return `subscribed`. It is applied to the existing `sid`:
-      on channels with a market filter it adds the listed markets and returns `ok`, or returns an `error`. To change other parameters,
-      `unsubscribe`, wait for `unsubscribed`, then `subscribe` again.
+      on channels with a market filter it adds the listed markets and returns `ok`, or returns an `error`. An empty filter means all
+      markets, so on a `trade`, `fill`, `user_orders` or `corporate_actions` subscription created without a market filter the listed markets
+      become its filter and it stops receiving the others. A `ticker` subscription created without a market filter cannot be narrowed
+      this way: the repeated `subscribe`, like `update_subscription`, returns error code 13, so `unsubscribe`, wait for `unsubscribed`, then `subscribe` again
+      naming the markets. `orderbook_delta` always has a market filter. To change other parameters, `unsubscribe`, wait for `unsubscribed`, then `subscribe` again.
+
+      **Singular and plural market parameters:** `market_ticker` names one market and `market_tickers` names several; send one of them, not both.
+      If a command gives both, the `subscribe` that creates a subscription uses `market_tickers` and ignores `market_ticker`, while a repeated
+      `subscribe` or an `update_subscription` uses `market_ticker` and ignores `market_tickers`. `user_orders` is the exception on those later
+      commands: it reads only `market_tickers`.
+
+      **Market IDs:** commands also accept `market_id` (one market UUID) and `market_ids` (several), with the same singular and plural rule.
+      A non-empty market ID that is not a valid UUID returns error code 11. Only `ticker` filters by them: the `subscribe` that creates a
+      subscription applies tickers and IDs together, and later commands that give a ticker ignore the IDs. On every other channel they select no market.
     bindings:
       ws:
         method: GET
@@ -186,7 +198,7 @@ channels:
 
       Requirements:
       - authenticated connection
-      - market specification required via `market_ticker` or `market_tickers`; a first `subscribe` that names no market returns error code 2. On an existing subscription, a repeated `subscribe` with the existing `update_interval_ms`, or an `update_subscription`, that names no market returns error code 14
+      - market specification required via `market_ticker` or `market_tickers`; a first `subscribe` that names no market returns error code 2. On an existing subscription, a repeated `subscribe` with the existing `update_interval_ms`, or an `update_subscription`, that names no market returns error code 14. These channel rules apply to commands that pass command validation; a command that fails validation returns that validation error instead (see the error code table)
       - sends `orderbook_snapshot` first, then incremental `orderbook_delta` updates. A snapshot omits `bid` or `ask` when that side of the book is empty
       - `delta` is the signed change in resting contracts at `price` on `side`. `client_order_id`, `subaccount`, `subaccount_type` and `last_update_reason` are present only on deltas caused by your own orders
       - supports `update_subscription` with `add_markets` and `delete_markets`
@@ -228,6 +240,7 @@ channels:
       - market specification optional via `market_ticker` or `market_tickers`; filters follow ticker changes
       - no snapshot on subscribe; `GET /trade-api/v2/margin/corporate_actions` lists upcoming and recent notices
       - supports `update_subscription` with `add_markets` and `delete_markets`
+      - an empty market filter means all markets, so adding markets to a subscription created without a filter narrows it: after `add_markets`, or a repeated `subscribe` naming markets, it receives only those markets. Removing the last market with `delete_markets` removes the filter, and the subscription receives every market again
     messages:
       corporateActionsDelta:
         $ref: '#/components/messages/corporateActionsDelta'
@@ -242,6 +255,7 @@ channels:
       - no additional channel-level auth beyond the authenticated WebSocket connection
       - receives every margin market; `market_ticker` filters are not supported
       - no snapshot on subscribe; a market's state is sent only when it next changes
+      - takes no subscription updates: an `update_subscription` with any action, and a repeated `subscribe`, that pass command validation return `ok` and change nothing. A command that fails validation returns that validation error instead (see the error code table). This channel never returns error code 13
     messages:
       marketLifecycleV2:
         $ref: '#/components/messages/marketLifecycleV2'
@@ -268,6 +282,7 @@ channels:
       - market specification optional
       - supports `market_ticker`/`market_tickers`
       - supports `update_subscription` with `add_markets` and `delete_markets` on a subscription that names markets. A subscription that names no markets cannot be updated; `update_subscription` and a repeated `subscribe` return error code 13
+      - on a subscription that names markets, removing its last market with `delete_markets` removes the filter: it then receives every market and still accepts `update_subscription`
       - messages carry no `seq`
     messages:
       ticker:
@@ -283,6 +298,8 @@ channels:
       - no additional channel-level auth beyond the authenticated WebSocket connection
       - market specification optional via `market_ticker` or `market_tickers`
       - supports `update_subscription` with `add_markets` and `delete_markets`
+      - a repeated `subscribe` or an `update_subscription` without `market_ticker`/`market_tickers` returns error code 14. That error and error code 13 on this channel carry no `id`
+      - an empty market filter means all markets, so adding markets to a subscription created without a filter narrows it: after `add_markets`, or a repeated `subscribe` naming markets, it receives only those markets. Removing the last market with `delete_markets` removes the filter, and the subscription receives trades in every market again
     messages:
       trade:
         $ref: '#/components/messages/trade'
@@ -297,6 +314,7 @@ channels:
       - authenticated connection
       - market specification optional via `market_ticker` or `market_tickers`
       - supports `update_subscription` with `add_markets` and `delete_markets`
+      - an empty market filter means all markets, so adding markets to a subscription created without a filter narrows it: after `add_markets`, or a repeated `subscribe` naming markets, it receives only those markets. Removing the last market with `delete_markets` removes the filter, and the subscription receives all your fills again
       - messages carry no `seq`
     messages:
       fill:
@@ -312,6 +330,7 @@ channels:
       - authenticated connection
       - market specification optional via `market_ticker` or `market_tickers` on the initial `subscribe`
       - supports `update_subscription` with `add_markets` and `delete_markets`; these, and a repeated `subscribe`, read only `market_tickers`
+      - an empty market filter means all markets, so adding markets to a subscription created without a filter narrows it: after `add_markets`, or a repeated `subscribe` naming markets, it receives only those markets. Removing the last market with `delete_markets` removes the filter, and the subscription receives all your orders again
       - messages carry no `seq`
     messages:
       userOrder:
@@ -949,7 +968,7 @@ components:
 
     subscribeCommandPayload:
       type: object
-      required: ["id", "cmd", "params"]
+      required: ["cmd", "params"]
       properties:
         id:
           $ref: '#/components/schemas/commandId'
@@ -1000,7 +1019,7 @@ components:
 
     unsubscribeCommandPayload:
       type: object
-      required: ["id", "cmd", "params"]
+      required: ["cmd", "params"]
       properties:
         id:
           $ref: '#/components/schemas/commandId'
@@ -1020,7 +1039,7 @@ components:
 
     updateSubscriptionCommandPayload:
       type: object
-      required: ["id", "cmd", "params"]
+      required: ["cmd", "params"]
       properties:
         id:
           $ref: '#/components/schemas/commandId'
@@ -1056,7 +1075,7 @@ components:
 
     listSubscriptionsCommandPayload:
       type: object
-      required: ["id", "cmd"]
+      required: ["cmd"]
       properties:
         id:
           $ref: '#/components/schemas/commandId'

@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/trading/place-orders'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Place Orders
@@ -641,7 +641,9 @@ A limit order also defines how long any unfilled amount remains active:
 > A successful response has one of the following statuses. When the order
 > fills fully or partially, the `tradeIDs` collection identifies the
 > resulting trades. When available, `transactionsHashes` contains their
-> transaction hashes:
+> transaction hashes (from December 14, 2026 on NEX, `POST /order` omits
+> `transactionsHashes` because settlement happens after the reply; see
+> [Settlement Updates](https://docs.polymarket.com/nex/trading-reference.md#settlement-updates)):
 >
 > | Status | Description |
 > | - | - |
@@ -1162,8 +1164,10 @@ Types](#market-order-types) for Fill or Kill (FOK).
 > Finally, check `success`. A FAK order may fill fully or partially. Any
 > unfilled remainder is canceled. Successful fills are identified by
 > `tradeIDs`. `transactionsHashes` contains any transaction hashes available
-> when the response is returned. A rejected order explains the failure in
-> `errorMsg`:
+> when the response is returned (from December 14, 2026 on NEX, `POST /order`
+> omits `transactionsHashes` and hashes arrive on `CONFIRMED`; see
+> [Settlement Updates](https://docs.polymarket.com/nex/trading-reference.md#settlement-updates)). A
+> rejected order explains the failure in `errorMsg`:
 >
 > ```json Success theme={null}
 > {

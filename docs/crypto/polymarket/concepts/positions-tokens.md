@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/concepts/positions-tokens'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Positions & Tokens
@@ -127,7 +127,7 @@ Your profit depends on how the market resolves compared to your entry price.
 
 ### Holding Rewards
 
-Polymarket pays a **4.00% annualized** Holding Reward based on your total position value in eligible markets. Your total position value is randomly sampled once each hour, and the reward is distributed daily. The rate is variable and subject to change at Polymarket's discretion.
+Polymarket pays Holding Rewards at a **5% annualized rate** based on the total value of your positions in eligible markets. Polymarket randomly samples that value once per hour and distributes rewards daily. The rate is variable and subject to change at Polymarket's discretion.
 
 ### Example - Selling Before Resolution
 

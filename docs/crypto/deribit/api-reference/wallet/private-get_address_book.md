@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/wallet/private-get_address_book
 api_type: JSON-RPC
-updated_at: 2026-12-08 19:02:28.074495
+updated_at: 2026-12-09 19:06:26.216870
 ---
 
 # private/get_address_book

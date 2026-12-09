@@ -10,12 +10,79 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/changelog/predictions'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Predictions Changelog
 
 > Important changes to Polymarket prediction markets, including the CLOB, APIs, web application, and mobile applications.
+
+**Dec 9, 2026**
+
+CLOB API updates: crypto taker delay, order book hash and approvals
+
+### Dec 18: Crypto Taker Delay Drops to 100 ms
+
+**Maintenance window: December 18, 2026, 10:00–11:00 am ET (15:00–16:00 UTC).**
+
+Crypto markets launch on NEX with the current **150 ms** taker delay. We plan
+to lower it to **100 ms** during this window. Delays on other markets stay the
+same.
+
+### Dec 29: Order Book Hash and pUSD Approvals
+
+**Maintenance window: December 29, 2026, 10:00–11:00 am ET (15:00–16:00 UTC).**
+
+#### Order Book Hash Becomes an Empty String
+
+The `hash` field on market-channel `book` messages and `price_changes[]`
+entries will become `""`. The field stays in the payload. Removing hash
+calculations helps the feed keep up as volume grows.
+
+If you check book hashes today, switch to `epoch` and `seq` to detect missed
+updates. They go live with NEX on **December 14**, and NEX keeps populating
+`hash` until the December 29 window, giving you time to switch.
+
+The latest TypeScript and Python SDKs already support sequencing. See
+[Market Feed Sequencing](https://docs.polymarket.com/nex/market-feed-sequencing.md) for examples and reference
+code.
+
+#### Only Maximum pUSD Approvals Will Be Accepted
+
+Partial pUSD allowances are supported at launch, but from December 29 only
+the maximum allowance will be accepted. Orders from wallets with a partial
+allowance will be rejected for insufficient allowance, even if the allowance
+covers the order.
+
+**Dec 9, 2026**
+
+Docs: legacy fee fields marked deprecated
+
+Documentation update only; API behavior is unchanged. Since CLOB V2, fees are
+set at match time from each market's fee schedule. These legacy fields never
+carried the fee rate, so the docs now mark them deprecated:
+
+* **`GET /fee-rate` and `GET /fee-rate/{token_id}`**: `base_fee` is `1000` when
+  the market charges fees and `0` when it does not.
+* **`fee_rate_bps`** on CLOB trades, `trade` and `last_trade_price` WebSocket
+  events, and maker order entries: always `0` or empty.
+* **Base fee fields** on market responses (`mbf`, `tbf`, `maker_base_fee`,
+  `taker_base_fee`, `makerBaseFee`, `takerBaseFee`): the same legacy flag as
+  `base_fee`.
+
+To check whether a market charges fees, use Gamma's `feesEnabled` or check that
+`fd` is present on `GET /clob-markets/{condition_id}`. Read the fee rate,
+exponent, and taker-only flag from the market's fee schedule (`feeSchedule` on
+Gamma, `fd` on the CLOB). See
+[Trading Fees](https://docs.polymarket.com/market-data/market-details.md#trading-fees).
+
+**Dec 9, 2026**
+
+Holding Rewards rate increases to 5%
+
+At **00:00 UTC on December 9, 2026**, the annualized Holding Rewards rate is scheduled to increase from **3.25% to 5%** in all markets with Holding Rewards enabled. The rate is variable and subject to change at Polymarket's discretion.
+
+See [Holding Rewards](https://docs.polymarket.com/concepts/positions-tokens.md#holding-rewards) for how rewards are calculated and paid.
 
 **Dec 4, 2026**
 

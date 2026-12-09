@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/hk-stocks/change-log
 api_type: Changelog
-updated_at: 2026-12-08 18:33:21.382690
+updated_at: 2026-12-09 18:34:11.402445
 ---
 
 # Change Log
@@ -15,7 +15,7 @@ The latest update: 2026-12-01
 
 - Added the HK Stocks Trading REST API under `/sapi/v1/equity-hk/*`:
   - Market Data: `GET /market/exchangeInfo`, `GET /market/tokenized-assets`, `GET /market/quote`,
-    `GET /fx/rate`, `GET /market/depth` (L2, whitelist).
+    `GET /fx/rate`.
   - Trade: `POST /order/place`, `GET /order/preview`, `GET /order/max-quantity`,
     `POST /order/cancel`, `POST /order/cancel-all`, `GET /order/open-orders`, `GET /order/history`,
     `GET /order/detail`, `GET /trade/history`.
@@ -36,7 +36,7 @@ The latest update: 2026-12-01
 ### 新增港股交易模块
 
 - 新增 `/sapi/v1/equity-hk/*` 港股交易 REST API：
-  - 行情：`GET /market/exchangeInfo`、`GET /market/tokenized-assets`、`GET /market/quote`、`GET /fx/rate`、`GET /market/depth`（L2，白名单）。
+  - 行情：`GET /market/exchangeInfo`、`GET /market/tokenized-assets`、`GET /market/quote`、`GET /fx/rate`。
   - 交易：`POST /order/place`、`GET /order/preview`、`GET /order/max-quantity`、`POST /order/cancel`、`POST /order/cancel-all`、`GET /order/open-orders`、`GET /order/history`、`GET /order/detail`、`GET /trade/history`。
   - 代币化：`POST /tokenized/mint`、`POST /tokenized/redeem`、`GET /tokenized/convert-status`、`GET /tokenized/history`。
   - 账户：`POST /account/disclaimer`。

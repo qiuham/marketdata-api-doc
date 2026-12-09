@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/discount-buy/position
 api_type: REST
-updated_at: 2026-12-08 18:53:00.656091
+updated_at: 2026-12-09 18:54:26.999280
 ---
 
 # Get Position Info

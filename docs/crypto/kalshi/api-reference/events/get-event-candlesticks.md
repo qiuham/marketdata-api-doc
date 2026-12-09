@@ -10,12 +10,15 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/events/get-event-candlesticks'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Get Event Candlesticks
 
->  End-point for returning aggregated data across all markets corresponding to an event.
+> Endpoint for returning candlesticks for every market in an event. `market_candlesticks` holds one array of candlesticks per market, in the same order as `market_tickers`.
+
+One response covers at most 5,000 candlestick periods in total across the event's markets. A larger request is not rejected: the range is cut short at the end, and `adjusted_end_ts` gives the end timestamp that was used. `start_ts` and `end_ts` must be in seconds; millisecond values are rejected with 400 `bad_request`.
+
 
 
 
@@ -76,7 +79,17 @@ paths:
       tags:
         - events
       summary: Get Event Candlesticks
-      description: ' End-point for returning aggregated data across all markets corresponding to an event.'
+      description: >
+        Endpoint for returning candlesticks for every market in an event.
+        `market_candlesticks` holds one array of candlesticks per market, in the
+        same order as `market_tickers`.
+
+
+        One response covers at most 5,000 candlestick periods in total across
+        the event's markets. A larger request is not rejected: the range is cut
+        short at the end, and `adjusted_end_ts` gives the end timestamp that was
+        used. `start_ts` and `end_ts` must be in seconds; millisecond values are
+        rejected with 400 `bad_request`.
       operationId: GetMarketCandlesticksByEvent
       parameters:
         - name: ticker
@@ -164,8 +177,10 @@ components:
           type: integer
           format: int64
           description: >-
-            Adjusted end timestamp if the requested candlesticks would be larger
-            than maxAggregateCandidates.
+            End timestamp (Unix seconds) of the range the response covers. Equal
+            to the requested `end_ts` unless the request spans more than 5,000
+            candlestick periods in total across the event's markets, in which
+            case it is earlier.
     MarketCandlestick:
       type: object
       required:
@@ -281,15 +296,11 @@ components:
         min_dollars:
           $ref: '#/components/schemas/FixedPointDollars'
           nullable: true
-          description: >-
-            Minimum close price of any market during the candlestick period (in
-            dollars).
+          description: Not populated. This field is always omitted from the response.
         max_dollars:
           $ref: '#/components/schemas/FixedPointDollars'
           nullable: true
-          description: >-
-            Maximum close price of any market during the candlestick period (in
-            dollars).
+          description: Not populated. This field is always omitted from the response.
     FixedPointCount:
       type: string
       description: >-

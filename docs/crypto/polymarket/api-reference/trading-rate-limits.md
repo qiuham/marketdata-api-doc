@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/api-reference/trading-rate-limits'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # CLOB Trading Rate Limits
@@ -109,6 +109,28 @@ tuned. Polymarket will provide advance notice of significant changes.
 
 Call [`GET /v1/user/rate-limit-tier`](https://docs.polymarket.com/api-reference/account/get-rate-limit-tier)
 to read the tier currently assigned to your signer.
+
+### Rate-Limit Multiplier
+
+A global multiplier scales the limits of every tier. It is currently `1.0`, so
+the limits in the table above apply unchanged.
+
+`GET /v1/user/rate-limit-tier` returns two fields for it:
+
+| Field | Description |
+| - | - |
+| `rate_limit_multiplier` | Multiplier in effect, greater than `0` and at most `1` |
+| `effective_limits` | Your tier's limits after the multiplier: `order_rate_per_sec`, `order_burst`, `cancel_rate_per_sec`, `cancel_burst` |
+
+How the multiplier applies:
+
+* Order rate, order burst and cancel rate are multiplied by it and rounded
+  down, with a minimum of `1`.
+* Cancel burst is not scaled.
+* A new multiplier takes effect on your next request.
+
+`tier_details` keeps the tier's unscaled limits. Pace requests and size batches
+against `effective_limits`.
 
 ## Response Headers
 

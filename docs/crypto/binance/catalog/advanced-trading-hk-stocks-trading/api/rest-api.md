@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/advanced-trading-hk-stocks-trading/api/rest-api
 api_type: REST
-updated_at: 2026-12-08 18:51:36.445032
+updated_at: 2026-12-09 18:52:44.839055
 ---
 
 # HK Stocks Trading REST API
@@ -25,7 +25,6 @@ Binance 港股交易 REST API（HKEX）。所有接口位于 `/sapi/v1/equity-hk
 - `GET /sapi/v1/equity-hk/market/tokenized-assets` — Tokenized Assets (MARKET_DATA)
 - `GET /sapi/v1/equity-hk/market/quote` — Latest Quote (MARKET_DATA)
 - `GET /sapi/v1/equity-hk/fx/rate` — FX Rate (MARKET_DATA)
-- `GET /sapi/v1/equity-hk/market/depth` — Depth Snapshot (L2) (MARKET_DATA)
 - `POST /sapi/v1/equity-hk/order/place` — Place Order (TRADE)
 - `GET /sapi/v1/equity-hk/order/preview` — Order Preview (USER_DATA)
 - `GET /sapi/v1/equity-hk/order/max-quantity` — Max Buy Quantity (USER_DATA)
@@ -214,60 +213,6 @@ Operation ID: `fxRate`
 | [].currency | string |  | Fiat currency, always `HKD` for Hong Kong stocks.<br>法币币种，港股恒为 `HKD`。<br>例: `HKD` |
 | [].quoteAsset | string |  | Quote asset, i.e. the asset actually frozen / debited. Always `USDC` for now.<br>计价资产，即实际被冻结 / 扣款的币种。目前恒为 `USDC`。<br>例: `USDC` |
 | [].fxRate | string |  | How many `currency` per 1 `quoteAsset`, i.e. HKD per 1 USDC.<br>1 quoteAsset 兑多少 currency，即 1 USDC 换多少 HKD。<br>例: `7.72682` |
-
-## Depth Snapshot (L2) (MARKET_DATA)（L2 深度快照 (MARKET_DATA)）
-
-`GET /sapi/v1/equity-hk/market/depth`
-
-Returns the 10-level depth snapshot (top 10 bids and asks) of a single Hong Kong stock. **Open to whitelisted market makers only.**
-
-The endpoint is closed to everyone by default. Access is granted per UID: callers that have not been enabled get `-99020`. Contact Binance to request access.
-
-**Purpose**: the WS stream `{symbol}@depth_10@hk` pushes increments only (a full snapshot is re-sent only when the upstream feed refreshes). Clients call this endpoint first to initialize the local order book, then align subsequent increments using `lastUpdateId`.
-
-**Whitelist rules**
-
-- The check uses the `userId` of the signing API key: for a sub-account API key, the sub-account UID must be configured; configuring only the master account has no effect.
-- Callers not on the list get `-99020 Not a valid whitelisted user id.`. The whitelist check runs before symbol validation, so outsiders cannot probe whether a ticker exists.
-- **Fail closed**: callers that are not enabled, or any call when the access list cannot be read, are rejected — L2 is licensed exchange data, so the failure direction is "no depth", not "open to all".
-- Only the UID is checked; no CN-entity gate is applied (unlike the WebSocket L2 rules, see [WebSocket Streams](https://developers.binance.com/en/docs/products/hk-stocks/websocket-streams-general-info)).
-
-When the upstream has no depth yet (e.g. market closed, no data available), the endpoint does not error: it returns empty `bids` / `asks` and a `null` `lastUpdateId`. Retry later; do not conclude the ticker is untradable.
-
-返回单只港股的十档深度快照（前 10 档买卖盘）。**仅对白名单做市商开放。**
-
-本接口默认对所有人关闭。按 UID 开通：未开通的调用方返回 `-99020`。需要开通请联系 Binance。
-
-**用途**：WS `{symbol}@depth_10@hk` 只推增量（上游行情刷新时才补一次全量），客户端先调本接口拿快照初始化本地盘口，再用 `lastUpdateId` 对齐后续增量。
-
-**白名单规则**
-
-- 按签名 API key 对应的 `userId` 比对：用子账号 API key 调用时须配子账号 UID，只配母账号不生效。
-- 不在名单内返回 `-99020 Not a valid whitelisted user id.`。白名单先于 symbol 校验，名单外的调用方无法借此探测 ticker 是否存在。
-- **失败即拒绝**：未开通的调用方，或名单读取失败时的所有调用，一律被拒绝——L2 是交易所授权数据，失败方向是拿不到深度，而不是全网放开。
-- 只校验 UID，不叠加 CN 实体闸（与 WebSocket 的 L2 规则不同，见 [WebSocket 行情与推送](https://developers.binance.com/zh-CN/docs/products/hk-stocks/websocket-streams-general-info)）。
-
-上游暂无深度（如未开市、暂无数据）时不报错，返回空 `bids` / `asks`、`lastUpdateId` 为 `null`。拿到空盘口请稍后重试，不要据此判断 ticker 不可交易。
-
-权重: 1
-
-Operation ID: `depthSnapshot`
-
-### 参数
-
-| 名称 | 位置 | 类型 | 必填 | 说明 |
-|---|---|---|---|---|
-| X-MBX-APIKEY | header | string | 是 | An API Key is required to access this endpoint and must be included in the request headers. To create an API Key, refer to: [https://www.binance.com/en/support/faq/detail/360002502072](https://www.binance.com/en/support/faq/detail/360002502072).<br>访问此接口需要 API Key，并且必须在请求头中携带。关于如何创建 API Key，请参考：[https://www.binance.com/cn/support/faq/detail/360002502072](https://www.binance.com/cn/support/faq/detail/360002502072)。<br>例: `API_KEY` |
-| symbol | query | string | 是 | Ticker, e.g. `00700`. Single symbol only. An unlisted ticker returns `SYMBOL_NOT_EXISTS`.<br>ticker，如 `00700`。只支持单个。未上架返回 `SYMBOL_NOT_EXISTS`。<br>例: `00700` |
-
-### 响应 200：Depth Snapshot / L2 深度快照响应
-
-| 字段 | 类型 | 必填 | 说明 |
-|---|---|---|---|
-| symbol | string |  | Ticker.<br>ticker。<br>例: `00700` |
-| lastUpdateId | integer (int64) |  | Update sequence of the snapshot, used to align with WS increments. `null` when the upstream has no depth yet.<br>快照对应的更新序号，用于与 WS 增量对齐。上游暂无深度时为 `null`。<br>例: `1790000000123` |
-| bids | string[][] |  | Bids, each level `[price, quantity]` (both strings; price in HKD, quantity in shares), price high to low, up to 10 levels.<br>买盘，每档 `[price, quantity]`（均为字符串，价格 HKD、数量为股数），价格从高到低，最多 10 档。 |
-| asks | string[][] |  | Asks, each level `[price, quantity]`, price low to high, up to 10 levels.<br>卖盘，每档 `[price, quantity]`，价格从低到高，最多 10 档。 |
 
 ## Place Order (TRADE)（下单 (TRADE)）
 

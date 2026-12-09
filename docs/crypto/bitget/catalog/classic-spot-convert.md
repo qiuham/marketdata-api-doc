@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/classic-spot-convert
 api_type: REST
-updated_at: 2026-12-08 19:04:26.949621
+updated_at: 2026-12-09 19:08:19.883773
 ---
 
 # Classic Spot Convert API

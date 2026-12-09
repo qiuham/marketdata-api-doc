@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN/earn
 api_type: Earn
-updated_at: 2026-12-08 18:59:23.001389
+updated_at: 2026-12-09 19:02:24.684958
 ---
 
 # Earn
@@ -5665,89 +5665,36 @@ WARNING
 
 #  模型
 
-##  ListEarnFixedTermProductsByAssetResponse
+##  AutoInvestCoinsItem
+
+支持定投的币种项
 
 类型 | 约束  
 ---|---  
-object | required: ["code","message","data","timestamp"]  
+object | required: ["key","value","asset_icon_url"]  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-code | integer | Required |  | 返回码，0 表示成功  
-message | string | Required |  | 返回信息  
-data | object | Required | required: ["list"] | 产品列表数据  
-timestamp | integer | Required |  | 响应时间戳（秒）  
-  
-**data**
-
-产品列表数据
-
-类型 | 约束  
----|---  
-object | required: ["list"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-list | array | Required |  | 产品列表  
-  
-**data / list**
-
-产品列表
-
-类型 | 约束  
----|---  
-array |   
-  
-**data / list / items**
-
-定期理财产品（精简）
-
-类型 | 约束  
----|---  
-FixedTermProductSimple |   
+key | string | Required |  | 币种代码  
+value | string | Required |  | 币种名称  
+asset_icon_url | string | Required |  | 币种图标URL  
+sort | integer(int64) | Optional |  | 排序  
       
     
     {
-      "code": 0,
-      "message": "string",
-      "data": {
-        "list": [
-          {}
-        ]
-      },
-      "timestamp": 0
+      "key": "string",
+      "value": "string",
+      "asset_icon_url": "string",
+      "sort": 0
     }
     
     
 
-##  DualOrderRefundParams
+##  DualModifyOrderReinvestParams
 
-双币订单提前赎回请求
-
-类型 | 约束  
----|---  
-object | required: ["order_id","req_id"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-order_id | string | Required |  | 订单ID  
-req_id | string | Required |  | 请求ID，由order-refund-preview返回  
-      
-    
-    {
-      "order_id": "string",
-      "req_id": "string"
-    }
-    
-    
-
-##  DualProjectRecommend
+双币订单复投修改请求
 
 类型 | 约束  
 ---|---  
@@ -5757,220 +5704,128 @@ object |
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-id | integer(int64) | Optional |  | 项目ID  
-category | integer(int32) | Optional |  | 策略类别  
-type | string | Optional |  | call: 高卖 put: 低买  
-invest_currency | string | Optional |  | 投资币种  
-exercise_currency | string | Optional |  | 行权币种  
-apy_display | string | Optional |  | 年化收益率  
-exercise_price | string | Optional |  | 行权价格  
-delivery_timest | integer(int64) | Optional |  | 结算时间  
-min_amount | string | Optional |  | 最小投资金额  
-max_amount | string | Optional |  | 最大投资金额  
-min_copies | integer(int64) | Optional |  | 最小份数  
-max_copies | integer(int64) | Optional |  | 最大份数  
-invest_days | integer(int64) | Optional |  | 锁仓天数  
-invest_hours | string | Optional |  | 锁仓小时数  
+order_id | integer(int64) | Optional |  | 订单ID  
+status | integer(int32) | Optional |  | 0: 关闭 1: 开启  
+effective_time_duration | integer(int64) | Optional |  | 生效时长(秒)，默认1天(86400)  
       
     
     {
-      "id": 0,
-      "category": 0,
-      "type": "string",
-      "invest_currency": "string",
-      "exercise_currency": "string",
-      "apy_display": "string",
-      "exercise_price": "string",
-      "delivery_timest": 0,
-      "min_amount": "string",
-      "max_amount": "string",
-      "min_copies": 0,
-      "max_copies": 0,
-      "invest_days": 0,
-      "invest_hours": "string"
+      "order_id": 0,
+      "status": 0,
+      "effective_time_duration": 0
     }
     
     
 
-##  OrderListStruct
+##  AutoInvestConfigItem
+
+投资币种配置项
 
 类型 | 约束  
 ---|---  
-object | required: ["page","pageSize","pageCount","totalCount","list"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-page | integer | Required |  | 页  
-pageSize | integer | Required |  | 每页条数  
-pageCount | integer | Required |  | 总页数  
-totalCount | integer | Required |  | 总条数  
-list | array | Required |  |   
-  
-**list**
-
-类型 | 约束  
----|---  
-array |   
-  
-**list / items**
-
-类型 | 约束  
----|---  
-object | required: ["pid","coin","amount","type","status","redeem_stamp","createStamp","exchange_amount","fee"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-pid | integer | Required |  | 项目ID  
-coin | string | Required |  | 质押赎回币种  
-amount | string | Required |  | 金额  
-type | integer | Required |  | 类型 0-质押 1-赎回  
-status | integer | Required |  | 状态 1-成功 3-延迟赎回中 6-赎回撤销订单  
-redeem_stamp | integer | Required |  | 赎回到账时间  
-createStamp | integer | Required |  | 订单时间  
-exchange_amount | string | Required |  | 兑换汇率  
-fee | string | Required |  | 手续费  
-      
-    
-    {
-      "page": 0,
-      "pageSize": 0,
-      "pageCount": 0,
-      "totalCount": 0,
-      "list": [
-        {
-          "pid": 0,
-          "coin": "string",
-          "amount": "string",
-          "type": 0,
-          "status": 0,
-          "redeem_stamp": 0,
-          "createStamp": 0,
-          "exchange_amount": "string",
-          "fee": "string"
-        }
-      ]
-    }
-    
-    
-
-##  SwapCoin
-
-链上挖矿
-
-类型 | 约束  
----|---  
-object | required: ["coin","side","amount"]  
+object | required: ["coin","max_limit"]  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
 coin | string | Required |  | 币种  
-side | integer | Required |  | 0-质押, 1-赎回  
-amount | string | Required |  | 数量  
-pid | integer | Optional |  | DEFI类挖矿协议ID  
+max_limit | string | Required |  | 投资上限  
       
     
     {
       "coin": "string",
-      "side": 0,
-      "amount": "string",
-      "pid": 0
+      "max_limit": "string"
     }
     
     
 
-##  AutoInvestPlanDetail
+##  PlaceDualStockInvestmentOrderParams
 
-定投计划详情
+双币股票下单请求
 
 类型 | 约束  
 ---|---  
-object | required: ["id","name","create_time","update_time","user_id","money","amount","period_type","period_day","period_hour","portfolio","next_time","period","fund_source","fund_flow"]  
+object | required: ["plan_id","amount"]  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-id | integer(int64) | Required |  | 计划ID  
-version | integer(int64) | Optional |  | 计划版本  
-name | string | Required |  | 计划名称  
-create_time | integer(int64) | Required |  | 创建时间（Unix 时间戳）  
-update_time | integer(int64) | Required |  | 更新时间（Unix 时间戳）  
-user_id | integer(int64) | Required |  | 用户ID  
-money | string | Required |  | 计价币种  
-amount | string | Required |  | 每期投资金额  
-period_type | string | Required |  | 周期类型（如 monthly）  
-period_day | integer(int64) | Required |  | 周期日  
-period_hour | integer(int64) | Required |  | 周期小时  
-portfolio | array | Required |  | 投资组合  
-next_time | integer(int64) | Required |  | 下次执行时间（Unix 时间戳）  
-period | integer(int64) | Required |  | 已执行期数  
-fund_source | string | Required |  | 资金来源（spot/earn）  
-fund_flow | string | Required |  | 资金流向（auto_invest/earn）  
+plan_id | string | Required |  | 项目ID  
+amount | string | Required |  | 申购金额  
+text | string | Optional |  | 订单自定义信息，用户可以用该字段设置自定义 ID，用户自定义字段必须满足以下条件：  
   
-**portfolio**
+1\. 必须以 `t-` 开头  
+2\. 不计算 `t-` ，长度不能超过 28 字节  
+3\. 输入内容只能包含数字、字母、下划线(_)、中划线(-) 或者点(.)  
+hit_spot | integer | Optional | enum: [0,1] | 低买（put）时是否勾选现货账户出资，`1` 为勾选，未传或非 `1` 视为未勾选  
+hit_stock | integer | Optional | enum: [0,1] | 低买（put）时是否勾选股票账户出资，`1` 为勾选，未传或非 `1` 视为未勾选  
+hit_simple | integer | Optional | enum: [0,1] | 低买（put）时是否勾选余币宝（简单赚币）账户出资，`1` 为勾选，未传或非 `1` 视为未勾选  
+      
+    
+    {
+      "plan_id": "string",
+      "amount": "string",
+      "text": "string",
+      "hit_spot": 1,
+      "hit_stock": 0,
+      "hit_simple": 0
+    }
+    
+    
 
-投资组合
+##  DualGetOrders
 
 类型 | 约束  
 ---|---  
-array |   
-  
-**portfolio / items**
-
-定投计划投资组合项
-
-类型 | 约束  
----|---  
-object | required: ["asset","ratio","cum_invest","cum_hold","cum_redeem","avg_price","redeem_status","lend_amount"]  
+object |   
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-asset | string | Required |  | 币种  
-ratio | string | Required |  | 占比  
-cum_invest | string | Required |  | 累计投入  
-cum_hold | string | Required |  | 累计持仓  
-cum_redeem | string | Required |  | 累计赎回  
-avg_price | string | Required |  | 平均成本价  
-redeem_status | integer(int64) | Required |  | 赎回状态  
-lend_amount | string | Required |  | 出借数量  
+id | integer(int32) | Optional |  | 订单ID  
+plan_id | integer(int32) | Optional |  | 项目ID  
+invest_amount | string | Optional |  | 投资数量  
+settlement_amount | string | Optional |  | 结算数量  
+create_time | integer(int32) | Optional |  | 创建时间  
+complete_time | integer(int32) | Optional |  | 完成时间  
+status | string | Optional |  | 状态:  
+  
+`INIT`-创建  
+`SETTLEMENT_SUCCESS`-结算成功  
+`SETTLEMENT_PROCESSING`-结算中  
+`CANCELED`-取消  
+`FAILED`-失败  
+invest_currency | string | Optional |  | 投资币种  
+exercise_currency | string | Optional |  | 行权币种  
+exercise_price | string | Optional |  | 行权价格  
+settlement_price | string | Optional |  | 结算价格  
+settlement_currency | string | Optional |  | 结算币种  
+apy_display | string | Optional |  | 年化收益率  
+apy_settlement | string | Optional |  | 结算年化收益率  
+delivery_time | integer(int32) | Optional |  | 结算时间  
+text | string | Optional |  | 订单自定义信息  
       
     
     {
       "id": 0,
-      "version": 0,
-      "name": "string",
+      "plan_id": 0,
+      "invest_amount": "string",
+      "settlement_amount": "string",
       "create_time": 0,
-      "update_time": 0,
-      "user_id": 0,
-      "money": "string",
-      "amount": "string",
-      "period_type": "string",
-      "period_day": 0,
-      "period_hour": 0,
-      "portfolio": [
-        {
-          "asset": "string",
-          "ratio": "string",
-          "cum_invest": "string",
-          "cum_hold": "string",
-          "cum_redeem": "string",
-          "avg_price": "string",
-          "redeem_status": 0,
-          "lend_amount": "string"
-        }
-      ],
-      "next_time": 0,
-      "period": 0,
-      "fund_source": "string",
-      "fund_flow": "string"
+      "complete_time": 0,
+      "status": "string",
+      "invest_currency": "string",
+      "exercise_currency": "string",
+      "exercise_price": "string",
+      "settlement_price": "string",
+      "settlement_currency": "string",
+      "apy_display": "string",
+      "apy_settlement": "string",
+      "delivery_time": 0,
+      "text": "string"
     }
     
     
@@ -6012,7 +5867,28 @@ fund_source | string | Optional |  | 资金来源
     
     
 
-##  ListEarnFixedTermHistoryResponse
+##  AutoInvestPlanStop
+
+停止定投计划请求
+
+类型 | 约束  
+---|---  
+object | required: ["plan_id"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+plan_id | integer(int64) | Required |  | 计划ID  
+      
+    
+    {
+      "plan_id": 0
+    }
+    
+    
+
+##  CreateEarnFixedTermPreRedeemResponse
 
 类型 | 约束  
 ---|---  
@@ -6024,52 +5900,20 @@ object |
 ---|---|---|---|---  
 code | integer | Optional |  | 返回码，0 表示成功  
 message | string | Optional |  | 返回信息  
-data | object | Optional |  |   
+data | object | Optional |  | 赎回结果（成功时为空对象）  
 timestamp | integer | Optional |  | 响应时间戳（秒）  
-  
-**data**
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-list | array | Optional |  |   
-total | integer | Optional |  | 总记录数  
-  
-**data / list**
-
-类型 | 约束  
----|---  
-array |   
-  
-**data / list / items**
-
-定期理财历史记录
-
-类型 | 约束  
----|---  
-FixedTermHistoryRecord | required: ["id","user_id","asset","product_id","status","create_time","create_at"]  
       
     
     {
       "code": 0,
       "message": "string",
-      "data": {
-        "list": [
-          {}
-        ],
-        "total": 0
-      },
+      "data": {},
       "timestamp": 0
     }
     
     
 
-##  DualOrderRefundPreview
+##  DualGetPlans
 
 类型 | 约束  
 ---|---  
@@ -6079,127 +5923,37 @@ object |
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-create_timest | integer(int64) | Optional |  | 订单创建时间戳  
-delivery_timest | integer(int64) | Optional |  | 订单交付时间戳  
-exercise_price | string | Optional |  | 行权价格  
-invest_amount | string | Optional |  | 投资金额  
-invest_currency | string | Optional |  | 投资币种  
-name | string | Optional |  | 订单名称标识  
-order_id | integer(int64) | Optional |  | 订单ID  
-req_id | string | Optional |  | 实际赎回使用的请求 ID，由 GET /earn/dual/order-refund-preview 返回；POST /earn/dual/order-refund 的请求必填 order_id 和 req_id。  
-refund_service_charge | integer(int64) | Optional |  | 退款手续费  
-settle_price | string | Optional |  | 结算价格  
-settlement_amount | string | Optional |  | 结算金额  
-settlement_currency | string | Optional |  | 结算币种  
-settlement_interest | string | Optional |  | 结算利息  
-settlement_principle | string | Optional |  | 结算本金  
+id | integer(int32) | Optional |  | 项目ID  
+instrument_name | string | Optional |  | 项目名称  
 type | string | Optional |  | call: 高卖 put: 低买  
-money_back_timest | integer(int64) | Optional |  | 赎回时间  
+invest_currency | string | Optional |  | 投资币种  
+exercise_currency | string | Optional |  | 行权币种  
+exercise_price | number(double) | Optional |  | 行权价格  
+delivery_time | integer(int32) | Optional |  | 结算时间  
+apy_display | string | Optional |  | 年化收益率  
+min_amount | string | Optional |  | 最小投资金额  
+start_time | integer(int32) | Optional |  | 开始时间  
+end_time | integer(int32) | Optional |  | 结束时间  
+status | string | Optional |  | 状态:  
+  
+`NOTSTARTED`-未开始  
+`ONGOING`-进行中  
+`ENDED`-已结束  
       
     
     {
-      "create_timest": 0,
-      "delivery_timest": 0,
-      "exercise_price": "string",
-      "invest_amount": "string",
-      "invest_currency": "string",
-      "name": "string",
-      "order_id": 0,
-      "req_id": "string",
-      "refund_service_charge": 0,
-      "settle_price": "string",
-      "settlement_amount": "string",
-      "settlement_currency": "string",
-      "settlement_interest": "string",
-      "settlement_principle": "string",
+      "id": 0,
+      "instrument_name": "string",
       "type": "string",
-      "money_back_timest": 0
-    }
-    
-    
-
-##  AutoInvestPlanCreate
-
-创建定投计划请求
-
-类型 | 约束  
----|---  
-object | required: ["plan_money","plan_amount","plan_period_type","plan_period_day","plan_period_hour","items"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-plan_name | string | Optional |  | 计划名称。长度 0~50 字符  
-plan_des | string | Optional |  | 计划描述  
-plan_money | string | Required |  | 计价货币，支持USDT，BTC  
-plan_amount | string | Required |  | 每期定投金额，须 > 0，且不超过该计价货币配置的单笔最大金额  
-plan_period_type | string | Required |  | 枚举 daily、weekly、biweekly、monthly、hourly、4-hourly  
-plan_period_day | integer(int64) | Required |  | 周期日。monthly 时表示每月第几天 1~30；weekly/biweekly 时表示周几 1~7（1=周一）；daily/hourly/4-hourly 时忽略  
-plan_period_hour | integer(int64) | Required |  | 几点执行定投 0-23  
-items | array | Required |  | 投资组合，不可重复 asset；所有项的 ratio 之和须为 100  
-fund_source | string | Optional |  | 资金来源 spot 或 earn，默认 spot  
-fund_flow | string | Optional |  | 资金流向 auto_invest 或 earn，默认 auto_invest  
-type | integer(int64) | Optional |  | 0 普通创建, 1 快速投资  
-  
-**items**
-
-投资组合，不可重复 asset；所有项的 ratio 之和须为 100
-
-类型 | 约束  
----|---  
-array |   
-  
-**items / items**
-
-类型 | 约束  
----|---  
-object | required: ["asset","ratio"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-asset | string | Required |  | 投资币种，如 BTC；需为已启用且市场存在；同一 plan 内不可重复  
-ratio | string | Required |  | 该币种在组合中的占比，所有 items 的 ratio 之和必须为100  
-      
-    
-    {
-      "plan_name": "string",
-      "plan_des": "string",
-      "plan_money": "string",
-      "plan_amount": "string",
-      "plan_period_type": "string",
-      "plan_period_day": 0,
-      "plan_period_hour": 0,
-      "items": [
-        {
-          "asset": "string",
-          "ratio": "string"
-        }
-      ],
-      "fund_source": "string",
-      "fund_flow": "string",
-      "type": 0
-    }
-    
-    
-
-##  EarnFixedTermPreRedeemRequest
-
-类型 | 约束  
----|---  
-object | required: ["order_id"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-order_id | string | Required |  | 订单ID  
-      
-    
-    {
-      "order_id": "5862476630"
+      "invest_currency": "string",
+      "exercise_currency": "string",
+      "exercise_price": 0,
+      "delivery_time": 0,
+      "apy_display": "string",
+      "min_amount": "string",
+      "start_time": 0,
+      "end_time": 0,
+      "status": "string"
     }
     
     
@@ -6229,90 +5983,6 @@ text | string | Optional |  | 订单自定义信息，用户可以用该字段�
       "plan_id": "string",
       "amount": "string",
       "text": "string"
-    }
-    
-    
-
-##  AutoInvestPlanAddPosition
-
-立即加仓请求
-
-类型 | 约束  
----|---  
-object | required: ["plan_id","amount"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-plan_id | integer(int64) | Required |  | 计划ID  
-amount | string | Required |  | 金额  
-      
-    
-    {
-      "plan_id": 0,
-      "amount": "string"
-    }
-    
-    
-
-##  ListEarnFixedTermLendsResponse
-
-类型 | 约束  
----|---  
-object | required: ["code","message","data","timestamp"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-code | integer | Required |  | 返回码，0 表示成功  
-message | string | Required |  | 返回信息  
-data | object | Required | required: ["list","total"] | 申购订单列表数据  
-timestamp | integer | Required |  | 响应时间戳（秒）  
-  
-**data**
-
-申购订单列表数据
-
-类型 | 约束  
----|---  
-object | required: ["list","total"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-list | array | Required |  | 申购订单列表  
-total | integer | Required |  | 总记录数  
-  
-**data / list**
-
-申购订单列表
-
-类型 | 约束  
----|---  
-array |   
-  
-**data / list / items**
-
-定期理财申购订单
-
-类型 | 约束  
----|---  
-FixedTermLendOrder |   
-      
-    
-    {
-      "code": 0,
-      "message": "string",
-      "data": {
-        "list": [
-          {}
-        ],
-        "total": 0
-      },
-      "timestamp": 0
     }
     
     
@@ -6443,6 +6113,67 @@ amount | string | Required |  |
     
     
 
+##  ListEarnFixedTermLendsResponse
+
+类型 | 约束  
+---|---  
+object | required: ["code","message","data","timestamp"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+code | integer | Required |  | 返回码，0 表示成功  
+message | string | Required |  | 返回信息  
+data | object | Required | required: ["list","total"] | 申购订单列表数据  
+timestamp | integer | Required |  | 响应时间戳（秒）  
+  
+**data**
+
+申购订单列表数据
+
+类型 | 约束  
+---|---  
+object | required: ["list","total"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+list | array | Required |  | 申购订单列表  
+total | integer | Required |  | 总记录数  
+  
+**data / list**
+
+申购订单列表
+
+类型 | 约束  
+---|---  
+array |   
+  
+**data / list / items**
+
+定期理财申购订单
+
+类型 | 约束  
+---|---  
+FixedTermLendOrder |   
+      
+    
+    {
+      "code": 0,
+      "message": "string",
+      "data": {
+        "list": [
+          {}
+        ],
+        "total": 0
+      },
+      "timestamp": 0
+    }
+    
+    
+
 ##  FixedTermLendRequest
 
 申购请求
@@ -6476,78 +6207,103 @@ sub_business | integer | Optional |  | 子业务类型
     
     
 
-##  PlaceDualStockInvestmentOrderParams
+##  SwapCoin
 
-双币股票下单请求
+链上挖矿
 
 类型 | 约束  
 ---|---  
-object | required: ["plan_id","amount"]  
+object | required: ["coin","side","amount"]  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-plan_id | string | Required |  | 项目ID  
-amount | string | Required |  | 申购金额  
-text | string | Optional |  | 订单自定义信息，用户可以用该字段设置自定义 ID，用户自定义字段必须满足以下条件：  
-  
-1\. 必须以 `t-` 开头  
-2\. 不计算 `t-` ，长度不能超过 28 字节  
-3\. 输入内容只能包含数字、字母、下划线(_)、中划线(-) 或者点(.)  
-hit_spot | integer | Optional | enum: [0,1] | 低买（put）时是否勾选现货账户出资，`1` 为勾选，未传或非 `1` 视为未勾选  
-hit_stock | integer | Optional | enum: [0,1] | 低买（put）时是否勾选股票账户出资，`1` 为勾选，未传或非 `1` 视为未勾选  
-hit_simple | integer | Optional | enum: [0,1] | 低买（put）时是否勾选余币宝（简单赚币）账户出资，`1` 为勾选，未传或非 `1` 视为未勾选  
+coin | string | Required |  | 币种  
+side | integer | Required |  | 0-质押, 1-赎回  
+amount | string | Required |  | 数量  
+pid | integer | Optional |  | DEFI类挖矿协议ID  
       
     
     {
-      "plan_id": "string",
+      "coin": "string",
+      "side": 0,
       "amount": "string",
-      "text": "string",
-      "hit_spot": 1,
-      "hit_stock": 0,
-      "hit_simple": 0
+      "pid": 0
     }
     
     
 
-##  CreateEarnFixedTermLendResponse
+##  AutoInvestMinInvestAmount
+
+查询可投资最小金额请求
 
 类型 | 约束  
 ---|---  
-object |   
+object | required: ["money","asset_type","items"]  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-code | integer | Optional |  | 返回码，0 表示成功  
-message | string | Optional |  | 返回信息  
-data | object | Optional |  | 申购结果  
-timestamp | integer | Optional |  | 响应时间戳（秒）  
+money | string | Required |  | 币种，可选USDT或BTC  
+asset_type | integer(int32) | Required | enum: [1,2] | 资产类型：1=加密货币，2=TradFi 股票，必须显式传入  
+items | array | Required |  |   
   
-**data**
-
-申购结果
+**items**
 
 类型 | 约束  
 ---|---  
-object |   
+array |   
+  
+**items / items**
+
+类型 | 约束  
+---|---  
+object | required: ["asset","ratio"]  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-order_id | integer(int64) | Optional |  | 申购订单ID  
+asset | string | Required |  | 币种  
+ratio | string | Required |  | 比例，如100  
       
     
     {
-      "code": 0,
-      "message": "string",
-      "data": {
-        "order_id": 0
-      },
-      "timestamp": 0
+      "money": "string",
+      "asset_type": 1,
+      "items": [
+        {
+          "asset": "string",
+          "ratio": "string"
+        }
+      ]
+    }
+    
+    
+
+##  DualGetBalance
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+user_asset_usdt | string | Optional |  | 用户资产折U  
+user_asset_btc | string | Optional |  | 用户资产折BTC  
+user_total_interest_usdt | string | Optional |  | 用户总利息折U  
+user_total_interest_btc | string | Optional |  | 用户总利息折BTC  
+      
+    
+    {
+      "user_asset_usdt": "string",
+      "user_asset_btc": "string",
+      "user_total_interest_usdt": "string",
+      "user_total_interest_btc": "string"
     }
     
     
@@ -6722,6 +6478,732 @@ interest_delay_days | string | Required |  | 起息天
     
     
 
+##  PlaceDualInvestmentOrder
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+id | integer(int32) | Optional |  | 订单ID  
+plan_id | integer(int32) | Optional |  | 项目ID  
+invest_amount | string | Optional |  | 投资数量  
+settlement_amount | string | Optional |  | 结算数量  
+create_time | integer(int32) | Optional |  | 创建时间  
+complete_time | integer(int32) | Optional |  | 完成时间  
+status | string | Optional |  | 状态:  
+  
+`INIT`-创建  
+`SETTLEMENT_SUCCESS`-结算成功  
+`SETTLEMENT_PROCESSING`-结算中  
+`CANCELED`-取消  
+`FAILED`-失败  
+invest_currency | string | Optional |  | 投资币种  
+exercise_currency | string | Optional |  | 行权币种  
+exercise_price | string | Optional |  | 行权价格  
+settlement_price | string | Optional |  | 结算价格  
+settlement_currency | string | Optional |  | 结算币种  
+apy_display | string | Optional |  | 年化收益率  
+apy_settlement | string | Optional |  | 结算年化收益率  
+delivery_time | integer(int32) | Optional |  | 结算时间  
+text | string | Optional |  | 订单自定义信息  
+      
+    
+    {
+      "id": 0,
+      "plan_id": 0,
+      "invest_amount": "string",
+      "settlement_amount": "string",
+      "create_time": 0,
+      "complete_time": 0,
+      "status": "string",
+      "invest_currency": "string",
+      "exercise_currency": "string",
+      "exercise_price": "string",
+      "settlement_price": "string",
+      "settlement_currency": "string",
+      "apy_display": "string",
+      "apy_settlement": "string",
+      "delivery_time": 0,
+      "text": "string"
+    }
+    
+    
+
+##  DualOrderRefundPreview
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+create_timest | integer(int64) | Optional |  | 订单创建时间戳  
+delivery_timest | integer(int64) | Optional |  | 订单交付时间戳  
+exercise_price | string | Optional |  | 行权价格  
+invest_amount | string | Optional |  | 投资金额  
+invest_currency | string | Optional |  | 投资币种  
+name | string | Optional |  | 订单名称标识  
+order_id | integer(int64) | Optional |  | 订单ID  
+req_id | string | Optional |  | 实际赎回使用的请求 ID，由 GET /earn/dual/order-refund-preview 返回；POST /earn/dual/order-refund 的请求必填 order_id 和 req_id。  
+refund_service_charge | integer(int64) | Optional |  | 退款手续费  
+settle_price | string | Optional |  | 结算价格  
+settlement_amount | string | Optional |  | 结算金额  
+settlement_currency | string | Optional |  | 结算币种  
+settlement_interest | string | Optional |  | 结算利息  
+settlement_principle | string | Optional |  | 结算本金  
+type | string | Optional |  | call: 高卖 put: 低买  
+money_back_timest | integer(int64) | Optional |  | 赎回时间  
+      
+    
+    {
+      "create_timest": 0,
+      "delivery_timest": 0,
+      "exercise_price": "string",
+      "invest_amount": "string",
+      "invest_currency": "string",
+      "name": "string",
+      "order_id": 0,
+      "req_id": "string",
+      "refund_service_charge": 0,
+      "settle_price": "string",
+      "settlement_amount": "string",
+      "settlement_currency": "string",
+      "settlement_interest": "string",
+      "settlement_principle": "string",
+      "type": "string",
+      "money_back_timest": 0
+    }
+    
+    
+
+##  AwardListStruct
+
+类型 | 约束  
+---|---  
+object | required: ["page","pageSize","pageCount","totalCount","list"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+page | integer | Required |  | 页  
+pageSize | integer | Required |  | 每页条数  
+pageCount | integer | Required |  | 总页数  
+totalCount | integer | Required |  | 总条数  
+list | array | Required |  |   
+  
+**list**
+
+类型 | 约束  
+---|---  
+array |   
+  
+**list / items**
+
+类型 | 约束  
+---|---  
+object | required: ["pid","mortgage_coin","amount","reward_coin","interest","fee","status","bonus_date","should_bonus_stamp"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+pid | integer | Required |  | 项目ID  
+mortgage_coin | string | Required |  | 质押币种  
+amount | string | Required |  | 金额  
+reward_coin | string | Required |  | 奖励币种  
+interest | string | Required |  | 利息金额  
+fee | string | Required |  | 手续费  
+status | integer | Required |  | 状态 4-成功  
+bonus_date | string | Required |  | 日期  
+should_bonus_stamp | integer | Required |  | 应派发时间戳  
+      
+    
+    {
+      "page": 0,
+      "pageSize": 0,
+      "pageCount": 0,
+      "totalCount": 0,
+      "list": [
+        {
+          "pid": 0,
+          "mortgage_coin": "string",
+          "amount": "string",
+          "reward_coin": "string",
+          "interest": "string",
+          "fee": "string",
+          "status": 0,
+          "bonus_date": "string",
+          "should_bonus_stamp": 0
+        }
+      ]
+    }
+    
+    
+
+##  ListEarnFixedTermProductsByAssetResponse
+
+类型 | 约束  
+---|---  
+object | required: ["code","message","data","timestamp"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+code | integer | Required |  | 返回码，0 表示成功  
+message | string | Required |  | 返回信息  
+data | object | Required | required: ["list"] | 产品列表数据  
+timestamp | integer | Required |  | 响应时间戳（秒）  
+  
+**data**
+
+产品列表数据
+
+类型 | 约束  
+---|---  
+object | required: ["list"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+list | array | Required |  | 产品列表  
+  
+**data / list**
+
+产品列表
+
+类型 | 约束  
+---|---  
+array |   
+  
+**data / list / items**
+
+定期理财产品（精简）
+
+类型 | 约束  
+---|---  
+FixedTermProductSimple |   
+      
+    
+    {
+      "code": 0,
+      "message": "string",
+      "data": {
+        "list": [
+          {}
+        ]
+      },
+      "timestamp": 0
+    }
+    
+    
+
+##  OrderListStruct
+
+类型 | 约束  
+---|---  
+object | required: ["page","pageSize","pageCount","totalCount","list"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+page | integer | Required |  | 页  
+pageSize | integer | Required |  | 每页条数  
+pageCount | integer | Required |  | 总页数  
+totalCount | integer | Required |  | 总条数  
+list | array | Required |  |   
+  
+**list**
+
+类型 | 约束  
+---|---  
+array |   
+  
+**list / items**
+
+类型 | 约束  
+---|---  
+object | required: ["pid","coin","amount","type","status","redeem_stamp","createStamp","exchange_amount","fee"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+pid | integer | Required |  | 项目ID  
+coin | string | Required |  | 质押赎回币种  
+amount | string | Required |  | 金额  
+type | integer | Required |  | 类型 0-质押 1-赎回  
+status | integer | Required |  | 状态 1-成功 3-延迟赎回中 6-赎回撤销订单  
+redeem_stamp | integer | Required |  | 赎回到账时间  
+createStamp | integer | Required |  | 订单时间  
+exchange_amount | string | Required |  | 兑换汇率  
+fee | string | Required |  | 手续费  
+      
+    
+    {
+      "page": 0,
+      "pageSize": 0,
+      "pageCount": 0,
+      "totalCount": 0,
+      "list": [
+        {
+          "pid": 0,
+          "coin": "string",
+          "amount": "string",
+          "type": 0,
+          "status": 0,
+          "redeem_stamp": 0,
+          "createStamp": 0,
+          "exchange_amount": "string",
+          "fee": "string"
+        }
+      ]
+    }
+    
+    
+
+##  AutoInvestMinInvestAmountResp
+
+可投资最小金额响应
+
+类型 | 约束  
+---|---  
+object | required: ["min_amount"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+min_amount | string | Required |  | 最小金额  
+      
+    
+    {
+      "min_amount": "string"
+    }
+    
+    
+
+##  AutoInvestPlanAddPosition
+
+立即加仓请求
+
+类型 | 约束  
+---|---  
+object | required: ["plan_id","amount"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+plan_id | integer(int64) | Required |  | 计划ID  
+amount | string | Required |  | 金额  
+      
+    
+    {
+      "plan_id": 0,
+      "amount": "string"
+    }
+    
+    
+
+##  ListEarnFixedTermHistoryResponse
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+code | integer | Optional |  | 返回码，0 表示成功  
+message | string | Optional |  | 返回信息  
+data | object | Optional |  |   
+timestamp | integer | Optional |  | 响应时间戳（秒）  
+  
+**data**
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+list | array | Optional |  |   
+total | integer | Optional |  | 总记录数  
+  
+**data / list**
+
+类型 | 约束  
+---|---  
+array |   
+  
+**data / list / items**
+
+定期理财历史记录
+
+类型 | 约束  
+---|---  
+FixedTermHistoryRecord | required: ["id","user_id","asset","product_id","status","create_time","create_at"]  
+      
+    
+    {
+      "code": 0,
+      "message": "string",
+      "data": {
+        "list": [
+          {}
+        ],
+        "total": 0
+      },
+      "timestamp": 0
+    }
+    
+    
+
+##  AutoInvestPlanCreate
+
+创建定投计划请求
+
+类型 | 约束  
+---|---  
+object | required: ["plan_money","plan_amount","plan_period_type","plan_period_day","plan_period_hour","items"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+plan_name | string | Optional |  | 计划名称。长度 0~50 字符  
+plan_des | string | Optional |  | 计划描述  
+plan_money | string | Required |  | 计价货币，支持USDT，BTC  
+plan_amount | string | Required |  | 每期定投金额，须 > 0，且不超过该计价货币配置的单笔最大金额  
+plan_period_type | string | Required |  | 枚举 daily、weekly、biweekly、monthly、hourly、4-hourly  
+plan_period_day | integer(int64) | Required |  | 周期日。monthly 时表示每月第几天 1~30；weekly/biweekly 时表示周几 1~7（1=周一）；daily/hourly/4-hourly 时忽略  
+plan_period_hour | integer(int64) | Required |  | 几点执行定投 0-23  
+items | array | Required |  | 投资组合，不可重复 asset；所有项的 ratio 之和须为 100  
+fund_source | string | Optional |  | 资金来源 spot 或 earn，默认 spot  
+fund_flow | string | Optional |  | 资金流向 auto_invest 或 earn，默认 auto_invest  
+type | integer(int64) | Optional |  | 0 普通创建, 1 快速投资  
+  
+**items**
+
+投资组合，不可重复 asset；所有项的 ratio 之和须为 100
+
+类型 | 约束  
+---|---  
+array |   
+  
+**items / items**
+
+类型 | 约束  
+---|---  
+object | required: ["asset","ratio"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+asset | string | Required |  | 投资币种，如 BTC；需为已启用且市场存在；同一 plan 内不可重复  
+ratio | string | Required |  | 该币种在组合中的占比，所有 items 的 ratio 之和必须为100  
+      
+    
+    {
+      "plan_name": "string",
+      "plan_des": "string",
+      "plan_money": "string",
+      "plan_amount": "string",
+      "plan_period_type": "string",
+      "plan_period_day": 0,
+      "plan_period_hour": 0,
+      "items": [
+        {
+          "asset": "string",
+          "ratio": "string"
+        }
+      ],
+      "fund_source": "string",
+      "fund_flow": "string",
+      "type": 0
+    }
+    
+    
+
+##  CreateEarnFixedTermLendResponse
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+code | integer | Optional |  | 返回码，0 表示成功  
+message | string | Optional |  | 返回信息  
+data | object | Optional |  | 申购结果  
+timestamp | integer | Optional |  | 响应时间戳（秒）  
+  
+**data**
+
+申购结果
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+order_id | integer(int64) | Optional |  | 申购订单ID  
+      
+    
+    {
+      "code": 0,
+      "message": "string",
+      "data": {
+        "order_id": 0
+      },
+      "timestamp": 0
+    }
+    
+    
+
+##  DualProjectRecommend
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+id | integer(int64) | Optional |  | 项目ID  
+category | integer(int32) | Optional |  | 策略类别  
+type | string | Optional |  | call: 高卖 put: 低买  
+invest_currency | string | Optional |  | 投资币种  
+exercise_currency | string | Optional |  | 行权币种  
+apy_display | string | Optional |  | 年化收益率  
+exercise_price | string | Optional |  | 行权价格  
+delivery_timest | integer(int64) | Optional |  | 结算时间  
+min_amount | string | Optional |  | 最小投资金额  
+max_amount | string | Optional |  | 最大投资金额  
+min_copies | integer(int64) | Optional |  | 最小份数  
+max_copies | integer(int64) | Optional |  | 最大份数  
+invest_days | integer(int64) | Optional |  | 锁仓天数  
+invest_hours | string | Optional |  | 锁仓小时数  
+      
+    
+    {
+      "id": 0,
+      "category": 0,
+      "type": "string",
+      "invest_currency": "string",
+      "exercise_currency": "string",
+      "apy_display": "string",
+      "exercise_price": "string",
+      "delivery_timest": 0,
+      "min_amount": "string",
+      "max_amount": "string",
+      "min_copies": 0,
+      "max_copies": 0,
+      "invest_days": 0,
+      "invest_hours": "string"
+    }
+    
+    
+
+##  AutoInvestPlanUpdate
+
+定投计划更新请求，当前模型包含 plan_id、fund_source 和 fund_flow 字段。
+
+类型 | 约束  
+---|---  
+object | required: ["plan_id"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+plan_id | integer(int64) | Required |  | 计划ID  
+fund_source | string | Optional |  | 资金来源 现货spot 或 余币宝earn，默认 spot  
+fund_flow | string | Optional |  | 资金流向 现货auto_invest 或 余币宝earn，默认 auto_invest  
+      
+    
+    {
+      "plan_id": 0,
+      "fund_source": "string",
+      "fund_flow": "string"
+    }
+    
+    
+
+##  EarnFixedTermPreRedeemRequest
+
+类型 | 约束  
+---|---  
+object | required: ["order_id"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+order_id | string | Required |  | 订单ID  
+      
+    
+    {
+      "order_id": "5862476630"
+    }
+    
+    
+
+##  DualOrderRefundParams
+
+双币订单提前赎回请求
+
+类型 | 约束  
+---|---  
+object | required: ["order_id","req_id"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+order_id | string | Required |  | 订单ID  
+req_id | string | Required |  | 请求ID，由order-refund-preview返回  
+      
+    
+    {
+      "order_id": "string",
+      "req_id": "string"
+    }
+    
+    
+
+##  AutoInvestOrderItem
+
+定投订单项
+
+类型 | 约束  
+---|---  
+object | required: ["id","type","amount","plan_id","side","asset","record_id","total_money","market","price","create_time","total","fund_flow","error_code","error_msg","status"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+id | integer(int64) | Required |  | 订单ID  
+type | string | Required |  | 类型  
+amount | string | Required |  | 数量  
+plan_id | integer(int64) | Required |  | 计划ID  
+side | integer(int64) | Required |  | 方向  
+asset | string | Required |  | 币种  
+record_id | integer(int64) | Required |  | 记录ID  
+total_money | string | Required |  | 总金额  
+market | string | Required |  | 交易对  
+price | string | Required |  | 价格  
+create_time | integer(int64) | Required |  | 创建时间（Unix 时间戳）  
+total | string | Required |  | 合计  
+fund_flow | string | Required |  | 资金流向  
+error_code | integer(int64) | Required |  | 错误码  
+error_msg | string | Required |  | 错误信息  
+status | integer(int64) | Required |  | 状态  
+      
+    
+    {
+      "id": 0,
+      "type": "string",
+      "amount": "string",
+      "plan_id": 0,
+      "side": 0,
+      "asset": "string",
+      "record_id": 0,
+      "total_money": "string",
+      "market": "string",
+      "price": "string",
+      "create_time": 0,
+      "total": "string",
+      "fund_flow": "string",
+      "error_code": 0,
+      "error_msg": "string",
+      "status": 0
+    }
+    
+    
+
+##  ListEarnFixedTermProductsResponse
+
+类型 | 约束  
+---|---  
+object | required: ["code","message","data","timestamp"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+code | integer | Required |  | 返回码，0 表示成功  
+message | string | Required |  | 返回信息  
+data | object | Required | required: ["list","total"] | 产品列表数据  
+timestamp | integer | Required |  | 响应时间戳（秒）  
+  
+**data**
+
+产品列表数据
+
+类型 | 约束  
+---|---  
+object | required: ["list","total"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+list | array | Required |  | 产品列表  
+total | integer | Required |  | 总记录数  
+  
+**data / list**
+
+产品列表
+
+类型 | 约束  
+---|---  
+array |   
+  
+**data / list / items**
+
+定期理财产品
+
+类型 | 约束  
+---|---  
+FixedTermProduct |   
+      
+    
+    {
+      "code": 0,
+      "message": "string",
+      "data": {
+        "list": [
+          {}
+        ],
+        "total": 0
+      },
+      "timestamp": 0
+    }
+    
+    
+
 ##  AutoInvestPlanRecordsResp
 
 计划执行记录分页响应
@@ -6797,272 +7279,6 @@ asset | string | Optional |  | 币种
           "status_message": "string",
           "detail": "string",
           "asset": "string"
-        }
-      ]
-    }
-    
-    
-
-##  FixedTermHistoryRecord
-
-定期理财历史记录
-
-类型 | 约束  
----|---  
-object | required: ["id","user_id","asset","product_id","status","create_time","create_at"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-id | integer | Required |  | 记录ID  
-order_id | integer(int64) | Optional |  | 订单ID  
-user_id | integer(int64) | Required |  | 用户ID  
-asset | string | Required |  | 币种  
-uniq_time | string | Optional |  | 唯一时间标识（日期）  
-bonus_id | integer | Optional |  | 奖励活动ID  
-product_id | integer | Required |  | 产品ID  
-bonus_asset | string | Optional |  | 奖励币种  
-total_principal | string | Optional |  | 总本金  
-amount | string | Optional |  | 金额  
-asset_price | string | Optional |  | 币种价格  
-status | integer | Required |  | 状态  
-detail | string | Optional |  | 详情说明  
-create_time | string | Required |  | 创建时间  
-create_at | integer | Required |  | 创建时间戳（秒）  
-lock_up_period | integer | Optional |  | 期限  
-      
-    
-    {
-      "id": 0,
-      "order_id": 0,
-      "user_id": 0,
-      "asset": "string",
-      "uniq_time": "string",
-      "bonus_id": 0,
-      "product_id": 0,
-      "bonus_asset": "string",
-      "total_principal": "string",
-      "amount": "string",
-      "asset_price": "string",
-      "status": 0,
-      "detail": "string",
-      "create_time": "string",
-      "create_at": 0,
-      "lock_up_period": 0
-    }
-    
-    
-
-##  AutoInvestPlanStop
-
-停止定投计划请求
-
-类型 | 约束  
----|---  
-object | required: ["plan_id"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-plan_id | integer(int64) | Required |  | 计划ID  
-      
-    
-    {
-      "plan_id": 0
-    }
-    
-    
-
-##  PlaceDualInvestmentOrder
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-id | integer(int32) | Optional |  | 订单ID  
-plan_id | integer(int32) | Optional |  | 项目ID  
-invest_amount | string | Optional |  | 投资数量  
-settlement_amount | string | Optional |  | 结算数量  
-create_time | integer(int32) | Optional |  | 创建时间  
-complete_time | integer(int32) | Optional |  | 完成时间  
-status | string | Optional |  | 状态:  
-  
-`INIT`-创建  
-`SETTLEMENT_SUCCESS`-结算成功  
-`SETTLEMENT_PROCESSING`-结算中  
-`CANCELED`-取消  
-`FAILED`-失败  
-invest_currency | string | Optional |  | 投资币种  
-exercise_currency | string | Optional |  | 行权币种  
-exercise_price | string | Optional |  | 行权价格  
-settlement_price | string | Optional |  | 结算价格  
-settlement_currency | string | Optional |  | 结算币种  
-apy_display | string | Optional |  | 年化收益率  
-apy_settlement | string | Optional |  | 结算年化收益率  
-delivery_time | integer(int32) | Optional |  | 结算时间  
-text | string | Optional |  | 订单自定义信息  
-      
-    
-    {
-      "id": 0,
-      "plan_id": 0,
-      "invest_amount": "string",
-      "settlement_amount": "string",
-      "create_time": 0,
-      "complete_time": 0,
-      "status": "string",
-      "invest_currency": "string",
-      "exercise_currency": "string",
-      "exercise_price": "string",
-      "settlement_price": "string",
-      "settlement_currency": "string",
-      "apy_display": "string",
-      "apy_settlement": "string",
-      "delivery_time": 0,
-      "text": "string"
-    }
-    
-    
-
-##  AwardListStruct
-
-类型 | 约束  
----|---  
-object | required: ["page","pageSize","pageCount","totalCount","list"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-page | integer | Required |  | 页  
-pageSize | integer | Required |  | 每页条数  
-pageCount | integer | Required |  | 总页数  
-totalCount | integer | Required |  | 总条数  
-list | array | Required |  |   
-  
-**list**
-
-类型 | 约束  
----|---  
-array |   
-  
-**list / items**
-
-类型 | 约束  
----|---  
-object | required: ["pid","mortgage_coin","amount","reward_coin","interest","fee","status","bonus_date","should_bonus_stamp"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-pid | integer | Required |  | 项目ID  
-mortgage_coin | string | Required |  | 质押币种  
-amount | string | Required |  | 金额  
-reward_coin | string | Required |  | 奖励币种  
-interest | string | Required |  | 利息金额  
-fee | string | Required |  | 手续费  
-status | integer | Required |  | 状态 4-成功  
-bonus_date | string | Required |  | 日期  
-should_bonus_stamp | integer | Required |  | 应派发时间戳  
-      
-    
-    {
-      "page": 0,
-      "pageSize": 0,
-      "pageCount": 0,
-      "totalCount": 0,
-      "list": [
-        {
-          "pid": 0,
-          "mortgage_coin": "string",
-          "amount": "string",
-          "reward_coin": "string",
-          "interest": "string",
-          "fee": "string",
-          "status": 0,
-          "bonus_date": "string",
-          "should_bonus_stamp": 0
-        }
-      ]
-    }
-    
-    
-
-##  CreateEarnFixedTermPreRedeemResponse
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-code | integer | Optional |  | 返回码，0 表示成功  
-message | string | Optional |  | 返回信息  
-data | object | Optional |  | 赎回结果（成功时为空对象）  
-timestamp | integer | Optional |  | 响应时间戳（秒）  
-      
-    
-    {
-      "code": 0,
-      "message": "string",
-      "data": {},
-      "timestamp": 0
-    }
-    
-    
-
-##  AutoInvestMinInvestAmount
-
-查询可投资最小金额请求
-
-类型 | 约束  
----|---  
-object | required: ["money","asset_type","items"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-money | string | Required |  | 币种，可选USDT或BTC  
-asset_type | integer(int32) | Required | enum: [1,2] | 资产类型：1=加密货币，2=TradFi 股票，必须显式传入  
-items | array | Required |  |   
-  
-**items**
-
-类型 | 约束  
----|---  
-array |   
-  
-**items / items**
-
-类型 | 约束  
----|---  
-object | required: ["asset","ratio"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-asset | string | Required |  | 币种  
-ratio | string | Required |  | 比例，如100  
-      
-    
-    {
-      "money": "string",
-      "asset_type": 1,
-      "items": [
-        {
-          "asset": "string",
-          "ratio": "string"
         }
       ]
     }
@@ -7170,401 +7386,93 @@ object | required: ["asset","ratio","cum_invest","cum_hold","cum_redeem","avg_pr
     
     
 
-##  DualGetBalance
+##  AutoInvestPlanDetail
+
+定投计划详情
 
 类型 | 约束  
 ---|---  
-object |   
+object | required: ["id","name","create_time","update_time","user_id","money","amount","period_type","period_day","period_hour","portfolio","next_time","period","fund_source","fund_flow"]  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-user_asset_usdt | string | Optional |  | 用户资产折U  
-user_asset_btc | string | Optional |  | 用户资产折BTC  
-user_total_interest_usdt | string | Optional |  | 用户总利息折U  
-user_total_interest_btc | string | Optional |  | 用户总利息折BTC  
-      
-    
-    {
-      "user_asset_usdt": "string",
-      "user_asset_btc": "string",
-      "user_total_interest_usdt": "string",
-      "user_total_interest_btc": "string"
-    }
-    
-    
-
-##  ListEarnFixedTermProductsResponse
-
-类型 | 约束  
----|---  
-object | required: ["code","message","data","timestamp"]  
+id | integer(int64) | Required |  | 计划ID  
+version | integer(int64) | Optional |  | 计划版本  
+name | string | Required |  | 计划名称  
+create_time | integer(int64) | Required |  | 创建时间（Unix 时间戳）  
+update_time | integer(int64) | Required |  | 更新时间（Unix 时间戳）  
+user_id | integer(int64) | Required |  | 用户ID  
+money | string | Required |  | 计价币种  
+amount | string | Required |  | 每期投资金额  
+period_type | string | Required |  | 周期类型（如 monthly）  
+period_day | integer(int64) | Required |  | 周期日  
+period_hour | integer(int64) | Required |  | 周期小时  
+portfolio | array | Required |  | 投资组合  
+next_time | integer(int64) | Required |  | 下次执行时间（Unix 时间戳）  
+period | integer(int64) | Required |  | 已执行期数  
+fund_source | string | Required |  | 资金来源（spot/earn）  
+fund_flow | string | Required |  | 资金流向（auto_invest/earn）  
   
-**属性**
+**portfolio**
 
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-code | integer | Required |  | 返回码，0 表示成功  
-message | string | Required |  | 返回信息  
-data | object | Required | required: ["list","total"] | 产品列表数据  
-timestamp | integer | Required |  | 响应时间戳（秒）  
-  
-**data**
-
-产品列表数据
-
-类型 | 约束  
----|---  
-object | required: ["list","total"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-list | array | Required |  | 产品列表  
-total | integer | Required |  | 总记录数  
-  
-**data / list**
-
-产品列表
+投资组合
 
 类型 | 约束  
 ---|---  
 array |   
   
-**data / list / items**
+**portfolio / items**
 
-定期理财产品
-
-类型 | 约束  
----|---  
-FixedTermProduct |   
-      
-    
-    {
-      "code": 0,
-      "message": "string",
-      "data": {
-        "list": [
-          {}
-        ],
-        "total": 0
-      },
-      "timestamp": 0
-    }
-    
-    
-
-##  AutoInvestMinInvestAmountResp
-
-可投资最小金额响应
+定投计划投资组合项
 
 类型 | 约束  
 ---|---  
-object | required: ["min_amount"]  
+object | required: ["asset","ratio","cum_invest","cum_hold","cum_redeem","avg_price","redeem_status","lend_amount"]  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-min_amount | string | Required |  | 最小金额  
-      
-    
-    {
-      "min_amount": "string"
-    }
-    
-    
-
-##  AutoInvestConfigItem
-
-投资币种配置项
-
-类型 | 约束  
----|---  
-object | required: ["coin","max_limit"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-coin | string | Required |  | 币种  
-max_limit | string | Required |  | 投资上限  
-      
-    
-    {
-      "coin": "string",
-      "max_limit": "string"
-    }
-    
-    
-
-##  DualGetOrders
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-id | integer(int32) | Optional |  | 订单ID  
-plan_id | integer(int32) | Optional |  | 项目ID  
-invest_amount | string | Optional |  | 投资数量  
-settlement_amount | string | Optional |  | 结算数量  
-create_time | integer(int32) | Optional |  | 创建时间  
-complete_time | integer(int32) | Optional |  | 完成时间  
-status | string | Optional |  | 状态:  
-  
-`INIT`-创建  
-`SETTLEMENT_SUCCESS`-结算成功  
-`SETTLEMENT_PROCESSING`-结算中  
-`CANCELED`-取消  
-`FAILED`-失败  
-invest_currency | string | Optional |  | 投资币种  
-exercise_currency | string | Optional |  | 行权币种  
-exercise_price | string | Optional |  | 行权价格  
-settlement_price | string | Optional |  | 结算价格  
-settlement_currency | string | Optional |  | 结算币种  
-apy_display | string | Optional |  | 年化收益率  
-apy_settlement | string | Optional |  | 结算年化收益率  
-delivery_time | integer(int32) | Optional |  | 结算时间  
-text | string | Optional |  | 订单自定义信息  
+asset | string | Required |  | 币种  
+ratio | string | Required |  | 占比  
+cum_invest | string | Required |  | 累计投入  
+cum_hold | string | Required |  | 累计持仓  
+cum_redeem | string | Required |  | 累计赎回  
+avg_price | string | Required |  | 平均成本价  
+redeem_status | integer(int64) | Required |  | 赎回状态  
+lend_amount | string | Required |  | 出借数量  
       
     
     {
       "id": 0,
-      "plan_id": 0,
-      "invest_amount": "string",
-      "settlement_amount": "string",
+      "version": 0,
+      "name": "string",
       "create_time": 0,
-      "complete_time": 0,
-      "status": "string",
-      "invest_currency": "string",
-      "exercise_currency": "string",
-      "exercise_price": "string",
-      "settlement_price": "string",
-      "settlement_currency": "string",
-      "apy_display": "string",
-      "apy_settlement": "string",
-      "delivery_time": 0,
-      "text": "string"
-    }
-    
-    
-
-##  AutoInvestPlanUpdate
-
-定投计划更新请求，当前模型包含 plan_id、fund_source 和 fund_flow 字段。
-
-类型 | 约束  
----|---  
-object | required: ["plan_id"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-plan_id | integer(int64) | Required |  | 计划ID  
-fund_source | string | Optional |  | 资金来源 现货spot 或 余币宝earn，默认 spot  
-fund_flow | string | Optional |  | 资金流向 现货auto_invest 或 余币宝earn，默认 auto_invest  
-      
-    
-    {
-      "plan_id": 0,
+      "update_time": 0,
+      "user_id": 0,
+      "money": "string",
+      "amount": "string",
+      "period_type": "string",
+      "period_day": 0,
+      "period_hour": 0,
+      "portfolio": [
+        {
+          "asset": "string",
+          "ratio": "string",
+          "cum_invest": "string",
+          "cum_hold": "string",
+          "cum_redeem": "string",
+          "avg_price": "string",
+          "redeem_status": 0,
+          "lend_amount": "string"
+        }
+      ],
+      "next_time": 0,
+      "period": 0,
       "fund_source": "string",
       "fund_flow": "string"
-    }
-    
-    
-
-##  AutoInvestOrderItem
-
-定投订单项
-
-类型 | 约束  
----|---  
-object | required: ["id","type","amount","plan_id","side","asset","record_id","total_money","market","price","create_time","total","fund_flow","error_code","error_msg","status"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-id | integer(int64) | Required |  | 订单ID  
-type | string | Required |  | 类型  
-amount | string | Required |  | 数量  
-plan_id | integer(int64) | Required |  | 计划ID  
-side | integer(int64) | Required |  | 方向  
-asset | string | Required |  | 币种  
-record_id | integer(int64) | Required |  | 记录ID  
-total_money | string | Required |  | 总金额  
-market | string | Required |  | 交易对  
-price | string | Required |  | 价格  
-create_time | integer(int64) | Required |  | 创建时间（Unix 时间戳）  
-total | string | Required |  | 合计  
-fund_flow | string | Required |  | 资金流向  
-error_code | integer(int64) | Required |  | 错误码  
-error_msg | string | Required |  | 错误信息  
-status | integer(int64) | Required |  | 状态  
-      
-    
-    {
-      "id": 0,
-      "type": "string",
-      "amount": "string",
-      "plan_id": 0,
-      "side": 0,
-      "asset": "string",
-      "record_id": 0,
-      "total_money": "string",
-      "market": "string",
-      "price": "string",
-      "create_time": 0,
-      "total": "string",
-      "fund_flow": "string",
-      "error_code": 0,
-      "error_msg": "string",
-      "status": 0
-    }
-    
-    
-
-##  DualGetPlans
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-id | integer(int32) | Optional |  | 项目ID  
-instrument_name | string | Optional |  | 项目名称  
-type | string | Optional |  | call: 高卖 put: 低买  
-invest_currency | string | Optional |  | 投资币种  
-exercise_currency | string | Optional |  | 行权币种  
-exercise_price | number(double) | Optional |  | 行权价格  
-delivery_time | integer(int32) | Optional |  | 结算时间  
-apy_display | string | Optional |  | 年化收益率  
-min_amount | string | Optional |  | 最小投资金额  
-start_time | integer(int32) | Optional |  | 开始时间  
-end_time | integer(int32) | Optional |  | 结束时间  
-status | string | Optional |  | 状态:  
-  
-`NOTSTARTED`-未开始  
-`ONGOING`-进行中  
-`ENDED`-已结束  
-      
-    
-    {
-      "id": 0,
-      "instrument_name": "string",
-      "type": "string",
-      "invest_currency": "string",
-      "exercise_currency": "string",
-      "exercise_price": 0,
-      "delivery_time": 0,
-      "apy_display": "string",
-      "min_amount": "string",
-      "start_time": 0,
-      "end_time": 0,
-      "status": "string"
-    }
-    
-    
-
-##  DualModifyOrderReinvestParams
-
-双币订单复投修改请求
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-order_id | integer(int64) | Optional |  | 订单ID  
-status | integer(int32) | Optional |  | 0: 关闭 1: 开启  
-effective_time_duration | integer(int64) | Optional |  | 生效时长(秒)，默认1天(86400)  
-      
-    
-    {
-      "order_id": 0,
-      "status": 0,
-      "effective_time_duration": 0
-    }
-    
-    
-
-##  AutoInvestCoinsItem
-
-支持定投的币种项
-
-类型 | 约束  
----|---  
-object | required: ["key","value","asset_icon_url"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-key | string | Required |  | 币种代码  
-value | string | Required |  | 币种名称  
-asset_icon_url | string | Required |  | 币种图标URL  
-sort | integer(int64) | Optional |  | 排序  
-      
-    
-    {
-      "key": "string",
-      "value": "string",
-      "asset_icon_url": "string",
-      "sort": 0
-    }
-    
-    
-
-##  FixedTermProductSimple
-
-定期理财产品（精简）
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-id | integer | Optional |  | 产品ID  
-asset | string | Optional |  | 币种  
-lock_up_period | integer | Optional |  | 锁仓期限（天）  
-year_rate | string | Optional |  | 年利率  
-type | integer | Optional |  | 产品类型，1 普通 2 vip  
-pre_redeem | integer | Optional |  | 是否支持提前赎回，0 不支持 1 支持  
-reinvest | integer | Optional |  | 是否支持复投，0 不支持 1 支持  
-simple_earn | integer | Optional |  | 是否支持定转活，0 不支持 1 支持  
-min_vip | integer | Optional |  | 最低VIP等级要求，0 表示无限制  
-max_vip | integer | Optional |  | 最高VIP等级要求，0 表示无限制  
-sale_status | integer | Optional |  | 售卖状态，1 售卖中 2 已售罄  
-      
-    
-    {
-      "id": 0,
-      "asset": "string",
-      "lock_up_period": 0,
-      "year_rate": "string",
-      "type": 0,
-      "pre_redeem": 0,
-      "reinvest": 0,
-      "simple_earn": 0,
-      "min_vip": 0,
-      "max_vip": 0,
-      "sale_status": 0
     }
     
     
@@ -7688,6 +7596,198 @@ icon | string | Optional |  | 币种图标URL
       "finish_at": 0,
       "create_at": 0,
       "icon": "string"
+    }
+    
+    
+
+##  FixedTermBonusInfo
+
+额外奖励活动信息
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+id | integer | Optional |  | 活动ID  
+product_id | integer | Optional |  | 关联产品ID  
+asset | string | Optional |  | 产品币种  
+bonus_asset | string | Optional |  | 奖励币种  
+kyc_limit | string | Optional |  | KYC等级限制，逗号分隔  
+ladder_apr | array | Optional |  | 阶梯年化利率  
+total_bonus_amount | string | Optional |  | 奖励总量  
+user_total_bonus_amount | string | Optional |  | 单用户奖励上限  
+status | integer | Optional |  | 活动状态，1 未上架 2 已上架 3 已下架  
+start_time | string | Optional |  | 活动开始时间  
+end_time | string | Optional |  | 活动结束时间  
+create_time | string | Optional |  | 创建时间  
+start_at | integer | Optional |  | 活动开始时间戳（秒）  
+end_at | integer | Optional |  | 活动结束时间戳（秒）  
+total_issued_amount | string | Optional |  | 已发放奖励总量  
+user_total_issued_amount | string | Optional |  | 该用户已发放奖励总量  
+bonus_asset_price | string | Optional |  | 奖励币种价格（USDT 计价）  
+product_asset_price | string | Optional |  | 产品币种价格（USDT 计价）  
+product_year_rate | string | Optional |  | 产品基础年利率  
+  
+**ladder_apr**
+
+阶梯年化利率
+
+类型 | 约束  
+---|---  
+array |   
+  
+**ladder_apr / items**
+
+类型 | 约束  
+---|---  
+LadderApr | required: ["apr","left","right"]  
+      
+    
+    {
+      "id": 0,
+      "product_id": 0,
+      "asset": "string",
+      "bonus_asset": "string",
+      "kyc_limit": "string",
+      "ladder_apr": [
+        {
+          "apr": "string",
+          "left": "string",
+          "right": "string"
+        }
+      ],
+      "total_bonus_amount": "string",
+      "user_total_bonus_amount": "string",
+      "status": 0,
+      "start_time": "string",
+      "end_time": "string",
+      "create_time": "string",
+      "start_at": 0,
+      "end_at": 0,
+      "total_issued_amount": "string",
+      "user_total_issued_amount": "string",
+      "bonus_asset_price": "string",
+      "product_asset_price": "string",
+      "product_year_rate": "string"
+    }
+    
+    
+
+##  FixedTermProductSimple
+
+定期理财产品（精简）
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+id | integer | Optional |  | 产品ID  
+asset | string | Optional |  | 币种  
+lock_up_period | integer | Optional |  | 锁仓期限（天）  
+year_rate | string | Optional |  | 年利率  
+type | integer | Optional |  | 产品类型，1 普通 2 vip  
+pre_redeem | integer | Optional |  | 是否支持提前赎回，0 不支持 1 支持  
+reinvest | integer | Optional |  | 是否支持复投，0 不支持 1 支持  
+simple_earn | integer | Optional |  | 是否支持定转活，0 不支持 1 支持  
+min_vip | integer | Optional |  | 最低VIP等级要求，0 表示无限制  
+max_vip | integer | Optional |  | 最高VIP等级要求，0 表示无限制  
+sale_status | integer | Optional |  | 售卖状态，1 售卖中 2 已售罄  
+      
+    
+    {
+      "id": 0,
+      "asset": "string",
+      "lock_up_period": 0,
+      "year_rate": "string",
+      "type": 0,
+      "pre_redeem": 0,
+      "reinvest": 0,
+      "simple_earn": 0,
+      "min_vip": 0,
+      "max_vip": 0,
+      "sale_status": 0
+    }
+    
+    
+
+##  LadderApr
+
+类型 | 约束  
+---|---  
+object | required: ["apr","left","right"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+apr | string | Required |  | 年化利率  
+left | string | Required |  | 区间下限  
+right | string | Required |  | 区间上限  
+      
+    
+    {
+      "apr": "string",
+      "left": "string",
+      "right": "string"
+    }
+    
+    
+
+##  FixedTermHistoryRecord
+
+定期理财历史记录
+
+类型 | 约束  
+---|---  
+object | required: ["id","user_id","asset","product_id","status","create_time","create_at"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+id | integer | Required |  | 记录ID  
+order_id | integer(int64) | Optional |  | 订单ID  
+user_id | integer(int64) | Required |  | 用户ID  
+asset | string | Required |  | 币种  
+uniq_time | string | Optional |  | 唯一时间标识（日期）  
+bonus_id | integer | Optional |  | 奖励活动ID  
+product_id | integer | Required |  | 产品ID  
+bonus_asset | string | Optional |  | 奖励币种  
+total_principal | string | Optional |  | 总本金  
+amount | string | Optional |  | 金额  
+asset_price | string | Optional |  | 币种价格  
+status | integer | Required |  | 状态  
+detail | string | Optional |  | 详情说明  
+create_time | string | Required |  | 创建时间  
+create_at | integer | Required |  | 创建时间戳（秒）  
+lock_up_period | integer | Optional |  | 期限  
+      
+    
+    {
+      "id": 0,
+      "order_id": 0,
+      "user_id": 0,
+      "asset": "string",
+      "uniq_time": "string",
+      "bonus_id": 0,
+      "product_id": 0,
+      "bonus_asset": "string",
+      "total_principal": "string",
+      "amount": "string",
+      "asset_price": "string",
+      "status": 0,
+      "detail": "string",
+      "create_time": "string",
+      "create_at": 0,
+      "lock_up_period": 0
     }
     
     
@@ -7827,104 +7927,4 @@ create_time | string | Required |  | 创建时间
       "status": 0,
       "finish_time": "string",
       "create_time": "string"
-    }
-    
-    
-
-##  FixedTermBonusInfo
-
-额外奖励活动信息
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-id | integer | Optional |  | 活动ID  
-product_id | integer | Optional |  | 关联产品ID  
-asset | string | Optional |  | 产品币种  
-bonus_asset | string | Optional |  | 奖励币种  
-kyc_limit | string | Optional |  | KYC等级限制，逗号分隔  
-ladder_apr | array | Optional |  | 阶梯年化利率  
-total_bonus_amount | string | Optional |  | 奖励总量  
-user_total_bonus_amount | string | Optional |  | 单用户奖励上限  
-status | integer | Optional |  | 活动状态，1 未上架 2 已上架 3 已下架  
-start_time | string | Optional |  | 活动开始时间  
-end_time | string | Optional |  | 活动结束时间  
-create_time | string | Optional |  | 创建时间  
-start_at | integer | Optional |  | 活动开始时间戳（秒）  
-end_at | integer | Optional |  | 活动结束时间戳（秒）  
-total_issued_amount | string | Optional |  | 已发放奖励总量  
-user_total_issued_amount | string | Optional |  | 该用户已发放奖励总量  
-bonus_asset_price | string | Optional |  | 奖励币种价格（USDT 计价）  
-product_asset_price | string | Optional |  | 产品币种价格（USDT 计价）  
-product_year_rate | string | Optional |  | 产品基础年利率  
-  
-**ladder_apr**
-
-阶梯年化利率
-
-类型 | 约束  
----|---  
-array |   
-  
-**ladder_apr / items**
-
-类型 | 约束  
----|---  
-LadderApr | required: ["apr","left","right"]  
-      
-    
-    {
-      "id": 0,
-      "product_id": 0,
-      "asset": "string",
-      "bonus_asset": "string",
-      "kyc_limit": "string",
-      "ladder_apr": [
-        {
-          "apr": "string",
-          "left": "string",
-          "right": "string"
-        }
-      ],
-      "total_bonus_amount": "string",
-      "user_total_bonus_amount": "string",
-      "status": 0,
-      "start_time": "string",
-      "end_time": "string",
-      "create_time": "string",
-      "start_at": 0,
-      "end_at": 0,
-      "total_issued_amount": "string",
-      "user_total_issued_amount": "string",
-      "bonus_asset_price": "string",
-      "product_asset_price": "string",
-      "product_year_rate": "string"
-    }
-    
-    
-
-##  LadderApr
-
-类型 | 约束  
----|---  
-object | required: ["apr","left","right"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-apr | string | Required |  | 年化利率  
-left | string | Required |  | 区间下限  
-right | string | Required |  | 区间上限  
-      
-    
-    {
-      "apr": "string",
-      "left": "string",
-      "right": "string"
     }

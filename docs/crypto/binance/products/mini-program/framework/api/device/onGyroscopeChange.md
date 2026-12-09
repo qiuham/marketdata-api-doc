@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/device/onGyroscopeChange
 api_type: Guide
-updated_at: 2026-12-08 18:49:33.933051
+updated_at: 2026-12-09 18:50:46.564789
 ---
 
 # bn.onGyroscopeChange

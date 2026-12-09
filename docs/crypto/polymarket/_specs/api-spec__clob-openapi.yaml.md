@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/api-spec/clob-openapi.yaml'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # clob-openapi.yaml
@@ -159,6 +159,10 @@ paths:
                   summary: Invalid order details
                   value:
                     error: 'order 0xabc... is invalid. Price (100) breaks minimum tick size rule: 0.1'
+                missing_approval:
+                  summary: Missing on-chain trading approval
+                  value:
+                    error: 'not enough balance / allowance: the allowance is not enough -> spender: 0xE111180000d2663C0091e4f400237545B87B996B, missing approvals: UsdcExchange'
         '401':
           description: Unauthorized - Invalid API key or authentication failed
           content:
@@ -428,6 +432,10 @@ paths:
                   summary: Closed only mode violation
                   value:
                     error: '''0x1234...'' address in closed only mode'
+                missing_approval:
+                  summary: Missing on-chain trading approval (rejects whole batch)
+                  value:
+                    error: 'not enough balance / allowance: the allowance is not enough -> spender: 0xE111180000d2663C0091e4f400237545B87B996B, missing approvals: UsdcExchange'
         '401':
           description: Unauthorized - Invalid API key or authentication failed
           content:
@@ -1601,9 +1609,15 @@ paths:
   /fee-rate:
     get:
       summary: Get fee rate
+      deprecated: true
       description: |
-        Retrieves the base fee rate for a specific token ID.
-        The fee rate can be provided either as a query parameter or as a path parameter.
+        Deprecated. Returns the market's legacy base fee, which only shows whether
+        the market charges fees: `1000` when it does, `0` when it does not. It is
+        not the rate charged on trades. To check whether a market charges fees,
+        use Gamma's `feesEnabled`, or check that `fd` is present on
+        `GET /clob-markets/{condition_id}`. For the rate, see
+        [Trading Fees](/market-data/market-details#trading-fees).
+        The token ID can be provided either as a query parameter or as a path parameter.
       operationId: getFeeRate
       tags:
         - Market Data
@@ -1624,7 +1638,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/FeeRate'
               example:
-                base_fee: 30
+                base_fee: 1000
         '400':
           description: Bad request - Invalid token id
           content:
@@ -1652,8 +1666,15 @@ paths:
   /fee-rate/{token_id}:
     get:
       summary: Get fee rate by path parameter
+      deprecated: true
       description: |
-        Retrieves the base fee rate for a specific token ID using the token ID as a path parameter.
+        Deprecated. Returns the market's legacy base fee, using the token ID as a
+        path parameter. The value only shows whether the market charges fees:
+        `1000` when it does, `0` when it does not. It is not the rate charged on
+        trades. To check whether a market charges fees, use Gamma's
+        `feesEnabled`, or check that `fd` is present on
+        `GET /clob-markets/{condition_id}`. For the rate, see
+        [Trading Fees](/market-data/market-details#trading-fees).
       operationId: getFeeRateByPath
       tags:
         - Market Data
@@ -1674,7 +1695,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/FeeRate'
               example:
-                base_fee: 30
+                base_fee: 1000
         '400':
           description: Bad request - Invalid token id
           content:
@@ -4826,7 +4847,7 @@ paths:
                         asset_id: '15871154585880608648532107628464183779895785213830018178010423617714102767076'
                         side: BUY
                         size: '100000000'
-                        fee_rate_bps: '30'
+                        fee_rate_bps: '0'
                         price: '0.5'
                         status: TRADE_STATUS_CONFIRMED
                         match_time: '1700000000'
@@ -5015,6 +5036,12 @@ paths:
                   order_burst: 600
                   cancel_burst: 1200
                   allow_negative: true
+                rate_limit_multiplier: 1
+                effective_limits:
+                  order_rate_per_sec: 400
+                  order_burst: 600
+                  cancel_rate_per_sec: 800
+                  cancel_burst: 1200
         '401':
           description: Unauthorized - Missing or invalid L2 credentials
           content:
@@ -5543,8 +5570,9 @@ components:
         base_fee:
           type: integer
           format: int64
-          description: Base fee in basis points
-          example: 30
+          deprecated: true
+          description: Deprecated. `1000` when the market charges fees, `0` when it does not. Not a fee rate; read the market's fee schedule instead.
+          example: 1000
     TickSize:
       type: object
       required:
@@ -5726,13 +5754,15 @@ components:
         mbf:
           type: integer
           format: int64
-          description: Maker base fee in basis points
-          example: 0
+          deprecated: true
+          description: Deprecated. Legacy maker base fee, `1000` when the market charges fees. Not a fee rate; use `fd`, which is present only when the market charges fees.
+          example: 1000
         tbf:
           type: integer
           format: int64
-          description: Taker base fee in basis points
-          example: 0
+          deprecated: true
+          description: Deprecated. Legacy taker base fee, `1000` when the market charges fees. Not a fee rate; use `fd`, which is present only when the market charges fees.
+          example: 1000
         rfqe:
           type: boolean
           description: Whether RFQ (Request for Quote) is enabled for this market
@@ -5849,9 +5879,13 @@ components:
         maker_base_fee:
           type: integer
           format: int64
+          deprecated: true
+          description: Deprecated. Legacy maker base fee, `1000` when the market charges fees. Not a fee rate; read the market's fee schedule instead.
         taker_base_fee:
           type: integer
           format: int64
+          deprecated: true
+          description: Deprecated. Legacy taker base fee, `1000` when the market charges fees. Not a fee rate; read the market's fee schedule instead.
         notifications_enabled:
           type: boolean
         neg_risk:
@@ -6714,8 +6748,9 @@ components:
           example: '100000000'
         fee_rate_bps:
           type: string
-          description: Fee rate in basis points
-          example: '30'
+          deprecated: true
+          description: Deprecated. Always `0`; it does not show the fee charged. Fees are set at match time from the market's fee schedule.
+          example: '0'
         price:
           type: string
           description: Trade price
@@ -6734,10 +6769,10 @@ components:
           type: string
           description: Match time (Unix timestamp)
           example: '1700000000'
-        match_time_nano:
+        match_time_micro:
           type: string
-          description: Match time in nanoseconds
-          example: '1700000000000000000'
+          description: Match time as a Unix timestamp in microseconds. Omitted for older trades without a stored match timestamp.
+          example: '1700000000000000'
         last_update:
           type: string
           description: Last update time (Unix timestamp)
@@ -6793,7 +6828,8 @@ components:
                 description: Price
               fee_rate_bps:
                 type: string
-                description: Fee rate in basis points
+                deprecated: true
+                description: Deprecated. Empty or `0`; it does not show the fee charged. Fees are set at match time from the market's fee schedule.
               asset_id:
                 type: string
                 description: Asset ID
@@ -7049,6 +7085,32 @@ components:
           example: 30
         tier_details:
           $ref: '#/components/schemas/RateLimitTierDetails'
+        rate_limit_multiplier:
+          type: number
+          description: Global multiplier applied to every tier's limits, greater than 0 and at most 1. See [Rate-Limit Multiplier](/api-reference/trading-rate-limits#rate-limit-multiplier)
+          example: 1
+        effective_limits:
+          $ref: '#/components/schemas/RateLimitEffectiveLimits'
+    RateLimitEffectiveLimits:
+      type: object
+      description: Your tier's limits after the rate-limit multiplier. These are the limits enforced on your signer
+      properties:
+        order_rate_per_sec:
+          type: integer
+          description: Order bucket refill rate, in tokens per second, after the multiplier
+          example: 400
+        order_burst:
+          type: integer
+          description: Order bucket burst capacity, in tokens, after the multiplier
+          example: 600
+        cancel_rate_per_sec:
+          type: integer
+          description: Cancel bucket refill rate, in tokens per second, after the multiplier
+          example: 800
+        cancel_burst:
+          type: integer
+          description: Cancel bucket burst capacity, in tokens. Not scaled by the multiplier
+          example: 1200
     RateLimitTierDetails:
       type: object
       description: Rate, burst and negative-balance settings for the tier

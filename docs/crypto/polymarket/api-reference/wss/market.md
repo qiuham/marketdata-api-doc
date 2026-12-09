@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/api-reference/wss/market'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Market Channel
@@ -628,7 +628,10 @@ operations:
                 required: true
               - name: fee_rate_bps
                 type: string
-                description: Fee rate in basis points
+                description: >-
+                  Deprecated. Always `0`; it does not show the fee charged. Fees
+                  are set at match time from the market's fee schedule.
+                deprecated: true
                 required: false
               - name: side
                 type: string
@@ -677,7 +680,10 @@ operations:
               x-parser-schema-id: <anonymous-schema-38>
             fee_rate_bps:
               type: string
-              description: Fee rate in basis points
+              deprecated: true
+              description: >-
+                Deprecated. Always `0`; it does not show the fee charged. Fees
+                are set at match time from the market's fee schedule.
               x-parser-schema-id: <anonymous-schema-39>
             side:
               type: string

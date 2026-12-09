@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/bot
 api_type: REST
-updated_at: 2026-12-08 18:58:26.676052
+updated_at: 2026-12-09 19:01:28.490274
 ---
 
 # Bot
@@ -2861,39 +2861,65 @@ Code samples
 
 #  Schemas
 
-##  AIHubDiscoverSuccessResponse
+##  MarginGridCreateRequest
 
-Get the response body when the strategy recommendation is successful.
+Create the request body for the Leverage Grid strategy.
 
 Type | Constraints  
 ---|---  
-object | required: ["code","message"]  
+object | required: ["strategy_type","market","create_params"]  
   
 **Properties**
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-code | integer(int32) | Required |  |   
-message | string | Required |  |   
-data | AIHubDiscoverData | Optional | required: ["scene","recommendations","unsupported_filters"] | Strategy recommendation result data.  
-trace_id | string | Optional |  |   
-label | string | Optional |  | Stable business error label when present. HTTP 200 can contain a non-200 business code; data may retain a real identity on failure.  
+strategy_type | string | Required | enum: ["margin_grid"] |   
+market | string | Required |  |   
+create_params | MarginGridCreateParams | Required | required: ["money","low_price","high_price","grid_num","price_type","leverage"] | Creation parameters for the Leverage Grid strategy.  
       
     
     {
-      "code": 200,
-      "message": "success",
-      "data": {
-        "scene": "top1",
-        "recommendations": [
-          {}
-        ],
-        "unsupported_filters": [
-          "string"
-        ]
-      },
-      "trace_id": "string",
-      "label": "string"
+      "strategy_type": "margin_grid",
+      "market": "string",
+      "create_params": {
+        "money": "string",
+        "low_price": "string",
+        "high_price": "string",
+        "grid_num": 1,
+        "price_type": 0,
+        "leverage": "string",
+        "direction": "long",
+        "trigger_price": "string",
+        "stop_profit": "string",
+        "stop_loss": "string",
+        "profit_sharing_ratio": "string",
+        "is_use_base": true
+      }
+    }
+    
+    
+
+##  AIHubFuturesComboCreateRequest
+
+Request body for creating a futures-combo strategy.
+
+Type | Constraints  
+---|---  
+object | required: ["strategy_type","create_params"]  
+additionalProperties: false  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+strategy_type | string | Required | enum: ["futures_combo"] |   
+create_params | AIHubFuturesComboCreateParams | Required | required: ["begin_money_amount","begin_money_currency","asset_info","leverage"]  
+additionalProperties: false | Creation parameters for a futures-combo strategy.  
+      
+    
+    {
+      "strategy_type": "futures_combo",
+      "create_params": {}
     }
     
     
@@ -2934,165 +2960,9 @@ create_params | SpotMartingaleCreateParams | Required | required: ["invest_amoun
     
     
 
-##  AIHubFuturesComboCreateRequest
+##  AIHubDiscoverSuccessResponse
 
-Request body for creating a futures-combo strategy.
-
-Type | Constraints  
----|---  
-object | required: ["strategy_type","create_params"]  
-additionalProperties: false  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-strategy_type | string | Required | enum: ["futures_combo"] |   
-create_params | AIHubFuturesComboCreateParams | Required | required: ["begin_money_amount","begin_money_currency","asset_info","leverage"]  
-additionalProperties: false | Creation parameters for a futures-combo strategy.  
-      
-    
-    {
-      "strategy_type": "futures_combo",
-      "create_params": {}
-    }
-    
-    
-
-##  AIHubRebalanceCreateRequest
-
-Request body for creating a smart-position strategy.
-
-Type | Constraints  
----|---  
-object | required: ["strategy_type","create_params"]  
-additionalProperties: false  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-strategy_type | string | Required | enum: ["smart_position"] |   
-create_params | AIHubRebalanceCreateParams | Required | required: ["begin_money_amount","begin_money_currency","asset_info"]  
-additionalProperties: false | Creation parameters for a smart-position strategy.  
-      
-    
-    {
-      "strategy_type": "smart_position",
-      "create_params": {}
-    }
-    
-    
-
-##  SpotMartingaleCreateParams
-
-Spot martingale creation parameters (serialized fields aligned with `MartingaleBot`).
-
-  * **Stop-loss** : use `stop_loss_per_cycle` (ratio per round), same as the app; **do not** use `stop_loss_price`.
-  * Optional **`trigger_price`** : trigger price.
-  * If `stop_loss_per_cycle` is passed and > 0, the server validates roughly between `0.001` and `0.9999` (same as `check_martingale`).
-
-Type | Constraints  
----|---  
-object | required: ["invest_amount","price_deviation","max_orders","take_profit_ratio"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-invest_amount | string | Required |  |   
-price_deviation | string | Required |  | Add-position deviation ratio as a decimal string (e.g. a 2% drop is `0.02`).  
-max_orders | integer(int32) | Required | minimum: 1 |   
-take_profit_ratio | string | Required |  | Take-profit ratio per round as a decimal string.  
-stop_loss_per_cycle | string | Optional |  | Stop-loss ratio per round as a decimal string; optional; aligned with app `stop_loss_per_cycle`.  
-trigger_price | string | Optional |  | Trigger price; optional.  
-profit_sharing_ratio | string | Optional |  |   
-      
-    
-    {
-      "invest_amount": "string",
-      "price_deviation": "string",
-      "max_orders": 1,
-      "take_profit_ratio": "string",
-      "stop_loss_per_cycle": "string",
-      "trigger_price": "string",
-      "profit_sharing_ratio": "string"
-    }
-    
-    
-
-##  AIHubFuturesComboCreateParams
-
-Creation parameters for a futures-combo strategy.
-
-Type | Constraints  
----|---  
-object | required: ["begin_money_amount","begin_money_currency","asset_info","leverage"]  
-additionalProperties: false  
-  
-**Properties**
-
-Name | Type | Required in this object | Constraints | Description  
----|---|---|---|---  
-begin_money_amount | string | true |  |   
-begin_money_currency | string | true | enum: ["USDT"] |   
-asset_info | array | true | minItems: 2  
-maxItems: 10 |   
-leverage | integer | true | minimum: 1  
-maximum: 100 |   
-period | string | false | enum: ["30m","1h","4h","8h","12h","1d","3d","7d","14d","28d"] |   
-threshold | string | false |  | Ratio 0.01–0.50; exclusive with period.  
-stop_profit | string|null | false | nullable: true |   
-stop_loss | string|null | false | nullable: true |   
-  
-**asset_info**
-
-Type | Constraints  
----|---  
-array | minItems: 2  
-maxItems: 10  
-  
-**asset_info / items**
-
-One contract member of a futures-combo strategy.
-
-Type | Constraints  
----|---  
-AIHubFuturesComboAsset | required: ["market","side","rate"]  
-additionalProperties: false  
-  
-**oneOf[0]**
-
-Type | Constraints  
----|---  
-not | required: ["period"]  
-  
-**oneOf[0] / not**
-
-Type | Constraints  
----|---  
-any | required: ["threshold"]  
-  
-**oneOf[1]**
-
-Type | Constraints  
----|---  
-not | required: ["threshold"]  
-  
-**oneOf[1] / not**
-
-Type | Constraints  
----|---  
-any | required: ["period"]  
-      
-    
-    {}
-    
-    
-
-##  AIHubPortfolioRunningSuccessResponse
-
-The response body when querying the running policy list is successful.
+Get the response body when the strategy recommendation is successful.
 
 Type | Constraints  
 ---|---  
@@ -3104,7 +2974,7 @@ Name | Type | Required | Constraints | Description
 ---|---|---|---|---  
 code | integer(int32) | Required |  |   
 message | string | Required |  |   
-data | AIHubPortfolioRunningData | Optional | required: ["items","page","page_size","total"] | Running policy list data.  
+data | AIHubDiscoverData | Optional | required: ["scene","recommendations","unsupported_filters"] | Strategy recommendation result data.  
 trace_id | string | Optional |  |   
 label | string | Optional |  | Stable business error label when present. HTTP 200 can contain a non-200 business code; data may retain a real identity on failure.  
       
@@ -3113,15 +2983,166 @@ label | string | Optional |  | Stable business error label when present. HTTP 20
       "code": 200,
       "message": "success",
       "data": {
-        "items": [
+        "scene": "top1",
+        "recommendations": [
           {}
         ],
-        "page": 0,
-        "page_size": 0,
-        "total": 0
+        "unsupported_filters": [
+          "string"
+        ]
       },
       "trace_id": "string",
       "label": "string"
+    }
+    
+    
+
+##  InfiniteGridCreateRequest
+
+Create the request body for the infinite grid policy.
+
+Type | Constraints  
+---|---  
+object | required: ["strategy_type","market","create_params"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+strategy_type | string | Required | enum: ["infinite_grid"] |   
+market | string | Required |  |   
+create_params | InfiniteGridCreateParams | Required | required: ["money","price_floor","profit_per_grid"] | Infinite grid creation parameters.  
+Aligned with the app: **`money`** , **`price_floor`** , and **`profit_per_grid`** are required;  
+`grid_num` and `price_type` are optional (defaults applied server-side when omitted).  
+      
+    
+    {
+      "strategy_type": "infinite_grid",
+      "market": "string",
+      "create_params": {
+        "money": "string",
+        "price_floor": "string",
+        "profit_per_grid": "string",
+        "grid_num": 1,
+        "price_type": 0,
+        "trigger_price": "string",
+        "stop_profit": "string",
+        "stop_loss": "string",
+        "profit_sharing_ratio": "string",
+        "is_use_base": true
+      }
+    }
+    
+    
+
+##  AIHubCreateSuccessResponse
+
+The response body when the creation strategy is successful.
+
+Type | Constraints  
+---|---  
+object | required: ["code","message"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+code | integer(int32) | Required |  |   
+message | string | Required |  |   
+data | AIHubCreateData | Optional |  | Policy information returned after the policy is successfully created.  
+trace_id | string | Optional |  |   
+label | string | Optional |  | Stable business error label when present. HTTP 200 can contain a non-200 business code; data may retain a real identity on failure.  
+      
+    
+    {
+      "code": 200,
+      "message": "success",
+      "data": {
+        "strategy_id": "string",
+        "strategy_type": "spot_grid",
+        "market": "string",
+        "status": "string",
+        "jump_url": "string",
+        "operation_status": "string",
+        "recovery_required": true
+      },
+      "trace_id": "string",
+      "label": "string"
+    }
+    
+    
+
+##  SpotGridCreateRequest
+
+Create the request body for the spot grid policy.
+
+Type | Constraints  
+---|---  
+object | required: ["strategy_type","market","create_params"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+strategy_type | string | Required | enum: ["spot_grid"] |   
+market | string | Required |  |   
+create_params | SpotGridCreateParams | Required | required: ["money","low_price","high_price","grid_num","price_type"] | Creation parameters for the spot grid strategy.  
+      
+    
+    {
+      "strategy_type": "spot_grid",
+      "market": "string",
+      "create_params": {
+        "money": "string",
+        "low_price": "string",
+        "high_price": "string",
+        "grid_num": 1,
+        "price_type": 0,
+        "trigger_price": "string",
+        "stop_profit": "string",
+        "stop_loss": "string",
+        "profit_sharing_ratio": "string",
+        "is_use_base": true
+      }
+    }
+    
+    
+
+##  SpotGridCreateParams
+
+Creation parameters for the spot grid strategy.
+
+Type | Constraints  
+---|---  
+object | required: ["money","low_price","high_price","grid_num","price_type"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+money | string | Required |  | Amount of investment  
+low_price | string | Required |  | Range lower limit  
+high_price | string | Required |  | Range upper limit  
+grid_num | integer(int32) | Required | minimum: 1 | Number of grids  
+price_type | integer(int32) | Required | enum: [0,1] |   
+trigger_price | string | Optional |  |   
+stop_profit | string | Optional |  |   
+stop_loss | string | Optional |  |   
+profit_sharing_ratio | string | Optional |  |   
+is_use_base | boolean | Optional |  |   
+      
+    
+    {
+      "money": "string",
+      "low_price": "string",
+      "high_price": "string",
+      "grid_num": 1,
+      "price_type": 0,
+      "trigger_price": "string",
+      "stop_profit": "string",
+      "stop_loss": "string",
+      "profit_sharing_ratio": "string",
+      "is_use_base": true
     }
     
     
@@ -3210,47 +3231,114 @@ label | string | Optional |  | Stable business error label when present. HTTP 20
     
     
 
-##  InfiniteGridCreateRequest
+##  AIHubPortfolioStopSuccessResponse
 
-Create the request body for the infinite grid policy.
+The response body when the termination strategy is successful.
 
 Type | Constraints  
 ---|---  
-object | required: ["strategy_type","market","create_params"]  
+object | required: ["code","message"]  
   
 **Properties**
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-strategy_type | string | Required | enum: ["infinite_grid"] |   
-market | string | Required |  |   
-create_params | InfiniteGridCreateParams | Required | required: ["money","price_floor","profit_per_grid"] | Infinite grid creation parameters.  
-Aligned with the app: **`money`** , **`price_floor`** , and **`profit_per_grid`** are required;  
-`grid_num` and `price_type` are optional (defaults applied server-side when omitted).  
+code | integer(int32) | Required |  |   
+message | string | Required |  |   
+data | AIHubPortfolioStopData | Optional |  | The result information returned after the termination strategy is successful.  
+trace_id | string | Optional |  |   
+label | string | Optional |  | Stable business error label when present. HTTP 200 can contain a non-200 business code; data may retain a real identity on failure.  
       
     
     {
-      "strategy_type": "infinite_grid",
-      "market": "string",
-      "create_params": {
-        "money": "string",
-        "price_floor": "string",
-        "profit_per_grid": "string",
-        "grid_num": 1,
-        "price_type": 0,
-        "trigger_price": "string",
-        "stop_profit": "string",
-        "stop_loss": "string",
-        "profit_sharing_ratio": "string",
-        "is_use_base": true
-      }
+      "code": 200,
+      "message": "success",
+      "data": {
+        "strategy_id": "string",
+        "strategy_type": "spot_grid",
+        "status": "string",
+        "result_message": "string",
+        "operation_status": "string",
+        "recovery_required": true
+      },
+      "trace_id": "string",
+      "label": "string"
     }
     
     
 
-##  FuturesGridCreateRequest
+##  AIHubFuturesComboCreateParams
 
-Create the request body of the contract grid strategy.
+Creation parameters for a futures-combo strategy.
+
+Type | Constraints  
+---|---  
+object | required: ["begin_money_amount","begin_money_currency","asset_info","leverage"]  
+additionalProperties: false  
+  
+**Properties**
+
+Name | Type | Required in this object | Constraints | Description  
+---|---|---|---|---  
+begin_money_amount | string | true |  |   
+begin_money_currency | string | true | enum: ["USDT"] |   
+asset_info | array | true | minItems: 2  
+maxItems: 10 |   
+leverage | integer | true | minimum: 1  
+maximum: 100 |   
+period | string | false | enum: ["30m","1h","4h","8h","12h","1d","3d","7d","14d","28d"] |   
+threshold | string | false |  | Ratio 0.01–0.50; exclusive with period.  
+stop_profit | string|null | false | nullable: true |   
+stop_loss | string|null | false | nullable: true |   
+  
+**asset_info**
+
+Type | Constraints  
+---|---  
+array | minItems: 2  
+maxItems: 10  
+  
+**asset_info / items**
+
+One contract member of a futures-combo strategy.
+
+Type | Constraints  
+---|---  
+AIHubFuturesComboAsset | required: ["market","side","rate"]  
+additionalProperties: false  
+  
+**oneOf[0]**
+
+Type | Constraints  
+---|---  
+not | required: ["period"]  
+  
+**oneOf[0] / not**
+
+Type | Constraints  
+---|---  
+any | required: ["threshold"]  
+  
+**oneOf[1]**
+
+Type | Constraints  
+---|---  
+not | required: ["threshold"]  
+  
+**oneOf[1] / not**
+
+Type | Constraints  
+---|---  
+any | required: ["period"]  
+      
+    
+    {}
+    
+    
+
+##  ContractMartingaleCreateRequest
+
+Create the request body of the contract Martin strategy.
 
 Type | Constraints  
 ---|---  
@@ -3260,27 +3348,24 @@ object | required: ["strategy_type","market","create_params"]
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-strategy_type | string | Required | enum: ["futures_grid"] |   
+strategy_type | string | Required | enum: ["contract_martingale"] |   
 market | string | Required |  |   
-create_params | FuturesGridCreateParams | Required | required: ["money","low_price","high_price","grid_num","price_type","leverage"] | Creation parameters for the contract grid strategy.  
+create_params | ContractMartingaleCreateParams | Required | required: ["invest_amount","price_deviation","max_orders","take_profit_ratio","direction","leverage"] | The creation parameters of the contract Martin strategy.  
       
     
     {
-      "strategy_type": "futures_grid",
+      "strategy_type": "contract_martingale",
       "market": "string",
       "create_params": {
-        "money": "string",
-        "low_price": "string",
-        "high_price": "string",
-        "grid_num": 1,
-        "price_type": 0,
+        "invest_amount": "string",
+        "price_deviation": "string",
+        "max_orders": 1,
+        "take_profit_ratio": "string",
+        "direction": "buy",
         "leverage": "string",
-        "direction": "long",
-        "trigger_price": "string",
-        "stop_profit": "string",
-        "stop_loss": "string",
+        "stop_loss_price": "string",
         "profit_sharing_ratio": "string",
-        "is_use_base": true
+        "stop_loss_price_type": "last"
       }
     }
     
@@ -3352,73 +3437,249 @@ string |
     
     
 
-##  ContractMartingaleCreateRequest
+##  DiscoverScene
 
-Create the request body of the contract Martin strategy.
+Enumeration of scenarios supported by the policy recommendation interface.
 
 Type | Constraints  
 ---|---  
-object | required: ["strategy_type","market","create_params"]  
+string |   
+  
+**Enumerated Values**
+
+Value  
+---  
+"top1"  
+"bundle"  
+"filter"  
+"refresh"  
+      
+    
+    "top1"
+    
+    
+
+##  AIHubCreateData
+
+Policy information returned after the policy is successfully created.
+
+Type | Constraints  
+---|---  
+object |   
   
 **Properties**
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-strategy_type | string | Required | enum: ["contract_martingale"] |   
-market | string | Required |  |   
-create_params | ContractMartingaleCreateParams | Required | required: ["invest_amount","price_deviation","max_orders","take_profit_ratio","direction","leverage"] | The creation parameters of the contract Martin strategy.  
+strategy_id | string | Optional |  |   
+strategy_type | StrategyType | Optional | enum: ["spot_grid","margin_grid","infinite_grid","futures_grid","spot_martingale","contract_martingale","smart_position","futures_combo"] | The complete enumeration of policy types supported by AIHub.  
+market | string | Optional |  |   
+status | string | Optional |  | Observed product lifecycle state, or unknown. Creation acceptance/starting is not running; stopping/finished alone does not prove funds settled.  
+jump_url | string | Optional |  |   
+operation_status | string | Optional |  | pending when the write result requires verification; rejected for a proven pre-effect refusal.  
+recovery_required | boolean | Optional |  |   
       
     
     {
-      "strategy_type": "contract_martingale",
+      "strategy_id": "string",
+      "strategy_type": "spot_grid",
       "market": "string",
-      "create_params": {
-        "invest_amount": "string",
-        "price_deviation": "string",
-        "max_orders": 1,
-        "take_profit_ratio": "string",
-        "direction": "buy",
-        "leverage": "string",
-        "stop_loss_price": "string",
-        "profit_sharing_ratio": "string",
-        "stop_loss_price_type": "last"
-      }
+      "status": "string",
+      "jump_url": "string",
+      "operation_status": "string",
+      "recovery_required": true
     }
     
     
 
-##  SpotGridCreateRequest
+##  MarginGridCreateParams
 
-Create the request body for the spot grid policy.
+Creation parameters for the Leverage Grid strategy.
 
 Type | Constraints  
 ---|---  
-object | required: ["strategy_type","market","create_params"]  
+object | required: ["money","low_price","high_price","grid_num","price_type","leverage"]  
   
 **Properties**
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-strategy_type | string | Required | enum: ["spot_grid"] |   
-market | string | Required |  |   
-create_params | SpotGridCreateParams | Required | required: ["money","low_price","high_price","grid_num","price_type"] | Creation parameters for the spot grid strategy.  
+money | string | Required |  |   
+low_price | string | Required |  |   
+high_price | string | Required |  |   
+grid_num | integer(int32) | Required | minimum: 1 |   
+price_type | integer(int32) | Required | enum: [0,1] |   
+leverage | string | Required |  |   
+direction | FuturesDirection | Optional | enum: ["long","short","neutral"] | Direction enumeration supported by contract-based strategies.  
+trigger_price | string | Optional |  |   
+stop_profit | string | Optional |  |   
+stop_loss | string | Optional |  |   
+profit_sharing_ratio | string | Optional |  |   
+is_use_base | boolean | Optional |  |   
       
     
     {
-      "strategy_type": "spot_grid",
-      "market": "string",
-      "create_params": {
-        "money": "string",
-        "low_price": "string",
-        "high_price": "string",
-        "grid_num": 1,
-        "price_type": 0,
-        "trigger_price": "string",
-        "stop_profit": "string",
-        "stop_loss": "string",
-        "profit_sharing_ratio": "string",
-        "is_use_base": true
-      }
+      "money": "string",
+      "low_price": "string",
+      "high_price": "string",
+      "grid_num": 1,
+      "price_type": 0,
+      "leverage": "string",
+      "direction": "long",
+      "trigger_price": "string",
+      "stop_profit": "string",
+      "stop_loss": "string",
+      "profit_sharing_ratio": "string",
+      "is_use_base": true
+    }
+    
+    
+
+##  SpotMartingaleCreateParams
+
+Spot martingale creation parameters (serialized fields aligned with `MartingaleBot`).
+
+  * **Stop-loss** : use `stop_loss_per_cycle` (ratio per round), same as the app; **do not** use `stop_loss_price`.
+  * Optional **`trigger_price`** : trigger price.
+  * If `stop_loss_per_cycle` is passed and > 0, the server validates roughly between `0.001` and `0.9999` (same as `check_martingale`).
+
+Type | Constraints  
+---|---  
+object | required: ["invest_amount","price_deviation","max_orders","take_profit_ratio"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+invest_amount | string | Required |  |   
+price_deviation | string | Required |  | Add-position deviation ratio as a decimal string (e.g. a 2% drop is `0.02`).  
+max_orders | integer(int32) | Required | minimum: 1 |   
+take_profit_ratio | string | Required |  | Take-profit ratio per round as a decimal string.  
+stop_loss_per_cycle | string | Optional |  | Stop-loss ratio per round as a decimal string; optional; aligned with app `stop_loss_per_cycle`.  
+trigger_price | string | Optional |  | Trigger price; optional.  
+profit_sharing_ratio | string | Optional |  |   
+      
+    
+    {
+      "invest_amount": "string",
+      "price_deviation": "string",
+      "max_orders": 1,
+      "take_profit_ratio": "string",
+      "stop_loss_per_cycle": "string",
+      "trigger_price": "string",
+      "profit_sharing_ratio": "string"
+    }
+    
+    
+
+##  InfiniteGridCreateParams
+
+Infinite grid creation parameters. Aligned with the app: **`money`** , **`price_floor`** , and **`profit_per_grid`** are required; `grid_num` and `price_type` are optional (defaults applied server-side when omitted).
+
+Type | Constraints  
+---|---  
+object | required: ["money","price_floor","profit_per_grid"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+money | string | Required |  |   
+price_floor | string | Required |  | price floor  
+profit_per_grid | string | Required |  | Profit per square  
+grid_num | integer(int32) | Optional | minimum: 1 | Optional; may be omitted like in the app.  
+price_type | integer(int32) | Optional | enum: [0,1] | Optional. `0` arithmetic grid; `1` geometric; omit for server defaults.  
+trigger_price | string | Optional |  |   
+stop_profit | string | Optional |  |   
+stop_loss | string | Optional |  |   
+profit_sharing_ratio | string | Optional |  |   
+is_use_base | boolean | Optional |  |   
+      
+    
+    {
+      "money": "string",
+      "price_floor": "string",
+      "profit_per_grid": "string",
+      "grid_num": 1,
+      "price_type": 0,
+      "trigger_price": "string",
+      "stop_profit": "string",
+      "stop_loss": "string",
+      "profit_sharing_ratio": "string",
+      "is_use_base": true
+    }
+    
+    
+
+##  ContractMartingaleCreateParams
+
+The creation parameters of the contract Martin strategy.
+
+Type | Constraints  
+---|---  
+object | required: ["invest_amount","price_deviation","max_orders","take_profit_ratio","direction","leverage"]  
+  
+**Properties**
+
+Name | Type | Required in this object | Constraints | Description  
+---|---|---|---|---  
+invest_amount | string | true |  | Total strategy budget, not first-order margin. The server uses the complete existing ladder formula, owner fee and live contract facts, quantizes quantity down and rechecks before allocation. Minimum infeasible budget is rejected.  
+price_deviation | string | true |  |   
+max_orders | integer(int32) | true | minimum: 1 | Maximum additional entries, excluding the first; preserve this legacy meaning.  
+take_profit_ratio | string | true |  |   
+direction | ContractMartingaleDirection | true | enum: ["buy","sell"] | The direction enumeration supported by the contract Martin strategy is consistent with the original interface of the App.  
+leverage | string | true |  |   
+stop_loss_price | string | false |  | Positive fixed stop price; requires explicit stop_loss_price_type. Missing both leaves the old no-fixed-stop request unchanged.  
+profit_sharing_ratio | string | false |  |   
+stop_loss_price_type | string | false | enum: ["last","index","mark"] |   
+  
+**allOf[0]**
+
+Type | Constraints  
+---|---  
+oneOf |   
+  
+**allOf[0] / oneOf[0]**
+
+Type | Constraints  
+---|---  
+not |   
+  
+**allOf[0] / oneOf[0] / not**
+
+Type | Constraints  
+---|---  
+anyOf |   
+  
+**allOf[0] / oneOf[0] / not / anyOf[0]**
+
+Type | Constraints  
+---|---  
+any | required: ["stop_loss_price"]  
+  
+**allOf[0] / oneOf[0] / not / anyOf[1]**
+
+Type | Constraints  
+---|---  
+any | required: ["stop_loss_price_type"]  
+  
+**allOf[0] / oneOf[1]**
+
+Type | Constraints  
+---|---  
+any | required: ["stop_loss_price","stop_loss_price_type"]  
+      
+    
+    {
+      "invest_amount": "string",
+      "price_deviation": "string",
+      "max_orders": 1,
+      "take_profit_ratio": "string",
+      "direction": "buy",
+      "leverage": "string",
+      "stop_loss_price": "string",
+      "profit_sharing_ratio": "string",
+      "stop_loss_price_type": "last"
     }
     
     
@@ -3449,46 +3710,9 @@ rate | string | Required |  | Ratio 0.01–1 in increments of 0.01; all member w
     
     
 
-##  AIHubCreateSuccessResponse
+##  AIHubPortfolioRunningSuccessResponse
 
-The response body when the creation strategy is successful.
-
-Type | Constraints  
----|---  
-object | required: ["code","message"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-code | integer(int32) | Required |  |   
-message | string | Required |  |   
-data | AIHubCreateData | Optional |  | Policy information returned after the policy is successfully created.  
-trace_id | string | Optional |  |   
-label | string | Optional |  | Stable business error label when present. HTTP 200 can contain a non-200 business code; data may retain a real identity on failure.  
-      
-    
-    {
-      "code": 200,
-      "message": "success",
-      "data": {
-        "strategy_id": "string",
-        "strategy_type": "spot_grid",
-        "market": "string",
-        "status": "string",
-        "jump_url": "string",
-        "operation_status": "string",
-        "recovery_required": true
-      },
-      "trace_id": "string",
-      "label": "string"
-    }
-    
-    
-
-##  AIHubPortfolioStopSuccessResponse
-
-The response body when the termination strategy is successful.
+The response body when querying the running policy list is successful.
 
 Type | Constraints  
 ---|---  
@@ -3500,7 +3724,7 @@ Name | Type | Required | Constraints | Description
 ---|---|---|---|---  
 code | integer(int32) | Required |  |   
 message | string | Required |  |   
-data | AIHubPortfolioStopData | Optional |  | The result information returned after the termination strategy is successful.  
+data | AIHubPortfolioRunningData | Optional | required: ["items","page","page_size","total"] | Running policy list data.  
 trace_id | string | Optional |  |   
 label | string | Optional |  | Stable business error label when present. HTTP 200 can contain a non-200 business code; data may retain a real identity on failure.  
       
@@ -3509,12 +3733,12 @@ label | string | Optional |  | Stable business error label when present. HTTP 20
       "code": 200,
       "message": "success",
       "data": {
-        "strategy_id": "string",
-        "strategy_type": "spot_grid",
-        "status": "string",
-        "result_message": "string",
-        "operation_status": "string",
-        "recovery_required": true
+        "items": [
+          {}
+        ],
+        "page": 0,
+        "page_size": 0,
+        "total": 0
       },
       "trace_id": "string",
       "label": "string"
@@ -3635,6 +3859,105 @@ stop_mode | string | Required | enum: ["limit"] |
         "price": "string",
         "expiration": 1,
         "slip": "string"
+      }
+    }
+    
+    
+
+##  AIHubRecommendation
+
+A single piece of strategy recommendation information.
+
+Type | Constraints  
+---|---  
+object | required: ["recommendation_id","market","strategy_type","strategy_name","summary"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+recommendation_id | string | Required |  |   
+market | string | Required |  |   
+strategy_type | StrategyType | Required | enum: ["spot_grid","margin_grid","infinite_grid","futures_grid","spot_martingale","contract_martingale","smart_position","futures_combo"] | The complete enumeration of policy types supported by AIHub.  
+strategy_name | string | Required |  |   
+backtest_apr | string | Optional |  |   
+max_drawdown | string | Optional |  |   
+summary | string | Required |  |   
+strategy_params_preview | string | Optional |  | Recommended-parameter preview as JSON text (string-encoded so clients deserialize it consistently). The value is a serialized JSON object whose structure varies by strategy type; callers or upper-layer models must parse it.  
+      
+    
+    {
+      "recommendation_id": "string",
+      "market": "string",
+      "strategy_type": "spot_grid",
+      "strategy_name": "string",
+      "backtest_apr": "string",
+      "max_drawdown": "string",
+      "summary": "string",
+      "strategy_params_preview": "string"
+    }
+    
+    
+
+##  StrategyType
+
+The complete enumeration of policy types supported by AIHub.
+
+Type | Constraints  
+---|---  
+string |   
+  
+**Enumerated Values**
+
+Value  
+---  
+"spot_grid"  
+"margin_grid"  
+"infinite_grid"  
+"futures_grid"  
+"spot_martingale"  
+"contract_martingale"  
+"smart_position"  
+"futures_combo"  
+      
+    
+    "spot_grid"
+    
+    
+
+##  FuturesGridCreateRequest
+
+Create the request body of the contract grid strategy.
+
+Type | Constraints  
+---|---  
+object | required: ["strategy_type","market","create_params"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+strategy_type | string | Required | enum: ["futures_grid"] |   
+market | string | Required |  |   
+create_params | FuturesGridCreateParams | Required | required: ["money","low_price","high_price","grid_num","price_type","leverage"] | Creation parameters for the contract grid strategy.  
+      
+    
+    {
+      "strategy_type": "futures_grid",
+      "market": "string",
+      "create_params": {
+        "money": "string",
+        "low_price": "string",
+        "high_price": "string",
+        "grid_num": 1,
+        "price_type": 0,
+        "leverage": "string",
+        "direction": "long",
+        "trigger_price": "string",
+        "stop_profit": "string",
+        "stop_loss": "string",
+        "profit_sharing_ratio": "string",
+        "is_use_base": true
       }
     }
     
@@ -3776,6 +4099,134 @@ AIHubPortfolioAssetPosition |
     
     
 
+##  FuturesDirection
+
+Direction enumeration supported by contract-based strategies.
+
+Type | Constraints  
+---|---  
+string |   
+  
+**Enumerated Values**
+
+Value  
+---  
+"long"  
+"short"  
+"neutral"  
+      
+    
+    "long"
+    
+    
+
+##  AIHubPortfolioBaseInfo
+
+Strategy detail base info.
+
+Type | Constraints  
+---|---  
+object | required: ["strategy_name","created_at","running_duration","invest_amount","total_profit","profit_rate"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+strategy_name | string | Required |  |   
+created_at | string | Required |  | Created time  
+running_duration | integer(int64) | Required |  | Runtime duration in seconds.  
+invest_amount | string | Required |  |   
+total_profit | string | Required |  |   
+profit_rate | string | Required |  |   
+      
+    
+    {
+      "strategy_name": "string",
+      "created_at": "string",
+      "running_duration": 0,
+      "invest_amount": "string",
+      "total_profit": "string",
+      "profit_rate": "string"
+    }
+    
+    
+
+##  AIHubRebalanceCreateRequest
+
+Request body for creating a smart-position strategy.
+
+Type | Constraints  
+---|---  
+object | required: ["strategy_type","create_params"]  
+additionalProperties: false  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+strategy_type | string | Required | enum: ["smart_position"] |   
+create_params | AIHubRebalanceCreateParams | Required | required: ["begin_money_amount","begin_money_currency","asset_info"]  
+additionalProperties: false | Creation parameters for a smart-position strategy.  
+      
+    
+    {
+      "strategy_type": "smart_position",
+      "create_params": {}
+    }
+    
+    
+
+##  ContractMartingaleDirection
+
+The direction enumeration supported by the contract Martin strategy is consistent with the original interface of the App.
+
+Type | Constraints  
+---|---  
+string |   
+  
+**Enumerated Values**
+
+Value  
+---  
+"buy"  
+"sell"  
+      
+    
+    "buy"
+    
+    
+
+##  AIHubPortfolioStopData
+
+The result information returned after the termination strategy is successful.
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+strategy_id | string | Optional |  |   
+strategy_type | StrategyType | Optional | enum: ["spot_grid","margin_grid","infinite_grid","futures_grid","spot_martingale","contract_martingale","smart_position","futures_combo"] | The complete enumeration of policy types supported by AIHub.  
+status | string | Optional |  | Observed product lifecycle state, or unknown. Creation acceptance/starting is not running; stopping/finished alone does not prove funds settled.  
+result_message | string | Optional |  |   
+operation_status | string | Optional |  | pending when the write result requires verification; rejected for a proven pre-effect refusal.  
+recovery_required | boolean | Optional |  |   
+      
+    
+    {
+      "strategy_id": "string",
+      "strategy_type": "spot_grid",
+      "status": "string",
+      "result_message": "string",
+      "operation_status": "string",
+      "recovery_required": true
+    }
+    
+    
+
 ##  FuturesGridCreateParams
 
 Creation parameters for the contract grid strategy.
@@ -3815,6 +4266,224 @@ is_use_base | boolean | Optional |  |
       "stop_loss": "string",
       "profit_sharing_ratio": "string",
       "is_use_base": true
+    }
+    
+    
+
+##  AIHubPortfolioAssetPosition
+
+Position information for one asset or market in a portfolio strategy.
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+asset | string | Optional |  |   
+market | string | Optional |  |   
+side | string | Optional |  |   
+amount | string | Optional |  |   
+amount_unit | string | Optional |  |   
+entry_price | string | Optional |  |   
+position_value | string | Optional |  |   
+position_value_unit | string | Optional |  |   
+target_weight | string | Optional |  |   
+leverage | string | Optional |  |   
+      
+    
+    {
+      "asset": "string",
+      "market": "string",
+      "side": "string",
+      "amount": "string",
+      "amount_unit": "string",
+      "entry_price": "string",
+      "position_value": "string",
+      "position_value_unit": "string",
+      "target_weight": "string",
+      "leverage": "string"
+    }
+    
+    
+
+##  AIHubStopProgress
+
+Read-only projection of durable facts. Absent values are unverified. Final refund excludes ordinary decrease-principal transfers. Account release is never inferred from stopped status or an empty account.
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+trading_finished | boolean | Optional |  |   
+funds_returned | boolean | Optional |  |   
+refund_amount | string | Optional |  |   
+refund_currency | string | Optional |  |   
+account_released | boolean | Optional |  |   
+      
+    
+    {
+      "trading_finished": true,
+      "funds_returned": true,
+      "refund_amount": "string",
+      "refund_currency": "string",
+      "account_released": true
+    }
+    
+    
+
+##  AIHubPortfolioMetrics
+
+Strategy detail metrics; fields returned depend on strategy type.
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+grid_profit | string | Optional |  |   
+floating_pnl | string | Optional |  |   
+arbitrage_count | integer(int64) | Optional |  |   
+price_range | string | Optional |  |   
+grid_count | integer(int64) | Optional |  |   
+estimated_liquidation_price | string | Optional |  |   
+price_floor | string | Optional |  |   
+grid_profit_rate | string | Optional |  |   
+realized_pnl | string | Optional |  |   
+finished_rounds | integer(int64) | Optional |  |   
+avg_cost | string | Optional |  |   
+take_profit_price | string | Optional |  |   
+maintenance_margin_ratio | string | Optional |  |   
+      
+    
+    {
+      "grid_profit": "string",
+      "floating_pnl": "string",
+      "arbitrage_count": 0,
+      "price_range": "string",
+      "grid_count": 0,
+      "estimated_liquidation_price": "string",
+      "price_floor": "string",
+      "grid_profit_rate": "string",
+      "realized_pnl": "string",
+      "finished_rounds": 0,
+      "avg_cost": "string",
+      "take_profit_price": "string",
+      "maintenance_margin_ratio": "string"
+    }
+    
+    
+
+##  AIHubContractMartingaleConfiguration
+
+AIHub-supported persisted contract settings. This is not a complete advanced native configuration.
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+invest_amount | string | Optional |  |   
+investment_currency | string | Optional |  |   
+price_deviation | string | Optional |  |   
+take_profit_ratio | string | Optional |  |   
+direction | string | Optional |  |   
+first_order_size | string | Optional |  | Exact decimal contract quantity from the product snapshot; empty remains unverified, never inferred from the total budget.  
+max_orders | integer(int64) | Optional |  | Maximum additional entries excluding the first.  
+leverage | integer(int32) | Optional |  |   
+stop_loss_price_rule | AIHubMartingalePriceRule | Optional |  | Persisted price rule only, not proof that an order executed. Unknown price basis or non-positive price is not effective protection.  
+      
+    
+    {
+      "invest_amount": "string",
+      "investment_currency": "string",
+      "price_deviation": "string",
+      "take_profit_ratio": "string",
+      "direction": "string",
+      "first_order_size": "string",
+      "max_orders": 0,
+      "leverage": 0,
+      "stop_loss_price_rule": {
+        "price": "string",
+        "price_type": "string",
+        "is_gte": true
+      }
+    }
+    
+    
+
+##  AIHubSpotMartingaleConfiguration
+
+Saved settings supported by AIHub, not a substitute for all advanced native configuration. Absent upstream params are unverified.
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+invest_amount | string | Optional |  |   
+investment_currency | string | Optional |  |   
+price_deviation | string | Optional |  |   
+take_profit_ratio | string | Optional |  |   
+stop_loss_per_cycle | string | Optional |  | Saved per-cycle ratio, returned unchanged. Zero or negative legacy values do not constitute effective protection.  
+trigger_price | string | Optional |  |   
+max_orders | integer(int32) | Optional |  | Saved maximum additional entries excluding the first; not total orders.  
+      
+    
+    {
+      "invest_amount": "string",
+      "investment_currency": "string",
+      "price_deviation": "string",
+      "take_profit_ratio": "string",
+      "stop_loss_per_cycle": "string",
+      "trigger_price": "string",
+      "max_orders": 0
+    }
+    
+    
+
+##  AIHubPortfolioPosition
+
+Strategy detail position info; fields returned depend on strategy type.
+
+Type | Constraints  
+---|---  
+object|null | nullable: true  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+amount | string | Optional |  |   
+entry_price | string | Optional |  |   
+quote_amount | string | Optional |  |   
+position_value | string | Optional |  |   
+margin | string | Optional |  |   
+side | string | Optional |  |   
+      
+    
+    {
+      "amount": "string",
+      "entry_price": "string",
+      "quote_amount": "string",
+      "position_value": "string",
+      "margin": "string",
+      "side": "string"
     }
     
     
@@ -3870,44 +4539,6 @@ AIHubPortfolioRunningItem | required: ["strategy_id","strategy_type","strategy_n
       "page": 0,
       "page_size": 0,
       "total": 0
-    }
-    
-    
-
-##  MarginGridCreateRequest
-
-Create the request body for the Leverage Grid strategy.
-
-Type | Constraints  
----|---  
-object | required: ["strategy_type","market","create_params"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-strategy_type | string | Required | enum: ["margin_grid"] |   
-market | string | Required |  |   
-create_params | MarginGridCreateParams | Required | required: ["money","low_price","high_price","grid_num","price_type","leverage"] | Creation parameters for the Leverage Grid strategy.  
-      
-    
-    {
-      "strategy_type": "margin_grid",
-      "market": "string",
-      "create_params": {
-        "money": "string",
-        "low_price": "string",
-        "high_price": "string",
-        "grid_num": 1,
-        "price_type": 0,
-        "leverage": "string",
-        "direction": "long",
-        "trigger_price": "string",
-        "stop_profit": "string",
-        "stop_loss": "string",
-        "profit_sharing_ratio": "string",
-        "is_use_base": true
-      }
     }
     
     
@@ -3982,115 +4613,77 @@ any | required: ["period"]
     
     
 
-##  AIHubRecommendation
+##  AIHubRebalanceStopOptions
 
-A single piece of strategy recommendation information.
+Options for the limit stop mode of a smart-position strategy.
 
 Type | Constraints  
 ---|---  
-object | required: ["recommendation_id","market","strategy_type","strategy_name","summary"]  
+object | required: ["price","expiration"]  
+additionalProperties: false  
   
 **Properties**
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-recommendation_id | string | Required |  |   
-market | string | Required |  |   
-strategy_type | StrategyType | Required | enum: ["spot_grid","margin_grid","infinite_grid","futures_grid","spot_martingale","contract_martingale","smart_position","futures_combo"] | The complete enumeration of policy types supported by AIHub.  
-strategy_name | string | Required |  |   
-backtest_apr | string | Optional |  |   
-max_drawdown | string | Optional |  |   
-summary | string | Required |  |   
-strategy_params_preview | string | Optional |  | Recommended-parameter preview as JSON text (string-encoded so clients deserialize it consistently). The value is a serialized JSON object whose structure varies by strategy type; callers or upper-layer models must parse it.  
+price | string | Required |  | One product-supported price expression; not one expression per member.  
+expiration | integer(int64) | Required | minimum: 1 | Seconds of validity. Expiry cancels and returns assets; never switches to market.  
+slip | string | Optional |  | Optional ratio 0.001–0.05, precision at most six.  
       
     
     {
-      "recommendation_id": "string",
-      "market": "string",
-      "strategy_type": "spot_grid",
-      "strategy_name": "string",
-      "backtest_apr": "string",
-      "max_drawdown": "string",
-      "summary": "string",
-      "strategy_params_preview": "string"
+      "price": "string",
+      "expiration": 1,
+      "slip": "string"
     }
     
     
 
-##  SpotGridCreateParams
+##  AIHubMartingalePriceRule
 
-Creation parameters for the spot grid strategy.
+Persisted price rule only, not proof that an order executed. Unknown price basis or non-positive price is not effective protection.
 
 Type | Constraints  
 ---|---  
-object | required: ["money","low_price","high_price","grid_num","price_type"]  
+object |   
   
 **Properties**
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-money | string | Required |  | Amount of investment  
-low_price | string | Required |  | Range lower limit  
-high_price | string | Required |  | Range upper limit  
-grid_num | integer(int32) | Required | minimum: 1 | Number of grids  
-price_type | integer(int32) | Required | enum: [0,1] |   
-trigger_price | string | Optional |  |   
-stop_profit | string | Optional |  |   
-stop_loss | string | Optional |  |   
-profit_sharing_ratio | string | Optional |  |   
-is_use_base | boolean | Optional |  |   
+price | string | Optional |  |   
+price_type | string | Optional |  | Original enum name (last/index/mark/unknown), or its numeric string for an unknown future enum.  
+is_gte | boolean | Optional |  |   
       
     
     {
-      "money": "string",
-      "low_price": "string",
-      "high_price": "string",
-      "grid_num": 1,
-      "price_type": 0,
-      "trigger_price": "string",
-      "stop_profit": "string",
-      "stop_loss": "string",
-      "profit_sharing_ratio": "string",
-      "is_use_base": true
+      "price": "string",
+      "price_type": "string",
+      "is_gte": true
     }
     
     
 
-##  InfiniteGridCreateParams
+##  AIHubRebalanceAsset
 
-Infinite grid creation parameters. Aligned with the app: **`money`** , **`price_floor`** , and **`profit_per_grid`** are required; `grid_num` and `price_type` are optional (defaults applied server-side when omitted).
+One asset and its target weight in a smart-position strategy.
 
 Type | Constraints  
 ---|---  
-object | required: ["money","price_floor","profit_per_grid"]  
+object | required: ["asset","rate"]  
+additionalProperties: false  
   
 **Properties**
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-money | string | Required |  |   
-price_floor | string | Required |  | price floor  
-profit_per_grid | string | Required |  | Profit per square  
-grid_num | integer(int32) | Optional | minimum: 1 | Optional; may be omitted like in the app.  
-price_type | integer(int32) | Optional | enum: [0,1] | Optional. `0` arithmetic grid; `1` geometric; omit for server defaults.  
-trigger_price | string | Optional |  |   
-stop_profit | string | Optional |  |   
-stop_loss | string | Optional |  |   
-profit_sharing_ratio | string | Optional |  |   
-is_use_base | boolean | Optional |  |   
+asset | string | Required |  |   
+rate | string | Required |  | Two decimal places, minimum 0.01; unique assets and sum exactly 1.  
       
     
     {
-      "money": "string",
-      "price_floor": "string",
-      "profit_per_grid": "string",
-      "grid_num": 1,
-      "price_type": 0,
-      "trigger_price": "string",
-      "stop_profit": "string",
-      "stop_loss": "string",
-      "profit_sharing_ratio": "string",
-      "is_use_base": true
+      "asset": "string",
+      "rate": "string"
     }
     
     
@@ -4160,597 +4753,4 @@ string |
       "markets": [
         "string"
       ]
-    }
-    
-    
-
-##  AIHubRebalanceStopOptions
-
-Options for the limit stop mode of a smart-position strategy.
-
-Type | Constraints  
----|---  
-object | required: ["price","expiration"]  
-additionalProperties: false  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-price | string | Required |  | One product-supported price expression; not one expression per member.  
-expiration | integer(int64) | Required | minimum: 1 | Seconds of validity. Expiry cancels and returns assets; never switches to market.  
-slip | string | Optional |  | Optional ratio 0.001–0.05, precision at most six.  
-      
-    
-    {
-      "price": "string",
-      "expiration": 1,
-      "slip": "string"
-    }
-    
-    
-
-##  AIHubSpotMartingaleConfiguration
-
-Saved settings supported by AIHub, not a substitute for all advanced native configuration. Absent upstream params are unverified.
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-invest_amount | string | Optional |  |   
-investment_currency | string | Optional |  |   
-price_deviation | string | Optional |  |   
-take_profit_ratio | string | Optional |  |   
-stop_loss_per_cycle | string | Optional |  | Saved per-cycle ratio, returned unchanged. Zero or negative legacy values do not constitute effective protection.  
-trigger_price | string | Optional |  |   
-max_orders | integer(int32) | Optional |  | Saved maximum additional entries excluding the first; not total orders.  
-      
-    
-    {
-      "invest_amount": "string",
-      "investment_currency": "string",
-      "price_deviation": "string",
-      "take_profit_ratio": "string",
-      "stop_loss_per_cycle": "string",
-      "trigger_price": "string",
-      "max_orders": 0
-    }
-    
-    
-
-##  AIHubPortfolioBaseInfo
-
-Strategy detail base info.
-
-Type | Constraints  
----|---  
-object | required: ["strategy_name","created_at","running_duration","invest_amount","total_profit","profit_rate"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-strategy_name | string | Required |  |   
-created_at | string | Required |  | Created time  
-running_duration | integer(int64) | Required |  | Runtime duration in seconds.  
-invest_amount | string | Required |  |   
-total_profit | string | Required |  |   
-profit_rate | string | Required |  |   
-      
-    
-    {
-      "strategy_name": "string",
-      "created_at": "string",
-      "running_duration": 0,
-      "invest_amount": "string",
-      "total_profit": "string",
-      "profit_rate": "string"
-    }
-    
-    
-
-##  MarginGridCreateParams
-
-Creation parameters for the Leverage Grid strategy.
-
-Type | Constraints  
----|---  
-object | required: ["money","low_price","high_price","grid_num","price_type","leverage"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-money | string | Required |  |   
-low_price | string | Required |  |   
-high_price | string | Required |  |   
-grid_num | integer(int32) | Required | minimum: 1 |   
-price_type | integer(int32) | Required | enum: [0,1] |   
-leverage | string | Required |  |   
-direction | FuturesDirection | Optional | enum: ["long","short","neutral"] | Direction enumeration supported by contract-based strategies.  
-trigger_price | string | Optional |  |   
-stop_profit | string | Optional |  |   
-stop_loss | string | Optional |  |   
-profit_sharing_ratio | string | Optional |  |   
-is_use_base | boolean | Optional |  |   
-      
-    
-    {
-      "money": "string",
-      "low_price": "string",
-      "high_price": "string",
-      "grid_num": 1,
-      "price_type": 0,
-      "leverage": "string",
-      "direction": "long",
-      "trigger_price": "string",
-      "stop_profit": "string",
-      "stop_loss": "string",
-      "profit_sharing_ratio": "string",
-      "is_use_base": true
-    }
-    
-    
-
-##  DiscoverScene
-
-Enumeration of scenarios supported by the policy recommendation interface.
-
-Type | Constraints  
----|---  
-string |   
-  
-**Enumerated Values**
-
-Value  
----  
-"top1"  
-"bundle"  
-"filter"  
-"refresh"  
-      
-    
-    "top1"
-    
-    
-
-##  AIHubStopProgress
-
-Read-only projection of durable facts. Absent values are unverified. Final refund excludes ordinary decrease-principal transfers. Account release is never inferred from stopped status or an empty account.
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-trading_finished | boolean | Optional |  |   
-funds_returned | boolean | Optional |  |   
-refund_amount | string | Optional |  |   
-refund_currency | string | Optional |  |   
-account_released | boolean | Optional |  |   
-      
-    
-    {
-      "trading_finished": true,
-      "funds_returned": true,
-      "refund_amount": "string",
-      "refund_currency": "string",
-      "account_released": true
-    }
-    
-    
-
-##  AIHubContractMartingaleConfiguration
-
-AIHub-supported persisted contract settings. This is not a complete advanced native configuration.
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-invest_amount | string | Optional |  |   
-investment_currency | string | Optional |  |   
-price_deviation | string | Optional |  |   
-take_profit_ratio | string | Optional |  |   
-direction | string | Optional |  |   
-first_order_size | string | Optional |  | Exact decimal contract quantity from the product snapshot; empty remains unverified, never inferred from the total budget.  
-max_orders | integer(int64) | Optional |  | Maximum additional entries excluding the first.  
-leverage | integer(int32) | Optional |  |   
-stop_loss_price_rule | AIHubMartingalePriceRule | Optional |  | Persisted price rule only, not proof that an order executed. Unknown price basis or non-positive price is not effective protection.  
-      
-    
-    {
-      "invest_amount": "string",
-      "investment_currency": "string",
-      "price_deviation": "string",
-      "take_profit_ratio": "string",
-      "direction": "string",
-      "first_order_size": "string",
-      "max_orders": 0,
-      "leverage": 0,
-      "stop_loss_price_rule": {
-        "price": "string",
-        "price_type": "string",
-        "is_gte": true
-      }
-    }
-    
-    
-
-##  AIHubCreateData
-
-Policy information returned after the policy is successfully created.
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-strategy_id | string | Optional |  |   
-strategy_type | StrategyType | Optional | enum: ["spot_grid","margin_grid","infinite_grid","futures_grid","spot_martingale","contract_martingale","smart_position","futures_combo"] | The complete enumeration of policy types supported by AIHub.  
-market | string | Optional |  |   
-status | string | Optional |  | Observed product lifecycle state, or unknown. Creation acceptance/starting is not running; stopping/finished alone does not prove funds settled.  
-jump_url | string | Optional |  |   
-operation_status | string | Optional |  | pending when the write result requires verification; rejected for a proven pre-effect refusal.  
-recovery_required | boolean | Optional |  |   
-      
-    
-    {
-      "strategy_id": "string",
-      "strategy_type": "spot_grid",
-      "market": "string",
-      "status": "string",
-      "jump_url": "string",
-      "operation_status": "string",
-      "recovery_required": true
-    }
-    
-    
-
-##  FuturesDirection
-
-Direction enumeration supported by contract-based strategies.
-
-Type | Constraints  
----|---  
-string |   
-  
-**Enumerated Values**
-
-Value  
----  
-"long"  
-"short"  
-"neutral"  
-      
-    
-    "long"
-    
-    
-
-##  ContractMartingaleCreateParams
-
-The creation parameters of the contract Martin strategy.
-
-Type | Constraints  
----|---  
-object | required: ["invest_amount","price_deviation","max_orders","take_profit_ratio","direction","leverage"]  
-  
-**Properties**
-
-Name | Type | Required in this object | Constraints | Description  
----|---|---|---|---  
-invest_amount | string | true |  | Total strategy budget, not first-order margin. The server uses the complete existing ladder formula, owner fee and live contract facts, quantizes quantity down and rechecks before allocation. Minimum infeasible budget is rejected.  
-price_deviation | string | true |  |   
-max_orders | integer(int32) | true | minimum: 1 | Maximum additional entries, excluding the first; preserve this legacy meaning.  
-take_profit_ratio | string | true |  |   
-direction | ContractMartingaleDirection | true | enum: ["buy","sell"] | The direction enumeration supported by the contract Martin strategy is consistent with the original interface of the App.  
-leverage | string | true |  |   
-stop_loss_price | string | false |  | Positive fixed stop price; requires explicit stop_loss_price_type. Missing both leaves the old no-fixed-stop request unchanged.  
-profit_sharing_ratio | string | false |  |   
-stop_loss_price_type | string | false | enum: ["last","index","mark"] |   
-  
-**allOf[0]**
-
-Type | Constraints  
----|---  
-oneOf |   
-  
-**allOf[0] / oneOf[0]**
-
-Type | Constraints  
----|---  
-not |   
-  
-**allOf[0] / oneOf[0] / not**
-
-Type | Constraints  
----|---  
-anyOf |   
-  
-**allOf[0] / oneOf[0] / not / anyOf[0]**
-
-Type | Constraints  
----|---  
-any | required: ["stop_loss_price"]  
-  
-**allOf[0] / oneOf[0] / not / anyOf[1]**
-
-Type | Constraints  
----|---  
-any | required: ["stop_loss_price_type"]  
-  
-**allOf[0] / oneOf[1]**
-
-Type | Constraints  
----|---  
-any | required: ["stop_loss_price","stop_loss_price_type"]  
-      
-    
-    {
-      "invest_amount": "string",
-      "price_deviation": "string",
-      "max_orders": 1,
-      "take_profit_ratio": "string",
-      "direction": "buy",
-      "leverage": "string",
-      "stop_loss_price": "string",
-      "profit_sharing_ratio": "string",
-      "stop_loss_price_type": "last"
-    }
-    
-    
-
-##  AIHubPortfolioMetrics
-
-Strategy detail metrics; fields returned depend on strategy type.
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-grid_profit | string | Optional |  |   
-floating_pnl | string | Optional |  |   
-arbitrage_count | integer(int64) | Optional |  |   
-price_range | string | Optional |  |   
-grid_count | integer(int64) | Optional |  |   
-estimated_liquidation_price | string | Optional |  |   
-price_floor | string | Optional |  |   
-grid_profit_rate | string | Optional |  |   
-realized_pnl | string | Optional |  |   
-finished_rounds | integer(int64) | Optional |  |   
-avg_cost | string | Optional |  |   
-take_profit_price | string | Optional |  |   
-maintenance_margin_ratio | string | Optional |  |   
-      
-    
-    {
-      "grid_profit": "string",
-      "floating_pnl": "string",
-      "arbitrage_count": 0,
-      "price_range": "string",
-      "grid_count": 0,
-      "estimated_liquidation_price": "string",
-      "price_floor": "string",
-      "grid_profit_rate": "string",
-      "realized_pnl": "string",
-      "finished_rounds": 0,
-      "avg_cost": "string",
-      "take_profit_price": "string",
-      "maintenance_margin_ratio": "string"
-    }
-    
-    
-
-##  AIHubPortfolioStopData
-
-The result information returned after the termination strategy is successful.
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-strategy_id | string | Optional |  |   
-strategy_type | StrategyType | Optional | enum: ["spot_grid","margin_grid","infinite_grid","futures_grid","spot_martingale","contract_martingale","smart_position","futures_combo"] | The complete enumeration of policy types supported by AIHub.  
-status | string | Optional |  | Observed product lifecycle state, or unknown. Creation acceptance/starting is not running; stopping/finished alone does not prove funds settled.  
-result_message | string | Optional |  |   
-operation_status | string | Optional |  | pending when the write result requires verification; rejected for a proven pre-effect refusal.  
-recovery_required | boolean | Optional |  |   
-      
-    
-    {
-      "strategy_id": "string",
-      "strategy_type": "spot_grid",
-      "status": "string",
-      "result_message": "string",
-      "operation_status": "string",
-      "recovery_required": true
-    }
-    
-    
-
-##  StrategyType
-
-The complete enumeration of policy types supported by AIHub.
-
-Type | Constraints  
----|---  
-string |   
-  
-**Enumerated Values**
-
-Value  
----  
-"spot_grid"  
-"margin_grid"  
-"infinite_grid"  
-"futures_grid"  
-"spot_martingale"  
-"contract_martingale"  
-"smart_position"  
-"futures_combo"  
-      
-    
-    "spot_grid"
-    
-    
-
-##  AIHubPortfolioAssetPosition
-
-Position information for one asset or market in a portfolio strategy.
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-asset | string | Optional |  |   
-market | string | Optional |  |   
-side | string | Optional |  |   
-amount | string | Optional |  |   
-amount_unit | string | Optional |  |   
-entry_price | string | Optional |  |   
-position_value | string | Optional |  |   
-position_value_unit | string | Optional |  |   
-target_weight | string | Optional |  |   
-leverage | string | Optional |  |   
-      
-    
-    {
-      "asset": "string",
-      "market": "string",
-      "side": "string",
-      "amount": "string",
-      "amount_unit": "string",
-      "entry_price": "string",
-      "position_value": "string",
-      "position_value_unit": "string",
-      "target_weight": "string",
-      "leverage": "string"
-    }
-    
-    
-
-##  AIHubPortfolioPosition
-
-Strategy detail position info; fields returned depend on strategy type.
-
-Type | Constraints  
----|---  
-object|null | nullable: true  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-amount | string | Optional |  |   
-entry_price | string | Optional |  |   
-quote_amount | string | Optional |  |   
-position_value | string | Optional |  |   
-margin | string | Optional |  |   
-side | string | Optional |  |   
-      
-    
-    {
-      "amount": "string",
-      "entry_price": "string",
-      "quote_amount": "string",
-      "position_value": "string",
-      "margin": "string",
-      "side": "string"
-    }
-    
-    
-
-##  ContractMartingaleDirection
-
-The direction enumeration supported by the contract Martin strategy is consistent with the original interface of the App.
-
-Type | Constraints  
----|---  
-string |   
-  
-**Enumerated Values**
-
-Value  
----  
-"buy"  
-"sell"  
-      
-    
-    "buy"
-    
-    
-
-##  AIHubMartingalePriceRule
-
-Persisted price rule only, not proof that an order executed. Unknown price basis or non-positive price is not effective protection.
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-price | string | Optional |  |   
-price_type | string | Optional |  | Original enum name (last/index/mark/unknown), or its numeric string for an unknown future enum.  
-is_gte | boolean | Optional |  |   
-      
-    
-    {
-      "price": "string",
-      "price_type": "string",
-      "is_gte": true
-    }
-    
-    
-
-##  AIHubRebalanceAsset
-
-One asset and its target weight in a smart-position strategy.
-
-Type | Constraints  
----|---  
-object | required: ["asset","rate"]  
-additionalProperties: false  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-asset | string | Required |  |   
-rate | string | Required |  | Two decimal places, minimum 0.01; unique assets and sum exactly 1.  
-      
-    
-    {
-      "asset": "string",
-      "rate": "string"
     }

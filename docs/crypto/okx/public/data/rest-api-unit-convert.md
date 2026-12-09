@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data-rest-api-unit-convert
 anchor_id: public-data-rest-api-unit-convert
 api_type: REST
-updated_at: 2026-12-08 19:00:49.030817
+updated_at: 2026-12-09 19:04:39.193517
 ---
 
 # Unit convert

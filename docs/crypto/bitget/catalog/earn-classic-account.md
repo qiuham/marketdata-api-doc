@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/earn-classic-account
 api_type: REST
-updated_at: 2026-12-08 19:04:30.794876
+updated_at: 2026-12-09 19:08:25.363751
 ---
 
 # Classic Earn Account

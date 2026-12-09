@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/market/get-series-list'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Get Series List
@@ -93,12 +93,16 @@ paths:
         - name: tags
           in: query
           required: false
+          description: >-
+            Comma-separated list of tags. Returns series that have at least one
+            of the listed tags.
           schema:
             type: string
           x-go-type-skip-optional-pointer: true
         - name: include_product_metadata
           in: query
           required: false
+          description: If true, includes `product_metadata` in each returned series.
           schema:
             type: boolean
             default: false

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/spot-x/launchpool/launchpool-current-staking
 api_type: REST
-updated_at: 2026-12-08 18:53:28.388936
+updated_at: 2026-12-09 18:55:04.887809
 ---
 
 # Get Launchpool Current Staking

@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/margin-ws/websockets/market-lifecycle'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Market Lifecycle
@@ -21,6 +21,7 @@ Requirements:
 - no additional channel-level auth beyond the authenticated WebSocket connection
 - receives every margin market; `market_ticker` filters are not supported
 - no snapshot on subscribe; a market's state is sent only when it next changes
+- takes no subscription updates: an `update_subscription` with any action, and a repeated `subscribe`, that pass command validation return `ok` and change nothing. A command that fails validation returns that validation error instead (see the error code table). This channel never returns error code 13
 
 
 
@@ -42,6 +43,11 @@ description: >
   - receives every margin market; `market_ticker` filters are not supported
 
   - no snapshot on subscribe; a market's state is sent only when it next changes
+
+  - takes no subscription updates: an `update_subscription` with any action, and
+  a repeated `subscribe`, that pass command validation return `ok` and change
+  nothing. A command that fails validation returns that validation error instead
+  (see the error code table). This channel never returns error code 13
 servers:
   - id: production
     protocol: wss

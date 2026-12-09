@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/new-crypto-loan/fixed/cancel-supply
 api_type: REST
-updated_at: 2026-12-08 18:53:44.081846
+updated_at: 2026-12-09 18:55:23.510567
 ---
 
 # Cancel Supply Order

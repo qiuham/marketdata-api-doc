@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/getting_started/order_errors'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Order Errors
@@ -90,7 +90,7 @@ The HTTP statuses below describe request-level errors. For errors reported per e
 | `Post_only_but_execution_type_can't_rest` | `post_only` was sent with `immediate_or_cancel` or `fill_or_kill`. | Use `post_only` only with `good_till_canceled`. |
 | `too_many_orders_in_batch` | The batch has more entries than your tier allows. See [Batch requests](#batch-requests). | Split the batch. |
 
-A request with an `exchange_index` below `-1` or above the highest exchange shard also returns `400`, with a code that describes the problem.
+A request with an `exchange_index` below `-1`, or one that is not `-1` and is not an exchange shard, also returns `400`, with a code that describes the problem. In a batch create or cancel, the error is reported on that entry and the batch still returns `201` or `200`.
 
 ### 404 Not Found
 
@@ -176,7 +176,7 @@ To avoid this, send `market_ticker` on every cancel and decrease and leave `exch
 * `400 missing_parameters` or `400 invalid_parameters`: any one order omits a required field such as `ticker` or `side`, or sends a `side` other than `bid` or `ask`.
 * `400` with a top-level `code`: the body cannot be parsed, as described at the top of this page.
 * `401` or `403 permission_denied`: the request is not authenticated, or the API key is not allowed to call the endpoint.
-* `400 subaccount_out_of_range` or `403 subaccount_is_restricted_by_API_key`: any one entry names a subaccount that is out of range, or one that the API key is not allowed to use.
+* `400 subaccount_out_of_range` or `403 subaccount_is_restricted_by_API_key`: with an API key that is not restricted to one subaccount, any one entry names a subaccount of 4096 or above (`400`); with a key that is restricted to one subaccount, any one entry names a different subaccount, whatever its number (`403`). With an unrestricted key, a subaccount from 64 to 4095 does not reject the batch: that entry alone is rejected, with an `error` in the batch response.
 * A location-restriction `403`: the batch create can be refused if any one entry is for a market the account cannot trade from its location. `reduce_only` entries are not subject to this check unless your account's region also bars closing positions. A `503` is returned instead if the check cannot be completed.
 * `429 too_many_requests`: the whole batch does not fit in your Write budget.
 

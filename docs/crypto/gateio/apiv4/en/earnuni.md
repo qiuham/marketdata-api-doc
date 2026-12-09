@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/earnuni
 api_type: Earn
-updated_at: 2026-12-08 18:58:36.110698
+updated_at: 2026-12-09 19:01:37.903368
 ---
 
 # EarnUni
@@ -1196,45 +1196,6 @@ Code samples
 
 #  Schemas
 
-##  UniLend
-
-Loan record
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-currency | string | Optional | readOnly: true | Currency  
-current_amount | string | Optional | readOnly: true | Current amount  
-amount | string | Optional | readOnly: true | Total Lending Amount  
-lent_amount | string | Optional | readOnly: true | Lent Amount  
-frozen_amount | string | Optional | readOnly: true | Pending Redemption Amount  
-min_rate | string | Optional | readOnly: true | Minimum interest rate  
-interest_status | string | Optional | readOnly: true | Interest status: interest_dividend - Normal dividend, interest_reinvest - Interest reinvestment  
-reinvest_left_amount | string | Optional | readOnly: true | Non-reinvested Amount  
-create_time | integer(int64) | Optional | readOnly: true | Lending Order Creation Time  
-update_time | integer(int64) | Optional | readOnly: true | Lending Order Last Update Time  
-      
-    
-    {
-      "currency": "string",
-      "current_amount": "string",
-      "amount": "string",
-      "lent_amount": "string",
-      "frozen_amount": "string",
-      "min_rate": "string",
-      "interest_status": "string",
-      "reinvest_left_amount": "string",
-      "create_time": 0,
-      "update_time": 0
-    }
-    
-    
-
 ##  PatchUniLend
 
 PatchUniLend
@@ -1254,99 +1215,6 @@ min_rate | string | Optional |  | Minimum hourly interest rate.
     {
       "currency": "string",
       "min_rate": "string"
-    }
-    
-    
-
-##  UniCurrency
-
-Currency detail
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-currency | string | Optional | readOnly: true | Currency name  
-min_lend_amount | string | Optional | readOnly: true | The minimum lending amount, in the unit of the currency  
-max_lend_amount | string | Optional | readOnly: true | The total maximum lending amount, in USDT  
-max_rate | string | Optional | readOnly: true | Maximum rate (Hourly)  
-min_rate | string | Optional | readOnly: true | Minimum rate (Hourly)  
-      
-    
-    {
-      "currency": "string",
-      "min_lend_amount": "string",
-      "max_lend_amount": "string",
-      "max_rate": "string",
-      "min_rate": "string"
-    }
-    
-    
-
-##  UniLendRecord
-
-Lending Record
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-currency | string | Optional | readOnly: true | Currency name  
-amount | string | Optional | readOnly: true | Current Amount  
-last_wallet_amount | string | Optional | readOnly: true | Previous Available Amount  
-last_lent_amount | string | Optional | readOnly: true | Previous Lent Amount  
-last_frozen_amount | string | Optional | readOnly: true | Previous Frozen Amount  
-type | string | Optional | readOnly: true | Record Type: lend - Lend, redeem - Redeem  
-create_time | integer(int64) | Optional | readOnly: true | Created time  
-      
-    
-    {
-      "currency": "string",
-      "amount": "string",
-      "last_wallet_amount": "string",
-      "last_lent_amount": "string",
-      "last_frozen_amount": "string",
-      "type": "string",
-      "create_time": 0
-    }
-    
-    
-
-##  UniInterestRecord
-
-Interest Record
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-status | integer | Optional | readOnly: true | Status: 0 - fail, 1 - success  
-currency | string | Optional | readOnly: true | Currency  
-actual_rate | string | Optional | readOnly: true | Actual Rate  
-interest | string | Optional | readOnly: true | Interest  
-interest_status | string | Optional | readOnly: true | Interest status: interest_dividend - Normal dividend, interest_reinvest - Interest reinvestment  
-create_time | integer(int64) | Optional | readOnly: true | Created time  
-      
-    
-    {
-      "status": 0,
-      "currency": "string",
-      "actual_rate": "string",
-      "interest": "string",
-      "interest_status": "string",
-      "create_time": 0
     }
     
     
@@ -1401,6 +1269,105 @@ interest | string | Optional | readOnly: true | Interest income
     
     
 
+##  UniInterestRecord
+
+Interest Record
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+status | integer | Optional | readOnly: true | Status: 0 - fail, 1 - success  
+currency | string | Optional | readOnly: true | Currency  
+actual_rate | string | Optional | readOnly: true | Actual Rate  
+interest | string | Optional | readOnly: true | Interest  
+interest_status | string | Optional | readOnly: true | Interest status: interest_dividend - Normal dividend, interest_reinvest - Interest reinvestment  
+create_time | integer(int64) | Optional | readOnly: true | Created time  
+      
+    
+    {
+      "status": 0,
+      "currency": "string",
+      "actual_rate": "string",
+      "interest": "string",
+      "interest_status": "string",
+      "create_time": 0
+    }
+    
+    
+
+##  UniLend
+
+Loan record
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+currency | string | Optional | readOnly: true | Currency  
+current_amount | string | Optional | readOnly: true | Current amount  
+amount | string | Optional | readOnly: true | Total Lending Amount  
+lent_amount | string | Optional | readOnly: true | Lent Amount  
+frozen_amount | string | Optional | readOnly: true | Pending Redemption Amount  
+min_rate | string | Optional | readOnly: true | Minimum interest rate  
+interest_status | string | Optional | readOnly: true | Interest status: interest_dividend - Normal dividend, interest_reinvest - Interest reinvestment  
+reinvest_left_amount | string | Optional | readOnly: true | Non-reinvested Amount  
+create_time | integer(int64) | Optional | readOnly: true | Lending Order Creation Time  
+update_time | integer(int64) | Optional | readOnly: true | Lending Order Last Update Time  
+      
+    
+    {
+      "currency": "string",
+      "current_amount": "string",
+      "amount": "string",
+      "lent_amount": "string",
+      "frozen_amount": "string",
+      "min_rate": "string",
+      "interest_status": "string",
+      "reinvest_left_amount": "string",
+      "create_time": 0,
+      "update_time": 0
+    }
+    
+    
+
+##  UniCurrency
+
+Currency detail
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+currency | string | Optional | readOnly: true | Currency name  
+min_lend_amount | string | Optional | readOnly: true | The minimum lending amount, in the unit of the currency  
+max_lend_amount | string | Optional | readOnly: true | The total maximum lending amount, in USDT  
+max_rate | string | Optional | readOnly: true | Maximum rate (Hourly)  
+min_rate | string | Optional | readOnly: true | Minimum rate (Hourly)  
+      
+    
+    {
+      "currency": "string",
+      "min_lend_amount": "string",
+      "max_lend_amount": "string",
+      "max_rate": "string",
+      "min_rate": "string"
+    }
+    
+    
+
 ##  UniCurrencyInterest
 
 UniCurrencyInterest
@@ -1420,4 +1387,37 @@ interest_status | string | Optional | readOnly: true | Interest status: interest
     {
       "currency": "string",
       "interest_status": "string"
+    }
+    
+    
+
+##  UniLendRecord
+
+Lending Record
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+currency | string | Optional | readOnly: true | Currency name  
+amount | string | Optional | readOnly: true | Current Amount  
+last_wallet_amount | string | Optional | readOnly: true | Previous Available Amount  
+last_lent_amount | string | Optional | readOnly: true | Previous Lent Amount  
+last_frozen_amount | string | Optional | readOnly: true | Previous Frozen Amount  
+type | string | Optional | readOnly: true | Record Type: lend - Lend, redeem - Redeem  
+create_time | integer(int64) | Optional | readOnly: true | Created time  
+      
+    
+    {
+      "currency": "string",
+      "amount": "string",
+      "last_wallet_amount": "string",
+      "last_lent_amount": "string",
+      "last_frozen_amount": "string",
+      "type": "string",
+      "create_time": 0
     }

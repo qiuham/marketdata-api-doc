@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/account-data/get-ledgers-info'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Get Ledgers Info
@@ -304,24 +304,48 @@ components:
                 default: currency
                 deprecated: true
               type:
-                description: Type of ledger to retrieve
-                type: string
+                description: >
+                  Filter output by ledger type. Accepts `all`, a single type, or
+                  a comma delimited list of types (e.g. `deposit,withdrawal`). A
+                  list returns the entries of every listed type, newest first.
+
+                  * An invalid type anywhere in the list rejects the whole
+                  request with `EGeneral:Invalid arguments`.
+
+                  * `all` cannot be combined with other types.
+
+                  * `staking` also returns Earn entries, alone or in a list.
+
+                  * `spend` and `receive` are rejected. Use `sale`, which
+                  returns both.
+
+                  * Pass the list as a string, not a JSON array, the same as the
+                  comma delimited form of `asset`. It is limited to 1024
+                  characters.
                 default: all
-                enum:
-                  - all
-                  - trade
-                  - deposit
-                  - withdrawal
-                  - transfer
-                  - margin
-                  - adjustment
-                  - rollover
-                  - credit
-                  - settled
-                  - staking
-                  - dividend
-                  - sale
-                  - nft_rebate
+                anyOf:
+                  - type: string
+                    title: Single type
+                    description: '`all`, or a single ledger type.'
+                    enum:
+                      - all
+                      - trade
+                      - deposit
+                      - withdrawal
+                      - transfer
+                      - margin
+                      - adjustment
+                      - rollover
+                      - credit
+                      - settled
+                      - staking
+                      - dividend
+                      - sale
+                      - nft_rebate
+                  - type: string
+                    title: Comma-delimited list
+                    description: Comma delimited list of the single types, without `all`.
+                    maxLength: 1024
               start:
                 description: Starting unix timestamp or ledger ID of results (exclusive)
                 type: integer

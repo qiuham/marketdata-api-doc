@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/smart-lvg/product-quote
 api_type: REST
-updated_at: 2026-12-08 18:53:09.749359
+updated_at: 2026-12-09 18:54:39.693862
 ---
 
 # Get Product Quote

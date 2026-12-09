@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/historical/get-historical-orders'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Get Historical Orders
@@ -103,6 +103,10 @@ paths:
           $ref: '#/components/responses/BadRequestError'
         '401':
           $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+        '429':
+          $ref: '#/components/responses/RateLimitError'
         '500':
           $ref: '#/components/responses/InternalServerError'
       security:
@@ -121,14 +125,16 @@ components:
     MinTsQuery:
       name: min_ts
       in: query
-      description: Filter items after this Unix timestamp
+      description: Filter items at or after this Unix timestamp
       schema:
         type: integer
         format: int64
     MaxTsQuery:
       name: max_ts
       in: query
-      description: Filter items before this Unix timestamp
+      description: >-
+        Filter items at or before this Unix timestamp. Get Credit History is the
+        exception; it returns only items before this timestamp.
       schema:
         type: integer
         format: int64
@@ -160,7 +166,9 @@ components:
       required: false
       description: >-
         Subaccount number (0 for primary, 1-63 for subaccounts). If omitted,
-        defaults to all subaccounts.
+        defaults to all subaccounts. Subaccount-restricted API keys can pass
+        only their locked subaccount; on portfolio and historical endpoints,
+        omitting it scopes the request to that subaccount.
       schema:
         type: integer
         minimum: 0
@@ -217,7 +225,7 @@ components:
           description: >
             Deprecated. Use `outcome_side` (or `book_side`) instead. See [Order
             direction](/getting_started/order_direction). This field will not be
-            removed before May 14, 2026.
+            removed before May 28, 2026.
         action:
           type: string
           enum:
@@ -228,7 +236,7 @@ components:
           description: >
             Deprecated. Use `outcome_side` (or `book_side`) instead. See [Order
             direction](/getting_started/order_direction). This field will not be
-            removed before May 14, 2026.
+            removed before May 28, 2026.
         outcome_side:
           type: string
           enum:
@@ -246,10 +254,9 @@ components:
             opposite directions.
 
 
-            `outcome_side` and `book_side` will become the canonical way to
-            determine order direction. The legacy `action`, `side`, and `is_yes`
-            fields will be deprecated in a future release — please migrate to
-            these new fields.
+            `outcome_side` and `book_side` are the canonical way to determine
+            order direction. The legacy `action` and `side` fields are
+            deprecated — please migrate to these fields.
         book_side:
           $ref: '#/components/schemas/BookSide'
           description: >
@@ -258,10 +265,9 @@ components:
             outcome_side 'no'.
 
 
-            `outcome_side` and `book_side` will become the canonical way to
-            determine order direction. The legacy `action`, `side`, and `is_yes`
-            fields will be deprecated in a future release — please migrate to
-            these new fields.
+            `outcome_side` and `book_side` are the canonical way to determine
+            order direction. The legacy `action` and `side` fields are
+            deprecated — please migrate to these fields.
         type:
           type: string
           enum:
@@ -327,7 +333,8 @@ components:
           type: boolean
           description: >-
             If this flag is set to true, the order will be canceled if the order
-            is open and trading on the exchange is paused for any reason.
+            is open and trading on the exchange is paused for any reason. Set on
+            order creation; order reads do not currently return it.
         subaccount_number:
           type: integer
           nullable: true
@@ -408,6 +415,20 @@ components:
             $ref: '#/components/schemas/ErrorResponse'
     UnauthorizedError:
       description: Unauthorized - authentication required
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    ForbiddenError:
+      description: Forbidden - insufficient permissions
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    RateLimitError:
+      description: >-
+        Rate limit exceeded. The default cost is 10 tokens per request. Use GET
+        /trade-api/v2/account/endpoint_costs to list non-default endpoint costs.
       content:
         application/json:
           schema:

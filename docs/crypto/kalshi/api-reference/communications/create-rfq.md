@@ -10,12 +10,12 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/communications/create-rfq'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Create RFQ
 
->  Endpoint for creating a new RFQ. You can have a maximum of 100 open RFQs at a time. Creating one more returns 429 with code `open_rfq_limit_exceeded`; unlike request-rate limiting, retrying does not help until some of your RFQs close or expire. An RFQ on a market that is not open returns 400 with code `rfq_market_not_open`. An account blocked from creating RFQs gets 403 with code `rfq_creation_blocked`.
+>  Endpoint for creating a new RFQ. Size it with exactly one of a contract count (`contracts` or `contracts_fp`) and a target cost (`target_cost_dollars`, or the deprecated `target_cost_centi_cents`, but not both); a request with both a count and a target cost, or with neither, returns 400. Without `replace_existing`, a subaccount can hold about 100 open RFQs and one open RFQ per market: a second open RFQ on the same market returns 409 with code `already_exists`, and creating one past the open-RFQ limit returns 429 with code `open_rfq_limit_exceeded`; unlike request-rate limiting, retrying does not help until some of your RFQs close or expire. An RFQ on a market that is not open returns 400 with code `rfq_market_not_open`. An account blocked from creating RFQs gets 403 with code `rfq_creation_blocked`, or in some cases 400 with code `invalid_parameters`.
 
 
 
@@ -76,7 +76,7 @@ paths:
       tags:
         - communications
       summary: Create RFQ
-      description: ' Endpoint for creating a new RFQ. You can have a maximum of 100 open RFQs at a time. Creating one more returns 429 with code `open_rfq_limit_exceeded`; unlike request-rate limiting, retrying does not help until some of your RFQs close or expire. An RFQ on a market that is not open returns 400 with code `rfq_market_not_open`. An account blocked from creating RFQs gets 403 with code `rfq_creation_blocked`.'
+      description: ' Endpoint for creating a new RFQ. Size it with exactly one of a contract count (`contracts` or `contracts_fp`) and a target cost (`target_cost_dollars`, or the deprecated `target_cost_centi_cents`, but not both); a request with both a count and a target cost, or with neither, returns 400. Without `replace_existing`, a subaccount can hold about 100 open RFQs and one open RFQ per market: a second open RFQ on the same market returns 409 with code `already_exists`, and creating one past the open-RFQ limit returns 429 with code `open_rfq_limit_exceeded`; unlike request-rate limiting, retrying does not help until some of your RFQs close or expire. An RFQ on a market that is not open returns 400 with code `rfq_market_not_open`. An account blocked from creating RFQs gets 403 with code `rfq_creation_blocked`, or in some cases 400 with code `invalid_parameters`.'
       operationId: CreateRFQ
       requestBody:
         required: true

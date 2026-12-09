@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/stocks/common-definition
 api_type: Guide
-updated_at: 2026-12-08 18:30:29.204372
+updated_at: 2026-12-09 18:31:29.529170
 ---
 
 # Common Definition

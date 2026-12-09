@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/get-settlement-estimate-by-asset-class'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Get Settlement Estimate By Asset Class
@@ -120,9 +120,7 @@ components:
       properties:
         user_breakdown:
           $ref: '#/components/schemas/SettlementEstimate'
-          description: >-
-            Estimated next settlement for this asset class. Null when the member
-            has no activity in this asset class.
+          description: Estimated next settlement for this asset class.
         subtrader_breakdowns:
           type: object
           description: Map of subtrader ID to that portfolio's settlement estimate.

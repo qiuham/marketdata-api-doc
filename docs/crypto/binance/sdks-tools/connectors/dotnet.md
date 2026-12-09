@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/sdks-tools/connectors/dotnet
 api_type: Guide
-updated_at: 2026-12-08 18:29:23.932321
+updated_at: 2026-12-09 18:30:19.020969
 ---
 
 # .NET

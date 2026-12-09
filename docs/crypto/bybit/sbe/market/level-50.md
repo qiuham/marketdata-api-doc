@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/sbe/market/level-50
 api_type: Market Data
-updated_at: 2026-12-08 18:54:16.225920
+updated_at: 2026-12-09 18:56:03.142744
 ---
 
 # SBE Level 50 Integration

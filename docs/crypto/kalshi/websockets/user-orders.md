@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/websockets/user-orders'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # User Orders
@@ -21,6 +21,7 @@ updated_at: 2026-12-08
 - Authentication required
 - Market specification optional via `market_tickers` (omit to receive all orders)
 - Supports `update_subscription` with `add_markets` / `delete_markets` actions. These, and a repeated `subscribe`, read only `market_tickers`; a singular `market_ticker` is ignored there and the command returns `ok` without changing the filter
+- An empty market filter means all markets, so adding markets to a subscription created without a filter narrows it: after `add_markets`, or a repeated `subscribe` naming markets, it receives only those markets. Removing the last market with `delete_markets` removes the filter, and the subscription receives all orders again
 - Updates sent when your orders are created, filled, canceled, or otherwise updated
 
 **Use case:** Tracking your resting orders, fills, and cancellations in real time
@@ -48,6 +49,12 @@ description: >
   actions. These, and a repeated `subscribe`, read only `market_tickers`; a
   singular `market_ticker` is ignored there and the command returns `ok` without
   changing the filter
+
+  - An empty market filter means all markets, so adding markets to a
+  subscription created without a filter narrows it: after `add_markets`, or a
+  repeated `subscribe` naming markets, it receives only those markets. Removing
+  the last market with `delete_markets` removes the filter, and the subscription
+  receives all orders again
 
   - Updates sent when your orders are created, filled, canceled, or otherwise
   updated

@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/asyncapi-user.json'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # asyncapi-user.json
@@ -480,7 +480,7 @@ Source: https://docs.polymarket.com/asyncapi-user.json
           "maker_address": { "type": "string" },
           "matched_amount": { "type": "string" },
           "price": { "type": "string" },
-          "fee_rate_bps": { "type": "string" },
+          "fee_rate_bps": { "type": "string", "deprecated": true, "description": "Deprecated. Empty or `0`; it does not show the fee charged. Fees are set at match time from the market's fee schedule." },
           "asset_id": { "type": "string" },
           "outcome": { "type": "string" },
           "side": { "type": "string", "enum": ["BUY", "SELL"] }
@@ -500,7 +500,7 @@ Source: https://docs.polymarket.com/asyncapi-user.json
           "side": { "type": "string", "enum": ["BUY", "SELL"], "description": "From taker's perspective" },
           "size": { "type": "string" },
           "price": { "type": "string" },
-          "fee_rate_bps": { "type": "string" },
+          "fee_rate_bps": { "type": "string", "deprecated": true, "description": "Deprecated. Always `0`; it does not show the fee charged. Fees are set at match time from the market's fee schedule." },
           "status": {
             "type": "string",
             "enum": ["MATCHED", "MINED", "CONFIRMED", "RETRYING", "FAILED"]

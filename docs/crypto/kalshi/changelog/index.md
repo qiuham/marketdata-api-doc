@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/changelog/index'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # API Changelog
@@ -26,6 +26,99 @@ Predictions and Margin exchanges. Use the entry tags to filter by API
 surface (`REST`, `WebSocket`, `FIX`) or exchange (`Predictions`, `Margin`).
 FIX API changes, previously tracked on a separate page, now live here under
 the `FIX` tag.
+
+**December 17, 2026**
+
+* **`strike_period` on events.** `GET /events`, `GET /events/multivariate`
+  and `GET /events/{event_ticker}` returned `"strike_period": ""` on events
+  that do not use a period strike. The field is now omitted on those events, as
+  documented. Events with a period strike are unchanged.
+* **`functional_strike` removed from the Market schema.** It was never
+  populated; responses are unchanged.
+* **Deprecation flags.** `associated_event_tickers`,
+  `is_single_market_per_event` and `is_all_yes` on multivariate event
+  collections, and the top-level `markets` array on
+  `GET /events/{event_ticker}`, were described as deprecated but not flagged
+  in the spec. They now carry `deprecated: true`; they are still returned.
+
+**December 17, 2026**
+
+From this release the Predictions and Perps OpenAPI specs declare the error
+response body the API has always returned. In most cases that is:
+
+```json theme={null}
+{ "error": { "code": "...", "message": "...", "details": "..." } }
+```
+
+The shared error responses in the specs currently declare `code`,
+`message` and `details` at the top level of the body. **API responses do
+not change.** What changes is the error model in clients generated from the
+specs, including the Kalshi SDKs: for these responses the fields are read
+under `error`.
+Operations that declare their own error body, such as `GET /exchange/status`
+on `503`, are unchanged.
+
+A `400` can have one of three bodies, and the specs will declare all three:
+the error object under `error`; the error object itself, with `code` at the
+top level, for some requests whose body or query string fails to parse or
+validate; and a top-level `msg` alone for some path or query parameters that
+fail to parse. The kind of mistake does not tell you which body you get, so
+check which fields are present.
+
+If you parse error responses yourself, nothing changes. If you read error
+fields from a generated error model, once you regenerate or upgrade read
+them under `error` when it is present, and otherwise from the top level.
+
+**December 17, 2026**
+
+`GET /communications/rfqs`, `GET /communications/quotes` and
+`GET /multivariate_event_collections` will cap `limit` at their documented
+maxima (100, 500 and 200). Until then a larger `limit` is applied as given.
+From this release a request with a larger `limit` is not rejected: the
+value is clamped to the maximum, and the response includes a `cursor` when
+more results remain. If you send a `limit` above these maxima, follow the
+`cursor` to read every page.
+
+The exception is `GET /communications/quotes` with `rfq_id`, where `limit`
+is still applied as given. To read all of one RFQ's quotes, send a `limit`
+large enough to return them in one page; do not page through that listing
+with the cursor.
+
+**December 10, 2026**
+
+`GET /margin/markets` and `GET /margin/markets/{ticker}` return
+`reporting_contract_size`: the size of the contract defined in the market's
+filed product specification, in the same units as `contract_size`. CFTC
+large-trader reporting counts positions in these reporting contracts, so one
+reporting contract is `reporting_contract_size` / `contract_size` contracts;
+on `KXBTCPERP`, 1 BTC is 10,000 contracts of 0.0001 BTC.
+
+**December 10, 2026**
+
+The Predictions and Perps OpenAPI specs now declare responses the API
+already returns. No behavior has changed.
+
+* `429` on order cancel and decrease, order groups, block trade proposals,
+  RFQs, quotes, RFQ batches and the `/historical` endpoints.
+* `403` on the authenticated endpoints among them.
+* `400` on order cancels and order group endpoints, for an out-of-range
+  `subaccount` or a malformed `order_group_id`.
+* `409` on cancelling or accepting a block trade proposal that is no longer
+  pending.
+* `404` on listing or cancelling Perps exit triggers for an unknown market.
+* `403`, `429` and `503` on the Perps transfer between subaccounts.
+* `Deposit.type` adds `bank_transfer` and `cash_voucher`; `Withdrawal.type`
+  adds `bank_transfer`. Clients that validate these fields against the
+  previous values should accept the new ones.
+
+**December 10, 2026**
+
+`NewOrderSingle` (`35=D`) takes its account from `NoPartyIDs` (`453`) when the
+group is present and does not use `AllocAccount` (`79`). Previously an
+`AllocAccount` that was not a subaccount number from 0 to 63 was ignored on
+such a message. It is now rejected with a session-level Reject (`35=3`,
+`371=79`, `373=6`), the same as on a message without `NoPartyIDs`. A valid
+`AllocAccount` sent alongside `NoPartyIDs` is still accepted and unused.
 
 **December 10, 2026**
 

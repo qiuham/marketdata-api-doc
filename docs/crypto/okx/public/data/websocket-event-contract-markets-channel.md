@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data-websocket-event-contract-markets-channel
 anchor_id: public-data-websocket-event-contract-markets-channel
 api_type: WebSocket
-updated_at: 2026-12-08 19:00:49.288742
+updated_at: 2026-12-09 19:04:39.494224
 ---
 
 # Event contract markets channel

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/hk-stocks/websocket-streams-general-info
 api_type: WebSocket
-updated_at: 2026-12-08 18:33:13.911349
+updated_at: 2026-12-09 18:34:03.560123
 ---
 
 # WebSocket Streams — General Info
@@ -174,13 +174,9 @@ is a bare UUID with no signature or claims, so there is nothing to verify — se
 
 ### L2 depth is limited by entity
 
-The 10-level depth `{symbol}@depth_10@hk` is open to **CN-entity** users only. Both channels are
-implemented:
-
-| Channel            | Rule                                               | When blocked                                    |
-| ------------------ | -------------------------------------------------- | ----------------------------------------------- |
-| WSS `@depth_10@hk` | Logged in to Hong Kong and token `country == "CN"` | Not logged in `-1124`; logged in non-CN `-1125` |
-| HTTP depth query   | Logged in and entity on the whitelist (default CN) | Returns `available: false`                      |
+The 10-level depth `{symbol}@depth_10@hk` is open to **CN-entity** users only. To subscribe you must
+be logged in to Hong Kong market data and the token must have `country == "CN"`. If you are not
+logged in you get `-1124`; if you are logged in with a non-CN entity you get `-1125`.
 
 The gateway also handles renewal downgrade: when a renewed token changes from CN to non-CN, existing
 depth pushes are stopped, not only checked on first subscription.
@@ -200,9 +196,8 @@ The stream carries both full snapshots and incremental updates and is **not thro
 `quote`, which has a 200 ms per-symbol minimum interval).
 
 The server does not maintain a full order book — the client is responsible for rebuilding the local
-book from a snapshot and applying increments by version continuity. On a version gap, re-fetch the
-snapshot (`GET /sapi/v1/equity-hk/market/depth`, whitelist only); do not keep applying increments
-across the gap.
+book from a snapshot and applying increments in version order. If you detect a gap in the version
+sequence, discard the local book; do not keep applying increments across the gap.
 
 ---
 
@@ -360,12 +355,8 @@ token 有效期 1 小时，正常接入每小时调一次 `/wss-token`
 
 ### L2 深度按实体限制
 
-港股十档深度 `{symbol}@depth_10@hk` 只对 **CN 实体**用户开放。两条通道都已实现：
-
-| 通道               | 规则                                     | 被拦表现                            |
-| ------------------ | ---------------------------------------- | ----------------------------------- |
-| WSS `@depth_10@hk` | 已登录港股 且 token 的 `country == "CN"` | 未登录 `-1124`；已登录非 CN `-1125` |
-| HTTP 深度查询      | 已登录 且 entity 在白名单（默认 CN）     | 返回 `available: false`             |
+港股十档深度 `{symbol}@depth_10@hk` 只对 **CN 实体**用户开放。订阅时需已登录港股行情，且 token 的
+`country == "CN"`。未登录返回 `-1124`；已登录但非 CN 实体返回 `-1125`。
 
 网关还处理了续期降级：续期 token 从 CN 变为非 CN 时会停止已有的 depth 推送，不是只在首次订阅判一次。
 
@@ -382,4 +373,4 @@ SAPI 侧的实体来自账户服务（按 `userId`
 不同，后者有 200ms 的 per-symbol 最小间隔）。
 
 服务端不维护完整 order
-book——客户端负责以 snapshot 重建本地盘口，并按版本连续性应用增量。版本不连续时请重新拉 snapshot（`GET /sapi/v1/equity-hk/market/depth`，仅白名单），不要在缺口上继续应用增量。
+book——客户端负责以 snapshot 重建本地盘口，并按版本顺序应用增量。如发现版本序列出现缺口，请丢弃本地盘口，不要在缺口上继续应用增量。

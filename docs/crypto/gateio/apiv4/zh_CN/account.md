@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN/account
 api_type: Account
-updated_at: 2026-12-08 18:59:11.514233
+updated_at: 2026-12-09 19:02:13.349683
 ---
 
 # Account
@@ -1256,6 +1256,50 @@ WARNING
 
 #  模型
 
+##  AccountRateLimit
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+tier | string | Optional | readOnly: true | 限频等级（详细限频规则查看[成交比率限频](/docs/developers/apiv4/zh_CN/#成交比率限频)）  
+ratio | string | Optional |  | 成交率  
+main_ratio | string | Optional | readOnly: true | 主账户合计成交比率  
+updated_at | string | Optional | readOnly: true | 更新时间  
+      
+    
+    {
+      "tier": "string",
+      "ratio": "string",
+      "main_ratio": "string",
+      "updated_at": "string"
+    }
+    
+    
+
+##  AddSTPGroupUsersRequest
+
+类型 | 约束  
+---|---  
+array |   
+  
+**items**
+
+类型 | 约束  
+---|---  
+integer(int64) |   
+      
+    
+    [
+      0
+    ]
+    
+    
+
 ##  AccountDetail
 
 AccountDetail
@@ -1333,6 +1377,48 @@ mode | integer(int32) | Optional |  | 模式： 1 - 经典模式 2 - 旧版统�
         "mode": 0
       },
       "copy_trading_role": 0
+    }
+    
+    
+
+##  DebitFee
+
+类型 | 约束  
+---|---  
+object | required: ["enabled"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+enabled | boolean | Required |  | 是否开启GT抵扣  
+      
+    
+    {
+      "enabled": true
+    }
+    
+    
+
+##  StpGroupUser
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+user_id | integer(int64) | Optional |  | 用户ID  
+stp_id | integer(int64) | Optional | readOnly: true | STP用户组ID  
+create_time | integer(int64) | Optional | readOnly: true | 创建时间  
+      
+    
+    {
+      "user_id": 0,
+      "stp_id": 0,
+      "create_time": 0
     }
     
     
@@ -1470,92 +1556,6 @@ mode | integer(int32) | Optional |  | 模式： 1 - 经典模式 2 - 旧版统�
       "created_at": "string",
       "updated_at": "string",
       "last_access": "string"
-    }
-    
-    
-
-##  AccountRateLimit
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-tier | string | Optional | readOnly: true | 限频等级（详细限频规则查看[成交比率限频](/docs/developers/apiv4/zh_CN/#成交比率限频)）  
-ratio | string | Optional |  | 成交率  
-main_ratio | string | Optional | readOnly: true | 主账户合计成交比率  
-updated_at | string | Optional | readOnly: true | 更新时间  
-      
-    
-    {
-      "tier": "string",
-      "ratio": "string",
-      "main_ratio": "string",
-      "updated_at": "string"
-    }
-    
-    
-
-##  StpGroupUser
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-user_id | integer(int64) | Optional |  | 用户ID  
-stp_id | integer(int64) | Optional | readOnly: true | STP用户组ID  
-create_time | integer(int64) | Optional | readOnly: true | 创建时间  
-      
-    
-    {
-      "user_id": 0,
-      "stp_id": 0,
-      "create_time": 0
-    }
-    
-    
-
-##  AddSTPGroupUsersRequest
-
-类型 | 约束  
----|---  
-array |   
-  
-**items**
-
-类型 | 约束  
----|---  
-integer(int64) |   
-      
-    
-    [
-      0
-    ]
-    
-    
-
-##  DebitFee
-
-类型 | 约束  
----|---  
-object | required: ["enabled"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-enabled | boolean | Required |  | 是否开启GT抵扣  
-      
-    
-    {
-      "enabled": true
     }
     
     

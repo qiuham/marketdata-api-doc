@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data-rest-api-get-instruments
 anchor_id: public-data-rest-api-get-instruments
 api_type: REST
-updated_at: 2026-12-08 19:00:48.849968
+updated_at: 2026-12-09 19:04:38.962790
 ---
 
 # Get instruments

@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/api-reference/trade/get-trades'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Get trades
@@ -139,7 +139,7 @@ paths:
                           15871154585880608648532107628464183779895785213830018178010423617714102767076
                         side: BUY
                         size: '100000000'
-                        fee_rate_bps: '30'
+                        fee_rate_bps: '0'
                         price: '0.5'
                         status: TRADE_STATUS_CONFIRMED
                         match_time: '1700000000'
@@ -277,8 +277,11 @@ components:
           example: '100000000'
         fee_rate_bps:
           type: string
-          description: Fee rate in basis points
-          example: '30'
+          deprecated: true
+          description: >-
+            Deprecated. Always `0`; it does not show the fee charged. Fees are
+            set at match time from the market's fee schedule.
+          example: '0'
         price:
           type: string
           description: Trade price
@@ -297,10 +300,12 @@ components:
           type: string
           description: Match time (Unix timestamp)
           example: '1700000000'
-        match_time_nano:
+        match_time_micro:
           type: string
-          description: Match time in nanoseconds
-          example: '1700000000000000000'
+          description: >-
+            Match time as a Unix timestamp in microseconds. Omitted for older
+            trades without a stored match timestamp.
+          example: '1700000000000000'
         last_update:
           type: string
           description: Last update time (Unix timestamp)
@@ -356,7 +361,10 @@ components:
                 description: Price
               fee_rate_bps:
                 type: string
-                description: Fee rate in basis points
+                deprecated: true
+                description: >-
+                  Deprecated. Empty or `0`; it does not show the fee charged.
+                  Fees are set at match time from the market's fee schedule.
               asset_id:
                 type: string
                 description: Asset ID

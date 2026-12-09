@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/nex/start-trading'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Start Trading
@@ -24,7 +24,8 @@ credentials and approvals during onboarding.
 
 > [tab] API
 >
-> NEX is a drop-in replacement for the CLOB API.
+> NEX serves the same CLOB API routes. See
+> [How NEX Works](https://docs.polymarket.com/nex/whats-different.md) for order execution and settlement.
 >
 > **1. Switch the Base URL**
 >

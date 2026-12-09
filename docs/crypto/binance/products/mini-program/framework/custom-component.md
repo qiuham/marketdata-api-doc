@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/custom-component
 api_type: Guide
-updated_at: 2026-12-08 18:40:29.117957
+updated_at: 2026-12-09 18:41:22.290284
 ---
 
 # Custom Component

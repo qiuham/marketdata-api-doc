@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/authentication
 api_type: Guide
-updated_at: 2026-12-08 19:01:49.937673
+updated_at: 2026-12-09 19:05:58.046278
 ---
 
 # API Authentication with OAuth 2.0 and Signatures

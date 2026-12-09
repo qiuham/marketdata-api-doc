@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/institution/connection/mmws
 api_type: REST
-updated_at: 2026-12-08 18:53:30.078784
+updated_at: 2026-12-09 18:55:06.918379
 ---
 
 # MMWS Integration

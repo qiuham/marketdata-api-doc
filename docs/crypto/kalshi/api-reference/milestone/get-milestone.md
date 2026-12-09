@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/milestone/get-milestone'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Get Milestone
@@ -199,7 +199,7 @@ components:
         last_updated_ts:
           type: string
           format: date-time
-          description: Last time this structured target was updated.
+          description: Last time this milestone was updated.
 
 ````
 

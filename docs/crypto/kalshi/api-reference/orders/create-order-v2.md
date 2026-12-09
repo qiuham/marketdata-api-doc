@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/orders/create-order-v2'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Create Order (V2)
@@ -164,7 +164,9 @@ components:
           description: String representation of the order quantity in contracts.
         price:
           $ref: '#/components/schemas/FixedPointDollars'
-          description: Price for the order in fixed-point dollars.
+          description: >-
+            Price for the order in fixed-point dollars. This is the YES price
+            for both sides, so an `ask` at "0.5600" sells YES at $0.56.
           x-go-type-skip-optional-pointer: true
         expiration_time:
           type: integer
@@ -205,6 +207,12 @@ components:
           x-go-type-skip-optional-pointer: true
         post_only:
           type: boolean
+          description: >-
+            If true, the order is rejected instead of trading when it would
+            cross the book. A single order create returns `400`; in a batch
+            create the batch still returns `201` and that order's entry carries
+            the `error` object. Only valid with `good_till_canceled`; combining
+            it with `immediate_or_cancel` or `fill_or_kill` is rejected.
         self_trade_prevention_type:
           allOf:
             - $ref: '#/components/schemas/SelfTradePreventionType'

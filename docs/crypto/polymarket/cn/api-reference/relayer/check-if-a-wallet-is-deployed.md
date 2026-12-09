@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/api-reference/relayer/check-if-a-wallet-is-deployed'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # 检查钱包是否已部署

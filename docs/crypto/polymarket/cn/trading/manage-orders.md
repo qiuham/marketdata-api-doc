@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/trading/manage-orders'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # 管理订单
@@ -533,7 +533,7 @@ updated_at: 2026-12-08
 >   price: DecimalString;
 >   matchedAmount: DecimalString;
 >   outcome: string;
->   feeRateBps: DecimalString | null;
+>   feeRateBps: DecimalString | null; // 已弃用，不代表实际收取的费用
 > };
 >
 > type ClobTrade = {
@@ -549,7 +549,7 @@ updated_at: 2026-12-08
 >   size: DecimalString;
 >   outcome: string;
 >   status: string;
->   feeRateBps: DecimalString;
+>   feeRateBps: DecimalString; // 已弃用，不代表实际收取的费用
 >   bucketIndex: number;
 >   transactionHash: string;
 >   makerOrders: MakerOrder[];
@@ -641,7 +641,7 @@ updated_at: 2026-12-08
 >     price: Decimal
 >     matched_amount: Decimal
 >     outcome: str
->     fee_rate_bps: Decimal | None
+>     fee_rate_bps: Decimal | None  # 已弃用，不代表实际收取的费用
 >
 > class ClobTrade:
 >     id: str
@@ -656,7 +656,7 @@ updated_at: 2026-12-08
 >     size: Decimal
 >     outcome: str
 >     status: str
->     fee_rate_bps: Decimal
+>     fee_rate_bps: Decimal  # 已弃用，不代表实际收取的费用
 >     bucket_index: int
 >     transaction_hash: str
 >     maker_orders: tuple[MakerOrder, ...]
@@ -729,7 +729,7 @@ updated_at: 2026-12-08
 >   price: string;
 >   matched_amount: string;
 >   outcome: string;
->   fee_rate_bps: string;
+>   fee_rate_bps: string; // 已弃用，不代表实际收取的费用
 > };
 >
 > type Trade = {
@@ -745,7 +745,7 @@ updated_at: 2026-12-08
 >   size: string;
 >   outcome: string;
 >   status: string;
->   fee_rate_bps?: string;
+>   fee_rate_bps?: string; // 已弃用，不代表实际收取的费用
 >   bucket_index: number;
 >   transaction_hash?: string;
 >   maker_orders?: MakerOrder[];

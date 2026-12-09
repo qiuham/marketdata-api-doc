@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/market-data/query-l3-order-book'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Query L3 Order Book

@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/websockets/market-positions'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Market Positions
@@ -22,6 +22,7 @@ updated_at: 2026-12-08
 - Market specification optional (omit to receive all positions)
 - Filters are by `market_ticker`/`market_tickers` only; `market_id`/`market_ids` are not supported
 - Supports `update_subscription` with `add_markets` / `delete_markets`
+- An empty market filter means all markets, so adding markets to a subscription created without a filter narrows it: after `add_markets`, or a repeated `subscribe` naming markets, it receives only those markets. Removing the last market with `delete_markets` removes the filter, and the subscription receives all positions again
 - Updates sent when your position changes due to trades, settlements, etc.
 - Messages carry no `seq` and are not ordered against the `fill` channel: the position update for a trade can arrive after its `fill` message. Do not assume your position is current when a fill arrives
 
@@ -52,6 +53,12 @@ description: >
   `market_id`/`market_ids` are not supported
 
   - Supports `update_subscription` with `add_markets` / `delete_markets`
+
+  - An empty market filter means all markets, so adding markets to a
+  subscription created without a filter narrows it: after `add_markets`, or a
+  repeated `subscribe` naming markets, it receives only those markets. Removing
+  the last market with `delete_markets` removes the filter, and the subscription
+  receives all positions again
 
   - Updates sent when your position changes due to trades, settlements, etc.
 

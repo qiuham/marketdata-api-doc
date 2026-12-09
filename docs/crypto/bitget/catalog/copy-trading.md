@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/copy-trading
 api_type: REST
-updated_at: 2026-12-08 19:04:29.442111
+updated_at: 2026-12-09 19:08:22.785824
 ---
 
 # Copy Trading

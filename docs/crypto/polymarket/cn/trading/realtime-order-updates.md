@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/trading/realtime-order-updates'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # 实时订单更新
@@ -111,7 +111,7 @@ updated_at: 2026-12-08
 > >   makerAddress?: string | null;
 > >   matchedAmount: DecimalString;
 > >   price: DecimalString;
-> >   feeRateBps?: DecimalString | null;
+> >   feeRateBps?: DecimalString | null; // 已弃用，不代表实际收取的费用
 > >   assetId: ClobAssetId;
 > >   outcome?: string | null;
 > >   outcomeIndex?: number | null;
@@ -128,7 +128,7 @@ updated_at: 2026-12-08
 > >     assetId: ClobAssetId;
 > >     side: OrderSide;
 > >     size: DecimalString;
-> >     feeRateBps?: DecimalString | null;
+> >     feeRateBps?: DecimalString | null; // 已弃用，不代表实际收取的费用
 > >     price: DecimalString;
 > >     status:
 > >       | "TRADE_STATUS_MATCHED"
@@ -265,7 +265,7 @@ updated_at: 2026-12-08
 > >     maker_address: str | None
 > >     matched_amount: Decimal
 > >     price: Decimal
-> >     fee_rate_bps: Decimal | None
+> >     fee_rate_bps: Decimal | None  # 已弃用，不代表实际收取的费用
 > >     asset_id: ClobAssetId
 > >     outcome: str | None
 > >     outcome_index: int | None
@@ -278,7 +278,7 @@ updated_at: 2026-12-08
 > >     asset_id: ClobAssetId
 > >     side: Literal["BUY", "SELL"]
 > >     size: Decimal
-> >     fee_rate_bps: Decimal | None
+> >     fee_rate_bps: Decimal | None  # 已弃用，不代表实际收取的费用
 > >     price: Decimal
 > >     status: Literal[
 > >         "MATCHED",

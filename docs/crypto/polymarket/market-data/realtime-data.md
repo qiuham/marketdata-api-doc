@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/market-data/realtime-data'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Real-Time Data
@@ -164,7 +164,7 @@ market's order book and trading state.
 > >     assetId: ClobAssetId;
 > >     price: DecimalString;
 > >     size?: DecimalString | null;
-> >     feeRateBps?: DecimalString | null;
+> >     feeRateBps?: DecimalString | null; // deprecated, not the fee charged
 > >     side: OrderSide;
 > >     timestamp?: string | null;
 > >     transactionHash?: string | null;
@@ -517,7 +517,7 @@ market's order book and trading state.
 > >     price: Decimal
 > >     size: Decimal | None
 > >     side: Literal["BUY", "SELL"]
-> >     fee_rate_bps: Decimal | None
+> >     fee_rate_bps: Decimal | None  # deprecated, not the fee charged
 > >     transaction_hash: str | None
 > >     timestamp: datetime | None
 > >
@@ -661,7 +661,7 @@ market's order book and trading state.
 > >     game_start_time: datetime | None
 > >     order_price_min_tick_size: Decimal | None
 > >     group_item_title: str | None
-> >     taker_base_fee: Decimal | None
+> >     taker_base_fee: Decimal | None  # deprecated, not a fee rate
 > >     fees_enabled: bool | None
 > >     fee_schedule: object | None
 > >

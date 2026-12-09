@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/funding-beta/list-funding-deposits'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # List Funding Deposits

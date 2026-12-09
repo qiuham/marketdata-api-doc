@@ -10,12 +10,12 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/live-data/get-game-stats'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Get Game Stats
 
-> Get play-by-play game statistics for a specific milestone. Supported sports: Pro Football, College Football, Pro Basketball, College Men's Basketball, College Women's Basketball, WNBA, Soccer, Pro Hockey, and Pro Baseball. Returns null for unsupported milestone types or milestones without a Sportradar ID.
+> Get play-by-play game statistics for a specific milestone. Supported sports: Pro Football, College Football, Pro Basketball, College Men's Basketball, College Women's Basketball, WNBA, Soccer, Pro Hockey, and Pro Baseball. The response is an empty object, with `pbp` omitted, when no play-by-play is available for the milestone, for example an unsupported milestone type or a game whose data provider supplies no play-by-play.
 
 
 
@@ -80,8 +80,10 @@ paths:
         Get play-by-play game statistics for a specific milestone. Supported
         sports: Pro Football, College Football, Pro Basketball, College Men's
         Basketball, College Women's Basketball, WNBA, Soccer, Pro Hockey, and
-        Pro Baseball. Returns null for unsupported milestone types or milestones
-        without a Sportradar ID.
+        Pro Baseball. The response is an empty object, with `pbp` omitted, when
+        no play-by-play is available for the milestone, for example an
+        unsupported milestone type or a game whose data provider supplies no
+        play-by-play.
       operationId: GetGameStats
       parameters:
         - name: milestone_id

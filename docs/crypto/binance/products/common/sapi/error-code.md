@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/common/sapi/error-code
 api_type: Guide
-updated_at: 2026-12-08 18:43:47.023393
+updated_at: 2026-12-09 18:43:38.239860
 ---
 
 # Error Codes

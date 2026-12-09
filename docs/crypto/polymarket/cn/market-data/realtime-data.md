@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/market-data/realtime-data'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # 实时数据
@@ -159,7 +159,7 @@ updated_at: 2026-12-08
 > >     assetId: ClobAssetId;
 > >     price: DecimalString;
 > >     size?: DecimalString | null;
-> >     feeRateBps?: DecimalString | null;
+> >     feeRateBps?: DecimalString | null; // 已弃用，不代表实际收取的费用
 > >     side: OrderSide;
 > >     timestamp?: string | null;
 > >     transactionHash?: string | null;
@@ -507,7 +507,7 @@ updated_at: 2026-12-08
 > >     price: Decimal
 > >     size: Decimal | None
 > >     side: Literal["BUY", "SELL"]
-> >     fee_rate_bps: Decimal | None
+> >     fee_rate_bps: Decimal | None  # 已弃用，不代表实际收取的费用
 > >     transaction_hash: str | None
 > >     timestamp: datetime | None
 > >
@@ -650,7 +650,7 @@ updated_at: 2026-12-08
 > >     game_start_time: datetime | None
 > >     order_price_min_tick_size: Decimal | None
 > >     group_item_title: str | None
-> >     taker_base_fee: Decimal | None
+> >     taker_base_fee: Decimal | None  # 已弃用，不是费率
 > >     fees_enabled: bool | None
 > >     fee_schedule: object | None
 > >

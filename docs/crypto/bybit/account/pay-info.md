@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/account/pay-info
 api_type: Account
-updated_at: 2026-12-08 18:52:03.539906
+updated_at: 2026-12-09 18:53:11.641502
 ---
 
 # Get Pay Info

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/hk-stocks/general-info
 api_type: Guide
-updated_at: 2026-12-08 18:33:16.967053
+updated_at: 2026-12-09 18:34:06.409831
 ---
 
 # General Info
@@ -186,9 +186,6 @@ When migrating from the US stocks SAPI, check these items one by one to avoid mo
     in.
 24. **`670301` does not mean the order failed** — retry with the same `clientOrderId`; do not
     replace it with a new ID.
-25. **The L2 depth snapshot needs whitelisting first** — `/market/depth` is closed by default; the
-    caller UID (the sub-account UID for a sub-account key) must be configured by Binance, otherwise
-    `-99020`.
 
 ---
 
@@ -354,5 +351,3 @@ GET /sapi/v1/equity/unsettled-balance
     kline）照常可用，别把它当成凭证失效。
 23. **推送按 `assetClass` 过滤** —— 港股为 `hk_equity`，不过滤会把美股事件混进来。
 24. **`670301` 不等于下单失败** —— 用同一个 `clientOrderId` 重试，不要换新 ID 重下。
-25. **L2 深度快照需先开白名单** —— `/market/depth`
-    默认关闭，需由 Binance 配置调用方 UID（子账号 key 配子账号 UID），未配置返回 `-99020`。

@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/asyncapi.yaml'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # asyncapi.yaml
@@ -50,9 +50,9 @@ info:
     | 8 | Unknown channel name | Invalid channel in subscribe |
     | 9 | Authentication required | Channel requires authentication, or your API key is not entitled to this channel: a key limited to market data on `fill`, `market_positions`, `order_group_updates` or `user_orders`, or a key without access to a restricted data feed |
     | 10 | Channel error | Channel-specific error |
-    | 11 | Invalid parameter | Malformed parameter value, or update_interval_ms differs from the existing orderbook subscription (the message is then `update_interval_ms cannot change on an existing subscription`) |
+    | 11 | Invalid parameter | A parameter value the server rejects, such as a non-empty market id that is not a valid UUID or an `update_interval_ms` that differs from the existing orderbook subscription (the message is then `update_interval_ms cannot change on an existing subscription`) |
     | 12 | Exactly one subscription ID is required | For update_subscription |
-    | 13 | Unsupported action | Invalid action for update_subscription |
+    | 13 | Unsupported action | An update_subscription action the channel does not support. The lifecycle channels accept every action on a command that passes validation, return `ok` and change nothing |
     | 14 | Market Ticker required | Missing market specification (market_ticker or market_id) |
     | 15 | Action required | Missing action in update_subscription |
     | 16 | Retired | Not emitted. The number stays reserved. |
@@ -64,8 +64,8 @@ info:
     | 22 | shard_factor must be <= 100 | shard_factor too large |
     | 23 | Match IDs required | Missing match_ids for subscribe_matches/unsubscribe_matches on ebattle_scores |
     | 24 | Index IDs required | Missing index_ids for subscribe_indices/unsubscribe_indices on cfbenchmarks_value / cfbenchmarks_value_5hz |
-    | 26 | Subscription market limit exceeded | Adding markets would take an `orderbook_delta` subscription over 500,000 markets. No markets from the command are added |
-    | 27 | Too many requests | `subscribe` / `add_markets` commands for an `orderbook_delta` subscription were sent too fast. The command is not applied; wait briefly and send it again |
+    | 26 | Subscription market limit exceeded | Adding markets would take an `orderbook_delta` subscription over 500,000 markets. No markets are added to that subscription |
+    | 27 | Too many requests | `subscribe` / `add_markets` commands for an `orderbook_delta` subscription were sent too fast. No markets are added to that subscription; wait briefly and send its markets again |
     | 28 | Underlying tickers required | Missing underlying_tickers for subscribe_underlyings/unsubscribe_underlyings on pyth_value |
     | 29 | update_interval_ms must be 0, 100 or 1000 | Invalid update_interval_ms on orderbook_delta |
 
@@ -144,8 +144,17 @@ channels:
 
       **One subscription per channel:** a connection holds at most one subscription to each channel. A `subscribe` naming a channel
       you are already subscribed to does not create a second subscription or return `subscribed`. It is applied to the existing `sid`:
-      on channels with a market filter it adds the listed markets and returns `ok`, or returns an `error`. To change other parameters,
-      `unsubscribe`, wait for `unsubscribed`, then `subscribe` again.
+      on channels with a market filter it adds the listed markets and returns `ok`, or returns an `error`. An empty filter means all
+      markets, so on a `trade`, `fill`, `market_positions` or `user_orders` subscription created without a market filter the listed markets
+      become its filter and it stops receiving the others. A `ticker` subscription created without a market filter cannot be narrowed
+      this way: the repeated `subscribe`, like `update_subscription`, returns error code 13, so `unsubscribe`, wait for `unsubscribed`, then `subscribe` again
+      naming the markets. `orderbook_delta` always has a market filter. To change other parameters, `unsubscribe`, wait for `unsubscribed`, then `subscribe` again.
+
+      **Singular and plural market parameters:** `market_ticker` names one market and `market_tickers` names several; send one of them, not both.
+      If a command gives both, the `subscribe` that creates a subscription uses `market_tickers` and ignores `market_ticker`, while a repeated
+      `subscribe` or an `update_subscription` uses `market_ticker` and ignores `market_tickers`. `user_orders` is the exception on those later
+      commands: it reads only `market_tickers`. `market_id` and `market_ids` follow the same rule. On `ticker`, the `subscribe` that creates a
+      subscription applies tickers and IDs together; later commands that give a ticker ignore `market_id`/`market_ids`.
     bindings:
       ws:
         method: GET
@@ -219,7 +228,7 @@ channels:
       - Market specification required:
         - Use `market_ticker` (string) for a single market
         - Use `market_tickers` (array of strings) for multiple markets
-        - A first `subscribe` without a market returns error code 2; on an existing subscription, a command without one returns error code 14
+        - A first `subscribe` without a market returns error code 2. On an existing subscription, a repeated `subscribe` checks `update_interval_ms` before the market: an invalid value returns error code 29 and a valid value that differs from the existing interval returns error code 11, whether or not a market is named. A repeated `subscribe` with the existing interval, or an `update_subscription`, without a market returns error code 14. These channel rules apply to commands that pass command validation; a command that fails validation returns that validation error instead (see the error code table)
         - `market_id`/`market_ids` are not supported for this channel and never select a market. A first `subscribe` that gives only `market_id`/`market_ids` is acknowledged with `subscribed` but receives no snapshots or deltas. On an existing subscription, a `subscribe`, `add_markets` or `delete_markets` that gives only IDs returns `ok` and changes nothing, so the markets already subscribed keep streaming; `get_snapshot` with only IDs returns error code 14
       - Sends `orderbook_snapshot` first, then incremental `orderbook_delta` updates
       - Supports `update_subscription` with `add_markets` / `delete_markets` / `get_snapshot` actions
@@ -269,6 +278,7 @@ channels:
       - Supports `market_ticker`/`market_tickers` and `market_id`/`market_ids`
       - Changes are combined and sent on a flush scheduled every second: each flush sends one message per changed market, carrying its current values, so intermediate values are not sent. This is a schedule, not a guaranteed minimum gap; two updates for one market can arrive less than a second apart. For every trade or book change, use the `trade` or `orderbook_delta` channel
       - A subscription created without a market filter cannot be changed: `update_subscription` and a repeated `subscribe` return error code 13. To filter, or to receive `KXRFQ` markets, `unsubscribe` and `subscribe` again with a market filter
+      - On a subscription created with a market filter, removing its last market with `delete_markets` removes the filter: it then receives all markets except those whose ticker starts with `KXRFQ`, and still accepts `update_subscription`
 
       **Use case:** Displaying current market prices and statistics
     messages:
@@ -287,6 +297,7 @@ channels:
       - Supports `update_subscription` with `add_markets` / `delete_markets`
       - Updates sent immediately after trade execution
       - A repeated `subscribe` or an `update_subscription` without `market_ticker`/`market_tickers` returns error code 14. That error and error code 13 on this channel carry no `id`
+      - An empty market filter means all markets, so adding markets to a subscription created without a filter narrows it: after `add_markets`, or a repeated `subscribe` naming markets, it receives only those markets. Removing the last market with `delete_markets` removes the filter, and the subscription receives trades in all markets except those whose ticker starts with `KXRFQ` again
 
       **Use case:** Trade feed, volume analysis
     messages:
@@ -304,6 +315,7 @@ channels:
       - Market specification optional via `market_ticker`/`market_tickers` (omit to receive all your fills)
       - Supports `update_subscription` with `add_markets` / `delete_markets`
       - Updates sent immediately when your orders are filled
+      - An empty market filter means all markets, so adding markets to a subscription created without a filter narrows it: after `add_markets`, or a repeated `subscribe` naming markets, it receives only those markets. Removing the last market with `delete_markets` removes the filter, and the subscription receives all your fills again
 
       **Use case:** Tracking your trading activity
     messages:
@@ -321,6 +333,7 @@ channels:
       - Market specification optional (omit to receive all positions)
       - Filters are by `market_ticker`/`market_tickers` only; `market_id`/`market_ids` are not supported
       - Supports `update_subscription` with `add_markets` / `delete_markets`
+      - An empty market filter means all markets, so adding markets to a subscription created without a filter narrows it: after `add_markets`, or a repeated `subscribe` naming markets, it receives only those markets. Removing the last market with `delete_markets` removes the filter, and the subscription receives all positions again
       - Updates sent when your position changes due to trades, settlements, etc.
       - Messages carry no `seq` and are not ordered against the `fill` channel: the position update for a trade can arrive after its `fill` message. Do not assume your position is current when a fill arrives
 
@@ -343,6 +356,7 @@ channels:
       - Receives lifecycle notifications for all markets and events except multivariate ones (tickers starting with `KXMVE`, sent on `multivariate_market_lifecycle`) and cover markets (tickers starting with `KXRFQ`, sent on `cover_market_lifecycle`); `market_ticker` filters are not supported
       - Event creation notifications
       - Event finalization notifications, sent once every market in an event has settled
+      - Takes no subscription updates: an `update_subscription` with any action, and a repeated `subscribe`, that pass command validation return `ok` and change nothing. A command that fails validation returns that validation error instead (see the error code table). This channel never returns error code 13
 
       **Use case:** Tracking market lifecycle including creation, de(activation), close date changes, determination, settlement, price level structure changes, and metadata updates
     messages:
@@ -370,6 +384,7 @@ channels:
       - Receives all multivariate market lifecycle notifications (`market_ticker` filters are not supported)
       - Only emits lifecycle updates for multivariate events
       - Event creation notifications
+      - Takes no subscription updates: an `update_subscription` with any action, and a repeated `subscribe`, that pass command validation return `ok` and change nothing. A command that fails validation returns that validation error instead (see the error code table). This channel never returns error code 13
 
       **Use case:** Tracking multivariate market lifecycle including creation, de(activation), close date changes, determination, settlement
     messages:
@@ -389,6 +404,7 @@ channels:
       - Receives all cover market lifecycle notifications (`market_ticker` filters are not supported)
       - Only emits lifecycle updates for markets and events whose tickers start with `KXRFQ`
       - Event creation notifications
+      - Takes no subscription updates: an `update_subscription` with any action, and a repeated `subscribe`, that pass command validation return `ok` and change nothing. A command that fails validation returns that validation error instead (see the error code table). This channel never returns error code 13
 
       **Use case:** Tracking cover market lifecycle including creation, de(activation), close date changes, determination, settlement
     messages:
@@ -409,6 +425,7 @@ channels:
       - Optional sharding for fanout control:
         - `shard_factor` (1-100) and `shard_key` (`0 <= key < shard_factor`)
       - RFQ events (RFQCreated, RFQDeleted) are sent for all users by default. Set `user_filter: "self"` to receive only RFQs you created. Omitted or empty `user_filter` keeps the default.
+      - When an RFQ closes because it executed, the RFQDeleted sent to users other than the RFQ creator and the maker whose quote executed carries the creator's normal `creator_id`, not the shared placeholder, along with the `market_ticker`, even if the RFQ was obscured. An RFQ is obscured when it is created with `obscure_creator_id`, and automatically in some cases: an RFQ created on its own is always obscured on a cover market (ticker starting with `KXRFQ`) or on a combo whose legs are all cover markets, even with `obscure_creator_id` omitted or false. An obscured RFQ that closes without executing keeps the placeholder for those users. An RFQ that is not obscured carries the creator's normal `creator_id` however it closes
       - Quote events (QuoteCreated, QuoteAccepted, QuoteExecuted) are only sent if you created the quote OR you created the RFQ
       - RFQ batch events (RFQBatchCreated, RFQBatchDeleted) follow the RFQ event rules: sent for all users by default, or with `user_filter: "self"` only for RFQ batches you created. Each child RFQ of a batch also arrives as an RFQCreated with `rfq_batch_id` set, right after its batch's RFQBatchCreated, and an RFQDeleted with `rfq_batch_id` set when it closes; filter on `rfq_batch_id` to skip them. Each child trade sends QuoteExecuted, with `rfq_batch_id` set. With sharding, every batch event is partitioned by `rfq_batch_id` instead of the market ticker, while a child's RFQ and quote events are partitioned by its market ticker, so they can arrive on another shard than its batch's events.
       - A child RFQ of a batch can be quoted like a single RFQ. Such a quote competes with batch quotes for that child, with the differences listed on `rfq_batch_id` in RFQCreated. Its QuoteCreated and QuoteAccepted go only to the maker, never to the batch creator, with `rfq_creator_id` set to the shared placeholder.
@@ -469,6 +486,7 @@ channels:
       - Authentication required
       - Market specification optional via `market_tickers` (omit to receive all orders)
       - Supports `update_subscription` with `add_markets` / `delete_markets` actions. These, and a repeated `subscribe`, read only `market_tickers`; a singular `market_ticker` is ignored there and the command returns `ok` without changing the filter
+      - An empty market filter means all markets, so adding markets to a subscription created without a filter narrows it: after `add_markets`, or a repeated `subscribe` naming markets, it receives only those markets. Removing the last market with `delete_markets` removes the filter, and the subscription receives all orders again
       - Updates sent when your orders are created, filled, canceled, or otherwise updated
 
       **Use case:** Tracking your resting orders, fills, and cancellations in real time
@@ -1912,9 +1930,9 @@ components:
         | 8 | Unknown channel name | Invalid channel in subscribe |
         | 9 | Authentication required | Channel requires authentication, or your API key is not entitled to this channel: a key limited to market data on `fill`, `market_positions`, `order_group_updates` or `user_orders`, or a key without access to a restricted data feed |
         | 10 | Channel error | Channel-specific error |
-        | 11 | Invalid parameter | Malformed parameter value, or update_interval_ms differs from the existing orderbook subscription |
+        | 11 | Invalid parameter | A parameter value the server rejects, such as a non-empty market id that is not a valid UUID or an `update_interval_ms` that differs from the existing orderbook subscription |
         | 12 | Exactly one subscription ID is required | For update_subscription |
-        | 13 | Unsupported action | Invalid action for update_subscription |
+        | 13 | Unsupported action | An update_subscription action the channel does not support. The lifecycle channels accept every action on a command that passes validation, return `ok` and change nothing |
         | 14 | Market Ticker required | Missing market specification (market_ticker or market_id) |
         | 15 | Action required | Missing action in update_subscription |
         | 16 | Retired | Not emitted. The number stays reserved. |
@@ -1927,8 +1945,8 @@ components:
         | 23 | Match IDs required | Missing match_ids for the channel/action |
         | 24 | Index IDs required | Missing index_ids for subscribe_indices/unsubscribe_indices on cfbenchmarks_value / cfbenchmarks_value_5hz |
         | 25 | Subscription buffer overflow | The subscription's outbound buffer was exceeded |
-        | 26 | Subscription market limit exceeded | Adding markets would take an `orderbook_delta` subscription over 500,000 markets. No markets from the command are added |
-        | 27 | Too many requests | `subscribe` / `add_markets` commands for an `orderbook_delta` subscription were sent too fast. The command is not applied; wait briefly and send it again |
+        | 26 | Subscription market limit exceeded | Adding markets would take an `orderbook_delta` subscription over 500,000 markets. No markets are added to that subscription |
+        | 27 | Too many requests | `subscribe` / `add_markets` commands for an `orderbook_delta` subscription were sent too fast. No markets are added to that subscription; wait briefly and send its markets again |
         | 28 | Underlying tickers required | Missing underlying_tickers for subscribe_underlyings/unsubscribe_underlyings on pyth_value |
         | 29 | update_interval_ms must be 0, 100 or 1000 | Invalid update_interval_ms on orderbook_delta |
       contentType: application/json
@@ -3048,7 +3066,7 @@ components:
   schemas:
     ebattleUpdateSubscriptionCommandPayload:
       type: object
-      required: [id, cmd, params]
+      required: [cmd, params]
       properties:
         id:
           $ref: '#/components/schemas/commandId'
@@ -3184,7 +3202,7 @@ components:
     # Command payloads
     subscribeCommandPayload:
       type: object
-      required: ["id", "cmd", "params"]
+      required: ["cmd", "params"]
       properties:
         id:
           $ref: '#/components/schemas/commandId'
@@ -3288,7 +3306,7 @@ components:
 
     unsubscribeCommandPayload:
       type: object
-      required: ["id", "cmd", "params"]
+      required: ["cmd", "params"]
       properties:
         id:
           $ref: '#/components/schemas/commandId'
@@ -3308,7 +3326,7 @@ components:
 
     updateSubscriptionCommandPayload:
       type: object
-      required: ["id", "cmd", "params"]
+      required: ["cmd", "params"]
       properties:
         id:
           $ref: '#/components/schemas/commandId'
@@ -3324,7 +3342,7 @@ components:
               description: Single subscription ID to update (alternative to sids array)
             sids:
               type: array
-              description: Array containing exactly one subscription ID (alternative to sid). Either sid or sids must be provided, not both.
+              description: Array containing exactly one subscription ID (alternative to sid). If both are sent, a one-entry sids is used.
               items:
                 $ref: '#/components/schemas/subscriptionId'
               minItems: 1
@@ -3356,7 +3374,7 @@ components:
 
     cfbenchmarksUpdateSubscriptionCommandPayload:
       type: object
-      required: ["id", "cmd", "params"]
+      required: ["cmd", "params"]
       properties:
         id:
           $ref: '#/components/schemas/commandId'
@@ -3372,7 +3390,7 @@ components:
               description: Single subscription ID to update (alternative to sids array)
             sids:
               type: array
-              description: Array containing exactly one subscription ID (alternative to sid). Either sid or sids must be provided, not both.
+              description: Array containing exactly one subscription ID (alternative to sid). If both are sent, a one-entry sids is used.
               items:
                 $ref: '#/components/schemas/subscriptionId'
               minItems: 1
@@ -3393,7 +3411,7 @@ components:
 
     pythUpdateSubscriptionCommandPayload:
       type: object
-      required: ["id", "cmd", "params"]
+      required: ["cmd", "params"]
       properties:
         id:
           $ref: '#/components/schemas/commandId'
@@ -3601,7 +3619,7 @@ components:
                 - 8: Unknown channel name - Invalid channel in subscribe
                 - 9: Authentication required - Channel requires authenticated connection
                 - 10: Channel error - Channel-specific error
-                - 11: Invalid parameter - Malformed parameter value, or update_interval_ms differs from the existing orderbook subscription
+                - 11: Invalid parameter - A parameter value the server rejects, such as a non-empty market id that is not a valid UUID or an update_interval_ms that differs from the existing orderbook subscription
                 - 12: Exactly one subscription ID is required - For update_subscription
                 - 13: Unsupported action - Invalid action for update_subscription
                 - 14: Market Ticker required - Missing market specification (market_ticker or market_id)
@@ -3614,8 +3632,8 @@ components:
                 - 23: Match IDs required - Missing match_ids for the channel/action
                 - 24: Index IDs required - Missing index_ids for subscribe_indices/unsubscribe_indices on cfbenchmarks_value / cfbenchmarks_value_5hz
                 - 25: Subscription buffer overflow - The subscription's outbound buffer was exceeded
-                - 26: Subscription market limit exceeded - Adding markets would exceed the per-subscription market limit
-                - 27: Too many requests - The subscription exceeded its command rate limit
+                - 26: Subscription market limit exceeded - Adding markets would take an orderbook_delta subscription over 500,000 markets. No markets are added to that subscription
+                - 27: Too many requests - subscribe / add_markets commands for an orderbook_delta subscription were sent too fast. No markets are added to that subscription; wait briefly and send its markets again
                 - 28: Underlying tickers required - Missing underlying_tickers for subscribe_underlyings/unsubscribe_underlyings on pyth_value
                 - 29: update_interval_ms must be 0, 100 or 1000 - Invalid update_interval_ms on orderbook_delta
 
@@ -3638,7 +3656,7 @@ components:
 
     listSubscriptionsCommandPayload:
       type: object
-      required: ["id", "cmd"]
+      required: ["cmd"]
       properties:
         id:
           $ref: '#/components/schemas/commandId'
@@ -5785,7 +5803,7 @@ x-error-codes:
       description: General processing error
     - code: 2
       name: Params required
-      description: Missing params object in command
+      description: Missing params object in command, or a first orderbook_delta subscribe without a market
     - code: 3
       name: Channels required
       description: Missing channels array in subscribe
@@ -5809,7 +5827,7 @@ x-error-codes:
       description: Channel-specific error
     - code: 11
       name: Invalid parameter
-      description: Malformed parameter value, or update_interval_ms differs from the existing orderbook subscription
+      description: A parameter value the server rejects, such as a non-empty market id that is not a valid UUID or an update_interval_ms that differs from the existing orderbook subscription
     - code: 12
       name: Exactly one subscription ID is required
       description: For update_subscription command
@@ -5848,10 +5866,10 @@ x-error-codes:
       description: The subscription's outbound buffer was exceeded
     - code: 26
       name: Subscription market limit exceeded
-      description: Adding markets would exceed the per-subscription market limit
+      description: Adding markets would take an orderbook_delta subscription over 500,000 markets. No markets are added to that subscription
     - code: 27
       name: Too many requests
-      description: The subscription exceeded its command rate limit
+      description: subscribe / add_markets commands for an orderbook_delta subscription were sent too fast. No markets are added to that subscription; wait briefly and send its markets again
     - code: 28
       name: Underlying tickers required
       description: Missing underlying_tickers for subscribe_underlyings/unsubscribe_underlyings on pyth_value

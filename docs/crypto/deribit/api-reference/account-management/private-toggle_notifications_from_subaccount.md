@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-toggle_notifications_from_subaccount
 api_type: JSON-RPC
-updated_at: 2026-12-08 19:02:16.285278
+updated_at: 2026-12-09 19:06:17.027925
 ---
 
 # private/toggle_notifications_from_subaccount

@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/getting_started/rfqs'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Request for Quote (RFQ)
@@ -43,7 +43,7 @@ ID and can recognize it across RFQs.
 Set `obscure_creator_id: true` when creating an RFQ over REST, or
 `ObscureCreatorId` (`21034`) to `Y` in the FIX `NoRelatedSym` group, to hide that
 identifier from other users. RFQs on cover markets (tickers starting with `KXRFQ`)
-are always obscured, whether or not the request asks.
+are always obscured until a successful execution, whether or not the request asks.
 
 Obscured creator fields display the shared placeholder
 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`.
@@ -54,13 +54,19 @@ The placeholder appears in these fields for other users:
 | - | - |
 | REST RFQ responses before successful execution | `creator_id` |
 | REST quote responses before successful execution | `rfq_creator_id` |
-| WebSocket `rfq_created` and `rfq_deleted` | `creator_id` |
+| WebSocket `rfq_created`, and `rfq_deleted` unless the RFQ executed | `creator_id` |
 | WebSocket `quote_created` and `quote_accepted` | `rfq_creator_id` |
 | FIX RFQ notifications | `PartyID` (`448`) inside `NoPartyIDs` (`453`) |
 
 Creators still see their own normal ID. After successful quote execution, the
 hashed RFQ creator identity will become visible. Subsequent REST RFQ responses
-show the normal public communications ID to all viewers. The executed quote's
+show the normal public communications ID to all viewers. The WebSocket
+`rfq_deleted` event sent when the RFQ executes shows it too. For an RFQ that is
+not part of a batch, that event is not sent to the requester or the winning
+maker: they receive `quote_executed` instead, so they should not wait for an
+`rfq_deleted`. A batch child can close differently; see
+[RFQ batch children](#rfq-batch-children). This applies to RFQs on
+cover markets too. The executed quote's
 REST response and WebSocket `quote_executed` event also show that ID to its
 participants.
 
@@ -123,7 +129,7 @@ An open RFQ is closed automatically about 3 hours after it was created, and its 
 
 ## WebSocket
 
-Subscribe to the `communications` channel (requires auth). `rfq_created` and `rfq_deleted` go to all subscribers. `quote_created`, `quote_accepted`, and `quote_executed` go only to the involved requester and maker. `quote_accepted` and `quote_executed` carry the id of the quote that executes, which can differ from the quote the requester named.
+Subscribe to the `communications` channel (requires auth). By default, `rfq_created` and `rfq_deleted` arrive for every user's RFQs. Subscribe with `user_filter: "self"` to receive them only for RFQs you created, and with `shard_factor` and `shard_key` to receive only the events on one shard. The `rfq_deleted` for an executed RFQ that is not part of a batch is not sent to its requester or winning maker, who receive `quote_executed` instead. `quote_created`, `quote_accepted`, and `quote_executed` go only to the involved requester and maker. `quote_accepted` and `quote_executed` carry the id of the quote that executes, which can differ from the quote the requester named.
 
 ## Combos (MVE)
 
@@ -166,6 +172,13 @@ A quote on a batch child differs from a quote on a single RFQ:
   placeholder, and the requester never sees your quote before accepting.
 * Your balance must cover every child you quote on one batch at once, on
   either side.
+* An executed child does not always send `quote_executed`. When the child
+  fills against other resting orders and not against your order, no
+  `quote_executed` is sent for it and the child closes with `rfq_deleted`, so
+  treat either message as closing your quote. That `rfq_deleted` is for the
+  requester's RFQ: a subscription using `user_filter: "self"` does not
+  receive it and gets no message for this case. The requester gets each
+  child's outcome from `rfq_batch_executed`.
 * Its `quote_id` comes back in lowercase, as the exchange stores it.
 
 ## Subaccounts
@@ -194,7 +207,7 @@ These are the REST `code` values. FIX reports the same conditions in uppercase, 
 | `409` `already_exists` | You already have an open RFQ on this market ticker and did not set `replace_existing` |
 | `429` `open_rfq_limit_exceeded` | You have too many open RFQs (the limit is about 100 per subaccount) and did not set `replace_existing`. Retrying does not help until some close |
 | `400` `rfq_market_not_open` | The market is not open for RFQs |
-| `403` `rfq_creation_blocked` | Your account is blocked from creating RFQs. Retrying does not help; contact support |
+| `403` `rfq_creation_blocked` | Your account is blocked from creating RFQs. Retrying does not help; contact support. Some blocked accounts get `400` `invalid_parameters` instead |
 | `429` `too_many_requests` | Usually your Write budget is exhausted. RFQ creation can cost more when few of your RFQs are accepted; see [Unaccepted RFQs](#unaccepted-rfqs). Creating an RFQ batch also returns this when you are at your open-batch limit and did not set `replace_existing`; retrying does not help until a batch closes |
 
 

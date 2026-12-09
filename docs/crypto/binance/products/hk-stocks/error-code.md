@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/hk-stocks/error-code
 api_type: Guide
-updated_at: 2026-12-08 18:33:18.347074
+updated_at: 2026-12-09 18:34:08.261775
 ---
 
 # Error Code
@@ -33,7 +33,6 @@ for `670003` / `670301` / `670404` / `670406` / `670430`).
 | `-2013`  | Order does not exist.                                                 | Order Detail: the order does not exist, does not belong to the caller, or `orderId` and `clientOrderId` do not match.                                                                                                                         |
 | `-1015`  | Too many requests.                                                    | Rate limit exceeded (see Rate Limits).                                                                                                                                                                                                        |
 | `-26004` | Symbol [xxx] is not exists                                            | Ticker is not listed or misspelled.                                                                                                                                                                                                           |
-| `-99020` | Not a valid whitelisted user id.                                      | The caller is not on the whitelist (e.g. L2 depth snapshot).                                                                                                                                                                                  |
 | `-3044`  | System busy.                                                          | Fetching the preview before placing an order failed, so the freeze amount is unknown. Retry later.                                                                                                                                            |
 
 ## Hong Kong Business Error Codes
@@ -169,7 +168,6 @@ temporarily unavailable. Please try again later._ 对应 `670003` / `670301` / `
 | `-2013`  | Order does not exist.                                                 | 「订单详情」订单不存在、不属于调用方，或 orderId 与 clientOrderId 交叉不匹配                                                                        |
 | `-1015`  | Too many requests.                                                    | 超过限频（见「限频」）                                                                                                                              |
 | `-26004` | Symbol [xxx] is not exists                                            | ticker 未上架或拼写错误                                                                                                                             |
-| `-99020` | Not a valid whitelisted user id.                                      | 调用方不在白名单内（如 L2 深度快照）                                                                                                                |
 | `-3044`  | System busy.                                                          | 下单前取 preview 失败，拿不到冻结额。可稍后重试                                                                                                     |
 
 ## 港股业务错误码

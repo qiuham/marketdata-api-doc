@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/pwm/asset-manager/create-sub-account
 api_type: REST
-updated_at: 2026-12-08 18:53:20.871776
+updated_at: 2026-12-09 18:54:54.515518
 ---
 
 # Create Fund Sub-Account

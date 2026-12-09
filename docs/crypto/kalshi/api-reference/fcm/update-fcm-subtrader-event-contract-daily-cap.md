@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/fcm/update-fcm-subtrader-event-contract-daily-cap'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Update FCM Subtrader Event Contract Daily Cap
@@ -138,6 +138,9 @@ components:
             requesting FCM.
         limit:
           $ref: '#/components/schemas/FixedPointDollars'
+          description: >-
+            Daily premium cap in dollars. Must be non-negative with at most 4
+            decimal places; a whole-dollar string such as "100" is accepted.
     EmptyResponse:
       type: object
       description: An empty response body

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/websocket/private/dcp
 api_type: WebSocket
-updated_at: 2026-12-08 18:54:37.231056
+updated_at: 2026-12-09 18:56:28.176813
 ---
 
 # Dcp

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-get_apr_history
 api_type: JSON-RPC
-updated_at: 2026-12-08 19:02:19.982967
+updated_at: 2026-12-09 19:06:20.330429
 ---
 
 # public/get_apr_history

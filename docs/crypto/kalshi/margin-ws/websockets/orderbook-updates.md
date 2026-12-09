@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/margin-ws/websockets/orderbook-updates'
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 ---
 
 # Orderbook Updates
@@ -19,7 +19,7 @@ updated_at: 2026-12-08
 
 Requirements:
 - authenticated connection
-- market specification required via `market_ticker` or `market_tickers`; a first `subscribe` that names no market returns error code 2. On an existing subscription, a repeated `subscribe` with the existing `update_interval_ms`, or an `update_subscription`, that names no market returns error code 14
+- market specification required via `market_ticker` or `market_tickers`; a first `subscribe` that names no market returns error code 2. On an existing subscription, a repeated `subscribe` with the existing `update_interval_ms`, or an `update_subscription`, that names no market returns error code 14. These channel rules apply to commands that pass command validation; a command that fails validation returns that validation error instead (see the error code table)
 - sends `orderbook_snapshot` first, then incremental `orderbook_delta` updates. A snapshot omits `bid` or `ask` when that side of the book is empty
 - `delta` is the signed change in resting contracts at `price` on `side`. `client_order_id`, `subaccount`, `subaccount_type` and `last_update_reason` are present only on deltas caused by your own orders
 - supports `update_subscription` with `add_markets` and `delete_markets`
@@ -59,7 +59,10 @@ description: >
   - market specification required via `market_ticker` or `market_tickers`; a
   first `subscribe` that names no market returns error code 2. On an existing
   subscription, a repeated `subscribe` with the existing `update_interval_ms`,
-  or an `update_subscription`, that names no market returns error code 14
+  or an `update_subscription`, that names no market returns error code 14. These
+  channel rules apply to commands that pass command validation; a command that
+  fails validation returns that validation error instead (see the error code
+  table)
 
   - sends `orderbook_snapshot` first, then incremental `orderbook_delta`
   updates. A snapshot omits `bid` or `ask` when that side of the book is empty

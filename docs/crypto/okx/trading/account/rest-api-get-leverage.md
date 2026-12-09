@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-get-leverage
 anchor_id: trading-account-rest-api-get-leverage
 api_type: REST
-updated_at: 2026-12-08 19:00:43.222727
+updated_at: 2026-12-09 19:04:31.869581
 ---
 
 # Get leverage

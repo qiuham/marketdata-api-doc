@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/stock
 api_type: REST
-updated_at: 2026-12-08 18:58:53.541633
+updated_at: 2026-12-09 19:01:55.828657
 ---
 
 # Stock
@@ -494,6 +494,7 @@ short_im | string | Optional |  | Initial margin ratio for short positions
 short_mm | string | Optional |  | Maintenance margin ratio for short positions  
 long_borrowing_rate | string | Optional |  | Annual margin financing interest rate. An empty string indicates that no valid rate is currently available.  
 short_borrowing_rate | string | Optional |  | Annual securities borrowing interest rate. An empty string indicates that no valid rate is currently available.  
+isin | string | Optional |  | International Securities Identification Number (ISIN)  
   
 **data / list / items / symbol_descs**
 
@@ -600,7 +601,8 @@ Code samples
             "short_im": "0.3",
             "short_mm": "0.5",
             "long_borrowing_rate": "0.03",
-            "short_borrowing_rate": ""
+            "short_borrowing_rate": "",
+            "isin": "US0378331005"
           }
         ]
       },
@@ -771,6 +773,7 @@ short_im | string | Optional |  | Initial margin ratio for short positions
 short_mm | string | Optional |  | Maintenance margin ratio for short positions  
 long_borrowing_rate | string | Optional |  | Annual margin financing interest rate. An empty string indicates that no valid rate is currently available.  
 short_borrowing_rate | string | Optional |  | Annual securities borrowing interest rate. An empty string indicates that no valid rate is currently available.  
+isin | string | Optional |  | International Securities Identification Number (ISIN)  
   
 **data / list / items / symbol_descs**
 
@@ -884,7 +887,8 @@ Code samples
             "short_im": "0.3",
             "short_mm": "0.5",
             "long_borrowing_rate": "0.03",
-            "short_borrowing_rate": ""
+            "short_borrowing_rate": "",
+            "isin": "US0378331005"
           }
         ]
       },
@@ -3712,579 +3716,6 @@ Code samples
 
 #  Schemas
 
-##  DeleteOrder
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-data | object | Optional | additionalProperties: false | Returns empty object on success  
-timestamp | integer(int64) | Optional |  |   
-      
-    
-    {
-      "data": {},
-      "timestamp": 0
-    }
-    
-    
-
-##  FeeRate
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-data | object | Optional |  |   
-timestamp | integer(int64) | Optional |  |   
-  
-**data**
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-list | array | Optional |  |   
-  
-**data / list**
-
-Type | Constraints  
----|---  
-array |   
-  
-**data / list / items**
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-vip_level | integer | Optional |  | VIP level  
-maker_fee | string | Optional |  | Maker fee rate for Japanese and Korean stocks  
-taker_fee | string | Optional |  | Taker fee rate for Japanese and Korean stocks  
-      
-    
-    {
-      "data": {
-        "list": [
-          {}
-        ]
-      },
-      "timestamp": 0
-    }
-    
-    
-
-##  Exchanges
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-data | object | Optional |  |   
-timestamp | integer(int64) | Optional |  |   
-  
-**data**
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-list | array | Optional |  |   
-  
-**data / list**
-
-Type | Constraints  
----|---  
-array |   
-  
-**data / list / items**
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-exchange | string | Optional | enum: ["us","hk","kr","jp"] | Trading market.  
-\- us: US stocks.  
-\- hk: Hong Kong stocks.  
-\- kr: Korean stocks.  
-\- jp: Japanese stocks.  
-exchange_desc | string | Optional |  | Market display name  
-icon_link | string | Optional |  | Market icon  
-support_transfer | boolean | Optional |  | Whether stock transfer is supported  
-      
-    
-    {
-      "data": {
-        "list": [
-          {}
-        ]
-      },
-      "timestamp": 0
-    }
-    
-    
-
-##  ClosePosition
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-data | object | Optional |  |   
-timestamp | integer(int64) | Optional |  |   
-  
-**data**
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-order_id | integer(int64) | Optional |  | Close order ID  
-      
-    
-    {
-      "data": {
-        "order_id": 123456
-      },
-      "timestamp": 0
-    }
-    
-    
-
-##  TradfiSpotCreateOrder
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-data | object | Optional |  |   
-timestamp | integer(int64) | Optional |  |   
-  
-**data**
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-id | string | Optional |  | Order ID  
-      
-    
-    {
-      "data": {
-        "id": "123456"
-      },
-      "timestamp": 0
-    }
-    
-    
-
-##  TradFiSpotClosePositionRequest
-
-Close position request parameters
-
-Type | Constraints  
----|---  
-object | required: ["symbol","close_type"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-symbol | string | Required |  | Symbol  
-close_volume | string | Optional |  | Close quantity; required for partial close  
-close_type | integer | Required | enum: [1,2] | Close type (1=partial close, 2=close all)  
-      
-    
-    {
-      "symbol": "AAPL",
-      "close_volume": "2",
-      "close_type": 1
-    }
-    
-    
-
-##  TradfiSpotPositionList
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-data | object | Optional |  |   
-timestamp | integer(int64) | Optional |  |   
-  
-**data**
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-list | array | Optional |  | Query active position list  
-  
-**data / list**
-
-Query active position list
-
-Type | Constraints  
----|---  
-array |   
-  
-**data / list / items**
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-symbol | string | Optional |  | Symbol  
-exchange | string | Optional | enum: ["us","hk","kr","jp"] | Exchange.  
-\- us: US stocks.  
-\- hk: Hong Kong stocks.  
-\- kr: Korean stocks.  
-\- jp: Japanese stocks.  
-quote_currency | string | Optional |  | Quote currency  
-quote_currency_precision | integer | Optional |  | Quote currency precision  
-fx_rate | string | Optional |  | Quote currency to USD exchange rate  
-trade_status | string | Optional | enum: ["pre_market","open","post_market"] | Trading status.  
-\- pre_market: Pre-market.  
-\- open: Regular trading session.  
-\- post_market: Post-market.  
-symbol_desc | string | Optional |  | Symbol description  
-position_pnl | string | Optional |  | Position P&L  
-today_pnl | string | Optional |  | Today's P&L  
-pnl_rate | string | Optional |  | Yield  
-today_sell_amount | string | Optional |  | Today's sales amount  
-today_buy_amount | string | Optional |  | Today's purchase amount  
-today_sell_volume | string | Optional |  | Today's sell volume  
-today_buy_volume | string | Optional |  | Today's buy volume  
-yesterday_volume | string | Optional |  | Previous close position quantity  
-volume | string | Optional |  | Position quantity  
-available | string | Optional |  | Available position quantity  
-transfer_out_pending_qty | string | Optional |  | Stock transfer in progress quantity  
-avg_cost_price | string | Optional |  | Cost price  
-diluted_cost_price | string | Optional |  | Diluted cost price  
-last_price | string | Optional |  | Latest price  
-extended_last_price | string|null | Optional | nullable: true | Extended hours latest price  
-max_order_volume | string | Optional |  | Maximum order quantity  
-step_order_volume | string | Optional |  | Order step size  
-min_order_volume | string | Optional |  | Minimum order quantity  
-price_precision | integer | Optional |  | Price precision  
-price_protection | string | Optional |  | Price protection range  
-sell_price_protection | string | Optional |  | Sell price protection rate  
-buy_price_protection | string | Optional |  | Buy price protection rate  
-commission_rate | string | Optional |  | Fee Rate  
-slippage_rate | string | Optional |  | Slippage  
-      
-    
-    {
-      "data": {
-        "list": [
-          {}
-        ]
-      },
-      "timestamp": 0
-    }
-    
-    
-
-##  TradfiSpotUserAssetResp
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-data | object | Optional |  |   
-timestamp | integer(int64) | Optional |  | Server timestamp (milliseconds)  
-  
-**data**
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-equity | string | Optional |  | Account equity  
-balance | string | Optional |  | Account Balance  
-available | string | Optional |  | Available Balance  
-loan_amount | string | Optional |  | Loan amount. Non-negative: the absolute value of the original available balance when it is negative, otherwise 0.  
-buy_power | string | Optional |  | Buying power  
-leverage | string | Optional |  | Leverage  
-leave_liquidity | string | Optional |  | Excess liquidity  
-leave_liquidity_rate | string | Optional |  | Excess liquidity ratio  
-aee | string | Optional |  | Available Excess Equity (AEE)  
-options_margin | string | Optional |  | Options margin  
-position_market_value | string | Optional |  | Position market value  
-position_pnl | string | Optional |  | Position P&L  
-today_pnl | string | Optional |  | Today's P&L  
-option_position_market_value | string | Optional |  | Option position market value  
-option_position_pnl | string | Optional |  | Option position PnL  
-option_today_pnl | string | Optional |  | Option today's PnL  
-user_exists | boolean | Optional |  | Whether the user has activated the service  
-margin_enabled | boolean | Optional |  | Whether margin financing is enabled  
-long_borrowing_rate | string | Optional |  | Annual margin financing interest rate. An empty string indicates that no valid rate is currently available.  
-      
-    
-    {
-      "data": {
-        "equity": "10000.12",
-        "balance": "8000",
-        "available": "6500.5",
-        "loan_amount": "0",
-        "buy_power": "13000",
-        "leverage": "2",
-        "leave_liquidity": "5000",
-        "leave_liquidity_rate": "0.5",
-        "aee": "4800",
-        "options_margin": "0",
-        "position_market_value": "1500.25",
-        "position_pnl": "12.5",
-        "today_pnl": "3.2",
-        "option_position_market_value": "0",
-        "option_position_pnl": "0",
-        "option_today_pnl": "0",
-        "user_exists": true,
-        "margin_enabled": true,
-        "long_borrowing_rate": "0.03"
-      },
-      "timestamp": 0
-    }
-    
-    
-
-##  TradfiSpotTransactionList
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-data | object | Optional |  |   
-timestamp | integer(int64) | Optional |  |   
-  
-**data**
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-total | integer(int64) | Optional |  |   
-total_page | integer(int64) | Optional |  |   
-list | array | Optional |  | Transaction record list  
-  
-**data / list**
-
-Transaction record list
-
-Type | Constraints  
----|---  
-array |   
-  
-**data / list / items**
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-asset | string | Optional |  | Asset  
-symbol | string | Optional |  | Symbol  
-symbol_display | string | Optional |  | Symbol display name  
-type | string | Optional | enum: ["deposit","withdraw","fee","dividend","sell","buy","award","stock_transfer_in","stock_transfer_out"] | Transaction type.  
-\- deposit: Funds transfer in.  
-\- withdraw: Funds transfer out.  
-\- fee: Trading fee.  
-\- dividend: Dividend payout.  
-\- sell: Stock sale credit.  
-\- buy: Stock purchase debit.  
-\- award: Airdrop reward.  
-\- stock_transfer_in: Stock transfer in.  
-\- stock_transfer_out: Stock transfer out.  
-type_desc | string | Optional |  | Transaction type description  
-change | string | Optional |  | Change amount. A positive value means a credit, and a negative value means a debit.  
-balance | string | Optional |  | Balance after change  
-ref_id | string | Optional |  | Business idempotent ID  
-time | integer(int64) | Optional |  | Unix timestamp (seconds)  
-unit_text | string | Optional |  | Unit display text  
-detail | object | Optional | additionalProperties: true | Business details  
-      
-    
-    {
-      "data": {
-        "total": 0,
-        "total_page": 0,
-        "list": [
-          {}
-        ]
-      },
-      "timestamp": 0
-    }
-    
-    
-
-##  TradFiSpotOrderRequest
-
-Place order request parameters
-
-Type | Constraints  
----|---  
-object | required: ["volume","symbol","side","price_type","trading_session","time_in_force"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-volume | string | Required |  | Order quantity  
-symbol | string | Required |  | Symbol  
-side | integer | Required | enum: [1,2] | Side (1=sell, 2=buy)  
-price_type | string | Required | enum: ["market","limit"] | Price type (market = market order, limit = limit order)  
-trading_session | string | Required | enum: ["regular","all"] | Trading session.  
-Limit orders support only all, while market orders support only regular.  
-time_in_force | string | Required | enum: ["day"] | Time in force.  
-\- day: Day order.  
-price | string | Optional |  | Order price, used for limit orders  
-client_order_id | string | Optional |  | Client-defined order ID  
-      
-    
-    {
-      "volume": "10",
-      "symbol": "AAPL",
-      "side": 2,
-      "price_type": "limit",
-      "trading_session": "all",
-      "time_in_force": "day",
-      "price": "200.12",
-      "client_order_id": "client-202607070001"
-    }
-    
-    
-
-##  SetMarginFeature
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-data | object | Optional | additionalProperties: false | Returns empty object on success  
-timestamp | integer(int64) | Optional |  |   
-      
-    
-    {
-      "data": {},
-      "timestamp": 0
-    }
-    
-    
-
-##  TradfiSpotUpdateOrder
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-data | object | Optional |  |   
-timestamp | integer(int64) | Optional |  |   
-  
-**data**
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-order_id | integer(int64) | Optional |  | Order ID  
-      
-    
-    {
-      "data": {
-        "order_id": 123456
-      },
-      "timestamp": 0
-    }
-    
-    
-
 ##  TradfiSpotOrderList
 
 Type | Constraints  
@@ -4387,6 +3818,217 @@ slippage_rate | string | Optional |  | Slippage
     
     
 
+##  TradfiSpotUserAssetResp
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+data | object | Optional |  |   
+timestamp | integer(int64) | Optional |  | Server timestamp (milliseconds)  
+  
+**data**
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+equity | string | Optional |  | Account equity  
+balance | string | Optional |  | Account Balance  
+available | string | Optional |  | Available Balance  
+loan_amount | string | Optional |  | Loan amount. Non-negative: the absolute value of the original available balance when it is negative, otherwise 0.  
+buy_power | string | Optional |  | Buying power  
+leverage | string | Optional |  | Leverage  
+leave_liquidity | string | Optional |  | Excess liquidity  
+leave_liquidity_rate | string | Optional |  | Excess liquidity ratio  
+aee | string | Optional |  | Available Excess Equity (AEE)  
+options_margin | string | Optional |  | Options margin  
+position_market_value | string | Optional |  | Position market value  
+position_pnl | string | Optional |  | Position P&L  
+today_pnl | string | Optional |  | Today's P&L  
+option_position_market_value | string | Optional |  | Option position market value  
+option_position_pnl | string | Optional |  | Option position PnL  
+option_today_pnl | string | Optional |  | Option today's PnL  
+user_exists | boolean | Optional |  | Whether the user has activated the service  
+margin_enabled | boolean | Optional |  | Whether margin financing is enabled  
+long_borrowing_rate | string | Optional |  | Annual margin financing interest rate. An empty string indicates that no valid rate is currently available.  
+      
+    
+    {
+      "data": {
+        "equity": "10000.12",
+        "balance": "8000",
+        "available": "6500.5",
+        "loan_amount": "0",
+        "buy_power": "13000",
+        "leverage": "2",
+        "leave_liquidity": "5000",
+        "leave_liquidity_rate": "0.5",
+        "aee": "4800",
+        "options_margin": "0",
+        "position_market_value": "1500.25",
+        "position_pnl": "12.5",
+        "today_pnl": "3.2",
+        "option_position_market_value": "0",
+        "option_position_pnl": "0",
+        "option_today_pnl": "0",
+        "user_exists": true,
+        "margin_enabled": true,
+        "long_borrowing_rate": "0.03"
+      },
+      "timestamp": 0
+    }
+    
+    
+
+##  DeleteOrder
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+data | object | Optional | additionalProperties: false | Returns empty object on success  
+timestamp | integer(int64) | Optional |  |   
+      
+    
+    {
+      "data": {},
+      "timestamp": 0
+    }
+    
+    
+
+##  FeeRate
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+data | object | Optional |  |   
+timestamp | integer(int64) | Optional |  |   
+  
+**data**
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+list | array | Optional |  |   
+  
+**data / list**
+
+Type | Constraints  
+---|---  
+array |   
+  
+**data / list / items**
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+vip_level | integer | Optional |  | VIP level  
+maker_fee | string | Optional |  | Maker fee rate for Japanese and Korean stocks  
+taker_fee | string | Optional |  | Taker fee rate for Japanese and Korean stocks  
+      
+    
+    {
+      "data": {
+        "list": [
+          {}
+        ]
+      },
+      "timestamp": 0
+    }
+    
+    
+
+##  ClosePosition
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+data | object | Optional |  |   
+timestamp | integer(int64) | Optional |  |   
+  
+**data**
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+order_id | integer(int64) | Optional |  | Close order ID  
+      
+    
+    {
+      "data": {
+        "order_id": 123456
+      },
+      "timestamp": 0
+    }
+    
+    
+
+##  TradFiSpotTransactionRequest
+
+Fund transfer request parameters. Transfer in means moving funds from the spot account to the stock account; transfer out means moving funds from the stock account to the spot account.
+
+Type | Constraints  
+---|---  
+object | required: ["asset","change","type","ref_id"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+asset | string | Required | enum: ["USDT"] | Asset, USDT only  
+change | string | Required |  | Change amount, must be greater than 0  
+type | string | Required | enum: ["deposit","withdraw"] | Transaction type. deposit transfers funds from the spot account to the stock account; withdraw transfers funds from the stock account to the spot account.  
+ref_id | string | Required |  | Business idempotent ID  
+      
+    
+    {
+      "asset": "USDT",
+      "change": "100",
+      "type": "deposit",
+      "ref_id": "transfer-202607070001"
+    }
+    
+    
+
 ##  TradfiSpotCreateTransaction
 
 Type | Constraints  
@@ -4404,6 +4046,31 @@ timestamp | integer(int64) | Optional |  |
     {
       "data": {},
       "timestamp": 0
+    }
+    
+    
+
+##  TradFiSpotClosePositionRequest
+
+Close position request parameters
+
+Type | Constraints  
+---|---  
+object | required: ["symbol","close_type"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+symbol | string | Required |  | Symbol  
+close_volume | string | Optional |  | Close quantity; required for partial close  
+close_type | integer | Required | enum: [1,2] | Close type (1=partial close, 2=close all)  
+      
+    
+    {
+      "symbol": "AAPL",
+      "close_volume": "2",
+      "close_type": 1
     }
     
     
@@ -4507,6 +4174,7 @@ short_im | string | Optional |  | Initial margin ratio for short positions
 short_mm | string | Optional |  | Maintenance margin ratio for short positions  
 long_borrowing_rate | string | Optional |  | Annual margin financing interest rate. An empty string indicates that no valid rate is currently available.  
 short_borrowing_rate | string | Optional |  | Annual securities borrowing interest rate. An empty string indicates that no valid rate is currently available.  
+isin | string | Optional |  | International Securities Identification Number (ISIN)  
   
 **data / list / items / symbol_descs**
 
@@ -4536,29 +4204,58 @@ object |
     
     
 
-##  TradFiSpotTransactionRequest
+##  TradFiSpotSetMarginFeatureRequest
 
-Fund transfer request parameters. Transfer in means moving funds from the spot account to the stock account; transfer out means moving funds from the stock account to the spot account.
+Request parameters for enabling or disabling margin financing
 
 Type | Constraints  
 ---|---  
-object | required: ["asset","change","type","ref_id"]  
+object | required: ["margin_feature"]  
   
 **Properties**
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-asset | string | Required | enum: ["USDT"] | Asset, USDT only  
-change | string | Required |  | Change amount, must be greater than 0  
-type | string | Required | enum: ["deposit","withdraw"] | Transaction type. deposit transfers funds from the spot account to the stock account; withdraw transfers funds from the stock account to the spot account.  
-ref_id | string | Required |  | Business idempotent ID  
+margin_feature | boolean | Required |  | Whether to enable margin financing. true enables it; false disables it.  
       
     
     {
-      "asset": "USDT",
-      "change": "100",
-      "type": "deposit",
-      "ref_id": "transfer-202607070001"
+      "margin_feature": true
+    }
+    
+    
+
+##  TradfiSpotUpdateOrder
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+data | object | Optional |  |   
+timestamp | integer(int64) | Optional |  |   
+  
+**data**
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+order_id | integer(int64) | Optional |  | Order ID  
+      
+    
+    {
+      "data": {
+        "order_id": 123456
+      },
+      "timestamp": 0
     }
     
     
@@ -4645,7 +4342,34 @@ fee | string | Optional |  | Fee in the instrument trading currency
     
     
 
-##  TradfiSpotOrderBook
+##  TradFiSpotError
+
+TradFiSpotError
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+label | string | Optional |  | Business error label  
+message | string | Optional |  | Error message  
+data | object|null | Optional | nullable: true | Error additional data  
+timestamp | integer(int64) | Optional |  | Server timestamp (milliseconds)  
+      
+    
+    {
+      "label": "INVALID_ARGUMENT",
+      "message": "invalid argument",
+      "data": {},
+      "timestamp": 1783411200000
+    }
+    
+    
+
+##  TradfiSpotTransactionList
 
 Type | Constraints  
 ---|---  
@@ -4668,19 +4392,19 @@ object |
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-symbol | string | Optional |  | Symbol  
-bids | array | Optional |  | Bid orders  
-asks | array | Optional |  | Ask orders  
+total | integer(int64) | Optional |  |   
+total_page | integer(int64) | Optional |  |   
+list | array | Optional |  | Transaction record list  
   
-**data / bids**
+**data / list**
 
-Bid orders
+Transaction record list
 
 Type | Constraints  
 ---|---  
 array |   
   
-**data / bids / items**
+**data / list / items**
 
 Type | Constraints  
 ---|---  
@@ -4690,31 +4414,33 @@ object |
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-p | string | Optional |  | Price  
-user_order | boolean | Optional |  | Whether it is the user's own order  
-  
-**data / asks**
-
-Ask orders
-
-Type | Constraints  
----|---  
-array |   
-  
-**data / asks / items**
-
-Type | Constraints  
----|---  
-object |   
+asset | string | Optional |  | Asset  
+symbol | string | Optional |  | Symbol  
+symbol_display | string | Optional |  | Symbol display name  
+type | string | Optional | enum: ["deposit","withdraw","fee","dividend","sell","buy","award","stock_transfer_in","stock_transfer_out"] | Transaction type.  
+\- deposit: Funds transfer in.  
+\- withdraw: Funds transfer out.  
+\- fee: Trading fee.  
+\- dividend: Dividend payout.  
+\- sell: Stock sale credit.  
+\- buy: Stock purchase debit.  
+\- award: Airdrop reward.  
+\- stock_transfer_in: Stock transfer in.  
+\- stock_transfer_out: Stock transfer out.  
+type_desc | string | Optional |  | Transaction type description  
+change | string | Optional |  | Change amount. A positive value means a credit, and a negative value means a debit.  
+balance | string | Optional |  | Balance after change  
+ref_id | string | Optional |  | Business idempotent ID  
+time | integer(int64) | Optional |  | Unix timestamp (seconds)  
+unit_text | string | Optional |  | Unit display text  
+detail | object | Optional | additionalProperties: true | Business details  
       
     
     {
       "data": {
-        "symbol": "AAPL",
-        "bids": [
-          {}
-        ],
-        "asks": [
+        "total": 0,
+        "total_page": 0,
+        "list": [
           {}
         ]
       },
@@ -4723,23 +4449,165 @@ object |
     
     
 
-##  TradFiSpotSetMarginFeatureRequest
+##  TradFiSpotOrderUpdateRequest
 
-Request parameters for enabling or disabling margin financing
+Modify order request parameters
 
 Type | Constraints  
 ---|---  
-object | required: ["margin_feature"]  
+object | required: ["volume","price"]  
   
 **Properties**
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-margin_feature | boolean | Required |  | Whether to enable margin financing. true enables it; false disables it.  
+volume | string | Required |  | Modified order quantity  
+price | string | Required |  | Modified order price  
       
     
     {
-      "margin_feature": true
+      "volume": "8",
+      "price": "201.23"
+    }
+    
+    
+
+##  SymbolDetail
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+data | object | Optional |  |   
+timestamp | integer(int64) | Optional |  |   
+  
+**data**
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+total | integer(int64) | Optional |  | Total quantity  
+total_page | integer | Optional |  | Total pages  
+list | array | Optional |  |   
+  
+**data / list**
+
+Type | Constraints  
+---|---  
+array |   
+  
+**data / list / items**
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+symbol | string | Optional |  | Symbol  
+exchange | string | Optional | enum: ["us","hk","kr","jp"] | Exchange.  
+\- us: US stocks.  
+\- hk: Hong Kong stocks.  
+\- kr: Korean stocks.  
+\- jp: Japanese stocks.  
+exchange_desc | string | Optional |  | Exchange description  
+quote_currency | string | Optional |  | Quote currency  
+quote_currency_precision | integer | Optional |  | Quote currency precision  
+fx_rate | string | Optional |  | Quote currency to USD exchange rate  
+symbol_desc | string | Optional |  | Symbol description  
+category | string | Optional | enum: ["CS","ETF","ADRC","ADR","ETV","PFD","ETS","ETN","FUND"] | Symbol category.  
+\- CS: Common stock.  
+\- ETF: Exchange-traded funds.  
+\- ADRC, ADR: Depositary receipts for foreign companies listed in the U.S.  
+\- ETV: Exchange-traded products.  
+\- PFD: Preferred stock.  
+\- ETS: Exchange-traded securities.  
+\- ETN: Exchange-traded notes.  
+\- FUND: Funds.  
+asset_type | string | Optional | enum: ["STOCK","ETF"] | Asset type.  
+\- STOCK: Stock.  
+\- ETF: Exchange-traded fund.  
+settlement_currency | string | Optional |  | Settlement currency  
+max_order_volume | string | Optional |  | Maximum order quantity  
+step_order_volume | string | Optional |  | Order step size  
+min_order_volume | string | Optional |  | Minimum order quantity  
+price_precision | integer | Optional |  | Price precision  
+volume_precision | integer | Optional |  | Quantity precision  
+is_ipo | boolean | Optional |  | Whether it is an IPO symbol  
+ipo_price | string | Optional |  | IPO price  
+price_protection | string | Optional |  | Price protection range  
+sell_price_protection | string | Optional |  | Sell price protection rate  
+buy_price_protection | string | Optional |  | Buy price protection rate  
+slippage_rate | string | Optional |  | Slippage  
+commission_rate | string | Optional |  | Fee Rate  
+trade_status | string | Optional | enum: ["pre_market","open","post_market"] | Trading status.  
+\- pre_market: Pre-market.  
+\- open: Regular trading session.  
+\- post_market: Post-market.  
+trade_mode | integer | Optional | enum: [0,1,2,4,5] | Current session trading mode.  
+\- 0: Trading disabled.  
+\- 1: Buy only.  
+\- 2: Sell only.  
+\- 4: Buy and sell supported.  
+\- 5: Trading suspended.  
+order_fill_timing | integer | Optional | enum: [1,2,3] | Order fill timing (1=immediate, 2=after pre-market opens, 3=after regular session opens)  
+symbol_descs | array | Optional |  | Multilingual symbol description  
+icon_link | string | Optional |  | Icon URL  
+margin_mode | integer | Optional | enum: [0,1,2,3] | Margin trading mode.  
+\- 0: Neither margin financing nor securities borrowing is supported.  
+\- 1: Margin financing is supported.  
+\- 2: Securities borrowing is supported.  
+\- 3: Both margin financing and securities borrowing are supported.  
+long_im | string | Optional |  | Initial margin ratio for long positions  
+long_mm | string | Optional |  | Maintenance margin ratio for long positions  
+short_im | string | Optional |  | Initial margin ratio for short positions  
+short_mm | string | Optional |  | Maintenance margin ratio for short positions  
+long_borrowing_rate | string | Optional |  | Annual margin financing interest rate. An empty string indicates that no valid rate is currently available.  
+short_borrowing_rate | string | Optional |  | Annual securities borrowing interest rate. An empty string indicates that no valid rate is currently available.  
+isin | string | Optional |  | International Securities Identification Number (ISIN)  
+  
+**data / list / items / symbol_descs**
+
+Multilingual symbol description
+
+Type | Constraints  
+---|---  
+array |   
+  
+**data / list / items / symbol_descs / items**
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+lang | string | Optional |  | Language  
+value | string | Optional |  | Localized description  
+      
+    
+    {
+      "data": {
+        "total": 0,
+        "total_page": 0,
+        "list": [
+          {}
+        ]
+      },
+      "timestamp": 0
     }
     
     
@@ -4946,30 +4814,7 @@ create_time | integer(int64) | Optional |  | Record creation time (Unix timestam
     
     
 
-##  TradFiSpotOrderUpdateRequest
-
-Modify order request parameters
-
-Type | Constraints  
----|---  
-object | required: ["volume","price"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-volume | string | Required |  | Modified order quantity  
-price | string | Required |  | Modified order price  
-      
-    
-    {
-      "volume": "8",
-      "price": "201.23"
-    }
-    
-    
-
-##  SymbolDetail
+##  TradfiSpotOrderBook
 
 Type | Constraints  
 ---|---  
@@ -4992,11 +4837,145 @@ object |
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-total | integer(int64) | Optional |  | Total quantity  
-total_page | integer | Optional |  | Total pages  
-list | array | Optional |  |   
+symbol | string | Optional |  | Symbol  
+bids | array | Optional |  | Bid orders  
+asks | array | Optional |  | Ask orders  
+  
+**data / bids**
+
+Bid orders
+
+Type | Constraints  
+---|---  
+array |   
+  
+**data / bids / items**
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+p | string | Optional |  | Price  
+user_order | boolean | Optional |  | Whether it is the user's own order  
+  
+**data / asks**
+
+Ask orders
+
+Type | Constraints  
+---|---  
+array |   
+  
+**data / asks / items**
+
+Type | Constraints  
+---|---  
+object |   
+      
+    
+    {
+      "data": {
+        "symbol": "AAPL",
+        "bids": [
+          {}
+        ],
+        "asks": [
+          {}
+        ]
+      },
+      "timestamp": 0
+    }
+    
+    
+
+##  SetMarginFeature
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+data | object | Optional | additionalProperties: false | Returns empty object on success  
+timestamp | integer(int64) | Optional |  |   
+      
+    
+    {
+      "data": {},
+      "timestamp": 0
+    }
+    
+    
+
+##  TradfiSpotCreateOrder
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+data | object | Optional |  |   
+timestamp | integer(int64) | Optional |  |   
+  
+**data**
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+id | string | Optional |  | Order ID  
+      
+    
+    {
+      "data": {
+        "id": "123456"
+      },
+      "timestamp": 0
+    }
+    
+    
+
+##  TradfiSpotPositionList
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+data | object | Optional |  |   
+timestamp | integer(int64) | Optional |  |   
+  
+**data**
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+list | array | Optional |  | Query active position list  
   
 **data / list**
+
+Query active position list
 
 Type | Constraints  
 ---|---  
@@ -5018,87 +4997,42 @@ exchange | string | Optional | enum: ["us","hk","kr","jp"] | Exchange.
 \- hk: Hong Kong stocks.  
 \- kr: Korean stocks.  
 \- jp: Japanese stocks.  
-exchange_desc | string | Optional |  | Exchange description  
 quote_currency | string | Optional |  | Quote currency  
 quote_currency_precision | integer | Optional |  | Quote currency precision  
 fx_rate | string | Optional |  | Quote currency to USD exchange rate  
-symbol_desc | string | Optional |  | Symbol description  
-category | string | Optional | enum: ["CS","ETF","ADRC","ADR","ETV","PFD","ETS","ETN","FUND"] | Symbol category.  
-\- CS: Common stock.  
-\- ETF: Exchange-traded funds.  
-\- ADRC, ADR: Depositary receipts for foreign companies listed in the U.S.  
-\- ETV: Exchange-traded products.  
-\- PFD: Preferred stock.  
-\- ETS: Exchange-traded securities.  
-\- ETN: Exchange-traded notes.  
-\- FUND: Funds.  
-asset_type | string | Optional | enum: ["STOCK","ETF"] | Asset type.  
-\- STOCK: Stock.  
-\- ETF: Exchange-traded fund.  
-settlement_currency | string | Optional |  | Settlement currency  
-max_order_volume | string | Optional |  | Maximum order quantity  
-step_order_volume | string | Optional |  | Order step size  
-min_order_volume | string | Optional |  | Minimum order quantity  
-price_precision | integer | Optional |  | Price precision  
-volume_precision | integer | Optional |  | Quantity precision  
-is_ipo | boolean | Optional |  | Whether it is an IPO symbol  
-ipo_price | string | Optional |  | IPO price  
-price_protection | string | Optional |  | Price protection range  
-sell_price_protection | string | Optional |  | Sell price protection rate  
-buy_price_protection | string | Optional |  | Buy price protection rate  
-slippage_rate | string | Optional |  | Slippage  
-commission_rate | string | Optional |  | Fee Rate  
 trade_status | string | Optional | enum: ["pre_market","open","post_market"] | Trading status.  
 \- pre_market: Pre-market.  
 \- open: Regular trading session.  
 \- post_market: Post-market.  
-trade_mode | integer | Optional | enum: [0,1,2,4,5] | Current session trading mode.  
-\- 0: Trading disabled.  
-\- 1: Buy only.  
-\- 2: Sell only.  
-\- 4: Buy and sell supported.  
-\- 5: Trading suspended.  
-order_fill_timing | integer | Optional | enum: [1,2,3] | Order fill timing (1=immediate, 2=after pre-market opens, 3=after regular session opens)  
-symbol_descs | array | Optional |  | Multilingual symbol description  
-icon_link | string | Optional |  | Icon URL  
-margin_mode | integer | Optional | enum: [0,1,2,3] | Margin trading mode.  
-\- 0: Neither margin financing nor securities borrowing is supported.  
-\- 1: Margin financing is supported.  
-\- 2: Securities borrowing is supported.  
-\- 3: Both margin financing and securities borrowing are supported.  
-long_im | string | Optional |  | Initial margin ratio for long positions  
-long_mm | string | Optional |  | Maintenance margin ratio for long positions  
-short_im | string | Optional |  | Initial margin ratio for short positions  
-short_mm | string | Optional |  | Maintenance margin ratio for short positions  
-long_borrowing_rate | string | Optional |  | Annual margin financing interest rate. An empty string indicates that no valid rate is currently available.  
-short_borrowing_rate | string | Optional |  | Annual securities borrowing interest rate. An empty string indicates that no valid rate is currently available.  
-  
-**data / list / items / symbol_descs**
-
-Multilingual symbol description
-
-Type | Constraints  
----|---  
-array |   
-  
-**data / list / items / symbol_descs / items**
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-lang | string | Optional |  | Language  
-value | string | Optional |  | Localized description  
+symbol_desc | string | Optional |  | Symbol description  
+position_pnl | string | Optional |  | Position P&L  
+today_pnl | string | Optional |  | Today's P&L  
+pnl_rate | string | Optional |  | Yield  
+today_sell_amount | string | Optional |  | Today's sales amount  
+today_buy_amount | string | Optional |  | Today's purchase amount  
+today_sell_volume | string | Optional |  | Today's sell volume  
+today_buy_volume | string | Optional |  | Today's buy volume  
+yesterday_volume | string | Optional |  | Previous close position quantity  
+volume | string | Optional |  | Position quantity  
+available | string | Optional |  | Available position quantity  
+transfer_out_pending_qty | string | Optional |  | Stock transfer in progress quantity  
+avg_cost_price | string | Optional |  | Cost price  
+diluted_cost_price | string | Optional |  | Diluted cost price  
+last_price | string | Optional |  | Latest price  
+extended_last_price | string|null | Optional | nullable: true | Extended hours latest price  
+max_order_volume | string | Optional |  | Maximum order quantity  
+step_order_volume | string | Optional |  | Order step size  
+min_order_volume | string | Optional |  | Minimum order quantity  
+price_precision | integer | Optional |  | Price precision  
+price_protection | string | Optional |  | Price protection range  
+sell_price_protection | string | Optional |  | Sell price protection rate  
+buy_price_protection | string | Optional |  | Buy price protection rate  
+commission_rate | string | Optional |  | Fee Rate  
+slippage_rate | string | Optional |  | Slippage  
       
     
     {
       "data": {
-        "total": 0,
-        "total_page": 0,
         "list": [
           {}
         ]
@@ -5108,9 +5042,44 @@ value | string | Optional |  | Localized description
     
     
 
-##  TradFiSpotError
+##  TradFiSpotOrderRequest
 
-TradFiSpotError
+Place order request parameters
+
+Type | Constraints  
+---|---  
+object | required: ["volume","symbol","side","price_type","trading_session","time_in_force"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+volume | string | Required |  | Order quantity  
+symbol | string | Required |  | Symbol  
+side | integer | Required | enum: [1,2] | Side (1=sell, 2=buy)  
+price_type | string | Required | enum: ["market","limit"] | Price type (market = market order, limit = limit order)  
+trading_session | string | Required | enum: ["regular","all"] | Trading session.  
+Limit orders support only all, while market orders support only regular.  
+time_in_force | string | Required | enum: ["day"] | Time in force.  
+\- day: Day order.  
+price | string | Optional |  | Order price, used for limit orders  
+client_order_id | string | Optional |  | Client-defined order ID  
+      
+    
+    {
+      "volume": "10",
+      "symbol": "AAPL",
+      "side": 2,
+      "price_type": "limit",
+      "trading_session": "all",
+      "time_in_force": "day",
+      "price": "200.12",
+      "client_order_id": "client-202607070001"
+    }
+    
+    
+
+##  Exchanges
 
 Type | Constraints  
 ---|---  
@@ -5120,15 +5089,52 @@ object |
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-label | string | Optional |  | Business error label  
-message | string | Optional |  | Error message  
-data | object|null | Optional | nullable: true | Error additional data  
-timestamp | integer(int64) | Optional |  | Server timestamp (milliseconds)  
+data | object | Optional |  |   
+timestamp | integer(int64) | Optional |  |   
+  
+**data**
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+list | array | Optional |  |   
+  
+**data / list**
+
+Type | Constraints  
+---|---  
+array |   
+  
+**data / list / items**
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+exchange | string | Optional | enum: ["us","hk","kr","jp"] | Trading market.  
+\- us: US stocks.  
+\- hk: Hong Kong stocks.  
+\- kr: Korean stocks.  
+\- jp: Japanese stocks.  
+exchange_desc | string | Optional |  | Market display name  
+icon_link | string | Optional |  | Market icon  
+support_transfer | boolean | Optional |  | Whether stock transfer is supported  
       
     
     {
-      "label": "INVALID_ARGUMENT",
-      "message": "invalid argument",
-      "data": {},
-      "timestamp": 1783411200000
+      "data": {
+        "list": [
+          {}
+        ]
+      },
+      "timestamp": 0
     }
