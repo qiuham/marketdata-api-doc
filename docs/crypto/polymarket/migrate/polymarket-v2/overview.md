@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/migrate/polymarket-v2/overview'
-updated_at: 2026-12-09
+updated_at: 2026-12-10
 ---
 
 # Migrate to Polymarket Protocol V2

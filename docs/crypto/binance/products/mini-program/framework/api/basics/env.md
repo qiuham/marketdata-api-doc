@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/basics/env
 api_type: Guide
-updated_at: 2026-12-09 18:52:00.833764
+updated_at: 2026-12-10 18:52:21.756402
 ---
 
 # bn.env

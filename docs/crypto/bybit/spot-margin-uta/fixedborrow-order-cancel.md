@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/spot-margin-uta/fixedborrow-order-cancel
 api_type: REST
-updated_at: 2026-12-09 18:56:07.922993
+updated_at: 2026-12-10 18:56:01.483414
 ---
 
 # Cancel Fixed-Rate Borrow Order

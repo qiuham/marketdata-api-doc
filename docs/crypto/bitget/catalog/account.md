@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/account
 api_type: REST
-updated_at: 2026-12-09 19:07:59.184325
+updated_at: 2026-12-10 19:06:59.111808
 ---
 
 # Account

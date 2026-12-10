@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/markets/search-concerts'
-updated_at: 2026-12-09
+updated_at: 2026-12-10
 ---
 
 # Search Concerts
@@ -35,7 +35,7 @@ metro instead, or retry later.
 openapi: 3.0.0
 info:
   title: Kalshi Trade API Manual Endpoints
-  version: 3.39.0
+  version: 3.40.0
   description: >-
     Manually defined OpenAPI spec for endpoints being migrated to spec-first
     approach

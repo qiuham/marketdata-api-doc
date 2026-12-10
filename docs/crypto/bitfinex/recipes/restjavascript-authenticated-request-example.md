@@ -10,7 +10,7 @@ provider_name: Bitfinex
 product: api
 product_id: bitfinex
 source_url: 'https://docs.bitfinex.com/recipes/restjavascript-authenticated-request-example'
-updated_at: 2026-12-09
+updated_at: 2026-12-10
 ---
 
 # [REST][Javascript] Authenticated request example

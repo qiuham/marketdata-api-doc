@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/routing/navigateBack
 api_type: Guide
-updated_at: 2026-12-09 18:47:48.140364
+updated_at: 2026-12-10 18:48:41.817766
 ---
 
 # bn.navigateBack

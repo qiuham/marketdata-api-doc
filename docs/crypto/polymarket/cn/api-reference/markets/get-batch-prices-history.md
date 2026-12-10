@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/api-reference/markets/get-batch-prices-history'
-updated_at: 2026-12-09
+updated_at: 2026-12-10
 ---
 
 # 批量获取历史价格

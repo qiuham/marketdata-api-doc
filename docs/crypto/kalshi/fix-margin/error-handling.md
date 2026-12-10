@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/fix-margin/error-handling'
-updated_at: 2026-12-09
+updated_at: 2026-12-10
 ---
 
 # Error Handling

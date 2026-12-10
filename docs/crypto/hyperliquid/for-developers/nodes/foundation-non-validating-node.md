@@ -10,7 +10,7 @@ provider_name: Hyperliquid
 product: api
 product_id: hyperliquid
 source_url: 'https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/nodes/foundation-non-validating-node'
-updated_at: 2026-12-09
+updated_at: 2026-12-10
 ---
 
 # Foundation non-validating node
@@ -31,7 +31,6 @@ Automated traders can run a non-validating node pointing to the Foundation non-v
 
 * You must have staked 10,000 HYPE.&#x20;
 * You must be Tier 1 or above in Maker Rebate Tiers, i.e., >0.5% of 14 day weighted maker volume.&#x20;
-* Your connecting peer must be a reliable peer in the public p2p network. This will happen automatically as long as the non-validator ports are open to the public. You should have monitoring and alerting on the node. The requirement is 98% time-weighted uptime.
 * You must comply with applicable laws and regulations.&#x20;
 * You must not be from a jurisdiction subject to applicable sanctions, which includes, but is not limited to, Cuba, Iran, Myanmar, North Korea, Syria, and certain Russian-occupied regions of Ukraine.
 * You must not be from a jurisdiction subject to applicable restrictions, including certain activities involving the U.S. or Ontario.

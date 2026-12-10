@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/basics/getWindowInfo
 api_type: Guide
-updated_at: 2026-12-09 18:51:43.880498
+updated_at: 2026-12-10 18:52:07.426784
 ---
 
 # bn.getWindowInfo

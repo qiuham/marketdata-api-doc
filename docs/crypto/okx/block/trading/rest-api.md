@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#block-trading-rest-api
 anchor_id: block-trading-rest-api
 api_type: REST
-updated_at: 2026-12-09 19:04:37.290144
+updated_at: 2026-12-10 19:03:30.896195
 ---
 
 # REST API

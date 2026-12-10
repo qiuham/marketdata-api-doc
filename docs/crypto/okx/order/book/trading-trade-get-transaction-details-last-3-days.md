@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-trade-get-transaction-details-last-3-days
 anchor_id: order-book-trading-trade-get-transaction-details-last-3-days
 api_type: API
-updated_at: 2026-12-09 19:04:34.173921
+updated_at: 2026-12-10 19:03:28.725746
 ---
 
 # GET / Transaction details (last 3 days)

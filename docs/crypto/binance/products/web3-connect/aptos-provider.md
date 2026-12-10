@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/web3-connect/aptos-provider
 api_type: Guide
-updated_at: 2026-12-09 18:30:48.399862
+updated_at: 2026-12-10 18:33:46.241700
 ---
 
 # Aptos Provider

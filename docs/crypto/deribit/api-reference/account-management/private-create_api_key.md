@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-create_api_key
 api_type: JSON-RPC
-updated_at: 2026-12-09 19:06:14.240972
+updated_at: 2026-12-10 19:05:09.990114
 ---
 
 # private/create_api_key
@@ -356,8 +356,8 @@ components:
 
 ## Related topics
 
-- [Creating new API key](https://docs.deribit.com/articles/creating-api-key.md)
 - [Asymmetric API Keys](https://docs.deribit.com/articles/asymmetric-api-keys.md)
+- [Creating new API key](https://docs.deribit.com/articles/creating-api-key.md)
 - [Coinbase International Exchange API Migration](https://docs.deribit.com/articles/intx-api-migration.md)
 - [private/remove_api_key](https://docs.deribit.com/api-reference/account-management/private-remove_api_key.md)
 - [private/enable_api_key](https://docs.deribit.com/api-reference/account-management/private-enable_api_key.md)

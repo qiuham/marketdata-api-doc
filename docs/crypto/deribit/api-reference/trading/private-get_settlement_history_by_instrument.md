@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/trading/private-get_settlement_history_by_instrument
 api_type: JSON-RPC
-updated_at: 2026-12-09 19:06:24.596965
+updated_at: 2026-12-10 19:05:26.521201
 ---
 
 # private/get_settlement_history_by_instrument

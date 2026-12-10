@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/fiat-convert/reference-price
 api_type: REST
-updated_at: 2026-12-09 18:53:46.679376
+updated_at: 2026-12-10 18:53:55.368097
 ---
 
 # Get Reference Price

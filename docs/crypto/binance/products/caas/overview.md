@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/caas/overview
 api_type: Guide
-updated_at: 2026-12-09 18:36:01.229259
+updated_at: 2026-12-10 18:38:23.856126
 ---
 
 # Crypto-As-A-Service (CAAS)

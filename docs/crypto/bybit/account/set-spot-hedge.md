@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/account/set-spot-hedge
 api_type: Account
-updated_at: 2026-12-09 18:53:15.920126
+updated_at: 2026-12-10 18:53:29.075655
 ---
 
 # Set Spot Hedging

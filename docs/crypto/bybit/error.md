@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/error
 api_type: REST
-updated_at: 2026-12-09 18:54:18.061696
+updated_at: 2026-12-10 18:54:23.488670
 ---
 
 # Error Codes
@@ -12,9 +12,9 @@ updated_at: 2026-12-09 18:54:18.061696
 Code| Description  
 ---|---  
 400| Bad request. Need to send the request with **GET** / **POST** (must be capitalized)  
-[401](/docs/pilot-feature#normal-account-is-supported-by-v5-api)| Invalid request. 1. Need to use the correct key to access; 2. Need to put authentication params in the request header  
+40]| Invalid request. 1. Need to use the correct key to access; 2. Need to put authentication params in the request header  
 403| Forbidden request. Possible causes: 1. IP rate limit breached; 2. You send GET request with an empty json body; 3. You are using U.S IP  
-[404](/docs/pilot-feature#normal-account-is-supported-by-v5-api)| Cannot find path. Possible causes: 1. Wrong path; 2. Category value does not match account mode  
+404| Cannot find path. Possible causes: 1. Wrong path; 2. Category value does not match account mode  
 429| System level frequency protection. Please retry when encounter this  
   
 ## WS OE General code
@@ -849,9 +849,9 @@ Code| Description
 響應碼| 描述  
 ---|---  
 400| Bad request. 請檢查您的請求方式是否為**GET** / **POST** (必需大寫)  
-[401](/docs/zh-TW/pilot-feature#v5%E6%8E%A5%E5%8F%A3%E6%94%AF%E6%8C%81%E7%B6%93%E5%85%B8%E5%B8%B3%E6%88%B6)| 無效請求. 1. 請檢查是否為正確的API密鑰; 2. 請檢查是否將鑒權參數放在了請求頭裡  
+401| 無效請求. 1. 請檢查是否為正確的API密鑰; 2. 請檢查是否將鑒權參數放在了請求頭裡  
 403| Forbidden request. 可能原因: 1. 違反了IP請求速率; 2. 您的GET請求裡帶了空的json體; 3. 您的請求發送自美國IP  
-[404](/docs/zh-TW/pilot-feature#v5%E6%8E%A5%E5%8F%A3%E6%94%AF%E6%8C%81%E7%B6%93%E5%85%B8%E5%B8%B3%E6%88%B6)| 無法找到路由. 可能原因: 1. 請檢查您的路由; 2. 帳戶模式不支持請求的category值  
+404| 無法找到路由. 可能原因: 1. 請檢查您的路由; 2. 帳戶模式不支持請求的category值  
 429| 觸發系統層面的頻率保護, 請嘗試重試  
   
 ## WS下單通用錯誤碼

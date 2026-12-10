@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/request/cancel-a-payment-request'
-updated_at: 2026-12-09
+updated_at: 2026-12-10
 ---
 
 # Cancel a payment request

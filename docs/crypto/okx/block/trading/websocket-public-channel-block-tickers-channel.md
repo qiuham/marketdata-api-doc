@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#block-trading-websocket-public-channel-block-tickers-channel
 anchor_id: block-trading-websocket-public-channel-block-tickers-channel
 api_type: WebSocket
-updated_at: 2026-12-09 19:04:37.759992
+updated_at: 2026-12-10 19:03:31.218626
 ---
 
 # Block tickers channel

@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/cfbenchmarks/rest-passthrough'
-updated_at: 2026-12-09
+updated_at: 2026-12-10
 ---
 
 # CF Benchmarks REST Passthrough
@@ -21,7 +21,7 @@ updated_at: 2026-12-09
 
 The CF Benchmarks REST passthrough lets you query the [CF Benchmarks](https://www.cfbenchmarks.com) REST API using your existing Kalshi API credentials. Requests are authenticated the same way as any other Kalshi Trade API call, so you do not need a separate CF Benchmarks API key.
 
-Send a request to the `/cfbenchmarks` endpoint and the path and supported query parameters are forwarded to CF Benchmarks. The upstream response is returned wrapped in a standard Kalshi `data` envelope.
+Use `GET /trade-api/v2/cfbenchmarks/{endpoint}` to query a CF Benchmarks endpoint. Kalshi forwards supported query parameters and returns the response in `data`.
 
 The passthrough ignores `includeVerification`, regardless of its value, to avoid upstream verification timeouts. Optional on-chain verification data is not available through this endpoint. Other parameters, including `id` and `maxResolution`, are forwarded unchanged.
 
@@ -116,10 +116,9 @@ The passthrough forwards any path and query parameters supported by CF Benchmark
 
 ## Error Handling
 
-The passthrough maps upstream conditions to standard Kalshi error responses:
-
 | Condition | Kalshi response |
 | - | - |
+| Missing endpoint (`/cfbenchmarks` or `/cfbenchmarks/`) | `400 bad_request` |
 | Resource not found upstream | `404 not_found` |
 | Upstream rate limit exceeded | `429 too_many_requests` |
 | Upstream authorization failure, server error, or timeout | `503 service_unavailable` |

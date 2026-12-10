@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/settlement/list-prime-settlement-batches'
-updated_at: 2026-12-09
+updated_at: 2026-12-10
 ---
 
 # List Prime Settlement Batches

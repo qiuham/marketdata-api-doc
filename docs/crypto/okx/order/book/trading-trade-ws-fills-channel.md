@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-trade-ws-fills-channel
 anchor_id: order-book-trading-trade-ws-fills-channel
 api_type: WebSocket
-updated_at: 2026-12-09 19:04:34.393493
+updated_at: 2026-12-10 19:03:28.878776
 ---
 
 # WS / Fills channel

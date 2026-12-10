@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/voice-broker-trading-api
 api_type: Guide
-updated_at: 2026-12-09 19:05:59.054336
+updated_at: 2026-12-10 19:04:44.385560
 ---
 
 # Voice Broker Trading API

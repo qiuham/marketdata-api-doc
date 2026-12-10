@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/market-maker-protection
 api_type: Guide
-updated_at: 2026-12-09 19:05:59.074778
+updated_at: 2026-12-10 19:04:44.614613
 ---
 
 # Market Maker Protection (MMP) API Configuration
@@ -32,7 +32,7 @@ For comprehensive details on MMP configuration and management, refer to the Deri
 >
 > MMP Settings can also be configured inside the Account settings page.
 >
-> ![MMP Settings](https://support.deribit.com/hc/article_attachments/32089943152925)
+> ![MMP Settings](https://mintcdn.com/deribit/1J2u3Nyx-eajwxvd/images/api/mmp-settings.png?fit=max\&auto=format\&n=1J2u3Nyx-eajwxvd\&q=85\&s=55630127fd1ae3aba871491f9c0b2f9b)
 
 ## Understanding Interval vs Frozen Time
 

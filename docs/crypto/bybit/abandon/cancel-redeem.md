@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/abandon/cancel-redeem
 api_type: REST
-updated_at: 2026-12-09 18:53:02.200049
+updated_at: 2026-12-10 18:53:17.222142
 ---
 
 # Cancel Redeem

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-signal-bot-trading-get-position-history
 anchor_id: order-book-trading-signal-bot-trading-get-position-history
 api_type: API
-updated_at: 2026-12-09 19:04:35.795850
+updated_at: 2026-12-10 19:03:29.850010
 ---
 
 # GET / Position history

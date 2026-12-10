@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/getting_started/sub_users_vs_subaccounts'
-updated_at: 2026-12-09
+updated_at: 2026-12-10
 ---
 
 # Sub-users vs. Subaccounts
@@ -32,7 +32,7 @@ In the Kalshi web app, sub-users appear as **Team Members**.
 | **What it is** | Another login on your account, with its own email and password | A separate balance and set of positions within your account |
 | **Balance and positions** | Shares the account's | Has its own |
 | **Permissions** | Read, Trade, and Transfers, set per sub-user | None of its own; an API key can be restricted to one subaccount |
-| **Set up by** | Kalshi enables the feature; the account owner adds sub-users in the web app | The account owner, through the API |
+| **Set up by** | Kalshi enables the feature; the account owner adds sub-users in the web app | The account owner |
 | **Availability** | Institutions, on request | Direct accounts on the [Advanced API tier](https://docs.kalshi.com/getting_started/rate_limits.md#tier-qualification) or above |
 
 ## Sub-users

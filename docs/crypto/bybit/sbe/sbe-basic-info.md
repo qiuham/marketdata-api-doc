@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/sbe/sbe-basic-info
 api_type: REST
-updated_at: 2026-12-09 18:56:05.769544
+updated_at: 2026-12-10 18:55:58.050419
 ---
 
 # SBE Basic Information
@@ -57,16 +57,20 @@ You can query your connection limits and current usage via [Get Institution Conn
 
 ### SBE Connection
 
-  * **Spot:** 1500 connections limit per Singapore or Tokyo dedicated MMWS host.
-  * **Futures (linear + inverse):** 3000 connections limit per Singapore or Tokyo dedicated MMWS host.
+  * **Spot:** 1500 connections limit per dedicated websocket host.
+  * **Futures (linear + inverse):** 3000 connections limit per dedicated websocket host.
   * Once you breach the connection limit, new connections return **HTTP 429**.
 
 
 
 ### JSON Connection
 
-  * **Spot:** 1500 connections limit per Tokyo dedicated MMWS host.
-  * **Futures (linear + inverse):** 3000 connections limit per Tokyo dedicated MMWS host.
+info
+
+"primiary-xxx.bybit-ws-tkyo.com" does not support JSON market data connection.
+
+  * **Spot:** 1500 connections limit per dedicated websocket host.
+  * **Futures (linear + inverse):** 3000 connections limit per dedicated websocket host.
   * Once you breach the connection limit, new connections return **HTTP 429**.
 
 
@@ -546,16 +550,20 @@ Bybit 採用符合 FIX/SBE 1.0 規範的 **Simple Binary Encoding (SBE)** :
 
 ### SBE 連接數限制
 
-  * **現貨:** 每個新加坡或者東京專屬 MMWS host 限制 1500 條連接.
-  * **合約 (linear + inverse):** 每個新加坡或者東京專屬 MMWS host 限制 3000 條連接.
+  * **現貨:** 每個專屬 websocket host 限制 1500 條連接.
+  * **合約 (linear + inverse):** 每個專屬 websocket host 限制 3000 條連接.
   * 一旦超過連接上限, 新連接會返回 **HTTP 429** 。
 
 
 
 ### JSON 連接數限制
 
-  * **現貨:** 每個東京專屬 MMWS host 限制 1500 條連接.
-  * **合約 (linear + inverse):** 每個東京專屬 MMWS host 限制 3000 條連接.
+信息
+
+"primiary-xxx.bybit-ws-tkyo.com" 這種primary ws域名不再支持JSON的行情連接（/v5/public/*）
+
+  * **現貨:** 每個專屬 websocket host 限制 1500 條連接.
+  * **合約 (linear + inverse):** 每個專屬 websocket host 限制 3000 條連接.
   * 一旦超過連接上限, 新連接會返回 **HTTP 429** 。
 
 

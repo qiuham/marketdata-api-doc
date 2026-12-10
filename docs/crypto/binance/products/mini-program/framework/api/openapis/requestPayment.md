@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/openapis/requestPayment
 api_type: Guide
-updated_at: 2026-12-09 18:47:57.577070
+updated_at: 2026-12-10 18:48:49.933488
 ---
 
 # bn.requestPayment

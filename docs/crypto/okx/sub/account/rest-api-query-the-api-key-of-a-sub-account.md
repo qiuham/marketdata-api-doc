@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#sub-account-rest-api-query-the-api-key-of-a-sub-account
 anchor_id: sub-account-rest-api-query-the-api-key-of-a-sub-account
 api_type: REST
-updated_at: 2026-12-09 19:04:40.987577
+updated_at: 2026-12-10 19:03:33.483018
 ---
 
 # Query the API Key of a sub-account

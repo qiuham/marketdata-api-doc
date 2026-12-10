@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/institution/ip-changelog
 api_type: REST
-updated_at: 2026-12-09 18:55:08.657767
+updated_at: 2026-12-10 18:55:08.623697
 ---
 
 # Get Institution IP Change Log

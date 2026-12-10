@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/abandon/margin-coin-info
 api_type: REST
-updated_at: 2026-12-09 18:53:05.867123
+updated_at: 2026-12-10 18:53:20.531523
 ---
 
 # Get Margin Coin Info

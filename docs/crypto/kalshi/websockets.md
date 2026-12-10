@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/websockets'
-updated_at: 2026-12-09
+updated_at: 2026-12-10
 ---
 
 # WebSocket API

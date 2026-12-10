@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/openservice/upload-file
 api_type: Guide
-updated_at: 2026-12-09 18:40:25.925838
+updated_at: 2026-12-10 18:42:16.843996
 ---
 
 # UploadFile

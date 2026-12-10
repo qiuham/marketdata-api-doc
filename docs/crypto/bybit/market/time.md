@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/market/time
 api_type: Market Data
-updated_at: 2026-12-09 18:55:19.499136
+updated_at: 2026-12-10 18:55:17.916241
 ---
 
 # Get Bybit Server Time
@@ -27,6 +27,7 @@ Parameter| Type| Comments
 ---|---|---  
 timeSecond| string| Bybit server timestamp (sec)  
 timeNano| string| Bybit server timestamp (nano)  
+timeMicro| string| Bybit server timestamp (micro)  
 [](/docs/api-explorer/v5/market/time)
 
 * * *
@@ -92,11 +93,12 @@ timeNano| string| Bybit server timestamp (nano)
         "retCode": 0,  
         "retMsg": "OK",  
         "result": {  
-            "timeSecond": "1688639403",  
-            "timeNano": "1688639403423213947"  
+            "timeSecond": "1796871467",  
+            "timeNano": "1796871467036865224",  
+            "timeMicro": "1796871467036865"  
         },  
         "retExtInfo": {},  
-        "time": 1688639403423  
+        "time": 1796871467036  
     }
 
 ---
@@ -124,7 +126,8 @@ GET`/v5/market/time`
 參數| 類型| 說明  
 ---|---|---  
 timeSecond| string| Bybit服務器時間戳 (秒)  
-timeNano| string| Bybit 服務器時間戳 (微秒)  
+timeNano| string| Bybit 服務器時間戳 (納秒)  
+timeMicro| string| Bybit 服務器時間戳 (微秒)  
 [](/docs/zh-TW/api-explorer/v5/market/time)
 
 * * *
@@ -190,9 +193,10 @@ timeNano| string| Bybit 服務器時間戳 (微秒)
         "retCode": 0,  
         "retMsg": "OK",  
         "result": {  
-            "timeSecond": "1688639403",  
-            "timeNano": "1688639403423213947"  
+            "timeSecond": "1796871467",  
+            "timeNano": "1796871467036865224",  
+            "timeMicro": "1796871467036865"  
         },  
         "retExtInfo": {},  
-        "time": 1688639403423  
+        "time": 1796871467036  
     }

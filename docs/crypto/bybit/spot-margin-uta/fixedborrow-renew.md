@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/spot-margin-uta/fixedborrow-renew
 api_type: REST
-updated_at: 2026-12-09 18:56:09.787759
+updated_at: 2026-12-10 18:56:01.574683
 ---
 
 # Renew Fixed-Rate Borrow

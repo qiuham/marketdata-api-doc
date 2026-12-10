@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#funding-account-rest-api-convert-trade
 anchor_id: funding-account-rest-api-convert-trade
 api_type: REST
-updated_at: 2026-12-09 19:04:40.589395
+updated_at: 2026-12-10 19:03:33.212724
 ---
 
 # Convert trade

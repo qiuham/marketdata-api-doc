@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/access-scope
 api_type: Guide
-updated_at: 2026-12-09 19:05:58.027087
+updated_at: 2026-12-10 19:04:42.132723
 ---
 
 # Access Scope
@@ -17,7 +17,7 @@ Scopes are required and validated for `private` methods. If you only plan to use
 
 Scopes are assigned when you create an API key, either through the web interface or via the API. The scopes you select during key creation define the **maximum permissions** that can be granted when authenticating with that key. When you authenticate using `public/auth`, you can request specific scopes, but they cannot exceed the scopes assigned to your API key.
 
-![API Scopes Configuration](https://support.deribit.com/hc/article_attachments/32629429791005)
+![API Scopes Configuration](https://mintcdn.com/deribit/1J2u3Nyx-eajwxvd/images/api/api-scope-configuration.png?fit=max\&auto=format\&n=1J2u3Nyx-eajwxvd\&q=85\&s=602541e2af938981eb8755264f5fca28)
 
 > [card] [Creating API Keys](https://docs.deribit.com/articles/creating-api-key.md)
 >

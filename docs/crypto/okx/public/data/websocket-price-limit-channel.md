@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data-websocket-price-limit-channel
 anchor_id: public-data-websocket-price-limit-channel
 api_type: WebSocket
-updated_at: 2026-12-09 19:04:39.540473
+updated_at: 2026-12-10 19:03:32.480957
 ---
 
 # Price limit channel

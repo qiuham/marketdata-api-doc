@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/network/createEventSource
 api_type: Guide
-updated_at: 2026-12-09 18:48:43.145018
+updated_at: 2026-12-10 18:49:29.977280
 ---
 
 # bn.createEventSource

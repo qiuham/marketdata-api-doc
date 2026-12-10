@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-get_index_chart_data
 api_type: JSON-RPC
-updated_at: 2026-12-09 19:06:21.673168
+updated_at: 2026-12-10 19:05:20.539549
 ---
 
 # public/get_index_chart_data

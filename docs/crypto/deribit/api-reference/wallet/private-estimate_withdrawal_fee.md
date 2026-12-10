@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/wallet/private-estimate_withdrawal_fee
 api_type: JSON-RPC
-updated_at: 2026-12-09 19:06:25.802070
+updated_at: 2026-12-10 19:05:27.793808
 ---
 
 # private/coinbase/estimate_withdrawal_fee

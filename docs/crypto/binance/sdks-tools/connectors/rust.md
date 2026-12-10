@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/sdks-tools/connectors/rust
 api_type: Guide
-updated_at: 2026-12-09 18:30:06.710526
+updated_at: 2026-12-10 18:33:10.689435
 ---
 
 # Rust

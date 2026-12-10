@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/fee-schedules/get-fee-schedules'
-updated_at: 2026-12-09
+updated_at: 2026-12-10
 ---
 
 # Get fee schedules

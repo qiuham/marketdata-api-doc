@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/ws-api
 api_type: WebSocket API
-updated_at: 2026-12-09 18:52:29.737158
+updated_at: 2026-12-10 18:52:49.198780
 ---
 
 # Spot WebSocket API

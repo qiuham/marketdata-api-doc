@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/guides/general/examples'
-updated_at: 2026-12-09
+updated_at: 2026-12-10
 ---
 
 # Spot Example Clients

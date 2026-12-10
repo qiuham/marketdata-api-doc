@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/announcement
 api_type: REST
-updated_at: 2026-12-09 19:01:27.388208
+updated_at: 2026-12-10 19:00:25.240463
 ---
 
 # Announcement

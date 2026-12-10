@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/alpha/prediction/position-list
 api_type: REST
-updated_at: 2026-12-09 18:53:27.647669
+updated_at: 2026-12-10 18:53:39.064442
 ---
 
 # Get Position List

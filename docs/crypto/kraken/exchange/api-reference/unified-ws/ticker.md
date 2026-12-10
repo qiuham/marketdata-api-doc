@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/api-reference/unified-ws/ticker'
-updated_at: 2026-12-09
+updated_at: 2026-12-10
 ---
 
 # Ticker
@@ -24,6 +24,8 @@ ticker
 The `ticker` channel streams level 1 market data, i.e. top of the book (best bid/offer) and recent trade data.
 
 The feed accepts a list of symbols for subscription and the updates are generated on trade events.
+
+Derivatives ticker snapshots and updates on this public channel do not include the `index` price field. Derivatives index prices remain available as `index_price` on the authenticated [positions channel](https://docs.kraken.com/exchange/api-reference/unified-ws/positions.md) when subscribing with `with_margin: true`.
 
 ## Subscribe
 

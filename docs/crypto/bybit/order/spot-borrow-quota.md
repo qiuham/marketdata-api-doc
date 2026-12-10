@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/order/spot-borrow-quota
 api_type: Trading
-updated_at: 2026-12-09 18:55:37.660263
+updated_at: 2026-12-10 18:55:34.190449
 ---
 
 # Get Borrow Quota (Spot)

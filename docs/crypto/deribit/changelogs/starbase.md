@@ -2,18 +2,18 @@
 exchange: deribit
 source_url: https://docs.deribit.com/changelogs/starbase
 api_type: Changelog
-updated_at: 2026-12-09 19:05:59.314808
+updated_at: 2026-12-10 19:04:45.281967
 ---
 
 # Starbase API Changelog
 
 > Release notes for the Deribit Starbase binary and REST APIs covering new messages, protocol changes, performance updates, and compatibility notes.
 
-**Starbase Update 10.12.2026**
+**Starbase Update 15.12.2026**
 
 > [!NOTE]
 >
-> Production release on Thursday 10 December 2026. Schema version `24` has been available on testnet since 24 November 2026 and schema version `25` since 4 December 2026.
+> Production release was postponed from Thursday 10 December 2026 to Tuesday 15 December 2026. Schema version `24` has been available on testnet since 24 November 2026 and schema version `25` since 4 December 2026.
 
 ## API Changes
 

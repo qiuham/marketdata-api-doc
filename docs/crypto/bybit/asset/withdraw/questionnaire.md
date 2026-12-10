@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/withdraw/questionnaire
 api_type: REST
-updated_at: 2026-12-09 18:53:52.557395
+updated_at: 2026-12-10 18:54:00.764737
 ---
 
 # Questionnaire
@@ -11,6 +11,7 @@ The `questionnaire` field is a JSON string used to carry Travel Rule compliance 
 
 info
 
+  * Brazil international account & Bybit global kyc=BRA users, please move to [Questionnaire - Brazil](/docs/v5/asset/withdraw/questionnaire-brz) page
   * Max length: **16384 bytes**
   * When both `questionnaire` and the legacy `beneficiary`/`transactionPurpose` fields are present, **`questionnaire` takes precedence**
   * Field names use **lowerCamelCase** (e.g. `walletType`, `poiIssuingCountry`)
@@ -170,6 +171,7 @@ BYBIT-KOR| Korea| ✅| ❌| SAFA — company representative required for withdra
 
 信息
 
+  * 巴西國際帳戶或巴西kyc用戶，請移步[問卷說明 - 巴西](/docs/zh-TW/v5/asset/withdraw/questionnaire-brz)頁面
   * 最大長度：**16384 字節**
   * 當 `questionnaire` 與舊版 `beneficiary`/`transactionPurpose` 字段同時存在時，**以`questionnaire` 為準**
   * 字段名統一使用 **lowerCamelCase** （如 `walletType`、`poiIssuingCountry`）

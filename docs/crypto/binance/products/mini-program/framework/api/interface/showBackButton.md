@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/interface/showBackButton
 api_type: Guide
-updated_at: 2026-12-09 18:49:52.079676
+updated_at: 2026-12-10 18:50:31.638263
 ---
 
 # bn.showBackButton

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-list_custody_accounts
 api_type: JSON-RPC
-updated_at: 2026-12-09 19:06:15.901727
+updated_at: 2026-12-10 19:05:10.794344
 ---
 
 # private/list_custody_accounts

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/user/userportfoliocurrency
 api_type: WebSocket
-updated_at: 2026-12-09 19:06:03.720252
+updated_at: 2026-12-10 19:04:55.775995
 ---
 
 # user.portfolio.(currency)

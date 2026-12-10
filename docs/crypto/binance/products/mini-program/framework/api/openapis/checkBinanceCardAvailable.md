@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/openapis/checkBinanceCardAvailable
 api_type: Guide
-updated_at: 2026-12-09 18:48:24.251214
+updated_at: 2026-12-10 18:49:14.370056
 ---
 
 # bn.checkBinanceCardAvailable

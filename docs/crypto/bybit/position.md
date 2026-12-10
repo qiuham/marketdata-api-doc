@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/position
 api_type: REST
-updated_at: 2026-12-09 18:55:41.644594
+updated_at: 2026-12-10 18:55:37.590528
 ---
 
 # Get Position Info

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/ws/connect
 api_type: REST
-updated_at: 2026-12-09 18:56:36.294152
+updated_at: 2026-12-10 18:56:24.096941
 ---
 
 # Connect
@@ -33,7 +33,6 @@ Connection| WebSocket URL
 ---|---  
 [Private stream](/docs/v5/websocket/private/order)| `wss://stream.bybit.com/v5/private`  
 [Order Entry](/docs/v5/websocket/trade/guideline)| `wss://stream.bybit.com/v5/trade`  
-[GET System Status](/docs/v5/websocket/system/system-status)| `wss://stream.bybit.com/v5/public/misc/status`  
   
 **[Public stream](/docs/v5/websocket/public/orderbook)**
 
@@ -52,7 +51,6 @@ Connection| WebSocket URL
 ---|---  
 [Private stream](/docs/v5/websocket/private/order)| `wss://stream-testnet.bybit.com/v5/private`  
 [Order Entry](/docs/v5/websocket/trade/guideline)| `wss://stream-testnet.bybit.com/v5/trade`  
-[GET System Status](/docs/v5/websocket/system/system-status)| `wss://stream-testnet.bybit.com/v5/public/misc/status`  
   
 **Notes:** Event Trading is currently available to market makers (MM) only; public access may be considered in the future.
 
@@ -367,7 +365,6 @@ RFQ| `wss://stream.bybit.com/v5/public/rfq`
 ---|---  
 [WebSocket 私有頻道](/docs/zh-TW/v5/websocket/private/order)| `wss://stream.bybit.com/v5/private`  
 [WebSocket 交易](/docs/zh-TW/v5/websocket/trade/guideline)| `wss://stream.bybit.com/v5/trade`  
-[取得系統狀態](/docs/zh-TW/v5/websocket/system/system-status)| `wss://stream.bybit.com/v5/public/misc/status`  
   
 **[WebSocket 公共頻道](/docs/zh-TW/v5/websocket/public/orderbook)**
 
@@ -386,7 +383,6 @@ RFQ| `wss://stream-testnet.bybit.com/v5/public/rfq`
 ---|---  
 [WebSocket 私有頻道](/docs/zh-TW/v5/websocket/private/order)| `wss://stream-testnet.bybit.com/v5/private`  
 [WebSocket 交易](/docs/zh-TW/v5/websocket/trade/guideline)| `wss://stream-testnet.bybit.com/v5/trade`  
-[取得系統狀態](/docs/zh-TW/v5/websocket/system/system-status)| `wss://stream-testnet.bybit.com/v5/public/misc/status`  
   
 **備註：** 事件合約目前僅對做市商（MM）開放，未來可能考慮向公眾開放。
 

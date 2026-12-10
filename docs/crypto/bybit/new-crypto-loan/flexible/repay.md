@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/new-crypto-loan/flexible/repay
 api_type: REST
-updated_at: 2026-12-09 18:55:29.352297
+updated_at: 2026-12-10 18:55:27.188285
 ---
 
 # Repay

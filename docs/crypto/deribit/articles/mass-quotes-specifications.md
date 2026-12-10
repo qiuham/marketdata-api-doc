@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/mass-quotes-specifications
 api_type: Guide
-updated_at: 2026-12-09 19:05:59.207804
+updated_at: 2026-12-10 19:04:45.140164
 ---
 
 # Mass Quotes Specifications
@@ -87,7 +87,7 @@ This approach encourages efficient batching for liquid instruments, while still 
 * Future spreads
 * Deep ITM options
 
-![Mass Quotes Rate Limit Diagram](https://support.deribit.com/hc/article_attachments/30061865633437)
+![Mass Quotes Rate Limit Diagram](https://mintcdn.com/deribit/1J2u3Nyx-eajwxvd/images/api/mass-quote-rate-limits.png?fit=max\&auto=format\&n=1J2u3Nyx-eajwxvd\&q=85\&s=018d74c9f6b12b3fa708541ca5028eeb)
 
 Mass quote **cancellations** also have separate rate limits.
 
@@ -132,7 +132,7 @@ MMP groups let market makers define custom protection rules – such as quantity
 
 > [!TIP]
 >
-> ![MMP Group Configuration](https://support.deribit.com/hc/article_attachments/30061881791005)
+> ![MMP Group Configuration](https://mintcdn.com/deribit/1J2u3Nyx-eajwxvd/images/api/mmp-group-configuration.png?fit=max\&auto=format\&n=1J2u3Nyx-eajwxvd\&q=85\&s=70e248eccd96173a9161bcae7bb73c3a)
 >
 > MMP groups can also be accessed using the [Account settings page](https://docs.deribit.com/articles/creating-api-key.md).
 

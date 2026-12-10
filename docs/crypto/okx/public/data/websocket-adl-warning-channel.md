@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data-websocket-adl-warning-channel
 anchor_id: public-data-websocket-adl-warning-channel
 api_type: WebSocket
-updated_at: 2026-12-09 19:04:39.662426
+updated_at: 2026-12-10 19:03:32.564215
 ---
 
 # ADL warning channel

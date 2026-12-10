@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/perpetual
 api_type: Guide
-updated_at: 2026-12-09 19:00:33.094942
+updated_at: 2026-12-10 18:59:46.345419
 ---
 
 # Advanced Trade INTX Perpetuals — Retired

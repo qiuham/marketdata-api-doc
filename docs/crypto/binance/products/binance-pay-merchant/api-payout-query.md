@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-payout-query
 api_type: Guide
-updated_at: 2026-12-09 18:37:32.766915
+updated_at: 2026-12-10 18:39:45.989225
 ---
 
 # Payout Query

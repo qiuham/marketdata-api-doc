@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/crypto-loan/unpaid-loan-order
 api_type: REST
-updated_at: 2026-12-09 18:54:15.692630
+updated_at: 2026-12-10 18:54:21.386376
 ---
 
 # Get Unpaid Loans

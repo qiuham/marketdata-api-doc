@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#spread-trading-rest-api-get-orders-history-last-3-months
 anchor_id: spread-trading-rest-api-get-orders-history-last-3-months
 api_type: REST
-updated_at: 2026-12-09 19:04:38.184632
+updated_at: 2026-12-10 19:03:31.516747
 ---
 
 # Get orders history (last 3 months)

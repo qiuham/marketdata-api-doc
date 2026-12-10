@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/WebView
 api_type: Guide
-updated_at: 2026-12-09 18:45:28.010119
+updated_at: 2026-12-10 18:46:40.554799
 ---
 
 # WebView

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot-block-matching/error-code
 api_type: Guide
-updated_at: 2026-12-09 18:31:53.928083
+updated_at: 2026-12-10 18:34:43.730245
 ---
 
 # Error Codes

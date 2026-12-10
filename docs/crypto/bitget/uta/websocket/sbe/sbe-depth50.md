@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/websocket/sbe/sbe-depth50
 api_type: SBE
-updated_at: 2026-12-09 19:07:57.750046
+updated_at: 2026-12-10 19:06:57.895130
 ---
 
 # SBE Level 50 Integration Guide

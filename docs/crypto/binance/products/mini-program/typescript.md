@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/typescript
 api_type: Guide
-updated_at: 2026-12-09 18:33:12.548081
+updated_at: 2026-12-10 18:35:53.999299
 ---
 
 # TypeScript Support

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/basics/createOffscreenCanvas
 api_type: Guide
-updated_at: 2026-12-09 18:52:03.808179
+updated_at: 2026-12-10 18:52:24.712782
 ---
 
 # bn.createOffscreenCanvas

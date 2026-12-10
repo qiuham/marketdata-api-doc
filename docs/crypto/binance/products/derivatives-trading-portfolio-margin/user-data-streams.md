@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/derivatives-trading-portfolio-margin/user-data-streams
 api_type: WebSocket
-updated_at: 2026-12-09 18:34:42.629449
+updated_at: 2026-12-10 18:37:15.542840
 ---
 
 # User Data Streams

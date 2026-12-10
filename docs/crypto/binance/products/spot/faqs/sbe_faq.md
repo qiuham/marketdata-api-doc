@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/faqs/sbe_faq
 api_type: SBE
-updated_at: 2026-12-09 18:39:27.938141
+updated_at: 2026-12-10 18:41:26.917791
 ---
 
 # Simple Binary Encoding (SBE) FAQ

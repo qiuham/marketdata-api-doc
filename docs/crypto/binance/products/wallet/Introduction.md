@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/wallet/Introduction
 api_type: Guide
-updated_at: 2026-12-09 18:30:59.379585
+updated_at: 2026-12-10 18:33:56.321333
 ---
 
 # Introduction

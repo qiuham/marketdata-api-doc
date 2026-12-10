@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#spread-trading-comprehensive-api-workflow-retrieving-your-trades
 anchor_id: spread-trading-comprehensive-api-workflow-retrieving-your-trades
 api_type: API
-updated_at: 2026-12-09 19:04:37.968923
+updated_at: 2026-12-10 19:03:31.367740
 ---
 
 # Retrieving Your Trades

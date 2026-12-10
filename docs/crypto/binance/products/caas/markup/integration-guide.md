@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/caas/markup/integration-guide
 api_type: Guide
-updated_at: 2026-12-09 18:43:55.533788
+updated_at: 2026-12-10 18:45:19.823002
 ---
 
 # Markup Integration Guide

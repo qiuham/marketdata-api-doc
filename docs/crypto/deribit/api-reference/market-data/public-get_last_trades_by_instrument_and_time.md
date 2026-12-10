@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-get_last_trades_by_instrument_and_time
 api_type: JSON-RPC
-updated_at: 2026-12-09 19:06:21.202593
+updated_at: 2026-12-10 19:05:19.391563
 ---
 
 # public/get_last_trades_by_instrument_and_time

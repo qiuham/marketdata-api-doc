@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/websocket/public/Margin-Coins-Channel
 api_type: WebSocket
-updated_at: 2026-12-09 19:07:51.193002
+updated_at: 2026-12-10 19:06:51.566111
 ---
 
 # Margin Coins Channel

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/web3-connect/introduction
 api_type: Guide
-updated_at: 2026-12-09 18:30:39.774749
+updated_at: 2026-12-10 18:33:38.317435
 ---
 
 # Binance Wallet SDK

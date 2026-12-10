@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/rfq/websocket/private/transaction
 api_type: WebSocket
-updated_at: 2026-12-09 18:56:00.300768
+updated_at: 2026-12-10 18:55:55.536196
 ---
 
 # Execution

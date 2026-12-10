@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/classic/websocket/contract/public/Candlesticks-Channel
 api_type: WebSocket
-updated_at: 2026-12-09 19:07:03.640907
+updated_at: 2026-12-10 19:06:05.641700
 ---
 
 # Candlestick Channel

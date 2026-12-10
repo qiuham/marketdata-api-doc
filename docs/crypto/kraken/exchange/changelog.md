@@ -10,12 +10,20 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/changelog'
-updated_at: 2026-12-09
+updated_at: 2026-12-10
 ---
 
 # Release notes
 
 > A history of changes to Kraken's Exchange APIs
+
+## Upcoming
+
+### Unified WebSocket — Derivatives
+
+* Public derivatives [`ticker`](https://docs.kraken.com/exchange/api-reference/unified-ws/ticker) snapshots and updates will no longer include the `index` price field. Update clients that depend on this field before the change is released
+* Position instrument index prices remain available as `index_price` on the authenticated [`positions`](https://docs.kraken.com/exchange/api-reference/unified-ws/positions) channel when subscribing with `with_margin: true`
+* The ticker's `mark` and `premium` fields are unchanged
 
 ## 2026
 
@@ -26,6 +34,17 @@ updated_at: 2026-12-09
 * `POST /orders/status` now returns the `error` of a rejected order. It was always `null` before
 * A trigger that fired and whose order was refused now reads `REJECTED` in `POST /orders/status`, with the reason in `error`. It previously kept reading `TRIGGER_PLACED`
 * On [Maker Protection](https://docs.kraken.com/exchange/guides/futures/maker-protection.md#what-is-measured-again-at-release) markets, an order held by the protection can now be refused at release with `maxOpenInterestViolation` if other trading during the window has filled the contract's open-interest cap. It was previously checked only when the hold opened. Your own share of the open interest (`maxOpenInterestShare`) is still checked only then
+
+### 10 December 2026 — US Perps
+
+* [`InstrumentDefinitions`](https://docs.kraken.com/exchange/api-reference/instrument-definitions) now returns two more fields in the `future` block of each instrument: `minimum_tradable_contracts`, the size of one Min Tradable Contract in contracts (for example `0.0001`), and `minimum_tradable_shares`, the same size in shares of the underlying (for example `0.01`). FIX `OrderQty` is a whole number of these units. They are the order quantity unit, not the minimum order size. For an equity perpetual with a `contract_size` of `100`, `0.0001` contracts is `0.01` shares
+* `minimum_tradable_contracts` replaces `minimum_tradable_unit`, which the schema listed but the endpoint never returned. If you generated a client from the schema, rename the field
+* Both fields are optional. Existing fields are unchanged
+
+### 10 December 2026 — Spot REST v1
+
+* Added the optional `refids` filter to [`Ledgers`](https://docs.kraken.com/api-reference/account-data/get-ledgers-info): a JSON array of up to 10 `{ type, id }` objects, where `type` is `trade` or `flexline`. Only the entries booked for those IDs are returned. An `id` that is not an ID of its `type` returns `EGeneral:Invalid arguments`
+* Added the optional `quote` parameter to `Ledgers`: a `{ asset, aclass }` object with `aclass` `currency`. Each entry then carries `quoted_amount` and `quoted_fee`, its `amount` and `fee` in that asset at the entry's time. Both are omitted when no rate exists
 
 ### 8 December 2026 — Spot REST v1
 

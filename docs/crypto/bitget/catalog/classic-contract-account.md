@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/classic-contract-account
 api_type: REST
-updated_at: 2026-12-09 19:08:07.870193
+updated_at: 2026-12-10 19:07:07.352470
 ---
 
 # Classic Contract Account API

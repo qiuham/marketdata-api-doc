@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/margin-trading/risk-data-stream
 api_type: WebSocket
-updated_at: 2026-12-09 18:33:27.720906
+updated_at: 2026-12-10 18:36:08.034806
 ---
 
 # Risk Data Stream

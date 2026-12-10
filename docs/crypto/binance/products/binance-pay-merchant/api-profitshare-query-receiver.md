@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-profitshare-query-receiver
 api_type: Guide
-updated_at: 2026-12-09 18:37:25.214749
+updated_at: 2026-12-10 18:39:39.260660
 ---
 
 # Query Receiver

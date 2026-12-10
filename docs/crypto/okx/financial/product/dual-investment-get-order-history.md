@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#financial-product-dual-investment-get-order-history
 anchor_id: financial-product-dual-investment-get-order-history
 api_type: API
-updated_at: 2026-12-09 19:04:42.072932
+updated_at: 2026-12-10 19:03:34.226160
 ---
 
 # GET / Order history

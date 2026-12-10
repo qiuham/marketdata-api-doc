@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-profitshare-submit-split
 api_type: Guide
-updated_at: 2026-12-09 18:37:20.924460
+updated_at: 2026-12-10 18:39:34.516829
 ---
 
 # Submit Split

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/order-cancel-replace
 api_type: FIX
-updated_at: 2026-12-09 19:06:09.428220
+updated_at: 2026-12-10 19:05:02.397582
 ---
 
 # Order Cancel/Replace Request(G) (Production FIX API)

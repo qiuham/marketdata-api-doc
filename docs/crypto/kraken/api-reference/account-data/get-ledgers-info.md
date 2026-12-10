@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/account-data/get-ledgers-info'
-updated_at: 2026-12-09
+updated_at: 2026-12-10
 ---
 
 # Get Ledgers Info
@@ -383,6 +383,80 @@ components:
                 deprecated: true
               rebase_multiplier:
                 $ref: '#/components/schemas/rebase_multiplier'
+              refids:
+                description: >
+                  Only return the entries booked for one of these IDs. Pass a
+                  JSON array of up to 10 `{ type, id }` objects, not a comma
+                  delimited string. An empty list applies no filter. Works with
+                  both `with_cursor` and `ofs` pagination.
+
+                  * An ID matches only the entry types its trade or flexline
+                  books, so a trade ID never matches a flexline entry with the
+                  same number.
+
+                  * A synthetic trade ID matches the entries of its spot
+                  settlement, and an equity futures trade ID those of its
+                  futures settlement.
+
+                  * An external trade ID also matches its prop trading margin
+                  trade and rollover entries.
+
+                  * An event contract trade ID matches no entry.
+
+                  * More than 10 IDs, or an `id` that is not an ID of its
+                  `type`, rejects the request with `EGeneral:Invalid arguments`.
+                type: array
+                maxItems: 10
+                items:
+                  type: object
+                  required:
+                    - type
+                    - id
+                  properties:
+                    type:
+                      description: >
+                        Kind of ID in `id`.
+
+                        * `trade`: public trade ID. Ledger entries carry spot
+                        (`T`), equity (`ET`), FCM (`FT`) and external (`XT`)
+                        trade IDs.
+
+                        * `flexline`: flexline loan ID (`FLE`).
+                      type: string
+                      enum:
+                        - trade
+                        - flexline
+                    id:
+                      description: >-
+                        Public refid as the response shows it, such as
+                        `TQE4MS-W66A2-HNRLCE`.
+                      type: string
+                      minLength: 1
+                      maxLength: 100
+              quote:
+                description: >
+                  Asset to value each entry's `amount` and `fee` in, returned as
+                  `quoted_amount` and `quoted_fee`. Only the `currency` asset
+                  class is supported.
+
+                  * Another `aclass` rejects the request with `EGeneral:Invalid
+                  arguments`.
+
+                  * An unknown asset rejects the request with `EQuery:Unknown
+                  asset`.
+                type: object
+                required:
+                  - asset
+                  - aclass
+                properties:
+                  asset:
+                    description: Asset name.
+                    type: string
+                  aclass:
+                    description: Asset class of the asset.
+                    type: string
+                    enum:
+                      - currency
             example:
               nonce: 1695828490
               type: trade
@@ -400,8 +474,21 @@ components:
             ledger:
               type: object
               additionalProperties:
-                $ref: '#/components/schemas/ledger'
                 x-additionalPropertiesName: ledger_id
+                allOf:
+                  - $ref: '#/components/schemas/ledger'
+                  - type: object
+                    properties:
+                      quoted_amount:
+                        description: >-
+                          `amount` in the request's `quote` asset at the entry's
+                          time. Omitted without `quote` or when no rate exists.
+                        type: string
+                      quoted_fee:
+                        description: >-
+                          `fee` in the request's `quote` asset at the entry's
+                          time. Omitted without `quote` or when no rate exists.
+                        type: string
             count:
               description: >
                 `count` is not the total number of matching ledger entries. Do

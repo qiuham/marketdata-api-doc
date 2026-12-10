@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/perps/market-delistings-december-2026'
-updated_at: 2026-12-09
+updated_at: 2026-12-10
 ---
 
 # Perps Market Delistings: December 10, 2026

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading
 anchor_id: order-book-trading
 api_type: API
-updated_at: 2026-12-09 19:04:33.607989
+updated_at: 2026-12-10 19:03:28.280339
 ---
 
 # Order Book Trading
@@ -4553,6 +4553,17 @@ When amending the order through Web/APP and the amendment failed, `-1` will be r
 `no`  
 Only applicable to `EVENTS`  
 > riskBypassResult | String | Only applicable to specific users. For details, please contact your relationship manager (RM). Returns `""` when not applicable.  
+`1`: Risk Bypass successfully applied  
+`2`: IMR Gate Ratio below eligibility threshold  
+`3`: Adjusted equity below minimum threshold  
+`4`: Borrowing limit exceeded  
+`5`: Per-order value limit exceeded  
+`6`: Cumulative Risk Bypass order value limit exceeded  
+`7`: Platform-level Risk Bypass disabled  
+`8`: Order type not supported by Risk Bypass  
+`9`: Auto-borrow disabled in Multi-currency margin or Portfolio margin  
+`10`: Multiple margin currencies included in a batch request under Spot mode or Futures mode  
+`11`: Risk Bypass temporarily unavailable  
 For market orders, it's likely the orders channel will show order state as "filled" while showing the "last filled quantity (fillSz)" as 0.  In exceptional cases, the same message may be sent multiple times (perhaps with the different uTime) . The following guidelines are advised:  
   
 1\. If a `tradeId` is present, it means a fill. Each `tradeId` should only be returned once per instrument ID, and the later messages that have the same `tradeId` should be discarded.  
@@ -24837,6 +24848,17 @@ data | Array of objects | 订阅的数据
 `no`  
 仅适用于 `EVENTS`  
 > riskBypassResult | String | 仅适用于特定用户。详情请联系您的客户经理（RM）。不适用时返回 `""`  
+`1`：免保证金校验成功生效  
+`2`：IMR Gate Ratio 低于准入阈值  
+`3`：调整后权益低于最低阈值  
+`4`：借款限额超出  
+`5`：单笔订单价值限额超出  
+`6`：累计免保证金校验订单价值限额超出  
+`7`：平台级免保证金校验功能已禁用  
+`8`：订单类型不支持免保证金校验  
+`9`：多币种保证金或组合保证金模式下自动借款功能已禁用  
+`10`：现货或期货模式下的批量请求包含多类保证金币种  
+`11`：免保证金校验功能临时不可用  
 对于市价委托，订单频道推送消息会出现状态为“完全成交”，但最新成交数量 (fillSz) 为 0 的情况。  极端情况下，会出现同一条消息重复推送的情况（`uTime` 可能会不一样），建议做如下处理：  
   
 * 当`tradeId`有值时，代表成交，对于同一`tradeId`，请以第一条推送消息为准，忽略后续的推送消息；  

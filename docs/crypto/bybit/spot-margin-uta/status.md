@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/spot-margin-uta/status
 api_type: REST
-updated_at: 2026-12-09 18:56:13.890389
+updated_at: 2026-12-10 18:56:06.335932
 ---
 
 # Get Status And Leverage

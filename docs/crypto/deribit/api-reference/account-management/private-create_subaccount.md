@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-create_subaccount
 api_type: JSON-RPC
-updated_at: 2026-12-09 19:06:14.260349
+updated_at: 2026-12-10 19:05:09.886809
 ---
 
 # private/create_subaccount

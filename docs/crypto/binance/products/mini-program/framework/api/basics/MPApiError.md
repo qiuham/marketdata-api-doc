@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/basics/MPApiError
 api_type: Guide
-updated_at: 2026-12-09 18:52:20.429091
+updated_at: 2026-12-10 18:52:39.267116
 ---
 
 # bn.MPApiError

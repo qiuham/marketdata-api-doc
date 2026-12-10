@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/creating-api-key
 api_type: Guide
-updated_at: 2026-12-09 19:05:58.056959
+updated_at: 2026-12-10 19:04:43.859110
 ---
 
 # Creating new API key
@@ -21,19 +21,19 @@ If you want to use the API, please head to [the Creating the API key using the A
 
 Please head to the [API section](https://www.deribit.com/account/BTC/api) inside top right Account Panel.
 
-![API Section](https://support.deribit.com/hc/article_attachments/32629445377949)
+![API Section](https://mintcdn.com/deribit/1J2u3Nyx-eajwxvd/images/api/api-access-menu.png?fit=max\&auto=format\&n=1J2u3Nyx-eajwxvd\&q=85\&s=57c7d4a05545611526f55d97fea3ca4c)
 
 **2. Add New Key**
 
 Press **'Add new key'** on the right side of the interface.
 
-![Add New Key](https://support.deribit.com/hc/article_attachments/32629445395357)
+![Add New Key](https://mintcdn.com/deribit/1J2u3Nyx-eajwxvd/images/api/add-api-key-button.png?fit=max\&auto=format\&n=1J2u3Nyx-eajwxvd\&q=85\&s=a9cfb16cc3933da13c951eed439d76f4)
 
 **3. Select Key Type**
 
 Select between Deribit-generated key and Self-generated key. Please refer to [Asymmetric API keys](https://docs.deribit.com/articles/asymmetric-api-keys.md) for more details on Self-generated keys.
 
-![Deribit Generated Key](https://support.deribit.com/hc/article_attachments/32629363271581)
+![Deribit Generated Key](https://mintcdn.com/deribit/1J2u3Nyx-eajwxvd/images/api/key-type-selection.png?fit=max\&auto=format\&n=1J2u3Nyx-eajwxvd\&q=85\&s=fda8475f22cb36504c7687fee1550224)
 
 > [card] [Asymmetric API Keys](https://docs.deribit.com/articles/asymmetric-api-keys.md)
 >
@@ -45,7 +45,7 @@ Declare scopes and other API key details:
 
 ### Configuration Options
 
-* **Scopes**: Describes maximal access for authorization with given key. For more information about access scopes, refer to the section [Scopes and Access Control](#scopes-and-access-control) below and consult [official API documentation](https://docs.deribit.com/articles/access-scope.md)
+* **Scopes**: Describes maximal access for authorization with given key. For more information about access scopes, refer to the section [Scopes and Access Control](#scopes-and-access-control) below and consult [official API documentation](https://docs.deribit.com/articles/access-scope.md).
 * **Name field**: This is a custom input you can enter to use as an identifier for the key.
 * **Features field**: Additional optional features related to this API key. They may be expanded in future releases.
 
@@ -59,11 +59,11 @@ Block Trade approval introduces an additional layer to the Deribit Block Trade v
 
 * **IP Whitelisting**: An additional security feature, this field restricts which IPs can connect using this API key.
 
-![API Scopes Configuration](https://support.deribit.com/hc/article_attachments/32629429791005)
+  ![API Scopes Configuration](https://mintcdn.com/deribit/1J2u3Nyx-eajwxvd/images/api/api-scope-configuration.png?fit=max\&auto=format\&n=1J2u3Nyx-eajwxvd\&q=85\&s=602541e2af938981eb8755264f5fca28)
 
 Once created you will receive **Client ID** and **Client Secret**.
 
-![API Key Created](https://support.deribit.com/hc/article_attachments/32629413800093)
+![API Key Created](https://mintcdn.com/deribit/1J2u3Nyx-eajwxvd/images/api/key-created.png?fit=max\&auto=format\&n=1J2u3Nyx-eajwxvd\&q=85\&s=9be6691a24bd49591bebfcf8acfc165c)
 
 ### Client ID
 
@@ -107,14 +107,25 @@ The assigned scope for the token is returned in the `scope` field of the `public
 
 To create an API key via the Deribit API, use the `private/create_api_key` endpoint. Please note that this is a private endpoint and requires prior authentication through the `public/auth` method.
 
+> [!NOTE]
+>
+> The expiration behavior below applies to environments that support API key expiration.
+
+API keys expire after six months by default. To set an earlier expiration, pass `expiration_timestamp` as a Unix timestamp in milliseconds. It must be in the future and no more than six months ahead.
+
+To create a key that never expires, set `expiration_timestamp` to `0` and provide a non-empty `ip_whitelist` containing only public IP addresses or networks, with no network wider than `/16`. Otherwise the API returns `14070` (`indefinite_key_requires_nontrivial_ip_whitelist`).
+
 ### Request
+
+If you run this example, replace `expiration_timestamp` with a valid future timestamp.
 
 ```json theme={null}
 {
   "method": "private/create_api_key",
   "params": {
     "name": "test_key",
-    "max_scope": "account:read trade:read_write wallet:read"
+    "max_scope": "account:read trade:read_write wallet:read",
+    "expiration_timestamp": 1798761600000
   },
   "jsonrpc": "2.0",
   "id": 1
@@ -130,17 +141,23 @@ To create an API key via the Deribit API, use the `private/create_api_key` endpo
   "result": {
     "max_scope": "trade:read_write wallet:read account:read",
     "ip_whitelist": [],
-    "client_secret": "5gE6eyXwolP4RcVmsNqq8rhjtnjv5M1_HNHUHKAXsgt",
+    "client_secret": "example-client-secret",
     "client_id": "GgUXjYUj",
     "enabled_features": [],
-    "timestamp": 1721816749587,
+    "timestamp": 1796857265000,
     "name": "test_key",
     "id": 11,
     "enabled": true,
-    "default": false
+    "default": false,
+    "expiration_timestamp": 1798761600000,
+    "expired": false
   }
 }
 ```
+
+The response reports `expiration_timestamp` (`0` means the key never expires) and `expired`. An expired key can no longer authenticate. If the credentials are otherwise valid, `public/auth` returns `14071` (`api_key_expired`).
+
+Use `private/reset_api_key` to renew an expired key within 14 days of expiration. After that window, expired keys are automatically deleted. The reset starts a new six-month lifetime unless you supply `expiration_timestamp`. For Deribit-generated keys, it also replaces the client secret, so update any clients that use it. `private/edit_api_key` cannot change expiration.
 
 ## Creating read-only access for non‑trading stuff
 
@@ -176,9 +193,9 @@ For step-by-step guidance on authentication, visit [Authentication](https://docs
 
 You can test your new API key in the [Deribit API console](https://www.deribit.com/api_console/?key_id=). Simply click the link to be redirected to the console, where you will already be authenticated with your new API key.
 
-![API Console Link](https://support.deribit.com/hc/article_attachments/32629445455133)
+![API Console Link](https://mintcdn.com/deribit/1J2u3Nyx-eajwxvd/images/api/open-in-api-console.png?fit=max\&auto=format\&n=1J2u3Nyx-eajwxvd\&q=85\&s=2350e5e8c800f817b3a4b90f9d222c31)
 
-![API Console Authentication](https://support.deribit.com/hc/article_attachments/32629429814045)
+![API Console Authentication](https://mintcdn.com/deribit/1J2u3Nyx-eajwxvd/images/api/api-console-auth.png?fit=max\&auto=format\&n=1J2u3Nyx-eajwxvd\&q=85\&s=1877feeb0198eb8cfe6868ef4f2913e3)
 
 
 ## Related topics

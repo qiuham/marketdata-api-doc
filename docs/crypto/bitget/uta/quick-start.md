@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/quick-start
 api_type: Guide
-updated_at: 2026-12-09 19:07:34.868365
+updated_at: 2026-12-10 19:06:35.292928
 ---
 
 # Quick Start

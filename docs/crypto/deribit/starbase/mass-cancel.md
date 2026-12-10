@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/mass-cancel
 api_type: Starbase
-updated_at: 2026-12-09 19:06:11.559603
+updated_at: 2026-12-10 19:05:06.182637
 ---
 
 # Starbase Mass Cancel Messages

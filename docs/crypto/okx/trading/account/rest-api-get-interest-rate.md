@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-get-interest-rate
 anchor_id: trading-account-rest-api-get-interest-rate
 api_type: REST
-updated_at: 2026-12-09 19:04:31.929241
+updated_at: 2026-12-10 19:03:27.107147
 ---
 
 # Get interest rate

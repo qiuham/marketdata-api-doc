@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-fix/header-trailer'
-updated_at: 2026-12-09
+updated_at: 2026-12-10
 ---
 
 # Header & Trailer

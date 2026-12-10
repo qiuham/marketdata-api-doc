@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/classic/websocket/contract/private/Positions-Channel
 api_type: WebSocket
-updated_at: 2026-12-09 19:07:02.639006
+updated_at: 2026-12-10 19:06:05.004977
 ---
 
 # Position Channel

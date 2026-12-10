@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/pwm/asset-manager/create-fund
 api_type: REST
-updated_at: 2026-12-09 18:54:52.600610
+updated_at: 2026-12-10 18:54:53.208537
 ---
 
 # Create Fund (Pending Subscription)

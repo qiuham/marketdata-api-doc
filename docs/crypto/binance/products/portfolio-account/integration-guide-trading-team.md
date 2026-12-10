@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/portfolio-account/integration-guide-trading-team
 api_type: Guide
-updated_at: 2026-12-09 18:32:40.582808
+updated_at: 2026-12-10 18:35:25.842515
 ---
 
 # Integration Guide — Trading Team
