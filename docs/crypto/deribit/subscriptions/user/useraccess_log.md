@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/user/useraccess_log
 api_type: WebSocket
-updated_at: 2026-12-10 19:04:58.265866
+updated_at: 2026-12-11 19:02:40.677479
 ---
 
 # user.access_log
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Security event notifications for the account.
 

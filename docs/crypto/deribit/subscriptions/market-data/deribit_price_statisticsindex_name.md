@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/market-data/deribit_price_statisticsindex_name
 api_type: WebSocket
-updated_at: 2026-12-10 19:04:51.109334
+updated_at: 2026-12-11 19:02:40.200928
 ---
 
 # deribit_price_statistics.(index_name)
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Basic statistics for the Deribit index.
 

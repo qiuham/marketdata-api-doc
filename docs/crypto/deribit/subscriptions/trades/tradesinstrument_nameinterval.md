@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/trades/tradesinstrument_nameinterval
 api_type: WebSocket
-updated_at: 2026-12-10 19:04:53.663283
+updated_at: 2026-12-11 19:02:40.342103
 ---
 
 # trades.(instrument_name).(interval)
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Trade notifications for a specific instrument.
 

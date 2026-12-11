@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/stocks/market-data-general-info
 api_type: Guide
-updated_at: 2026-12-10 18:34:17.425734
+updated_at: 2026-12-11 18:33:16.900291
 ---
 
 # Market Data — General Info
@@ -36,7 +36,7 @@ See each endpoint page for parameters and response shape.
 本组接口均为 `MARKET_DATA` 接口——返回美股实时报价与市场阶段信息，不需要签名。
 
 - **Symbol** — 大写美股 ticker（如 `AAPL`、`TSLA`），在上架 symbol 列表中解析。详见模块
-  [基本信息](./general-info_zh-CN.md#symbol-格式)。
+  [基本信息](./general-info.md#symbol-格式)。
 - **价格** — USD 计价。
 - **报价时效性** — `/market/quote` 返回的数据最多延迟约 5 秒。
 

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/user-data-stream
 api_type: WebSocket
-updated_at: 2026-12-10 18:35:04.408055
+updated_at: 2026-12-11 18:33:55.759102
 ---
 
 # User Data Streams for Binance
@@ -255,7 +255,7 @@ system, for example when used as margin collateral.
 #### 订单拒绝原因
 
 有关更多详细信息，请查阅
-[错误代码汇总](/products/spot/errors#messages-for--1010-error_msg_received--2010-new_order_rejected--2011-cancel_rejected-and--2038-order_amend_rejected)
+[错误代码汇总](/products/spot/errors#消息--1010-收到了错误消息--2010-新订单被拒绝-2011-撤销订单被拒绝还有--2038-保留优先权的修改订单被拒绝)
 文档中的错误消息。
 
 | 拒绝原因 (`r`)                         | 错误信息                                                        |

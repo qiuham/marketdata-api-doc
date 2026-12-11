@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/wallet/private-add_to_address_book
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:28.748259
+updated_at: 2026-12-11 19:02:46.034177
 ---
 
 # private/add_to_address_book
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Adds a new address to the address book. The address book allows you to store addresses for withdrawals, along with beneficiary information for compliance purposes.
 

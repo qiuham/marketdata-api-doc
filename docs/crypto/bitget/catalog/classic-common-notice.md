@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/classic-common-notice
 api_type: REST
-updated_at: 2026-12-10 19:07:05.928710
+updated_at: 2026-12-11 19:04:29.274862
 ---
 
 # Classic Notice API

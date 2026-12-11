@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/block-rfq/private-get_block_rfq_quotes
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:13.869819
+updated_at: 2026-12-11 19:02:43.737240
 ---
 
 # private/get_block_rfq_quotes
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > **Maker method**
 

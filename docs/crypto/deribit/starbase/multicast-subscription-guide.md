@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/multicast-subscription-guide
 api_type: Starbase
-updated_at: 2026-12-10 19:05:09.090083
+updated_at: 2026-12-11 19:02:42.512889
 ---
 
 # Multicast Subscription Guide
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Step-by-step procedure to subscribe and unsubscribe from Starbase UDP multicast market data feeds, including channel discovery and IGMP setup.
 

@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/trading/private-get_mmp_status
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:24.756930
+updated_at: 2026-12-11 19:02:45.557974
 ---
 
 # private/get_mmp_status
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Retrieves Market Maker Protection (MMP) status for a triggered index or MMP group. Returns the live MMP state including whether MMP is enabled or triggered, remaining frozen time (if triggered), whether quoting is currently allowed, and any active freeze conditions.
 

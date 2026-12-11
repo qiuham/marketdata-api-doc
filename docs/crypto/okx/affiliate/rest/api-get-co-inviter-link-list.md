@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#affiliate-rest-api-get-co-inviter-link-list
 anchor_id: affiliate-rest-api-get-co-inviter-link-list
 api_type: REST
-updated_at: 2026-12-10 19:03:34.340853
+updated_at: 2026-12-11 19:01:39.674034
 ---
 
 # Get co-inviter link list

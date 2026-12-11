@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/interface/hideToast
 api_type: Guide
-updated_at: 2026-12-10 18:50:44.914761
+updated_at: 2026-12-11 18:51:51.102074
 ---
 
 # bn.hideToast

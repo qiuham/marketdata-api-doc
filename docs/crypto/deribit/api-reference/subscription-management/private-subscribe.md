@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/subscription-management/private-subscribe
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:21.110351
+updated_at: 2026-12-11 19:02:45.069016
 ---
 
 # private/subscribe
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Subscribe to one or more channels. The name of the channel determines what information will be provided, and in what form.
 

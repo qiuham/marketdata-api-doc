@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/combo-books/public-get_combo_ids
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:16.473194
+updated_at: 2026-12-11 19:02:44.152926
 ---
 
 # public/get_combo_ids
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Retrieves combo IDs for a required settlement `currency`. `"any"` is not accepted here — use `public/get_combos` with `currency=any` for active combos across currencies.
 

@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/reference-data
 api_type: Starbase
-updated_at: 2026-12-10 19:05:06.683801
+updated_at: 2026-12-11 19:02:42.082457
 ---
 
 # Starbase Reference Data and Instrument Definitions
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Instrument metadata for the Starbase Binary API, including InstrumentDefinition fields, index and mark price sources, and quantityExponent snapshot behavior.
 

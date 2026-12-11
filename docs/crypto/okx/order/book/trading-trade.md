@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-trade
 anchor_id: order-book-trading-trade
 api_type: API
-updated_at: 2026-12-10 19:03:28.557439
+updated_at: 2026-12-11 19:01:34.164478
 ---
 
 # Trade
@@ -4551,17 +4551,6 @@ When amending the order through Web/APP and the amendment failed, `-1` will be r
 `no`  
 Only applicable to `EVENTS`  
 > riskBypassResult | String | Only applicable to specific users. For details, please contact your relationship manager (RM). Returns `""` when not applicable.  
-`1`: Risk Bypass successfully applied  
-`2`: IMR Gate Ratio below eligibility threshold  
-`3`: Adjusted equity below minimum threshold  
-`4`: Borrowing limit exceeded  
-`5`: Per-order value limit exceeded  
-`6`: Cumulative Risk Bypass order value limit exceeded  
-`7`: Platform-level Risk Bypass disabled  
-`8`: Order type not supported by Risk Bypass  
-`9`: Auto-borrow disabled in Multi-currency margin or Portfolio margin  
-`10`: Multiple margin currencies included in a batch request under Spot mode or Futures mode  
-`11`: Risk Bypass temporarily unavailable  
 For market orders, it's likely the orders channel will show order state as "filled" while showing the "last filled quantity (fillSz)" as 0.  In exceptional cases, the same message may be sent multiple times (perhaps with the different uTime) . The following guidelines are advised:  
   
 1\. If a `tradeId` is present, it means a fill. Each `tradeId` should only be returned once per instrument ID, and the later messages that have the same `tradeId` should be discarded.  

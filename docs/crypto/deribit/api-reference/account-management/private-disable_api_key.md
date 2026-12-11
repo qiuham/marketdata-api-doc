@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-disable_api_key
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:09.936088
+updated_at: 2026-12-11 19:02:42.785580
 ---
 
 # private/disable_api_key
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Disables an API key, preventing it from being used to authenticate API requests. The key remains in your account but cannot be used until it is re-enabled.
 

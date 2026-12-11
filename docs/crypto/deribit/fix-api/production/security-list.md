@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/security-list
 api_type: FIX
-updated_at: 2026-12-10 19:05:01.980291
+updated_at: 2026-12-11 19:02:41.103227
 ---
 
 # Security List(y) (Production FIX API)
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > SecurityList(y) is the server response containing the tradable instrument catalogue for the Deribit production FIX API, returned per SecurityListRequest.
 

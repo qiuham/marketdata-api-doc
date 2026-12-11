@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/cfd
 api_type: REST
-updated_at: 2026-12-10 19:07:00.992172
+updated_at: 2026-12-11 19:04:23.861177
 ---
 
 # CFD

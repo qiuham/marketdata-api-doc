@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/session-management/private-disable_cancel_on_disconnect
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:20.591593
+updated_at: 2026-12-11 19:02:44.987225
 ---
 
 # private/disable_cancel_on_disconnect
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Disable Cancel On Disconnect for the connection.
 

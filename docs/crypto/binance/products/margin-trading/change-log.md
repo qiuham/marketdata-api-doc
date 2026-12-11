@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/margin-trading/change-log
 api_type: Changelog
-updated_at: 2026-12-10 18:36:15.287990
+updated_at: 2026-12-11 18:35:34.133354
 ---
 
 # Change Log
@@ -308,7 +308,7 @@ Effective at **2026-05-07 08:00 (UTC)**
 **REST API**
 
 - Updated documentation for REST API regarding
-  [Signed Endpoints examples for placing an order](./general-info.md#signed-endpoint-examples-for-post-apiv3order).
+  [Signed Endpoints examples for placing an order](./general-info.md#signed-endpoint-examples-for-post-apiv3order---hmac-keys).
 
 ## 2025-11-10
 
@@ -329,12 +329,12 @@ Effective at **2026-05-07 08:00 (UTC)**
     listenToken.
 - The [User Data Stream](/products/margin-trading/trade-data-stream) documentation will remain as
   reference for the payloads users can receive:
-  - [Account Update](/products/margin-trading/trade-data-stream#Event-Account-Update):
+  - [Account Update](/products/margin-trading/trade-data-stream#event-account-update):
     outboundAccountPosition is sent any time an account balance has changed and contains the assets
     that were possibly changed by the event that generated the balance change.
-  - [Balance Update](/products/margin-trading/trade-data-stream#Event-Balance-Update): Balance
+  - [Balance Update](/products/margin-trading/trade-data-stream#event-balance-update): Balance
     Update occurs when transfer of funds between accounts.
-  - [Order Update](/products/margin-trading/trade-data-stream#Event-Order-Update): Orders are
+  - [Order Update](/products/margin-trading/trade-data-stream#event-order-update): Orders are
     updated with the executionReport event.
 
 ## 2025-10-06
@@ -345,7 +345,7 @@ Effective at **2026-05-07 08:00 (UTC)**
   - The related documents will also be removed together with the feature removal.
   - Users are recommended to move to the new listen token subscription method below.
 - New user data stream subscription with
-  [Websocket API](/products/spot/websocket-api/general-api-information) released:
+  [Websocket API](/products/spot/web-socket-api#general-api-information) released:
   - POST /sapi/v1/userListenToken : Create a new user data stream and return a listenToken.
   - method userDataStream.subscribe.listenToken : Subscribe to the user data stream using
     listenToken.
@@ -893,9 +893,9 @@ ISOLATED MARGIN
   杠杆用户数据流推送的事件类型：
   - 账户更新（Account Update）、余额更新（Balance Update）和订单更新（Order
     Update）采用与旧版杠杆交易数据流（Margin Trade Data Stream）相同的负载格式：
-    - [账户更新](/products/spot/user-data-stream#account-update)
-    - [余额更新](/products/spot/user-data-stream#balance-update)
-    - [订单更新](/products/spot/user-data-stream#order-update)
+    - [账户更新](/products/spot/user-data-stream#账户更新)
+    - [余额更新](/products/spot/user-data-stream#余额更新)
+    - [订单更新](/products/spot/user-data-stream#订单更新)
   - 新增两种事件类型：
     - `marginLevelChange`（风险率变动）
 
@@ -1055,7 +1055,8 @@ ISOLATED MARGIN
 
 **REST API**
 
-- 更新了 REST API 文档中有关于 [签名请求示例](./general-info.md#post-apiv3order-的签名示例) 的部分。
+- 更新了 REST API 文档中有关于 [签名请求示例](./general-info.md#post-apiv3order-的示例---hmac-keys)
+  的部分。
 
 ## 2025-11-10
 
@@ -1081,7 +1082,7 @@ ISOLATED MARGIN
   - 该功能将会在不久的将来从我们系统里移除，具体时间另行通知。
   - 相关文档也会随之全部删除.
   - 建议用户使用以下已经发布的新的用户数据流订阅方式。
-- 新的用户数据流订阅方式采用 [Websocket API](/products/spot/websocket-api/general-api-information)
+- 新的用户数据流订阅方式采用 [Websocket API](/products/spot/web-socket-api#general-api-information)
   连接方式，包含如下:
   - POST /sapi/v1/userListenToken : 创建一个新的用户数据流并返回一个listenToken令牌。
   - 方法 userDataStream.subscribe.listenToken : 使用生成的listenToken订阅用户数据流。

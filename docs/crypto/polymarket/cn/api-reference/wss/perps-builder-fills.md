@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/api-reference/wss/perps-builder-fills'
-updated_at: 2026-12-10
+updated_at: 2026-12-11
 ---
 
 # Builder Fills

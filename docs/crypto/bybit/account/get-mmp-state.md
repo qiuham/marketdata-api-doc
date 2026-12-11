@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/account/get-mmp-state
 api_type: Account
-updated_at: 2026-12-10 18:53:24.177718
+updated_at: 2026-12-11 18:54:39.422253
 ---
 
 # Get MMP State

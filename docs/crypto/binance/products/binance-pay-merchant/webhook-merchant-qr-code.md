@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/webhook-merchant-qr-code
 api_type: Guide
-updated_at: 2026-12-10 18:38:59.972631
+updated_at: 2026-12-11 18:38:33.581498
 ---
 
 # Merchant QR Code Notification
@@ -100,7 +100,7 @@ Webhook is sent **after** user submits amount.
 | **Attributes**    | **Type** | **Required** | **Limitation**                      | **Description**                                                                 |
 | ----------------- | -------- | ------------ | ----------------------------------- | ------------------------------------------------------------------------------- |
 | **returnCode**    | string   | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | result code of notification processing, if process fail, Binance Pay will retry |
-| **returnMessage** | string   | N            | -                                   | return message [refer to](#returnMessage)                                       |
+| **returnMessage** | string   | N            | -                                   | return message [refer to](#returnmessage-object-for-error-case)                 |
 
 ```json
 {
@@ -269,7 +269,7 @@ Webhook is sent **after** user submits amount.
 | **Attributes**    | **Type** | **Required** | **Limitation**                      | **Description**                                                                 |
 | ----------------- | -------- | ------------ | ----------------------------------- | ------------------------------------------------------------------------------- |
 | **returnCode**    | string   | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | result code of notification processing, if process fail, Binance Pay will retry |
-| **returnMessage** | string   | N            | -                                   | return message [refer to](#returnMessage)                                       |
+| **returnMessage** | string   | N            | -                                   | return message [refer to](#returnmessage-object-for-error-case)                 |
 
 ```json
 {

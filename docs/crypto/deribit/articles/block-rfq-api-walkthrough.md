@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/block-rfq-api-walkthrough
 api_type: Guide
-updated_at: 2026-12-10 19:04:44.616558
+updated_at: 2026-12-11 19:02:39.812481
 ---
 
 # Deribit Block RFQ API Walkthrough
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Step-by-step Block RFQ API walkthrough for requesting quotes on large trades from Deribit market makers and executing multi-leg strategies.
 

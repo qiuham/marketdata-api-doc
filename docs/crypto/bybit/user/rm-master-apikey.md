@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/user/rm-master-apikey
 api_type: REST
-updated_at: 2026-12-10 18:56:15.472789
+updated_at: 2026-12-11 18:56:31.369193
 ---
 
 # Delete Master API Key

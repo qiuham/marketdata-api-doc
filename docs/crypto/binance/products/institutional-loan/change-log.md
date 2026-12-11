@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/institutional-loan/change-log
 api_type: Changelog
-updated_at: 2026-12-10 18:36:33.512230
+updated_at: 2026-12-11 18:35:49.690360
 ---
 
 # Change Log
@@ -28,8 +28,8 @@ updated_at: 2026-12-10 18:36:33.512230
 - **The following change to REST API will occur at approximately 2026-01-15 07:00 UTC:** <br>When
   calling endpoints that require signatures, percent-encode payloads before computing signatures.
   Requests that do not follow this order will be rejected with
-  [`-1022 INVALID_SIGNATURE`](./error-code.md#-1022-invalid_signature). Please review and update
-  your signing logic accordingly.
+  [`-1022 INVALID_SIGNATURE`](/products/wallet/error-code#-1022-invalid_signature). Please review
+  and update your signing logic accordingly.
 
 ### REST API
 
@@ -133,7 +133,7 @@ updated_at: 2026-12-10 18:36:33.512230
 
 - **以下有关于REST API变更将在 2026-01-15 07:00 UTC 发生:** <br>
   调用需要签名的接口时，请在计算签名之前对 payload 进行百分比编码（percent-encode）。不符合此顺序的请求将被拒绝，并返回错误代码
-  [`-1022 签名不正确`](./error-code.md#-1022-invalid_signature)。请检查并相应地更新您代码中的签名逻辑部分。
+  [`-1022 签名不正确`](/products/wallet/error-code#-1022-invalid_signature)。请检查并相应地更新您代码中的签名逻辑部分。
 
 ### REST API
 

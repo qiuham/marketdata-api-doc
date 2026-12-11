@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/management/workspace-member-management
 api_type: Guide
-updated_at: 2026-12-10 18:42:38.054257
+updated_at: 2026-12-11 18:42:41.503186
 ---
 
 # Workspace Member Management

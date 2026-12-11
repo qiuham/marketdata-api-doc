@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/authentication/private-logout
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:09.447107
+updated_at: 2026-12-11 19:02:42.662191
 ---
 
 # private/logout
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Gracefully terminate the current WebSocket connection and optionally invalidate all tokens associated with the session.
 

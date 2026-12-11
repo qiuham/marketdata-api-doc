@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-delete_member
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:09.914403
+updated_at: 2026-12-11 19:02:42.808469
 ---
 
 # private/delete_member
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Deletes a Direct Access member from the account. Returns the resulting list of all members
 configured for the account.

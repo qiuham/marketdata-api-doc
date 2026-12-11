@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/block-trade/private-get_broker_trade_requests
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:15.370507
+updated_at: 2026-12-11 19:02:43.964985
 ---
 
 # private/get_broker_trade_requests
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > **Broker Method** Provides a list of broker Block Trade requests including pending approvals, declined trades, and expired trades. `timestamp` and `nonce` received in response can be used to approve or reject the pending broker Block Trade. This method takes no parameters.
 

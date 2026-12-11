@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/user/userorderskindcurrencyinterval
 api_type: WebSocket
-updated_at: 2026-12-10 19:04:57.079665
+updated_at: 2026-12-11 19:02:40.600406
 ---
 
 # user.orders.(kind).(currency).(interval)
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > User order updates across all instruments for a given kind and currency (aggregated).
 

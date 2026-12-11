@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/user/userordersinstrument_nameinterval
 api_type: WebSocket
-updated_at: 2026-12-10 19:04:56.898703
+updated_at: 2026-12-11 19:02:40.597583
 ---
 
 # user.orders.(instrument_name).(interval)
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > User order updates for a specific instrument (aggregated).
 

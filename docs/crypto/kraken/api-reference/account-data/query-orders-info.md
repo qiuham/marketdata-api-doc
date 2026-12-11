@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/account-data/query-orders-info'
-updated_at: 2026-12-10
+updated_at: 2026-12-11
 ---
 
 # Query Orders Info
@@ -449,6 +449,40 @@ components:
         reduce_only:
           description: Indicates a reduce-only order. Only present if `true`.
           type: boolean
+        group_id:
+          description: >-
+            ID of the order group the order belongs to. Only present for orders
+            in a group.
+          type: string
+        group_type:
+          description: |
+            Type of the order group. Only present for orders in a group.
+              * `oco` one-cancels-other
+              * `oto` one-triggers-other
+              * `bracket` bracket
+              * `unknown` group type not known to this API version
+          type: string
+          enum:
+            - oco
+            - oto
+            - bracket
+            - unknown
+        group_role:
+          description: >
+            Role of the order within its group. Only present for orders in a
+            group.
+              * `primary`
+              * `secondary`
+              * `child`
+              * `template`
+              * `unknown` group role not known to this API version
+          type: string
+          enum:
+            - primary
+            - secondary
+            - child
+            - template
+            - unknown
         strategy_id:
           description: >-
             ID of the strategy that placed the order, for child orders of a
@@ -480,6 +514,7 @@ components:
               * `stopped` triggered by stop price
               * `touched` triggered by touch price
               * `liquidated` liquidation
+              * `creditliquidated` credit liquidation
               * `partial` partial fill
               * `amended` order parameters modified
           type: string
@@ -490,7 +525,7 @@ components:
           type: string
           nullable: true
         oflags:
-          $ref: '#/components/schemas/oflags'
+          $ref: '#/components/schemas/oflags-response'
         trades:
           description: >-
             List of trade IDs related to order (if trades info requested and
@@ -643,6 +678,40 @@ components:
         reduce_only:
           description: Indicates a reduce-only order. Only present if `true`.
           type: boolean
+        group_id:
+          description: >-
+            ID of the order group the order belongs to. Only present for orders
+            in a group.
+          type: string
+        group_type:
+          description: |
+            Type of the order group. Only present for orders in a group.
+              * `oco` one-cancels-other
+              * `oto` one-triggers-other
+              * `bracket` bracket
+              * `unknown` group type not known to this API version
+          type: string
+          enum:
+            - oco
+            - oto
+            - bracket
+            - unknown
+        group_role:
+          description: >
+            Role of the order within its group. Only present for orders in a
+            group.
+              * `primary`
+              * `secondary`
+              * `child`
+              * `template`
+              * `unknown` group role not known to this API version
+          type: string
+          enum:
+            - primary
+            - secondary
+            - child
+            - template
+            - unknown
         strategy_id:
           description: >-
             ID of the strategy that placed the order, for child orders of a
@@ -673,18 +742,12 @@ components:
               * `stopped` triggered by stop price
               * `touched` triggered by touch price
               * `liquidated` liquidation
+              * `creditliquidated` credit liquidation
               * `partial` partial fill
               * `amended` order parameters modified
           type: string
         oflags:
-          description: |
-            Comma delimited list of order flags:
-              * `post` post-only order (available when ordertype = limit)
-              * `fcib` prefer fee in base currency (default if selling)
-              * `fciq` prefer fee in quote currency (default if buying, mutually exclusive with `fcib`)
-              * `nompp` disable [market price protection](https://support.kraken.com/hc/en-us/articles/201648183-Market-Price-Protection) for market orders
-              * `viqc`  order volumes expressed in quote currency.
-          type: string
+          $ref: '#/components/schemas/oflags-response'
         trades:
           description: >-
             List of trade IDs related to order (if trades info requested and
@@ -726,17 +789,19 @@ components:
         - trailing-stop-limit
         - settle-position
       example: limit
-    oflags:
+    oflags-response:
       description: |
-        Comma delimited list of order flags
-
-          * &bull; `post` post-only order (available when ordertype = limit)
-          * &bull; `fcib` prefer fee in base currency (default if selling)
-          * &bull; `fciq` prefer fee in quote currency (default if buying, mutually exclusive with `fcib`)
-          * &bull; `nompp` (DEPRECATED) — disabling Market Price Protection for market orders is no longer supported. If supplied, the flag is accepted but ignored.
-          * &bull; `viqc`  order volume expressed in quote currency. This option is supported only for buy market orders. Also not available on margin orders.
+        Comma delimited list of order flags:
+          * `post` post-only order (available when ordertype = limit)
+          * `fcib` prefer fee in base currency (default if selling)
+          * `fciq` prefer fee in quote currency (default if buying, mutually exclusive with `fcib`)
+          * `nompp` disable [market price protection](https://support.kraken.com/hc/en-us/articles/201648183-Market-Price-Protection) for market orders
+          * `viqc`  order volumes expressed in quote currency.
+          * `iceberg` iceberg order
+          * `triggered_by_automation` placed by an automated system rather than directly by you
+          * `instant-settle` leveraged order that settles into spot on fill instead of leaving an open position
+          * `ipo` placed as an IPO order
       type: string
-      example: post
   securitySchemes:
     API-Key:
       type: apiKey

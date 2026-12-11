@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/quick-start
 api_type: Guide
-updated_at: 2026-12-10 18:35:56.771217
+updated_at: 2026-12-11 18:35:09.450368
 ---
 
 # Quick Start
@@ -47,8 +47,8 @@ This guide is your swift-start navigator, providing a clear path within the Mini
 
 Before diving into development, equip yourself with Binance Devtools.
 
-Jump to [download](download) to get our streamlined installer. Post installation, you can login the
-Binance Devtools with your Binance credentials.
+Jump to [download](devtools/download-stable) to get our streamlined installer. Post installation,
+you can login the Binance Devtools with your Binance credentials.
 
 ## Generate Your Mini Program
 
@@ -85,8 +85,8 @@ voila! Use your Binance app to scan the QR code and immerse yourself in the mini
 
 ## Showcase Your App
 
-Upload the mini-program files using [Binance Devtools](../mp-ide-docs/docs/public/download-stable).
-The minute upload is successful, your current version details will pop up in the backend.
+Upload the mini-program files using [Binance Devtools](devtools/download-stable). The minute upload
+is successful, your current version details will pop up in the backend.
 
 ![ide-upload-mp](/img/mini-program/ide-upload-mp.png)
 
@@ -140,8 +140,8 @@ This guide is your swift-start navigator, providing a clear path within the Mini
 
 Before diving into development, equip yourself with Binance Devtools.
 
-Jump to [download](download) to get our streamlined installer. Post installation, you can login the
-Binance Devtools with your Binance credentials.
+Jump to [download](devtools/download-stable) to get our streamlined installer. Post installation,
+you can login the Binance Devtools with your Binance credentials.
 
 ## Generate Your Mini Program
 
@@ -178,8 +178,8 @@ voila! Use your Binance app to scan the QR code and immerse yourself in the mini
 
 ## Showcase Your App
 
-Upload the mini-program files using [Binance Devtools](../mp-ide-docs/docs/public/download-stable).
-The minute upload is successful, your current version details will pop up in the backend.
+Upload the mini-program files using [Binance Devtools](devtools/download-stable). The minute upload
+is successful, your current version details will pop up in the backend.
 
 ![ide-upload-mp](/img/mini-program/ide-upload-mp.png)
 

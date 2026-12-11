@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/mmprotection-limits-result
 api_type: FIX
-updated_at: 2026-12-10 19:05:04.778077
+updated_at: 2026-12-11 19:02:41.517391
 ---
 
 # MMProtection Limits Result (MR) (Production FIX API)
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > MMProtectionLimitsResult(MR) is the server response with current MMP settings or a reject on the Deribit production FIX market maker protection endpoint.
 

@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/getting_started/order_groups'
-updated_at: 2026-12-10
+updated_at: 2026-12-11
 ---
 
 # Order Groups
@@ -42,6 +42,18 @@ A group enters the triggered state when:
 A **Reset** clears the triggered state and the rolling volume counter, returning the group to active.
 
 **Delete** removes the group entirely and cancels all resting orders in it.
+
+## Market Multipliers
+
+By default every filled contract adds 1 to its group's rolling total. A multiplier changes that for one market: each contract filled there adds `multiplier` to the rolling total, so a fill of 10 contracts in a market with a multiplier of 5 counts as 50 against the limit.
+
+* Multipliers are whole numbers from 0 to 10,000 and are set per subaccount and market, not per group. Every order group of that subaccount uses them.
+* A multiplier of 0 exempts the market: its fills never count toward a limit. Setting 1 restores the default.
+* A new multiplier applies to fills after the update. Contracts already counted in the rolling window keep the weight they were filled at.
+* A market's multiplier is cleared when the market settles.
+* Multipliers are available on prediction markets only.
+
+Multipliers are set and listed over REST with [Update Order Group Multiplier](https://docs.kalshi.com/api-reference/order-groups/update-order-group-multiplier.md) and [Get Order Group Multipliers](https://docs.kalshi.com/api-reference/order-groups/get-order-group-multipliers.md).
 
 ## Error Handling
 

@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/order-mass-status-request
 api_type: FIX
-updated_at: 2026-12-10 19:05:03.008176
+updated_at: 2026-12-11 19:02:41.421966
 ---
 
 # Order Mass Status Request(AF) (Production FIX API)
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > OrderMassStatusRequest(AF) requests the current status of many open orders in a single call on the Deribit production FIX API for efficient reconciliation.
 

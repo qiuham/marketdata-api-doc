@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/block-trade/private-get_block_trades
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:15.554235
+updated_at: 2026-12-11 19:02:43.916197
 ---
 
 # private/get_block_trades
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Returns a list of the user's Block Trades and Block RFQ trades. If currency is not provided, returns Block Trades and Block RFQ trades for all currencies. `block_rfq_id` can be provided to receive the Block RFQ trades related to that particular Block RFQ.
 

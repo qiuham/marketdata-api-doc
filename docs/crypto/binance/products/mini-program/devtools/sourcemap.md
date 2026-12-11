@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/devtools/sourcemap
 api_type: Guide
-updated_at: 2026-12-10 18:43:15.135232
+updated_at: 2026-12-11 18:43:00.488010
 ---
 
 # Source Map

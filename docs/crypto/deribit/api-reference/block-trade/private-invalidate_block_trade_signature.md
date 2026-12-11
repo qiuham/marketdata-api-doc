@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/block-trade/private-invalidate_block_trade_signature
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:15.745639
+updated_at: 2026-12-11 19:02:44.032326
 ---
 
 # private/invalidate_block_trade_signature
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Invalidates a Block Trade signature, effectively cancelling the Block Trade. This can be called at any time before [private/execute_block_trade](https://docs.deribit.com/api-reference/block-trade/private-execute_block_trade) is called.
 

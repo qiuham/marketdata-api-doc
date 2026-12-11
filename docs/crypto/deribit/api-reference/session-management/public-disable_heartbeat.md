@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/session-management/public-disable_heartbeat
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:21.040034
+updated_at: 2026-12-11 19:02:45.029326
 ---
 
 # public/disable_heartbeat
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Stop sending heartbeat messages. This method takes no parameters.
 

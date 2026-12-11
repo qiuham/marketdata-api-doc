@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/mmprotection-limits
 api_type: FIX
-updated_at: 2026-12-10 19:05:03.386248
+updated_at: 2026-12-11 19:02:41.495647
 ---
 
 # MMProtection Limits (MM) (Production FIX API)
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > MMProtectionLimits(MM) sets market maker protection thresholds such as quantity, delta, and frozen time on the Deribit production FIX API endpoint.
 

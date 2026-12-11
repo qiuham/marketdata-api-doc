@@ -2,15 +2,26 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/testnet/CHANGELOG
 api_type: Changelog
-updated_at: 2026-12-10 18:41:16.258161
+updated_at: 2026-12-11 18:41:12.922555
 ---
 
 # CHANGELOG for Binance SPOT Testnet
 
-**Last Updated: 2026-12-03**
+**Last Updated: 2026-12-11**
 
 **Note:** All features here will only apply to the [SPOT Testnet](https://testnet.binance.vision/).
 This is not always synced with the live exchange.
+
+### 2026-12-11
+
+The following will occur **today at approximately 10:00 UTC**.
+
+- The update speed of the below SBE Market Data Streams will be changed **from 20ms to 10ms**:
+  - SBE Market Data Streams:
+    [Diff Depth Streams](/products/spot/testnet/sbe-market-data-streams#diff-depth-streams)
+  - FIX SBE: [MarketDataIncrementalDepth](/products/spot/testnet/fix-api#marketdataincrementaldepth)
+
+---
 
 ### 2026-12-03
 
@@ -2003,10 +2014,21 @@ User Data Stream:
 
 # CHANGELOG for Binance SPOT Testnet
 
-**Last Updated: 2026-12-03**
+**Last Updated: 2026-12-11**
 
 **Note:** All features here will only apply to the [SPOT Testnet](https://testnet.binance.vision/).
 This is not always synced with the live exchange.
+
+### 2026-12-11
+
+The following will occur **today at approximately 10:00 UTC**.
+
+- The update speed of the below SBE Market Data Streams will be changed **from 20ms to 10ms**:
+  - SBE Market Data Streams:
+    [Diff Depth Streams](/products/spot/testnet/sbe-market-data-streams#diff-depth-streams)
+  - FIX SBE: [MarketDataIncrementalDepth](/products/spot/testnet/fix-api#marketdataincrementaldepth)
+
+---
 
 ### 2026-12-03
 

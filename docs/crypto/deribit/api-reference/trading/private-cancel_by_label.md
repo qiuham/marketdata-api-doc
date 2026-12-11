@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/trading/private-cancel_by_label
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:23.368289
+updated_at: 2026-12-11 19:02:45.456079
 ---
 
 # private/cancel_by_label
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Cancels all orders (including trigger orders) that have a specific label. This is useful for managing groups of related orders that share the same label.
 

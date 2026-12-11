@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/funding/get-withdrawal-addresses'
-updated_at: 2026-12-10
+updated_at: 2026-12-11
 ---
 
 # Get Withdrawal Addresses

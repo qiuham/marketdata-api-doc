@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-payout
 api_type: Guide
-updated_at: 2026-12-10 18:39:43.424174
+updated_at: 2026-12-11 18:39:20.645119
 ---
 
 # Batch Payout
@@ -111,12 +111,12 @@ POST /binancepay/openapi/payout/transfer
 
 ## Response Parameters
 
-| **Attributes**   | **Type**               | **Required** | **Limitation**                      | **Description**                                |
-| ---------------- | ---------------------- | ------------ | ----------------------------------- | ---------------------------------------------- |
-| **status**       | string                 | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                      |
-| **code**         | string                 | Y            | -                                   | request result code, [refer to ](#result-code) |
-| **data**         | PayoutTransferResponse | N            | -                                   | response body, [refer to](#payout-response)    |
-| **errorMessage** | string                 | N            | maximum length 256                  |                                                |
+| **Attributes**   | **Type**               | **Required** | **Limitation**                      | **Description**                                    |
+| ---------------- | ---------------------- | ------------ | ----------------------------------- | -------------------------------------------------- |
+| **status**       | string                 | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                          |
+| **code**         | string                 | Y            | -                                   | request result code, [refer to ](#result-code)     |
+| **data**         | PayoutTransferResponse | N            | -                                   | response body, [refer to](#payouttransferresponse) |
+| **errorMessage** | string                 | N            | maximum length 256                  |                                                    |
 
 ## Child Attribute
 
@@ -311,12 +311,12 @@ POST /binancepay/openapi/payout/transfer
 
 ## Response Parameters
 
-| **Attributes**   | **Type**               | **Required** | **Limitation**                      | **Description**                                |
-| ---------------- | ---------------------- | ------------ | ----------------------------------- | ---------------------------------------------- |
-| **status**       | string                 | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                      |
-| **code**         | string                 | Y            | -                                   | request result code, [refer to ](#result-code) |
-| **data**         | PayoutTransferResponse | N            | -                                   | response body, [refer to](#payout-response)    |
-| **errorMessage** | string                 | N            | maximum length 256                  |                                                |
+| **Attributes**   | **Type**               | **Required** | **Limitation**                      | **Description**                                    |
+| ---------------- | ---------------------- | ------------ | ----------------------------------- | -------------------------------------------------- |
+| **status**       | string                 | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                          |
+| **code**         | string                 | Y            | -                                   | request result code, [refer to ](#result-code)     |
+| **data**         | PayoutTransferResponse | N            | -                                   | response body, [refer to](#payouttransferresponse) |
+| **errorMessage** | string                 | N            | maximum length 256                  |                                                    |
 
 ## Child Attribute
 

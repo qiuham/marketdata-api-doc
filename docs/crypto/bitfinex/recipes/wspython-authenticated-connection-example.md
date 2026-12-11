@@ -10,7 +10,7 @@ provider_name: Bitfinex
 product: api
 product_id: bitfinex
 source_url: 'https://docs.bitfinex.com/recipes/wspython-authenticated-connection-example'
-updated_at: 2026-12-10
+updated_at: 2026-12-11
 ---
 
 # [WS][Python] Authenticated connection example

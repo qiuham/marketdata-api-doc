@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/market-data/charttradesinstrument_nameresolution
 api_type: WebSocket
-updated_at: 2026-12-10 19:04:51.937468
+updated_at: 2026-12-11 19:02:40.252440
 ---
 
 # chart.trades.(instrument_name).(resolution)
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Publicly available market data used to generate a TradingView trade candle chart.
 

@@ -2,13 +2,13 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/devtools/storage
 api_type: Guide
-updated_at: 2026-12-10 18:43:12.562254
+updated_at: 2026-12-11 18:42:57.129287
 ---
 
 # Storage Panel
 
 The Storage Panel serves to display the data storage of the current project after utilizing the
-[bn.setStorage](/products/mini-program/framework/api#mpservicesetstorage) command.
+[bn.setStorage](/products/mini-program/framework/api/storage/setStorage) command.
 
 In the Storage Panel, you can perform tasks such as deleting (by pressing the delete key), adding,
 and modifying data directly.
@@ -20,7 +20,7 @@ and modifying data directly.
 # Storage Panel
 
 The Storage Panel serves to display the data storage of the current project after utilizing the
-[bn.setStorage](/products/mini-program/framework/api#mpservicesetstorage) command.
+[bn.setStorage](/products/mini-program/framework/api/storage/setStorage) command.
 
 In the Storage Panel, you can perform tasks such as deleting (by pressing the delete key), adding,
 and modifying data directly.

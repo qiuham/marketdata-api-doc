@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/list-instruments
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:07.176052
+updated_at: 2026-12-11 19:02:42.233767
 ---
 
 # List Instruments
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Returns the list of tradeable instruments, including `index_id` and `product_group`, optionally filtered by base currency, instrument kind, expiration status, instrument id, product group, and lifecycle state.
 

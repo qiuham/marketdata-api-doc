@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-change_scope_in_api_key
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:09.634469
+updated_at: 2026-12-11 19:02:42.717102
 ---
 
 # private/change_scope_in_api_key
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Updates the scope (permissions) for an existing API key. The scope determines which operations the API key can perform (e.g., read-only, read-write, trading, etc.).
 

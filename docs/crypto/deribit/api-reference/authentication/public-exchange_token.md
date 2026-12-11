@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/authentication/public-exchange_token
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:09.429175
+updated_at: 2026-12-11 19:02:42.614541
 ---
 
 # public/exchange_token
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Generates a token for a new subject id. This method can be used to switch between subaccounts.
 

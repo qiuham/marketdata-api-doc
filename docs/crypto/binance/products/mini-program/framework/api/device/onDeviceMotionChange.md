@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/device/onDeviceMotionChange
 api_type: Guide
-updated_at: 2026-12-10 18:51:22.348638
+updated_at: 2026-12-11 18:52:31.037918
 ---
 
 # bn.onDeviceMotionChange

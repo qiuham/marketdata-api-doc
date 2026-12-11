@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/platform/platform_statepublic_methods_state
 api_type: WebSocket
-updated_at: 2026-12-10 19:04:46.736952
+updated_at: 2026-12-11 19:02:39.985288
 ---
 
 # platform_state.public_methods_state
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Notifications indicating whether unauthenticated (public) requests are currently allowed.
 

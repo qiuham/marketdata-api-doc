@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/order-book-maintenance
 api_type: Starbase
-updated_at: 2026-12-10 19:05:06.227861
+updated_at: 2026-12-11 19:02:41.981287
 ---
 
 # Maintaining the order book
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Maintain order books using the Starbase Binary API including Buy Put, Sell Put, Buy Amount Reduced, Sell Amount Reduced, and Order Delete messages.
 

@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/market-data/deribit_price_indexindex_name
 api_type: WebSocket
-updated_at: 2026-12-10 19:04:49.630329
+updated_at: 2026-12-11 19:02:40.167333
 ---
 
 # deribit_price_index.(index_name)
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Deribit index price updates for the given `index_name` (current index value).
 

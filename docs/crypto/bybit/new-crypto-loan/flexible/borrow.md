@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/new-crypto-loan/flexible/borrow
 api_type: REST
-updated_at: 2026-12-10 18:55:27.129770
+updated_at: 2026-12-11 18:55:58.460813
 ---
 
 # Borrow

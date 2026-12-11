@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/mass-quotes
 api_type: Starbase
-updated_at: 2026-12-10 19:05:05.981221
+updated_at: 2026-12-11 19:02:41.986182
 ---
 
 # Mass Quotes
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Submit many two-sided quotes in one Starbase Binary API message with MassQuoteRequest, MassQuoteResponse, and MassQuoteReject message details.
 

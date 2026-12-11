@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-order-create-v2
 api_type: Guide
-updated_at: 2026-12-10 18:39:56.675232
+updated_at: 2026-12-11 18:39:35.201902
 ---
 
 # Create Order
@@ -150,7 +150,7 @@ Create Order in Fiat
 | ---------------- | ----------- | ------------ | ----------------------------------- | ---------------------------------------------- |
 | **status**       | string      | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                      |
 | **code**         | string      | Y            | -                                   | request result code, [refer to ](#result-code) |
-| **data**         | OrderResult | N            | -                                   | response body, [refer to](#order-result)       |
+| **data**         | OrderResult | N            | -                                   | response body, [refer to](#orderresult)        |
 | **errorMessage** | string(256] | N            | -                                   |                                                |
 
 ## Child Attribute
@@ -402,7 +402,7 @@ Create Order in Fiat
 | ---------------- | ----------- | ------------ | ----------------------------------- | ---------------------------------------------- |
 | **status**       | string      | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                      |
 | **code**         | string      | Y            | -                                   | request result code, [refer to ](#result-code) |
-| **data**         | OrderResult | N            | -                                   | response body, [refer to](#order-result)       |
+| **data**         | OrderResult | N            | -                                   | response body, [refer to](#orderresult)        |
 | **errorMessage** | string(256] | N            | -                                   |                                                |
 
 ## Child Attribute

@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/trading/private-cancel
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:22.764868
+updated_at: 2026-12-11 19:02:45.325862
 ---
 
 # private/cancel
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Cancels a specific order identified by its order ID. The order must be open (not yet filled or cancelled) to be cancelled successfully.
 

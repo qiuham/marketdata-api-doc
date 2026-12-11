@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/announcements/announcements
 api_type: WebSocket
-updated_at: 2026-12-10 19:04:47.658310
+updated_at: 2026-12-11 19:02:40.069896
 ---
 
 # announcements
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > General announcements concerning the Deribit platform.
 

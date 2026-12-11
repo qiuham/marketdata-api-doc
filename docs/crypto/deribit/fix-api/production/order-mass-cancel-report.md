@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/order-mass-cancel-report
 api_type: FIX
-updated_at: 2026-12-10 19:05:02.891695
+updated_at: 2026-12-11 19:02:41.354791
 ---
 
 # Order Mass Cancel Report(r) (Production FIX API)
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > OrderMassCancelReport(r) is the server report confirming or rejecting a mass cancel operation on the Deribit production FIX API, with affected order counts.
 

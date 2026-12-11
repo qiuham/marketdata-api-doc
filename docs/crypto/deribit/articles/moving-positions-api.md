@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/moving-positions-api
 api_type: Guide
-updated_at: 2026-12-10 19:04:44.277012
+updated_at: 2026-12-11 19:02:39.669649
 ---
 
 # Moving Positions
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Transfer open positions between Deribit subaccounts using the API, including required permissions, valuation, and settlement of moved contracts.
 

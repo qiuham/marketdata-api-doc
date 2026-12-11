@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/liquidity-mining/order
 api_type: REST
-updated_at: 2026-12-10 18:54:38.519834
+updated_at: 2026-12-11 18:55:26.845761
 ---
 
 # Get Order Info

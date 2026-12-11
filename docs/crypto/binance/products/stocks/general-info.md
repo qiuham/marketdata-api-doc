@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/stocks/general-info
 api_type: Guide
-updated_at: 2026-12-10 18:34:20.198882
+updated_at: 2026-12-11 18:33:19.993974
 ---
 
 # General Info
@@ -84,7 +84,7 @@ All endpoints in this module share the prefix:
 
 本模块 REST API 的 Base URL、HMAC /
 Ed25519 签名、时间戳、`recvWindow`、限频、SAPI 错误包络等与其他 SAPI 接口族完全一致，详见根级
-[基本信息](../common/sapi/general-info_zh-CN.md)。
+[基本信息](../common/sapi/general-info.md)。
 
 本页仅列出股票交易模块特有的约定。
 
@@ -139,7 +139,7 @@ Ed25519 签名、时间戳、`recvWindow`、限频、SAPI 错误包络等与其�
 
 - 所有枚举字符串值在请求与响应中**一律 UPPERCASE**（`BUY` / `SELL`、`MARKET` / `LIMIT`、`FILLED` /
   `CANCELED`、`RTH` / `EXTENDED` / `24H`）。
-- 完整枚举值集合参见 [通用枚举定义](./common-definition_zh-CN.md)。
+- 完整枚举值集合参见 [通用枚举定义](./common-definition.md)。
 
 ## 手续费
 

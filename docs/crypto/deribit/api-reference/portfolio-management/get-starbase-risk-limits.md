@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/portfolio-management/get-starbase-risk-limits
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:07.283560
+updated_at: 2026-12-11 19:02:42.141302
 ---
 
 # Get Starbase Risk Limits
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Returns the effective position ("risk") limits for the authenticated portfolio, one entry per underlying (currency pair).
 

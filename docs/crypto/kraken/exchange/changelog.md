@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/changelog'
-updated_at: 2026-12-10
+updated_at: 2026-12-11
 ---
 
 # Release notes
@@ -45,6 +45,9 @@ updated_at: 2026-12-10
 
 * Added the optional `refids` filter to [`Ledgers`](https://docs.kraken.com/api-reference/account-data/get-ledgers-info): a JSON array of up to 10 `{ type, id }` objects, where `type` is `trade` or `flexline`. Only the entries booked for those IDs are returned. An `id` that is not an ID of its `type` returns `EGeneral:Invalid arguments`
 * Added the optional `quote` parameter to `Ledgers`: a `{ asset, aclass }` object with `aclass` `currency`. Each entry then carries `quoted_amount` and `quoted_fee`, its `amount` and `fee` in that asset at the entry's time. Both are omitted when no rate exists
+* Documented every ledger `type` and the `subtype` values per type in [`Ledgers`](https://docs.kraken.com/api-reference/account-data/get-ledgers-info) and `QueryLedgers`, including `equityfee`. The `type` filter accepts all of them, for example `type=equityfee`
+* Documented the `creditliquidated` value of `misc` and the `iceberg`, `triggered_by_automation`, `instant-settle` and `ipo` values of `oflags` in the order responses of `OpenOrders`, `ClosedOrders` and `QueryOrders`
+* Documented the `group_id`, `group_type` (`oco`, `oto`, `bracket`) and `group_role` fields in the order responses of `OpenOrders`, `ClosedOrders` and `QueryOrders`. They are only present for orders in a group
 
 ### 8 December 2026 — Spot REST v1
 

@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/Introduction
 api_type: Guide
-updated_at: 2026-12-10 19:06:16.503132
+updated_at: 2026-12-11 19:03:35.863276
 ---
 
 # Introduction

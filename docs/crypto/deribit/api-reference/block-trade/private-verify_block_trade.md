@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/block-trade/private-verify_block_trade
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:17.099327
+updated_at: 2026-12-11 19:02:44.075272
 ---
 
 # private/verify_block_trade
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Verifies and creates a Block Trade signature. This is the first step in the Block Trade workflow - the first party calls this method to generate a signature that must be shared with the second party.
 

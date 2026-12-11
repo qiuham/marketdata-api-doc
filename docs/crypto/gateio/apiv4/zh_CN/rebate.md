@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN/rebate
 api_type: Earn
-updated_at: 2026-12-10 19:01:39.645162
+updated_at: 2026-12-11 19:00:30.523803
 ---
 
 # Rebate

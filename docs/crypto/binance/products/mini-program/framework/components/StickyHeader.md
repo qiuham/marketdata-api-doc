@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/StickyHeader
 api_type: Guide
-updated_at: 2026-12-10 18:46:53.890852
+updated_at: 2026-12-11 18:47:28.002203
 ---
 
 # StickyHeader

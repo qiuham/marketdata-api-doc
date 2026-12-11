@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/portfolio/get-total-resting-order-value'
-updated_at: 2026-12-10
+updated_at: 2026-12-11
 ---
 
 # Get Total Resting Order Value

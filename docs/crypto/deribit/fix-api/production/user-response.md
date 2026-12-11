@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/user-response
 api_type: FIX
-updated_at: 2026-12-10 19:05:03.241417
+updated_at: 2026-12-11 19:02:41.490593
 ---
 
 # User Response(BF) (Production FIX API)
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > UserResponse(BF) is the server response to a UserRequest on the Deribit production FIX API, reporting the current user status after processing.
 

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/caas/market-data-streams
 api_type: WebSocket
-updated_at: 2026-12-10 18:38:25.158752
+updated_at: 2026-12-11 18:38:05.859435
 ---
 
 # Market Data Streams
@@ -54,7 +54,7 @@ Spot and COIN-M do **not** use routed paths. Only USD-M does.
 
 The full stream catalogues are at
 [Spot ws-streams](/catalog/core-trading-spot-trading/api/ws-streams/~),
-[USD-M ws-streams](/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/ws-streams/~) and
+[USD-M ws-streams](/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/ws-streams) and
 [COIN-M ws-streams](/catalog/core-trading-derivatives-trading-coin-m-futures/api/ws-streams/~).
 
 ## How this differs from user data streams
@@ -129,7 +129,7 @@ Spot and COIN-M do **not** use routed paths. Only USD-M does.
 
 The full stream catalogues are at
 [Spot ws-streams](/catalog/core-trading-spot-trading/api/ws-streams/~),
-[USD-M ws-streams](/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/ws-streams/~) and
+[USD-M ws-streams](/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/ws-streams) and
 [COIN-M ws-streams](/catalog/core-trading-derivatives-trading-coin-m-futures/api/ws-streams/~).
 
 ## How this differs from user data streams

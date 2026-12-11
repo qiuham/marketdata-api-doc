@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/binary-api-reference
 api_type: Starbase
-updated_at: 2026-12-10 19:05:05.385741
+updated_at: 2026-12-11 19:02:41.870939
 ---
 
 # Binary API Reference
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Complete reference for the Starbase Binary API, covering SBE encoding, order entry messages, market data channels, and session lifecycle handling.
 

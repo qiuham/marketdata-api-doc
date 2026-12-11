@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-directdebit-query-contract
 api_type: Guide
-updated_at: 2026-12-10 18:40:04.839594
+updated_at: 2026-12-11 18:39:44.116909
 ---
 
 # Direct Debit/Pre Authorization Query Contract
@@ -46,12 +46,12 @@ Query contract by contractId:
 
 ## Response Parameters
 
-| **Attributes**   | **Type**            | **Required** | **Limitation**                      | **Description**                                |
-| ---------------- | ------------------- | ------------ | ----------------------------------- | ---------------------------------------------- |
-| **status**       | string              | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                      |
-| **code**         | string              | Y            | -                                   | request result code, [refer to ](#result-code) |
-| **data**         | QueryContractResult | N            | -                                   | response body, [refer to](#contract-result)    |
-| **errorMessage** | string              | Y            | -                                   |                                                |
+| **Attributes**   | **Type**            | **Required** | **Limitation**                      | **Description**                                 |
+| ---------------- | ------------------- | ------------ | ----------------------------------- | ----------------------------------------------- |
+| **status**       | string              | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                       |
+| **code**         | string              | Y            | -                                   | request result code, [refer to ](#result-code)  |
+| **data**         | QueryContractResult | N            | -                                   | response body, [refer to](#querycontractresult) |
+| **errorMessage** | string              | Y            | -                                   |                                                 |
 
 ## Child Attribute
 
@@ -157,12 +157,12 @@ Query contract by contractId:
 
 ## Response Parameters
 
-| **Attributes**   | **Type**            | **Required** | **Limitation**                      | **Description**                                |
-| ---------------- | ------------------- | ------------ | ----------------------------------- | ---------------------------------------------- |
-| **status**       | string              | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                      |
-| **code**         | string              | Y            | -                                   | request result code, [refer to ](#result-code) |
-| **data**         | QueryContractResult | N            | -                                   | response body, [refer to](#contract-result)    |
-| **errorMessage** | string              | Y            | -                                   |                                                |
+| **Attributes**   | **Type**            | **Required** | **Limitation**                      | **Description**                                 |
+| ---------------- | ------------------- | ------------ | ----------------------------------- | ----------------------------------------------- |
+| **status**       | string              | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                       |
+| **code**         | string              | Y            | -                                   | request result code, [refer to ](#result-code)  |
+| **data**         | QueryContractResult | N            | -                                   | response body, [refer to](#querycontractresult) |
+| **errorMessage** | string              | Y            | -                                   |                                                 |
 
 ## Child Attribute
 

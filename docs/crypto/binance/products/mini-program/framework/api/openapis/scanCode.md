@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/openapis/scanCode
 api_type: Guide
-updated_at: 2026-12-10 18:48:47.174112
+updated_at: 2026-12-11 18:49:37.627313
 ---
 
 # bn.scanCode

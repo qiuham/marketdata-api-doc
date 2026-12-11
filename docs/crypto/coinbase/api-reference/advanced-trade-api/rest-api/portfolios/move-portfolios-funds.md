@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/portfolios/move-portfolios-funds
 api_type: Account
-updated_at: 2026-12-10 18:59:45.390195
+updated_at: 2026-12-11 18:58:46.950927
 ---
 
 # Move Portfolio Funds

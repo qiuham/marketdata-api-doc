@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/openservice/open-service
 api_type: Guide
-updated_at: 2026-12-10 18:42:23.772200
+updated_at: 2026-12-11 18:42:27.434391
 ---
 
 # Open Service

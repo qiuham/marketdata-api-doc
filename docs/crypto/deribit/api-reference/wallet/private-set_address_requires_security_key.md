@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/wallet/private-set_address_requires_security_key
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:30.556171
+updated_at: 2026-12-11 19:02:46.467128
 ---
 
 # private/set_address_requires_security_key
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Sets whether withdrawals to the given address book address require a security key. Returns the updated address book entry.
 

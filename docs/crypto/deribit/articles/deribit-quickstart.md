@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/deribit-quickstart
 api_type: Guide
-updated_at: 2026-12-10 19:04:42.686433
+updated_at: 2026-12-11 19:02:39.345391
 ---
 
 # Quickstart Guide
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Set up the Deribit API environment, send your first authenticated JSON-RPC request, and use the key endpoints to place an order in minutes.
 

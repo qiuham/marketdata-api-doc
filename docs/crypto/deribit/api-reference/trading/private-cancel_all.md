@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/trading/private-cancel_all
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:23.583723
+updated_at: 2026-12-11 19:02:45.345988
 ---
 
 # private/cancel_all
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Cancels all open orders and trigger orders for the authenticated account across all currencies and instrument kinds. This is a bulk cancellation operation useful for quickly clearing all active orders.
 

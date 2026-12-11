@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-get_book_summary_by_instrument
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:17.222627
+updated_at: 2026-12-11 19:02:44.300274
 ---
 
 # public/get_book_summary_by_instrument
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Retrieves summary information such as open interest, 24-hour volume, best bid/ask prices, last trade price, mark price, and other market statistics for a specific instrument.
 

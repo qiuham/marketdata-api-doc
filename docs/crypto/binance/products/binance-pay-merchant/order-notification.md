@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/order-notification
 api_type: Guide
-updated_at: 2026-12-10 18:39:06.623335
+updated_at: 2026-12-11 18:38:41.774489
 ---
 
 # Binance Pay: Order Notification
@@ -50,7 +50,7 @@ event.
 | **openUserId**      | string   | N            | -                                                                                                             | payer unique id                                                       |
 | **passThroughInfo** | string   | N            | -                                                                                                             | pass through info, from the create order api                          |
 | **commission**      | decimal  | Y            | -                                                                                                             | Transaction fees charged. Please refer to your contract for more info |
-| **paymentInfo**     | object   | N            | -                                                                                                             | payment information, [refer to](#paymentInfo-data)                    |
+| **paymentInfo**     | object   | N            | -                                                                                                             | payment information, [refer to](#paymentinfo-data)                    |
 
 ### PaymentInfo Data
 
@@ -59,7 +59,7 @@ event.
 | **Attributes**          | **Type**                 | **Required** | **Limitation** | **Description**                                                                                                                                                                                                                                                                                    |
 | ----------------------- | ------------------------ | ------------ | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **payMethod**           | string                   | Y            | -              | pay method                                                                                                                                                                                                                                                                                         |
-| **paymentInstructions** | list[PaymentInstruction] | Y            | -              | payment instruction list, [refer to](#paymentInstruction-data)                                                                                                                                                                                                                                     |
+| **paymentInstructions** | list[PaymentInstruction] | Y            | -              | payment instruction list, [refer to](#paymentinstruction-data)                                                                                                                                                                                                                                     |
 | **channel**             | string                   | N            | -              | channel                                                                                                                                                                                                                                                                                            |
 | **subChannel**          | string                   | N            | -              | sub channel                                                                                                                                                                                                                                                                                        |
 | **payerDetail**         | string                   | N            | -              | encrypted payer identity information for merchant compliance purposes without compromising privacy and security. Decryption instructions please [refer to](authentication#decryption-instructions-for-merchant-data-sharing). <br/> **This function is only available for whitelisted merchants.** |
@@ -165,7 +165,7 @@ event.
 | **openUserId**      | string   | N            | -                                                                                                             | payer unique id                                                       |
 | **passThroughInfo** | string   | N            | -                                                                                                             | pass through info, from the create order api                          |
 | **commission**      | decimal  | Y            | -                                                                                                             | Transaction fees charged. Please refer to your contract for more info |
-| **paymentInfo**     | object   | N            | -                                                                                                             | payment information, [refer to](#paymentInfo-data)                    |
+| **paymentInfo**     | object   | N            | -                                                                                                             | payment information, [refer to](#paymentinfo-data)                    |
 
 ### PaymentInfo Data
 
@@ -174,7 +174,7 @@ event.
 | **Attributes**          | **Type**                 | **Required** | **Limitation** | **Description**                                                                                                                                                                                                                                                                                    |
 | ----------------------- | ------------------------ | ------------ | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **payMethod**           | string                   | Y            | -              | pay method                                                                                                                                                                                                                                                                                         |
-| **paymentInstructions** | list[PaymentInstruction] | Y            | -              | payment instruction list, [refer to](#paymentInstruction-data)                                                                                                                                                                                                                                     |
+| **paymentInstructions** | list[PaymentInstruction] | Y            | -              | payment instruction list, [refer to](#paymentinstruction-data)                                                                                                                                                                                                                                     |
 | **channel**             | string                   | N            | -              | channel                                                                                                                                                                                                                                                                                            |
 | **subChannel**          | string                   | N            | -              | sub channel                                                                                                                                                                                                                                                                                        |
 | **payerDetail**         | string                   | N            | -              | encrypted payer identity information for merchant compliance purposes without compromising privacy and security. Decryption instructions please [refer to](authentication#decryption-instructions-for-merchant-data-sharing). <br/> **This function is only available for whitelisted merchants.** |

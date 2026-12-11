@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/orders/preview-orders
 api_type: Trading
-updated_at: 2026-12-10 18:59:44.866321
+updated_at: 2026-12-11 18:58:46.526869
 ---
 
 # Preview Order

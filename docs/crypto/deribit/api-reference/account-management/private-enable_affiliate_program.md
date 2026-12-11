@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-enable_affiliate_program
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:10.086235
+updated_at: 2026-12-11 19:02:42.879293
 ---
 
 # private/enable_affiliate_program
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Enables the affiliate program for the authenticated account. Once enabled, you can earn commissions by referring new users to Deribit.
 

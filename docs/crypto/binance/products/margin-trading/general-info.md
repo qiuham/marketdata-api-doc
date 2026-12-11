@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/margin-trading/general-info
 api_type: Guide
-updated_at: 2026-12-10 18:36:10.821738
+updated_at: 2026-12-11 18:35:28.477690
 ---
 
 # General Info
@@ -22,19 +22,19 @@ updated_at: 2026-12-10 18:36:10.821738
 - All time and timestamp related fields are in **milliseconds**.
 - The base endpoint **https://data-api.binance.vision** can be used to access the following API
   endpoints that have `NONE` as security type:
-  - [GET /api/v3/aggTrades](#compressed-aggregate-trades-list)
-  - [GET /api/v3/avgPrice](#current-average-price)
-  - [GET /api/v3/depth](#order-book)
-  - [GET /api/v3/exchangeInfo](#exchange-information)
-  - [GET /api/v3/klines](#kline-candlestick-data)
-  - [GET /api/v3/ping](#test-connectivity)
-  - [GET /api/v3/ticker](#rolling-window-price-change-statistics)
-  - [GET /api/v3/ticker/24hr](#24hr-ticker-price-change-statistics)
-  - [GET /api/v3/ticker/bookTicker](#symbol-order-book-ticker)
-  - [GET /api/v3/ticker/price](#symbol-price-ticker)
-  - [GET /api/v3/time](#check-server-time)
-  - [GET /api/v3/trades](#recent-trades-list)
-  - [GET /api/v3/uiKlines](#uiklines)
+  - [GET /api/v3/aggTrades](/catalog/core-trading-spot-trading/api/rest-api/market#agg-trades)
+  - [GET /api/v3/avgPrice](/catalog/core-trading-spot-trading/api/rest-api/market#avg-price)
+  - [GET /api/v3/depth](/catalog/core-trading-spot-trading/api/rest-api/market#depth)
+  - [GET /api/v3/exchangeInfo](/catalog/core-trading-spot-trading/api/rest-api/general#exchange-info)
+  - [GET /api/v3/klines](/catalog/core-trading-spot-trading/api/rest-api/market#klines)
+  - [GET /api/v3/ping](/catalog/core-trading-spot-trading/api/rest-api/general#ping)
+  - [GET /api/v3/ticker](/catalog/core-trading-spot-trading/api/rest-api/market#ticker)
+  - [GET /api/v3/ticker/24hr](/catalog/core-trading-spot-trading/api/rest-api/market#ticker24hr)
+  - [GET /api/v3/ticker/bookTicker](/catalog/core-trading-spot-trading/api/rest-api/market#ticker-book-ticker)
+  - [GET /api/v3/ticker/price](/catalog/core-trading-spot-trading/api/rest-api/market#ticker-price)
+  - [GET /api/v3/time](/catalog/core-trading-spot-trading/api/rest-api/general#time)
+  - [GET /api/v3/trades](/catalog/core-trading-spot-trading/api/rest-api/market#get-trades)
+  - [GET /api/v3/uiKlines](/catalog/core-trading-spot-trading/api/rest-api/market#ui-klines)
 
 ### HTTP Return Codes
 
@@ -71,7 +71,7 @@ could have been a success;
 }
 ```
 
-- Specific error codes and messages defined in [Error Codes](#error-codes).
+- Specific error codes and messages defined in [Error Codes](./error-code).
 
 ### General Information on Endpoints
 
@@ -528,7 +528,7 @@ A sample Bash script containing similar steps is available in the right side.
 }
 ```
 
-- 具体的错误码及其解释在 [错误代码](#cf68bca02a).
+- 具体的错误码及其解释在 [错误代码](./error-code).
 
 ### 接口的基本信息
 

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/login/app-integration
 api_type: Guide
-updated_at: 2026-12-10 18:36:22.315707
+updated_at: 2026-12-11 18:35:22.434330
 ---
 
 # Integrate Binance Login with your App
@@ -320,7 +320,7 @@ generateCodeChallenge:
 SDK 提供了对 codeVerifier 加密的工具方法，方便开发者快速获取 codeChallenge。Java 代码可通过`BinanceKit.generateCodeChallenge(codeVerifier)`调用。
 
 > 获取`accessToken`以及用户信息的接口参见:
-> [使用授权码获取 accessToken](/products/login/web-integration#step-4-exchange-authorization-code-for-refresh-and-access-tokens-1)、[调用币安 API](/products/login/web-integration#step-5-calling-binance-apis)
+> [使用授权码获取 accessToken](/products/login/web-integration#step-4-exchange-authorization-code-for-refresh-and-access-tokens-1)、[调用币安 API](/products/login/web-integration#step-6-calling-binance-apis-1)
 
 接口参数说明
 

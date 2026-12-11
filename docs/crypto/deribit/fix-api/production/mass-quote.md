@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/mass-quote
 api_type: FIX
-updated_at: 2026-12-10 19:05:03.462441
+updated_at: 2026-12-11 19:02:41.600971
 ---
 
 # Mass Quote(i) (Production FIX API)
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > MassQuote(i) submits many two-sided quotes in a single message on the Deribit production FIX API, letting market makers reduce quoting latency at scale.
 

@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/user/usercombo_tradeskindcurrencyinterval
 api_type: WebSocket
-updated_at: 2026-12-10 19:04:55.455109
+updated_at: 2026-12-11 19:02:40.541158
 ---
 
 # user.combo_trades.(kind).(currency).(interval)
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > User trade notifications across all combo instruments for a given kind and currency.
 

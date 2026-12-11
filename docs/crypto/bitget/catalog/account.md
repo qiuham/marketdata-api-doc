@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/account
 api_type: REST
-updated_at: 2026-12-10 19:06:59.111808
+updated_at: 2026-12-11 19:04:21.748277
 ---
 
 # Account
@@ -1277,7 +1277,7 @@ Operation ID: `marginBorrowRepay`
 | requestTime | integer |  |  |
 | data | object |  |  |
 | data.result | string |  | Repayment result<br><br>`YES`/`NO` |
-| data.repayAmount | string |  | Repayment amount |
+| data.repayAmount | string |  | Repayment amount (USD) |
 
 ```json
 {
@@ -4752,7 +4752,7 @@ Operation ID: `marginBorrowRepay`
 | requestTime | integer |  |  |
 | data | object |  |  |
 | data.result | string |  | 还款结果<br><br>`YES`/`NO` |
-| data.repayAmount | string |  | 还款金额 |
+| data.repayAmount | string |  | 还款金额（USD） |
 
 ```json
 {

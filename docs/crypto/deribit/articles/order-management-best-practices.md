@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/order-management-best-practices
 api_type: Guide
-updated_at: 2026-12-10 19:04:43.973285
+updated_at: 2026-12-11 19:02:39.410853
 ---
 
 # Order Management
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > High-performance order management on Deribit, covering batching, cancel and replace flows, label usage, and how to avoid rate-limit throttling under load.
 

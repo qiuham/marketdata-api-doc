@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-edit_api_key
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:10.109513
+updated_at: 2026-12-11 19:02:42.830554
 ---
 
 # private/edit_api_key
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Updates properties of an existing API key. You can modify the key name, scope, enabled status, features, and IP whitelist. At least one parameter must be provided.
 

@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/options-data-collection-best-practices
 api_type: Guide
-updated_at: 2026-12-10 19:04:42.944783
+updated_at: 2026-12-11 19:02:39.575167
 ---
 
 # Options Data Collection
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Collect Deribit options market data efficiently, covering order books, ticker greeks, mark prices, implied volatility, combos, trades, and settlement data.
 

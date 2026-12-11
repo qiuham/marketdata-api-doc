@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/trading/private-cancel_all_by_kind_or_type
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:23.251609
+updated_at: 2026-12-11 19:02:45.435493
 ---
 
 # private/cancel_all_by_kind_or_type
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Cancels all open orders in one or more currencies, optionally filtered by instrument kind and/or order type. This provides flexible bulk cancellation across multiple currencies.
 

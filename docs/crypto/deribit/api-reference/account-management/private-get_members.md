@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-get_members
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:10.442267
+updated_at: 2026-12-11 19:02:43.013354
 ---
 
 # private/get_members
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Retrieves the list of Direct Access members configured for the account. A member represents an
 external identity (e.g. a FIX or Direct Access order gateway user) that can be granted Direct

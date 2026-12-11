@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-get-pm-position-limitation
 anchor_id: trading-account-rest-api-get-pm-position-limitation
 api_type: REST
-updated_at: 2026-12-10 19:03:27.226338
+updated_at: 2026-12-11 19:01:33.020412
 ---
 
 # Get PM position limitation

@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/trading/private-cancel_all_by_currency_pair
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:24.245956
+updated_at: 2026-12-11 19:02:45.358924
 ---
 
 # private/cancel_all_by_currency_pair
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Cancels all open orders for a specific currency pair. This is useful for quickly clearing all orders across instruments in a currency pair.
 

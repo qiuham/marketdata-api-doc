@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-get_mark_price_history
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:19.488731
+updated_at: 2026-12-11 19:02:44.730900
 ---
 
 # public/get_mark_price_history
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Retrieves 5-minute historical mark price data for an instrument. Mark prices are used for margin calculations and position valuations.
 

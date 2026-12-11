@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-set_email_for_subaccount
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:11.858427
+updated_at: 2026-12-11 19:02:43.382183
 ---
 
 # private/set_email_for_subaccount
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Assigns an email address to a subaccount. This email is used for direct login to the subaccount and for receiving notifications.
 

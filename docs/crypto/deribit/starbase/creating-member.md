@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/creating-member
 api_type: Starbase
-updated_at: 2026-12-10 19:05:05.585399
+updated_at: 2026-12-11 19:02:41.816486
 ---
 
 # Creating and Assigning a Member
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Create a Starbase Member on the main account and assign every subaccount that will trade before you generate API keys.
 

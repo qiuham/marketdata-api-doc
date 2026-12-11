@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/new-order-single
 api_type: FIX
-updated_at: 2026-12-10 19:05:02.283397
+updated_at: 2026-12-11 19:02:41.255031
 ---
 
 # New Order Single(D) (Production FIX API)
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > NewOrderSingle(D) submits new orders to the Deribit production FIX API, covering order types, parameters, and how to place limit, market, and advanced orders.
 

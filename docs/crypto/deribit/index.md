@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/
 api_type: Guide
-updated_at: 2026-12-10 19:04:42.110237
+updated_at: 2026-12-11 19:02:39.216487
 ---
 
 # Welcome to Deribit API
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Deribit is a crypto derivatives exchange offering futures, options, and perpetuals. This documentation is your integration entry point for the API.
 

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-technical-service-provider-query-config
 api_type: Guide
-updated_at: 2026-12-10 18:39:24.522097
+updated_at: 2026-12-11 18:39:01.296911
 ---
 
 # Query Scopes
@@ -22,7 +22,7 @@ POST /binancepay/openapi/service/provider/config/query
 | ---------------- | ---------- | ------------ | ----------------------------------- | ---------------------------------------------- |
 | **status**       | string     | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                      |
 | **code**         | string     | Y            | -                                   | request result code, [refer to ](#result-code) |
-| **data**         | DataObject | N            | -                                   | response body, [refer to](#DataObject)         |
+| **data**         | DataObject | N            | -                                   | response body, [refer to](#dataobject)         |
 | **errorMessage** | string     | N            | maximum length 256                  |                                                |
 
 ## Child Attribute
@@ -97,7 +97,7 @@ POST /binancepay/openapi/service/provider/config/query
 | ---------------- | ---------- | ------------ | ----------------------------------- | ---------------------------------------------- |
 | **status**       | string     | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                      |
 | **code**         | string     | Y            | -                                   | request result code, [refer to ](#result-code) |
-| **data**         | DataObject | N            | -                                   | response body, [refer to](#DataObject)         |
+| **data**         | DataObject | N            | -                                   | response body, [refer to](#dataobject)         |
 | **errorMessage** | string     | N            | maximum length 256                  |                                                |
 
 ## Child Attribute

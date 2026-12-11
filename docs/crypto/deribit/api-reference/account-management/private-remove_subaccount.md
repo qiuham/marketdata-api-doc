@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-remove_subaccount
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:12.360489
+updated_at: 2026-12-11 19:02:43.270564
 ---
 
 # private/remove_subaccount
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Removes a subaccount from the main account. The subaccount must be empty before it can be removed.
 

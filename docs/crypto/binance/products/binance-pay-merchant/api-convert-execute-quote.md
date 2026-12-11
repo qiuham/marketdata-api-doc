@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-convert-execute-quote
 api_type: Guide
-updated_at: 2026-12-10 18:40:13.874237
+updated_at: 2026-12-11 18:39:54.638750
 ---
 
 # Execute Quote
@@ -34,12 +34,12 @@ POST /binancepay/openapi/otc-portal/execute-quote
 
 ## Response Parameters
 
-| **Attributes**   | **Type**        | **Required** | **Limitation**                      | **Description**                                   |
-| ---------------- | --------------- | ------------ | ----------------------------------- | ------------------------------------------------- |
-| **status**       | string          | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                         |
-| **code**         | string          | Y            | -                                   | request result code, [refer to ](#result-code)    |
-| **data**         | AcceptQuoteResp | N            | -                                   | response body, [refer to](#accept-quote-response) |
-| **errorMessage** | string          | N            | maximum length 256                  |                                                   |
+| **Attributes**   | **Type**        | **Required** | **Limitation**                      | **Description**                                |
+| ---------------- | --------------- | ------------ | ----------------------------------- | ---------------------------------------------- |
+| **status**       | string          | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                      |
+| **code**         | string          | Y            | -                                   | request result code, [refer to ](#result-code) |
+| **data**         | AcceptQuoteResp | N            | -                                   | response body, [refer to](#acceptquoteresp)    |
+| **errorMessage** | string          | N            | maximum length 256                  |                                                |
 
 ## Child Attribute
 
@@ -140,12 +140,12 @@ POST /binancepay/openapi/otc-portal/execute-quote
 
 ## Response Parameters
 
-| **Attributes**   | **Type**        | **Required** | **Limitation**                      | **Description**                                   |
-| ---------------- | --------------- | ------------ | ----------------------------------- | ------------------------------------------------- |
-| **status**       | string          | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                         |
-| **code**         | string          | Y            | -                                   | request result code, [refer to ](#result-code)    |
-| **data**         | AcceptQuoteResp | N            | -                                   | response body, [refer to](#accept-quote-response) |
-| **errorMessage** | string          | N            | maximum length 256                  |                                                   |
+| **Attributes**   | **Type**        | **Required** | **Limitation**                      | **Description**                                |
+| ---------------- | --------------- | ------------ | ----------------------------------- | ---------------------------------------------- |
+| **status**       | string          | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                      |
+| **code**         | string          | Y            | -                                   | request result code, [refer to ](#result-code) |
+| **data**         | AcceptQuoteResp | N            | -                                   | response body, [refer to](#acceptquoteresp)    |
+| **errorMessage** | string          | N            | maximum length 256                  |                                                |
 
 ## Child Attribute
 

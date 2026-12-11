@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/cli
 api_type: Guide
-updated_at: 2026-12-10 18:36:01.217106
+updated_at: 2026-12-11 18:35:13.624106
 ---
 
 # CLI
@@ -80,8 +80,8 @@ $ npx bmp build
 ```
 
 Compiling the project code has never been easier! The above command renders mini-program files in
-the project directory. With [Binance Devtools](download), developers can smoothly upload these files
-to the management portal for release or swift online testing.
+the project directory. With [Binance Devtools](devtools/download-stable), developers can smoothly
+upload these files to the management portal for release or swift online testing.
 
 ---
 
@@ -160,5 +160,5 @@ $ npx bmp build
 ```
 
 Compiling the project code has never been easier! The above command renders mini-program files in
-the project directory. With [Binance Devtools](download), developers can smoothly upload these files
-to the management portal for release or swift online testing.
+the project directory. With [Binance Devtools](devtools/download-stable), developers can smoothly
+upload these files to the management portal for release or swift online testing.

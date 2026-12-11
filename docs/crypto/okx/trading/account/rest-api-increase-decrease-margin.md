@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-increase-decrease-margin
 anchor_id: trading-account-rest-api-increase-decrease-margin
 api_type: REST
-updated_at: 2026-12-10 19:03:27.056328
+updated_at: 2026-12-11 19:01:32.860106
 ---
 
 # Increase/decrease margin

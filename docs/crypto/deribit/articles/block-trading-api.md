@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/block-trading-api
 api_type: Guide
-updated_at: 2026-12-10 19:04:44.366014
+updated_at: 2026-12-11 19:02:39.696104
 ---
 
 # Block Trading
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Negotiate and execute Deribit Block Trades between two counterparties via API, including quote verification, approval, and settlement workflows.
 

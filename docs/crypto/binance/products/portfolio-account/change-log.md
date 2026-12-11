@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/portfolio-account/change-log
 api_type: Changelog
-updated_at: 2026-12-10 18:35:33.754186
+updated_at: 2026-12-11 18:34:35.571770
 ---
 
 # Change Log

@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/managing-subaccounts-api
 api_type: Guide
-updated_at: 2026-12-10 19:04:43.565935
+updated_at: 2026-12-11 19:02:39.587502
 ---
 
 # Managing Subaccounts
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Create, rename, configure permissions, and manage Deribit subaccounts programmatically via API for team access control and portfolio segregation.
 

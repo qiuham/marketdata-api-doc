@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/wallet/private-cancel_withdrawal
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:28.507483
+updated_at: 2026-12-11 19:02:46.101688
 ---
 
 # private/cancel_withdrawal
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Cancels a pending withdrawal request. This method allows you to cancel a withdrawal that has not yet been processed. Once a withdrawal is processed, it cannot be cancelled.
 

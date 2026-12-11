@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-download-report
 api_type: Guide
-updated_at: 2026-12-10 18:39:59.263030
+updated_at: 2026-12-11 18:39:37.993707
 ---
 
 # Download Report
@@ -40,12 +40,12 @@ POST /binancepay/openapi/report/get-file
 
 ## Response Parameters
 
-| **Attributes**   | **Type**                      | **Required** | **Limitation**                      | **Description**                                |
-| ---------------- | ----------------------------- | ------------ | ----------------------------------- | ---------------------------------------------- |
-| **status**       | string                        | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                      |
-| **code**         | string                        | Y            | -                                   | request result code, [refer to ](#result-code) |
-| **data**         | list[MerchantDailyReportData] | N            | -                                   | response body, [refer to](#report-data)        |
-| **errorMessage** | string                        | N            | maximum length 256                  |                                                |
+| **Attributes**   | **Type**                      | **Required** | **Limitation**                      | **Description**                                     |
+| ---------------- | ----------------------------- | ------------ | ----------------------------------- | --------------------------------------------------- |
+| **status**       | string                        | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                           |
+| **code**         | string                        | Y            | -                                   | request result code, [refer to ](#result-code)      |
+| **data**         | list[MerchantDailyReportData] | N            | -                                   | response body, [refer to](#merchantdailyreportdata) |
+| **errorMessage** | string                        | N            | maximum length 256                  |                                                     |
 
 ## Child Attribute
 
@@ -152,12 +152,12 @@ POST /binancepay/openapi/report/get-file
 
 ## Response Parameters
 
-| **Attributes**   | **Type**                      | **Required** | **Limitation**                      | **Description**                                |
-| ---------------- | ----------------------------- | ------------ | ----------------------------------- | ---------------------------------------------- |
-| **status**       | string                        | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                      |
-| **code**         | string                        | Y            | -                                   | request result code, [refer to ](#result-code) |
-| **data**         | list[MerchantDailyReportData] | N            | -                                   | response body, [refer to](#report-data)        |
-| **errorMessage** | string                        | N            | maximum length 256                  |                                                |
+| **Attributes**   | **Type**                      | **Required** | **Limitation**                      | **Description**                                     |
+| ---------------- | ----------------------------- | ------------ | ----------------------------------- | --------------------------------------------------- |
+| **status**       | string                        | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                           |
+| **code**         | string                        | Y            | -                                   | request result code, [refer to ](#result-code)      |
+| **data**         | list[MerchantDailyReportData] | N            | -                                   | response body, [refer to](#merchantdailyreportdata) |
+| **errorMessage** | string                        | N            | maximum length 256                  |                                                     |
 
 ## Child Attribute
 

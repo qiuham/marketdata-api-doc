@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/api-spec/clob-openapi.yaml'
-updated_at: 2026-12-10
+updated_at: 2026-12-11
 ---
 
 # clob-openapi.yaml
@@ -2523,107 +2523,6 @@ paths:
           description: Market not found
         '500':
           description: Internal server error
-  /prices-history:
-    get:
-      summary: Get prices history
-      description: Retrieve historical price data for a market.
-      operationId: getPricesHistory
-      tags:
-        - Markets
-      security: []
-      parameters:
-        - name: market
-          in: query
-          required: true
-          description: The market (asset id) to query.
-          schema:
-            type: string
-        - name: startTs
-          in: query
-          required: false
-          description: Filter by items after this unix timestamp.
-          schema:
-            type: number
-            format: double
-        - name: endTs
-          in: query
-          required: false
-          description: Filter by items before this unix timestamp.
-          schema:
-            type: number
-            format: double
-        - name: interval
-          in: query
-          required: false
-          description: Time interval for data aggregation.
-          schema:
-            type: string
-            enum:
-              - max
-              - all
-              - 1m
-              - 1w
-              - 1d
-              - 6h
-              - 1h
-        - name: fidelity
-          in: query
-          required: false
-          description: Accuracy of the data expressed in minutes. Default is 1 minute.
-          schema:
-            type: integer
-      responses:
-        '200':
-          description: Successful response with price history
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/PricesHistoryResponse'
-        '400':
-          description: Bad Request - Missing or invalid query parameters
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-        '500':
-          description: Internal server error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-  /batch-prices-history:
-    post:
-      summary: Get batch prices history
-      description: Retrieve historical price data for multiple markets in a single request.
-      operationId: getBatchPricesHistory
-      tags:
-        - Markets
-      security: []
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/BatchPricesHistoryRequest'
-      responses:
-        '200':
-          description: Successful response with price history for each market
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BatchPricesHistoryResponse'
-        '400':
-          description: Bad Request - Missing or invalid parameters
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-        '500':
-          description: Internal server error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
   /auth/api-key:
     post:
       summary: Create API key
@@ -5956,65 +5855,6 @@ components:
           items:
             type: string
           description: List of tag slugs associated with this market
-    MarketPrice:
-      type: object
-      properties:
-        t:
-          type: integer
-          format: uint32
-        p:
-          type: number
-          format: float
-    PricesHistoryResponse:
-      type: object
-      properties:
-        history:
-          type: array
-          items:
-            $ref: '#/components/schemas/MarketPrice'
-    BatchPricesHistoryRequest:
-      type: object
-      required:
-        - markets
-      properties:
-        markets:
-          type: array
-          items:
-            type: string
-          description: List of market asset ids to query. Maximum 20.
-          maxItems: 20
-        start_ts:
-          type: number
-          format: double
-          description: Filter by items after this unix timestamp (seconds).
-        end_ts:
-          type: number
-          format: double
-          description: Filter by items before this unix timestamp (seconds).
-        interval:
-          type: string
-          enum:
-            - max
-            - all
-            - 1m
-            - 1w
-            - 1d
-            - 6h
-            - 1h
-          description: Time interval for data aggregation.
-        fidelity:
-          type: integer
-          description: Accuracy of the data expressed in minutes. Default is 1 minute.
-    BatchPricesHistoryResponse:
-      type: object
-      properties:
-        history:
-          type: object
-          additionalProperties:
-            type: array
-            items:
-              $ref: '#/components/schemas/MarketPrice'
-          description: Map of market asset id to array of price data points.
     ApiKeyResponse:
       type: object
       required:

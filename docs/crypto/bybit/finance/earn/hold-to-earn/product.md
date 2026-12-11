@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/earn/hold-to-earn/product
 api_type: REST
-updated_at: 2026-12-10 18:54:53.086971
+updated_at: 2026-12-11 18:55:36.867894
 ---
 
 # Get Airdrop Products

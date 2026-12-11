@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/lsp-api-guide
 api_type: Guide
-updated_at: 2026-12-10 19:04:44.850405
+updated_at: 2026-12-11 19:02:39.792354
 ---
 
 # Liquidity Support Program (LSP) API Guide
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Deribit's Liquidity Support Program (LSP) transfers liquidated positions to designated participant accounts before falling back to auto-deleveraging (ADL).
 

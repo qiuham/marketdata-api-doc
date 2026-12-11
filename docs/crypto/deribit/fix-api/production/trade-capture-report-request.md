@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/trade-capture-report-request
 api_type: FIX
-updated_at: 2026-12-10 19:05:04.865570
+updated_at: 2026-12-11 19:02:41.658327
 ---
 
 # TradeCaptureReportRequest(AD) (Production FIX API)
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > TradeCaptureReportRequest(AD) requests historical or streaming trade capture reports on the Deribit production FIX API, filterable by trade criteria.
 

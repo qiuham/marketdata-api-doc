@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#overview-rest-authentication-signature
 anchor_id: overview-rest-authentication-signature
 api_type: REST
-updated_at: 2026-12-10 19:03:26.113181
+updated_at: 2026-12-11 19:01:31.976842
 ---
 
 # Signature

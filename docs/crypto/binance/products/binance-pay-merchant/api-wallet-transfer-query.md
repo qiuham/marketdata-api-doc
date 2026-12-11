@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-wallet-transfer-query
 api_type: Guide
-updated_at: 2026-12-10 18:39:21.754291
+updated_at: 2026-12-11 18:38:58.519395
 ---
 
 # Query Transfer Result
@@ -35,7 +35,7 @@ POST /binancepay/openapi/wallet/transfer/query
 | ---------------- | -------------- | ------------ | ----------------------------------- | ---------------------------------------------- |
 | **status**       | string         | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                      |
 | **code**         | string         | Y            | -                                   | request result code, [refer to ](#result-code) |
-| **data**         | TransferResult | N            | -                                   | response body, [refer to](#transfer-result)    |
+| **data**         | TransferResult | N            | -                                   | response body, [refer to](#transferresult)     |
 | **errorMessage** | string         | N            | maximum length 256                  |                                                |
 
 ## Child Attribute
@@ -118,7 +118,7 @@ POST /binancepay/openapi/wallet/transfer/query
 | ---------------- | -------------- | ------------ | ----------------------------------- | ---------------------------------------------- |
 | **status**       | string         | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                      |
 | **code**         | string         | Y            | -                                   | request result code, [refer to ](#result-code) |
-| **data**         | TransferResult | N            | -                                   | response body, [refer to](#transfer-result)    |
+| **data**         | TransferResult | N            | -                                   | response body, [refer to](#transferresult)     |
 | **errorMessage** | string         | N            | maximum length 256                  |                                                |
 
 ## Child Attribute

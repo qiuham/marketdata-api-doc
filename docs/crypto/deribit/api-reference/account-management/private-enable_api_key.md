@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-enable_api_key
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:10.141706
+updated_at: 2026-12-11 19:02:42.858584
 ---
 
 # private/enable_api_key
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Enables a previously disabled API key, restoring its ability to authenticate API requests. The API key can be used immediately after being enabled.
 

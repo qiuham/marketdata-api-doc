@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/stock-options/error-code
 api_type: Guide
-updated_at: 2026-12-10 18:34:30.105740
+updated_at: 2026-12-11 18:33:31.591293
 ---
 
 # Error Code

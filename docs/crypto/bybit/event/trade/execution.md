@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/event/trade/execution
 api_type: Trading
-updated_at: 2026-12-10 18:54:25.353314
+updated_at: 2026-12-11 18:55:18.782512
 ---
 
 # Get Event Contract Trade History

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/double-win/leverage
 api_type: REST
-updated_at: 2026-12-10 18:54:32.855609
+updated_at: 2026-12-11 18:55:23.236596
 ---
 
 # Get Custom Product Quote

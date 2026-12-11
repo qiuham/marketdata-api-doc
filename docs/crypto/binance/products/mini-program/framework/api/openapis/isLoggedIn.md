@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/openapis/isLoggedIn
 api_type: Guide
-updated_at: 2026-12-10 18:48:57.141150
+updated_at: 2026-12-11 18:49:47.989749
 ---
 
 # bn.isLoggedIn

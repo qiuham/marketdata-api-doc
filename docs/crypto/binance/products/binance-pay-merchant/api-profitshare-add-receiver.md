@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-profitshare-add-receiver
 api_type: Guide
-updated_at: 2026-12-10 18:39:42.046793
+updated_at: 2026-12-11 18:39:19.109191
 ---
 
 # Add Receiver
@@ -35,7 +35,7 @@ POST /binancepay/openapi/profitsharing/v1/add-receiver
 | ---------------- | -------- | ------------ | ----------------------------------- | ---------------------------------------------- |
 | **status**       | string   | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                      |
 | **code**         | string   | Y            | -                                   | request result code, [refer to ](#result-code) |
-| **data**         | Response | N            | -                                   | response body, [refer to](#quote-response)     |
+| **data**         | Response | N            | -                                   | response body, [refer to](#response)           |
 | **errorMessage** | string   | N            | maximum length 256                  |                                                |
 
 ## Child Attribute
@@ -123,7 +123,7 @@ POST /binancepay/openapi/profitsharing/v1/add-receiver
 | ---------------- | -------- | ------------ | ----------------------------------- | ---------------------------------------------- |
 | **status**       | string   | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                      |
 | **code**         | string   | Y            | -                                   | request result code, [refer to ](#result-code) |
-| **data**         | Response | N            | -                                   | response body, [refer to](#quote-response)     |
+| **data**         | Response | N            | -                                   | response body, [refer to](#response)           |
 | **errorMessage** | string   | N            | maximum length 256                  |                                                |
 
 ## Child Attribute

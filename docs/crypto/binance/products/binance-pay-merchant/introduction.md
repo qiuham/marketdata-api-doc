@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/introduction
 api_type: Guide
-updated_at: 2026-12-10 18:39:11.075784
+updated_at: 2026-12-11 18:38:46.530278
 ---
 
 # Merchant API References | Binance Pay
@@ -44,7 +44,7 @@ party application.
 > - 3rd party application uses oauth authentication to initiate the collection request, please
 >   contact Binance Merchant Operation (https://merchant.binance.com/en/help) to set up proper
 >   permissions of oauth client and refer to
->   [Binance OAuth2 Integration](/docs/products/login/web-integration) for oauth integration.
+>   [Binance OAuth2 Integration](/products/login/web-integration) for oauth integration.
 > - Please refer to [Webhook Common Rules](webhook-common) for authentication of collection result
 >   notification.
 > - In case 3rd party application needs to query the collection result, please contact Binance
@@ -92,7 +92,7 @@ party application.
 > - 3rd party application uses oauth authentication to initiate the collection request, please
 >   contact Binance Merchant Operation (https://merchant.binance.com/en/help) to set up proper
 >   permissions of oauth client and refer to
->   [Binance OAuth2 Integration](/docs/products/login/web-integration) for oauth integration.
+>   [Binance OAuth2 Integration](/products/login/web-integration) for oauth integration.
 > - Please refer to [Webhook Common Rules](webhook-common) for authentication of collection result
 >   notification.
 > - In case 3rd party application needs to query the collection result, please contact Binance

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-signal-bot-trading-post-cancel-signal-bots
 anchor_id: order-book-trading-signal-bot-trading-post-cancel-signal-bots
 api_type: API
-updated_at: 2026-12-10 19:03:29.782944
+updated_at: 2026-12-11 19:01:35.390958
 ---
 
 # POST / Cancel signal bots

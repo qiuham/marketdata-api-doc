@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/user/userordersinstrument_nameraw
 api_type: WebSocket
-updated_at: 2026-12-10 19:04:57.162517
+updated_at: 2026-12-11 19:02:40.567208
 ---
 
 # user.orders.(instrument_name).raw
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > User order updates for a specific instrument (raw stream).
 

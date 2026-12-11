@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/block-trade/private-get_broker_trades
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:15.587070
+updated_at: 2026-12-11 19:02:43.995885
 ---
 
 # private/get_broker_trades
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > **Broker Method** Returns list of broker Block Trades. If currency is not provided, returns broker Block Trades for all currencies.
 

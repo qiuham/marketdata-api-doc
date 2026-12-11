@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/orderbook/bookinstrument_namegroupdepthinterval
 api_type: WebSocket
-updated_at: 2026-12-10 19:04:47.379132
+updated_at: 2026-12-11 19:02:40.082832
 ---
 
 # book.(instrument_name).(group).(depth).(interval)
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Aggregated order book updates for a specific instrument.
 

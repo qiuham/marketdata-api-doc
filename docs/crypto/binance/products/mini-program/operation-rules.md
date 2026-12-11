@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/operation-rules
 api_type: Guide
-updated_at: 2026-12-10 18:35:58.441430
+updated_at: 2026-12-11 18:35:10.854018
 ---
 
 # Mini Program Platform Operation Rules
@@ -74,7 +74,7 @@ interfering with the use of users.
 2.2.6 The basic information of the Mini Program accounts: The name, logo, description and other
 specific audit standards refer to the
 [Mini Program Naming Audit Rules](audit-rules#2-naming-audit-rules),
-[Mini Program Icon Audit Rules](audit-rules#audit-rules#4-logo-audit-rules),
+[Mini Program Icon Audit Rules](audit-rules#4-logo-audit-rules),
 [Mini Program Description Audit Rules](audit-rules#3-description-audit-rules).
 
 ### 2.3 Rules for Feature Settings
@@ -588,7 +588,7 @@ interfering with the use of users.
 2.2.6 The basic information of the Mini Program accounts: The name, logo, description and other
 specific audit standards refer to the
 [Mini Program Naming Audit Rules](audit-rules#2-naming-audit-rules),
-[Mini Program Icon Audit Rules](audit-rules#audit-rules#4-logo-audit-rules),
+[Mini Program Icon Audit Rules](audit-rules#4-logo-audit-rules),
 [Mini Program Description Audit Rules](audit-rules#3-description-audit-rules).
 
 ### 2.3 Rules for Feature Settings

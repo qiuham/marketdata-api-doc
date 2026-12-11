@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/pwm/investment-plan/invest-more
 api_type: REST
-updated_at: 2026-12-10 18:54:58.795499
+updated_at: 2026-12-11 18:55:40.264931
 ---
 
 # Invest More

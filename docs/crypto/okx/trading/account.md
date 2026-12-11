@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account
 anchor_id: trading-account
 api_type: API
-updated_at: 2026-12-10 19:03:26.652428
+updated_at: 2026-12-11 19:01:32.466156
 ---
 
 # Trading Account

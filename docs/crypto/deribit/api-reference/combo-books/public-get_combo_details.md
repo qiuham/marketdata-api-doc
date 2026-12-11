@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/combo-books/public-get_combo_details
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:16.322306
+updated_at: 2026-12-11 19:02:44.126120
 ---
 
 # public/get_combo_details
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Retrieves a live combo by `combo_id`: legs, combo `state`, `state_timestamp`, `creation_timestamp`, and `instrument_id`. This is not the full instrument spec — use `public/get_instrument` with the same ID for tick size, commissions, and book `state`.
 

@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/market-data/deribit_price_rankingindex_name
 api_type: WebSocket
-updated_at: 2026-12-10 19:04:49.944162
+updated_at: 2026-12-11 19:02:40.171462
 ---
 
 # deribit_price_ranking.(index_name)
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Price ranking updates for the component exchanges used to calculate the Deribit index.
 

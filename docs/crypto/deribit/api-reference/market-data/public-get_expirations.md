@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-get_expirations
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:17.577444
+updated_at: 2026-12-11 19:02:44.395314
 ---
 
 # public/get_expirations
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Retrieves expiration **labels** for listed futures and options. Values are instrument-style date strings such as `21SEP24`, or `PERPETUAL` for perpetuals — not Unix timestamps. Daily 08:00 UTC expirations are date-only; other expiration times include hour and minute.
 

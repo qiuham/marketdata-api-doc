@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/webhook-refund
 api_type: Guide
-updated_at: 2026-12-10 18:38:53.326305
+updated_at: 2026-12-11 18:38:25.438207
 ---
 
 # Binance Pay: Refund Order Notification
@@ -40,7 +40,7 @@ partner for notification.
 | **totalFee**        | decimal  | Y            | limitation refer to Create Order API order amount                                                             | order amount                                    |
 | **currency**        | string   | Y            | -                                                                                                             | order currency                                  |
 | **openUserId**      | string   | N            | maximum length 19                                                                                             | Consumer unique id                              |
-| **refundInfo**      | string   | N            | only merchant got approved by Binance Operation's approval will receive this payerInfo                        | payer information, [refer to](#ayerinfo-data)   |
+| **refundInfo**      | string   | N            | only merchant got approved by Binance Operation's approval will receive this payerInfo                        | payer information, [refer to](#refundinfo-data) |
 
 ### RefundInfo Data
 
@@ -123,7 +123,7 @@ partner for notification.
 | **totalFee**        | decimal  | Y            | limitation refer to Create Order API order amount                                                             | order amount                                    |
 | **currency**        | string   | Y            | -                                                                                                             | order currency                                  |
 | **openUserId**      | string   | N            | maximum length 19                                                                                             | Consumer unique id                              |
-| **refundInfo**      | string   | N            | only merchant got approved by Binance Operation's approval will receive this payerInfo                        | payer information, [refer to](#ayerinfo-data)   |
+| **refundInfo**      | string   | N            | only merchant got approved by Binance Operation's approval will receive this payerInfo                        | payer information, [refer to](#refundinfo-data) |
 
 ### RefundInfo Data
 

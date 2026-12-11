@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/advanced-trading-hk-stocks-trading/api/rest-api
 api_type: REST
-updated_at: 2026-12-10 18:53:02.211613
+updated_at: 2026-12-11 18:54:19.210232
 ---
 
 # HK Stocks Trading REST API

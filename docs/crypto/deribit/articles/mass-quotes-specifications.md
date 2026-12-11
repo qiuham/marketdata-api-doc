@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/mass-quotes-specifications
 api_type: Guide
-updated_at: 2026-12-10 19:04:45.140164
+updated_at: 2026-12-11 19:02:39.802145
 ---
 
 # Mass Quotes Specifications
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Use the Deribit mass quote API to submit many bid and ask pairs in a single request for lower latency during option and future market making.
 

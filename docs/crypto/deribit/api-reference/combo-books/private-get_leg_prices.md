@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/combo-books/private-get_leg_prices
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:16.175773
+updated_at: 2026-12-11 19:02:44.128816
 ---
 
 # private/get_leg_prices
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Returns individual leg prices for a given combo structure based on an aggregated price of the strategy and the mark prices of the individual legs.
 

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/abandon/set-risk-limit
 api_type: REST
-updated_at: 2026-12-10 18:53:20.617692
+updated_at: 2026-12-11 18:54:37.325245
 ---
 
 # Set Risk Limit

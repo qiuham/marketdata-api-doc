@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/combo-books/public-get_combos
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:16.607355
+updated_at: 2026-12-11 19:02:44.161103
 ---
 
 # public/get_combos
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Retrieves **active** combos for the specified settlement `currency` (`"any"` for every currency). Inactive, closed, and archivized combos are omitted. There is no `state` parameter on this method.
 

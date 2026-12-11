@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/trading/private-get_open_orders
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:24.714457
+updated_at: 2026-12-11 19:02:45.570092
 ---
 
 # private/get_open_orders
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Retrieves a list of all open orders for the authenticated account across all currencies. Open orders are orders that have been placed but not yet filled or cancelled.
 

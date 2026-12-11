@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api
 api_type: REST
-updated_at: 2026-12-10 18:52:57.760614
+updated_at: 2026-12-11 18:54:13.520548
 ---
 
 # Margin REST API
@@ -1975,7 +1975,7 @@ Operation ID: `marginAccountNewOrder`
 | type | string |  | type.<br>类型.<br>例: `MARKET` |
 | side | string |  | side.<br>方向.<br>例: `SELL` |
 | selfTradePreventionMode | string |  | self Trade Prevention Mode.<br>self 交易 Prevention Mode.<br>例: `EXPIRE_MAKER` |
-| marginBuyBorrowAmount | integer (int64) |  | margin Buy Borrow Amount.<br>杠杆 Buy 借款 数量.<br>例: `5` |
+| marginBuyBorrowAmount | string |  | margin Buy Borrow Amount.<br>杠杆 Buy 借款 数量.<br>例: `5` |
 | marginBuyBorrowAsset | string |  | margin Buy Borrow Asset.<br>杠杆 Buy 借款 资产.<br>例: `BTC` |
 | fills | object[] |  | fills list.<br>fills 列表. |
 | fills[].price | string |  | price.<br>价格.<br>例: `65982.53` |

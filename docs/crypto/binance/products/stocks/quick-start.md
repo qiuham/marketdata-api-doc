@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/stocks/quick-start
 api_type: Guide
-updated_at: 2026-12-10 18:34:16.148298
+updated_at: 2026-12-11 18:33:15.196094
 ---
 
 # Quick Start
@@ -10,7 +10,7 @@ updated_at: 2026-12-10 18:34:16.148298
 ## Prerequisites
 
 1. A Binance account with SAPI access. If you don't have one, start at the root
-   [Quick Start](../quick-start.md).
+   [Quick Start](../common/sapi/quick-start.md).
 2. An API key + secret with **Enable Trading** permission for the endpoints that require `TRADE`
    authority; `USER_DATA` permission suffices for query-only endpoints.
 
@@ -18,8 +18,7 @@ updated_at: 2026-12-10 18:34:16.148298
 
 All trade endpoints require an HMAC-SHA256 or Ed25519 signature over the query string, identical to
 other SAPI endpoints. See the root
-[General Info](../general-info.md#signed-trade-and-user_data-endpoint-security) for the signing
-procedure.
+[General Info](../common/sapi/general-info.md#signed-endpoint-security) for the signing procedure.
 
 ## Place a Limit Buy Order (curl example)
 
@@ -61,7 +60,7 @@ Sample response:
 
 ## 准备工作
 
-1. 已开通 SAPI 权限的 Binance 账号。如无，请先阅读根级 [快速开始](../quick-start_zh-CN.md)。
+1. 已开通 SAPI 权限的 Binance 账号。如无，请先阅读根级 [快速开始](../common/sapi/quick-start.md)。
 2. 一对 API Key + Secret，且对需要 `TRADE` 权限的接口开启"启用交易"；仅调用 `USER_DATA`
    查询类接口只需 `USER_DATA` 权限即可。
 
@@ -69,7 +68,7 @@ Sample response:
 
 所有交易接口都需要对 query
 string 做 HMAC-SHA256 或 Ed25519 签名，方式与其他 SAPI 接口完全一致。签名细节参见根级
-[基本信息](../general-info_zh-CN.md#signed-trade-and-user_data-endpoint-security)。
+[基本信息](../common/sapi/general-info.md#需要签名的接口)。
 
 ## 限价买入示例（curl）
 
@@ -100,7 +99,7 @@ curl -X POST \
 ## 下一步
 
 - 阅读
-  [基本信息](./general-info_zh-CN.md)，了解 URL 前缀、Symbol 格式、默认报价资产、枚举 UPPERCASE 契约。
-- 阅读 [通用枚举定义](./common-definition_zh-CN.md)，查看完整的枚举值集合（side / orderType /
-  orderStatus / tradingSession 等）。
-- 阅读 [错误代码](./error-code_zh-CN.md)，了解本模块的错误码层次。
+  [基本信息](./general-info.md)，了解 URL 前缀、Symbol 格式、默认报价资产、枚举 UPPERCASE 契约。
+- 阅读 [通用枚举定义](./common-definition.md)，查看完整的枚举值集合（side / orderType / orderStatus
+  / tradingSession 等）。
+- 阅读 [错误代码](./error-code.md)，了解本模块的错误码层次。

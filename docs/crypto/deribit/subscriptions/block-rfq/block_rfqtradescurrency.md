@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/block-rfq/block_rfqtradescurrency
 api_type: WebSocket
-updated_at: 2026-12-10 19:05:00.338307
+updated_at: 2026-12-11 19:02:40.848439
 ---
 
 # block_rfq.trades.(currency)
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Get notifications about recent Block RFQ trades. This is a public channel that provides market data about completed Block RFQ trades.
 

@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/market-data-collection-best-practices
 api_type: Guide
-updated_at: 2026-12-10 19:04:42.752205
+updated_at: 2026-12-11 19:02:39.419205
 ---
 
 # Market Data Collection
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Efficient Deribit market data ingestion patterns covering snapshots, incremental updates, throttling, and channel selection per instrument.
 

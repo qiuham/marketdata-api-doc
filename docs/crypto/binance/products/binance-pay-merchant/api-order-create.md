@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-order-create
 api_type: Guide
-updated_at: 2026-12-10 18:39:53.785388
+updated_at: 2026-12-11 18:39:32.092933
 ---
 
 # Create Order (Deprecated)
@@ -60,7 +60,7 @@ POST /binancepay/openapi/order
 | ---------------- | ----------- | ------------ | ----------------------------------- | ---------------------------------------------- |
 | **status**       | string      | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                      |
 | **code**         | string      | Y            | -                                   | request result code, [refer to ](#result-code) |
-| **data**         | OrderResult | N            | -                                   | response body, [refer to](#order-result)       |
+| **data**         | OrderResult | N            | -                                   | response body, [refer to](#orderresult)        |
 | **errorMessage** | string      | N            | maximum length 256                  |                                                |
 
 ## Child Attribute
@@ -181,7 +181,7 @@ POST /binancepay/openapi/order
 | ---------------- | ----------- | ------------ | ----------------------------------- | ---------------------------------------------- |
 | **status**       | string      | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                      |
 | **code**         | string      | Y            | -                                   | request result code, [refer to ](#result-code) |
-| **data**         | OrderResult | N            | -                                   | response body, [refer to](#order-result)       |
+| **data**         | OrderResult | N            | -                                   | response body, [refer to](#orderresult)        |
 | **errorMessage** | string      | N            | maximum length 256                  |                                                |
 
 ## Child Attribute

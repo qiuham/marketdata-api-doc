@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-change_api_key_name
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:09.998494
+updated_at: 2026-12-11 19:02:42.678795
 ---
 
 # private/change_api_key_name
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Updates the display name for an API key. The name is used for identification purposes in the API key list and does not affect the key's functionality or permissions.
 

@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/market-data/instrumentcreationkindcurrency
 api_type: WebSocket
-updated_at: 2026-12-10 19:04:51.616632
+updated_at: 2026-12-11 19:02:40.290443
 ---
 
 # instrument.creation.(kind).(currency)
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Notification published once when an instrument is created, carrying full instrument data in the same format as `public/get_instruments`.
 

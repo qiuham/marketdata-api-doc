@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/classic-contract-position
 api_type: REST
-updated_at: 2026-12-10 19:07:08.931133
+updated_at: 2026-12-11 19:04:32.901781
 ---
 
 # Classic Contract Position API
@@ -294,7 +294,8 @@ Operation ID: `classicContractPositionGetPositionAdl`
 | data[].symbol | string |  | Trading pair |
 | data[].marginCoin | string |  | Margin coin |
 | data[].adlRank (Deprecated) | string |  | This indicator shows your position in the ADL queue. the further ahead you are in the queue, the higher the possibility that your position may be reduced in the event of an auto-deleveraging |
-| data[].rank | string |  | Current position's ADL sequence rank. Closer to 1, more prone to ADL during market events. |
+| data[].rank | string |  | ADL rank (by headcount)<br><br>Calculated from the number of positions ranked ahead of your position in the auto-deleveraging queue. Value range: (0, 1]. The closer the value is to 1, the earlier your position will be reduced when an auto-deleveraging event occurs |
+| data[].adlPositionRank | string |  | ADL rank (by position size)<br><br>Calculated from the position quantity ranked ahead of your position in the auto-deleveraging queue (all positions on the platform with the same symbol and position side): `1 - position quantity ahead of you / total position quantity`. Value range: [0.0001, 1], with 4 decimal places. The closer the value is to 1, the earlier your position will be reduced when an auto-deleveraging event occurs. `1 - adlPositionRank` is the proportion of same-side platform positions that will be reduced before your position starts to be reduced<br><br>Updated approximately every 15 seconds and does not represent the real-time queue position at the time of the request. In extreme market conditions the actual deleveraging order may change; this value does not constitute a guarantee |
 | data[].holdSide | string |  | Position direction<br><br>long: long position <br><br>short: short position |
 
 ```json
@@ -308,6 +309,7 @@ Operation ID: `classicContractPositionGetPositionAdl`
       "marginCoin": "USDT",
       "adlRank": "0.2248",
       "rank": "0.7752",
+      "adlPositionRank": "0.9126",
       "holdSide": "long"
     }
   ]
@@ -704,7 +706,8 @@ Operation ID: `classicContractPositionGetPositionAdl`
 | data[].symbol | string |  | 币对名称 |
 | data[].marginCoin | string |  | 保证金币种 |
 | data[].adlRank (已过时) | string |  | 当前仓位在自动减仓序列中的排序。当市场发生自动减仓事件时，值越靠前，您的持仓被减少的概率越大。 |
-| data[].rank | string |  | 当前仓位在自动减仓序列中的排序。当市场发生自动减仓事件时，值越接近1 越容易被adl。 |
+| data[].rank | string |  | ADL 排名（按人数）<br><br>按自动减仓队列中排在当前仓位之前的仓位个数占比计算。取值范围 (0, 1]；值越接近 1，发生自动减仓事件时越先被减仓 |
+| data[].adlPositionRank | string |  | ADL 排名（按持仓占比）<br><br>按自动减仓队列中排在当前仓位之前的持仓数量占比计算（排队池为全平台同交易对、同持仓方向的持仓）：`1 - 前方持仓数量 / 池内持仓数量总和`。取值范围 [0.0001, 1]，保留 4 位小数；值越接近 1，发生自动减仓事件时越先被减仓。`1 - adlPositionRank` 即同方向全平台持仓被减掉该比例时，您的仓位开始被减仓<br><br>约每 15 秒更新一次，不代表请求时刻的实时排队位置；极端行情下实际减仓顺序可能变化，不构成保证 |
 | data[].holdSide | string |  | 持仓方向<br><br>long: 多仓 <br><br>short: 空仓 |
 
 ```json
@@ -718,6 +721,7 @@ Operation ID: `classicContractPositionGetPositionAdl`
       "marginCoin": "USDT",
       "adlRank": "0.2248",
       "rank": "0.7752",
+      "adlPositionRank": "0.9126",
       "holdSide": "long"
     }
   ]

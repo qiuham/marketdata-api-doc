@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/structured-targets/get-structured-targets'
-updated_at: 2026-12-10
+updated_at: 2026-12-11
 ---
 
 # Get Structured Targets

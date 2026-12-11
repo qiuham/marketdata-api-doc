@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-technical-service-provider-query-record
 api_type: Guide
-updated_at: 2026-12-10 18:39:23.045651
+updated_at: 2026-12-11 18:38:59.906856
 ---
 
 # Query Authentication Record
@@ -39,7 +39,7 @@ POST /binancepay/openapi/service/provider/record
 | ---------------- | ---------- | ------------ | ----------------------------------- | ---------------------------------------------- |
 | **status**       | string     | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                      |
 | **code**         | string     | Y            | -                                   | request result code, [refer to ](#result-code) |
-| **data**         | DataObject | N            | -                                   | response body, [refer to](#DataObject)         |
+| **data**         | DataObject | N            | -                                   | response body, [refer to](#dataobject)         |
 | **errorMessage** | string     | N            | maximum length 256                  |                                                |
 
 ## Child Attribute
@@ -51,7 +51,7 @@ POST /binancepay/openapi/service/provider/record
 | **Attributes** | **Type**           | **Required** | **Limitation** | **Description**                               |
 | -------------- | ------------------ | ------------ | -------------- | --------------------------------------------- |
 | **total**      | long               | Y            |                | total record number                           |
-| **rows**       | List[RecordObject] | Y            |                | record object list, [refer to](#RecordObject) |
+| **rows**       | List[RecordObject] | Y            |                | record object list, [refer to](#recordobject) |
 
 ### RecordObject
 
@@ -164,7 +164,7 @@ POST /binancepay/openapi/service/provider/record
 | ---------------- | ---------- | ------------ | ----------------------------------- | ---------------------------------------------- |
 | **status**       | string     | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                      |
 | **code**         | string     | Y            | -                                   | request result code, [refer to ](#result-code) |
-| **data**         | DataObject | N            | -                                   | response body, [refer to](#DataObject)         |
+| **data**         | DataObject | N            | -                                   | response body, [refer to](#dataobject)         |
 | **errorMessage** | string     | N            | maximum length 256                  |                                                |
 
 ## Child Attribute
@@ -176,7 +176,7 @@ POST /binancepay/openapi/service/provider/record
 | **Attributes** | **Type**           | **Required** | **Limitation** | **Description**                               |
 | -------------- | ------------------ | ------------ | -------------- | --------------------------------------------- |
 | **total**      | long               | Y            |                | total record number                           |
-| **rows**       | List[RecordObject] | Y            |                | record object list, [refer to](#RecordObject) |
+| **rows**       | List[RecordObject] | Y            |                | record object list, [refer to](#recordobject) |
 
 ### RecordObject
 

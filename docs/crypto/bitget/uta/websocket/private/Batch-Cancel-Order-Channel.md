@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/websocket/private/Batch-Cancel-Order-Channel
 api_type: WebSocket
-updated_at: 2026-12-10 19:06:42.854868
+updated_at: 2026-12-11 19:04:04.405620
 ---
 
 # Batch Cancel Order Channel

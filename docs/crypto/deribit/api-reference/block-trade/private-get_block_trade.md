@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/block-trade/private-get_block_trade
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:15.865755
+updated_at: 2026-12-11 19:02:43.874978
 ---
 
 # private/get_block_trade
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Returns information about a specific Block Trade or Block RFQ trade identified by `block_trade_id`.
 

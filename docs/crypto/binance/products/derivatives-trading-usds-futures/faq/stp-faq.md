@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/faq/stp-faq
 api_type: Guide
-updated_at: 2026-12-10 18:44:18.624531
+updated_at: 2026-12-11 18:44:35.211364
 ---
 
 # Self Trade Prevention (STP) FAQ

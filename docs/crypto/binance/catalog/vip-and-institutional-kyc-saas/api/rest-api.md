@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/vip-and-institutional-kyc-saas/api/rest-api
 api_type: REST
-updated_at: 2026-12-10 18:53:06.802391
+updated_at: 2026-12-11 18:54:24.233334
 ---
 
 # KYC SaaS REST API
@@ -295,17 +295,7 @@ Operation ID: `kycRfiRecordSubmitApi`
 
 Share Crypto-As-A-Service (CAAS) User KYC Info API.
 
-For **KZ Entity Brokers** (Partial Sharing mode), each data section is optional and may be
-submitted independently across multiple requests. At least one of `basicInfo`,
-`identityInfo`, `tncInfo` or `questionnaireInfo` must be non-null per request.
-
-For **Standard Brokers**, `basicInfo` and `identityInfo` are both mandatory.
-
 共享 Crypto-As-A-Service (CAAS) 用户 KYC 信息接口。
-
-对于 **KZ Entity 经纪商**（部分共享模式），各数据段均为可选，可分多次请求独立提交。每次请求中 `basicInfo`、`identityInfo`、`tncInfo`、`questionnaireInfo` 至少需有一个不为空。
-
-对于**标准经纪商**，`basicInfo` 与 `identityInfo` 均为必填。
 
 Operation ID: `kycSharing`
 
@@ -329,7 +319,7 @@ Operation ID: `kycSharing`
 | kycInfo.userInfo.brokerSubAccountId | string | 是 | broker sub account id<br>经纪商子账户 ID。<br>例: `12345678123456767` |
 | kycInfo.userInfo.notifyUrl | string | 是 | notify url when kyc status changed<br>KYC 状态变更时的通知回调地址。<br>例: `https://webhook.site/` |
 | kycInfo.userInfo.extra | string |  | extra info in JSON format<br>JSON 格式的额外信息。<br>例: `extraTestData` |
-| kycInfo.basicInfo | object |  | BasicInfo. Required for standard brokers; optional for KZ Entity brokers.<br>基础信息。标准经纪商必填；KZ Entity 经纪商可选。 |
+| kycInfo.basicInfo | object | 是 | BasicInfo<br>基础信息。 |
 | kycInfo.basicInfo.firstName | string | 是 | 例: `AA` |
 | kycInfo.basicInfo.middleName | string |  | 例: `testMiddleName` |
 | kycInfo.basicInfo.lastName | string | 是 | 例: `BB` |
@@ -340,7 +330,7 @@ Operation ID: `kycSharing`
 | kycInfo.basicInfo.address | string | 是 | Address<br>地址。<br>例: `aaa` |
 | kycInfo.basicInfo.city | string | 是 | City<br>城市。<br>例: `bbb` |
 | kycInfo.basicInfo.postalCode | string |  | Postal code<br>邮政编码。<br>例: `123456` |
-| kycInfo.identityInfo | object |  | IdentityInfo. Required for standard brokers; optional for KZ Entity brokers.<br>身份信息。标准经纪商必填；KZ Entity 经纪商可选。 |
+| kycInfo.identityInfo | object | 是 | IdentityInfo<br>身份信息。 |
 | kycInfo.identityInfo.documentType | string | 是 | document type, e.g. ID_CARD, PASSPORT, DRIVING_LICENSE, RESIDENCE_PERMIT<br>证件类型，例如 ID_CARD、PASSPORT、DRIVING_LICENSE、RESIDENCE_PERMIT。<br>例: `ID_CARD` |
 | kycInfo.identityInfo.selectCountry | string | 是 | user selected country when doing ID verification, 2-alpha code in UPPER CASE<br>用户进行证件校验时选择的国家，使用大写 2 位国家码。<br>例: `SG` |
 | kycInfo.identityInfo.frontFileUrl | string | 是 | ID front image download url<br>证件正面图片下载地址。<br>例: `https://image.cnbcfm.com/api/v1/image/104853635-GettyImages-870113330.jpg?v=1709055832&w=740&h=416&ffmt=webp&vtcrop=y` |
@@ -368,16 +358,6 @@ Operation ID: `kycSharing`
 | kycInfo.identityInfo.stateCode | string |  | 例: `QWER` |
 | kycInfo.identityInfo.postalCode | string |  | 例: `123456` |
 | kycInfo.identityInfo.address | string |  | 例: `testAddressData` |
-| kycInfo.tncInfo | object |  | KZ Entity brokers only. T&C acceptance info. This section is optional - omit it if no TNC data needs to be submitted in this request.<br>仅限 KZ Entity 经纪商。条款与条件接受信息。该数据段为可选 —— 若本次请求无需提交 TNC 数据可省略。 |
-| kycInfo.tncInfo.userSubmitIp | string | 是 | IP address of the user at the time of TNC submission<br>用户提交 TNC 时的 IP 地址<br>例: `192.168.1.1` |
-| kycInfo.tncInfo.tncVersion | string | 是 | Version of the T&C document the user consented to. Format: `a.b`, e.g. `1.0`<br>用户所同意的条款与条件文档版本。格式：`a.b`，例如 `1.0`<br>例: `1.0` |
-| kycInfo.tncInfo.consent | boolean | 是 | Whether the user explicitly consented to the T&C. Must not be null.<br>用户是否明确同意条款与条件。不得为空。<br>例: `True` |
-| kycInfo.tncInfo.signTime | string | 是 | Timestamp of the user's consent action. ISO-8601 format<br>用户同意操作的时间戳。ISO-8601 格式<br>例: `2024-01-01T12:00:00Z` |
-| kycInfo.questionnaireInfo | object |  | KZ Entity brokers only. Questionnaire answers. The submitted answers are validated against the questionnaire template registered for the provided `version`. Every question defined for that version must be answered.<br>仅限 KZ Entity 经纪商。问卷答案。提交的答案会按所提供 `version` 对应的问卷模板进行校验，该版本下定义的所有问题都必须作答。 |
-| kycInfo.questionnaireInfo.version | string | 是 | Questionnaire version identifier, e.g. `kz_v6`. Must correspond to a questionnaire version configured for your broker.<br>问卷版本标识符，例如 `kz_v6`。必须与为您的经纪商所配置的问卷版本一致。<br>例: `kz_v6` |
-| kycInfo.questionnaireInfo.answers | object[] | 是 | List of question and answer pairs. Must not be empty, and must cover every question defined for the given `version`.<br>问题与答案的列表。不得为空，且必须覆盖该 `version` 下定义的所有问题。 |
-| kycInfo.questionnaireInfo.answers[].title | string | 是 | Question title key. Must match a question configured for the given `version`.<br>问题标题键。必须与该 `version` 下配置的问题一致。<br>例: `kz_v6_useFor` |
-| kycInfo.questionnaireInfo.answers[].option | string | 是 | Selected option key (single choice). Must be a valid option from the configured option list for that question.<br>所选选项键（单选）。必须是该问题所配置选项列表中的有效值。<br>例: `kz_v6_useFor_investmentTrading` |
 
 ```json
 {
@@ -889,7 +869,7 @@ Operation ID: `queryKycStatusByEntityCustomerId`
 | data.eddInfo | string |  | 例: `null` |
 | data.eddInfos | string |  | 例: `null` |
 | data.eddTriggersAndInfos | string |  | 例: `null` |
-| data.questionInfo | object[] |  | Questionnaire answer records for KZ Entity broker users. Empty if no questionnaire has been submitted.<br>KZ Entity 经纪商用户的问卷答案记录。如未提交问卷则为空。 |
+| data.questionInfo | object[] |  | Questionnaire answer records. Empty if no questionnaire has been submitted.<br>问卷答案记录。如未提交问卷则为空。 |
 | data.questionInfo[].flowType | string |  | Questionnaire group / version identifier<br>问卷组/版本标识符<br>例: `kz_v6` |
 | data.questionInfo[].questionTitle | string |  | Question title key<br>问题标题键<br>例: `kz_v6_useFor` |
 | data.questionInfo[].questionSubTitle | string |  | 例: `` |
@@ -899,7 +879,7 @@ Operation ID: `queryKycStatusByEntityCustomerId`
 | data.questionInfo[].sourceType | string |  | 例: `IMPORT` |
 | data.questionInfo[].dbCreateTime | string |  | 例: `2024-05-01T08:30:00Z` |
 | data.questionInfo[].dbModifyTime | string |  | 例: `2024-05-01T08:30:00Z` |
-| data.tncInfo | object |  | T&C sign info for KZ Entity broker users. null if no TNC record exists.<br>KZ Entity 经纪商用户的条款与条件签署信息。无记录时为 null。 |
+| data.tncInfo | object |  | T&C sign info. null if no TNC record exists.<br>条款与条件签署信息。无记录时为 null。 |
 | data.tncInfo.tncVersion | string |  | Version of the T&C document (format: a.b)<br>条款与条件文档版本（格式：a.b）<br>例: `1.0` |
 | data.tncInfo.consent | boolean |  | Whether the user consented<br>用户是否同意<br>例: `True` |
 | data.tncInfo.signTime | string |  | Timestamp of consent<br>同意时间<br>例: `2024-05-01T08:30:00Z` |

@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/authentication/public-fork_token
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:09.279463
+updated_at: 2026-12-11 19:02:42.610250
 ---
 
 # public/fork_token
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Generates a token for a new named session. This method can be used only with session scoped tokens.
 

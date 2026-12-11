@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/user/userchangeskindcurrencyinterval
 api_type: WebSocket
-updated_at: 2026-12-10 19:04:58.164627
+updated_at: 2026-12-11 19:02:40.662712
 ---
 
 # user.changes.(kind).(currency).(interval)
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > User change stream (orders, trades, and positions) across all instruments for a given kind and currency.
 

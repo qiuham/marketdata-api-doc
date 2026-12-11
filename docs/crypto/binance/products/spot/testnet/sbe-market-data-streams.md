@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/testnet/sbe-market-data-streams
 api_type: WebSocket
-updated_at: 2026-12-10 18:41:04.261729
+updated_at: 2026-12-11 18:40:57.728626
 ---
 
 # SBE Market Data Streams
@@ -129,7 +129,7 @@ local order book.
 
 **Stream Name**: \<symbol\>@depth
 
-**Update Speed:** 20ms
+**Update Speed:** 10ms
 
 ### Partial Book Depth Streams
 
@@ -267,7 +267,7 @@ local order book.
 
 **Stream Name**: \<symbol\>@depth
 
-**Update Speed:** 20ms
+**Update Speed:** 10ms
 
 ### Partial Book Depth Streams
 

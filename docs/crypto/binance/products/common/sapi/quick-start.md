@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/common/sapi/quick-start
 api_type: Guide
-updated_at: 2026-12-10 18:45:02.674688
+updated_at: 2026-12-11 18:46:31.118487
 ---
 
 # Quick Start

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/caas/user-data-streams
 api_type: WebSocket
-updated_at: 2026-12-10 18:38:22.566042
+updated_at: 2026-12-11 18:38:02.773824
 ---
 
 # User Data Streams
@@ -20,14 +20,14 @@ connection can serve every user.
 
 ## Which stream to open
 
-| Account          | Product        | How to open                                                                                                          | Reference                                                                                |
-| ---------------- | -------------- | -------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| Master account   | Spot           | Subscribe over the [WebSocket API](/products/spot/web-socket-api#user-data-stream-subscribe) with the master API key | [Spot user data stream](/products/spot/user-data-stream)                                 |
-| Master account   | USD-M Futures  | `POST /fapi/v1/listenKey`                                                                                            | [USD-M user data streams](/products/derivatives-trading-usds-futures/user-data-streams)  |
-| Master account   | COIN-M Futures | `POST /dapi/v1/listenKey`                                                                                            | [COIN-M user data streams](/products/derivatives-trading-coin-futures/user-data-streams) |
-| Each sub-account | Spot           | Same as above, using **that sub-account's** API key                                                                  | [Spot user data stream](/products/spot/user-data-stream)                                 |
-| Each sub-account | USD-M Futures  | Same as above, using **that sub-account's** API key                                                                  | [USD-M user data streams](/products/derivatives-trading-usds-futures/user-data-streams)  |
-| Each sub-account | COIN-M Futures | Same as above, using **that sub-account's** API key                                                                  | [COIN-M user data streams](/products/derivatives-trading-coin-futures/user-data-streams) |
+| Account          | Product        | How to open                                                                                                                                           | Reference                                                                                |
+| ---------------- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Master account   | Spot           | Subscribe over the [WebSocket API](/catalog/core-trading-spot-trading/api/ws-api/user-data-stream#user-data-stream-subscribe) with the master API key | [Spot user data stream](/products/spot/user-data-stream)                                 |
+| Master account   | USD-M Futures  | `POST /fapi/v1/listenKey`                                                                                                                             | [USD-M user data streams](/products/derivatives-trading-usds-futures/user-data-streams)  |
+| Master account   | COIN-M Futures | `POST /dapi/v1/listenKey`                                                                                                                             | [COIN-M user data streams](/products/derivatives-trading-coin-futures/user-data-streams) |
+| Each sub-account | Spot           | Same as above, using **that sub-account's** API key                                                                                                   | [Spot user data stream](/products/spot/user-data-stream)                                 |
+| Each sub-account | USD-M Futures  | Same as above, using **that sub-account's** API key                                                                                                   | [USD-M user data streams](/products/derivatives-trading-usds-futures/user-data-streams)  |
+| Each sub-account | COIN-M Futures | Same as above, using **that sub-account's** API key                                                                                                   | [COIN-M user data streams](/products/derivatives-trading-coin-futures/user-data-streams) |
 
 Sub-account API keys are created with `POST /sapi/v1/broker/subAccountApi` — see
 [Getting Started](/products/caas/getting-started). A sub-account key only ever reports that
@@ -139,14 +139,14 @@ connection can serve every user.
 
 ## Which stream to open
 
-| Account          | Product        | How to open                                                                                                          | Reference                                                                                |
-| ---------------- | -------------- | -------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| Master account   | Spot           | Subscribe over the [WebSocket API](/products/spot/web-socket-api#user-data-stream-subscribe) with the master API key | [Spot user data stream](/products/spot/user-data-stream)                                 |
-| Master account   | USD-M Futures  | `POST /fapi/v1/listenKey`                                                                                            | [USD-M user data streams](/products/derivatives-trading-usds-futures/user-data-streams)  |
-| Master account   | COIN-M Futures | `POST /dapi/v1/listenKey`                                                                                            | [COIN-M user data streams](/products/derivatives-trading-coin-futures/user-data-streams) |
-| Each sub-account | Spot           | Same as above, using **that sub-account's** API key                                                                  | [Spot user data stream](/products/spot/user-data-stream)                                 |
-| Each sub-account | USD-M Futures  | Same as above, using **that sub-account's** API key                                                                  | [USD-M user data streams](/products/derivatives-trading-usds-futures/user-data-streams)  |
-| Each sub-account | COIN-M Futures | Same as above, using **that sub-account's** API key                                                                  | [COIN-M user data streams](/products/derivatives-trading-coin-futures/user-data-streams) |
+| Account          | Product        | How to open                                                                                                                                           | Reference                                                                                |
+| ---------------- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Master account   | Spot           | Subscribe over the [WebSocket API](/catalog/core-trading-spot-trading/api/ws-api/user-data-stream#user-data-stream-subscribe) with the master API key | [Spot user data stream](/products/spot/user-data-stream)                                 |
+| Master account   | USD-M Futures  | `POST /fapi/v1/listenKey`                                                                                                                             | [USD-M user data streams](/products/derivatives-trading-usds-futures/user-data-streams)  |
+| Master account   | COIN-M Futures | `POST /dapi/v1/listenKey`                                                                                                                             | [COIN-M user data streams](/products/derivatives-trading-coin-futures/user-data-streams) |
+| Each sub-account | Spot           | Same as above, using **that sub-account's** API key                                                                                                   | [Spot user data stream](/products/spot/user-data-stream)                                 |
+| Each sub-account | USD-M Futures  | Same as above, using **that sub-account's** API key                                                                                                   | [USD-M user data streams](/products/derivatives-trading-usds-futures/user-data-streams)  |
+| Each sub-account | COIN-M Futures | Same as above, using **that sub-account's** API key                                                                                                   | [COIN-M user data streams](/products/derivatives-trading-coin-futures/user-data-streams) |
 
 Sub-account API keys are created with `POST /sapi/v1/broker/subAccountApi` — see
 [Getting Started](/products/caas/getting-started). A sub-account key only ever reports that

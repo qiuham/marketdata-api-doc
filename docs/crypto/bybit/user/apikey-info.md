@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/user/apikey-info
 api_type: REST
-updated_at: 2026-12-10 18:56:11.488514
+updated_at: 2026-12-11 18:56:29.178140
 ---
 
 # Get API Key Information

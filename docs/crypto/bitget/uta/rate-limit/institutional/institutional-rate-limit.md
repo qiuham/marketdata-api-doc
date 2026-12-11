@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/rate-limit/institutional/institutional-rate-limit
 api_type: Rate Limit
-updated_at: 2026-12-10 19:06:35.663163
+updated_at: 2026-12-11 19:03:56.400399
 ---
 
 # Institutional Rate Limit

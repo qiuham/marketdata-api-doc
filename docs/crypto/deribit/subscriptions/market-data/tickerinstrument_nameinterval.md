@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/market-data/tickerinstrument_nameinterval
 api_type: WebSocket
-updated_at: 2026-12-10 19:04:49.032775
+updated_at: 2026-12-11 19:02:40.098729
 ---
 
 # ticker.(instrument_name).(interval)
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Real-time ticker data providing comprehensive market information for the specified instrument.
 

@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/portfolio-management
 api_type: Starbase
-updated_at: 2026-12-10 19:05:08.378975
+updated_at: 2026-12-11 19:02:42.404004
 ---
 
 # Portfolio Management
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Portfolio-scoped Starbase controls for mass cancellation, direct-access order entry, and lock or unlock endpoints used in risk operations workflows.
 

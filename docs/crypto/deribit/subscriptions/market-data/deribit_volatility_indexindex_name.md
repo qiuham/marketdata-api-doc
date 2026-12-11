@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/market-data/deribit_volatility_indexindex_name
 api_type: WebSocket
-updated_at: 2026-12-10 19:04:52.623665
+updated_at: 2026-12-11 19:02:40.232994
 ---
 
 # deribit_volatility_index.(index_name)
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Volatility index updates for the given `index_name`.
 

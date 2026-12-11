@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/block-trade/private-simulate_block_trade
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:16.011183
+updated_at: 2026-12-11 19:02:44.033897
 ---
 
 # private/simulate_block_trade
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Checks if a Block Trade can be executed without actually executing it. Use this method to verify that a Block Trade will succeed before proceeding with the actual execution.
 

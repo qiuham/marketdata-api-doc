@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/perps/liquidity-rewards'
-updated_at: 2026-12-10
+updated_at: 2026-12-11
 ---
 
 # Liquidity Rewards
@@ -30,13 +30,6 @@ The program uses daily pools for individual markets and shared category pools
 for Pre-IPO and Compute markets. Each firm receives one score per market,
 combining its declared and linked accounts. An account that is not grouped
 with others is scored independently.
-
-> [!NOTE]
->
-> The market lists below show allocations after the scheduled December 10, 2026
-> delistings. The affected markets remain listed until 12:00 PM ET (17:00 UTC)
-> that day. Any associated liquidity reward pools stop scoring at delisting. See
-> [December 10 Delistings](https://docs.polymarket.com/perps/market-delistings-december-2026.md).
 
 | Market Group | Markets | Daily Pool | Allocation |
 | - | -: | -: | - |
@@ -67,11 +60,17 @@ Markets enter the category pools as their launch programs end:
 | - | - |
 | OPENAI | December 5, 2026 |
 | H100, B200, B300 | December 7, 2026 |
-| PERPLEXITY, COGNITION, ANDURIL | Scheduled for December 9, 2026 |
-| DATABRICKS | Scheduled for December 10, 2026 |
+| PERPLEXITY, COGNITION, ANDURIL | December 9, 2026 |
+| DATABRICKS | December 10, 2026 |
 
 Eligible Pre-IPO listings also offer a separate
 [New Listing Quoting Bonus](#pre-ipo-new-listing-quoting-bonus).
+
+Ramp, Revolut, and Stripe are scheduled to open in post-only mode on
+December 11, 2026 at 10:00 AM ET (15:00 UTC). DeepSeek is targeted for
+December 14, 2026. These upcoming listings will join the shared Pre-IPO pool
+and use the same seven-day listing bonus structure. They are not included
+in the active-market counts above.
 
 The asset tiers below classify markets for liquidity rewards. They are
 separate from the trading-volume tiers used to determine fees.
@@ -202,7 +201,7 @@ reward period. Snapshots with no quotes count as zero.
 | Daily pools | $325 or $100 per market; $10,000 shared Pre-IPO pool; $5,000 shared Compute pool |
 | Reward period | 12:00 UTC to 12:00 UTC |
 | Reward payouts | Weekly, in pUSD |
-| New listing quoting bonus | \$5,000 total per firm per listing, for the top two qualifying firms after all seven days |
+| New listing quoting bonus | \$5,000 per day per qualifying firm per listing for seven days; top two firms, paid after the window |
 | Maker-share lookback | 7 days |
 | Eligibility threshold | 1% maker share within the asset tier; each Pre-IPO and Compute market measured separately |
 | Minimum uptime | 70% for Asset Tier 2; 50% for Asset Tier 3, Pre-IPO and Compute markets |
@@ -215,14 +214,20 @@ reward period. Snapshots with no quotes count as zero.
 
 ## Pre-IPO New Listing Quoting Bonus
 
-The top two qualifying firms on each eligible Pre-IPO listing receive
-**\$5,000 total per firm**, paid once in pUSD after the seven-day bonus window
-ends. This is separate from the shared Pre-IPO maker-pool rewards.
+The top two qualifying firms on each eligible Pre-IPO listing earn
+**\$5,000 per day per firm, per listing, for seven days**. Uptime is scored daily, and
+the bonus is paid in pUSD after the seven-day window ends. This is separate
+from the shared Pre-IPO maker-pool rewards.
+
+The bonus is calculated **separately for each listing**. A firm that qualifies
+on multiple listings can earn a separate bonus on each.
 
 ### Qualification
 
-A firm must meet both depth requirements on both sides of the book in at
-least **50% of each day's snapshots**:
+Firms must quote **all markets with an active listing bonus** to qualify.
+
+For each listing, a firm must meet both depth requirements on both sides of
+the book in at least **50% of each day's snapshots**:
 
 | Requirement | Per Side |
 | - | - |
@@ -233,9 +238,8 @@ Quotes used to meet the maker-pool minimum do not count again toward the
 additional \$1,000 requirement within 50 bps.
 
 The firm must qualify on **all seven days**. Missing any day forfeits the
-bonus; there is no partial payout. One bonus is available per firm per
-listing across all linked accounts. Declare every quoting account and
-sub-account.
+bonus; there is no partial payout. Linked accounts are combined as one
+firm for each listing. Declare every quoting account and sub-account.
 
 ### Ranking And Payment
 
@@ -243,17 +247,17 @@ Qualifying firms are ranked by their average daily uptime on the listing
 over the seven-day window, highest first. Ties are broken by higher average
 depth within 50 bps.
 
-The top two receive \$5,000 each after the window ends. If fewer than two
-firms qualify on all seven days, each qualifying firm receives the bonus.
+Each of the top two firms receives the seven days of accrued bonuses after
+the window ends. If fewer than two firms qualify on all seven days, each
+qualifying firm receives the bonus.
 
 ### Bonus Windows
 
-| Markets | Scheduled Bonus Window |
+| Markets | Bonus Window |
 | - | - |
-| PERPLEXITY, COGNITION, ANDURIL | December 8, 2026 at 7:00 PM ET (December 9, 00:00 UTC) – December 15, 2026 at 7:00 PM ET (December 16, 00:00 UTC) |
+| PERPLEXITY, COGNITION, ANDURIL | December 9, 2026 at 7:00 AM ET (12:00 UTC) – December 16, 2026 at 7:00 AM ET (12:00 UTC) |
 
-For these listings, each bonus day runs from 00:00 UTC to 00:00 UTC. These
-bonus-day boundaries are separate from the 12:00 UTC to 12:00 UTC liquidity
+Each bonus day runs from 12:00 UTC to 12:00 UTC, matching the liquidity
 pool reward periods.
 
 ## Pre-IPO Launch Taker Rewards
@@ -268,7 +272,7 @@ daily cash taker pool for each market.
 | Market | Cash Reward Window | Daily Maker Pool | Daily Taker Pool |
 | - | - | -: | -: |
 | OPENAI | 12:00 UTC Nov 28 – 12:00 UTC Dec 5, 2026 (ended) | \$3,000 | \$3,000 |
-| DATABRICKS | Extended through December 9, 2026 | \$3,000 | \$3,000 |
+| DATABRICKS | Through December 9, 2026 (ended) | \$3,000 | \$3,000 |
 
 OpenAI's taker reward days run from 12:00 UTC to 12:00 UTC. Databricks' taker
 reward days run from 12:00 PM ET (17:00 UTC) to the same time the next day.

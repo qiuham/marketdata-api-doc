@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/bot/futures-combo/close
 api_type: REST
-updated_at: 2026-12-10 18:54:04.816640
+updated_at: 2026-12-11 18:55:06.088453
 ---
 
 # Close Bot

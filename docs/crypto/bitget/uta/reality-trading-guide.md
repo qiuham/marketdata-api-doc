@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/reality-trading-guide
 api_type: Guide
-updated_at: 2026-12-10 19:06:36.832336
+updated_at: 2026-12-11 19:03:57.624714
 ---
 
 # rToken Trading Guide
@@ -152,6 +152,10 @@ guard: **reference price × an off-hours price deviation limit**. Orders priced 
 During this period, `lit_market` orders rest internally within the exchange because the external broker is
 unavailable; once the US market reopens, any unfilled portion is routed to the external broker.
 (The reference price is the last closing price, and the off-hours price deviation limit is currently 20%.)
+
+Fractional share orders cannot be filled outside regular US market trading hours. A fractional `gtc` order that is
+submitted during regular trading hours and is not fully filled by the close stays open and is not canceled; on the
+next trading day, it is filled during regular trading hours once the price condition is met.
 
 ### Liquidity direction
 
@@ -535,6 +539,8 @@ rToken订单暂不支持改单。如需调整挂单的价格或数量，请先�
 美股常规交易时段之外没有实时 NBBO(周末/假期)，外部券商也不可用，因此 Super Match 的内部订单簿是唯一的定价来源。此时撮合遵循标准的价格优先、时间优先规则，不涉及 ΔP 价格带。为防止休市期间出现异常定价，订单会受到价格保护机制校验：**参考价 × 休市期间价格偏离限制**。超出该范围的订单将被拒绝。（参考价格为上次收盘价格，价格偏离限制当前限制为20%）
 
 该时段内，`lit_market` 订单因外部券商不可用，会先在场内挂单等待撮合；待美股开市后，仍未成交的部分再路由至外部券商。
+
+美股常规交易时段之外无法进行碎股成交。在常规交易时段提交、收盘时仍未完全成交的碎股 `gtc` 订单会继续挂单，不会被撤销；待下一个交易日的常规交易时段，价格满足条件时触发成交。
 
 
 ### 流动性方向说明

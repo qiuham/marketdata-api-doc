@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-directdebit-pay-notify
 api_type: Guide
-updated_at: 2026-12-10 18:40:06.136191
+updated_at: 2026-12-11 18:39:45.610561
 ---
 
 # Direct Debit Payment Notification
@@ -50,7 +50,7 @@ POST /binancepay/openapi/pay/notify
 | ---------------- | ---------- | ------------ | ----------------------------------- | ---------------------------------------------- |
 | **status**       | string     | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                      |
 | **code**         | string     | Y            | -                                   | request result code, [refer to ](#result-code) |
-| **data**         | DataObject | N            | -                                   | response body, [refer to](#data-object)        |
+| **data**         | DataObject | N            | -                                   | response body, [refer to](#dataobject)         |
 | **errorMessage** | string     | N            | maximum length 256                  |                                                |
 
 ## Child Attribute
@@ -150,7 +150,7 @@ POST /binancepay/openapi/pay/notify
 | ---------------- | ---------- | ------------ | ----------------------------------- | ---------------------------------------------- |
 | **status**       | string     | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                      |
 | **code**         | string     | Y            | -                                   | request result code, [refer to ](#result-code) |
-| **data**         | DataObject | N            | -                                   | response body, [refer to](#data-object)        |
+| **data**         | DataObject | N            | -                                   | response body, [refer to](#dataobject)         |
 | **errorMessage** | string     | N            | maximum length 256                  |                                                |
 
 ## Child Attribute

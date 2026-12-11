@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/api-reference/wss/sports'
-updated_at: 2026-12-10
+updated_at: 2026-12-11
 ---
 
 # 体育频道

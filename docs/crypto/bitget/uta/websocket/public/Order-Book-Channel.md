@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/websocket/public/Order-Book-Channel
 api_type: WebSocket
-updated_at: 2026-12-10 19:06:53.737391
+updated_at: 2026-12-11 19:04:15.646862
 ---
 
 # Depth Channel
@@ -39,7 +39,7 @@ The serial number of the previous push `pseq` :
 - In cases such as system releases or service restarts, the serial numbers may be reset. At this time, users will most likely receive a push message with `pseq=0`. After the reset, all subsequent messages will continue to be ordered normally.
 - The seq of the previous update incremental message must be equal to the pseq of the following update incremental message.
 - The seq of update incremental messages should be increasing, except during symbol maintenance.
-- After receiving a snapshot (full snapshot), the seq of the snapshot should fall within the range [pseq, seq] of the first update incremental data received after the snapshot.
+- After receiving a snapshot (full snapshot), the `pseq` of the first update incremental message received after it is always equal to the `seq` of the snapshot, i.e. `first_update.pseq == snapshot.seq`.
 
 <div className="api-aligning">
 
@@ -193,7 +193,7 @@ The serial number of the previous push `pseq` :
 - 在系统发布等服务重启的情况下，序列号可能会被重置。此时用户大概率会收到一个 `pseq=0`的推送消息。重置后，所有后续消息将继续按正常顺序排序。
 - update增量消息前一条的seq一定等于后一条的pseq
 - update增量消息的seq在除币对维护的情况是递增的
-- 接收snapshot全量快照后的第一条update增量数据，snapshot的seq在update增量[pseq, seq] 范围内
+- 接收snapshot全量快照后的第一条update增量数据，其`pseq`一定等于snapshot的`seq`，即 `first_update.pseq == snapshot.seq`
 
 <div className="api-aligning">
 

@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-get_last_settlements_by_instrument
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:18.710740
+updated_at: 2026-12-11 19:02:44.591512
 ---
 
 # public/get_last_settlements_by_instrument
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Retrieves historical settlement, delivery, and bankruptcy events for a specific instrument.
 

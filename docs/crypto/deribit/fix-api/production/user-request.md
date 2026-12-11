@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/user-request
 api_type: FIX
-updated_at: 2026-12-10 19:05:03.526632
+updated_at: 2026-12-11 19:02:41.546448
 ---
 
 # User Request(BE) (Production FIX API)
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > UserRequest(BE) requests user status changes such as logging users in or out of the Deribit production FIX API session for account-level control.
 

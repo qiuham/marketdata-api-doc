@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/resources/error-codes'
-updated_at: 2026-12-10
+updated_at: 2026-12-11
 ---
 
 # Error Codes
@@ -507,13 +507,6 @@ trade price.
 ***
 
 ## Price History
-
-### GET prices-history
-
-**400** `Bad Request`
-
-Filter validation errors — One or more query parameters (`market`, `startTs`,
-`endTs`, `fidelity`) are invalid.
 
 ### GET ohlc
 

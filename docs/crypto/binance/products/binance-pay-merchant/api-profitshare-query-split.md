@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-profitshare-query-split
 api_type: Guide
-updated_at: 2026-12-10 18:39:37.572010
+updated_at: 2026-12-11 18:39:14.971324
 ---
 
 # Query Split
@@ -37,7 +37,7 @@ POST /binancepay/openapi/profitsharing/v1/query-split
 | ---------------- | -------- | ------------ | ----------------------------------- | ---------------------------------------------- |
 | **status**       | string   | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                      |
 | **code**         | string   | Y            | -                                   | request result code, [refer to ](#result-code) |
-| **data**         | Response | N            | -                                   | response body, [refer to](#quote-response)     |
+| **data**         | Response | N            | -                                   | response body, [refer to](#response)           |
 | **errorMessage** | string   | N            | maximum length 256                  |                                                |
 
 ## Child Attribute
@@ -46,13 +46,13 @@ POST /binancepay/openapi/profitsharing/v1/query-split
 
 <span id="quote-response"></span>
 
-| **Attributes**           | **Type**                       | **Required** | **Limitation**  | **Description**                                  |
-| ------------------------ | ------------------------------ | ------------ | --------------- | ------------------------------------------------ |
-| **splitOrderNo**         | string                         | Y            | length = 18     | Split order ID                                   |
-| **merchantRequestId**    | string                         | Y            | 1 <= size <= 32 | Merchant's request ID                            |
-| **prepayOrderId**        | string                         | Y            |                 | Prepay order ID                                  |
-| **status**               | int                            | Y            |                 | WAITING(0), PROCESSING(1), FINISHED(2)           |
-| **receiverOrderDetails** | List(SplitReceiverOrderDetail) | Y            |                 | Receiver split detail, [refer to](#split-detail) |
+| **Attributes**           | **Type**                       | **Required** | **Limitation**  | **Description**                                              |
+| ------------------------ | ------------------------------ | ------------ | --------------- | ------------------------------------------------------------ |
+| **splitOrderNo**         | string                         | Y            | length = 18     | Split order ID                                               |
+| **merchantRequestId**    | string                         | Y            | 1 <= size <= 32 | Merchant's request ID                                        |
+| **prepayOrderId**        | string                         | Y            |                 | Prepay order ID                                              |
+| **status**               | int                            | Y            |                 | WAITING(0), PROCESSING(1), FINISHED(2)                       |
+| **receiverOrderDetails** | List(SplitReceiverOrderDetail) | Y            |                 | Receiver split detail, [refer to](#splitreceiverorderdetail) |
 
 ### SplitReceiverOrderDetail
 
@@ -163,7 +163,7 @@ POST /binancepay/openapi/profitsharing/v1/query-split
 | ---------------- | -------- | ------------ | ----------------------------------- | ---------------------------------------------- |
 | **status**       | string   | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                      |
 | **code**         | string   | Y            | -                                   | request result code, [refer to ](#result-code) |
-| **data**         | Response | N            | -                                   | response body, [refer to](#quote-response)     |
+| **data**         | Response | N            | -                                   | response body, [refer to](#response)           |
 | **errorMessage** | string   | N            | maximum length 256                  |                                                |
 
 ## Child Attribute
@@ -172,13 +172,13 @@ POST /binancepay/openapi/profitsharing/v1/query-split
 
 <span id="quote-response"></span>
 
-| **Attributes**           | **Type**                       | **Required** | **Limitation**  | **Description**                                  |
-| ------------------------ | ------------------------------ | ------------ | --------------- | ------------------------------------------------ |
-| **splitOrderNo**         | string                         | Y            | length = 18     | Split order ID                                   |
-| **merchantRequestId**    | string                         | Y            | 1 <= size <= 32 | Merchant's request ID                            |
-| **prepayOrderId**        | string                         | Y            |                 | Prepay order ID                                  |
-| **status**               | int                            | Y            |                 | WAITING(0), PROCESSING(1), FINISHED(2)           |
-| **receiverOrderDetails** | List(SplitReceiverOrderDetail) | Y            |                 | Receiver split detail, [refer to](#split-detail) |
+| **Attributes**           | **Type**                       | **Required** | **Limitation**  | **Description**                                              |
+| ------------------------ | ------------------------------ | ------------ | --------------- | ------------------------------------------------------------ |
+| **splitOrderNo**         | string                         | Y            | length = 18     | Split order ID                                               |
+| **merchantRequestId**    | string                         | Y            | 1 <= size <= 32 | Merchant's request ID                                        |
+| **prepayOrderId**        | string                         | Y            |                 | Prepay order ID                                              |
+| **status**               | int                            | Y            |                 | WAITING(0), PROCESSING(1), FINISHED(2)                       |
+| **receiverOrderDetails** | List(SplitReceiverOrderDetail) | Y            |                 | Receiver split detail, [refer to](#splitreceiverorderdetail) |
 
 ### SplitReceiverOrderDetail
 

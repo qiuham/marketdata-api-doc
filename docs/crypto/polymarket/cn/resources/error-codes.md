@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/resources/error-codes'
-updated_at: 2026-12-10
+updated_at: 2026-12-11
 ---
 
 # 错误码
@@ -471,13 +471,6 @@ Fill-or-Kill 订单无法被现有流动性完全填充，整个订单被拒绝�
 ***
 
 ## 价格历史
-
-### GET prices-history
-
-**400** `Bad Request`
-
-筛选条件验证错误 —
-一个或多个查询参数（`market`、`startTs`、`endTs`、`fidelity`）无效。
 
 ### GET ohlc
 

@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/block-rfq/public-get_block_rfq_trades
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:14.662999
+updated_at: 2026-12-11 19:02:43.809703
 ---
 
 # public/get_block_rfq_trades
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Returns a list of recent Block RFQ trades. Can be optionally filtered by currency.
 

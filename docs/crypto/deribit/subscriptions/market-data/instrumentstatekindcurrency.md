@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/market-data/instrumentstatekindcurrency
 api_type: WebSocket
-updated_at: 2026-12-10 19:04:51.244180
+updated_at: 2026-12-11 19:02:40.329355
 ---
 
 # instrument.state.(kind).(currency)
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Notifications about new or terminated instruments of a given kind in a given currency.
 

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/web3-task-verification/on-chain-verification
 api_type: Guide
-updated_at: 2026-12-10 18:33:25.239608
+updated_at: 2026-12-11 18:32:16.034542
 ---
 
 # Binance Web3 ON-Chain API Specification
@@ -47,7 +47,7 @@ contract Example is VerificationProvider {
 ### Non EVM Compatible Blockchains
 
 Currently, We do not support non EVM compatible blockchains. Please refer to
-[off-chain verfication.](/docs/products/web3-task-verification/apis)
+[off-chain verfication.](/products/web3-task-verification/apis)
 
 ---
 
@@ -93,4 +93,4 @@ contract Example is VerificationProvider {
 ### Non EVM Compatible Blockchains
 
 Currently, We do not support non EVM compatible blockchains. Please refer to
-[off-chain verfication.](/docs/products/web3-task-verification/apis)
+[off-chain verfication.](/products/web3-task-verification/apis)

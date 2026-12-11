@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/wallet/private-get_current_deposit_address
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:28.993391
+updated_at: 2026-12-11 19:02:46.287501
 ---
 
 # private/get_current_deposit_address
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Retrieve the current deposit address for the specified currency. Returns the most recently created or used deposit address for receiving funds.
 

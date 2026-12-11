@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-set_member
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:11.651300
+updated_at: 2026-12-11 19:02:43.427948
 ---
 
 # private/set_member
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Creates a new Direct Access member, or edits an existing one. Returns the resulting list of all
 members configured for the account.

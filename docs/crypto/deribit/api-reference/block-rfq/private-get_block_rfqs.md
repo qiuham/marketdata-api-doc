@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/block-rfq/private-get_block_rfqs
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:14.486111
+updated_at: 2026-12-11 19:02:43.786017
 ---
 
 # private/get_block_rfqs
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Returns a list of Block RFQs that were either created by the user or assigned to them as a maker, sorted in descending order.
 

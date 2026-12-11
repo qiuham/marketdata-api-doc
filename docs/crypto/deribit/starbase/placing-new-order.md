@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/placing-new-order
 api_type: Starbase
-updated_at: 2026-12-10 19:05:05.727253
+updated_at: 2026-12-11 19:02:41.899809
 ---
 
 # Placing a New Order
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Submit new orders via the Starbase Binary API. Covers NewOrderRequest, NewOrderResponse, and NewOrderReject messages, including supported order types and flags.
 

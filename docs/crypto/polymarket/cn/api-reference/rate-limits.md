@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/api-reference/rate-limits'
-updated_at: 2026-12-10
+updated_at: 2026-12-11
 ---
 
 # 速率限制
@@ -100,7 +100,6 @@ Base URL: `https://clob.polymarket.com`
 | `/prices` | 500 req / 10s |
 | `/midpoint` | 1,500 req / 10s |
 | `/midpoints` | 500 req / 10s |
-| `/prices-history` | 1,000 req / 10s |
 | Market tick size | 200 req / 10s |
 
 ### 账本

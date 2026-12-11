@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-directdebit-pay-apply
 api_type: Guide
-updated_at: 2026-12-10 18:40:07.419714
+updated_at: 2026-12-11 18:39:46.998379
 ---
 
 # Direct Debit/Pre Authorization Payment
@@ -33,7 +33,7 @@ POST /binancepay/openapi/pay/apply
 | **productName**       | string   | Y            | maximum length 256                                          | product name                                                                                                                                                                                                    |
 | **productDetail**     | string   | N            | maximum length 256                                          | product detail                                                                                                                                                                                                  |
 | **webhookUrl**        | string   | N            | maximum length 256. Can only start with http or https.      | The URL for order notification. If the webhookUrl is passed in the parameter, the webhook url configured on the merchant platform will not take effect, and the currently passed url will be called back first. |
-| **orderTags**         | Object   | N            |                                                             | order tags [refer to](#order-tags)                                                                                                                                                                              |
+| **orderTags**         | Object   | N            |                                                             | order tags [refer to](#ordertags)                                                                                                                                                                               |
 
 ### orderTags
 
@@ -63,7 +63,7 @@ POST /binancepay/openapi/pay/apply
 | ---------------- | ---------- | ------------ | ----------------------------------- | ---------------------------------------------- |
 | **status**       | string     | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                      |
 | **code**         | string     | Y            | -                                   | request result code, [refer to ](#result-code) |
-| **data**         | DataObject | N            | -                                   | response body, [refer to](#data-object)        |
+| **data**         | DataObject | N            | -                                   | response body, [refer to](#dataobject)         |
 | **errorMessage** | string     | N            | maximum length 256                  |                                                |
 
 ## Child Attribute
@@ -150,7 +150,7 @@ POST /binancepay/openapi/pay/apply
 | **productName**       | string   | Y            | maximum length 256                                          | product name                                                                                                                                                                                                    |
 | **productDetail**     | string   | N            | maximum length 256                                          | product detail                                                                                                                                                                                                  |
 | **webhookUrl**        | string   | N            | maximum length 256. Can only start with http or https.      | The URL for order notification. If the webhookUrl is passed in the parameter, the webhook url configured on the merchant platform will not take effect, and the currently passed url will be called back first. |
-| **orderTags**         | Object   | N            |                                                             | order tags [refer to](#order-tags)                                                                                                                                                                              |
+| **orderTags**         | Object   | N            |                                                             | order tags [refer to](#ordertags)                                                                                                                                                                               |
 
 ### orderTags
 
@@ -180,7 +180,7 @@ POST /binancepay/openapi/pay/apply
 | ---------------- | ---------- | ------------ | ----------------------------------- | ---------------------------------------------- |
 | **status**       | string     | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                      |
 | **code**         | string     | Y            | -                                   | request result code, [refer to ](#result-code) |
-| **data**         | DataObject | N            | -                                   | response body, [refer to](#data-object)        |
+| **data**         | DataObject | N            | -                                   | response body, [refer to](#dataobject)         |
 | **errorMessage** | string     | N            | maximum length 256                  |                                                |
 
 ## Child Attribute

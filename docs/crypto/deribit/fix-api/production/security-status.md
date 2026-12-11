@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/security-status
 api_type: FIX
-updated_at: 2026-12-10 19:05:01.973794
+updated_at: 2026-12-11 19:02:41.211753
 ---
 
 # Security Status(f) (Production FIX API)
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > SecurityStatus(f) is the server-pushed notification of trading status changes such as halt, resume, or settlement for a Deribit production FIX instrument.
 

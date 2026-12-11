@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/intx-api-migration
 api_type: Guide
-updated_at: 2026-12-10 19:04:45.242638
+updated_at: 2026-12-11 19:02:39.892179
 ---
 
 # Coinbase International Exchange API Migration
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > How International Exchange API and FIX integrations connect to Deribit after the migration: keys, endpoints, instruments, orders, and positions.
 

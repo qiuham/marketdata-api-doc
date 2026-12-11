@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/block-trade/block_trade_confirmations
 api_type: WebSocket
-updated_at: 2026-12-10 19:04:53.158139
+updated_at: 2026-12-11 19:02:40.374243
 ---
 
 # block_trade_confirmations
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Provides notifications regarding Block Trade approval. Subscribe to this channel to receive notifications about pending Block Trades that require your approval.
 

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-balance-query
 api_type: Guide
-updated_at: 2026-12-10 18:40:17.944509
+updated_at: 2026-12-11 18:39:59.432585
 ---
 
 # Wallet Balance Query
@@ -37,7 +37,7 @@ POST /binancepay/openapi/balance
 | ---------------- | -------------- | ------------ | ----------------------------------- | ---------------------------------------------- |
 | **status**       | string         | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                      |
 | **code**         | string         | Y            | -                                   | request result code, [refer to ](#result-code) |
-| **data**         | AssetQueryResp | N            | -                                   | response body, [refer to](#balance-response)   |
+| **data**         | AssetQueryResp | N            | -                                   | response body, [refer to](#assetqueryresp)     |
 | **errorMessage** | string         | N            | maximum length 256                  |                                                |
 
 ## Child Attribute
@@ -133,7 +133,7 @@ POST /binancepay/openapi/balance
 | ---------------- | -------------- | ------------ | ----------------------------------- | ---------------------------------------------- |
 | **status**       | string         | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                      |
 | **code**         | string         | Y            | -                                   | request result code, [refer to ](#result-code) |
-| **data**         | AssetQueryResp | N            | -                                   | response body, [refer to](#balance-response)   |
+| **data**         | AssetQueryResp | N            | -                                   | response body, [refer to](#assetqueryresp)     |
 | **errorMessage** | string         | N            | maximum length 256                  |                                                |
 
 ## Child Attribute

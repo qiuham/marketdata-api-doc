@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/margin-trading/best-practice
 api_type: Guide
-updated_at: 2026-12-10 18:36:16.669704
+updated_at: 2026-12-11 18:35:35.680095
 ---
 
 # Best Practice
@@ -786,7 +786,7 @@ sideEffectType 参数允许您将借款或还款流程自动化，作为下单�
 #### 如何避免常见错误：
 
 - 订单规则：保证金订单与现货订单遵循相同规则（最小交易量、价格步进、最小成交金额等）。请通过接口
-  [GET /api/v3/exchangeInfo](/zh-CN/products/spot/rest-api) 查看最小/最大订单量，或通过
+  [GET /api/v3/exchangeInfo](/products/spot/rest-api) 查看最小/最大订单量，或通过
   [GET /sapi/v1/margin/allAssets](/catalog/core-trading-margin-trading/api/rest-api/market-data#get-all-margin-assets)
   查询最小借还款金额。订单无效（如太小）将报错。
 - 取消订单：若需取消当前委托的订单，使用
@@ -1003,7 +1003,7 @@ sideEffectType 参数允许您将借款或还款流程自动化，作为下单�
 #### 用户数据流（进阶）
 
 币安为杠杆交易账户提供了 WebSocket 用户数据流服务，可实时推送账户余额变动和订单更新等信息。如果您需要实时监控（替代定时请求 REST 接口），可以通过调用接口
-[POST /sapi/v1/userDataStream](/zh-CN/products/margin-trading/trade-data-stream)（针对杠杆交易账户）创建一个 listenKey，然后订阅相关事件。数据流的使用较为进阶，但如果您需要即时接收保证金追缴通知或订单成交提醒，可考虑使用该功能。
+[POST /sapi/v1/userDataStream](/products/margin-trading/trade-data-stream)（针对杠杆交易账户）创建一个 listenKey，然后订阅相关事件。数据流的使用较为进阶，但如果您需要即时接收保证金追缴通知或订单成交提醒，可考虑使用该功能。
 
 在积极管理持仓后，您最终会需要平仓并偿还所借资金，下面介绍如何还款。
 

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/testnet/fix-api
 api_type: FIX
-updated_at: 2026-12-10 18:41:09.222756
+updated_at: 2026-12-11 18:41:04.199087
 ---
 
 # FIX API
@@ -1649,7 +1649,7 @@ Decimal encoding:
 
 #### MarketDataIncrementalDepth
 
-- FIX SBE depth update speed: 20ms
+- FIX SBE depth update speed: 10ms
 - The `MDUpdateAction` field available in the FIX schema is omitted in FIX SBE as its value may be
   derived from `MDEntrySize`.
   - When `MDEntrySize` is unset (`NullVal`), `MDUpdateAction` is `DELETE`.
@@ -3326,7 +3326,7 @@ Decimal encoding:
 
 #### MarketDataIncrementalDepth
 
-- FIX SBE depth update speed: 20ms
+- FIX SBE depth update speed: 10ms
 - The `MDUpdateAction` field available in the FIX schema is omitted in FIX SBE as its value may be
   derived from `MDEntrySize`.
   - When `MDEntrySize` is unset (`NullVal`), `MDUpdateAction` is `DELETE`.

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-payout-query
 api_type: Guide
-updated_at: 2026-12-10 18:39:45.989225
+updated_at: 2026-12-11 18:39:23.763848
 ---
 
 # Payout Query
@@ -32,12 +32,12 @@ POST /binancepay/openapi/payout/query
 
 ## Response Parameters
 
-| **Attributes**   | **Type**            | **Required** | **Limitation**                      | **Description**                                   |
-| ---------------- | ------------------- | ------------ | ----------------------------------- | ------------------------------------------------- |
-| **status**       | string              | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                         |
-| **code**         | string              | Y            | -                                   | request result code, [refer to ](#result-code)    |
-| **data**         | TransferQueryResult | N            | -                                   | response body, [refer to](#payout-query-response) |
-| **errorMessage** | string              | N            | maximum length 256                  |                                                   |
+| **Attributes**   | **Type**            | **Required** | **Limitation**                      | **Description**                                 |
+| ---------------- | ------------------- | ------------ | ----------------------------------- | ----------------------------------------------- |
+| **status**       | string              | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                       |
+| **code**         | string              | Y            | -                                   | request result code, [refer to ](#result-code)  |
+| **data**         | TransferQueryResult | N            | -                                   | response body, [refer to](#transferqueryresult) |
+| **errorMessage** | string              | N            | maximum length 256                  |                                                 |
 
 ## Child Attribute
 
@@ -170,12 +170,12 @@ POST /binancepay/openapi/payout/query
 
 ## Response Parameters
 
-| **Attributes**   | **Type**            | **Required** | **Limitation**                      | **Description**                                   |
-| ---------------- | ------------------- | ------------ | ----------------------------------- | ------------------------------------------------- |
-| **status**       | string              | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                         |
-| **code**         | string              | Y            | -                                   | request result code, [refer to ](#result-code)    |
-| **data**         | TransferQueryResult | N            | -                                   | response body, [refer to](#payout-query-response) |
-| **errorMessage** | string              | N            | maximum length 256                  |                                                   |
+| **Attributes**   | **Type**            | **Required** | **Limitation**                      | **Description**                                 |
+| ---------------- | ------------------- | ------------ | ----------------------------------- | ----------------------------------------------- |
+| **status**       | string              | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                       |
+| **code**         | string              | Y            | -                                   | request result code, [refer to ](#result-code)  |
+| **data**         | TransferQueryResult | N            | -                                   | response body, [refer to](#transferqueryresult) |
+| **errorMessage** | string              | N            | maximum length 256                  |                                                 |
 
 ## Child Attribute
 

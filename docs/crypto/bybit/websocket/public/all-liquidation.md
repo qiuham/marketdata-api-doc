@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/websocket/public/all-liquidation
 api_type: WebSocket
-updated_at: 2026-12-10 18:56:21.061966
+updated_at: 2026-12-11 18:56:34.710830
 ---
 
 # All Liquidation

@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/trades
 api_type: Starbase
-updated_at: 2026-12-10 19:05:06.187716
+updated_at: 2026-12-11 19:02:42.043362
 ---
 
 # Trades
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Starbase Binary API trade messages: Trade Summary, Trade, and Block Trade, plus the execution timestamp and wasDelayed flag on delayed Block RFQ prints.
 

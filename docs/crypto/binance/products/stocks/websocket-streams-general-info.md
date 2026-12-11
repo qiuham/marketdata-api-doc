@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/stocks/websocket-streams-general-info
 api_type: WebSocket
-updated_at: 2026-12-10 18:34:14.668148
+updated_at: 2026-12-11 18:33:13.804273
 ---
 
 # WebSocket Streams — General Info
@@ -223,7 +223,7 @@ wss://nbstream.binance.com/equity/ws
 | 可交易方向（按 symbol） | `{SYMBOL}@tradability`      | SYMBOL 大写    | `AAPL@tradability`                         |
 | 订单回报（按用户）      | `{listenKey}@orderReport`   | listenKey 原样 | `pqia91ma19a5s61cv6a81va65...@orderReport` |
 
-SYMBOL 一律是大写的美股 ticker（`AAPL`、`NVDA`、`SPY`），与[模块级 Symbol Format](./general-info_zh-CN.md#symbol-格式)
+SYMBOL 一律是大写的美股 ticker（`AAPL`、`NVDA`、`SPY`），与[模块级 Symbol Format](./general-info.md#symbol-格式)
 保持一致。
 
 ## K 线周期

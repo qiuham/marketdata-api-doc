@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/speed-bumps
 api_type: Starbase
-updated_at: 2026-12-10 19:05:07.813718
+updated_at: 2026-12-11 19:02:42.322950
 ---
 
 # Speed Bumps
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Speed bumps in Starbase API for options trading, including how aggressive orders are delayed and how market makers are protected from latency arbitrage.
 
@@ -17,9 +22,9 @@ updated_at: 2026-12-10 19:05:07.813718
 >
 > Based on positive results, including tighter bid-ask spreads and significantly deeper liquidity, we have decided to keep the 10 ms speed bump active. This supersedes the previously communicated end time of 20 September 2026 at 16:00 UTC.
 >
-> Linear BTC and ETH perpetual futures have the same 10 millisecond speed bump from 23 September 2026. Only non-linear BTC and ETH are currently without a speed bump. We will communicate any further changes as needed.
+> Linear BTC and ETH perpetual futures have the same 10 millisecond speed bump from 23 September 2026. Only non-linear BTC and ETH perpetual futures are currently exempt. We will communicate any further changes as needed.
 
-Speed bumps apply to all instruments except non-linear BTC and ETH. All other instruments, including linear BTC and ETH perpetual futures, options, dated futures, other perpetuals, and related multi-leg instruments, have a fixed-length speed bump of 10 milliseconds. Any aggressive order or quote, that is, an order or quote that would immediately match, is made pending for the fixed 10-millisecond duration before being entered into the order book. No other member except the owner of the order or quote is informed that this order or quote is pending. Pending orders and quotes are stored in a FIFO queue. Any jitter on speed bump timing will not cause pending orders or quotes to overtake each other.
+Speed bumps apply to all instruments except non-linear BTC and ETH perpetual futures. All other instruments, including linear BTC and ETH perpetual futures, options, dated futures, other perpetuals, and related multi-leg instruments, have a fixed-length speed bump of 10 milliseconds. Any aggressive order or quote, that is, an order or quote that would immediately match, is made pending for the fixed 10-millisecond duration before being entered into the order book. No other member except the owner of the order or quote is informed that this order or quote is pending. Pending orders and quotes are stored in a FIFO queue. Any jitter on speed bump timing will not cause pending orders or quotes to overtake each other.
 
 ## Purpose
 

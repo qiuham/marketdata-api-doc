@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/market
 api_type: REST
-updated_at: 2026-12-10 19:07:26.641451
+updated_at: 2026-12-11 19:04:53.278323
 ---
 
 # Market
@@ -2288,7 +2288,7 @@ Operation ID: `tradingStatsGetFuturesActiveBuySell`
 
 `GET /api/v3/market/futures-long-short`
 
-Rate limit: 1/sec/IP
+Rate limit: 10/sec/IP
 
 Get futures long short ratio data.
 
@@ -2334,7 +2334,7 @@ Operation ID: `tradingStatsGetFuturesLongShort`
 
 `GET /api/v3/market/futures-position-long-short`
 
-Rate limit: 1/sec/IP
+Rate limit: 10/sec/IP
 
 Get futures active long short position data.
 
@@ -2380,7 +2380,7 @@ Operation ID: `tradingStatsGetFuturesPositionLongShort`
 
 `GET /api/v3/market/futures-account-long-short`
 
-Rate limit: 1/sec/IP
+Rate limit: 10/sec/IP
 
 Get futures active long short account data.
 
@@ -4706,7 +4706,7 @@ Operation ID: `tradingStatsGetFuturesActiveBuySell`
 
 `GET /api/v3/market/futures-long-short`
 
-限频规则: 1次/秒/IP
+限频规则: 10次/秒/IP
 
 获取合约多空比信息。
 
@@ -4752,7 +4752,7 @@ Operation ID: `tradingStatsGetFuturesLongShort`
 
 `GET /api/v3/market/futures-position-long-short`
 
-限频规则: 1次/秒/IP
+限频规则: 10次/秒/IP
 
 获取合约大户持仓量多空比信息。
 
@@ -4798,7 +4798,7 @@ Operation ID: `tradingStatsGetFuturesPositionLongShort`
 
 `GET /api/v3/market/futures-account-long-short`
 
-限频规则: 1次/秒/IP
+限频规则: 10次/秒/IP
 
 获取合约大户账户多空比信息。
 

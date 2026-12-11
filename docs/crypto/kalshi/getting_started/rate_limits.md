@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/getting_started/rate_limits'
-updated_at: 2026-12-10
+updated_at: 2026-12-11
 ---
 
 # Rate Limits and Tiers
@@ -145,7 +145,7 @@ Predictions and Perps (Margin) WebSocket connections share a **per-user limit on
 | Premier | 500 |
 | Paragon | 750 |
 | Prime | 1,000 |
-| Prestige | 1,000 |
+| Prestige | 2,000 |
 
 When you reach the connection limit, new WebSocket handshakes return `429 Too Many Requests`.
 

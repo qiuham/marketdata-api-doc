@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/cancel-on-disconnect
 api_type: Starbase
-updated_at: 2026-12-10 19:05:08.661080
+updated_at: 2026-12-11 19:02:42.446591
 ---
 
 # Cancel on Disconnect
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Automatically cancel working orders when a Starbase session drops. Enable Cancel on Disconnect, configure it, and combine it with heartbeats for safety.
 

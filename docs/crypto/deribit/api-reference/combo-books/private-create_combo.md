@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/combo-books/private-create_combo
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:16.171952
+updated_at: 2026-12-11 19:02:44.098663
 ---
 
 # private/create_combo
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Verifies and creates a combo book or returns an existing combo matching the given trades. Combos allow trading on multiple instruments (futures and options) simultaneously as a single strategy.
 

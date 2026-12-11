@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/management/webview-template-feature
 api_type: Guide
-updated_at: 2026-12-10 18:42:39.341926
+updated_at: 2026-12-11 18:42:43.168818
 ---
 
 # Webview Template Feature
@@ -195,7 +195,7 @@ For debugging on real devices, you need to create an experience QR code. When th
 scanned, you can view the logs on the real devices.
 
 Refer to
-[Mini Program Experience Version](trial-version#2-access-to-an-experience-version-on-mini-program-platform)
+[Mini Program Experience Version](trial-version#2-accessing-an-experience-version-on-the-mini-program-platform)
 
 ![img](/img/mp-management/mp-real-device-log.png)
 
@@ -391,6 +391,6 @@ For debugging on real devices, you need to create an experience QR code. When th
 scanned, you can view the logs on the real devices.
 
 Refer to
-[Mini Program Experience Version](trial-version#2-access-to-an-experience-version-on-mini-program-platform)
+[Mini Program Experience Version](trial-version#2-accessing-an-experience-version-on-the-mini-program-platform)
 
 ![img](/img/mp-management/mp-real-device-log.png)

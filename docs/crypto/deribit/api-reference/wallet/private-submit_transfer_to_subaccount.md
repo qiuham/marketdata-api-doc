@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/wallet/private-submit_transfer_to_subaccount
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:31.784855
+updated_at: 2026-12-11 19:02:46.556982
 ---
 
 # private/submit_transfer_to_subaccount
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Transfer funds from the main account to a subaccount.
 

@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/managing-transfers-api
 api_type: Guide
-updated_at: 2026-12-10 19:04:43.522431
+updated_at: 2026-12-11 19:02:39.581293
 ---
 
 # Managing Transfers
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Transfer funds between the main account and subaccounts or to other Deribit users using the API, including two-step confirmation flows for security.
 

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#financial-product-dual-investment-post-trade
 anchor_id: financial-product-dual-investment-post-trade
 api_type: API
-updated_at: 2026-12-10 19:03:34.197329
+updated_at: 2026-12-11 19:01:39.534952
 ---
 
 # POST / Trade

@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-get_index_price
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:18.207859
+updated_at: 2026-12-11 19:02:44.508426
 ---
 
 # public/get_index_price
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Retrieves the current index price value for a given index name. Index prices are used as reference prices for mark price calculations and settlement.
 

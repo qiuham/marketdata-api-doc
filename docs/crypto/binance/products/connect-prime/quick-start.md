@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/connect-prime/quick-start
 api_type: Guide
-updated_at: 2026-12-10 18:38:10.192157
+updated_at: 2026-12-11 18:37:48.253725
 ---
 
 # Getting Started

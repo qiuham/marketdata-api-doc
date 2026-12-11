@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/configuration
 api_type: Guide
-updated_at: 2026-12-10 18:43:07.024438
+updated_at: 2026-12-11 18:43:44.167588
 ---
 
 # Configuration
@@ -26,15 +26,15 @@ following properties:
 
 ### window
 
-| Property                     | Type       | Default Value | Required | Description                                                                                                                                                                                                                                                                           |
-| ---------------------------- | ---------- | ------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| navigationBarBackgroundColor | `HexColor` | #000000       | -        | The navigation bar background color                                                                                                                                                                                                                                                   |
-| navigationBarButtonColor     | `HexColor` | #707A8A       | -        | The button color in the navigation.                                                                                                                                                                                                                                                   |
-| navigationBarTitleText       | `string`   | -             | ✓        | Title text of the navigation bar                                                                                                                                                                                                                                                      |
-| navigationBarTextStyle       | `string`   | white         | -        | The title color of the navigation bar, only supports black or white                                                                                                                                                                                                                   |
-| navigationStyle              | `string`   | default       | -        | The navigation bar style. Only the following values are supported. `default`: the default style. `custom`: custom navigation bar, only retains the Mini Program control button in the upper-right corner, click [here](/docs/mini-program/framework/extended#navigation) for details. |
-| backgroundTextStyle          | `string`   | dark          | -        | The pull-down loading style, only dark and light are supported.                                                                                                                                                                                                                       |
-| backgroundColor              | `HexColor` | #ffffff       | -        | The background color of the window.                                                                                                                                                                                                                                                   |
+| Property                     | Type       | Default Value | Required | Description                                                                                                                                                                                                                                                                               |
+| ---------------------------- | ---------- | ------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| navigationBarBackgroundColor | `HexColor` | #000000       | -        | The navigation bar background color                                                                                                                                                                                                                                                       |
+| navigationBarButtonColor     | `HexColor` | #707A8A       | -        | The button color in the navigation.                                                                                                                                                                                                                                                       |
+| navigationBarTitleText       | `string`   | -             | ✓        | Title text of the navigation bar                                                                                                                                                                                                                                                          |
+| navigationBarTextStyle       | `string`   | white         | -        | The title color of the navigation bar, only supports black or white                                                                                                                                                                                                                       |
+| navigationStyle              | `string`   | default       | -        | The navigation bar style. Only the following values are supported. `default`: the default style. `custom`: custom navigation bar, only retains the Mini Program control button in the upper-right corner, click [here](/products/mini-program/framework/extended#navigation) for details. |
+| backgroundTextStyle          | `string`   | dark          | -        | The pull-down loading style, only dark and light are supported.                                                                                                                                                                                                                           |
+| backgroundColor              | `HexColor` | #ffffff       | -        | The background color of the window.                                                                                                                                                                                                                                                       |
 
 ### tabBar
 
@@ -43,15 +43,15 @@ upper part of the application interface for toggling between tabs), the tabBar c
 allows you to define the interaction with the tab bar, as well as control the specific pages that
 appear when the user alternates between the given tabs.
 
-| Property        | Type       | Default Value | Required | Description                                                                              |
-| --------------- | ---------- | ------------- | -------- | ---------------------------------------------------------------------------------------- |
-| color           | `HexColor` |               | ✓        | The default color of the tab bar text, only supports hex color codes.                    |
-| selectedColor   | `HexColor` |               | ✓        | The color of the tab bar text when being selected, only supports hex color codes.        |
-| backgroundColor | `HexColor` |               | ✓        | The color of the tab bar background, only supports hex color codes.                      |
-| borderStyle     | `string`   | black         |          | The border color of the tab bar, only supports `black` and `white`.                      |
-| list            | `array`    |               | ✓        | The tab list (see the `list` property description), supports 2 to 5 tabs.                |
-| position        | `string`   | bottom        |          | The tabBar position, only supports `bottom` and `top`.                                   |
-| custom          | `boolean`  | false         |          | A custom tabBar, click [here](/docs/mini-program/framework/extended#tabbar) for details. |
+| Property        | Type       | Default Value | Required | Description                                                                                  |
+| --------------- | ---------- | ------------- | -------- | -------------------------------------------------------------------------------------------- |
+| color           | `HexColor` |               | ✓        | The default color of the tab bar text, only supports hex color codes.                        |
+| selectedColor   | `HexColor` |               | ✓        | The color of the tab bar text when being selected, only supports hex color codes.            |
+| backgroundColor | `HexColor` |               | ✓        | The color of the tab bar background, only supports hex color codes.                          |
+| borderStyle     | `string`   | black         |          | The border color of the tab bar, only supports `black` and `white`.                          |
+| list            | `array`    |               | ✓        | The tab list (see the `list` property description), supports 2 to 5 tabs.                    |
+| position        | `string`   | bottom        |          | The tabBar position, only supports `bottom` and `top`.                                       |
+| custom          | `boolean`  | false         |          | A custom tabBar, click [here](/products/mini-program/framework/extended#tabbar) for details. |
 
 The list property accepts an array, **which can only configure 2 to 5 tabs**. The tabs are listed in
 the order of the array. Each item is an object with the following properties:
@@ -648,15 +648,15 @@ following properties:
 
 ### window
 
-| Property                     | Type       | Default Value | Required | Description                                                                                                                                                                                                                                                                           |
-| ---------------------------- | ---------- | ------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| navigationBarBackgroundColor | `HexColor` | #000000       | -        | The navigation bar background color                                                                                                                                                                                                                                                   |
-| navigationBarButtonColor     | `HexColor` | #707A8A       | -        | The button color in the navigation.                                                                                                                                                                                                                                                   |
-| navigationBarTitleText       | `string`   | -             | ✓        | Title text of the navigation bar                                                                                                                                                                                                                                                      |
-| navigationBarTextStyle       | `string`   | white         | -        | The title color of the navigation bar, only supports black or white                                                                                                                                                                                                                   |
-| navigationStyle              | `string`   | default       | -        | The navigation bar style. Only the following values are supported. `default`: the default style. `custom`: custom navigation bar, only retains the Mini Program control button in the upper-right corner, click [here](/docs/mini-program/framework/extended#navigation) for details. |
-| backgroundTextStyle          | `string`   | dark          | -        | The pull-down loading style, only dark and light are supported.                                                                                                                                                                                                                       |
-| backgroundColor              | `HexColor` | #ffffff       | -        | The background color of the window.                                                                                                                                                                                                                                                   |
+| Property                     | Type       | Default Value | Required | Description                                                                                                                                                                                                                                                                               |
+| ---------------------------- | ---------- | ------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| navigationBarBackgroundColor | `HexColor` | #000000       | -        | The navigation bar background color                                                                                                                                                                                                                                                       |
+| navigationBarButtonColor     | `HexColor` | #707A8A       | -        | The button color in the navigation.                                                                                                                                                                                                                                                       |
+| navigationBarTitleText       | `string`   | -             | ✓        | Title text of the navigation bar                                                                                                                                                                                                                                                          |
+| navigationBarTextStyle       | `string`   | white         | -        | The title color of the navigation bar, only supports black or white                                                                                                                                                                                                                       |
+| navigationStyle              | `string`   | default       | -        | The navigation bar style. Only the following values are supported. `default`: the default style. `custom`: custom navigation bar, only retains the Mini Program control button in the upper-right corner, click [here](/products/mini-program/framework/extended#navigation) for details. |
+| backgroundTextStyle          | `string`   | dark          | -        | The pull-down loading style, only dark and light are supported.                                                                                                                                                                                                                           |
+| backgroundColor              | `HexColor` | #ffffff       | -        | The background color of the window.                                                                                                                                                                                                                                                       |
 
 ### tabBar
 
@@ -665,15 +665,15 @@ upper part of the application interface for toggling between tabs), the tabBar c
 allows you to define the interaction with the tab bar, as well as control the specific pages that
 appear when the user alternates between the given tabs.
 
-| Property        | Type       | Default Value | Required | Description                                                                              |
-| --------------- | ---------- | ------------- | -------- | ---------------------------------------------------------------------------------------- |
-| color           | `HexColor` |               | ✓        | The default color of the tab bar text, only supports hex color codes.                    |
-| selectedColor   | `HexColor` |               | ✓        | The color of the tab bar text when being selected, only supports hex color codes.        |
-| backgroundColor | `HexColor` |               | ✓        | The color of the tab bar background, only supports hex color codes.                      |
-| borderStyle     | `string`   | black         |          | The border color of the tab bar, only supports `black` and `white`.                      |
-| list            | `array`    |               | ✓        | The tab list (see the `list` property description), supports 2 to 5 tabs.                |
-| position        | `string`   | bottom        |          | The tabBar position, only supports `bottom` and `top`.                                   |
-| custom          | `boolean`  | false         |          | A custom tabBar, click [here](/docs/mini-program/framework/extended#tabbar) for details. |
+| Property        | Type       | Default Value | Required | Description                                                                                  |
+| --------------- | ---------- | ------------- | -------- | -------------------------------------------------------------------------------------------- |
+| color           | `HexColor` |               | ✓        | The default color of the tab bar text, only supports hex color codes.                        |
+| selectedColor   | `HexColor` |               | ✓        | The color of the tab bar text when being selected, only supports hex color codes.            |
+| backgroundColor | `HexColor` |               | ✓        | The color of the tab bar background, only supports hex color codes.                          |
+| borderStyle     | `string`   | black         |          | The border color of the tab bar, only supports `black` and `white`.                          |
+| list            | `array`    |               | ✓        | The tab list (see the `list` property description), supports 2 to 5 tabs.                    |
+| position        | `string`   | bottom        |          | The tabBar position, only supports `bottom` and `top`.                                       |
+| custom          | `boolean`  | false         |          | A custom tabBar, click [here](/products/mini-program/framework/extended#tabbar) for details. |
 
 The list property accepts an array, **which can only configure 2 to 5 tabs**. The tabs are listed in
 the order of the array. Each item is an object with the following properties:

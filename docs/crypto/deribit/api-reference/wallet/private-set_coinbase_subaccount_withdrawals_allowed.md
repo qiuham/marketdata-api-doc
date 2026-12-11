@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/wallet/private-set_coinbase_subaccount_withdrawals_allowed
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:30.478428
+updated_at: 2026-12-11 19:02:46.483543
 ---
 
 # private/set_coinbase_subaccount_withdrawals_allowed
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Allows or disallows withdrawals from subaccounts. Can be called only by the main account; subaccounts receive a `forbidden` error. The setting applies to Coinbase wallet type withdrawals — when disabled, `private/withdraw` requests from subaccounts of a Coinbase wallet type account are rejected.
 

@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/api-reference/market-data/get-last-trade-price'
-updated_at: 2026-12-10
+updated_at: 2026-12-11
 ---
 
 # Get last trade price

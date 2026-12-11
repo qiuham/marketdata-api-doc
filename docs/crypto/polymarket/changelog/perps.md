@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/changelog/perps'
-updated_at: 2026-12-10
+updated_at: 2026-12-11
 ---
 
 # Perps Changelog
@@ -19,15 +19,33 @@ updated_at: 2026-12-10
 
 Notable changes to the Polymarket Perps API.
 
+**Dec 10, 2026**
+
+Completed delistings and upcoming Pre-IPO listings
+
+**Delistings completed.** The following 15 markets entered close-only mode
+at 12:00 PM ET (17:00 UTC) on December 10, 2026 and settled at 12:31 PM ET
+(17:31 UTC): 1000SHIB (`KSHIB-USD`), ADA, LDO, LTC, ONDO, TAO, LITE, SUI,
+XPL, ETHFI, KAITO, PENDLE, STRC, USELESS, and VIRTUAL. Their liquidity reward
+pools have ended. The temporary notice now redirects to this history.
+
+**Upcoming Pre-IPO listings.** Added [contract
+specifications](https://docs.polymarket.com/perps/learn-about-trading/markets/pre-ipo.md) for `RAMP-USD`,
+`REVOLUT-USD`, and `STRIPE-USD`. Post-only trading is scheduled for December
+11, 2026 at 10:00 AM ET (15:00 UTC). All three use internal order book pricing
+with isolated margin and up to 3x leverage. DeepSeek is targeted for December
+14, 2026. Perplexity, Cognition, and Anduril are marked as listed on December 9.
+
 **Dec 9, 2026**
 
 Pre-IPO new listing quoting bonus
 
 Added [listing bonus
 terms](https://docs.polymarket.com/perps/liquidity-rewards.md#pre-ipo-new-listing-quoting-bonus): \$5,000
-total per firm per listing for the top two qualifying firms, paid in pUSD
-after the seven-day window. Firms must qualify on all seven days and are
-ranked by average daily uptime, with depth within 50 bps breaking ties.
+per day per qualifying firm per listing for seven days, for the top two firms,
+paid in pUSD after the seven-day window. Firms must qualify on all seven days
+and are ranked by average daily uptime, with depth within 50 bps breaking
+ties.
 
 **Dec 8, 2026**
 
@@ -39,7 +57,7 @@ and the 50% taker-fee discount. The market lists show the allocations after
 the December 10 delistings: 28 markets at \$325/day each and 42 at \$100/day
 each. Tier 4 is retired, and ANT moves to the \$325/day group.
 
-Added a [delisting notice](https://docs.polymarket.com/perps/market-delistings-december-2026.md) for the 15
+Added a [delisting notice](https://docs.polymarket.com/changelog/perps.md#dec-10-2026) for the 15
 markets scheduled to leave on December 10, 2026 at 12:00 PM ET (17:00 UTC).
 Positions remaining open at the deadline will be automatically closed.
 

@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/classic-margin-isolated-trade
 api_type: REST
-updated_at: 2026-12-10 19:07:16.090047
+updated_at: 2026-12-11 19:04:41.233498
 ---
 
 # Classic Isolated Margin Trade API

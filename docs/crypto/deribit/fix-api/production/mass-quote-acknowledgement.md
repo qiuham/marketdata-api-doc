@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/mass-quote-acknowledgement
 api_type: FIX
-updated_at: 2026-12-10 19:05:03.821727
+updated_at: 2026-12-11 19:02:41.612823
 ---
 
 # Mass Quote Acknowledgement(b) (Production FIX API)
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > MassQuoteAcknowledgement(b) is the server acknowledgement for a MassQuote submission on Deribit production FIX, with per-quote status and reject reasons.
 

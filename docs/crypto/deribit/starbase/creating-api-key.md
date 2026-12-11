@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/creating-api-key
 api_type: Starbase
-updated_at: 2026-12-10 19:05:04.804581
+updated_at: 2026-12-11 19:02:41.798935
 ---
 
 # Creating a Starbase API Key
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Create Starbase API keys, pick Starbase-specific scopes, and resolve the No active member error after the target account belongs to a Member.
 

@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/trading/private-get_user_trades_by_currency_and_time
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:26.294032
+updated_at: 2026-12-11 19:02:45.846411
 ---
 
 # private/get_user_trades_by_currency_and_time
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Retrieves the latest user trades that have occurred for instruments in a specific currency within a specified time range. Returns trade details including price, amount, direction, timestamp, trade ID, and order ID for all instruments in the currency.
 

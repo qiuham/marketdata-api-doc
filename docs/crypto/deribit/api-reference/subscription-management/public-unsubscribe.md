@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/subscription-management/public-unsubscribe
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:22.070556
+updated_at: 2026-12-11 19:02:45.203237
 ---
 
 # public/unsubscribe
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Unsubscribe from one or more channels. The response contains only the channels that were successfully unsubscribed in this request.
 

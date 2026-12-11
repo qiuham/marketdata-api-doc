@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/position-report
 api_type: FIX
-updated_at: 2026-12-10 19:05:02.817411
+updated_at: 2026-12-11 19:02:41.409771
 ---
 
 # Position Report(AP) (Production FIX API)
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > PositionReport(AP) is the server-pushed report of open positions on the Deribit production FIX API, sent in response to a RequestForPositions or trade update.
 

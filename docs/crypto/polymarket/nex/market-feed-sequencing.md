@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/nex/market-feed-sequencing'
-updated_at: 2026-12-10
+updated_at: 2026-12-11
 ---
 
 # Market Feed Sequencing

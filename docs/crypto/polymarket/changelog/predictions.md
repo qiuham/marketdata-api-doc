@@ -10,12 +10,21 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/changelog/predictions'
-updated_at: 2026-12-10
+updated_at: 2026-12-11
 ---
 
 # Predictions Changelog
 
 > Important changes to Polymarket prediction markets, including the CLOB, APIs, web application, and mobile applications.
+
+**Dec 11, 2026**
+
+CLOB price history endpoints removed
+
+`GET /prices-history` and `POST /batch-prices-history` on the CLOB API now
+return `410 Gone`. Read price history from the Data API's
+[`GET /v2/prices-history`](https://docs.polymarket.com/api-reference/markets/get-a-tokens-price-history),
+which replaced them in September.
 
 **Dec 9, 2026**
 

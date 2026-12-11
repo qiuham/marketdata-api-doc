@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-balance-query-v2
 api_type: Guide
-updated_at: 2026-12-10 18:40:19.225555
+updated_at: 2026-12-11 18:40:01.390781
 ---
 
 # Wallet Balance Query V2
@@ -37,7 +37,7 @@ POST /binancepay/openapi/v2/balance
 | ---------------- | ---------------- | ------------ | ----------------------------------- | ---------------------------------------------- |
 | **status**       | string           | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                      |
 | **code**         | string           | Y            | -                                   | request result code, [refer to ](#result-code) |
-| **data**         | AssetQueryRespV2 | N            | -                                   | response body, [refer to](#balance-response)   |
+| **data**         | AssetQueryRespV2 | N            | -                                   | response body, [refer to](#assetqueryrespv2)   |
 | **errorMessage** | string           | N            | maximum length 256                  |                                                |
 
 ## Child Attribute
@@ -46,12 +46,12 @@ POST /binancepay/openapi/v2/balance
 
 <span id="balance-response"></span>
 
-| **Attributes** | **Type**       | **Required** | **Limitation** | **Description**                                   |
-| -------------- | -------------- | ------------ | -------------- | ------------------------------------------------- |
-| **balance**    | AssetQueryData | N            |                | Currency data, [refer to](#balance-response-data) |
-| **wallet**     | string         | Y            |                | Wallet that contains the currencies               |
-| **updateTime** | string         | Y            |                | Update time of the data                           |
-| **fiat**       | string         | Y            |                | Fiat name, for fiat valuation                     |
+| **Attributes** | **Type**       | **Required** | **Limitation** | **Description**                            |
+| -------------- | -------------- | ------------ | -------------- | ------------------------------------------ |
+| **balance**    | AssetQueryData | N            |                | Currency data, [refer to](#assetquerydata) |
+| **wallet**     | string         | Y            |                | Wallet that contains the currencies        |
+| **updateTime** | string         | Y            |                | Update time of the data                    |
+| **fiat**       | string         | Y            |                | Fiat name, for fiat valuation              |
 
 ### AssetQueryData
 
@@ -151,7 +151,7 @@ POST /binancepay/openapi/v2/balance
 | ---------------- | ---------------- | ------------ | ----------------------------------- | ---------------------------------------------- |
 | **status**       | string           | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                      |
 | **code**         | string           | Y            | -                                   | request result code, [refer to ](#result-code) |
-| **data**         | AssetQueryRespV2 | N            | -                                   | response body, [refer to](#balance-response)   |
+| **data**         | AssetQueryRespV2 | N            | -                                   | response body, [refer to](#assetqueryrespv2)   |
 | **errorMessage** | string           | N            | maximum length 256                  |                                                |
 
 ## Child Attribute
@@ -160,12 +160,12 @@ POST /binancepay/openapi/v2/balance
 
 <span id="balance-response"></span>
 
-| **Attributes** | **Type**       | **Required** | **Limitation** | **Description**                                   |
-| -------------- | -------------- | ------------ | -------------- | ------------------------------------------------- |
-| **balance**    | AssetQueryData | N            |                | Currency data, [refer to](#balance-response-data) |
-| **wallet**     | string         | Y            |                | Wallet that contains the currencies               |
-| **updateTime** | string         | Y            |                | Update time of the data                           |
-| **fiat**       | string         | Y            |                | Fiat name, for fiat valuation                     |
+| **Attributes** | **Type**       | **Required** | **Limitation** | **Description**                            |
+| -------------- | -------------- | ------------ | -------------- | ------------------------------------------ |
+| **balance**    | AssetQueryData | N            |                | Currency data, [refer to](#assetquerydata) |
+| **wallet**     | string         | Y            |                | Wallet that contains the currencies        |
+| **updateTime** | string         | Y            |                | Update time of the data                    |
+| **fiat**       | string         | Y            |                | Fiat name, for fiat valuation              |
 
 ### AssetQueryData
 

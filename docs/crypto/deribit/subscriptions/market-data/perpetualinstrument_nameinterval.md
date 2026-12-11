@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/market-data/perpetualinstrument_nameinterval
 api_type: WebSocket
-updated_at: 2026-12-10 19:04:48.974261
+updated_at: 2026-12-11 19:02:40.146904
 ---
 
 # perpetual.(instrument_name).(interval)
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Provide current interest rate - but only for **perpetual** instruments. Other types won't generate any notification.
 

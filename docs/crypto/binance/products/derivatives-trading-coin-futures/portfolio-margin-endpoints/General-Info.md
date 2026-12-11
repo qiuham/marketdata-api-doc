@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/portfolio-margin-endpoints/General-Info
 api_type: Guide
-updated_at: 2026-12-10 18:44:29.494707
+updated_at: 2026-12-11 18:44:46.709570
 ---
 
 # Classic Portfolio Margin Endpoints

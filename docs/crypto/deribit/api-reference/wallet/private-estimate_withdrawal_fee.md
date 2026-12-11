@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/wallet/private-estimate_withdrawal_fee
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:27.793808
+updated_at: 2026-12-11 19:02:46.131757
 ---
 
 # private/coinbase/estimate_withdrawal_fee
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Estimates the network fee for a withdrawal on the given currency and network. **Available to institutional Coinbase wallet type accounts only.**
 

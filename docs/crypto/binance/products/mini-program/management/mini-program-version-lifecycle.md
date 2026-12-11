@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/management/mini-program-version-lifecycle
 api_type: Guide
-updated_at: 2026-12-10 18:42:42.309304
+updated_at: 2026-12-11 18:42:46.558878
 ---
 
 # Mini Program Version Lifecycle
@@ -17,7 +17,7 @@ track of all historical versions.
 ![[Development table image](/img/mp-management/version-develop-table.png)
 
 At this juncture, developers can access this version by scanning a QR code for
-[experience version](trial-version#2-access-to-an-experience-version-on-mini-program-platform).
+[experience version](trial-version#2-accessing-an-experience-version-on-the-mini-program-platform).
 
 ## Audit Status
 
@@ -64,7 +64,7 @@ track of all historical versions.
 ![[Development table image](/img/mp-management/version-develop-table.png)
 
 At this juncture, developers can access this version by scanning a QR code for
-[experience version](trial-version#2-access-to-an-experience-version-on-mini-program-platform).
+[experience version](trial-version#2-accessing-an-experience-version-on-the-mini-program-platform).
 
 ## Audit Status
 

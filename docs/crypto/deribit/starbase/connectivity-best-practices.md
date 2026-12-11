@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/connectivity-best-practices
 api_type: Starbase
-updated_at: 2026-12-10 19:05:05.009432
+updated_at: 2026-12-11 19:02:41.843647
 ---
 
 # Infrastructure, Connectivity & Best Practices
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Deployment options, commercial considerations, gateway architecture, protocols, failover, and low-latency integration guidance for Starbase.
 

@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/block-rfq/block_rfqtakercurrency
 api_type: WebSocket
-updated_at: 2026-12-10 19:04:59.817008
+updated_at: 2026-12-11 19:02:40.806104
 ---
 
 # block_rfq.taker.(currency)
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Get notifications about the state of your Block RFQ. `trades` are only visible if the Block RFQ was filled.
 

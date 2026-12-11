@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/agentic-wallet/reference/skills
 api_type: Guide
-updated_at: 2026-12-10 18:46:33.728637
+updated_at: 2026-12-11 18:47:05.541047
 ---
 
 # Skills Reference

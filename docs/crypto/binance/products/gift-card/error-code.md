@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/gift-card/error-code
 api_type: Guide
-updated_at: 2026-12-10 18:36:52.217212
+updated_at: 2026-12-11 18:36:11.477542
 ---
 
 # Error Codes

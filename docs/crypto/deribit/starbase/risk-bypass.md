@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/risk-bypass
 api_type: Starbase
-updated_at: 2026-12-10 19:05:08.412476
+updated_at: 2026-12-11 19:02:42.414511
 ---
 
 # Risk Bypass
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > How privileged Starbase sessions can bypass pre-trade risk checks for certain low-latency workflows. Covers configuration, scope, and eligibility requirements.
 

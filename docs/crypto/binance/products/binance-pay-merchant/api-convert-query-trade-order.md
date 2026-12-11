@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-convert-query-trade-order
 api_type: Guide
-updated_at: 2026-12-10 18:40:09.988049
+updated_at: 2026-12-11 18:39:50.125350
 ---
 
 # Query Quote
@@ -35,7 +35,7 @@ POST /binancepay/openapi/otc-portal/query-trade-order
 | ---------------- | --------------- | ------------ | ----------------------------------- | ---------------------------------------------- |
 | **status**       | string          | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                      |
 | **code**         | string          | Y            | -                                   | request result code, [refer to ](#result-code) |
-| **data**         | OrderStatusResp | N            | -                                   | response body, [refer to](#get-order-response) |
+| **data**         | OrderStatusResp | N            | -                                   | response body, [refer to](#orderstatusresp)    |
 | **errorMessage** | string          | N            | maximum length 256                  |                                                |
 
 ## Child Attribute
@@ -135,7 +135,7 @@ POST /binancepay/openapi/otc-portal/query-trade-order
 | ---------------- | --------------- | ------------ | ----------------------------------- | ---------------------------------------------- |
 | **status**       | string          | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                      |
 | **code**         | string          | Y            | -                                   | request result code, [refer to ](#result-code) |
-| **data**         | OrderStatusResp | N            | -                                   | response body, [refer to](#get-order-response) |
+| **data**         | OrderStatusResp | N            | -                                   | response body, [refer to](#orderstatusresp)    |
 | **errorMessage** | string          | N            | maximum length 256                  |                                                |
 
 ## Child Attribute

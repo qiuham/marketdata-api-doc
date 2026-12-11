@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/block-trade/private-reject_block_trade
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:15.761392
+updated_at: 2026-12-11 19:02:44.044335
 ---
 
 # private/reject_block_trade
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Rejects a pending Block Trade. `nonce` and `timestamp` are used to identify the Block Trade while `role` should be opposite to the trading counterparty.
 

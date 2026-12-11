@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/overview
 api_type: FIX
-updated_at: 2026-12-10 19:04:59.744513
+updated_at: 2026-12-11 19:02:40.897568
 ---
 
 # Deribit Production FIX API Overview
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Overview of the Deribit production FIX 4.4 subset covering endpoints, supported message types, and how the live FIX gateway differs from the upcoming one.
 

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data-rest-api-get-funding-rate-history
 anchor_id: public-data-rest-api-get-funding-rate-history
 api_type: REST
-updated_at: 2026-12-10 19:03:32.144136
+updated_at: 2026-12-11 19:01:37.578149
 ---
 
 # Get funding rate history

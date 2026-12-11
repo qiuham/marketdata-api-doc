@@ -2,10 +2,15 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/lsp/private-get_lsp_participants
 api_type: JSON-RPC
-updated_at: 2026-12-10 19:05:16.808620
+updated_at: 2026-12-11 19:02:44.239774
 ---
 
 # private/get_lsp_participants
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.deribit.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 
 > Lists the LSP (Liquidity Support Program) participant subaccounts configured under the authenticated main account.
 

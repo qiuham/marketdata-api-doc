@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/liquidity-mining/yield-records
 api_type: REST
-updated_at: 2026-12-10 18:54:40.607738
+updated_at: 2026-12-11 18:55:28.256873
 ---
 
 # Get Yield Records

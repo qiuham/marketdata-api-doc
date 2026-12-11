@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-convert-get-to-selector
 api_type: Guide
-updated_at: 2026-12-10 18:40:11.276203
+updated_at: 2026-12-11 18:39:51.511389
 ---
 
 # List All Convert Pairs
@@ -35,7 +35,7 @@ POST /binancepay/openapi/otc-portal/get-to-selector
 | ---------------- | --------------- | ------------ | ----------------------------------- | ---------------------------------------------- |
 | **status**       | string          | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                      |
 | **code**         | string          | Y            | -                                   | request result code, [refer to ](#result-code) |
-| **data**         | ConvertPairResp | N            | -                                   | response body, [refer to](#quote-response)     |
+| **data**         | ConvertPairResp | N            | -                                   | response body, [refer to](#convertpairresp)    |
 | **errorMessage** | string          | N            | maximum length 256                  |                                                |
 
 ## Child Attribute
@@ -44,10 +44,10 @@ POST /binancepay/openapi/otc-portal/get-to-selector
 
 <span id="quote-response"></span>
 
-| **Attributes** | **Type**        | **Required** | **Limitation** | **Description**                                |
-| -------------- | --------------- | ------------ | -------------- | ---------------------------------------------- |
-| **toList**     | ConvertPairData | Y            |                | Convert data, [refer to](#quote-response-data) |
-| **coin**       | string          | Y            |                | Currency from the request parameter            |
+| **Attributes** | **Type**        | **Required** | **Limitation** | **Description**                            |
+| -------------- | --------------- | ------------ | -------------- | ------------------------------------------ |
+| **toList**     | ConvertPairData | Y            |                | Convert data, [refer to](#convertpairdata) |
+| **coin**       | string          | Y            |                | Currency from the request parameter        |
 
 ### ConvertPairData
 
@@ -147,7 +147,7 @@ POST /binancepay/openapi/otc-portal/get-to-selector
 | ---------------- | --------------- | ------------ | ----------------------------------- | ---------------------------------------------- |
 | **status**       | string          | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                      |
 | **code**         | string          | Y            | -                                   | request result code, [refer to ](#result-code) |
-| **data**         | ConvertPairResp | N            | -                                   | response body, [refer to](#quote-response)     |
+| **data**         | ConvertPairResp | N            | -                                   | response body, [refer to](#convertpairresp)    |
 | **errorMessage** | string          | N            | maximum length 256                  |                                                |
 
 ## Child Attribute
@@ -156,10 +156,10 @@ POST /binancepay/openapi/otc-portal/get-to-selector
 
 <span id="quote-response"></span>
 
-| **Attributes** | **Type**        | **Required** | **Limitation** | **Description**                                |
-| -------------- | --------------- | ------------ | -------------- | ---------------------------------------------- |
-| **toList**     | ConvertPairData | Y            |                | Convert data, [refer to](#quote-response-data) |
-| **coin**       | string          | Y            |                | Currency from the request parameter            |
+| **Attributes** | **Type**        | **Required** | **Limitation** | **Description**                            |
+| -------------- | --------------- | ------------ | -------------- | ------------------------------------------ |
+| **toList**     | ConvertPairData | Y            |                | Convert data, [refer to](#convertpairdata) |
+| **coin**       | string          | Y            |                | Currency from the request parameter        |
 
 ### ConvertPairData
 

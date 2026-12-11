@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-order-query-v2
 api_type: Guide
-updated_at: 2026-12-10 18:39:51.211855
+updated_at: 2026-12-11 18:39:29.305108
 ---
 
 # Query Order
@@ -46,7 +46,7 @@ Query order result by prepayId:
 | ---------------- | ---------------- | ------------ | ----------------------------------- | ---------------------------------------------- |
 | **status**       | string           | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                      |
 | **code**         | string           | Y            | -                                   | request result code, [refer to ](#result-code) |
-| **data**         | QueryOrderResult | N            | -                                   | response body, [refer to](#order-result)       |
+| **data**         | QueryOrderResult | N            | -                                   | response body, [refer to](#queryorderresult)   |
 | **errorMessage** | string           | Y            | -                                   |                                                |
 
 ## Child Attribute
@@ -69,7 +69,7 @@ Query order result by prepayId:
 | **commission**      | string   | N            | -                                                                                                                                                                              | Transaction fees charged. Please refer to your contract for more info  |
 | **transactTime**    | long     | N            | -                                                                                                                                                                              | Timestamp when transaction happened                                    |
 | **createTime**      | long     | Y            | -                                                                                                                                                                              | Timestamp when order was created                                       |
-| **paymentInfo**     | object   | N            | -                                                                                                                                                                              | payment information, [refer to](#paymentInfo-data)                     |
+| **paymentInfo**     | object   | N            | -                                                                                                                                                                              | payment information, [refer to](#paymentinfo-data)                     |
 
 ### PaymentInfo Data
 
@@ -79,7 +79,7 @@ Query order result by prepayId:
 | ----------------------- | ------------------------ | ------------ | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **payerId**             | string                   | Y            | -              | payer pay id                                                                                                                                                                                                                                                                                       |
 | **payMethod**           | string                   | Y            | -              | pay method                                                                                                                                                                                                                                                                                         |
-| **paymentInstructions** | list[PaymentInstruction] | Y            | -              | payment instruction list, [refer to](#paymentInstruction-data)                                                                                                                                                                                                                                     |
+| **paymentInstructions** | list[PaymentInstruction] | Y            | -              | payment instruction list, [refer to](#paymentinstruction-data)                                                                                                                                                                                                                                     |
 | **channel**             | string                   | N            | -              | channel                                                                                                                                                                                                                                                                                            |
 | **subChannel**          | string                   | N            | -              | sub channel                                                                                                                                                                                                                                                                                        |
 | **payerDetail**         | string                   | N            | -              | encrypted payer identity information for merchant compliance purposes without compromising privacy and security. Decryption instructions please [refer to](authentication#decryption-instructions-for-merchant-data-sharing). <br/> **This function is only available for whitelisted merchants.** |
@@ -193,7 +193,7 @@ Query order result by prepayId:
 | ---------------- | ---------------- | ------------ | ----------------------------------- | ---------------------------------------------- |
 | **status**       | string           | Y            | &#34;SUCCESS&#34; or &#34;FAIL&#34; | status of the API request                      |
 | **code**         | string           | Y            | -                                   | request result code, [refer to ](#result-code) |
-| **data**         | QueryOrderResult | N            | -                                   | response body, [refer to](#order-result)       |
+| **data**         | QueryOrderResult | N            | -                                   | response body, [refer to](#queryorderresult)   |
 | **errorMessage** | string           | Y            | -                                   |                                                |
 
 ## Child Attribute
@@ -216,7 +216,7 @@ Query order result by prepayId:
 | **commission**      | string   | N            | -                                                                                                                                                                              | Transaction fees charged. Please refer to your contract for more info  |
 | **transactTime**    | long     | N            | -                                                                                                                                                                              | Timestamp when transaction happened                                    |
 | **createTime**      | long     | Y            | -                                                                                                                                                                              | Timestamp when order was created                                       |
-| **paymentInfo**     | object   | N            | -                                                                                                                                                                              | payment information, [refer to](#paymentInfo-data)                     |
+| **paymentInfo**     | object   | N            | -                                                                                                                                                                              | payment information, [refer to](#paymentinfo-data)                     |
 
 ### PaymentInfo Data
 
@@ -226,7 +226,7 @@ Query order result by prepayId:
 | ----------------------- | ------------------------ | ------------ | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **payerId**             | string                   | Y            | -              | payer pay id                                                                                                                                                                                                                                                                                       |
 | **payMethod**           | string                   | Y            | -              | pay method                                                                                                                                                                                                                                                                                         |
-| **paymentInstructions** | list[PaymentInstruction] | Y            | -              | payment instruction list, [refer to](#paymentInstruction-data)                                                                                                                                                                                                                                     |
+| **paymentInstructions** | list[PaymentInstruction] | Y            | -              | payment instruction list, [refer to](#paymentinstruction-data)                                                                                                                                                                                                                                     |
 | **channel**             | string                   | N            | -              | channel                                                                                                                                                                                                                                                                                            |
 | **subChannel**          | string                   | N            | -              | sub channel                                                                                                                                                                                                                                                                                        |
 | **payerDetail**         | string                   | N            | -              | encrypted payer identity information for merchant compliance purposes without compromising privacy and security. Decryption instructions please [refer to](authentication#decryption-instructions-for-merchant-data-sharing). <br/> **This function is only available for whitelisted merchants.** |
