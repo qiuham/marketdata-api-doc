@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/investment-and-services-vip-loan/api/rest-api
 api_type: REST
-updated_at: 2026-12-11 18:54:25.538896
+updated_at: 2026-12-12 18:56:00.998497
 ---
 
 # VIP Loan REST API

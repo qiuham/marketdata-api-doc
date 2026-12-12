@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/referral/referral-user-invitations
 api_type: REST
-updated_at: 2026-12-11 18:56:13.238143
+updated_at: 2026-12-12 18:58:33.977413
 ---
 
 # Get Referral User Invitations

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/sdks-tools/integrations/skills-hub
 api_type: Guide
-updated_at: 2026-12-11 18:31:55.381376
+updated_at: 2026-12-12 18:31:15.434018
 ---
 
 # Binance Skills Hub

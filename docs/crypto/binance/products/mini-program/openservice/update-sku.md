@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/openservice/update-sku
 api_type: Guide
-updated_at: 2026-12-11 18:42:21.270959
+updated_at: 2026-12-12 18:42:30.868594
 ---
 
 # UpdateSKU

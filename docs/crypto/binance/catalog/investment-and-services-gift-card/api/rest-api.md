@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/investment-and-services-gift-card/api/rest-api
 api_type: REST
-updated_at: 2026-12-11 18:54:26.700959
+updated_at: 2026-12-12 18:56:01.795955
 ---
 
 # Gift Card REST API

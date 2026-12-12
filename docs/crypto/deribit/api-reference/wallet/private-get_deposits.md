@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/wallet/private-get_deposits
 api_type: JSON-RPC
-updated_at: 2026-12-11 19:02:46.287204
+updated_at: 2026-12-12 19:07:00.653674
 ---
 
 # private/get_deposits

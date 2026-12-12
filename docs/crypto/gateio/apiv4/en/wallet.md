@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/wallet
 api_type: Account
-updated_at: 2026-12-11 18:59:57.166505
+updated_at: 2026-12-12 19:03:36.842626
 ---
 
 # Wallet

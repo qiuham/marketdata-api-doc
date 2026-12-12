@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/nex/connect'
-updated_at: 2026-12-11
+updated_at: 2026-12-12
 ---
 
 # Connect to NEX

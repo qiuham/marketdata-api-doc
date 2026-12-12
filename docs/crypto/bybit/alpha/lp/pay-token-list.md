@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/alpha/lp/pay-token-list
 api_type: REST
-updated_at: 2026-12-11 18:54:44.804797
+updated_at: 2026-12-12 18:56:27.514122
 ---
 
 # Get LP Pay Token List

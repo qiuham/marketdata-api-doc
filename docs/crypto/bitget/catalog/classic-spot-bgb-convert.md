@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/classic-spot-bgb-convert
 api_type: REST
-updated_at: 2026-12-11 19:04:42.982280
+updated_at: 2026-12-12 19:09:09.089149
 ---
 
 # Classic Spot BGB Convert API

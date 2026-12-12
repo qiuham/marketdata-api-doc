@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/management/mini-program-version-lifecycle
 api_type: Guide
-updated_at: 2026-12-11 18:42:46.558878
+updated_at: 2026-12-12 18:42:58.960656
 ---
 
 # Mini Program Version Lifecycle

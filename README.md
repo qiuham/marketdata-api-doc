@@ -17,18 +17,18 @@
 
 | 范围 | 提供方 | 产品 | 状态 | 文档数量 | 最后更新 |
 |------|--------|------|------|----------|----------|
-| crypto | Binance | [Binance](./docs/crypto/binance/) | ✅ | 929 | 2026-12-11 |
-| crypto | Bybit | [Bybit](./docs/crypto/bybit/) | ✅ | 537 | 2026-12-11 |
-| crypto | Coinbase | [Coinbase](./docs/crypto/coinbase/) | ✅ | 78 | 2026-12-11 |
-| crypto | Gate.io | [Gate.io](./docs/crypto/gateio/) | ✅ | 74 | 2026-12-11 |
-| crypto | Hyperliquid | [Hyperliquid](./docs/crypto/hyperliquid/) | ✅ | 36 | 2026-12-11 |
-| crypto | Kraken | [Kraken](./docs/crypto/kraken/) | ✅ | 454 | 2026-12-11 |
-| crypto | OKX | [OKX](./docs/crypto/okx/) | ✅ | 554 | 2026-12-11 |
-| crypto | Polymarket | [Polymarket](./docs/crypto/polymarket/) | ✅ | 571 | 2026-12-11 |
-| crypto | Deribit | [Deribit](./docs/crypto/deribit/) | ✅ | 342 | 2026-12-11 |
-| crypto | Bitget | [Bitget](./docs/crypto/bitget/) | ✅ | 223 | 2026-12-11 |
-| crypto | Bitfinex | [Bitfinex](./docs/crypto/bitfinex/) | ✅ | 141 | 2026-12-11 |
-| crypto | Kalshi | [Kalshi](./docs/crypto/kalshi/) | ✅ | 315 | 2026-12-11 |
+| crypto | Binance | [Binance](./docs/crypto/binance/) | ✅ | 929 | 2026-12-12 |
+| crypto | Bybit | [Bybit](./docs/crypto/bybit/) | ✅ | 537 | 2026-12-12 |
+| crypto | Coinbase | [Coinbase](./docs/crypto/coinbase/) | ✅ | 78 | 2026-12-12 |
+| crypto | Gate.io | [Gate.io](./docs/crypto/gateio/) | ✅ | 74 | 2026-12-12 |
+| crypto | Hyperliquid | [Hyperliquid](./docs/crypto/hyperliquid/) | ✅ | 36 | 2026-12-12 |
+| crypto | Kraken | [Kraken](./docs/crypto/kraken/) | ✅ | 454 | 2026-12-12 |
+| crypto | OKX | [OKX](./docs/crypto/okx/) | ✅ | 554 | 2026-12-12 |
+| crypto | Polymarket | [Polymarket](./docs/crypto/polymarket/) | ✅ | 571 | 2026-12-12 |
+| crypto | Deribit | [Deribit](./docs/crypto/deribit/) | ✅ | 342 | 2026-12-12 |
+| crypto | Bitget | [Bitget](./docs/crypto/bitget/) | ✅ | 223 | 2026-12-12 |
+| crypto | Bitfinex | [Bitfinex](./docs/crypto/bitfinex/) | ✅ | 141 | 2026-12-12 |
+| crypto | Kalshi | [Kalshi](./docs/crypto/kalshi/) | ✅ | 315 | 2026-12-12 |
 
 ## 快速开始
 

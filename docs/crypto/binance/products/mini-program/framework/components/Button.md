@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/Button
 api_type: Guide
-updated_at: 2026-12-11 18:48:41.341383
+updated_at: 2026-12-12 18:49:31.389895
 ---
 
 # Button

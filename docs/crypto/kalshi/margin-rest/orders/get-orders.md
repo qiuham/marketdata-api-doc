@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/margin-rest/orders/get-orders'
-updated_at: 2026-12-11
+updated_at: 2026-12-12
 ---
 
 # Get Orders
@@ -209,6 +209,16 @@ components:
         user_id:
           type: string
           description: Unique identifier for users
+        subaccount:
+          type: integer
+          minimum: 0
+          maximum: 63
+          description: >-
+            Present when cancel, amend and decrease can target the order by
+            subaccount number, 0 for the primary subaccount or 1-63 for a
+            numbered subaccount. Pass it as the `subaccount` query parameter on
+            those calls. Omitted otherwise, for example for managed isolated,
+            ISV and swaps orders.
         client_order_id:
           type: string
         ticker:

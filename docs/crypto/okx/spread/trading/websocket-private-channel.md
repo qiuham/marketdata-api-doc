@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#spread-trading-websocket-private-channel
 anchor_id: spread-trading-websocket-private-channel
 api_type: WebSocket
-updated_at: 2026-12-11 19:01:37.126845
+updated_at: 2026-12-12 19:05:32.549143
 ---
 
 # WebSocket Private Channel

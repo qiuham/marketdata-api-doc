@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-technical-service-provider-get-record
 api_type: Guide
-updated_at: 2026-12-11 18:39:02.678301
+updated_at: 2026-12-12 18:39:00.778942
 ---
 
 # Get Request Record

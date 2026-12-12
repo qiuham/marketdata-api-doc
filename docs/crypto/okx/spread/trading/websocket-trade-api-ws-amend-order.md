@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#spread-trading-websocket-trade-api-ws-amend-order
 anchor_id: spread-trading-websocket-trade-api-ws-amend-order
 api_type: WebSocket
-updated_at: 2026-12-11 19:01:37.092634
+updated_at: 2026-12-12 19:05:32.508133
 ---
 
 # WS / Amend order

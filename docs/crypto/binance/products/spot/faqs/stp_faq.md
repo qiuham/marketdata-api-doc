@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/faqs/stp_faq
 api_type: Guide
-updated_at: 2026-12-11 18:41:20.023929
+updated_at: 2026-12-12 18:41:23.178200
 ---
 
 # Self Trade Prevention (STP) FAQ

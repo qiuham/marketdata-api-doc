@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#funding-account-rest-api-asset-bills-details
 anchor_id: funding-account-rest-api-asset-bills-details
 api_type: REST
-updated_at: 2026-12-11 19:01:38.453799
+updated_at: 2026-12-12 19:05:34.167823
 ---
 
 # Asset bills details

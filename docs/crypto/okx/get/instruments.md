@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#get-instruments
 anchor_id: get-instruments
 api_type: API
-updated_at: 2026-12-11 19:01:40.020496
+updated_at: 2026-12-12 19:05:36.013511
 ---
 
 # get-instruments

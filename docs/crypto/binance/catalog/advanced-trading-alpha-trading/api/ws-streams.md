@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/advanced-trading-alpha-trading/api/ws-streams
 api_type: WebSocket Streams
-updated_at: 2026-12-11 18:54:18.772913
+updated_at: 2026-12-12 18:55:51.349430
 ---
 
 # Alpha WebSocket Market Streams

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/ws/connect
 api_type: REST
-updated_at: 2026-12-11 18:56:36.614199
+updated_at: 2026-12-12 18:59:08.892012
 ---
 
 # Connect

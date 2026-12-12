@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/event/trade/settlement
 api_type: Trading
-updated_at: 2026-12-11 18:55:19.840253
+updated_at: 2026-12-12 18:57:19.325632
 ---
 
 # Get Event Contract Settlement Records

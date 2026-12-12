@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/balance/asset-overview
 api_type: REST
-updated_at: 2026-12-11 18:54:53.857414
+updated_at: 2026-12-12 18:56:41.113641
 ---
 
 # Asset Overview

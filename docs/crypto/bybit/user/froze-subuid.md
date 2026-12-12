@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/user/froze-subuid
 api_type: REST
-updated_at: 2026-12-11 18:56:30.289361
+updated_at: 2026-12-12 18:58:58.813251
 ---
 
 # Freeze Sub UID

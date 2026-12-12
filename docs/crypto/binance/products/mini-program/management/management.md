@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/management/management
 api_type: Guide
-updated_at: 2026-12-11 18:42:47.951774
+updated_at: 2026-12-12 18:43:00.538505
 ---
 
 # Management Portal

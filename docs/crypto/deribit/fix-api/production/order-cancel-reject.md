@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/order-cancel-reject
 api_type: FIX
-updated_at: 2026-12-11 19:02:41.314369
+updated_at: 2026-12-12 19:06:49.133935
 ---
 
 # Order Cancel Reject(9) (Production FIX API)

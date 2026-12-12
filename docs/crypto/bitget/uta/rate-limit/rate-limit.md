@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/rate-limit/rate-limit
 api_type: Rate Limit
-updated_at: 2026-12-11 19:03:56.958911
+updated_at: 2026-12-12 19:08:25.706593
 ---
 
 # VIP Rate Limit Rules

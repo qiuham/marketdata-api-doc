@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/agentic-wallet/use-cases/trading/market-order
 api_type: Guide
-updated_at: 2026-12-11 18:48:52.090545
+updated_at: 2026-12-12 18:49:43.147798
 ---
 
 # Market Order (Swap)

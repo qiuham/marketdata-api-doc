@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/uta-intro
 api_type: Guide
-updated_at: 2026-12-11 19:04:02.680196
+updated_at: 2026-12-12 19:08:31.171574
 ---
 
 # Unified Trading Account

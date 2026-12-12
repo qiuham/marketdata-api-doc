@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/event/websocket/public/orderbook
 api_type: WebSocket
-updated_at: 2026-12-11 18:55:20.948857
+updated_at: 2026-12-12 18:57:20.959708
 ---
 
 # Orderbook

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/file/file-upload-sign
 api_type: REST
-updated_at: 2026-12-11 18:55:21.014077
+updated_at: 2026-12-12 18:57:21.051959
 ---
 
 # Get File Upload Sign

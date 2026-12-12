@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/testnet/errors
 api_type: Guide
-updated_at: 2026-12-11 18:41:07.186500
+updated_at: 2026-12-12 18:41:08.532804
 ---
 
 # Error codes for Binance SPOT Testnet

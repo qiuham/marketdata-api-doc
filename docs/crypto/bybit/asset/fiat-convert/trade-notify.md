@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/fiat-convert/trade-notify
 api_type: REST
-updated_at: 2026-12-11 18:55:01.185887
+updated_at: 2026-12-12 18:56:51.329435
 ---
 
 # Trade Notify

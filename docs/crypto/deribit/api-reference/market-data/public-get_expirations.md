@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-get_expirations
 api_type: JSON-RPC
-updated_at: 2026-12-11 19:02:44.395314
+updated_at: 2026-12-12 19:06:56.158461
 ---
 
 # public/get_expirations

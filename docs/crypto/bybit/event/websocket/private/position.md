@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/event/websocket/private/position
 api_type: WebSocket
-updated_at: 2026-12-11 18:55:20.919947
+updated_at: 2026-12-12 18:57:20.916781
 ---
 
 # Position

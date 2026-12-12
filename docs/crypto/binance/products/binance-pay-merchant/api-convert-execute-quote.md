@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-convert-execute-quote
 api_type: Guide
-updated_at: 2026-12-11 18:39:54.638750
+updated_at: 2026-12-12 18:39:59.545637
 ---
 
 # Execute Quote

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/trading/private-get_trigger_order_history
 api_type: JSON-RPC
-updated_at: 2026-12-11 19:02:45.839020
+updated_at: 2026-12-12 19:06:59.510995
 ---
 
 # private/get_trigger_order_history

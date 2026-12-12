@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/connectivity-best-practices
 api_type: Starbase
-updated_at: 2026-12-11 19:02:41.843647
+updated_at: 2026-12-12 19:06:50.038442
 ---
 
 # Infrastructure, Connectivity & Best Practices

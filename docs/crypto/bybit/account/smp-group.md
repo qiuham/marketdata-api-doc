@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/account/smp-group
 api_type: Account
-updated_at: 2026-12-11 18:54:42.554985
+updated_at: 2026-12-12 18:56:23.493410
 ---
 
 # Get SMP Group ID

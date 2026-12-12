@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/bot/spot-grid/create
 api_type: REST
-updated_at: 2026-12-11 18:55:08.374443
+updated_at: 2026-12-12 18:57:01.927840
 ---
 
 # Create Grid Bot

@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/classic/demo-trading/websocket
 api_type: WebSocket
-updated_at: 2026-12-11 19:03:09.077549
+updated_at: 2026-12-12 19:07:52.547022
 ---
 
 # Demo Trading (WebSocket)

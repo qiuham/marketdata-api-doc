@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#sub-account-rest-api-delete-the-api-key-of-sub-accounts
 anchor_id: sub-account-rest-api-delete-the-api-key-of-sub-accounts
 api_type: REST
-updated_at: 2026-12-11 19:01:38.856938
+updated_at: 2026-12-12 19:05:34.643685
 ---
 
 # Delete the API Key of sub-accounts

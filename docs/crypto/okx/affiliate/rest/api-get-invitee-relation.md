@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#affiliate-rest-api-get-invitee-relation
 anchor_id: affiliate-rest-api-get-invitee-relation
 api_type: REST
-updated_at: 2026-12-11 19:01:39.657330
+updated_at: 2026-12-12 19:05:35.581076
 ---
 
 # Get invitee relation

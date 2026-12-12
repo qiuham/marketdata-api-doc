@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/login/introduction
 api_type: Guide
-updated_at: 2026-12-11 18:35:21.023909
+updated_at: 2026-12-12 18:35:06.405325
 ---
 
 # Binance Login (OAuth2)

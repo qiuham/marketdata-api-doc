@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/tutorial
 api_type: Guide
-updated_at: 2026-12-11 18:35:08.073564
+updated_at: 2026-12-12 18:34:35.348014
 ---
 
 # Tutorial: Create a weather app by mini program

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/stock-options/change-log
 api_type: Changelog
-updated_at: 2026-12-11 18:33:34.661798
+updated_at: 2026-12-12 18:32:54.556711
 ---
 
 # Change Log

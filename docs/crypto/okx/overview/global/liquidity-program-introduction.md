@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#overview-global-liquidity-program-introduction
 anchor_id: overview-global-liquidity-program-introduction
 api_type: API
-updated_at: 2026-12-11 19:01:32.151680
+updated_at: 2026-12-12 19:05:26.524422
 ---
 
 # Introduction

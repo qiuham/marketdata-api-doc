@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#spread-trading-rest-api-get-orders-last-21-days
 anchor_id: spread-trading-rest-api-get-orders-last-21-days
 api_type: REST
-updated_at: 2026-12-11 19:01:36.992848
+updated_at: 2026-12-12 19:05:32.390807
 ---
 
 # Get orders (last 21 days)

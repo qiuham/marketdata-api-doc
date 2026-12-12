@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-preset-account-mode-switch
 anchor_id: trading-account-rest-api-preset-account-mode-switch
 api_type: REST
-updated_at: 2026-12-11 19:01:33.045103
+updated_at: 2026-12-12 19:05:27.594877
 ---
 
 # Preset account mode switch

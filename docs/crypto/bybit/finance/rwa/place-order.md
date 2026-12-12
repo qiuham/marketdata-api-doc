@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/rwa/place-order
 api_type: REST
-updated_at: 2026-12-11 18:55:42.692163
+updated_at: 2026-12-12 18:57:51.561325
 ---
 
 # Place Order

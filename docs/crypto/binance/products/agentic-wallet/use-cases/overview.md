@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/agentic-wallet/use-cases/overview
 api_type: Guide
-updated_at: 2026-12-11 18:47:01.026363
+updated_at: 2026-12-12 18:47:43.991220
 ---
 
 # Use Cases Overview

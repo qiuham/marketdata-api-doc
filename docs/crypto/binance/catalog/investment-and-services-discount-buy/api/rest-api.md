@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/investment-and-services-discount-buy/api/rest-api
 api_type: REST
-updated_at: 2026-12-11 18:54:28.023004
+updated_at: 2026-12-12 18:56:03.061311
 ---
 
 # Discount Buy REST API

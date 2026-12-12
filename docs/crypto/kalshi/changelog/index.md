@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/changelog/index'
-updated_at: 2026-12-11
+updated_at: 2026-12-12
 ---
 
 # API Changelog
@@ -26,6 +26,14 @@ Predictions and Margin exchanges. Use the entry tags to filter by API
 surface (`REST`, `WebSocket`, `FIX`) or exchange (`Predictions`, `Margin`).
 FIX API changes, previously tracked on a separate page, now live here under
 the `FIX` tag.
+
+**December 17, 2026**
+
+`GET /margin/orders` and `GET /margin/orders/{order_id}` return `subaccount`
+for orders that cancel, amend and decrease can target by subaccount number,
+0 for the primary subaccount or 1-63 for a numbered subaccount. Pass it as
+the `subaccount` query parameter on those calls. It is omitted otherwise, for
+example for managed isolated, ISV and swaps orders.
 
 **December 17, 2026**
 

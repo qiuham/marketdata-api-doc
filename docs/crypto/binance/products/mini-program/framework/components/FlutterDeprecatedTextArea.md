@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/FlutterDeprecatedTextArea
 api_type: Guide
-updated_at: 2026-12-11 18:48:20.060124
+updated_at: 2026-12-12 18:49:08.023726
 ---
 
 # TextArea

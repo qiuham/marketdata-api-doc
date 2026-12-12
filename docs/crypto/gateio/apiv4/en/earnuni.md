@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/earnuni
 api_type: Earn
-updated_at: 2026-12-11 18:59:34.681570
+updated_at: 2026-12-12 19:03:14.101290
 ---
 
 # EarnUni

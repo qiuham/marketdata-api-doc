@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/market-data/tickerinstrument_nameinterval
 api_type: WebSocket
-updated_at: 2026-12-11 19:02:40.098729
+updated_at: 2026-12-12 19:06:46.845498
 ---
 
 # ticker.(instrument_name).(interval)
