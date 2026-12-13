@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/user/friend-referral
 api_type: REST
-updated_at: 2026-12-12 18:58:57.148263
+updated_at: 2026-12-13 18:59:45.608116
 ---
 
 # Get Friend Referrals

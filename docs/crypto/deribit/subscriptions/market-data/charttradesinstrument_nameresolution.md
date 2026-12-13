@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/market-data/charttradesinstrument_nameresolution
 api_type: WebSocket
-updated_at: 2026-12-12 19:06:47.194918
+updated_at: 2026-12-13 19:07:38.015503
 ---
 
 # chart.trades.(instrument_name).(resolution)

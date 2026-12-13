@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/programs/liquidity-rewards'
-updated_at: 2026-12-12
+updated_at: 2026-12-13
 ---
 
 # 流动性奖励

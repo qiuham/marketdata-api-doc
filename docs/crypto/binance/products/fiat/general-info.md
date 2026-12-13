@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/fiat/general-info
 api_type: Guide
-updated_at: 2026-12-12 18:35:52.392927
+updated_at: 2026-12-13 18:35:11.717431
 ---
 
 # General Info

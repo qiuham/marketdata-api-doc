@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/font/loadFontFace
 api_type: Guide
-updated_at: 2026-12-12 18:53:18.935217
+updated_at: 2026-12-13 18:51:27.302209
 ---
 
 # bn.loadFontFace

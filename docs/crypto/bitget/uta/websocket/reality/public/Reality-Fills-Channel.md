@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/websocket/reality/public/Reality-Fills-Channel
 api_type: WebSocket
-updated_at: 2026-12-12 19:08:45.525405
+updated_at: 2026-12-13 19:09:14.184339
 ---
 
 # Reality Fills Channel

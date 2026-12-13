@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-get-bill-types
 anchor_id: trading-account-rest-api-get-bill-types
 api_type: REST
-updated_at: 2026-12-12 19:05:27.323840
+updated_at: 2026-12-13 19:06:23.135510
 ---
 
 # Get bill types

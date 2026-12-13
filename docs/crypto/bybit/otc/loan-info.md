@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/otc/loan-info
 api_type: REST
-updated_at: 2026-12-12 18:58:22.156507
+updated_at: 2026-12-13 18:59:08.997229
 ---
 
 # Get Loan Orders

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/transfer/unitransfer
 api_type: REST
-updated_at: 2026-12-12 18:56:53.368409
+updated_at: 2026-12-13 18:54:40.603404
 ---
 
 # Create Universal Transfer

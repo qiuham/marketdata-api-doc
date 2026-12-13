@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/oauth-api-c2c-currency-query
 api_type: Guide
-updated_at: 2026-12-12 18:38:40.617135
+updated_at: 2026-12-13 18:37:48.516807
 ---
 
 # OAuth API : Query Supported Currency

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/reference-data
 api_type: Starbase
-updated_at: 2026-12-12 19:06:50.394599
+updated_at: 2026-12-13 19:07:41.028599
 ---
 
 # Starbase Reference Data and Instrument Definitions

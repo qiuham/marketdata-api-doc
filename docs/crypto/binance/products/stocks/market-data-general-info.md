@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/stocks/market-data-general-info
 api_type: Guide
-updated_at: 2026-12-12 18:32:37.073921
+updated_at: 2026-12-13 18:32:08.033377
 ---
 
 # Market Data — General Info

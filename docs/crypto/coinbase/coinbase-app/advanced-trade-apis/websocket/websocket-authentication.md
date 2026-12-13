@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/websocket/websocket-authentication
 api_type: WebSocket
-updated_at: 2026-12-12 19:02:26.945819
+updated_at: 2026-12-13 19:03:28.197833
 ---
 
 # Advanced Trade WebSocket Authentication

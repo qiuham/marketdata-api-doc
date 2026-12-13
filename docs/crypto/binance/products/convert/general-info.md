@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/convert/general-info
 api_type: Guide
-updated_at: 2026-12-12 18:37:23.739975
+updated_at: 2026-12-13 18:36:36.717424
 ---
 
 # General Info

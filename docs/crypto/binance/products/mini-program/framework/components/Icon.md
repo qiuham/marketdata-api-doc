@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/Icon
 api_type: Guide
-updated_at: 2026-12-12 18:48:47.109381
+updated_at: 2026-12-13 18:47:19.274679
 ---
 
 # icon

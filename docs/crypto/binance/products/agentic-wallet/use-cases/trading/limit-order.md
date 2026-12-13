@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/agentic-wallet/use-cases/trading/limit-order
 api_type: Guide
-updated_at: 2026-12-12 18:49:44.666185
+updated_at: 2026-12-13 18:48:12.431531
 ---
 
 # Limit Order

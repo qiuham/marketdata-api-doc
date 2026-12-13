@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/derivatives-trading-options/websocket-market-streams/Live-Subscribing-Unsubscribing-to-streams
 api_type: WebSocket
-updated_at: 2026-12-12 18:45:09.439672
+updated_at: 2026-12-13 18:43:52.128505
 ---
 
 # Live Subscribing/Unsubscribing to streams

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-get-borrow-interest-and-limit
 anchor_id: trading-account-rest-api-get-borrow-interest-and-limit
 api_type: REST
-updated_at: 2026-12-12 19:05:27.482656
+updated_at: 2026-12-13 19:06:23.272668
 ---
 
 # Get borrow interest and limit

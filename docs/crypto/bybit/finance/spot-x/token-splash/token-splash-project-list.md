@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/spot-x/token-splash/token-splash-project-list
 api_type: REST
-updated_at: 2026-12-12 18:57:54.742790
+updated_at: 2026-12-13 18:57:48.667291
 ---
 
 # Get Token Splash Project List

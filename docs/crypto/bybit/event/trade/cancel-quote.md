@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/event/trade/cancel-quote
 api_type: Trading
-updated_at: 2026-12-12 18:57:17.548754
+updated_at: 2026-12-13 18:55:04.724826
 ---
 
 # Cancel Quote

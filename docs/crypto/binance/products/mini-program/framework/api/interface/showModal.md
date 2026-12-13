@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/interface/showModal
 api_type: Guide
-updated_at: 2026-12-12 18:52:39.555783
+updated_at: 2026-12-13 18:50:50.296825
 ---
 
 # bn.showModal

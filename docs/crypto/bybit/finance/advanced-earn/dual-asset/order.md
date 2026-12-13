@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/dual-asset/order
 api_type: REST
-updated_at: 2026-12-12 18:57:26.068921
+updated_at: 2026-12-13 18:55:13.228407
 ---
 
 # Get Order Info

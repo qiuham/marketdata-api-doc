@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/alpha/trade/asset-detail
 api_type: Trading
-updated_at: 2026-12-12 18:56:36.190259
+updated_at: 2026-12-13 18:54:23.877188
 ---
 
 # Get Asset Detail

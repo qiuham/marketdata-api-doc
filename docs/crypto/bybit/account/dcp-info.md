@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/account/dcp-info
 api_type: Account
-updated_at: 2026-12-12 18:56:18.600643
+updated_at: 2026-12-13 18:54:07.906426
 ---
 
 # Get DCP Info

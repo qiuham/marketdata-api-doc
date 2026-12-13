@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/crossex/en
 api_type: Trading
-updated_at: 2026-12-12 19:04:27.109560
+updated_at: 2026-12-13 19:05:26.552456
 ---
 
 # Gate CrossEx API v1.0.9

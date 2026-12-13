@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/event/introduction
 api_type: REST
-updated_at: 2026-12-12 18:57:15.949336
+updated_at: 2026-12-13 18:55:03.070118
 ---
 
 # Introduction

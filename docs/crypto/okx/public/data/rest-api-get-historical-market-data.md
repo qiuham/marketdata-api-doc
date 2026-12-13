@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data-rest-api-get-historical-market-data
 anchor_id: public-data-rest-api-get-historical-market-data
 api_type: REST
-updated_at: 2026-12-12 19:05:33.303669
+updated_at: 2026-12-13 19:06:28.058361
 ---
 
 # Get historical market data

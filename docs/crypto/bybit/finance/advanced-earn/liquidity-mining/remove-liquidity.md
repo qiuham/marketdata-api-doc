@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/liquidity-mining/remove-liquidity
 api_type: REST
-updated_at: 2026-12-12 18:57:31.072553
+updated_at: 2026-12-13 18:55:17.999723
 ---
 
 # Remove Liquidity

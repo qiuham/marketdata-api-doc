@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/interface/setTabBarItem
 api_type: Guide
-updated_at: 2026-12-12 18:52:51.237975
+updated_at: 2026-12-13 18:51:00.954032
 ---
 
 # bn.setTabBarItem

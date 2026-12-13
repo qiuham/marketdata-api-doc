@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/assignment-program/deletes-assignment-preference'
-updated_at: 2026-12-12
+updated_at: 2026-12-13
 ---
 
 # Deletes assignment preference

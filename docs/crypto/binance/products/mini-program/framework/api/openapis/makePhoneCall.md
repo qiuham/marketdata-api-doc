@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/openapis/makePhoneCall
 api_type: Guide
-updated_at: 2026-12-12 18:50:42.314418
+updated_at: 2026-12-13 18:49:04.450133
 ---
 
 # bn.makePhoneCall

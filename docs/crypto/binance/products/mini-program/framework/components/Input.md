@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/Input
 api_type: Guide
-updated_at: 2026-12-12 18:48:44.013857
+updated_at: 2026-12-13 18:47:16.103985
 ---
 
 # input

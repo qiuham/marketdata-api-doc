@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/double-win/est-redeem
 api_type: REST
-updated_at: 2026-12-12 18:57:24.335344
+updated_at: 2026-12-13 18:55:11.438063
 ---
 
 # Get Redeem Estimated Amount

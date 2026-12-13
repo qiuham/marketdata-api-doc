@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/webhook-shareinfo-account-id
 api_type: Guide
-updated_at: 2026-12-12 18:38:19.097467
+updated_at: 2026-12-13 18:37:26.560651
 ---
 
 # Share Account Id Notification

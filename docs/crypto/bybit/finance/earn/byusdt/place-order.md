@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/earn/byusdt/place-order
 api_type: REST
-updated_at: 2026-12-12 18:57:36.317252
+updated_at: 2026-12-13 18:55:22.694882
 ---
 
 # Place Order

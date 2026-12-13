@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/copy-trading/quick-start
 api_type: Guide
-updated_at: 2026-12-12 18:37:12.810004
+updated_at: 2026-12-13 18:36:26.960818
 ---
 
 # Quick Start

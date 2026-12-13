@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN/flash-swap
 api_type: REST
-updated_at: 2026-12-12 19:03:59.235928
+updated_at: 2026-12-13 19:04:59.548745
 ---
 
 # Flash_swap

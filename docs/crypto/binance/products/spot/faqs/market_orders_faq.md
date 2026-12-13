@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/faqs/market_orders_faq
 api_type: Guide
-updated_at: 2026-12-12 18:41:39.468525
+updated_at: 2026-12-13 18:40:36.216493
 ---
 
 # MARKET orders

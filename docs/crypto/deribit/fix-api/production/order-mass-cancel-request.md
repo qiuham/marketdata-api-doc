@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/order-mass-cancel-request
 api_type: FIX
-updated_at: 2026-12-12 19:06:49.170449
+updated_at: 2026-12-13 19:07:39.819484
 ---
 
 # Order Mass Cancel Request(q) (Production FIX API)

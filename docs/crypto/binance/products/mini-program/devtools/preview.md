@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/devtools/preview
 api_type: Guide
-updated_at: 2026-12-12 18:43:48.294723
+updated_at: 2026-12-13 18:42:36.700975
 ---
 
 # Preview the Developing Application on the Device

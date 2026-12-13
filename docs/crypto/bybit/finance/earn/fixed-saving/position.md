@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/earn/fixed-saving/position
 api_type: REST
-updated_at: 2026-12-12 18:57:41.305309
+updated_at: 2026-12-13 18:56:06.598146
 ---
 
 # Get Position Info

@@ -10,7 +10,7 @@ provider_name: Bitfinex
 product: api
 product_id: bitfinex
 source_url: 'https://docs.bitfinex.com/reference/rest-auth-transfer'
-updated_at: 2026-12-12
+updated_at: 2026-12-13
 ---
 
 # Transfer Between Wallets

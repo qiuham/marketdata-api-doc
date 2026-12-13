@@ -10,7 +10,7 @@ provider_name: Hyperliquid
 product: api
 product_id: hyperliquid
 source_url: 'https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/hyperevm/raw-hyperevm-block-data'
-updated_at: 2026-12-12
+updated_at: 2026-12-13
 ---
 
 # Raw HyperEVM block data

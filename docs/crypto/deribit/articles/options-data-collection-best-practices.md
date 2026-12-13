@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/options-data-collection-best-practices
 api_type: Guide
-updated_at: 2026-12-12 19:06:45.871955
+updated_at: 2026-12-13 19:07:36.639625
 ---
 
 # Options Data Collection

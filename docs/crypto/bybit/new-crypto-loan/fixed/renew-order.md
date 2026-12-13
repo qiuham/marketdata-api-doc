@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/new-crypto-loan/fixed/renew-order
 api_type: REST
-updated_at: 2026-12-12 18:58:10.241486
+updated_at: 2026-12-13 18:58:57.156336
 ---
 
 # Get Renew Order Info

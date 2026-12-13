@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/media/createInnerAudioContext
 api_type: Guide
-updated_at: 2026-12-12 18:51:52.389710
+updated_at: 2026-12-13 18:50:07.281209
 ---
 
 # bn.createInnerAudioContext

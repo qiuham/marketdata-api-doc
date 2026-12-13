@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/earn/fixed-saving/product
 api_type: REST
-updated_at: 2026-12-12 18:57:41.356835
+updated_at: 2026-12-13 18:56:06.644714
 ---
 
 # Get Product Info

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/mass-quote
 api_type: FIX
-updated_at: 2026-12-12 19:06:49.504045
+updated_at: 2026-12-13 19:07:40.233578
 ---
 
 # Mass Quote(i) (Production FIX API)

@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/public/get-server-time
 api_type: REST
-updated_at: 2026-12-12 19:02:25.547514
+updated_at: 2026-12-13 19:03:26.958118
 ---
 
 # Get Server Time

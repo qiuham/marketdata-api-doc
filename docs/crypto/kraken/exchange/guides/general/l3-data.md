@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/guides/general/l3-data'
-updated_at: 2026-12-12
+updated_at: 2026-12-13
 ---
 
 # Spot Level 3 Market Data

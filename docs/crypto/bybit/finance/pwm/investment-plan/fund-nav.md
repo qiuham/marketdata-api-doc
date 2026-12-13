@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/pwm/investment-plan/fund-nav
 api_type: REST
-updated_at: 2026-12-12 18:57:48.186996
+updated_at: 2026-12-13 18:57:01.512382
 ---
 
 # Get Fund Historical NAV

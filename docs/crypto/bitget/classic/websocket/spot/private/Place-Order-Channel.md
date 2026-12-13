@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/classic/websocket/spot/private/Place-Order-Channel
 api_type: WebSocket
-updated_at: 2026-12-12 19:08:01.277209
+updated_at: 2026-12-13 19:08:30.320723
 ---
 
 # Place Order Channel

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/spot-margin-uta/tier-collateral-ratio
 api_type: REST
-updated_at: 2026-12-12 18:58:52.041185
+updated_at: 2026-12-13 18:59:40.199814
 ---
 
 # Get Tiered Collateral Ratio

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#funding-account-rest-api-get-buy-sell-currency-pair
 anchor_id: funding-account-rest-api-get-buy-sell-currency-pair
 api_type: REST
-updated_at: 2026-12-12 19:05:34.414008
+updated_at: 2026-12-13 19:06:28.974647
 ---
 
 # Get buy/sell currency pair

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/websocket/private/order
 api_type: WebSocket
-updated_at: 2026-12-12 18:59:04.069267
+updated_at: 2026-12-13 18:59:52.107863
 ---
 
 # Order

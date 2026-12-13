@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/rfq/trade/create-quote
 api_type: Trading
-updated_at: 2026-12-12 18:58:35.656756
+updated_at: 2026-12-13 18:59:23.262771
 ---
 
 # Create Quote

@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/classic/websocket/spot/public/Depth-Channel
 api_type: WebSocket
-updated_at: 2026-12-12 19:08:03.698721
+updated_at: 2026-12-13 19:08:32.521452
 ---
 
 # Depth Channel

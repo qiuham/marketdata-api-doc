@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-set-trading-config
 anchor_id: trading-account-rest-api-set-trading-config
 api_type: REST
-updated_at: 2026-12-12 19:05:27.707264
+updated_at: 2026-12-13 19:06:23.464465
 ---
 
 # Set trading config

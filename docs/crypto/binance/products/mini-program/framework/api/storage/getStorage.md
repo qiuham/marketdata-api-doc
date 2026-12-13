@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/storage/getStorage
 api_type: Guide
-updated_at: 2026-12-12 18:50:04.865982
+updated_at: 2026-12-13 18:48:31.326847
 ---
 
 # bn.getStorage

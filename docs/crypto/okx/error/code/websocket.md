@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#error-code-websocket
 anchor_id: error-code-websocket
 api_type: WebSocket
-updated_at: 2026-12-12 19:05:35.978492
+updated_at: 2026-12-13 19:06:30.368652
 ---
 
 # WebSocket

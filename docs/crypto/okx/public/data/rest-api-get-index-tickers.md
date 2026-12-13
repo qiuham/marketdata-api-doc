@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data-rest-api-get-index-tickers
 anchor_id: public-data-rest-api-get-index-tickers
 api_type: REST
-updated_at: 2026-12-12 19:05:33.229868
+updated_at: 2026-12-13 19:06:27.996688
 ---
 
 # Get index tickers

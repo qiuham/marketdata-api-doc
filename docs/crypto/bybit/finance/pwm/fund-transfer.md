@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/pwm/fund-transfer
 api_type: REST
-updated_at: 2026-12-12 18:57:46.495349
+updated_at: 2026-12-13 18:56:35.764368
 ---
 
 # Fund Transfer Between Sub-Accounts
