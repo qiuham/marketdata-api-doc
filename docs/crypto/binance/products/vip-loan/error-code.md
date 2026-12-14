@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/vip-loan/error-code
 api_type: Guide
-updated_at: 2026-12-13 18:31:52.637229
+updated_at: 2026-12-14 18:32:45.367055
 ---
 
 # Error Codes

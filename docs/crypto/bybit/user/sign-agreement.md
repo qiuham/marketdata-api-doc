@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/user/sign-agreement
 api_type: REST
-updated_at: 2026-12-13 18:59:50.407659
+updated_at: 2026-12-14 18:57:05.398271
 ---
 
 # Sign Agreement

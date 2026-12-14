@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/account/set-collateral
 api_type: Account
-updated_at: 2026-12-13 18:54:11.037360
+updated_at: 2026-12-14 18:54:47.325121
 ---
 
 # Set Collateral Coin

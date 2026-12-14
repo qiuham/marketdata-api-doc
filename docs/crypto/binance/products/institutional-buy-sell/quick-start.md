@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/institutional-buy-sell/quick-start
 api_type: Guide
-updated_at: 2026-12-13 18:34:47.373286
+updated_at: 2026-12-14 18:35:40.030911
 ---
 
 # Getting Started

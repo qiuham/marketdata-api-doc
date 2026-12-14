@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/open-platform/self-testing-op
 api_type: Guide
-updated_at: 2026-12-13 18:33:32.843594
+updated_at: 2026-12-14 18:34:25.816828
 ---
 
 # DApp Self-Testing Manual

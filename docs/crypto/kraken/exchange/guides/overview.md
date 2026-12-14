@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/guides/overview'
-updated_at: 2026-12-13
+updated_at: 2026-12-14
 ---
 
 # Exchange overview
@@ -27,7 +27,7 @@ Kraken's Exchange APIs give you programmatic access to two separate trading engi
 | Order types | Limit, market, stop, take-profit, trailing stop, IOC, post-only | Limit, market, stop, take-profit, IOC |
 | Base URL (REST) | `https://api.kraken.com` | `https://futures.kraken.com` |
 | WebSocket | `wss://ws.kraken.com/v2` | `wss://futures.kraken.com/ws/v1` |
-| Sandbox | UAT available on request via Account Manager | `https://demo-futures.kraken.com` (self-service) |
+| Sandbox | UAT available on request via Account Manager | Same UAT as Spot, on request via Account Manager |
 
 ## Protocols
 

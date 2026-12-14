@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/position/manual-add-margin
 api_type: Position
-updated_at: 2026-12-13 18:59:12.252563
+updated_at: 2026-12-14 18:56:34.463227
 ---
 
 # Add Or Reduce Margin

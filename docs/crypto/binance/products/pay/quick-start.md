@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/pay/quick-start
 api_type: Guide
-updated_at: 2026-12-13 18:33:37.983463
+updated_at: 2026-12-14 18:34:30.128974
 ---
 
 # Quick Start

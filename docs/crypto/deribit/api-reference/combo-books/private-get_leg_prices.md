@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/combo-books/private-get_leg_prices
 api_type: JSON-RPC
-updated_at: 2026-12-13 19:07:44.393337
+updated_at: 2026-12-14 19:04:49.798307
 ---
 
 # private/get_leg_prices

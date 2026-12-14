@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/liquidity-mining/product-info
 api_type: REST
-updated_at: 2026-12-13 18:55:16.512040
+updated_at: 2026-12-14 18:55:45.252937
 ---
 
 # Get Product Info

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/public-get_announcements
 api_type: JSON-RPC
-updated_at: 2026-12-13 19:07:43.441718
+updated_at: 2026-12-14 19:04:48.880620
 ---
 
 # public/get_announcements

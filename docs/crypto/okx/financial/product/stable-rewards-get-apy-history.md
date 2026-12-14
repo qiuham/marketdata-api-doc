@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#financial-product-stable-rewards-get-apy-history
 anchor_id: financial-product-stable-rewards-get-apy-history
 api_type: API
-updated_at: 2026-12-13 19:06:29.577090
+updated_at: 2026-12-14 19:03:32.061001
 ---
 
 # GET / APY history

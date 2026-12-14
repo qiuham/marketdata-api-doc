@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/new-order-single
 api_type: FIX
-updated_at: 2026-12-13 19:07:39.685051
+updated_at: 2026-12-14 19:04:44.934812
 ---
 
 # New Order Single(D) (Production FIX API)

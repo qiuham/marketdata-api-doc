@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/rfqs/cancel-an-open-rfq'
-updated_at: 2026-12-13
+updated_at: 2026-12-14
 ---
 
 # Cancel an open RFQ
@@ -128,6 +128,14 @@ components:
         - $ref: '#/components/schemas/ResultError'
         - $ref: '#/components/schemas/ServerTime'
     RfqCancellationSuccessResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+            - cancelled
+      required:
+        - status
       allOf:
         - $ref: '#/components/schemas/ResponseJson'
         - type: object
@@ -138,6 +146,14 @@ components:
           required:
             - rfqUid
     RfqCancellationFailureResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+            - failed
+      required:
+        - status
       allOf:
         - $ref: '#/components/schemas/ResponseJson'
         - type: object

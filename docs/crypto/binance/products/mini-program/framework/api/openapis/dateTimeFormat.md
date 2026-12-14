@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/openapis/dateTimeFormat
 api_type: Guide
-updated_at: 2026-12-13 18:49:24.732269
+updated_at: 2026-12-14 18:50:07.212471
 ---
 
 # bn.dateTimeFormat

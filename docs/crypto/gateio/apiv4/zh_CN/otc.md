@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN/otc
 api_type: REST
-updated_at: 2026-12-13 19:05:07.998923
+updated_at: 2026-12-14 19:01:37.816310
 ---
 
 # OTC
@@ -2694,38 +2694,87 @@ WARNING
 
 #  模型
 
-##  OtcBankPersonalSupplementMultipartRequest
+##  OtcOrderRequest
 
-个人补件 `multipart/form-data`。文件字段名固定为 `id_document_front`、`id_document_back`、`address_proof`（与 checklist `code` 一致）；可额外传字符串字段 `relationship_proof`（JSON 文本）与上传结果合并。
+法币下单请求体
 
 类型 | 约束  
 ---|---  
-object | required: ["bank_id"]  
+object | required: ["type","side","crypto_currency","fiat_currency","crypto_amount","fiat_amount","quote_token","bank_id"]  
   
 **属性**
 
-名称 | 类型 | 当前对象内必填 | 约束 | 描述  
+名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-bank_id | string | 是 |  |   
-id_document_front | string | 否 |  | 身份证明正面文件内容（multipart 文件字段，二进制/Base64）  
-id_document_back | string | 否 |  | 身份证明背面文件内容（multipart 文件字段，二进制/Base64）  
-address_proof | string | 否 |  | 地址证明文件内容（multipart 文件字段，二进制/Base64）  
-relationship_proof | string | 否 |  | 可选，relationship_proof 的 JSON 字符串  
-  
-**anyOf[0]**
-
-类型 | 约束  
----|---  
-any | required: ["relationship_proof"]  
-  
-**anyOf[1]**
-
-类型 | 约束  
----|---  
-any | required: ["id_document_front","id_document_back","address_proof"]  
+type | string | Required |  | BUY 入金 SELL 出金  
+side | string | Required |  | 询价接口返回的 side（下单校验用）。兼容历史传参 `FIAT`/`CRYPTO` 或 `PAY`/`GET`；新接入请与询价响应保持一致。  
+crypto_currency | string | Required |  | 数字货币币种 支持币种从otc web 法币 询价页面查询  
+fiat_currency | string | Required |  | 法币币种 支持币种从otc web 法币询价页面查询  
+crypto_amount | string | Required |  | 数字货币数量  
+fiat_amount | string | Required |  | 法币数量  
+promotion_code | string | Optional |  | 优惠码  
+quote_token | string | Required |  | 询价接口返回参数  
+bank_id | string | Required |  | 下单使用的银行卡 ID；请从 `GET /otc/bank/list`返回列表中选取，默认卡对应 `is_default=1`  
+receive_type | string | Optional | enum: ["YOU","GATE","RECIPIENT","PERSON","VA"] | 汇款名义，可选。传入时，请按账户类型选择：  
+企业账户：`YOU`（以本公司名义汇款）、`GATE`（以 Gate 名义汇款）、`RECIPIENT`（以收款人名义汇款）或 `VA`（通过虚拟账户汇款）。  
+个人账户：`GATE`（以 Gate 名义汇款）、`PERSON`（以本人名义汇款）或 `VA`（通过虚拟账户汇款）。  
       
     
-    {}
+    {
+      "type": "BUY",
+      "side": "FIAT",
+      "crypto_currency": "USDT",
+      "fiat_currency": "USD",
+      "crypto_amount": "30000",
+      "fiat_amount": "30000",
+      "promotion_code": "",
+      "quote_token": "",
+      "bank_id": "2",
+      "receive_type": "GATE"
+    }
+    
+    
+
+##  OtcBankCreateResponse
+
+创建银行卡成功（Inner 返回 bank_id、status）
+
+类型 | 约束  
+---|---  
+object | required: ["code","message","data"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+code | integer | Required |  |   
+message | string | Required |  |   
+data | object | Required | required: ["bank_id","status"] |   
+timestamp | integer | Optional |  |   
+  
+**data**
+
+类型 | 约束  
+---|---  
+object | required: ["bank_id","status"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+bank_id | integer | Required |  | otc_rds 银行卡主键  
+status | integer | Required |  | 审核状态（如待审）  
+      
+    
+    {
+      "code": 0,
+      "message": "string",
+      "data": {
+        "bank_id": 0,
+        "status": 0
+      },
+      "timestamp": 0
+    }
     
     
 
@@ -2785,45 +2834,175 @@ OtcStableCoinOrderDetail | required: ["id","trade_no","pay_coin","get_coin","pay
     
     
 
-##  OtcBankIdRequest
+##  OtcStableCoinOrderRequest
+
+稳定币下单请求体
 
 类型 | 约束  
 ---|---  
-object | required: ["bank_id"]  
+object | required: ["pay_coin","get_coin","pay_amount","get_amount","side","quote_token"]  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-bank_id | string | Required |  | 银行卡 ID  
+pay_coin | string | Required |  | 用户支付币种 支持币种 从otc web 稳定币询价页面查询  
+get_coin | string | Required |  | 用户兑换币种 支持币种 从otc web 稳定币询价页面查询  
+pay_amount | string | Required |  | 用户支付币种数量  
+get_amount | string | Required |  | 用户兑换币种数量  
+side | string | Required |  | 询价接口返回的 side（下单校验用）。兼容历史传参 `PAY`/`GET`；新接入请与询价响应保持一致。  
+promotion_code | string | Optional |  | 优惠码（选填）  
+quote_token | string | Required |  | 询价接口返回参数  
       
     
     {
-      "bank_id": "string"
+      "pay_coin": "USDC",
+      "get_coin": "USDT",
+      "pay_amount": "30000",
+      "get_amount": "20000",
+      "side": "PAY",
+      "promotion_code": "",
+      "quote_token": "dsafjkdshfjdsjkfah"
     }
     
     
 
-##  OtcUploadPreUploadRequest
+##  OtcStableCoinOrderListResponse
 
-文件预上传请求体
+OtcStableCoinOrderListResponse
 
 类型 | 约束  
 ---|---  
-object | required: ["content_type"]  
+object | required: ["code","message","data"]  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-content_type | string | Required | enum: ["aW1hZ2UvcG5n","aW1hZ2UvanBlZw==","aW1hZ2UvanBn","YXBwbGljYXRpb24vcGRm"] | 文件 MIME 类型的 **base64** ，必填。仅支持 image/png、image/jpeg、image/jpg、application/pdf。  
-scene | string | Optional | enum: ["general","bank","assessment","credit"]  
-default: "general" | 业务场景，选填，默认 general；决定临时路径与搬迁后的正式目录  
+code | integer | Required |  |   
+message | string | Required |  |   
+data | object | Required | required: ["total","page_size","page_number","total_page","lists"] |   
+  
+**data**
+
+OtcStableCoinOrderListResult
+
+类型 | 约束  
+---|---  
+object | required: ["total","page_size","page_number","total_page","lists"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+total | integer | Required |  |   
+page_size | integer | Required |  |   
+page_number | integer | Required |  |   
+total_page | integer | Required |  |   
+lists | array | Required |  |   
+  
+**data / lists**
+
+类型 | 约束  
+---|---  
+array |   
+  
+**data / lists / items**
+
+OtcStableCoinOrderListItem
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+id | integer | Optional |  | 订单ID  
+trade_no | string | Optional |  | 交易流水号  
+pay_coin | string | Optional |  | 支付币种  
+pay_icon | string | Optional |  | 支付币种图标  
+pay_amount | string | Optional |  | 支付金额  
+get_coin | string | Optional |  | 获得币种  
+get_icon | string | Optional |  | 获得币种图标  
+get_amount | string | Optional |  | 获得金额  
+rate | string | Optional |  | 汇率  
+rate_reci | string | Optional |  | 汇率倒数  
+status | string | Optional |  | PROCESSING 进行中/ DONE 完成 / FAILED失败  
+create_timest | integer | Optional |  | 创建时间戳  
+create_time | string | Optional |  | 创建时间  
       
     
     {
-      "content_type": "aW1hZ2UvcG5n",
-      "scene": "bank"
+      "code": 0,
+      "message": "string",
+      "data": {
+        "total": 0,
+        "page_size": 0,
+        "page_number": 0,
+        "total_page": 0,
+        "lists": [
+          {}
+        ]
+      }
+    }
+    
+    
+
+##  OtcStableCoinOrderDetail
+
+OtcStableCoinOrderDetail
+
+线上稳定币订单详情，金额和汇率保留内部 10^8 精度
+
+类型 | 约束  
+---|---  
+object | required: ["id","trade_no","pay_coin","get_coin","pay_amount","get_amount","rate","status","create_time","order_type","order_type_text"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+id | integer(int64) | Required |  | 订单ID  
+uid | integer(int64) | Optional |  | 用户ID  
+trade_no | string | Required |  | 交易流水号  
+source | string | Optional |  | 订单来源  
+pay_coin | string | Required |  | 支付币种  
+get_coin | string | Required |  | 获得币种  
+pay_amount | string | Required |  | 支付数量的内部精度字符串，实际值乘以 10^8  
+get_amount | string | Required |  | 获得数量的内部精度字符串，实际值乘以 10^8  
+actual_get_amount | string|null | Optional | nullable: true | 实际发放数量的内部精度字符串，实际值乘以 10^8，未发放时可为空  
+rate | string | Required |  | 汇率的内部精度字符串，实际值乘以 10^8，方向为 pay_amount / get_amount  
+status | string | Required | enum: ["PROCESSING","DONE","FAILED"] | PROCESSING 进行中 / DONE 完成 / FAILED 失败  
+transfer_status | string|null | Optional | nullable: true | 划转状态，保留原始值，例如 DONE 或 TRANSFER_REFUND  
+client_order_id | string|null | Optional | nullable: true | 中台换币订单ID  
+paid_time | string|null | Optional | nullable: true | 用户付款时间，格式 YYYY-MM-DD HH:mm:ss，未付款时可为空  
+create_time | string | Required |  | 创建时间，格式 YYYY-MM-DD HH:mm:ss  
+update_time | string|null | Optional | nullable: true | 更新时间，格式 YYYY-MM-DD HH:mm:ss  
+order_type | string | Required | enum: ["1"] | 订单类型，线上订单固定返回字符串 1  
+order_type_text | string | Required | enum: ["Online"] | 订单类型文案，线上订单固定返回 Online  
+      
+    
+    {
+      "id": 0,
+      "uid": 0,
+      "trade_no": "string",
+      "source": "string",
+      "pay_coin": "string",
+      "get_coin": "string",
+      "pay_amount": "string",
+      "get_amount": "string",
+      "actual_get_amount": "string",
+      "rate": "string",
+      "status": "PROCESSING",
+      "transfer_status": "string",
+      "client_order_id": "string",
+      "paid_time": "string",
+      "create_time": "string",
+      "update_time": "string",
+      "order_type": "1",
+      "order_type_text": "Online"
     }
     
     
@@ -2853,13 +3032,13 @@ timestamp | integer | Required |  | 服务端秒级时间戳
     
     
 
-##  OtcBankSupplementChecklistResponse
+##  OtcBankListResponse
 
-OtcBankSupplementChecklistResponse
+OtcBankListResponse
 
 类型 | 约束  
 ---|---  
-object | required: ["code","message","data"]  
+object | required: ["code","message","data","timestamp"]  
   
 **属性**
 
@@ -2867,48 +3046,218 @@ object | required: ["code","message","data"]
 ---|---|---|---|---  
 code | integer | Required |  |   
 message | string | Required |  |   
-data | object | Required | required: ["user_type","items"] |   
-timestamp | integer | Optional |  |   
+data | object | Required | required: ["lists"] |   
+timestamp | integer | Required |  |   
   
 **data**
 
+OtcBankListResult
+
 类型 | 约束  
 ---|---  
-object | required: ["user_type","items"]  
+object | required: ["lists"]  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-user_type | string | Required | enum: ["personal","enterprise"] | personal 或 enterprise，与提交补件类型一致；`items[].description` 为各资料项提交补件描述  
-items | array | Required |  |   
+lists | array | Required |  | 银行卡列表  
   
-**data / items**
+**data / lists**
+
+银行卡列表
 
 类型 | 约束  
 ---|---  
 array |   
   
-**data / items / items**
+**data / lists / items**
 
-待补充资料项
+OtcBankListItem
 
 类型 | 约束  
 ---|---  
-OtcBankSupplementChecklistItem | required: ["description"]  
+object | required: ["id","bank_account_name","bank_name"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+id | string | Required |  | 银行卡 ID（下单时使用；与 `bank_id` 同义字段已收敛为 `id`）  
+bank_account_name | string | Required |  | 银行账户名称  
+bank_name | string | Required |  | 银行名称  
+bank_country | string | Optional |  | 银行所在国家  
+bank_address | string | Optional |  | 银行地址  
+iban | string | Optional |  | IBAN号码  
+swift | string | Optional |  | SWIFT代码  
+remittance_line_number | string | Optional |  | 汇款路线号  
+agent_bank_name | string | Optional |  | 代理银行名称  
+agent_bank_swift | string | Optional |  | 代理银行SWIFT代码  
+submit_time | string | Optional |  | 提交时间  
+update_time | string | Optional |  | 更新时间  
+status | string | Optional |  | 状态  
+is_default | integer | Optional |  | 是否默认银行卡 1是 0否  
       
     
     {
       "code": 0,
       "message": "string",
       "data": {
-        "user_type": "personal",
-        "items": [
+        "lists": [
           {}
         ]
       },
       "timestamp": 0
     }
+    
+    
+
+##  OtcBankIdRequest
+
+类型 | 约束  
+---|---  
+object | required: ["bank_id"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+bank_id | string | Required |  | 银行卡 ID  
+      
+    
+    {
+      "bank_id": "string"
+    }
+    
+    
+
+##  OtcOrderDetailResponse
+
+OtcOrderDetailResponse
+
+类型 | 约束  
+---|---  
+object | required: ["message","code","data"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+message | string | Required |  |   
+code | integer | Required |  |   
+data | object | Required | required: ["order_id","uid","type","fiat_currency","fiat_amount","crypto_currency","crypto_amount","rate","status","create_time"] |   
+  
+**data**
+
+OtcOrderDetail
+
+类型 | 约束  
+---|---  
+object | required: ["order_id","uid","type","fiat_currency","fiat_amount","crypto_currency","crypto_amount","rate","status","create_time"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+order_id | string | Required |  | 订单ID  
+uid | string | Required |  | 用户ID  
+type | string | Required |  | 订单类型  
+fiat_currency | string | Required |  | 法币币种  
+fiat_amount | string | Required |  | 法币金额  
+crypto_currency | string | Required |  | 数字货币币种  
+crypto_amount | string | Required |  | 数字货币金额  
+rate | string | Required |  | 汇率  
+bank_account_name | string | Optional |  | 用户付款/收款名称  
+bank_name | string | Optional |  | 用户付款/收款银行名称  
+bank_country | string | Optional |  | 用户付款/收款银行所在国家  
+bank_address | string | Optional |  | 用户付款/收款银行地址  
+bank_account_number_iban | string | Optional |  | 用户付款/收款银行账户号码/IBAN  
+swift_code | string | Optional |  | 用户付款/收款银行 SWIFT  
+intermediate_bank_name | string | Optional |  | 用户付款/收款银行中间行名称  
+intermediary_bank_swift_code | string | Optional |  | 用户付款/收款银行中间行 SWIFT  
+gate_bank_account_name | string | Optional |  | Gate 收款名称，仅 BUY 展示  
+gate_bank_name | string | Optional |  | Gate 收款银行名称，仅 BUY 展示  
+gate_bank_country | string | Optional |  | Gate 收款银行所在国家，仅 BUY 展示  
+gate_bank_address | string | Optional |  | Gate 收款银行地址，仅 BUY 展示  
+gate_bank_account_number_iban | string | Optional |  | Gate 收款银行账户号码/IBAN，仅 BUY 展示  
+gate_swift_code | string | Optional |  | Gate 收款银行 SWIFT，仅 BUY 展示  
+gate_intermediary_bank_name | string | Optional |  | Gate 收款银行中间行名称，仅 BUY 展示  
+gate_intermediary_bank_swift_code | string | Optional |  | Gate 收款银行中间行 SWIFT，仅 BUY 展示  
+gate_transfer_remark | string | Optional |  | 转账备注（与 gate_reference_code 互斥；入金买单有参考码时为空），仅 BUY 展示  
+gate_reference_code | string | Optional |  | 汇款时请务必填写参考代码，以确保您的订单及时处理。（与 gate_transfer_remark 互斥）  
+status | string | Required |  | 状态  
+create_time | string | Required |  | 创建时间  
+      
+    
+    {
+      "message": "string",
+      "code": 0,
+      "data": {
+        "order_id": "string",
+        "uid": "string",
+        "type": "string",
+        "fiat_currency": "string",
+        "fiat_amount": "string",
+        "crypto_currency": "string",
+        "crypto_amount": "string",
+        "rate": "string",
+        "bank_account_name": "string",
+        "bank_name": "string",
+        "bank_country": "string",
+        "bank_address": "string",
+        "bank_account_number_iban": "string",
+        "swift_code": "string",
+        "intermediate_bank_name": "string",
+        "intermediary_bank_swift_code": "string",
+        "gate_bank_account_name": "string",
+        "gate_bank_name": "string",
+        "gate_bank_country": "string",
+        "gate_bank_address": "string",
+        "gate_bank_account_number_iban": "string",
+        "gate_swift_code": "string",
+        "gate_intermediary_bank_name": "string",
+        "gate_intermediary_bank_swift_code": "string",
+        "gate_transfer_remark": "string",
+        "gate_reference_code": "string",
+        "status": "string",
+        "create_time": "string"
+      }
+    }
+    
+    
+
+##  OtcBankPersonalSupplementMultipartRequest
+
+个人补件 `multipart/form-data`。文件字段名固定为 `id_document_front`、`id_document_back`、`address_proof`（与 checklist `code` 一致）；可额外传字符串字段 `relationship_proof`（JSON 文本）与上传结果合并。
+
+类型 | 约束  
+---|---  
+object | required: ["bank_id"]  
+  
+**属性**
+
+名称 | 类型 | 当前对象内必填 | 约束 | 描述  
+---|---|---|---|---  
+bank_id | string | 是 |  |   
+id_document_front | string | 否 |  | 身份证明正面文件内容（multipart 文件字段，二进制/Base64）  
+id_document_back | string | 否 |  | 身份证明背面文件内容（multipart 文件字段，二进制/Base64）  
+address_proof | string | 否 |  | 地址证明文件内容（multipart 文件字段，二进制/Base64）  
+relationship_proof | string | 否 |  | 可选，relationship_proof 的 JSON 字符串  
+  
+**anyOf[0]**
+
+类型 | 约束  
+---|---  
+any | required: ["relationship_proof"]  
+  
+**anyOf[1]**
+
+类型 | 约束  
+---|---  
+any | required: ["id_document_front","id_document_back","address_proof"]  
+      
+    
+    {}
     
     
 
@@ -2981,48 +3330,29 @@ refresh_limit_msg | string | Optional |  | 刷新限制提示文案
     
     
 
-##  OtcBankSupplementChecklistItem
+##  OtcMarkOrderPaidRequest
 
-待补充资料项
+法币订单设置已付款（入金确认）请求体。须包含用户付款回执（与 §3.2 一致）。 **`payment_receipt_file_key` 必填**；订单主键在此路径为 `order_id`。经 Pay 网关访问时若使用 `client_order_id`，以网关转写字段为准。
 
 类型 | 约束  
 ---|---  
-object | required: ["description"]  
+object | required: ["order_id","payment_receipt_file_key"]  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-description | string | Required |  | 提交补件描述  
+order_id | string | Required |  | 订单 ID  
+client_order_id | string | Optional |  | 客户端订单号（部分网关/Inner Pay 路径使用，可选）  
+payment_receipt_file_key | string | Required |  | 用户付款回执：**必填** 。推荐先 `POST /otc/upload/pre_upload`（`scene=general`）直传临时桶，再传返回的 **base64 file_key 原值** （不要解码）；服务端搬迁至正式桶后落库。仍兼容旧链路直传正式桶的 base64 key。单文件；jpg/jpeg/png/pdf；≤10MB。  
+payment_receipt | string | Optional |  | 与 `payment_receipt_file_key` 兼容的别名（视网关对外字段名）  
       
     
     {
-      "description": "string"
-    }
-    
-    
-
-##  OtcActionResponse
-
-OtcActionResponse
-
-类型 | 约束  
----|---  
-object | required: ["code","message","timestamp"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-code | integer | Required |  |   
-message | string | Required |  |   
-timestamp | integer | Required |  |   
-      
-    
-    {
-      "code": 0,
-      "message": "string",
-      "timestamp": 0
+      "order_id": "203",
+      "client_order_id": "",
+      "payment_receipt_file_key": "b3RjX3RlbXAvMTIzNDU2Nzg5MC9nZW5lcmFsLzIwMjYwODMxMjEwMDEyMzQ1Njc4LnBuZw==",
+      "payment_receipt": ""
     }
     
     
@@ -3141,146 +3471,6 @@ icon | string | Required |  |
     
     
 
-##  OtcBankCreateResponse
-
-创建银行卡成功（Inner 返回 bank_id、status）
-
-类型 | 约束  
----|---  
-object | required: ["code","message","data"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-code | integer | Required |  |   
-message | string | Required |  |   
-data | object | Required | required: ["bank_id","status"] |   
-timestamp | integer | Optional |  |   
-  
-**data**
-
-类型 | 约束  
----|---  
-object | required: ["bank_id","status"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-bank_id | integer | Required |  | otc_rds 银行卡主键  
-status | integer | Required |  | 审核状态（如待审）  
-      
-    
-    {
-      "code": 0,
-      "message": "string",
-      "data": {
-        "bank_id": 0,
-        "status": 0
-      },
-      "timestamp": 0
-    }
-    
-    
-
-##  OtcStableCoinOrderDetail
-
-OtcStableCoinOrderDetail
-
-线上稳定币订单详情，金额和汇率保留内部 10^8 精度
-
-类型 | 约束  
----|---  
-object | required: ["id","trade_no","pay_coin","get_coin","pay_amount","get_amount","rate","status","create_time","order_type","order_type_text"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-id | integer(int64) | Required |  | 订单ID  
-uid | integer(int64) | Optional |  | 用户ID  
-trade_no | string | Required |  | 交易流水号  
-source | string | Optional |  | 订单来源  
-pay_coin | string | Required |  | 支付币种  
-get_coin | string | Required |  | 获得币种  
-pay_amount | string | Required |  | 支付数量的内部精度字符串，实际值乘以 10^8  
-get_amount | string | Required |  | 获得数量的内部精度字符串，实际值乘以 10^8  
-actual_get_amount | string|null | Optional | nullable: true | 实际发放数量的内部精度字符串，实际值乘以 10^8，未发放时可为空  
-rate | string | Required |  | 汇率的内部精度字符串，实际值乘以 10^8，方向为 pay_amount / get_amount  
-status | string | Required | enum: ["PROCESSING","DONE","FAILED"] | PROCESSING 进行中 / DONE 完成 / FAILED 失败  
-transfer_status | string|null | Optional | nullable: true | 划转状态，保留原始值，例如 DONE 或 TRANSFER_REFUND  
-client_order_id | string|null | Optional | nullable: true | 中台换币订单ID  
-paid_time | string|null | Optional | nullable: true | 用户付款时间，格式 YYYY-MM-DD HH:mm:ss，未付款时可为空  
-create_time | string | Required |  | 创建时间，格式 YYYY-MM-DD HH:mm:ss  
-update_time | string|null | Optional | nullable: true | 更新时间，格式 YYYY-MM-DD HH:mm:ss  
-order_type | string | Required | enum: ["1"] | 订单类型，线上订单固定返回字符串 1  
-order_type_text | string | Required | enum: ["Online"] | 订单类型文案，线上订单固定返回 Online  
-      
-    
-    {
-      "id": 0,
-      "uid": 0,
-      "trade_no": "string",
-      "source": "string",
-      "pay_coin": "string",
-      "get_coin": "string",
-      "pay_amount": "string",
-      "get_amount": "string",
-      "actual_get_amount": "string",
-      "rate": "string",
-      "status": "PROCESSING",
-      "transfer_status": "string",
-      "client_order_id": "string",
-      "paid_time": "string",
-      "create_time": "string",
-      "update_time": "string",
-      "order_type": "1",
-      "order_type_text": "Online"
-    }
-    
-    
-
-##  OtcUploadPreUploadResponse
-
-OtcUploadPreUploadResponse
-
-类型 | 约束  
----|---  
-object | required: ["code","message","data","timestamp"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-code | integer | Required |  | 0 成功；10010400 参数错误  
-message | string | Required |  | 响应消息  
-data | OtcUploadPreUploadData | Required | required: ["file_key","url","fields","expires_in"] | 预上传凭证与 S3 直传参数  
-timestamp | integer | Required |  | 响应时间戳（秒）  
-      
-    
-    {
-      "code": 0,
-      "message": "string",
-      "data": {
-        "file_key": "string",
-        "url": "string",
-        "fields": {
-          "key": "string",
-          "Content-Type": "string",
-          "X-Amz-Credential": "string",
-          "X-Amz-Algorithm": "string",
-          "X-Amz-Date": "string",
-          "Policy": "string",
-          "X-Amz-Signature": "string"
-        },
-        "expires_in": 0
-      },
-      "timestamp": 0
-    }
-    
-    
-
 ##  OtcQuoteRequest
 
 法币和稳定币询价请求体
@@ -3314,131 +3504,73 @@ promotion_code | string | Optional |  | 优惠码
     
     
 
-##  OtcOrderDetailResponse
+##  OtcActionResponse
 
-OtcOrderDetailResponse
+OtcActionResponse
 
 类型 | 约束  
 ---|---  
-object | required: ["message","code","data"]  
+object | required: ["code","message","timestamp"]  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-message | string | Required |  |   
 code | integer | Required |  |   
-data | object | Required | required: ["order_id","uid","type","fiat_currency","fiat_amount","crypto_currency","crypto_amount","rate","status","create_time"] |   
-  
-**data**
-
-OtcOrderDetail
-
-类型 | 约束  
----|---  
-object | required: ["order_id","uid","type","fiat_currency","fiat_amount","crypto_currency","crypto_amount","rate","status","create_time"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-order_id | string | Required |  | 订单ID  
-uid | string | Required |  | 用户ID  
-type | string | Required |  | 订单类型  
-fiat_currency | string | Required |  | 法币币种  
-fiat_amount | string | Required |  | 法币金额  
-crypto_currency | string | Required |  | 数字货币币种  
-crypto_amount | string | Required |  | 数字货币金额  
-rate | string | Required |  | 汇率  
-bank_account_name | string | Optional |  | 用户付款/收款名称  
-bank_name | string | Optional |  | 用户付款/收款银行名称  
-bank_country | string | Optional |  | 用户付款/收款银行所在国家  
-bank_address | string | Optional |  | 用户付款/收款银行地址  
-bank_account_number_iban | string | Optional |  | 用户付款/收款银行账户号码/IBAN  
-swift_code | string | Optional |  | 用户付款/收款银行 SWIFT  
-intermediate_bank_name | string | Optional |  | 用户付款/收款银行中间行名称  
-intermediary_bank_swift_code | string | Optional |  | 用户付款/收款银行中间行 SWIFT  
-gate_bank_account_name | string | Optional |  | Gate 收款名称，仅 BUY 展示  
-gate_bank_name | string | Optional |  | Gate 收款银行名称，仅 BUY 展示  
-gate_bank_country | string | Optional |  | Gate 收款银行所在国家，仅 BUY 展示  
-gate_bank_address | string | Optional |  | Gate 收款银行地址，仅 BUY 展示  
-gate_bank_account_number_iban | string | Optional |  | Gate 收款银行账户号码/IBAN，仅 BUY 展示  
-gate_swift_code | string | Optional |  | Gate 收款银行 SWIFT，仅 BUY 展示  
-gate_intermediary_bank_name | string | Optional |  | Gate 收款银行中间行名称，仅 BUY 展示  
-gate_intermediary_bank_swift_code | string | Optional |  | Gate 收款银行中间行 SWIFT，仅 BUY 展示  
-gate_transfer_remark | string | Optional |  | 转账备注（与 gate_reference_code 互斥；入金买单有参考码时为空），仅 BUY 展示  
-gate_reference_code | string | Optional |  | 汇款时请务必填写参考代码，以确保您的订单及时处理。（与 gate_transfer_remark 互斥）  
-status | string | Required |  | 状态  
-create_time | string | Required |  | 创建时间  
+message | string | Required |  |   
+timestamp | integer | Required |  |   
       
     
     {
-      "message": "string",
       "code": 0,
-      "data": {
-        "order_id": "string",
-        "uid": "string",
-        "type": "string",
-        "fiat_currency": "string",
-        "fiat_amount": "string",
-        "crypto_currency": "string",
-        "crypto_amount": "string",
-        "rate": "string",
-        "bank_account_name": "string",
-        "bank_name": "string",
-        "bank_country": "string",
-        "bank_address": "string",
-        "bank_account_number_iban": "string",
-        "swift_code": "string",
-        "intermediate_bank_name": "string",
-        "intermediary_bank_swift_code": "string",
-        "gate_bank_account_name": "string",
-        "gate_bank_name": "string",
-        "gate_bank_country": "string",
-        "gate_bank_address": "string",
-        "gate_bank_account_number_iban": "string",
-        "gate_swift_code": "string",
-        "gate_intermediary_bank_name": "string",
-        "gate_intermediary_bank_swift_code": "string",
-        "gate_transfer_remark": "string",
-        "gate_reference_code": "string",
-        "status": "string",
-        "create_time": "string"
-      }
+      "message": "string",
+      "timestamp": 0
     }
     
     
 
-##  OtcMarkOrderPaidRequest
+##  OtcBankEnterpriseSupplementMultipartRequest
 
-法币订单设置已付款（入金确认）请求体。须包含用户付款回执（与 §3.2 一致）。 **`payment_receipt_file_key` 必填**；订单主键在此路径为 `order_id`。经 Pay 网关访问时若使用 `client_order_id`，以网关转写字段为准。
+企业补件 `multipart/form-data`。文件字段名：`certificate`、`share_holders`、`passport`、`share_holding_structure`；可选 `funds_statement`、`additional`。可选字符串 `relationship_proof`（JSON）合并入参。
 
 类型 | 约束  
 ---|---  
-object | required: ["order_id","payment_receipt_file_key"]  
+object | required: ["bank_id"]  
   
 **属性**
 
-名称 | 类型 | 必填 | 约束 | 描述  
+名称 | 类型 | 当前对象内必填 | 约束 | 描述  
 ---|---|---|---|---  
-order_id | string | Required |  | 订单 ID  
-client_order_id | string | Optional |  | 客户端订单号（部分网关/Inner Pay 路径使用，可选）  
-payment_receipt_file_key | string | Required |  | 用户付款回执：**必填** 。推荐先 `POST /otc/upload/pre_upload`（`scene=general`）直传临时桶，再传返回的 **base64 file_key 原值** （不要解码）；服务端搬迁至正式桶后落库。仍兼容旧链路直传正式桶的 base64 key。单文件；jpg/jpeg/png/pdf；≤10MB。  
-payment_receipt | string | Optional |  | 与 `payment_receipt_file_key` 兼容的别名（视网关对外字段名）  
+uid | string | 否 |  |   
+bank_id | string | 是 |  |   
+certificate | string | 否 |  | 营业执照/注册证书文件内容（multipart 文件字段，二进制/Base64）  
+share_holders | string | 否 |  | 股东名册文件内容（multipart 文件字段，二进制/Base64）  
+passport | string | 否 |  | 法人/股东护照文件内容（multipart 文件字段，二进制/Base64）  
+share_holding_structure | string | 否 |  | 股权结构图文件内容（multipart 文件字段，二进制/Base64）  
+funds_statement | string | 否 |  | 资金证明文件内容（multipart 文件字段，二进制/Base64，可选）  
+additional | string | 否 |  | 其他补充材料文件内容（multipart 文件字段，二进制/Base64，可选）  
+relationship_proof | string | 否 |  | 可选，relationship_proof 的 JSON 字符串  
+  
+**anyOf[0]**
+
+类型 | 约束  
+---|---  
+any | required: ["relationship_proof"]  
+  
+**anyOf[1]**
+
+类型 | 约束  
+---|---  
+any | required: ["certificate","share_holders","passport","share_holding_structure"]  
       
     
-    {
-      "order_id": "203",
-      "client_order_id": "",
-      "payment_receipt_file_key": "b3RjX3RlbXAvMTIzNDU2Nzg5MC9nZW5lcmFsLzIwMjYwODMxMjEwMDEyMzQ1Njc4LnBuZw==",
-      "payment_receipt": ""
-    }
+    {}
     
     
 
-##  OtcStableCoinOrderListResponse
+##  OtcBankSupplementChecklistResponse
 
-OtcStableCoinOrderListResponse
+OtcBankSupplementChecklistResponse
 
 类型 | 约束  
 ---|---  
@@ -3450,71 +3582,47 @@ object | required: ["code","message","data"]
 ---|---|---|---|---  
 code | integer | Required |  |   
 message | string | Required |  |   
-data | object | Required | required: ["total","page_size","page_number","total_page","lists"] |   
+data | object | Required | required: ["user_type","items"] |   
+timestamp | integer | Optional |  |   
   
 **data**
 
-OtcStableCoinOrderListResult
-
 类型 | 约束  
 ---|---  
-object | required: ["total","page_size","page_number","total_page","lists"]  
+object | required: ["user_type","items"]  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-total | integer | Required |  |   
-page_size | integer | Required |  |   
-page_number | integer | Required |  |   
-total_page | integer | Required |  |   
-lists | array | Required |  |   
+user_type | string | Required | enum: ["personal","enterprise"] | personal 或 enterprise，与提交补件类型一致；`items[].description` 为各资料项提交补件描述  
+items | array | Required |  |   
   
-**data / lists**
+**data / items**
 
 类型 | 约束  
 ---|---  
 array |   
   
-**data / lists / items**
+**data / items / items**
 
-OtcStableCoinOrderListItem
+待补充资料项
 
 类型 | 约束  
 ---|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-id | integer | Optional |  | 订单ID  
-trade_no | string | Optional |  | 交易流水号  
-pay_coin | string | Optional |  | 支付币种  
-pay_icon | string | Optional |  | 支付币种图标  
-pay_amount | string | Optional |  | 支付金额  
-get_coin | string | Optional |  | 获得币种  
-get_icon | string | Optional |  | 获得币种图标  
-get_amount | string | Optional |  | 获得金额  
-rate | string | Optional |  | 汇率  
-rate_reci | string | Optional |  | 汇率倒数  
-status | string | Optional |  | PROCESSING 进行中/ DONE 完成 / FAILED失败  
-create_timest | integer | Optional |  | 创建时间戳  
-create_time | string | Optional |  | 创建时间  
+OtcBankSupplementChecklistItem | required: ["description"]  
       
     
     {
       "code": 0,
       "message": "string",
       "data": {
-        "total": 0,
-        "page_size": 0,
-        "page_number": 0,
-        "total_page": 0,
-        "lists": [
+        "user_type": "personal",
+        "items": [
           {}
         ]
-      }
+      },
+      "timestamp": 0
     }
     
     
@@ -3564,122 +3672,9 @@ any | required: ["documentation_file_key","file_type"]
     
     
 
-##  OtcBankEnterpriseSupplementMultipartRequest
+##  OtcUploadPreUploadResponse
 
-企业补件 `multipart/form-data`。文件字段名：`certificate`、`share_holders`、`passport`、`share_holding_structure`；可选 `funds_statement`、`additional`。可选字符串 `relationship_proof`（JSON）合并入参。
-
-类型 | 约束  
----|---  
-object | required: ["bank_id"]  
-  
-**属性**
-
-名称 | 类型 | 当前对象内必填 | 约束 | 描述  
----|---|---|---|---  
-uid | string | 否 |  |   
-bank_id | string | 是 |  |   
-certificate | string | 否 |  | 营业执照/注册证书文件内容（multipart 文件字段，二进制/Base64）  
-share_holders | string | 否 |  | 股东名册文件内容（multipart 文件字段，二进制/Base64）  
-passport | string | 否 |  | 法人/股东护照文件内容（multipart 文件字段，二进制/Base64）  
-share_holding_structure | string | 否 |  | 股权结构图文件内容（multipart 文件字段，二进制/Base64）  
-funds_statement | string | 否 |  | 资金证明文件内容（multipart 文件字段，二进制/Base64，可选）  
-additional | string | 否 |  | 其他补充材料文件内容（multipart 文件字段，二进制/Base64，可选）  
-relationship_proof | string | 否 |  | 可选，relationship_proof 的 JSON 字符串  
-  
-**anyOf[0]**
-
-类型 | 约束  
----|---  
-any | required: ["relationship_proof"]  
-  
-**anyOf[1]**
-
-类型 | 约束  
----|---  
-any | required: ["certificate","share_holders","passport","share_holding_structure"]  
-      
-    
-    {}
-    
-    
-
-##  OtcOrderRequest
-
-法币下单请求体
-
-类型 | 约束  
----|---  
-object | required: ["type","side","crypto_currency","fiat_currency","crypto_amount","fiat_amount","quote_token","bank_id"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-type | string | Required |  | BUY 入金 SELL 出金  
-side | string | Required |  | 询价接口返回的 side（下单校验用）。兼容历史传参 `FIAT`/`CRYPTO` 或 `PAY`/`GET`；新接入请与询价响应保持一致。  
-crypto_currency | string | Required |  | 数字货币币种 支持币种从otc web 法币 询价页面查询  
-fiat_currency | string | Required |  | 法币币种 支持币种从otc web 法币询价页面查询  
-crypto_amount | string | Required |  | 数字货币数量  
-fiat_amount | string | Required |  | 法币数量  
-promotion_code | string | Optional |  | 优惠码  
-quote_token | string | Required |  | 询价接口返回参数  
-bank_id | string | Required |  | 下单使用的银行卡 ID；请从 `GET /otc/bank/list`返回列表中选取，默认卡对应 `is_default=1`  
-receive_type | string | Optional | enum: ["YOU","GATE","RECIPIENT","PERSON","VA"] | 汇款名义，可选。传入时，请按账户类型选择：  
-企业账户：`YOU`（以本公司名义汇款）、`GATE`（以 Gate 名义汇款）、`RECIPIENT`（以收款人名义汇款）或 `VA`（通过虚拟账户汇款）。  
-个人账户：`GATE`（以 Gate 名义汇款）、`PERSON`（以本人名义汇款）或 `VA`（通过虚拟账户汇款）。  
-      
-    
-    {
-      "type": "BUY",
-      "side": "FIAT",
-      "crypto_currency": "USDT",
-      "fiat_currency": "USD",
-      "crypto_amount": "30000",
-      "fiat_amount": "30000",
-      "promotion_code": "",
-      "quote_token": "",
-      "bank_id": "2",
-      "receive_type": "GATE"
-    }
-    
-    
-
-##  OtcStableCoinOrderRequest
-
-稳定币下单请求体
-
-类型 | 约束  
----|---  
-object | required: ["pay_coin","get_coin","pay_amount","get_amount","side","quote_token"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-pay_coin | string | Required |  | 用户支付币种 支持币种 从otc web 稳定币询价页面查询  
-get_coin | string | Required |  | 用户兑换币种 支持币种 从otc web 稳定币询价页面查询  
-pay_amount | string | Required |  | 用户支付币种数量  
-get_amount | string | Required |  | 用户兑换币种数量  
-side | string | Required |  | 询价接口返回的 side（下单校验用）。兼容历史传参 `PAY`/`GET`；新接入请与询价响应保持一致。  
-promotion_code | string | Optional |  | 优惠码（选填）  
-quote_token | string | Required |  | 询价接口返回参数  
-      
-    
-    {
-      "pay_coin": "USDC",
-      "get_coin": "USDT",
-      "pay_amount": "30000",
-      "get_amount": "20000",
-      "side": "PAY",
-      "promotion_code": "",
-      "quote_token": "dsafjkdshfjdsjkfah"
-    }
-    
-    
-
-##  OtcBankListResponse
-
-OtcBankListResponse
+OtcUploadPreUploadResponse
 
 类型 | 约束  
 ---|---  
@@ -3689,70 +3684,54 @@ object | required: ["code","message","data","timestamp"]
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-code | integer | Required |  |   
-message | string | Required |  |   
-data | object | Required | required: ["lists"] |   
-timestamp | integer | Required |  |   
-  
-**data**
-
-OtcBankListResult
-
-类型 | 约束  
----|---  
-object | required: ["lists"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-lists | array | Required |  | 银行卡列表  
-  
-**data / lists**
-
-银行卡列表
-
-类型 | 约束  
----|---  
-array |   
-  
-**data / lists / items**
-
-OtcBankListItem
-
-类型 | 约束  
----|---  
-object | required: ["id","bank_account_name","bank_name"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-id | string | Required |  | 银行卡 ID（下单时使用；与 `bank_id` 同义字段已收敛为 `id`）  
-bank_account_name | string | Required |  | 银行账户名称  
-bank_name | string | Required |  | 银行名称  
-bank_country | string | Optional |  | 银行所在国家  
-bank_address | string | Optional |  | 银行地址  
-iban | string | Optional |  | IBAN号码  
-swift | string | Optional |  | SWIFT代码  
-remittance_line_number | string | Optional |  | 汇款路线号  
-agent_bank_name | string | Optional |  | 代理银行名称  
-agent_bank_swift | string | Optional |  | 代理银行SWIFT代码  
-submit_time | string | Optional |  | 提交时间  
-update_time | string | Optional |  | 更新时间  
-status | string | Optional |  | 状态  
-is_default | integer | Optional |  | 是否默认银行卡 1是 0否  
+code | integer | Required |  | 0 成功；10010400 参数错误  
+message | string | Required |  | 响应消息  
+data | OtcUploadPreUploadData | Required | required: ["file_key","url","fields","expires_in"] | 预上传凭证与 S3 直传参数  
+timestamp | integer | Required |  | 响应时间戳（秒）  
       
     
     {
       "code": 0,
       "message": "string",
       "data": {
-        "lists": [
-          {}
-        ]
+        "file_key": "string",
+        "url": "string",
+        "fields": {
+          "key": "string",
+          "Content-Type": "string",
+          "X-Amz-Credential": "string",
+          "X-Amz-Algorithm": "string",
+          "X-Amz-Date": "string",
+          "Policy": "string",
+          "X-Amz-Signature": "string"
+        },
+        "expires_in": 0
       },
       "timestamp": 0
+    }
+    
+    
+
+##  OtcUploadPreUploadRequest
+
+文件预上传请求体
+
+类型 | 约束  
+---|---  
+object | required: ["content_type"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+content_type | string | Required | enum: ["aW1hZ2UvcG5n","aW1hZ2UvanBlZw==","aW1hZ2UvanBn","YXBwbGljYXRpb24vcGRm"] | 文件 MIME 类型的 **base64** ，必填。仅支持 image/png、image/jpeg、image/jpg、application/pdf。  
+scene | string | Optional | enum: ["general","bank","assessment","credit"]  
+default: "general" | 业务场景，选填，默认 general；决定临时路径与搬迁后的正式目录  
+      
+    
+    {
+      "content_type": "aW1hZ2UvcG5n",
+      "scene": "bank"
     }
     
     
@@ -3788,6 +3767,27 @@ expires_in | integer | Required |  | Policy 有效期（秒），当前为 5400�
         "X-Amz-Signature": "string"
       },
       "expires_in": 0
+    }
+    
+    
+
+##  OtcBankSupplementChecklistItem
+
+待补充资料项
+
+类型 | 约束  
+---|---  
+object | required: ["description"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+description | string | Required |  | 提交补件描述  
+      
+    
+    {
+      "description": "string"
     }
     
     

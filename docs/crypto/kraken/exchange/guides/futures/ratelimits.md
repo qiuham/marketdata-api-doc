@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/guides/futures/ratelimits'
-updated_at: 2026-12-13
+updated_at: 2026-12-14
 ---
 
 # Derivatives Rate Limits
@@ -43,7 +43,7 @@ The below table displays the cost associated with each API call for `/derivative
 | withdrawaltospotwallet | 100 |
 | openorders | 2 |
 | orders/status | 1 |
-| unwindqueue | 200 |
+| unwindqueue | 2 |
 | GET leveragepreferences | 2 |
 | PUT leveragepreferences | 10 |
 | GET pnlpreferences | 2 |

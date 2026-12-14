@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/creating-api-key
 api_type: Starbase
-updated_at: 2026-12-13 19:07:40.580391
+updated_at: 2026-12-14 19:04:45.924447
 ---
 
 # Creating a Starbase API Key

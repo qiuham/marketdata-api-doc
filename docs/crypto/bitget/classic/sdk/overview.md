@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/classic/sdk/overview
 api_type: Guide
-updated_at: 2026-12-13 19:08:15.247906
+updated_at: 2026-12-14 19:05:22.838920
 ---
 
 # SDK

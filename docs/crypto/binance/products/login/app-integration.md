@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/login/app-integration
 api_type: Guide
-updated_at: 2026-12-13 18:34:32.149291
+updated_at: 2026-12-14 18:35:24.192838
 ---
 
 # Integrate Binance Login with your App

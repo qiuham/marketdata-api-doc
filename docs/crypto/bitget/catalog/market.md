@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/market
 api_type: REST
-updated_at: 2026-12-13 19:09:38.984835
+updated_at: 2026-12-14 19:06:59.023837
 ---
 
 # Market
@@ -745,29 +745,53 @@ Search for announcements.
 Description of the announcement sub-type (the announcement sub-type matches the announcement type):
 
 - annType=`latest_news`
-  - `announcements` Latest announcement
+  - `announcements` Latest announcements
   - `news` Bitget news
 - annType=`coin_listings`
-  - `spot`
-  - `futures`
-  - `margin`
-  - `copy_trading`
+  - `spot` Spot
+  - `futures` Futures
+  - `margin` Margin
+  - `copy_trading` Copy trading
+  - `strategy` Strategy
 - annType=`product_updates`
-  - `spot`
-  - `futures`
-  - `margin`
-  - `copy_trading`
-- annType=`security`
-  - `security_information`
-- annType=`api_trading`
-  - `api_announcement`
+  - `futures` Futures
+  - `spot` Spot
+  - `cfd` CFD
+  - `stock_options` Stock options
+  - `stock_futures` Stock futures
+  - `uta` Unified trading account
+  - `margin` Margin
+  - `copy_trading` Copy trading
+  - `trading_bot` Trading bot
+  - `earn` Earn
+  - `crypto_loans` Crypto loans
+  - `bitget_swap` Bitget Swap
+- annType=`trading_competitions_promotions`
+  - `ongoing_activities` Ongoing activities
+  - `previous_activities` Previous activities
+  - `reward_distribution` Reward distribution
+  - `vip_campaigns` VIP campaigns
+  - `kcgi` KCGI
 - annType=`symbol_delisting`
-  - `trading_pair_delisting`
+  - `trading_pair_delisting` Trading pair delisting
+- annType=`security`
+  - `security_information` Security information
+- annType=`institutional_services`
+  - `campaign_rules` Campaign rules
+  - `institutional_announcements` Institutional announcements
+- annType=`api_trading`
+  - `api_announcement` API announcements
+- annType=`fiat`
+  - `bank_deposit` Bank deposit
+  - `cash_conversion` Cash conversion
+  - `p2p` P2P trading
+  - `credit_debit_card` Credit/debit card
+  - `third_party_payment` Third-party payment
 - annType=`maintenance_system_updates`
-  - `asset_maintenance`
-  - `system_updates`
-  - `spot_maintenance`
-  - `futures_maintenance`
+  - `asset_maintenance` Asset maintenance
+  - `system_updates` System updates
+  - `spot_maintenance` Spot maintenance
+  - `futures_maintenance` Futures maintenance
 
 - Rate limit: 20/sec/IP
 
@@ -777,7 +801,7 @@ Operation ID: `publicGetAnnouncements`
 
 | 名称 | 位置 | 类型 | 必填 | 说明 |
 |---|---|---|---|---|
-| annType | query | string |  | Announcement type<br><br>`latest_news`: Latest events<br><br>`coin_listings`: New coin listings<br><br>`product_updates`: Product update<br><br>`security`: Security<br><br>`api_trading`: Api trading<br><br>`maintenance_system_updates`: maintenance/system upgrades<br><br>`symbol_delisting`: Delisting information |
+| annType | query | string |  | Announcement type<br><br>`latest_news`: Latest news<br><br>`coin_listings`: New listings<br><br>`product_updates`: Product updates<br><br>`trading_competitions_promotions`: Trading competitions and promotions<br><br>`symbol_delisting`: Delisting information<br><br>`security`: Security<br><br>`institutional_services`: Institutional services<br><br>`api_trading`: API trading<br><br>`fiat`: Fiat<br><br>`maintenance_system_updates`: Maintenance/system updates |
 | startTime | query | string |  | Start time of the query, Unix millisecond timestamp, e.g. 1690196141868<br><br>Search by announcement display time |
 | endTime | query | string |  | End time of the query, Unix millisecond timestamp, e.g. 1690196141868<br><br>Search by announcement display time |
 | cursor | query | string |  | Cursor ID<br><br>It is not required for the first call. For subsequent calls, pass the last `annId` from the previous response. |
@@ -796,8 +820,8 @@ Operation ID: `publicGetAnnouncements`
 | data[].annTitle | string |  | Announcement title |
 | data[].language | string |  | Language type |
 | data[].annUrl | string |  | Announcement URL |
-| data[].annType | string |  | Announcement type<br><br>`latest_news`: Latest events<br><br>`coin_listings`: New coin listings<br><br>`product_updates`: Product update<br><br>`security`: Security<br><br>`api_trading`: Api trading<br><br>`maintenance_system_updates`: maintenance/system upgrades<br><br>`symbol_delisting`: Delisting information |
-| data[].annSubType | string |  | Announcement sub-type |
+| data[].annType | string |  | Announcement type<br><br>`latest_news`: Latest news<br><br>`coin_listings`: New listings<br><br>`product_updates`: Product updates<br><br>`trading_competitions_promotions`: Trading competitions and promotions<br><br>`symbol_delisting`: Delisting information<br><br>`security`: Security<br><br>`institutional_services`: Institutional services<br><br>`api_trading`: API trading<br><br>`fiat`: Fiat<br><br>`maintenance_system_updates`: Maintenance/system updates |
+| data[].annSubType | string |  | Announcement sub-type<br><br>See the announcement sub-type description of this endpoint for the values under each `annType` |
 | data[].createdTime | string |  | Announcement release time<br><br>A Unix millisecond timestamp. |
 
 ```json
@@ -807,13 +831,13 @@ Operation ID: `publicGetAnnouncements`
   "requestTime": 1688008631614,
   "data": [
     {
-      "annId": "1",
-      "annTitle": "test0629",
-      "language": "zh_CN",
-      "annUrl": "https://www.bitget.com/zh_CN/support/articles/23685",
-      "annType": "maintenance_system_updates",
-      "annSubType": "asset_maintenance",
-      "createdTime": "1688008040000"
+      "annId": "12560604000001",
+      "annTitle": "Bitget will suspend trading of AAPLUSDT perpetual futures",
+      "language": "en_US",
+      "annUrl": "https://www.bitget.com/support/articles/12560604000001",
+      "annType": "product_updates",
+      "annSubType": "stock_futures",
+      "createdTime": "1765353600000"
     }
   ]
 }
@@ -3164,28 +3188,52 @@ Operation ID: `marketGetCoins`
 
 - annType=`latest_news`
   - `announcements` 最新公告
-  - `news` Bitget资讯
+  - `news` Bitget动态
 - annType=`coin_listings`
-  - `spot`
-  - `futures`
-  - `margin`
-  - `copy_trading`
+  - `spot` 现货
+  - `futures` 合约
+  - `margin` 杠杆
+  - `copy_trading` 跟单
+  - `strategy` 策略
 - annType=`product_updates`
-  - `spot`
-  - `futures`
-  - `margin`
-  - `copy_trading`
-- annType=`security`
-  - `security_information`
-- annType=`api_trading`
-  - `api_announcement`
+  - `futures` 合约
+  - `spot` 现货
+  - `cfd` CFD
+  - `stock_options` 股票期权
+  - `stock_futures` 股票合约
+  - `uta` 统一账户
+  - `margin` 杠杆
+  - `copy_trading` 跟单
+  - `trading_bot` 交易机器人
+  - `earn` 理财
+  - `crypto_loans` 质押借贷
+  - `bitget_swap` Bitget Swap
+- annType=`trading_competitions_promotions`
+  - `ongoing_activities` 近期活动
+  - `previous_activities` 过往活动
+  - `reward_distribution` 奖励发放
+  - `vip_campaigns` VIP活动
+  - `kcgi` KCGI
 - annType=`symbol_delisting`
-  - `trading_pair_delisting`
+  - `trading_pair_delisting` 交易对下架
+- annType=`security`
+  - `security_information` 安全资讯
+- annType=`institutional_services`
+  - `campaign_rules` 活动规则
+  - `institutional_announcements` 机构公告
+- annType=`api_trading`
+  - `api_announcement` API公告
+- annType=`fiat`
+  - `bank_deposit` 充值
+  - `cash_conversion` 现金闪兑
+  - `p2p` P2P交易
+  - `credit_debit_card` 信用卡/借记卡
+  - `third_party_payment` 第三方支付
 - annType=`maintenance_system_updates`
-  - `asset_maintenance`
-  - `system_updates`
-  - `spot_maintenance`
-  - `futures_maintenance`
+  - `asset_maintenance` 资产维护
+  - `system_updates` 系统升级
+  - `spot_maintenance` 现货维护
+  - `futures_maintenance` 合约维护
 
 - 限频规则: 20次/秒/IP
 
@@ -3195,7 +3243,7 @@ Operation ID: `publicGetAnnouncements`
 
 | 名称 | 位置 | 类型 | 必填 | 说明 |
 |---|---|---|---|---|
-| annType | query | string |  | 公告类型<br><br>`latest_news`最新活动<br><br>`coin_listings`新币上线<br><br>`product_updates`产品更新<br><br>`security`安全<br><br>`api_trading`API交易<br><br>`maintenance_system_updates`维护/系统升级<br><br>`symbol_delisting`下架资讯 |
+| annType | query | string |  | 公告类型<br><br>`latest_news`最新动态<br><br>`coin_listings`新币上线<br><br>`product_updates`产品更新<br><br>`trading_competitions_promotions`交易比赛和活动<br><br>`symbol_delisting`下架资讯<br><br>`security`安全专栏<br><br>`institutional_services`机构服务<br><br>`api_trading`API交易<br><br>`fiat`法币<br><br>`maintenance_system_updates`维护/系统升级 |
 | startTime | query | string |  | 查询的开始时间，Unix毫秒时间戳，例如1690196141868<br><br>按照公告展示时间查询 |
 | endTime | query | string |  | 查询的结束时间，Unix毫秒时间戳，例如1690196141868<br><br>按照公告展示时间查询 |
 | cursor | query | string |  | 游标ID<br><br>首次调用不需要，后续调用传上次响应中最后一个`annId` |
@@ -3214,8 +3262,8 @@ Operation ID: `publicGetAnnouncements`
 | data[].annTitle | string |  | 公告标题 |
 | data[].language | string |  | 语言类型 |
 | data[].annUrl | string |  | 链接 |
-| data[].annType | string |  | 公告类型<br><br>`latest_news`最新活动<br><br>`coin_listings`新币上线<br><br>`product_updates`产品更新<br><br>`security`安全<br><br>`api_trading`API交易<br><br>`maintenance_system_updates`维护/系统升级<br><br>`symbol_delisting`下架资讯 |
-| data[].annSubType | string |  | 公告子类型 |
+| data[].annType | string |  | 公告类型<br><br>`latest_news`最新动态<br><br>`coin_listings`新币上线<br><br>`product_updates`产品更新<br><br>`trading_competitions_promotions`交易比赛和活动<br><br>`symbol_delisting`下架资讯<br><br>`security`安全专栏<br><br>`institutional_services`机构服务<br><br>`api_trading`API交易<br><br>`fiat`法币<br><br>`maintenance_system_updates`维护/系统升级 |
+| data[].annSubType | string |  | 公告子类型<br><br>取值与 `annType` 的对应关系见接口描述中的公告子类型说明 |
 | data[].createdTime | string |  | 公告发布时间<br><br>Unix毫秒时间戳 |
 
 ```json
@@ -3225,13 +3273,13 @@ Operation ID: `publicGetAnnouncements`
   "requestTime": 1688008631614,
   "data": [
     {
-      "annId": "1",
-      "annTitle": "test0629",
+      "annId": "12560604000001",
+      "annTitle": "Bitget 将暂停 AAPLUSDT 永续合约交易",
       "language": "zh_CN",
-      "annUrl": "https://www.bitget.com/zh_CN/support/articles/23685",
-      "annType": "maintenance_system_updates",
-      "annSubType": "asset_maintenance",
-      "createdTime": "1688008040000"
+      "annUrl": "https://www.bitget.com/zh-CN/support/articles/12560604000001",
+      "annType": "product_updates",
+      "annSubType": "stock_futures",
+      "createdTime": "1765353600000"
     }
   ]
 }

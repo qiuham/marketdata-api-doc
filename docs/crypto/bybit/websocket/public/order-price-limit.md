@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/websocket/public/order-price-limit
 api_type: WebSocket
-updated_at: 2026-12-13 18:59:55.822428
+updated_at: 2026-12-14 18:57:09.801215
 ---
 
 # Order Price Limit

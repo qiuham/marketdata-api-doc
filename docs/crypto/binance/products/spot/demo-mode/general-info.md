@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/demo-mode/general-info
 api_type: Guide
-updated_at: 2026-12-13 18:40:14.289851
+updated_at: 2026-12-14 18:41:00.292664
 ---
 
 # Demo Mode for SPOT Trading

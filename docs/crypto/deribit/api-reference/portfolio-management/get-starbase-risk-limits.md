@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/portfolio-management/get-starbase-risk-limits
 api_type: JSON-RPC
-updated_at: 2026-12-13 19:07:41.171082
+updated_at: 2026-12-14 19:04:46.436707
 ---
 
 # Get Starbase Risk Limits

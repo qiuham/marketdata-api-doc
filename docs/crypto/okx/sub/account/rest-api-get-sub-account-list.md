@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#sub-account-rest-api-get-sub-account-list
 anchor_id: sub-account-rest-api-get-sub-account-list
 api_type: REST
-updated_at: 2026-12-13 19:06:29.132005
+updated_at: 2026-12-14 19:03:31.663347
 ---
 
 # Get sub-account list

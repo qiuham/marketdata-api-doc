@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/Slider
 api_type: Guide
-updated_at: 2026-12-13 18:46:53.572294
+updated_at: 2026-12-14 18:47:34.545837
 ---
 
 # slider

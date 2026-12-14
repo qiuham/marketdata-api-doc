@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/alpha/prediction/token-price
 api_type: REST
-updated_at: 2026-12-13 18:54:23.838803
+updated_at: 2026-12-14 18:54:59.349372
 ---
 
 # Get Token Price

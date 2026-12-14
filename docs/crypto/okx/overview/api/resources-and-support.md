@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#overview-api-resources-and-support
 anchor_id: overview-api-resources-and-support
 api_type: API
-updated_at: 2026-12-13 19:06:22.261401
+updated_at: 2026-12-14 19:03:25.180700
 ---
 
 # API Resources and Support

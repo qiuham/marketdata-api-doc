@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/testnet/general-info
 api_type: Guide
-updated_at: 2026-12-13 18:40:02.540404
+updated_at: 2026-12-14 18:40:49.029972
 ---
 
 # Testnet General Info

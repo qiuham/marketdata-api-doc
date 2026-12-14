@@ -10,7 +10,7 @@ provider_name: Bitfinex
 product: api
 product_id: bitfinex
 source_url: 'https://docs.bitfinex.com/reference/movement-info'
-updated_at: 2026-12-13
+updated_at: 2026-12-14
 ---
 
 # Movement info
@@ -43,8 +43,8 @@ Detailed information about the deposit/withdrawal
     <tr><td>[12]</td><td>AMOUNT</td><td>Float</td><td>Amount of funds moved (positive for deposits, negative for withdrawals)</td></tr>
     <tr><td>[13]</td><td>FEES</td><td>Float</td><td>Tx Fees applied</td></tr>
     <tr><td colspan="4"><div class="placeholders">[ . . . ]</div></td></tr>
-    <tr><td>[16]</td><td>DESTINATION_ADDRESS</td><td>String</td><td>Destination address</td></tr>
-    <tr><td>[17]</td><td>MEMO</td><td>String</td><td>Memo/Tag related to transaction</td></tr>
+    <tr><td>[16]</td><td>DESTINATION_ADDRESS</td><td>String</td><td>Destination address -- Note: on deposits for currencies with a tag/memo/payment ID, this will show that value instead and our general deposit address will be omitted</td></tr>
+    <tr><td>[17]</td><td>PAYMENT_ID</td><td>String</td><td>Payment ID (if relevant) -- Note: this is not shown here for deposits</td></tr>
     <tr><td colspan="4"><div class="placeholders">[ . . . ]</div></td></tr>
     <tr><td>[20]</td><td>TRANSACTION_ID</td><td>String</td><td>Transaction identifier</td></tr>
     <tr><td>[21]</td><td>MOVEMENT_NOTE</td><td>String</td><td>Optional personal transaction note</td></tr>
@@ -124,7 +124,7 @@ Detailed information about the deposit/withdrawal
               "application/json": {
                 "examples": {
                   "Result": {
-                    "value": "[\n  24, //ID\n  \"EUR\", //CURRENCY\n  \"WIRE\", //CURRENCY_METHOD\n  null, //PLACEHOLDER\n  \"remark related to bank details\", //REMARK\n  1677086074000, //MTS_STARTED\n  1677086210000, //MTS_UPDATED\n  null, //PLACEHOLDER\n  null, //PLACEHOLDER\n  \"COMPLETED\", //STATUS\n  null, //PLACEHOLDER\n  null, //PLACEHOLDER\n  -29.5, //AMOUNT\n  -0.5, //FEES\n  null, //PLACEHOLDER\n  null, //PLACEHOLDER\n  null, //DESTINATION_ADDRESS\n  null, //MEMO\n  null, //PLACEHOLDER\n  null, //PLACEHOLDER\n  null, //TRANSACTION_ID\n  \"testing note\", //MOVEMENT_NOTE\n  null, //PLACEHOLDER\n  null, //PLACEHOLDER\n  0, //BANK_FEES\n  123, //BANK_ROUTER_ID\n  null, //PLACEHOLDER\n  null, //PLACEHOLDER\n  \"abcd-1234\", //EXTERNAL_BANK_MOVE_ID\n  \"COMPLETED\", //EXTERNAL_BANK_MOV_STATUS\n  \"finished withdrawal in platform\", //EXTERNAL_BANK_MOV_DESCRIPTION\n  {\"router\":\"my-router\",\"meta\":{\"foo\":\"bar\"}} //EXTERNAL_BANK_ACC_INFO\n]"
+                    "value": "[\n  24, //ID\n  \"EUR\", //CURRENCY\n  \"WIRE\", //CURRENCY_METHOD\n  null, //PLACEHOLDER\n  \"remark related to bank details\", //REMARK\n  1677086074000, //MTS_STARTED\n  1677086210000, //MTS_UPDATED\n  null, //PLACEHOLDER\n  null, //PLACEHOLDER\n  \"COMPLETED\", //STATUS\n  null, //PLACEHOLDER\n  null, //PLACEHOLDER\n  -29.5, //AMOUNT\n  -0.5, //FEES\n  null, //PLACEHOLDER\n  null, //PLACEHOLDER\n  null, //DESTINATION_ADDRESS\n  null, //PAYMENT_ID\n  null, //PLACEHOLDER\n  null, //PLACEHOLDER\n  null, //TRANSACTION_ID\n  \"testing note\", //MOVEMENT_NOTE\n  null, //PLACEHOLDER\n  null, //PLACEHOLDER\n  0, //BANK_FEES\n  123, //BANK_ROUTER_ID\n  null, //PLACEHOLDER\n  null, //PLACEHOLDER\n  \"abcd-1234\", //EXTERNAL_BANK_MOVE_ID\n  \"COMPLETED\", //EXTERNAL_BANK_MOV_STATUS\n  \"finished withdrawal in platform\", //EXTERNAL_BANK_MOV_DESCRIPTION\n  {\"router\":\"my-router\",\"meta\":{\"foo\":\"bar\"}} //EXTERNAL_BANK_ACC_INFO\n]"
                   }
                 },
                 "schema": {
@@ -149,8 +149,7 @@ Detailed information about the deposit/withdrawal
               }
             }
           }
-        },
-        "deprecated": false
+        }
       }
     }
   },

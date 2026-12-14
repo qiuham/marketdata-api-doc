@@ -10,7 +10,7 @@ provider_name: Bitfinex
 product: api
 product_id: bitfinex
 source_url: 'https://docs.bitfinex.com/reference/rest-auth-movements'
-updated_at: 2026-12-13
+updated_at: 2026-12-14
 ---
 
 # Movements
@@ -108,13 +108,13 @@ View your past deposits/withdrawals. Currency can be specified to retrieve movem
       <td>[16]</td>
       <td>DESTINATION_ADDRESS</td>
       <td>String</td>
-      <td>Destination address</td>
+      <td>Destination address -- Note: on deposits for currencies with a tag/memo/payment ID, this will show that value instead and our general deposit address will be omitted</td>
     </tr>
     <tr>
       <td>[17]</td>
       <td>PAYMENT_ID</td>
       <td>String</td>
-      <td>Payment ID (if relevant)</td>
+      <td>Payment ID (if relevant) -- Note: this is  not shown here for deposits</td>
     </tr>
     <tr>
       <td colspan="4">

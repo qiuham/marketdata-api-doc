@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/guides/futures/introduction'
-updated_at: 2026-12-13
+updated_at: 2026-12-14
 ---
 
 # Derivatives Introduction
@@ -104,27 +104,7 @@ Up to 50 keys can be created per account, each with a distinct nonce.
 
 ## API testing environment
 
-A fully functional demo environment is available at [demo-futures.kraken.com](https://demo-futures.kraken.com). It is completely separate from production and does not require existing account credentials.
-
-To get started:
-
-1. Navigate to [demo-futures.kraken.com](https://demo-futures.kraken.com)
-2. Click **Sign Up** — email and password are generated automatically
-3. Accept the Demo Terms & Conditions and Privacy Policy
-4. Note your credentials for reuse, then select **Complete Sign-Up**
-
-Once signed up, [generate API keys](#generate-api-keys) for testing.
-
-The demo API code is identical to production in terms of feeds, endpoints, and response structure. The only difference is the base URL:
-
-| Environment | Base URL |
-| :- | :- |
-| Production | `https://futures.kraken.com` |
-| Demo | `https://demo-futures.kraken.com` |
-
-**WebSocket (demo):** `wss://demo-futures.kraken.com/ws/v1`
-
-**REST (demo):** `https://demo-futures.kraken.com/derivatives/api/v3/tickers`
+Derivatives uses the same UAT environment as Spot, available on request — contact your Account Manager. Once provisioned, it uses a separate base URL and isolated API keys.
 
 ## API URLs
 

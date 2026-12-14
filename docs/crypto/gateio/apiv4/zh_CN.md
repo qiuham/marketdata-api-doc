@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN
 api_type: REST
-updated_at: 2026-12-13 19:04:44.894061
+updated_at: 2026-12-14 19:01:14.850609
 ---
 
 # Gate API v4.106.193
@@ -116,16 +116,6 @@ DANGER
 2026-12-09
 
   * `GET /spot/currencies` 和 `GET /spot/currencies/{currency}` 的响应新增可选字符串字段 `tokenized_security_info.isin`（股票正股 ISIN）和 `tokenized_security_info.token_isin`（股票代币 ISIN）。
-
-**v4.106.191**
-
-2026-12-07
-
-  * `GET /spot/currency_pairs` 和 `GET /spot/currency_pairs/{currency_pair}` 的 OpenAPI 响应新增 `trade_bases`，为可选、可空的字符串数组，列出支持的实际交易基础币。
-  * `POST /spot/orders` 和 `POST /spot/batch_orders` 的请求结构新增字符串字段 `trade_base`，用于指定实际交易基础币。
-  * `POST /spot/orders`、`GET /spot/orders`、`GET /spot/orders/{order_id}`、`PATCH /spot/orders/{order_id}`、`DELETE /spot/orders/{order_id}` 和 `POST /spot/cross_liquidate_orders` 的响应结构新增可选字符串字段 `trade_base`。`GET /spot/open_orders` 在 `orders[]` 的每笔订单中新增相同字段。
-  * `GET /spot/trades` 和 `GET /spot/my_trades` 的响应结构新增可选字符串字段 `trade_base`，表示本笔成交的实际交易基础币。
-  * `DELETE /spot/orders` 的 OpenAPI 定义新增可选字符串查询参数 `trade_base`，用于按实际交易基础币筛选。
 
 **v4.106.190**
 

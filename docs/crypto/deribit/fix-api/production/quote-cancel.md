@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/quote-cancel
 api_type: FIX
-updated_at: 2026-12-13 19:07:40.242050
+updated_at: 2026-12-14 19:04:45.551266
 ---
 
 # Quote Cancel(Z) (Production FIX API)
@@ -48,4 +48,4 @@ The message is the equivalent of the `private/cancel_quotes` and shares the same
 - [Order Mass Cancel Report(r) (Production FIX API)](https://docs.deribit.com/fix-api/production/order-mass-cancel-report.md)
 - [Mass Quote(i) (Production FIX API)](https://docs.deribit.com/fix-api/production/mass-quote.md)
 - [Order Mass Cancel Request(q) (Production FIX API)](https://docs.deribit.com/fix-api/production/order-mass-cancel-request.md)
-- [Order Cancel Request(F) (Production FIX API)](https://docs.deribit.com/fix-api/production/order-cancel-request.md)
+- [Execution Reports(8) (Production FIX API)](https://docs.deribit.com/fix-api/production/execution-reports.md)

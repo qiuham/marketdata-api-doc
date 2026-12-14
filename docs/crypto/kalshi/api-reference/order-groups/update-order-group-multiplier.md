@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/order-groups/update-order-group-multiplier'
-updated_at: 2026-12-13
+updated_at: 2026-12-14
 ---
 
 # Update Order Group Multiplier

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#overview-websocket-unsubscribe
 anchor_id: overview-websocket-unsubscribe
 api_type: WebSocket
-updated_at: 2026-12-13 19:06:22.365437
+updated_at: 2026-12-14 19:03:25.278870
 ---
 
 # Unsubscribe

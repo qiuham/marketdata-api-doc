@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN/account
 api_type: Account
-updated_at: 2026-12-13 19:04:46.707923
+updated_at: 2026-12-14 19:01:16.379139
 ---
 
 # Account
@@ -1256,27 +1256,27 @@ WARNING
 
 #  模型
 
-##  AccountRateLimit
+##  StpGroup
 
 类型 | 约束  
 ---|---  
-object |   
+object | required: ["name"]  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-tier | string | Optional | readOnly: true | 限频等级（详细限频规则查看[成交比率限频](/docs/developers/apiv4/zh_CN/#成交比率限频)）  
-ratio | string | Optional |  | 成交率  
-main_ratio | string | Optional | readOnly: true | 主账户合计成交比率  
-updated_at | string | Optional | readOnly: true | 更新时间  
+id | integer(int64) | Optional | readOnly: true | STP用户组ID  
+name | string | Required |  | STP用户组名称  
+creator_id | integer(int64) | Optional | readOnly: true | 创建人账户ID  
+create_time | integer(int64) | Optional | readOnly: true | 创建时间  
       
     
     {
-      "tier": "string",
-      "ratio": "string",
-      "main_ratio": "string",
-      "updated_at": "string"
+      "id": 0,
+      "name": "string",
+      "creator_id": 0,
+      "create_time": 0
     }
     
     
@@ -1396,6 +1396,31 @@ enabled | boolean | Required |  | 是否开启GT抵扣
     
     {
       "enabled": true
+    }
+    
+    
+
+##  AccountRateLimit
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+tier | string | Optional | readOnly: true | 限频等级（详细限频规则查看[成交比率限频](/docs/developers/apiv4/zh_CN/#成交比率限频)）  
+ratio | string | Optional |  | 成交率  
+main_ratio | string | Optional | readOnly: true | 主账户合计成交比率  
+updated_at | string | Optional | readOnly: true | 更新时间  
+      
+    
+    {
+      "tier": "string",
+      "ratio": "string",
+      "main_ratio": "string",
+      "updated_at": "string"
     }
     
     
@@ -1556,29 +1581,4 @@ mode | integer(int32) | Optional |  | 模式： 1 - 经典模式 2 - 旧版统�
       "created_at": "string",
       "updated_at": "string",
       "last_access": "string"
-    }
-    
-    
-
-##  StpGroup
-
-类型 | 约束  
----|---  
-object | required: ["name"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-id | integer(int64) | Optional | readOnly: true | STP用户组ID  
-name | string | Required |  | STP用户组名称  
-creator_id | integer(int64) | Optional | readOnly: true | 创建人账户ID  
-create_time | integer(int64) | Optional | readOnly: true | 创建时间  
-      
-    
-    {
-      "id": 0,
-      "name": "string",
-      "creator_id": 0,
-      "create_time": 0
     }

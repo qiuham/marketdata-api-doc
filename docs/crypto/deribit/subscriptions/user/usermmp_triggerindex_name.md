@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/user/usermmp_triggerindex_name
 api_type: WebSocket
-updated_at: 2026-12-13 19:07:38.199515
+updated_at: 2026-12-14 19:04:43.555225
 ---
 
 # user.mmp_trigger.(index_name)

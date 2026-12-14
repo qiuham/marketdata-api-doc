@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN/withdrawal
 api_type: Account
-updated_at: 2026-12-13 19:05:21.834590
+updated_at: 2026-12-14 19:01:51.222993
 ---
 
 # Withdrawal
@@ -499,6 +499,25 @@ WARNING
 
 #  模型
 
+##  UidPushWithdrawalResp
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+id | string | Optional |  | 订单ID  
+      
+    
+    {
+      "id": "string"
+    }
+    
+    
+
 ##  WithdrawalsDel
 
 类型 | 约束  
@@ -569,25 +588,6 @@ amount | string | Required |  | 转账数量
       "receive_uid": 0,
       "currency": "string",
       "amount": "string"
-    }
-    
-    
-
-##  UidPushWithdrawalResp
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-id | string | Optional |  | 订单ID  
-      
-    
-    {
-      "id": "string"
     }
     
     

@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/home/guides/quickstart'
-updated_at: 2026-12-13
+updated_at: 2026-12-14
 ---
 
 # Quickstart
@@ -115,26 +115,7 @@ print(kraken_request("/0/private/Balance", {}))
 
 **5. Test in a UAT environment**
 
-Both Spot and Futures provide UAT environments for validating your integration before going live.
-
-**Spot UAT** is available on request — contact your Account Manager. Once provisioned, it uses a separate base URL and isolated API keys but mirrors the full production trading stack.
-
-**Futures sandbox** is self-service at `https://demo-futures.kraken.com`. Generate a separate API key on the demo platform to get started immediately.
-
-```bash theme={null}
-# Futures sandbox — get available instruments
-curl https://demo-futures.kraken.com/derivatives/api/v3/instruments
-
-# Place a limit order (buy 1 BTC perpetual at $90,000)
-curl -X POST https://demo-futures.kraken.com/derivatives/api/v3/sendorder \
-  -H "APIKey: your_sandbox_api_key" \
-  -H "Authent: your_signature" \
-  -d "orderType=lmt&symbol=PF_XBTUSD&side=buy&size=1&limitPrice=90000"
-```
-
-> [!NOTE]
->
-> The Futures demo environment resets periodically. It is intended for integration validation, not persistent backtesting.
+Spot and Derivatives share one UAT environment for validating your integration before going live. It is available on request — contact your Account Manager. Once provisioned, it uses a separate base URL and isolated API keys but mirrors the full production trading stack.
 
 ## Next steps
 

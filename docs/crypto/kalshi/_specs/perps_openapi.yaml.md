@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/perps_openapi.yaml'
-updated_at: 2026-12-13
+updated_at: 2026-12-14
 ---
 
 # perps_openapi.yaml
@@ -1633,6 +1633,7 @@ paths:
       summary: Get Funding Rate Estimate
       description: |
         Returns the estimated funding rate for the current, in-progress funding period. The value is a time-weighted average of the premium index computed over `[last_funding_time, now)`, so it continues to move as new data accumulates through the window and is only finalized at `next_funding_time`.
+        For markets with dollar-denominated funding limits, the estimate uses the weighted average of signed premiums in dollars per contract, truncates that average to 16 decimal places, applies the deadband and cap, and divides by the mark price.
 
         Funding measures the premium over clock-aligned bars of one second or longer, depending on the market. The returned `premium_index` is the premium of the final bar evaluated by this estimate, captured from the same calculation inputs. Its observation timestamp can lag the computation time when input feeds are delayed. It is omitted when that bar has no available premium. The estimate remains provisional until funding is finalized.
 

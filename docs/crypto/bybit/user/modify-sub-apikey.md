@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/user/modify-sub-apikey
 api_type: REST
-updated_at: 2026-12-13 18:59:47.372998
+updated_at: 2026-12-14 18:57:02.608205
 ---
 
 # Modify Sub API Key

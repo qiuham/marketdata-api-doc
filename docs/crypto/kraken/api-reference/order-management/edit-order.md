@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/order-management/edit-order'
-updated_at: 2026-12-13
+updated_at: 2026-12-14
 ---
 
 # Edit order
@@ -111,7 +111,12 @@ paths:
           in: query
           schema:
             type: string
-        - description: The size associated with the order
+        - description: >-
+            The size associated with the order. Must be greater than zero: an
+            edit to a size of zero
+
+            or less is refused and the order is left unchanged. Use
+            `cancelorder` to cancel an order.
           name: size
           in: query
           schema:
@@ -292,7 +297,7 @@ components:
 
             - `filled` - The edit caused the order to fill completely
 
-            - `invalidSize` - The order was not placed because size is invalid
+            - `invalidSize` - The order was not edited because size is invalid
 
             - `invalidPrice` - The order was not placed because limitPrice
             and/or stopPrice are invalid

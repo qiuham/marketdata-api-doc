@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/fpsl/introduction
 api_type: Guide
-updated_at: 2026-12-13 18:35:00.621667
+updated_at: 2026-12-14 18:35:54.155985
 ---
 
 # Introduction

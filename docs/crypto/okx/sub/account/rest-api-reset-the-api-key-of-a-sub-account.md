@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#sub-account-rest-api-reset-the-api-key-of-a-sub-account
 anchor_id: sub-account-rest-api-reset-the-api-key-of-a-sub-account
 api_type: REST
-updated_at: 2026-12-13 19:06:29.162885
+updated_at: 2026-12-14 19:03:31.690622
 ---
 
 # Reset the API Key of a sub-account

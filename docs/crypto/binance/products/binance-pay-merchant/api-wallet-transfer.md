@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-wallet-transfer
 api_type: Guide
-updated_at: 2026-12-13 18:38:00.641906
+updated_at: 2026-12-14 18:38:50.406942
 ---
 
 # Transfer Fund

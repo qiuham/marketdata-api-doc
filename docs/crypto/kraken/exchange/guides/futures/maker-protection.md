@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/guides/futures/maker-protection'
-updated_at: 2026-12-13
+updated_at: 2026-12-14
 ---
 
 # Maker Protection
@@ -27,11 +27,11 @@ On a market with Maker Protection, any placement or edit that would take liquidi
 | :- | :- |
 | **Window** | 20 ms at launch, published per market as `makerProtectionMillis`. Never more than 100 ms |
 | **Applies to** | Selected Derivatives (Futures) markets. Spot is unaffected |
-| **Live from** | 24 September 2026 (Phase 1), 8 October 2026 (Phase 2), 29 October 2026 08:00 UTC (Phase 3), 3 December 2026 08:00 UTC (Phase 4) |
+| **Live from** | 24 September 2026 (Phase 1), 8 October 2026 (Phase 2), 29 October 2026 08:00 UTC (Phase 3), 3 December 2026 08:00 UTC (Phase 4), 17 December 2026 08:00 UTC (Phase 5) |
 | **Exempt** | Orders and edits that would rest, post-only orders, all cancellations, accepting an RFQ offer, in-account auction bids, block trades and other off-book flow |
 | **Protocols** | Identical behaviour on REST, WebSocket, and FIX |
 | **Clients** | Applied per market to every client equally — there are no per-account exemptions |
-| **Concurrency** | At most 500 of your requests may be held at once. See [How many orders you can have held at once](#how-many-orders-you-can-have-held-at-once) |
+| **Concurrency** | From 17 December 2026, at most 100 of your requests may be held at once on any one market, and 750 across all markets (previously 500 across all markets, with no per-market cap). See [How many orders you can have held at once](#how-many-orders-you-can-have-held-at-once) |
 
 Every client path is held the same way, so the behaviour is the same whichever protocol you use. A held order is not in the book until it is released, so it takes its queue position at release, not at receipt.
 
@@ -83,6 +83,12 @@ The ten most liquid linear perpetual markets are excluded at every phase, so tha
 > These 23 markets are added on 3 December 2026 at 08:00 UTC. This list is a point-in-time record; query `makerProtectionMillis` for the current set.
 >
 > `PF_APTUSD` · `PF_AXSUSD` · `PF_BONKUSD` · `PF_CRVUSD` · `PF_DASHUSD` · `PF_ENAUSD` · `PF_EURUSD` · `PF_FARTCOINUSD` · `PF_FETUSD` · `PF_FLOKIUSD` · `PF_INJUSD` · `PF_JTOUSD` · `PF_PYTHUSD` · `PF_RENDERUSD` · `PF_SANDUSD` · `PF_SEIUSD` · `PF_SHIBUSD` · `PF_TIAUSD` · `PF_TRUMPUSD` · `PF_USDCUSD` · `PF_WLDUSD` · `PF_XTZUSD` · `PF_ZENUSD`
+
+> [accordion] Phase 5 markets — 17 December 2026
+>
+> These 17 markets are added on 17 December 2026 at 08:00 UTC. This list is a point-in-time record; query `makerProtectionMillis` for the current set.
+>
+> `PF_AAVEUSD` · `PF_ALGOUSD` · `PF_ARBUSD` · `PF_BCHUSD` · `PF_DOTUSD` · `PF_ETCUSD` · `PF_FILUSD` · `PF_HBARUSD` · `PF_ONDOUSD` · `PF_PAXGUSD` · `PF_POLUSD` · `PF_PUMPUSD` · `PF_TAOUSD` · `PF_TRXUSD` · `PF_USDTUSD` · `PF_XLMUSD` · `PF_XMRUSD`
 
 ## What is and isn't delayed
 
@@ -181,7 +187,14 @@ A held market order is priced when its hold opens; if the book has moved in its 
 
 ## How many orders you can have held at once
 
-You may have at most **500 requests held at once**. A request past that cap is refused rather than forwarded, with its own error. It is distinct from your open-order limit:
+Two caps apply to the requests you have held at once:
+
+| Cap | Limit | Before 17 December 2026 |
+| :- | :- | :- |
+| On any one market | **100** | No per-market cap |
+| Across all markets | **750** | 500 |
+
+The per-market cap is checked first. A request past either cap is refused rather than forwarded, with its own error. It is distinct from your open-order limit:
 
 | Interface | Reported as |
 | :- | :- |
@@ -192,10 +205,11 @@ You may have at most **500 requests held at once**. A request past that cap is r
 
 Before 19 November 2026 this refusal was reported as `tooManyOrders` / `TOO_MANY_ORDERS` / `ORDER_LIMIT_EXCEEDED`. Those values now mean only that you have hit your open-order limit.
 
-Three properties to design around:
+Properties to design around:
 
 * **It bounds simultaneity, not rate.** A hold releases after at most 100 ms and hands its slot straight to the next request, so a steady stream of aggressors well inside the cap is never refused. What the cap prevents is a standing ladder of many live holds at once.
-* **The budget is per member, not per account.** A subaccount charges its master's budget, so the cap cannot be side-stepped by spraying the same ladder from many subaccounts — and one strategy sitting at the cap can refuse another's aggressor on the same member.
+* **The per-market cap leaves you free to quote many markets.** It limits how many holds you can stack on a single book; the cap across all markets is the looser bound on everything you have in flight.
+* **The budget is per member, not per account.** A subaccount charges its master's budget, on each market and in total, so the cap cannot be side-stepped by spraying the same ladder from many subaccounts — and one strategy sitting at the cap can refuse another's aggressor on the same member.
 * **Every held shape counts**, including an order group whose parent is held, and a held amend.
 
 A refusal here means the request never reached the matching engine. It is safe to retry once your earlier holds have released.

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/vip-and-institutional-sub-account/api/rest-api
 api_type: REST
-updated_at: 2026-12-13 18:53:47.830620
+updated_at: 2026-12-14 18:54:25.782645
 ---
 
 # Sub Account REST API

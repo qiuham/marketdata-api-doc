@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/advanced-earn/quick-start
 api_type: Guide
-updated_at: 2026-12-13 18:39:33.680117
+updated_at: 2026-12-14 18:40:21.008650
 ---
 
 # Quick Start

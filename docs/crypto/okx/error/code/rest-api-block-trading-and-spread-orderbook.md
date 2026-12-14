@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#error-code-rest-api-block-trading-and-spread-orderbook
 anchor_id: error-code-rest-api-block-trading-and-spread-orderbook
 api_type: REST
-updated_at: 2026-12-13 19:06:30.348190
+updated_at: 2026-12-14 19:03:32.715594
 ---
 
 # Block Trading and Spread Orderbook

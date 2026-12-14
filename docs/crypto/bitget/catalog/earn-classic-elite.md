@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/earn-classic-elite
 api_type: REST
-updated_at: 2026-12-13 19:09:36.797408
+updated_at: 2026-12-14 19:06:55.739568
 ---
 
 # Classic On-chain Elite Earn

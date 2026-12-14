@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/location/openLocation
 api_type: Guide
-updated_at: 2026-12-13 18:50:20.753982
+updated_at: 2026-12-14 18:51:02.801864
 ---
 
 # bn.openLocation

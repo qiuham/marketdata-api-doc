@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/ws-streams
 api_type: WebSocket Streams
-updated_at: 2026-12-13 18:53:33.871873
+updated_at: 2026-12-14 18:54:12.451075
 ---
 
 # Spot WebSocket Market Streams

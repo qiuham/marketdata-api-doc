@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/openapis/setPageScrollable
 api_type: Guide
-updated_at: 2026-12-13 18:48:55.228837
+updated_at: 2026-12-14 18:49:36.551303
 ---
 
 # bn.setPageScrollable

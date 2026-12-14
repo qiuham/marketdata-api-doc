@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN/earnuni
 api_type: Earn
-updated_at: 2026-12-13 19:04:57.336194
+updated_at: 2026-12-14 19:01:26.868484
 ---
 
 # EarnUni
@@ -1195,145 +1195,6 @@ WARNING
 
 #  模型
 
-##  UniCurrencyInterest
-
-UniCurrencyInterest
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-currency | string | Optional | readOnly: true | 币种  
-interest_status | string | Optional | readOnly: true | 利息状态; interest_dividend - 正常派息, interest_reinvest - 利息复投  
-      
-    
-    {
-      "currency": "string",
-      "interest_status": "string"
-    }
-    
-    
-
-##  UniLendInterest
-
-UniLendInterest
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-currency | string | Optional | readOnly: true | 币种  
-interest | string | Optional | readOnly: true | 利息收益  
-      
-    
-    {
-      "currency": "string",
-      "interest": "string"
-    }
-    
-    
-
-##  UniLend
-
-理财信息
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-currency | string | Optional | readOnly: true | 币种  
-current_amount | string | Optional | readOnly: true | 本次理财数量  
-amount | string | Optional | readOnly: true | 理财总数量  
-lent_amount | string | Optional | readOnly: true | 已借出数量  
-frozen_amount | string | Optional | readOnly: true | 已申请赎回未到账数量  
-min_rate | string | Optional | readOnly: true | 最小利率  
-interest_status | string | Optional | readOnly: true | 利息状态; interest_dividend - 正常派息, interest_reinvest - 利息复投  
-reinvest_left_amount | string | Optional | readOnly: true | 未复投金额  
-create_time | integer(int64) | Optional | readOnly: true | 理财创建时间  
-update_time | integer(int64) | Optional | readOnly: true | 理财最新修改时间  
-      
-    
-    {
-      "currency": "string",
-      "current_amount": "string",
-      "amount": "string",
-      "lent_amount": "string",
-      "frozen_amount": "string",
-      "min_rate": "string",
-      "interest_status": "string",
-      "reinvest_left_amount": "string",
-      "create_time": 0,
-      "update_time": 0
-    }
-    
-    
-
-##  PatchUniLend
-
-PatchUniLend
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-currency | string | Optional |  | 币种名称  
-min_rate | string | Optional |  | 最低小时利率。  
-      
-    
-    {
-      "currency": "string",
-      "min_rate": "string"
-    }
-    
-    
-
-##  UniInterestRecord
-
-派息记录
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-status | integer | Optional | readOnly: true | 状态 0 - 失败 , 1 - 成功  
-currency | string | Optional | readOnly: true | 币种  
-actual_rate | string | Optional | readOnly: true | 真实利率  
-interest | string | Optional | readOnly: true | 利息  
-interest_status | string | Optional | readOnly: true | 利息状态; interest_dividend - 正常派息, interest_reinvest - 利息复投  
-create_time | integer(int64) | Optional | readOnly: true | 创建时间戳  
-      
-    
-    {
-      "status": 0,
-      "currency": "string",
-      "actual_rate": "string",
-      "interest": "string",
-      "interest_status": "string",
-      "create_time": 0
-    }
-    
-    
-
 ##  UniCurrency
 
 借贷币种
@@ -1390,6 +1251,52 @@ min_rate | string | Optional |  | 最小利率，如设置过高可能导致借�
     
     
 
+##  UniCurrencyInterest
+
+UniCurrencyInterest
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+currency | string | Optional | readOnly: true | 币种  
+interest_status | string | Optional | readOnly: true | 利息状态; interest_dividend - 正常派息, interest_reinvest - 利息复投  
+      
+    
+    {
+      "currency": "string",
+      "interest_status": "string"
+    }
+    
+    
+
+##  PatchUniLend
+
+PatchUniLend
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+currency | string | Optional |  | 币种名称  
+min_rate | string | Optional |  | 最低小时利率。  
+      
+    
+    {
+      "currency": "string",
+      "min_rate": "string"
+    }
+    
+    
+
 ##  UniLendRecord
 
 理财记录
@@ -1419,4 +1326,97 @@ create_time | integer(int64) | Optional | readOnly: true | 创建时间戳
       "last_frozen_amount": "string",
       "type": "string",
       "create_time": 0
+    }
+    
+    
+
+##  UniLendInterest
+
+UniLendInterest
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+currency | string | Optional | readOnly: true | 币种  
+interest | string | Optional | readOnly: true | 利息收益  
+      
+    
+    {
+      "currency": "string",
+      "interest": "string"
+    }
+    
+    
+
+##  UniInterestRecord
+
+派息记录
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+status | integer | Optional | readOnly: true | 状态 0 - 失败 , 1 - 成功  
+currency | string | Optional | readOnly: true | 币种  
+actual_rate | string | Optional | readOnly: true | 真实利率  
+interest | string | Optional | readOnly: true | 利息  
+interest_status | string | Optional | readOnly: true | 利息状态; interest_dividend - 正常派息, interest_reinvest - 利息复投  
+create_time | integer(int64) | Optional | readOnly: true | 创建时间戳  
+      
+    
+    {
+      "status": 0,
+      "currency": "string",
+      "actual_rate": "string",
+      "interest": "string",
+      "interest_status": "string",
+      "create_time": 0
+    }
+    
+    
+
+##  UniLend
+
+理财信息
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+currency | string | Optional | readOnly: true | 币种  
+current_amount | string | Optional | readOnly: true | 本次理财数量  
+amount | string | Optional | readOnly: true | 理财总数量  
+lent_amount | string | Optional | readOnly: true | 已借出数量  
+frozen_amount | string | Optional | readOnly: true | 已申请赎回未到账数量  
+min_rate | string | Optional | readOnly: true | 最小利率  
+interest_status | string | Optional | readOnly: true | 利息状态; interest_dividend - 正常派息, interest_reinvest - 利息复投  
+reinvest_left_amount | string | Optional | readOnly: true | 未复投金额  
+create_time | integer(int64) | Optional | readOnly: true | 理财创建时间  
+update_time | integer(int64) | Optional | readOnly: true | 理财最新修改时间  
+      
+    
+    {
+      "currency": "string",
+      "current_amount": "string",
+      "amount": "string",
+      "lent_amount": "string",
+      "frozen_amount": "string",
+      "min_rate": "string",
+      "interest_status": "string",
+      "reinvest_left_amount": "string",
+      "create_time": 0,
+      "update_time": 0
     }

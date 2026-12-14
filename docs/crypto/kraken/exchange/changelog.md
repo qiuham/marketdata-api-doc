@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/changelog'
-updated_at: 2026-12-13
+updated_at: 2026-12-14
 ---
 
 # Release notes
@@ -26,6 +26,21 @@ updated_at: 2026-12-13
 * The ticker's `mark` and `premium` fields are unchanged
 
 ## 2026
+
+### 17 December 2026 — Derivatives
+
+* [Maker Protection](https://docs.kraken.com/exchange/guides/futures/maker-protection.md#how-many-orders-you-can-have-held-at-once) adds a cap of 100 held requests per member on each market, and raises the cap across all markets from 500 to 750. A request past either cap is refused with `makerProtectionOrderLimitExceeded`
+* `POST /editorder`, and an `edit` instruction in `POST /batchorder`, now refuse a `size` of zero or less with `invalidSize` and leave the order unchanged. Such an edit used to cancel the order. Use `cancelorder` or a `cancel` instruction to cancel an order
+* `POST /withdrawal`, and `POST /transfer` to or from `spot`, now require an API key with the withdrawal permission, as documented. A key with full general access but no withdrawal permission is refused with `authenticationError`
+* `GET /unwindqueue` now costs 2 [rate-limit](https://docs.kraken.com/exchange/guides/futures/ratelimits.md) units instead of 200
+* `POST /batchorder` now reads a number sent as a JSON number exactly as written. A `size` with more than 11 decimal places, trailing zeros included, is refused with `invalidSize`, as it already was by `sendorder` and when sent as a string. Accepted values are echoed with the trailing zeros they were sent with
+* A stop, take-profit or trailing stop sent through `POST /batchorder` with a limit price offset and no `limitPrice` now places a limit order when it triggers, as it does through `sendorder`. It used to place a market order, which was refused if it could not fill at once
+* `POST /cancelallorders` now answers `status: cancelled` when the only orders it cancels are triggers. It used to answer `noOrdersToCancel` while listing them in `cancelledOrders`
+* `POST /portfolio-margining/simulate`, `POST /portfolio-margining/simulate-iv`, `POST /rfqs/open-rfqs` and `POST /rfqs/place-offer/{rfqUid}` now answer a JSON parameter that is not valid JSON, or does not fit the expected shape, with `invalidArgument: <parameter>`. It used to return HTTP 500
+
+### 11 December 2026 — Derivatives
+
+* Announced [Maker Protection](https://docs.kraken.com/exchange/guides/futures/maker-protection.md) Phase 5: 17 further markets added on 17 December 2026 at 08:00 UTC. See the guide for the full list, and read `makerProtectionMillis` on `/instruments` for the live set
 
 ### 10 December 2026 — Derivatives
 

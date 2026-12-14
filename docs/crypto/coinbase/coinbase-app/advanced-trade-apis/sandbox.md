@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/sandbox
 api_type: Trading
-updated_at: 2026-12-13 19:03:27.997069
+updated_at: 2026-12-14 18:59:59.314942
 ---
 
 # Advanced Trade API Sandbox

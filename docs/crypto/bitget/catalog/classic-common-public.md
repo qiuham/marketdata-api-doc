@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/classic-common-public
 api_type: REST
-updated_at: 2026-12-13 19:09:22.673864
+updated_at: 2026-12-14 19:06:36.365060
 ---
 
 # Classic Public Config API

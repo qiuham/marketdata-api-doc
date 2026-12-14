@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/hk-stocks/change-log
 api_type: Changelog
-updated_at: 2026-12-13 18:34:59.190475
+updated_at: 2026-12-14 18:35:52.723141
 ---
 
 # Change Log

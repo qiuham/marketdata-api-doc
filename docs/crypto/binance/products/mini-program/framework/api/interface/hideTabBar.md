@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/interface/hideTabBar
 api_type: Guide
-updated_at: 2026-12-13 18:51:14.993464
+updated_at: 2026-12-14 18:51:56.563108
 ---
 
 # bn.hideTabBar

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-set-leverage
 anchor_id: trading-account-rest-api-set-leverage
 api_type: REST
-updated_at: 2026-12-13 19:06:23.162982
+updated_at: 2026-12-14 19:03:26.018451
 ---
 
 # Set leverage

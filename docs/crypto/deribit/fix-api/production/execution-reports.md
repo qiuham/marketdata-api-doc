@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/execution-reports
 api_type: FIX
-updated_at: 2026-12-13 19:07:39.854867
+updated_at: 2026-12-14 19:04:45.197753
 ---
 
 # Execution Reports(8) (Production FIX API)
@@ -36,7 +36,7 @@ Cancel/Replace responses.
 | 5127 | `ConditionTriggerMethod` | int | No | Trigger for a stop order.Possible values: <ul><li>`1` = Mark Price,</li> <li>`2` = Last Price,</li> <li>`3` = corresponding Index Price</li></ul> |
 | 40 | `OrdType` | char | Yes | Order type. Possible values:<ul><li>`1` = Market,</li><li>`2` = Limit,</li><li>`4` = Stop Limit,</li><li>`S` = Stop Market (default: limit)</li></ul> |
 | 44 | `Price` | Price | No | Price, may be absent for Market and Stop Market orders |
-| 150 | `ExecType` | char | No | Describes the specific Execution Report. Possible values: <ul><li>`I` = equal to (Order Status), </li><li>`7` = (Stopped) for triggered stop orders, </li><li>`8` = Rejected,</li> <li> `3` = (Done for day) for GTD orders, </li><li> `C` = (Expired) for the orders expired at delivery </li></ul> |
+| 150 | `ExecType` | char | No | Describes the specific Execution Report. Possible values: <ul><li>`I` = equal to (Order Status), </li><li>`7` = (Stopped) for triggered stop orders, </li><li>`8` = Rejected,</li> <li> `3` = (Done for day) for GTD orders, </li><li> `C` = (Expired) for the orders expired at delivery </li></ul>For a cancelled order, `OrdStatus`(`39`) is `4` (Cancelled). The brief Execution Report sent after a successful [`Order Cancel Request`(`F`)](https://docs.deribit.com/fix-api/production/order-cancel-request) uses `ExecType` `4` (Cancelled) or `6` (Pending Cancel). See [Response on success](https://docs.deribit.com/fix-api/production/order-cancel-reject.md#response-on-success). |
 | 18 | `ExecInst` | MultipleValueString | No | Currently is used to mark POST ONLY orders and REDUCE ONLY orders.POST ONLY possible values:<ul><li>`6` = "Participate don't initiate", </li><li>`A` = "No cross" (only together with 6, "`6A`" -- REJECT POST ONLY when the order is put to the order book unmodified or the request is rejected and order is cancelled),</li></ul> REDUCE ONLY possible values: <ul><li>`E` = "Do not increase - DNI"</li></ul> |
 | 99 | `StopPx` | Price | No | Stop price for stop limit orders |
 | 103 | `OrdRejReason` | int | Yes | Possible reasons: <ul><li>`0` = no reject (the request has been accepted)</li><li>`1` = Unknown symbol</li><li>`2` = Exchange closed</li><li>`3` = Order exceeds limit</li><li>`4` = Too late to enter</li><li>`5` = Unknown order</li><li>`6` = Duplicate Order (e.g. dupe `ClOrdID`(`11`))</li><li>`7` = Duplicate of a verbally communicated order</li><li>`8` = Stale order</li><li>`9` = Trade along required</li><li>`10` = Invalid Investor ID</li><li>`11` = Unsupported order characteristic</li><li>`12` = Surveillance Option</li><li>`13` = Incorrect quantity</li><li>`14` = Incorrect allocated quantity</li><li>`15` = Unknown account(s)</li><li>`16` = Price exceeds current price band</li><li>`18` = Invalid price increment</li><li>`99` = Other</li></ul> **Note: Values 3, 4, and 5 will be used when rejecting an order due to pre-allocation information errors.**   |

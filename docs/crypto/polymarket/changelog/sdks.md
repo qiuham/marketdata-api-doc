@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/changelog/sdks'
-updated_at: 2026-12-13
+updated_at: 2026-12-14
 ---
 
 # SDK Changelog
@@ -19,7 +19,11 @@ updated_at: 2026-12-13
 
 > [tab] TypeScript
 >
-> ### `@polymarket/client 0.22.0`
+> ### `0.23.0`
+>
+> * `matchedAt` on account trades and user trade events now has microsecond precision.
+>
+> ### `0.22.0`
 >
 > * Added `sequence` to market `book` events and price changes. Use it to detect missed book updates.
 > * The order book `hash` is now optional.
@@ -654,7 +658,11 @@ updated_at: 2026-12-13
 
 > [tab] Python
 >
-> ### `polymarket-client 0.22.0`
+> ### `0.23.0`
+>
+> * `matched_at` on account trades and user trade events now has microsecond precision.
+>
+> ### `0.22.0`
 >
 > * Added `sequence` to market book events and price changes. Use it to detect missed book updates.
 > * The order book `hash` is now optional.

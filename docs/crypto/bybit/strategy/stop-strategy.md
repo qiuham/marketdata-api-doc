@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/strategy/stop-strategy
 api_type: REST
-updated_at: 2026-12-13 18:59:41.989235
+updated_at: 2026-12-14 18:56:57.815879
 ---
 
 # Stop Strategy

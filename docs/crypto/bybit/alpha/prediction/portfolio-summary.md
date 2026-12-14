@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/alpha/prediction/portfolio-summary
 api_type: REST
-updated_at: 2026-12-13 18:54:20.439204
+updated_at: 2026-12-14 18:54:56.592735
 ---
 
 # Get Portfolio Summary

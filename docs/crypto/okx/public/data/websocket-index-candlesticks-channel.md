@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data-websocket-index-candlesticks-channel
 anchor_id: public-data-websocket-index-candlesticks-channel
 api_type: WebSocket
-updated_at: 2026-12-13 19:06:28.270741
+updated_at: 2026-12-14 19:03:30.847478
 ---
 
 # Index candlesticks channel

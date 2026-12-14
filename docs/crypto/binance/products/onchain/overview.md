@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/onchain/overview
 api_type: Guide
-updated_at: 2026-12-13 18:33:54.314198
+updated_at: 2026-12-14 18:34:46.162338
 ---
 
 # Binance Pay Onchain Developer Documentation

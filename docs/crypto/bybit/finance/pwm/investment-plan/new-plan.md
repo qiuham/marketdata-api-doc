@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/pwm/investment-plan/new-plan
 api_type: REST
-updated_at: 2026-12-13 18:57:07.062230
+updated_at: 2026-12-14 18:56:02.019378
 ---
 
 # Get Pending Investment Plan Detail

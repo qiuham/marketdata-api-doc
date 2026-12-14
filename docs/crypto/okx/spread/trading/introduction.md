@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#spread-trading-introduction
 anchor_id: spread-trading-introduction
 api_type: API
-updated_at: 2026-12-13 19:06:27.120553
+updated_at: 2026-12-14 19:03:29.789399
 ---
 
 # Introduction

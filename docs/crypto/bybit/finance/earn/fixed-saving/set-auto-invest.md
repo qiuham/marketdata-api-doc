@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/earn/fixed-saving/set-auto-invest
 api_type: REST
-updated_at: 2026-12-13 18:56:06.717255
+updated_at: 2026-12-14 18:55:55.145279
 ---
 
 # Set Auto-Invest

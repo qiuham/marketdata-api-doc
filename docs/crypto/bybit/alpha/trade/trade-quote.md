@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/alpha/trade/trade-quote
 api_type: Trading
-updated_at: 2026-12-13 18:54:27.032415
+updated_at: 2026-12-14 18:55:02.336691
 ---
 
 # Get Trade Quote

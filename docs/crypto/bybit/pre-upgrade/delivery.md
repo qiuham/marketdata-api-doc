@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/pre-upgrade/delivery
 api_type: REST
-updated_at: 2026-12-13 18:59:16.374229
+updated_at: 2026-12-14 18:56:37.253179
 ---
 
 # Get Pre-upgrade Delivery Record

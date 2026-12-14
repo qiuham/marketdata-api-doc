@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/extended
 api_type: Guide
-updated_at: 2026-12-13 18:42:14.065675
+updated_at: 2026-12-14 18:42:59.369975
 ---
 
 # Extended

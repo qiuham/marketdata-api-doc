@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/order-management/batch-order-management'
-updated_at: 2026-12-13
+updated_at: 2026-12-14
 ---
 
 # Batch order management
@@ -348,7 +348,14 @@ components:
                 - edit
             size:
               type: number
-              description: The size associated with the order.
+              description: >-
+                The size associated with the order. Must be greater than zero:
+                an edit to a size of
+
+                zero or less is refused with `invalidSize` and the order is left
+                unchanged. Use a
+
+                `cancel` instruction to cancel an order.
             limitPrice:
               type: number
               description: The limit price associated with the order.
@@ -503,7 +510,8 @@ components:
 
             - `invalidSide` - the order was not placed because side is invalid
 
-            - `invalidSize` - the order was not placed because size is invalid
+            - `invalidSize` - the order was not placed, or not edited, because
+            size is invalid
 
             - `invalidPrice` - the order was not placed because limitPrice
             and/or stopPrice are invalid

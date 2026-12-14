@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/openapis/getWalletConnectorContext
 api_type: Guide
-updated_at: 2026-12-13 18:49:13.780469
+updated_at: 2026-12-14 18:49:55.897935
 ---
 
 # bn.getWalletConnectorContext

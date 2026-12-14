@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/subaccounts/mastersubaccount-transfer-history'
-updated_at: 2026-12-13
+updated_at: 2026-12-14
 ---
 
 # Master/subaccount transfer history

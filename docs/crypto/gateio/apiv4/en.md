@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en
 api_type: REST
-updated_at: 2026-12-13 19:04:02.876872
+updated_at: 2026-12-14 19:00:34.387565
 ---
 
 # Gate API v4.106.193
@@ -114,16 +114,6 @@ Even if you submit a problem, you should not submit the API key information to c
 2026-12-09
 
   * The responses of `GET /spot/currencies` and `GET /spot/currencies/{currency}` add the optional string fields `tokenized_security_info.isin` for the underlying stock's ISIN and `tokenized_security_info.token_isin` for the stock token's ISIN.
-
-**v4.106.191**
-
-2026-12-07
-
-  * The OpenAPI responses for `GET /spot/currency_pairs` and `GET /spot/currency_pairs/{currency_pair}` add `trade_bases`, an optional, nullable array of supported actual base currencies.
-  * The request schemas for `POST /spot/orders` and `POST /spot/batch_orders` add the string field `trade_base` for the actual base currency.
-  * The response schemas for `POST /spot/orders`, `GET /spot/orders`, `GET /spot/orders/{order_id}`, `PATCH /spot/orders/{order_id}`, `DELETE /spot/orders/{order_id}`, and `POST /spot/cross_liquidate_orders` add the optional string field `trade_base`. `GET /spot/open_orders` adds the same field to each order in `orders[]`.
-  * The response schemas for `GET /spot/trades` and `GET /spot/my_trades` add the optional string field `trade_base` for the actual base currency of a fill.
-  * The OpenAPI definition of `DELETE /spot/orders` adds the optional string query parameter `trade_base` for filtering by actual base currency.
 
 **v4.106.190**
 

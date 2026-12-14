@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-common
 api_type: Guide
-updated_at: 2026-12-13 18:39:03.362441
+updated_at: 2026-12-14 18:39:52.412040
 ---
 
 # API Specification Common Rules

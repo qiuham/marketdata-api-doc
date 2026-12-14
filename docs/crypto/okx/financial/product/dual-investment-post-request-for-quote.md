@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#financial-product-dual-investment-post-request-for-quote
 anchor_id: financial-product-dual-investment-post-request-for-quote
 api_type: API
-updated_at: 2026-12-13 19:06:29.863852
+updated_at: 2026-12-14 19:03:32.317640
 ---
 
 # POST / Request for quote

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/position/position-mode
 api_type: Position
-updated_at: 2026-12-13 18:59:14.760633
+updated_at: 2026-12-14 18:56:35.886535
 ---
 
 # Switch Position Mode
