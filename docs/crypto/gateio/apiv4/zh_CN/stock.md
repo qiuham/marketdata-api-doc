@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN/stock
 api_type: REST
-updated_at: 2026-12-14 19:01:44.004516
+updated_at: 2026-12-15 19:04:38.265965
 ---
 
 # 股票

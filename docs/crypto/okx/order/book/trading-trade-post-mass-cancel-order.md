@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-trade-post-mass-cancel-order
 anchor_id: order-book-trading-trade-post-mass-cancel-order
 api_type: API
-updated_at: 2026-12-14 19:03:27.580198
+updated_at: 2026-12-15 19:05:58.849347
 ---
 
 # POST / Mass cancel order

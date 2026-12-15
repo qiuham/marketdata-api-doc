@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/FlutterContextMenu
 api_type: Guide
-updated_at: 2026-12-14 18:48:22.728640
+updated_at: 2026-12-15 18:48:19.398186
 ---
 
 # ContextMenu

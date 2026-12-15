@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#affiliate-rest-api-get-invitee-list
 anchor_id: affiliate-rest-api-get-invitee-list
 api_type: REST
-updated_at: 2026-12-14 19:03:32.429026
+updated_at: 2026-12-15 19:06:08.127425
 ---
 
 # Get invitee list
@@ -40,8 +40,8 @@ periodType | String | No | Stats window.
 `today`  
 `this_week`  
 `custom`: pass `begin` and `end` to define a custom window.  
-begin | String | Conditional | Custom stats-window start, Unix timestamp in millisecond format. Required when `periodType=custom`, together with `end`. Inclusive.  
-end | String | Conditional | Custom stats-window end, Unix timestamp in millisecond format. Required when `periodType=custom`, together with `begin`. Inclusive.  
+begin | String | Conditional | Custom statistics start date, supplied as a Unix timestamp in milliseconds. The server extracts its UTC calendar date; the time of day is not used for statistics. The extracted start date is included. Required when `periodType=custom`, together with `end`.  
+end | String | Conditional | Custom statistics end date, supplied as a Unix timestamp in milliseconds. The server extracts its UTC calendar date; the time of day is not used for statistics. The extracted end date is included, even if the timestamp is midnight. Required when `periodType=custom`, together with `begin`.  
 commissionCategory | String | No | Commission calculation category.  
 `SPOT`  
 `DERIVATIVE`  
@@ -66,11 +66,14 @@ joinTimeBegin | String | Conditional | Filter lower bound on `joinTime` (the rel
 joinTimeEnd | String | Conditional | Filter upper bound on `joinTime` (the relationship-established time), Unix timestamp in millisecond format. Inclusive. Required when `joinTimeBegin` is supplied; the two must be sent together. Independent of the `periodType` / `begin` / `end` stats window.  
   
 When `periodType=custom`, supply both `begin` and `end`. Supplying only one returns `50014`.  
+When `periodType` is omitted, supplying both `begin` and `end` selects `custom`; omitting both selects `total`.  
 For all other `periodType` values, server-defined windows are used; passing `begin` or `end` together with an explicit non-`custom` `periodType` is rejected as a parameter error. The window between `begin` and `end` must not exceed 90 days. `begin` cannot be earlier than 180 days from now.
+
+Custom statistics are date-based, not an intraday timestamp-range query. UTC date extraction does not change the underlying UTC+8 business-day aggregation. See CPS statistics date granularity for examples and inclusive-end behavior.
 
 Query parameters not listed above are rejected as a parameter error. To look up specific invitees, use `uid`.
 
-Supply both `joinTimeBegin` and `joinTimeEnd` or neither. `joinTimeBegin` equal to `joinTimeEnd` is a valid single-point range. The `joinTimeBegin` / `joinTimeEnd` span must not exceed 90 days, and `joinTimeBegin` cannot be earlier than 180 days from now.
+Supply both `joinTimeBegin` and `joinTimeEnd` or neither. Unlike the statistics bounds, these filters retain the supplied time-of-day boundaries and are not reduced to dates. `joinTimeBegin` equal to `joinTimeEnd` is a valid single-point range. The `joinTimeBegin` / `joinTimeEnd` span must not exceed 90 days, and `joinTimeBegin` cannot be earlier than 180 days from now.
 
 > Response Example
     
@@ -116,10 +119,10 @@ kycStatus | String | KYC status.
 `unverified`  
 `verified`  
 kycTime | String | KYC2 verification timestamp, Unix timestamp in millisecond format. `""` if user has not passed KYC2.  
-depAmt | String | Total deposit amount, unit in `USDT`.  
-totalVol | String | Total trading volume, unit in `USDT`.  
-totalFee | String | Total trading fees, unit in `USDT`.  
-totalCommission | String | Total commission earned from this invitee, unit in `USDT`.  
+depAmt | String | Deposit amount within the selected statistics window, unit in `USDT`.  
+totalVol | String | Trading volume within the selected statistics window, unit in `USDT`. The `total` prefix does not override the selected window.  
+totalFee | String | Trading fees within the selected statistics window, unit in `USDT`.  
+totalCommission | String | Commission earned from this invitee within the selected statistics window, unit in `USDT`.  
 isCompliant | Boolean | Whether the invitee is permitted under regional compliance rules.  
 `true`: unrestricted  
 `false`: restricted due to KYC entity or jurisdiction (e.g. sanctioned region)
@@ -160,8 +163,8 @@ periodType | String | 否 | 统计窗口。
 `today`  
 `this_week`  
 `custom`：自定义窗口，需配合 `begin` 与 `end` 使用。  
-begin | String | 条件必填 | 自定义统计窗口起始时间，Unix时间戳的毫秒数格式。当 `periodType=custom` 时必填，需与 `end` 同时传入。包含端点。  
-end | String | 条件必填 | 自定义统计窗口结束时间，Unix时间戳的毫秒数格式。当 `periodType=custom` 时必填，需与 `begin` 同时传入。包含端点。  
+begin | String | 条件必填 | 自定义统计起始日期，以 Unix 毫秒时间戳传入。服务端按 UTC 提取日历日期，日内时间部分不参与统计筛选，包含提取后的起始日期。当 `periodType=custom` 时必填，需与 `end` 同时传入。  
+end | String | 条件必填 | 自定义统计结束日期，以 Unix 毫秒时间戳传入。服务端按 UTC 提取日历日期，日内时间部分不参与统计筛选；即使传入零点，也包含提取后的结束日期。当 `periodType=custom` 时必填，需与 `begin` 同时传入。  
 commissionCategory | String | 否 | 返佣计算类别。  
 `SPOT`  
 `DERIVATIVE`  
@@ -186,11 +189,14 @@ joinTimeBegin | String | 条件必填 | 按 `joinTime`（返佣关系建立时�
 joinTimeEnd | String | 条件必填 | 按 `joinTime`（返佣关系建立时间）过滤的上界，Unix时间戳的毫秒数格式。包含端点。当 `joinTimeBegin` 传入时必填，两者需同时传入。与 `periodType` / `begin` / `end` 统计窗口相互独立。  
   
 当 `periodType=custom` 时，需同时传 `begin` 和 `end`，仅传一个会返回 `50014`。  
+省略 `periodType` 时，同时传入 `begin` 与 `end` 按 `custom` 处理，两者都不传按 `total` 处理。  
 其他 `periodType` 值使用服务端预设窗口；显式传入非 `custom` 的 `periodType` 时若同时传入 `begin` 或 `end`，将作为参数错误被拒绝。`begin` 与 `end` 区间不得超过 90 天，`begin` 不得早于当前时间 180 天前。
+
+自定义统计按日期查询，不支持按日内时间戳区间统计。按 UTC 提取日期不会改变底层 UTC+8 业务日聚合口径，日期示例及结束日期包含规则见 CPS 统计日期粒度。
 
 传入上表未列出的请求参数将作为参数错误被拒绝。如需查询指定直客，请使用 `uid`。
 
-`joinTimeBegin` 与 `joinTimeEnd` 需同时传入或都不传。`joinTimeBegin` 等于 `joinTimeEnd` 时为合法的单点区间。`joinTimeBegin` 与 `joinTimeEnd` 的区间不得超过 90 天，且 `joinTimeBegin` 不得早于当前时间 180 天前。
+`joinTimeBegin` 与 `joinTimeEnd` 需同时传入或都不传。与统计窗口边界不同，这两个筛选参数保留传入的日内时间边界，不会截取为日期。`joinTimeBegin` 等于 `joinTimeEnd` 时为合法的单点区间。`joinTimeBegin` 与 `joinTimeEnd` 的区间不得超过 90 天，且 `joinTimeBegin` 不得早于当前时间 180 天前。
 
 > 返回结果
     
@@ -236,10 +242,10 @@ kycStatus | String | KYC 状态。
 `unverified`  
 `verified`  
 kycTime | String | KYC2 认证时间，Unix时间戳的毫秒数格式。如未通过 KYC2，返回 `""`。  
-depAmt | String | 累计充值金额，单位为 `USDT`。  
-totalVol | String | 累计交易量，单位为 `USDT`。  
-totalFee | String | 累计交易手续费，单位为 `USDT`。  
-totalCommission | String | 来自该直客的累计返佣，单位为 `USDT`。  
+depAmt | String | 选定统计窗口内的充值金额，单位为 `USDT`。  
+totalVol | String | 选定统计窗口内的交易量，单位为 `USDT`。字段名中的 `total` 不会覆盖选定窗口。  
+totalFee | String | 选定统计窗口内的交易手续费，单位为 `USDT`。  
+totalCommission | String | 选定统计窗口内来自该直客的返佣，单位为 `USDT`。  
 isCompliant | Boolean | 该直客是否符合区域合规要求。  
 `true`：无限制  
 `false`：因 KYC 主体或司法辖区受限（如制裁地区）

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/investment-and-services-pay/api/rest-api
 api_type: REST
-updated_at: 2026-12-14 18:54:31.882037
+updated_at: 2026-12-15 18:53:56.294311
 ---
 
 # Binance Pay REST API

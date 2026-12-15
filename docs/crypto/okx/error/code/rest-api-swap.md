@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#error-code-rest-api-swap
 anchor_id: error-code-rest-api-swap
 api_type: REST
-updated_at: 2026-12-14 19:03:32.678939
+updated_at: 2026-12-15 19:06:08.633402
 ---
 
 # Swap

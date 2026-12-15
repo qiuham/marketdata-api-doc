@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/stock/ws/en
 api_type: WebSocket
-updated_at: 2026-12-14 19:02:11.375459
+updated_at: 2026-12-15 19:05:09.766899
 ---
 
 # Gate Stock WebSocket v1.0.0

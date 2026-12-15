@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/orders/batch-cancel-orders-v2'
-updated_at: 2026-12-14
+updated_at: 2026-12-15
 ---
 
 # Batch Cancel Orders (V2)

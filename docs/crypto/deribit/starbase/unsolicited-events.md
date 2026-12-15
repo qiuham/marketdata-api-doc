@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/unsolicited-events
 api_type: Starbase
-updated_at: 2026-12-14 19:04:46.326009
+updated_at: 2026-12-15 19:07:32.484719
 ---
 
 # Starbase Unsolicited Events
@@ -62,6 +62,10 @@ The table below outlines the content of field 13 (flags).
 | 7 | Reserved for future use | |
 | 8 | Reserved for future use | |
 
+> [!NOTE]
+>
+> **Large maker fill events**: When the fills of one event do not fit in one message, they are sent in several `OrderFilled` messages. Each message is self-contained: it repeats the root fields and holds whole fills, each with its legs. `OrderFilled` has no `isLastMessage` flag, and its layout is unchanged in schema version `24`. Process each message on its own. `totalFilled` on each fill is the cumulative filled quantity of that order.
+
 ### OrdersCanceled (310)
 
 Event generated when one or more orders and/or quotes submitted via this binary API session are canceled for some reason other than in direct response to a request on this same session (`NewOrderRequest`, `AmendOrderRequest`, `CancelOrderRequest`, `MassQuoteRequest`). For example, end-of-day expiries, liquidation, admin action, a mass cancel, an MMP trigger, or a cancel sent from a different session.
@@ -71,18 +75,26 @@ Event generated when one or more orders and/or quotes submitted via this binary 
 | 1 | transactTime | int64 | 8 | Nanoseconds since epoch. Time of entry into the order book |
 | 2 | execId | int64 | 8 | Exchange-assigned event ID |
 | 3 | flags | uint8 | 1 | `0`=isLastMessage |
-| 4 | blockLengthOfOrders | uint16 | 2 | 35 (bytes) |
-| 5 | numberOfOrders | uint16 | 2 | Length of the following repeating group of canceled orders |
-| ->6 | clientOrderId | int64 | 8 | Numeric client order ID |
-| ->7 | orderId | int64 | 8 | Numeric exchange assigned order ID |
-| ->8 | instrumentId | int64 | 8 | Numeric instrument ID |
-| ->9 | totalFilled | Decimal72 | 9 | Filled quantity of canceled order |
-| ->10 | cancelReason | int8 | 1 | See [Cancel Reason Codes](https://docs.deribit.com/starbase/binary-api-reference.md#cancel-reason-codes) |
-| ->11 | flags | uint8 | 1 | `1`=isQuote |
+| 4 | cancelCorrelationId | int64 | 8 | `correlationId` of the cancel request that caused the cancel. For a cancel sent from another SBE session, the `correlationId` of that session's `CancelOrderRequest` or `CancelOrderByIdRequest`. For a cancel sent another way, an ID assigned by the gateway or system that sent it. Null (`0x8000000000000000`) when the cancel was not caused by a single cancel request. Added in schema version `25`. |
+| 5 | cancelApiKeyId | int32 | 4 | ID of the API key of the session that sent the cancel request. Null (`0x80000000`) when there is none. Added in schema version `25`. |
+| 6 | blockLengthOfOrders | uint16 | 2 | 35 (bytes) |
+| 7 | numberOfOrders | uint16 | 2 | Length of the following repeating group of canceled orders |
+| ->8 | clientOrderId | int64 | 8 | Numeric client order ID |
+| ->9 | orderId | int64 | 8 | Numeric exchange assigned order ID |
+| ->10 | instrumentId | int64 | 8 | Numeric instrument ID |
+| ->11 | totalFilled | Decimal72 | 9 | Filled quantity of canceled order |
+| ->12 | cancelReason | int8 | 1 | See [Cancel Reason Codes](https://docs.deribit.com/starbase/binary-api-reference.md#cancel-reason-codes) |
+| ->13 | flags | uint8 | 1 | `1`=isQuote |
 
 > [!NOTE]
 >
-> **Cross-session cancels** (schema version `17`): When another session cancels an order this session submitted, this session receives `OrdersCanceled` if it negotiated schema version `17` or later. The cancelling session receives [`CancelOrderResponse` (220)](https://docs.deribit.com/starbase/cancelling-order#cancelorderresponse-220). The message layout is unchanged from schema version `16` (additive, backward-compatible). Sessions negotiated below `17` still receive `CancelOrderResponse` on the submitting session. See [Cancelling an Order](https://docs.deribit.com/starbase/cancelling-order.md).
+> **Cross-session cancels** (schema version `17`): When another session cancels an order this session submitted, this session receives `OrdersCanceled` with `cancelReason` = `12` (`BY_REQUEST`) if it negotiated schema version `17` or later. The cancelling session receives [`CancelOrderResponse` (220)](https://docs.deribit.com/starbase/cancelling-order#cancelorderresponse-220). Sessions negotiated below `17` still receive `CancelOrderResponse` on the submitting session. See [Cross-session cancels](https://docs.deribit.com/starbase/cancelling-order.md#cross-session-cancels).
+
+> [!NOTE]
+>
+> **Cancel source** (schema version `25`): `cancelCorrelationId` (field 4) and `cancelApiKeyId` (field 5) identify the cancel request behind a cross-session cancel. For a cancel sent from another SBE session, `cancelCorrelationId` equals the `correlationId` on that session's `CancelOrderResponse`, so the two messages can be matched. Both fields are null on every other `OrdersCanceled`, for example after a mass cancel, an MMP trigger, a disconnect, an expiry or a liquidation.
+>
+> The fields are sent only to sessions that negotiate schema version `25` or later. On those sessions every `OrdersCanceled` has the new layout: the root block is 29 bytes instead of 17, the `orders` group starts 12 bytes later, and the message header `version` is `25`. Sessions below `25` receive the unchanged layout, without the two fields.
 
 > [!NOTE]
 >
@@ -91,6 +103,8 @@ Event generated when one or more orders and/or quotes submitted via this binary 
 ### OrderPlaced (312)
 
 Unsolicited event sent when a speed-bumped order completes the speed bump period and is entered into the book. Sent to the session that originally submitted the order. When the order matches immediately upon book entry, `numberOfFills` is greater than 0 and the fills repeating group is populated.
+
+If the fills do not fit in one message, `OrderPlaced` carries the final order state and as many fills as fit, with `messageFlags.isLastMessage` unset. The remaining fills follow in one or more [`OrderFillsContinued` (316)](#orderfillscontinued-316) messages for the same `orderId`. See [Multi-part fill messages](https://docs.deribit.com/starbase/binary-api-reference.md#multi-part-fill-messages).
 
 | Field | Name | Type | Length | Description |
 | - | - | - | - | - |
@@ -106,18 +120,19 @@ Unsolicited event sent when a speed-bumped order completes the speed bump period
 | 10 | status | int8 | 1 | `1`=Active `2`=Filled `3`=Cancelled (if cancelled during the speed bump period) |
 | 11 | cancelReason | int8 | 1 | See [Cancel Reason Codes](https://docs.deribit.com/starbase/binary-api-reference.md#cancel-reason-codes) |
 | 12 | correlationId | int64 | 8 | `correlationId` from the originating `NewOrderRequest` |
-| 13 | blockLengthOfFills | uint16 | 2 | 25 (bytes) |
-| 14 | numberOfFills | uint16 | 2 | Number of fills. `0` if the order entered the book without immediately matching |
-| ->15 | matchId | int64 | 8 | Transaction ID representing match |
-| ->16 | fillPrice | Price9 | 8 | Price of fill |
-| ->17 | fillQty | Decimal72 | 9 | Quantity of fill |
-| 18 | blockLengthOfLegs | uint16 | 2 | 34 (bytes) |
-| 19 | numberOfLegs | uint16 | 2 | Indicates the length of the following repeating group containing all combo leg quantities and prices. Non-zero for trades on combo instruments only. |
-| ->20 | matchId | int64 | 8 | Transaction ID representing match. |
-| ->21 | instrumentId | int64 | 8 | Numeric instrument ID |
-| ->22 | legPrice | Price9 | 8 | Price of this leg in the combo instrument |
-| ->23 | legQty | Decimal72 | 9 | Quantity of this leg in the combo instrument |
-| ->24 | legSide | int8 | 1 | `1`=BUY `-1`=SELL |
+| 13 | messageFlags | uint8 | 1 | Bit 0: `isLastMessage`. `1` when this message holds every fill. `0` when the remaining fills follow in [`OrderFillsContinued` (316)](https://docs.deribit.com/starbase/unsolicited-events#orderfillscontinued-316) messages. The order state in this message is final in both cases. Added in schema version `24`. |
+| 14 | blockLengthOfFills | uint16 | 2 | 25 (bytes) |
+| 15 | numberOfFills | uint16 | 2 | Number of fills. `0` if the order entered the book without immediately matching |
+| ->16 | matchId | int64 | 8 | Transaction ID representing match |
+| ->17 | fillPrice | Price9 | 8 | Price of fill |
+| ->18 | fillQty | Decimal72 | 9 | Quantity of fill |
+| 19 | blockLengthOfLegs | uint16 | 2 | 34 (bytes) |
+| 20 | numberOfLegs | uint16 | 2 | Indicates the length of the following repeating group containing all combo leg quantities and prices. Non-zero for trades on combo instruments only. |
+| ->21 | matchId | int64 | 8 | Transaction ID representing match. |
+| ->22 | instrumentId | int64 | 8 | Numeric instrument ID |
+| ->23 | legPrice | Price9 | 8 | Price of this leg in the combo instrument |
+| ->24 | legQty | Decimal72 | 9 | Quantity of this leg in the combo instrument |
+| ->25 | legSide | int8 | 1 | `1`=BUY `-1`=SELL |
 
 > [!NOTE]
 >
@@ -127,36 +142,112 @@ Unsolicited event sent when a speed-bumped order completes the speed bump period
 
 Unsolicited event sent when one or more speed-bumped quote sides complete the speed bump period and are entered into the book. Sent to the session that originally submitted the `MassQuoteRequest`. Each placed side is reported as an entry in the `orders` repeating group (with `status` and `cancelReason`). When a side was converted to IOC during the bump, infer that from `status` / `cancelReason`. There is no separate `timeInForce` field. See [Mass quote message flow](https://docs.deribit.com/starbase/speed-bumps.md#mass-quote-message-flow).
 
+If the fills do not fit in one message, `MassQuoteOrdersPlaced` carries the final state of its order rows and as many fills as fit, with `messageFlags.isLastMessage` unset. The remaining fills follow in one or more [`MassQuoteFillsContinued` (318)](#massquotefillscontinued-318) messages for the same `mmpGroupId`. If the order rows themselves do not fit, the event is sent as several consecutive `MassQuoteOrdersPlaced` messages, each with a subset of the order rows and only their fills, and each followed by its own continuations when needed.
+
 | Field | Name | Type | Length | Description |
 | - | - | - | - | - |
 | 1 | transactTime | int64 | 8 | Nanoseconds since epoch. Time of entry into the order book |
 | 2 | execId | int64 | 8 | Exchange-assigned event ID |
 | 3 | mmpGroupId | int64 | 8 | Identifier of MMP group |
-| 4 | blockLengthOfOrders | uint16 | 2 | Bytes per entry in the orders repeating group |
-| 5 | numberOfOrders | uint16 | 2 | Number of placed quote-side orders in this message |
-| ->6 | clientOrderId | int64 | 8 | Numeric client order ID |
-| ->7 | orderId | int64 | 8 | Numeric exchange assigned order ID |
-| ->8 | instrumentId | int64 | 8 | Numeric instrument ID |
-| ->9 | price | Price9 | 8 | Limit price |
-| ->10 | quantity | Decimal72 | 9 | Quantity |
-| ->11 | totalFilled | Decimal72 | 9 | Total quantity filled upon book entry. `0` if no immediate fills |
-| ->12 | visibleQty | Decimal72 | 9 | Amount currently visible in market data |
-| ->13 | side | int8 | 1 | `1`=BUY `-1`=SELL |
-| ->14 | status | int8 | 1 | `1`=Active `2`=Filled `3`=Cancelled `4`=Queued |
-| ->15 | cancelReason | int8 | 1 | See [Cancel Reason Codes](https://docs.deribit.com/starbase/binary-api-reference.md#cancel-reason-codes) |
-| 16 | blockLengthOfFills | uint16 | 2 | Bytes per entry in the fills repeating group |
-| 17 | numberOfFills | uint16 | 2 | Number of fills. `0` if no immediate fills |
-| ->18 | matchId | int64 | 8 | Transaction ID representing match |
-| ->19 | orderId | int64 | 8 | Order ID that received the fill |
-| ->20 | fillPrice | Price9 | 8 | Price of fill |
-| ->21 | fillQty | Decimal72 | 9 | Quantity of fill |
-| 22 | blockLengthOfLegs | uint16 | 2 | Bytes per entry in the legs repeating group |
-| 23 | numberOfLegs | uint16 | 2 | Non-zero for trades on combo instruments only |
-| ->24 | matchId | int64 | 8 | Transaction ID representing match |
-| ->25 | instrumentId | int64 | 8 | Numeric instrument ID |
-| ->26 | legPrice | Price9 | 8 | Price of this leg in the combo instrument |
-| ->27 | legQty | Decimal72 | 9 | Quantity of this leg in the combo instrument |
-| ->28 | legSide | int8 | 1 | `1`=BUY `-1`=SELL |
+| 4 | messageFlags | uint8 | 1 | Bit 0: `isLastMessage`. `1` when this message holds every fill. `0` when the remaining fills follow in [`MassQuoteFillsContinued` (318)](https://docs.deribit.com/starbase/unsolicited-events#massquotefillscontinued-318) messages. The quote and order state in this message is final in both cases. Added in schema version `24`. |
+| 5 | blockLengthOfOrders | uint16 | 2 | Bytes per entry in the orders repeating group |
+| 6 | numberOfOrders | uint16 | 2 | Number of placed quote-side orders in this message |
+| ->7 | clientOrderId | int64 | 8 | Numeric client order ID |
+| ->8 | orderId | int64 | 8 | Numeric exchange assigned order ID |
+| ->9 | instrumentId | int64 | 8 | Numeric instrument ID |
+| ->10 | price | Price9 | 8 | Limit price |
+| ->11 | quantity | Decimal72 | 9 | Quantity |
+| ->12 | totalFilled | Decimal72 | 9 | Total quantity filled upon book entry. `0` if no immediate fills |
+| ->13 | visibleQty | Decimal72 | 9 | Amount currently visible in market data |
+| ->14 | side | int8 | 1 | `1`=BUY `-1`=SELL |
+| ->15 | status | int8 | 1 | `1`=Active `2`=Filled `3`=Cancelled `4`=Queued |
+| ->16 | cancelReason | int8 | 1 | See [Cancel Reason Codes](https://docs.deribit.com/starbase/binary-api-reference.md#cancel-reason-codes) |
+| 17 | blockLengthOfFills | uint16 | 2 | Bytes per entry in the fills repeating group |
+| 18 | numberOfFills | uint16 | 2 | Number of fills. `0` if no immediate fills |
+| ->19 | matchId | int64 | 8 | Transaction ID representing match |
+| ->20 | orderId | int64 | 8 | Order ID that received the fill |
+| ->21 | fillPrice | Price9 | 8 | Price of fill |
+| ->22 | fillQty | Decimal72 | 9 | Quantity of fill |
+| 23 | blockLengthOfLegs | uint16 | 2 | Bytes per entry in the legs repeating group |
+| 24 | numberOfLegs | uint16 | 2 | Non-zero for trades on combo instruments only |
+| ->25 | matchId | int64 | 8 | Transaction ID representing match |
+| ->26 | instrumentId | int64 | 8 | Numeric instrument ID |
+| ->27 | legPrice | Price9 | 8 | Price of this leg in the combo instrument |
+| ->28 | legQty | Decimal72 | 9 | Quantity of this leg in the combo instrument |
+| ->29 | legSide | int8 | 1 | `1`=BUY `-1`=SELL |
+
+> [!WARNING]
+>
+> **Schema version `24` and later only.** `messageFlags` on `OrderPlaced` and `MassQuoteOrdersPlaced`, and the `OrderFillsContinued` and `MassQuoteFillsContinued` messages, are sent only to sessions that negotiate schema version `24` or later. A session below `24` receives only the first message of an oversized event: the order state covers every fill, but the fills groups hold only the fills that fit. Move to schema version `24` to receive every fill.
+
+### OrderFillsContinued (316)
+
+Fills that did not fit in the preceding [`NewOrderResponse` (200)](https://docs.deribit.com/starbase/placing-new-order#neworderresponse-200), [`AmendOrderResponse` (210)](https://docs.deribit.com/starbase/amending-order#amendorderresponse-210) or [`OrderPlaced` (312)](#orderplaced-312), sent when that message has `messageFlags.isLastMessage` unset. Added in schema version `24`.
+
+* Sent immediately after the first message, to the same sessions, for the same `orderId`
+* Holds only fills and their legs. A fill and its legs are always in the same message. The order state (`totalFilled`, `status`, `visibleQty`) is on the first message only, and is already final there
+* `isLastMessage` is set on the last continuation. Treat the response as complete only when you receive it
+* Match a continuation to its first message by `orderId` (and `correlationId`)
+
+| Field | Name | Type | Length | Description |
+| - | - | - | - | - |
+| 1 | transactTime | int64 | 8 | Nanoseconds since epoch. Same as the first message |
+| 2 | execId | int64 | 8 | Exchange-assigned event ID |
+| 3 | clientOrderId | int64 | 8 | Numeric client order ID |
+| 4 | correlationId | int64 | 8 | `correlationId` of the message this continues |
+| 5 | orderId | int64 | 8 | Numeric exchange assigned order ID |
+| 6 | instrumentId | int64 | 8 | Numeric instrument ID |
+| 7 | messageFlags | uint8 | 1 | Bit 0: `isLastMessage`. `1` on the last message of the response |
+| 8 | blockLengthOfFills | uint16 | 2 | 25 (bytes) |
+| 9 | numberOfFills | uint16 | 2 | Number of fills in the following repeating group |
+| ->10 | matchId | int64 | 8 | Transaction ID representing match |
+| ->11 | fillPrice | Price9 | 8 | Price of fill |
+| ->12 | fillQty | Decimal72 | 9 | Quantity of fill |
+| 13 | blockLengthOfLegs | uint16 | 2 | 34 (bytes) |
+| 14 | numberOfLegs | uint16 | 2 | Non-zero for trades on combo instruments only |
+| ->15 | matchId | int64 | 8 | Transaction ID representing match |
+| ->16 | instrumentId | int64 | 8 | Numeric instrument ID |
+| ->17 | legPrice | Price9 | 8 | Price of this leg in the combo instrument |
+| ->18 | legQty | Decimal72 | 9 | Quantity of this leg in the combo instrument |
+| ->19 | legSide | int8 | 1 | `1`=BUY `-1`=SELL |
+
+### MassQuoteFillsContinued (318)
+
+Fills that did not fit in the preceding [`MassQuoteResponse` (230)](https://docs.deribit.com/starbase/mass-quotes#massquoteresponse-230) or [`MassQuoteOrdersPlaced` (314)](#massquoteordersplaced-314), sent when that message has `messageFlags.isLastMessage` unset. Added in schema version `24`.
+
+* Sent immediately after the first message, to the same sessions, for the same `mmpGroupId`. Each session receives the fills of its own orders
+* Each fill row carries the `orderId` and `instrumentId` of the quote order that was filled. A fill and its legs are always in the same message. Quote and order state is on the first message only, and is already final there
+* `isLastMessage` is set on the last continuation. Treat the response as complete only when you receive it
+* After a `MassQuoteResponse`, `correlationId` is that response's `correlationId`. After a `MassQuoteOrdersPlaced`, `correlationId` is null (`0x8000000000000000`): match by `mmpGroupId`
+
+| Field | Name | Type | Length | Description |
+| - | - | - | - | - |
+| 1 | transactTime | int64 | 8 | Nanoseconds since epoch. Same as the first message |
+| 2 | execId | int64 | 8 | Exchange-assigned event ID |
+| 3 | correlationId | int64 | 8 | `correlationId` of the `MassQuoteResponse` this continues. Null (`0x8000000000000000`) when it continues a `MassQuoteOrdersPlaced` |
+| 4 | mmpGroupId | int64 | 8 | Identifier of MMP group |
+| 5 | messageFlags | uint8 | 1 | Bit 0: `isLastMessage`. `1` on the last message of the response |
+| 6 | blockLengthOfBidFills | uint16 | 2 | 41 (bytes) |
+| 7 | numberOfBidFills | uint16 | 2 | Number of buy fills in the following repeating group |
+| ->8 | matchId | int64 | 8 | Transaction ID representing match |
+| ->9 | orderId | int64 | 8 | Numeric exchange assigned order ID of the filled quote order |
+| ->10 | instrumentId | int64 | 8 | Numeric instrument ID |
+| ->11 | fillPrice | Price9 | 8 | Price of fill |
+| ->12 | fillQty | Decimal72 | 9 | Quantity of fill |
+| 13 | blockLengthOfAskFills | uint16 | 2 | 41 (bytes) |
+| 14 | numberOfAskFills | uint16 | 2 | Number of sell fills in the following repeating group |
+| ->15 | matchId | int64 | 8 | Transaction ID representing match |
+| ->16 | orderId | int64 | 8 | Numeric exchange assigned order ID of the filled quote order |
+| ->17 | instrumentId | int64 | 8 | Numeric instrument ID |
+| ->18 | fillPrice | Price9 | 8 | Price of fill |
+| ->19 | fillQty | Decimal72 | 9 | Quantity of fill |
+| 20 | blockLengthOfLegs | uint16 | 2 | 34 (bytes) |
+| 21 | numberOfLegs | uint16 | 2 | Non-zero for trades on combo instruments only |
+| ->22 | matchId | int64 | 8 | Transaction ID representing match |
+| ->23 | instrumentId | int64 | 8 | Numeric instrument ID |
+| ->24 | legPrice | Price9 | 8 | Price of this leg in the combo instrument |
+| ->25 | legQty | Decimal72 | 9 | Quantity of this leg in the combo instrument |
+| ->26 | legSide | int8 | 1 | `1`=BUY `-1`=SELL |
 
 ### MassQuoteMmpTriggered (320)
 

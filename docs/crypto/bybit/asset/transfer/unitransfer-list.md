@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/transfer/unitransfer-list
 api_type: REST
-updated_at: 2026-12-14 18:55:15.541862
+updated_at: 2026-12-15 18:54:57.984749
 ---
 
 # Get Universal Transfer Records

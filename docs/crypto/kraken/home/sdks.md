@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/home/sdks'
-updated_at: 2026-12-14
+updated_at: 2026-12-15
 ---
 
 # SDKs
@@ -37,11 +37,11 @@ updated_at: 2026-12-14
 
 > [card] [kraken-cli](https://docs.kraken.com/home/cli.md)
 >
-> One install, three binaries: `kraken`, `kraken-mcp` and `kraken-shell`. 188 commands for Spot and Derivatives trading, paper trading, scripting, and AI agent support.
+> Trade Kraken from your terminal or connect it to AI agents. One install, three binaries: `kraken`, `kraken-mcp` and `kraken-shell`. 191 commands for crypto, xStocks, forex, and futures, with live-price paper trading that needs no account.
 
 > [card] [MCP server](https://docs.kraken.com/home/mcp.md)
 >
-> `kraken-mcp` serves 152 of the CLI's commands as MCP tools for LLM agents.
+> `kraken-mcp` serves 155 of the CLI's commands as MCP tools for LLM agents.
 
 ## Community libraries
 

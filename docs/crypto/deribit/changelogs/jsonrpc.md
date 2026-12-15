@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/changelogs/jsonrpc
 api_type: Changelog
-updated_at: 2026-12-14 19:04:42.483233
+updated_at: 2026-12-15 19:07:28.438571
 ---
 
 # JSON-RPC API Changelog
@@ -29,7 +29,7 @@ On instruments with a [speed bump](https://docs.deribit.com/starbase/speed-bumps
 
 Once the speed bump has elapsed, the order or quote can be edited as before. Cancels are still accepted: a cancelled speed-bumped order can still trade when the speed bump elapses, and any remainder is then cancelled.
 
-See [Speed Bumps](https://docs.deribit.com/starbase/upcoming/speed-bumps.md#amending-speed-bumped-orders-and-quotes).
+See [Speed Bumps](https://docs.deribit.com/starbase/speed-bumps.md#amending-speed-bumped-orders-and-quotes).
 
 **history.deribit.com: private API methods discontinued on 10 December 2026**
 

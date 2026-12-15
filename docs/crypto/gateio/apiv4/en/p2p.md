@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/p2p
 api_type: REST
-updated_at: 2026-12-14 19:00:57.400293
+updated_at: 2026-12-15 19:03:44.763663
 ---
 
 # P2p

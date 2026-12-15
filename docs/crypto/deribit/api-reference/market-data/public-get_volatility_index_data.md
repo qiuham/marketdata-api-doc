@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-get_volatility_index_data
 api_type: JSON-RPC
-updated_at: 2026-12-14 19:04:51.052755
+updated_at: 2026-12-15 19:07:38.442218
 ---
 
 # public/get_volatility_index_data
@@ -250,4 +250,4 @@ components:
 - [public/get_index_chart_data](https://docs.deribit.com/api-reference/market-data/public-get_index_chart_data.md)
 - [public/get_historical_volatility](https://docs.deribit.com/api-reference/market-data/public-get_historical_volatility.md)
 - [public/get_index_price](https://docs.deribit.com/api-reference/market-data/public-get_index_price.md)
-- [public/get_supported_index_names](https://docs.deribit.com/api-reference/market-data/public-get_supported_index_names.md)
+- [public/get_basket_index_composition](https://docs.deribit.com/api-reference/market-data/public-get_basket_index_composition.md)

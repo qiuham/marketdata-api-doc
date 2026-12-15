@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/classic-spot-trade
 api_type: REST
-updated_at: 2026-12-14 19:06:51.279117
+updated_at: 2026-12-15 19:09:31.890845
 ---
 
 # Classic Spot Trade API

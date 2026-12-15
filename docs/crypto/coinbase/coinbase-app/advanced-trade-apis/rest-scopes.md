@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/rest-scopes
 api_type: Trading
-updated_at: 2026-12-14 18:59:59.325347
+updated_at: 2026-12-15 19:02:41.352788
 ---
 
 # Advanced Trade Scope & Permissions
@@ -11,9 +11,9 @@ Per-endpoint OAuth and API key scopes for Advanced Trade REST.
 
 A CDP API key needs `view`, `trade`, or `transfer`. An OAuth token needs the OAuth scope listed for that endpoint. Public methods need neither. On Global Derivatives, `public/auth` takes a CDP JWT (or OAuth token) in the request to mint the access token — it does not need a key scope.
 
-  * Spot and US Derivatives
+    * Spot and US Derivatives
 
-  * Global Derivatives
+    * Global Derivatives
 
 Endpoint| OAuth 2.0 Scope| API Key Scope  
 ---|---|---  

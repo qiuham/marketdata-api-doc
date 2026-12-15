@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/basics/getPerformance
 api_type: Guide
-updated_at: 2026-12-14 18:53:36.714859
+updated_at: 2026-12-15 18:52:59.614550
 ---
 
 # bn.getPerformance

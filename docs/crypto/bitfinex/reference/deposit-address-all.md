@@ -10,7 +10,7 @@ provider_name: Bitfinex
 product: api
 product_id: bitfinex
 source_url: 'https://docs.bitfinex.com/reference/deposit-address-all'
-updated_at: 2026-12-14
+updated_at: 2026-12-15
 ---
 
 # Deposit Address List
@@ -20,7 +20,7 @@ Retrieve all deposit addresses for a specific currency.
 <Callout icon="📘" theme="info">
   ### Tag/Memo/Payment_ID
 
-  For currencies that use a shared deposit address in combination with a tag/memo/payment ID, the shared address will be returned in the \[5] POOL_ADDRESS field while the tag/memo/payment ID is returned in the \[4] ADDRESS field.&#x20;
+  For currencies that require a tag, memo, or payment ID, the endpoint will provide these. The deposit address cannot be retrieved through this endpoint, but can be retrieved using the [Deposit Address](https://docs.bitfinex.com/reference/rest-auth-deposit-address) endpoint.
 </Callout>
 
 #### Response data
@@ -127,7 +127,7 @@ Retrieve all deposit addresses for a specific currency.
               "application/json": {
                 "examples": {
                   "Result": {
-                    "value": "[\n  [\n    ADDRESS, //PLACEHOLDER\n    WALLET_TYPE\n  ]\n]\n\n[[\"0x6C20eBD2222CE0F809713EF06AE400C2445B72B7\",\"exchange\"],[\"0xcd752F90494d103F993aB91472129e9DF4987ED0\",\"margin\"],[\"0x01Dd2e1E9bE8C4667C645c8FA694aB89B894d734\",\"exchange\"],[\"0x542BECa0Fc09d2478118b0E777Ee2928F01acC0a\",\"funding\"]]"
+                    "value": "[\n  [\n    ADDRESS,\n    WALLET_TYPE\n  ]\n]\n\n[[\"0x6C20eBD2222CE0F809713EF06AE400C2445B72B7\",\"exchange\"],[\"0xcd752F90494d103F993aB91472129e9DF4987ED0\",\"margin\"],[\"0x01Dd2e1E9bE8C4667C645c8FA694aB89B894d734\",\"exchange\"],[\"0x542BECa0Fc09d2478118b0E777Ee2928F01acC0a\",\"funding\"]"
                   }
                 }
               }

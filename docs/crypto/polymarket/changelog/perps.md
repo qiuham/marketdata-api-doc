@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/changelog/perps'
-updated_at: 2026-12-14
+updated_at: 2026-12-15
 ---
 
 # Perps Changelog
@@ -18,6 +18,71 @@ updated_at: 2026-12-14
 > Recent changes to the Polymarket Perps API and platform
 
 Notable changes to the Polymarket Perps API.
+
+**Dec 15, 2026**
+
+Partial position TP/SL, faster deposits, and markets listed before they open
+
+No endpoints or required request fields are removed. Accept the new voucher
+state in enum decoders, and make automated quoting wait for `opens_at` on
+markets listed before they open.
+
+**Changed**
+
+* **Faster deposits.** A deposit is credited once Polygon marks its block
+  final, usually 2–5 seconds after it is mined, instead of 15–20 seconds. In
+  deposit history, `requiredConfirmations` now shows `1` instead of `6`.
+* **Server time is never cached.** `GET /v1/info/time` is sent with
+  `Cache-Control: no-store`, so you always get the current time.
+* **Favorites with API credentials.** `/v1/account/favorites` now also accepts
+  the `POLYMARKET-PROXY` and `POLYMARKET-SECRET` headers. If you send these
+  headers, they must be valid even when a session cookie is also present; bad
+  headers return `401`.
+* **Public klines caching.** Public, non-market-maker `GET /v1/info/klines`
+  replies can now be cached for up to 2 seconds, like the other chart
+  endpoints. The market-maker endpoint is unchanged.
+* **Reward payouts.** If your firm has not named a payout account, rewards such
+  as the listing bonus are now paid to your firm's lowest-numbered linked
+  account instead of being held until you name one. If you have named one,
+  nothing changes; to use a different account, contact Polymarket.
+* **Reward terms wording.** On `/v1/info/rewards`, the listing (depth) bonus
+  terms now state how many firms are paid ("top N"), and rewards are described
+  as paid after Polymarket's approval. The response format is unchanged.
+
+**Added**
+
+* **Partial position TP/SL.** A position TP/SL order (`grp: "position"`) can
+  now carry a quantity (`qty`) and close only part of the position when it
+  triggers. Previously, a position TP/SL always closed the whole position, and
+  an order with a quantity was rejected. A quantity larger than the position
+  closes the whole position, and when one leg fires the other stays armed.
+  `GET /v1/info/capabilities` lists `partial_position_tpsl` under
+  `POST /v1/trade/orders` once it is live.
+* **Trading credit vouchers.** `/v1/credit/vouchers` has a new state, `closed`,
+  and a new field, `unlock_volume`. Accept the new value in enum decoders.
+* **Markets listed before they open.** A new market can appear in
+  `/v1/info/instruments` a few hours before trading starts, so you can load its
+  details and set up quoting. Such a market has an `opens_at` field (Unix
+  milliseconds), shows as enabled with a price, and refuses every order with
+  `instrument_not_open` until `opens_at`. It then opens in post-only mode, as
+  new listings do today. If your system quotes every enabled market
+  automatically, have it wait for `opens_at`, or treat `instrument_not_open` as
+  "not yet" rather than an error. You will not see this error until scheduled
+  openings begin.
+
+**Clarified**
+
+* `instrument_not_open` is documented on [Errors](https://docs.polymarket.com/perps/errors.md).
+
+**Rollout**
+
+Maintenance starts Tuesday, December 15 at 4:00 PM ET (21:00 UTC) and is
+expected to take about 30 minutes. The exchange is cancel-only during the
+upgrade: you can cancel orders but not place new ones, and resting orders stay
+on the book. Trading reopens automatically when the upgrade finishes. API and
+WebSocket servers restart during the window, so connections drop. Reconnect
+with backoff, resubscribe, and re-read your open orders and positions before
+quoting again.
 
 **Dec 10, 2026**
 

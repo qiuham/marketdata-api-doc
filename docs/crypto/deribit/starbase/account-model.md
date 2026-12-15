@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/account-model
 api_type: Starbase
-updated_at: 2026-12-14 19:04:46.705469
+updated_at: 2026-12-15 19:07:32.922236
 ---
 
 # Account Model

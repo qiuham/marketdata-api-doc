@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/enum
 api_type: REST
-updated_at: 2026-12-14 18:55:33.454264
+updated_at: 2026-12-15 18:55:24.667851
 ---
 
 # Enums Definitions

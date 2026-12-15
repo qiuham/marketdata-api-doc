@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/binary-api-reference
 api_type: Starbase
-updated_at: 2026-12-14 19:04:45.955035
+updated_at: 2026-12-15 19:07:32.043537
 ---
 
 # Binary API Reference
@@ -20,7 +20,7 @@ updated_at: 2026-12-14 19:04:45.955035
 >
 > Schema definition for SBE order entry.
 >
-> * [Production](https://docs.deribit.com/specifications/deribit-sbe-xmls/deribit-sbe-order-api.xml), latest version 23 (semantic version 1.5)
+> * [Production](https://docs.deribit.com/specifications/deribit-sbe-xmls/deribit-sbe-order-api.xml), latest version 25 (semantic version 1.5)
 > * [Testnet](https://docs.deribit.com/specifications/deribit-sbe-xmls/deribit-sbe-order-api-testnet.xml), latest version 25 (semantic version 1.5)
 
 > [card] SBE Market Data API XML
@@ -43,7 +43,7 @@ updated_at: 2026-12-14 19:04:45.955035
 
 ## Historical XMLs
 
-Previous versions of the SBE Order API schema. Up to semantic version 1.4, each XML is the final state of that semantic version. Semantic version 1.5 has one XML per released schema version. Schema versions 18, 20 and 21 were released together with the next listed version. The current schemas are in [Downloads](#downloads).
+Previous versions of the SBE Order API schema. Up to semantic version 1.4, each XML is the final state of that semantic version. Semantic version 1.5 has one XML per released schema version. Schema versions 18, 20 and 21 were released together with the next listed version, and schema version 24 together with the current version 25. The current schemas are in [Downloads](#downloads).
 
 | Semantic version | Schema version | Release date | Download |
 | - | - | - | - |
@@ -59,6 +59,7 @@ Previous versions of the SBE Order API schema. Up to semantic version 1.4, each 
 | 1.5 | 17 | [2026-09-22](https://docs.deribit.com/changelogs/starbase.md#starbase-update-22-09-2026) | [deribit-sbe-order-api-v1.5-schema-17.xml](https://docs.deribit.com/specifications/deribit-sbe-xmls/historical/deribit-sbe-order-api-v1.5-schema-17.xml) |
 | 1.5 | 19 | [2026-10-13](https://docs.deribit.com/changelogs/starbase.md#starbase-update-13-10-2026) | [deribit-sbe-order-api-v1.5-schema-19.xml](https://docs.deribit.com/specifications/deribit-sbe-xmls/historical/deribit-sbe-order-api-v1.5-schema-19.xml) |
 | 1.5 | 22 | [2026-10-29](https://docs.deribit.com/changelogs/starbase.md#starbase-update-29-10-2026) | [deribit-sbe-order-api-v1.5-schema-22.xml](https://docs.deribit.com/specifications/deribit-sbe-xmls/historical/deribit-sbe-order-api-v1.5-schema-22.xml) |
+| 1.5 | 23 | [2026-12-08](https://docs.deribit.com/changelogs/starbase.md#starbase-update-08-12-2026) | [deribit-sbe-order-api-v1.5-schema-23.xml](https://docs.deribit.com/specifications/deribit-sbe-xmls/historical/deribit-sbe-order-api-v1.5-schema-23.xml) |
 
 ## What is SBE?
 
@@ -189,6 +190,27 @@ When an order expires (e.g., a good-til-day order at the next 08:00 UTC settleme
 >
 > **Fill Limits**: The maximum number of fills on a single order or mass quote is **2000 fills for single-leg instruments** and **400 fills for combo instruments**.
 
+### Multi-part fill messages
+
+Order entry messages that carry fills are kept under a maximum message size of 60,000 bytes. From schema version `24`, an event whose fills do not fit in one message is sent as a first message followed by one or more continuation messages, similar to [`OrdersCanceled`](https://docs.deribit.com/starbase/unsolicited-events#orderscanceled-310) for mass cancels.
+
+| First message | Continuation |
+| - | - |
+| [`NewOrderResponse` (200)](https://docs.deribit.com/starbase/placing-new-order#neworderresponse-200) | [`OrderFillsContinued` (316)](https://docs.deribit.com/starbase/unsolicited-events#orderfillscontinued-316) |
+| [`AmendOrderResponse` (210)](https://docs.deribit.com/starbase/amending-order#amendorderresponse-210) | [`OrderFillsContinued` (316)](https://docs.deribit.com/starbase/unsolicited-events#orderfillscontinued-316) |
+| [`OrderPlaced` (312)](https://docs.deribit.com/starbase/unsolicited-events#orderplaced-312) | [`OrderFillsContinued` (316)](https://docs.deribit.com/starbase/unsolicited-events#orderfillscontinued-316) |
+| [`MassQuoteResponse` (230)](https://docs.deribit.com/starbase/mass-quotes#massquoteresponse-230) | [`MassQuoteFillsContinued` (318)](https://docs.deribit.com/starbase/unsolicited-events#massquotefillscontinued-318) |
+| [`MassQuoteOrdersPlaced` (314)](https://docs.deribit.com/starbase/unsolicited-events#massquoteordersplaced-314) | [`MassQuoteFillsContinued` (318)](https://docs.deribit.com/starbase/unsolicited-events#massquotefillscontinued-318) |
+
+* The first message carries the **final** order or quote state (`totalFilled`, `status`, quote and order rows) and as many fills as fit. Its `messageFlags.isLastMessage` is unset
+* The continuations follow immediately, to the same sessions, and carry only the remaining fills and their legs. A fill and its legs are always in the same message
+* `messageFlags.isLastMessage` is set on the last message. A response that fits in one message has it set on that message
+* Keep the first message until the last continuation arrives before you reconcile fills. The sum of `fillQty` across all the messages equals the fill quantity of the event
+
+Sessions that negotiate a schema version below `24` do not receive `messageFlags` or the continuation messages. In the rare case of an overflow they receive only the first message: its order state covers every fill, but its fills groups hold only the fills that fit. Move to schema version `24` to receive every fill.
+
+Resting-order fills in [`OrderFilled` (300)](https://docs.deribit.com/starbase/unsolicited-events#orderfilled-300) are not continued this way. A large maker fill event is sent as several self-contained `OrderFilled` messages, with no `isLastMessage` flag.
+
 ## Rejection Reason Codes
 
 Reject messages in the Starbase Binary API include a `reason` field that indicates why the request was rejected. The following table lists all possible rejection reason codes:
@@ -227,7 +249,7 @@ Reject messages in the Starbase Binary API include a `reason` field that indicat
 | `29` | `MEMBER_SPEED_BUMP_LIMIT_EXCEEDED` | Member has too many live speed-bumped orders. The default cap is 50 per member per speed bump configuration. See [Member Speed Bump Limit](https://docs.deribit.com/starbase/speed-bumps.md#member-speed-bump-limit) |
 | `30` | `MMP_MIN_FREEZE_TIME_NOT_ELAPSED` | MMP minimum freeze duration not yet elapsed |
 | `31` | `CANCEL_ONLY` | Only cancel-only orders can be submitted. While global algo cancel-only mode is active, new algo parent submissions are rejected with this reason. Added in schema version `18`. |
-| `34` | `SPEED_BUMPED` | The order or quote side is queued in the speed bump and cannot be amended. Used in `AmendOrderReject` and in `MassQuoteResponse` with status `1` (Unmodified). Added in schema version `23`. See [Amending speed-bumped orders and quotes](https://docs.deribit.com/starbase/upcoming/speed-bumps.md#amending-speed-bumped-orders-and-quotes) |
+| `34` | `SPEED_BUMPED` | The order or quote side is queued in the speed bump and cannot be amended. Used in `AmendOrderReject` and in `MassQuoteResponse` with status `1` (Unmodified). Added in schema version `23`. See [Amending speed-bumped orders and quotes](https://docs.deribit.com/starbase/speed-bumps.md#amending-speed-bumped-orders-and-quotes) |
 
 These rejection reason codes are used in the following reject messages:
 
@@ -269,7 +291,7 @@ Used in:
 * [`NewOrderResponse`](https://docs.deribit.com/starbase/placing-new-order#neworderresponse), Field 14 (`cancelReason`)
 * [`AmendOrderResponse`](https://docs.deribit.com/starbase/amending-order#amendorderresponse), Field 13 (`cancelReason`)
 * [`OrderPlaced`](https://docs.deribit.com/starbase/unsolicited-events#orderplaced-312), `cancelReason` field
-* [`OrdersCanceled`](https://docs.deribit.com/starbase/unsolicited-events#orderscanceled-310), Field 3 (`cancelReason`)
+* [`OrdersCanceled`](https://docs.deribit.com/starbase/unsolicited-events#orderscanceled-310), Field 12 (`cancelReason`)
 * [`MassQuoteOrdersPlaced`](https://docs.deribit.com/starbase/unsolicited-events#massquoteordersplaced-314), `cancelReason` field (per quote entry)
 
 
@@ -278,5 +300,5 @@ Used in:
 - [Creating a Starbase API Key](https://docs.deribit.com/starbase/creating-api-key.md)
 - [Starbase Connectivity Quickstart](https://docs.deribit.com/starbase/quickstart.md)
 - [Multicast Retransmit Gateway](https://docs.deribit.com/starbase/retransmit-gateway.md)
-- [Starbase API Changelog](https://docs.deribit.com/changelogs/starbase.md)
 - [Starbase Market Maker Protection (MMP)](https://docs.deribit.com/starbase/mmp.md)
+- [Starbase Reference Data and Instrument Definitions](https://docs.deribit.com/starbase/reference-data.md)

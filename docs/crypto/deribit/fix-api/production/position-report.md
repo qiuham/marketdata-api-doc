@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/position-report
 api_type: FIX
-updated_at: 2026-12-14 19:04:45.262483
+updated_at: 2026-12-15 19:07:31.344183
 ---
 
 # Position Report(AP) (Production FIX API)
@@ -37,7 +37,7 @@ response to a [`Request For Positions`(`AN`)](https://docs.deribit.com/fix-api/p
 | =>54 | `Side` | char | No | Side of order.Possible values: <ul><li>`1` = Buy,</li> <li>`2` = Sell</li></ul> |
 | =>730 | `SettlPrice` | Price | No | Average price |
 | =>96 | `RawData` | String | No | Additional info, semi-colon separated: maintenance margin;initial margin;floating P/L |
-| =>100088 | `DeribitLiquidationPrice` | Price | No | Estimated liquidation price |
+| =>100088 | `DeribitLiquidationPrice` | Price | No | Deprecated. Always `0.0` |
 | =>100089 | `DeribitSizeInCurrency` | Qty | No | Size in the underlying currency, for example BTC or ETH |
 
 

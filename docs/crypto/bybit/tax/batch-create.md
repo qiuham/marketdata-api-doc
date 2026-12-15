@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/tax/batch-create
 api_type: REST
-updated_at: 2026-12-14 18:56:57.900723
+updated_at: 2026-12-15 18:57:41.175827
 ---
 
 # Batch Request Export Reports

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#affiliate-rest-api-get-performance-summary
 anchor_id: affiliate-rest-api-get-performance-summary
 api_type: REST
-updated_at: 2026-12-14 19:03:32.413097
+updated_at: 2026-12-15 19:06:08.097814
 ---
 
 # Get performance summary
@@ -37,13 +37,15 @@ periodType | String | No | Stats window for all summary fields except `uTime`.
 `today`  
 `this_week`  
 `custom`: pass `begin` and `end` to define a custom window.  
-The default is `total`.  
-begin | String | Conditional | Custom stats-window start, Unix timestamp in millisecond format. Required when `periodType=custom`, together with `end`. Inclusive.  
-end | String | Conditional | Custom stats-window end, Unix timestamp in millisecond format. Required when `periodType=custom`, together with `begin`. Inclusive.  
+When omitted, defaults to `custom` if both `begin` and `end` are supplied, otherwise `total` if neither is supplied.  
+begin | String | Conditional | Custom statistics start date, supplied as a Unix timestamp in milliseconds. The server extracts its UTC calendar date; the time of day is not used for statistics. The extracted start date is included. Required when `periodType=custom`, together with `end`.  
+end | String | Conditional | Custom statistics end date, supplied as a Unix timestamp in milliseconds. The server extracts its UTC calendar date; the time of day is not used for statistics. The extracted end date is included, even if the timestamp is midnight. Required when `periodType=custom`, together with `begin`.  
   
 When `periodType=custom`, supply both `begin` and `end`. Supplying only one returns `50014`.  
 For all other `periodType` values, server-defined windows are used; passing `begin` or `end` together with an explicit non-`custom` `periodType` is rejected as a parameter error.  
 `periodType` / `begin` / `end` filter the statistics window for all summary fields (`inviteeCnt`, `depAmt`, `details.*`). `uTime` always reflects the latest data snapshot regardless of the window.
+
+Custom statistics are date-based, not an intraday timestamp-range query. UTC date extraction does not change the underlying UTC+8 business-day aggregation. See CPS statistics date granularity for examples and inclusive-end behavior.
 
 Query parameters not listed above are rejected as a parameter error.
 
@@ -100,8 +102,8 @@ details | Array of objects | One entry per instrument bucket.
 `BSC`  
 > firstTraderCnt | String | Count of invitees whose lifetime-first trade occurred within the selected window, scoped to this `commissionCategory`. Each invitee can contribute at most once in their lifetime.  
 > traderCnt | String | Number of invitees who traded in this `commissionCategory` bucket within the selected window. Period-scoped.  
-> vol | String | Trading volume in this `commissionCategory` bucket within the selected window, unit in `USDT`. Period-scoped — distinct from `totalVol` on `/invitee/list` and `/sub-affiliate/list` which is lifetime cumulative.  
-> commission | String | Commission earned in this `commissionCategory` bucket within the selected window, unit in `USDT`. Period-scoped — distinct from `totalCommission` on other endpoints which is lifetime cumulative.
+> vol | String | Trading volume in this `commissionCategory` bucket within the selected statistics window, unit in `USDT`.  
+> commission | String | Commission earned in this `commissionCategory` bucket within the selected statistics window, unit in `USDT`.
 
 ---
 
@@ -136,13 +138,15 @@ periodType | String | 否 | 统计窗口（仅 `uTime` 不受影响）。
 `today`  
 `this_week`  
 `custom`：自定义窗口，需配合 `begin` 与 `end` 使用。  
-默认为 `total`  
-begin | String | 条件必填 | 自定义统计窗口起始时间，Unix时间戳的毫秒数格式。当 `periodType=custom` 时必填，需与 `end` 同时传入。包含端点。  
-end | String | 条件必填 | 自定义统计窗口结束时间，Unix时间戳的毫秒数格式。当 `periodType=custom` 时必填，需与 `begin` 同时传入。包含端点。  
+省略时，若同时传入 `begin` 与 `end` 则按 `custom` 处理；若两者都不传则按 `total` 处理。  
+begin | String | 条件必填 | 自定义统计起始日期，以 Unix 毫秒时间戳传入。服务端按 UTC 提取日历日期，日内时间部分不参与统计筛选，包含提取后的起始日期。当 `periodType=custom` 时必填，需与 `end` 同时传入。  
+end | String | 条件必填 | 自定义统计结束日期，以 Unix 毫秒时间戳传入。服务端按 UTC 提取日历日期，日内时间部分不参与统计筛选；即使传入零点，也包含提取后的结束日期。当 `periodType=custom` 时必填，需与 `begin` 同时传入。  
   
 当 `periodType=custom` 时，需同时传 `begin` 和 `end`，仅传一个会返回 `50014`。  
 其他 `periodType` 值使用服务端预设窗口；显式传入非 `custom` 的 `periodType` 时若同时传入 `begin` 或 `end`，将作为参数错误被拒绝。  
 `periodType` / `begin` / `end` 仅作用于 `inviteeCnt`、`depAmt`、`details.*` 等汇总字段，`uTime` 始终返回最新数据快照时间，与窗口无关。
+
+自定义统计按日期查询，不支持按日内时间戳区间统计。按 UTC 提取日期不会改变底层 UTC+8 业务日聚合口径，日期示例及结束日期包含规则见 CPS 统计日期粒度。
 
 传入上表未列出的请求参数将作为参数错误被拒绝。
 
@@ -199,5 +203,5 @@ details | Array of objects | 按业务类别拆分的明细，每个类别一条
 `BSC`：返佣业务  
 > firstTraderCnt | String | 在选定窗口内首次交易的直客数（按 `commissionCategory` 维度）。每个直客在生命周期内最多统计一次。  
 > traderCnt | String | 选定窗口内在该 `commissionCategory` 下产生交易的直客数。按窗口统计。  
-> vol | String | 选定窗口内该 `commissionCategory` 下的交易量，单位为 `USDT`。按窗口统计——区别于 `/invitee/list`、`/sub-affiliate/list` 中的 `totalVol`（生命周期累计）。  
-> commission | String | 选定窗口内该 `commissionCategory` 下的返佣，单位为 `USDT`。按窗口统计——区别于其他接口中的 `totalCommission`（生命周期累计）。
+> vol | String | 选定统计窗口内该 `commissionCategory` 下的交易量，单位为 `USDT`。  
+> commission | String | 选定统计窗口内该 `commissionCategory` 下的返佣，单位为 `USDT`。

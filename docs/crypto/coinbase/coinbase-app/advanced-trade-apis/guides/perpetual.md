@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/perpetual
 api_type: Guide
-updated_at: 2026-12-14 18:59:58.817162
+updated_at: 2026-12-15 19:02:40.982755
 ---
 
 # Advanced Trade INTX Perpetuals — Retired
@@ -10,11 +10,9 @@ updated_at: 2026-12-14 18:59:58.817162
 **Retired.** INTX perpetuals trading through the Advanced Trade API ended on October 1, 2026. International derivatives now trade on the [Deribit-powered gateway](/coinbase-app/advanced-trade-apis/guides/derivatives/overview).The INTX perpetuals endpoints below no longer serve derivatives trading, and this page is kept for reference only. To trade, build against the new gateway. See the [Migration Overview](/coinbase-app/advanced-trade-apis/guides/derivatives/overview).
 
 The Advanced Trade API supported trading INTX perpetuals via the following endpoints (for users in eligible regions):
-
-  * [Order Management](/api-reference/advanced-trade-api/rest-api/orders/create-order)
-  * [Market Data](/api-reference/advanced-trade-api/rest-api/products/get-best-bid-ask)
-  * [Perpetuals-specific](/api-reference/advanced-trade-api/rest-api/perpetuals/get-perpetuals-portfolio-summary)
-
+    * [Order Management](/api-reference/advanced-trade-api/rest-api/orders/create-order)
+    * [Market Data](/api-reference/advanced-trade-api/rest-api/products/get-best-bid-ask)
+    * [Perpetuals-specific](/api-reference/advanced-trade-api/rest-api/perpetuals/get-perpetuals-portfolio-summary)
 For an overview of our perpetual futures trading offering, see the Coinbase [help pages](https://help.coinbase.com/en/coinbase/trading-and-funding/derivatives/pf-intro).
 
 eligibilityTo use the Advanced Trade API, you must be in an eligible region and successfully onboard. In addition, all perpetual orders are subject to a 10 USDC min notional value.
@@ -54,10 +52,9 @@ Currently, we offer low promotional fee rates of 0.00% maker and 0.03% taker.
 ## Quick Start
 
 Make your first perpetual futures trade with the following steps:
-
-  1. Onboard via [Advanced Trade UI](https://www.coinbase.com/advanced-trade/perpetuals/BTC-PERP-INTX).
-  2. [Transfer Funds](/api-reference/advanced-trade-api/rest-api/portfolios/move-portfolios-funds) to your Perpetuals Portfolio.
-  3. [List Perpetual Futures](/api-reference/advanced-trade-api/rest-api/products/get-product) products offered by Coinbase with `product_type` as `future` and `contract_expiry_type` as `perpetual`.
-  4. Get a summary of your [Perpetuals Portfolio](/api-reference/advanced-trade-api/rest-api/perpetuals/get-perpetuals-portfolio-summary)
-  5. [Create an Order](/api-reference/advanced-trade-api/rest-api/orders/create-order) to buy or sell a perpetual futures contract.
-  6. [List your open positions](/api-reference/advanced-trade-api/rest-api/perpetuals/list-perpetuals-positions) and track your margin health.
+    1. Onboard via [Advanced Trade UI](https://www.coinbase.com/advanced-trade/perpetuals/BTC-PERP-INTX).
+    2. [Transfer Funds](/api-reference/advanced-trade-api/rest-api/portfolios/move-portfolios-funds) to your Perpetuals Portfolio.
+    3. [List Perpetual Futures](/api-reference/advanced-trade-api/rest-api/products/get-product) products offered by Coinbase with `product_type` as `future` and `contract_expiry_type` as `perpetual`.
+    4. Get a summary of your [Perpetuals Portfolio](/api-reference/advanced-trade-api/rest-api/perpetuals/get-perpetuals-portfolio-summary)
+    5. [Create an Order](/api-reference/advanced-trade-api/rest-api/orders/create-order) to buy or sell a perpetual futures contract.
+    6. [List your open positions](/api-reference/advanced-trade-api/rest-api/perpetuals/list-perpetuals-positions) and track your margin health.

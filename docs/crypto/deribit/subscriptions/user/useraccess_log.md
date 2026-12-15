@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/user/useraccess_log
 api_type: WebSocket
-updated_at: 2026-12-14 19:04:44.001520
+updated_at: 2026-12-15 19:07:30.276878
 ---
 
 # user.access_log

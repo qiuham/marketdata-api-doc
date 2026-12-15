@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/margin-rest/market/get-markets'
-updated_at: 2026-12-14
+updated_at: 2026-12-15
 ---
 
 # Get Markets
@@ -326,6 +326,15 @@ components:
           description: >
             Asset class grouping for this market. New asset classes may be added
             over time. Omitted when the market has no assigned class.
+        image_url:
+          type: string
+          x-omitempty: true
+          x-go-type-skip-optional-pointer: true
+          description: >
+            URL of an image for this market, such as the logo of its underlying
+            asset. Omitted when the market has no image.
+          example: >-
+            https://assets.kalshi.com/app_casual/margin_images/2026-09-24/KXBTCPERP.webp
         product_metadata:
           type: object
           additionalProperties: true

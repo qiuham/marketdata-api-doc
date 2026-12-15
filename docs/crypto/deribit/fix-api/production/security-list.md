@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/security-list
 api_type: FIX
-updated_at: 2026-12-14 19:04:44.679426
+updated_at: 2026-12-15 19:07:30.959479
 ---
 
 # Security List(y) (Production FIX API)
@@ -34,6 +34,7 @@ identify them.
 | =>55 | `Symbol` | String | No | Common, "human understood" representation of the security, e.g., **BTC-28JUL17**, see instrument naming convention below for more details |
 | =>107 | `SecurityDesc` | String | No | Free form security description: 'future', 'option', 'future\_combo', 'option\_combo' and various indexes |
 | =>167 | `SecurityType` | String | No | Describes type of security. Possible values: <ul><li>`FXSPOT` for currency exchange spot</li><li>`FUT` for futures,</li><li> `OPT` for options,</li> <li> `FUTCO` for future combo,</li> <li>`OPTCO` for option combo</li><li>`INDEX` for indexes</li></ul>  |
+| =>310 | `UnderlyingSecurityType` | String | No | Underlying asset class of the instrument.Possible values:<ul><li>`CRYPTO`</li><li>`COMMODITY`</li><li>`EQUITY`</li></ul> |
 | =>201 | `PutOrCall` | int | No | Indicates whether an Option is for a put or call. Only for Options.Possible values:<ul><li> `0` = put,</li> <li> `1` = call </li></ul> |
 | =>202 | `StrikePrice` | Price | No | Strike price |
 | =>947 | `StrikeCurrency` | String | No | Strike currency |

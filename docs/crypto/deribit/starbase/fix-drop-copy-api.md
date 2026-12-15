@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/fix-drop-copy-api
 api_type: Starbase
-updated_at: 2026-12-14 19:04:46.640196
+updated_at: 2026-12-15 19:07:32.740294
 ---
 
 # Starbase FIX Drop Copy API

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/block-trading-api
 api_type: Guide
-updated_at: 2026-12-14 19:04:42.053454
+updated_at: 2026-12-15 19:07:28.074053
 ---
 
 # Block Trading

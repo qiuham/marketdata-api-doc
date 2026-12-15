@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data-websocket-liquidation-orders-channel
 anchor_id: public-data-websocket-liquidation-orders-channel
 api_type: WebSocket
-updated_at: 2026-12-14 19:03:30.855931
+updated_at: 2026-12-15 19:06:05.104819
 ---
 
 # Liquidation orders channel

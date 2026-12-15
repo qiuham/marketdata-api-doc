@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data-rest-api-get-events
 anchor_id: public-data-rest-api-get-events
 api_type: REST
-updated_at: 2026-12-14 19:03:30.444267
+updated_at: 2026-12-15 19:06:04.344027
 ---
 
 # Get events

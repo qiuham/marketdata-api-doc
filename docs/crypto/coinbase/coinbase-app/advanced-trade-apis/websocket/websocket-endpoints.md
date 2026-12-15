@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/websocket/websocket-endpoints
 api_type: WebSocket
-updated_at: 2026-12-14 18:59:59.555971
+updated_at: 2026-12-15 19:02:41.630077
 ---
 
 # Advanced Trade WebSocket Endpoints
@@ -11,9 +11,9 @@ WebSocket channels for Advanced Trade across spot, US derivatives, and Global De
 
 Public and private channels use different hosts on each venue.
 
-  * Spot and US Derivatives
+    * Spot and US Derivatives
 
-  * Global Derivatives
+    * Global Derivatives
 
 ## API Reference
 
@@ -45,9 +45,9 @@ Endpoint| Description
   
 #### Notes
 
-  * A JWT is not required.
-  * Most channels close within 60-90 seconds when no updates arrive. Subscribe to `heartbeats` to keep the connection open.
-  * `-USDC` product IDs other than `USDT-USDC` and `EURC-USDC` return the same data as the matching `-USD` product.
+    * A JWT is not required.
+    * Most channels close within 60-90 seconds when no updates arrive. Subscribe to `heartbeats` to keep the connection open.
+    * `-USDC` product IDs other than `USDT-USDC` and `EURC-USDC` return the same data as the matching `-USD` product.
 
 * * *
 
@@ -68,9 +68,9 @@ Endpoint| Description
   
 #### Notes
 
-  * A CDP JWT is required. See [WebSocket authentication](/coinbase-app/advanced-trade-apis/websocket/websocket-authentication).
-  * The `user` channel is the only one that accepts `-USDC` product IDs.
-  * If `advanced-trade-ws-user` is your primary connection, use `advanced-trade-ws` as a failover.
+    * A CDP JWT is required. See [WebSocket authentication](/coinbase-app/advanced-trade-apis/websocket/websocket-authentication).
+    * The `user` channel is the only one that accepts `-USDC` product IDs.
+    * If `advanced-trade-ws-user` is your primary connection, use `advanced-trade-ws` as a failover.
 
 ## API Reference
 
@@ -115,10 +115,10 @@ Endpoint| Description
   
 #### Notes
 
-  * Subscribe with `public/subscribe`. No authentication.
-  * Every public stream uses this host. Private channels are on the private URL below.
-  * HTTP methods such as `public/get_index_price` run on the main WebSocket only, not this host.
-  * Channel names such as `quote.BTC-PERPETUAL` go in `params.channels` on the subscribe call.
+    * Subscribe with `public/subscribe`. No authentication.
+    * Every public stream uses this host. Private channels are on the private URL below.
+    * HTTP methods such as `public/get_index_price` run on the main WebSocket only, not this host.
+    * Channel names such as `quote.BTC-PERPETUAL` go in `params.channels` on the subscribe call.
 
 * * *
 
@@ -160,8 +160,8 @@ Endpoint| Description
   
 #### Notes
 
-  * This is a different host from the public WebSocket.
-  * HTTP methods from REST Endpoints run on this connection only. They are not available on the public streams host.
-  * Subscribe with `private/subscribe` after `public/auth`.
-  * A `.raw` interval needs a private connection, so those channels stay on the private host.
-  * A public `public/subscribe` on this host is rejected (`-32601`).
+    * This is a different host from the public WebSocket.
+    * HTTP methods from REST Endpoints run on this connection only. They are not available on the public streams host.
+    * Subscribe with `private/subscribe` after `public/auth`.
+    * A `.raw` interval needs a private connection, so those channels stay on the private host.
+    * A public `public/subscribe` on this host is rejected (`-32601`).

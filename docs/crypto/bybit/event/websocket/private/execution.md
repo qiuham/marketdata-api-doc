@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/event/websocket/private/execution
 api_type: WebSocket
-updated_at: 2026-12-14 18:55:36.699436
+updated_at: 2026-12-15 18:55:29.050297
 ---
 
 # Execution

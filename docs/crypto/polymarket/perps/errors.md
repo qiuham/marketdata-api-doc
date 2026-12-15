@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/perps/errors'
-updated_at: 2026-12-14
+updated_at: 2026-12-15
 ---
 
 # Errors
@@ -130,6 +130,18 @@ on. A cap can stop an order after a partial fill.
 | `strict_isolated_cross_exposure` | The market requires isolated margin and refuses cross exposure. |
 | `strict_isolated_margin_removal` | The market's strict isolated mode refuses this margin removal. |
 | `instrument_post_only` | The market currently accepts post-only orders only. |
+
+## Scheduled Opening Errors
+
+A market can be listed before trading starts. It shows as enabled with a price
+and has an `opens_at` field in Unix milliseconds.
+
+| Error | Condition |
+| - | - |
+| `instrument_not_open` | The market's `opens_at` time has not passed, so every order is refused. At `opens_at`, the market opens in post-only mode. |
+
+Treat `instrument_not_open` as "not yet" rather than a failure, or wait for
+`opens_at` before quoting.
 
 ## Stale Mark Price Errors
 

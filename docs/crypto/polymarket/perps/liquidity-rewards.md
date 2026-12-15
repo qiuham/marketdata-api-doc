@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/perps/liquidity-rewards'
-updated_at: 2026-12-14
+updated_at: 2026-12-15
 ---
 
 # Liquidity Rewards
@@ -67,10 +67,13 @@ Eligible Pre-IPO listings also offer a separate
 [New Listing Quoting Bonus](#pre-ipo-new-listing-quoting-bonus).
 
 Ramp, Revolut, and Stripe are scheduled to open in post-only mode on
-December 11, 2026 at 10:00 AM ET (15:00 UTC). DeepSeek is targeted for
-December 14, 2026. These upcoming listings will join the shared Pre-IPO pool
+December 11, 2026 at 10:00 AM ET (15:00 UTC). These upcoming listings will join
+the shared Pre-IPO pool
 and use the same seven-day listing bonus structure. They are not included
 in the active-market counts above.
+
+DeepSeek’s listing bonus is active. It is scheduled to join the shared Pre-IPO
+pool on December 15, 2026 at 7:00 AM ET (12:00 UTC).
 
 The asset tiers below classify markets for liquidity rewards. They are
 separate from the trading-volume tiers used to determine fees.
@@ -256,6 +259,7 @@ qualifying firm receives the bonus.
 | Markets | Bonus Window |
 | - | - |
 | PERPLEXITY, COGNITION, ANDURIL | December 9, 2026 at 7:00 AM ET (12:00 UTC) – December 16, 2026 at 7:00 AM ET (12:00 UTC) |
+| DEEPSEEK | December 14, 2026 at 7:00 AM ET (12:00 UTC) – December 21, 2026 at 7:00 AM ET (12:00 UTC) |
 
 Each bonus day runs from 12:00 UTC to 12:00 UTC, matching the liquidity
 pool reward periods.

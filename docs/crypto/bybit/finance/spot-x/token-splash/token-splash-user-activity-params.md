@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/spot-x/token-splash/token-splash-user-activity-params
 api_type: REST
-updated_at: 2026-12-14 18:56:06.599524
+updated_at: 2026-12-15 18:56:27.042000
 ---
 
 # Get Token Splash User Activity Params

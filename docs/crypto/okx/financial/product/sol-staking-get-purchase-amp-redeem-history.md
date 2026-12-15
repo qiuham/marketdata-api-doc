@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#financial-product-sol-staking-get-purchase-amp-redeem-history
 anchor_id: financial-product-sol-staking-get-purchase-amp-redeem-history
 api_type: API
-updated_at: 2026-12-14 19:03:32.026051
+updated_at: 2026-12-15 19:06:07.317007
 ---
 
 # GET / Purchase&Redeem history

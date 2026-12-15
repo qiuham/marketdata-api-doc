@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/investment-and-services-crypto-loan/api/rest-api
 api_type: REST
-updated_at: 2026-12-14 18:54:29.082846
+updated_at: 2026-12-15 18:53:53.781296
 ---
 
 # Crypto Loan REST API

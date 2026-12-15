@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/stock
 api_type: REST
-updated_at: 2026-12-14 19:01:02.320415
+updated_at: 2026-12-15 19:03:49.558191
 ---
 
 # Stock

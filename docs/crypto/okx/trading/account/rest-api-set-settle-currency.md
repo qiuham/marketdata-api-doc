@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-set-settle-currency
 anchor_id: trading-account-rest-api-set-settle-currency
 api_type: REST
-updated_at: 2026-12-14 19:03:26.294928
+updated_at: 2026-12-15 19:05:56.377360
 ---
 
 # Set settle currency

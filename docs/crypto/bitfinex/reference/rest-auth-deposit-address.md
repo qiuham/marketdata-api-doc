@@ -10,16 +10,18 @@ provider_name: Bitfinex
 product: api
 product_id: bitfinex
 source_url: 'https://docs.bitfinex.com/reference/rest-auth-deposit-address'
-updated_at: 2026-12-14
+updated_at: 2026-12-15
 ---
 
 # Deposit Address
 
 Retrieve your deposit address or generate a new deposit address for a specific currency and wallet.
 
-> 📘 Tag/Memo/Payment\_ID
->
-> For currencies that require a tag, memo, or payment ID, the endpoint will provide these. The deposit address cannot be retrieved through this endpoint, but you can find it on your deposit page on the website. The deposit address is always the same; the tag, memo, or payment ID is used to direct your deposit to the correct account and wallet.
+<Callout icon="📘" theme="info">
+  ### Tag/Memo/Payment_ID
+
+  For currencies that use a shared deposit address in combination with a tag/memo/payment ID, the shared address will be returned in the \[5] POOL_ADDRESS field while the tag/memo/payment ID is returned in the \[4] ADDRESS field.&#x20;
+</Callout>
 
 #### Response data
 
@@ -39,13 +41,13 @@ Retrieve your deposit address or generate a new deposit address for a specific c
       <td>[0]</td>
       <td>MTS</td>
       <td>int</td>
-      <td>Seconds epoch timestamp of notification</td>
+      <td>Millisecond timestamp</td>
     </tr>
     <tr>
       <td>[1]</td>
       <td>TYPE</td>
       <td>string</td>
-      <td>Notification's type ("on-req")</td>
+      <td>Notification's type ("acc_dep")</td>
     </tr>
     <tr>
       <td>[2]</td>
@@ -257,8 +259,7 @@ Retrieve your deposit address or generate a new deposit address for a specific c
               }
             }
           }
-        },
-        "deprecated": false
+        }
       }
     }
   },

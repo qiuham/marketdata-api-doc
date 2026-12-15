@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/total-members-assets
 api_type: REST
-updated_at: 2026-12-14 18:55:14.141308
+updated_at: 2026-12-15 18:54:55.792825
 ---
 
 # Get Total Members Assets

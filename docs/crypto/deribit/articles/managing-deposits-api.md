@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/managing-deposits-api
 api_type: Guide
-updated_at: 2026-12-14 19:04:41.877122
+updated_at: 2026-12-15 19:07:27.823240
 ---
 
 # Managing Deposits

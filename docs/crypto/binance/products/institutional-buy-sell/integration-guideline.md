@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/institutional-buy-sell/integration-guideline
 api_type: Guide
-updated_at: 2026-12-14 18:35:43.589262
+updated_at: 2026-12-15 18:37:01.984085
 ---
 
 # Institutional Crypto Buy/Sell Solution — Integration Guideline

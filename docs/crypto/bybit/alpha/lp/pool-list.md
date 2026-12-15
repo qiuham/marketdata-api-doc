@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/alpha/lp/pool-list
 api_type: REST
-updated_at: 2026-12-14 18:54:53.704278
+updated_at: 2026-12-15 18:54:25.989965
 ---
 
 # Get LP Pool List

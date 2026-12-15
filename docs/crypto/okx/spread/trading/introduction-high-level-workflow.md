@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#spread-trading-introduction-high-level-workflow
 anchor_id: spread-trading-introduction-high-level-workflow
 api_type: API
-updated_at: 2026-12-14 19:03:29.799308
+updated_at: 2026-12-15 19:06:03.084949
 ---
 
 # High Level Workflow

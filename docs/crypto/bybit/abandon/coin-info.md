@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/abandon/coin-info
 api_type: REST
-updated_at: 2026-12-14 18:54:39.208978
+updated_at: 2026-12-15 18:54:05.300979
 ---
 
 # Get Lending Coin Info

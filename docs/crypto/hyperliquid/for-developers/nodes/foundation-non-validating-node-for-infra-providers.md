@@ -10,7 +10,7 @@ provider_name: Hyperliquid
 product: api
 product_id: hyperliquid
 source_url: 'https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/nodes/foundation-non-validating-node-for-infra-providers'
-updated_at: 2026-12-14
+updated_at: 2026-12-15
 ---
 
 # Foundation non-validating node for infra providers
@@ -24,6 +24,7 @@ Builders should be able to connect to any of the infrastructure providers' peeri
 * Allium - <https://docs.allium.so/nodes/hyperliquid-sentry-peer>
 * Altitude - <https://docs.reachaltitude.xyz/rpc/hyperliquid-node-peering>
 * ASXN - <https://hyperscreener.asxn.xyz/direct-sentry-peering>
+* CoinAPI - <a href="https://www.coinapi.io/products/hyperliquid/docs/hyperpeering" target="_blank"><https://www.coinapi.io/products/hyperliquid/docs/hyperpeering></a>
 * DoubleZero - <https://docs.doublezero.xyz/hyperliquid>
 * Dwellir - <https://www.dwellir.com/docs/hyperliquid/peering>
 * Hydromancer - <https://docs.hydromancer.xyz/peering>

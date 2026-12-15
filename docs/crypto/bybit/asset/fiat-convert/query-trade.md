@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/fiat-convert/query-trade
 api_type: REST
-updated_at: 2026-12-14 18:55:11.435064
+updated_at: 2026-12-15 18:54:51.602206
 ---
 
 # Get Convert Status

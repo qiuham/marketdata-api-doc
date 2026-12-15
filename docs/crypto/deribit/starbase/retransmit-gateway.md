@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/retransmit-gateway
 api_type: Starbase
-updated_at: 2026-12-14 19:04:47.100969
+updated_at: 2026-12-15 19:07:33.421603
 ---
 
 # Multicast Retransmit Gateway

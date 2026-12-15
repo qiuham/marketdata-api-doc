@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/mass-quotes
 api_type: Starbase
-updated_at: 2026-12-14 19:04:46.154723
+updated_at: 2026-12-15 19:07:32.259233
 ---
 
 # Mass Quotes
@@ -62,6 +62,18 @@ Each side of a quote entry is handled independently. When a side already has a r
 
 Any update other than leaving the side unchanged is a full replenishment of the side: the resulting resting quantity is the quantity sent (or the last quoted quantity if `NULL_QUANTITY`), regardless of fills since the previous quote. For example, quote 100, receive 12 in fills (88 resting), then send `NULL_QUANTITY` with a new price: 100 rests at the new price, so the side can be filled for up to 112 in total across the two quotes. To keep only the remaining size working, send the remaining quantity (88).
 
+### Speed-bumped quote sides
+
+The update rules above do not apply to a side that is queued in the speed bump:
+
+* A change of price or quantity, including a quantity reduction at the same price, is not applied. The side is reported with `bidStatus` / `askStatus` = `1` (Unmodified) and `bidRejectReason` / `askRejectReason` = `34` (`SPEED_BUMPED`), and the queued quote is left unchanged
+* Re-sending the same price and quantity returns `1` (Unmodified) with no reject reason
+* Quantity `0` converts the side to IOC, like a cancel
+* If the request fails validation (bid at or above ask, or an invalid quantity), the speed-bumped side is converted to IOC and reported `8` (Queued) with no reject reason. It can still trade at its existing price when released. The other side is rejected and its resting quote cancelled
+* If the request trips MMP, speed-bumped sides in the request are converted to IOC and reported `8` (Queued)
+
+The other side of the quote is processed normally and can rest at or through the speed-bumped side's price. On release, the speed-bumped side matches like a new order, and [self-match prevention](https://docs.deribit.com/starbase/smp.md) cancels it if it would trade against your own quote. See [Amending speed-bumped orders and quotes](https://docs.deribit.com/starbase/speed-bumps.md#amending-speed-bumped-orders-and-quotes).
+
 ### MassQuoteRequest (130)
 
 Place buy and/or sell orders for up to 15 instruments in one message.
@@ -117,7 +129,9 @@ The table below outlines the content of fields 13/14 (`bidFlags`/`askFlags`, typ
 
 Acknowledges the successful execution of a `MassQuoteRequest`. Quotes do not have a separate fillAmount and amount. A quote's amount will always be what's still available for execution. As such, in a MassQuoteResponse, the amounts of the quotes returned will already incorporate the accompanying fills.
 
-Individual quote sides that aggress may be speed bumped, indicated by `bidStatus = 8` or `askStatus = 8` (Queued). Once the speed bump period expires, an unsolicited `MassQuoteOrdersPlaced` message is sent for the placed sides. See [Speed Bumps](https://docs.deribit.com/starbase/speed-bumps.md) for details.
+Individual quote sides that aggress may be speed bumped, indicated by `bidStatus = 8` or `askStatus = 8` (Queued). Once the speed bump period expires, an unsolicited `MassQuoteOrdersPlaced` message is sent for the placed sides. A rejected change to a speed-bumped side is reported as `1` (Unmodified) with reject reason `34` (`SPEED_BUMPED`). See [Speed-bumped quote sides](#speed-bumped-quote-sides) and [Speed Bumps](https://docs.deribit.com/starbase/speed-bumps.md).
+
+If the fills do not fit in one message, the `MassQuoteResponse` carries every quote row with its final state and as many fills as fit, with `messageFlags.isLastMessage` unset. The remaining fills follow in one or more [`MassQuoteFillsContinued` (318)](https://docs.deribit.com/starbase/unsolicited-events#massquotefillscontinued-318) messages with the same `correlationId` and `mmpGroupId`. See [Multi-part fill messages](https://docs.deribit.com/starbase/binary-api-reference.md#multi-part-fill-messages).
 
 | Field | Name | Type | Length | Description |
 | - | - | - | - | - |
@@ -127,40 +141,45 @@ Individual quote sides that aggress may be speed bumped, indicated by `bidStatus
 | 4 | correlationId | int64 | 8 | Client-assigned ID |
 | 5 | mmpGroupId | int64 | 8 | Identifier of MMP group |
 | 6 | receiveTime | int64 | 8 | Nanoseconds since epoch. Time of receipt of order on the gateway. |
-| 7 | blockLengthOfQuotes | uint16 | 2 | 76 (bytes) |
-| 8 | numberOfQuotes | uint16 | 2 | Number of quotes in repeating group. Maximum is 15. |
-| ->9 | instrumentId | int64 | 8 | Numeric instrument ID |
-| ->10 | bidOrderId | int64 | 8 | Numeric exchange assigned order ID |
-| ->11 | askOrderId | int64 | 8 | Numeric exchange assigned order ID |
-| ->12 | bidPrice | Price9 | 8 | Limit price of buy side (possibly different from submitted price if postOnly) |
-| ->13 | askPrice | Price9 | 8 | Limit price of sell side (possibly different from submitted price if postOnly) |
-| ->14 | bidQty | Decimal72 | 9 | Quantity remaining of buy side |
-| ->15 | askQty | Decimal72 | 9 | Quantity remaining of sell side |
-| ->16 | bidFilledQty | Decimal72 | 9 | Buy quantity filled |
-| ->17 | askFilledQty | Decimal72 | 9 | Sell quantity filled |
-| ->18 | bidStatus | int8 | 1 | `0`=Inactive `1`=Unmodified `2`=QuantityReduced `3`=Updated `4`=Filled `5`=CanceledByRequest `6`=CanceledByMmp `7`=CanceledBySelfMatch `8`=Queued |
-| ->19 | askStatus | int8 | 1 | Refer to bidStatus for possible values |
-| ->20 | bidRejectReason | int8 | 1 | Rejection reason code. See [Rejection Reason Codes](https://docs.deribit.com/starbase/binary-api-reference.md#rejection-reason-codes) for possible values. |
-| ->21 | askRejectReason | int8 | 1 | Rejection reason code. See [Rejection Reason Codes](https://docs.deribit.com/starbase/binary-api-reference.md#rejection-reason-codes) for possible values. |
-| 22 | blockLengthOfBidFills | uint16 | 2 | 32 (bytes) |
-| 23 | numberOfBidFills | uint16 | 2 | Indicates the length of the following repeating group containing all immediate buy fills when the order was submitted |
-| ->24 | matchId | int64 | 8 | Transaction ID representing match |
-| ->25 | instrumentId | int64 | 8 | Numeric instrument ID |
-| ->26 | fillPrice | Price9 | 8 | Price of fill |
-| ->27 | fillQty | Decimal72 | 9 | Quantity of fill |
-| 28 | blockLengthOfAskFills | uint16 | 2 | 32 (bytes) |
-| 29 | numberOfAskFills | uint16 | 2 | Indicates the length of the following repeating group containing all immediate sell fills when the order was submitted |
-| ->30 | matchId | int64 | 8 | Transaction ID representing match |
-| ->31 | instrumentId | int64 | 8 | Numeric instrument ID |
-| ->32 | fillPrice | Price9 | 8 | Price of fill |
-| ->33 | fillQuantity | Decimal72 | 9 | Quantity of fill |
-| 34 | blockLengthOfLegs | uint16 | 2 | 33 (bytes) |
-| 35 | numberOfLegs | uint16 | 2 | Indicates the length of the following repeating group containing all combo leg quantities and prices. Non-zero for trades on combo instruments only. |
-| ->36 | matchId | int64 | 8 | Transaction ID representing match. |
-| ->37 | instrumentId | int64 | 8 | Numeric instrument ID. |
-| ->38 | legPrice | Price9 | 8 | Price of this leg in the combo instrument |
-| ->39 | legQty | Decimal72 | 9 | Quantity of this leg in the combo instrument |
-| ->40 | legSide | int8 | 1 | `1`=BUY `-1`=SELL |
+| 7 | messageFlags | uint8 | 1 | Bit 0: `isLastMessage`. `1` when this message holds every fill. `0` when the remaining fills follow in [`MassQuoteFillsContinued` (318)](https://docs.deribit.com/starbase/unsolicited-events#massquotefillscontinued-318) messages. The quote and order state in this message is final in both cases. Added in schema version `24`. |
+| 8 | blockLengthOfQuotes | uint16 | 2 | 76 (bytes) |
+| 9 | numberOfQuotes | uint16 | 2 | Number of quotes in repeating group. Maximum is 15. |
+| ->10 | instrumentId | int64 | 8 | Numeric instrument ID |
+| ->11 | bidOrderId | int64 | 8 | Numeric exchange assigned order ID |
+| ->12 | askOrderId | int64 | 8 | Numeric exchange assigned order ID |
+| ->13 | bidPrice | Price9 | 8 | Limit price of buy side (possibly different from submitted price if postOnly) |
+| ->14 | askPrice | Price9 | 8 | Limit price of sell side (possibly different from submitted price if postOnly) |
+| ->15 | bidQty | Decimal72 | 9 | Quantity remaining of buy side |
+| ->16 | askQty | Decimal72 | 9 | Quantity remaining of sell side |
+| ->17 | bidFilledQty | Decimal72 | 9 | Buy quantity filled |
+| ->18 | askFilledQty | Decimal72 | 9 | Sell quantity filled |
+| ->19 | bidStatus | int8 | 1 | `0`=Inactive `1`=Unmodified `2`=QuantityReduced `3`=Updated `4`=Filled `5`=CanceledByRequest `6`=CanceledByMmp `7`=CanceledBySelfMatch `8`=Queued |
+| ->20 | askStatus | int8 | 1 | Refer to bidStatus for possible values |
+| ->21 | bidRejectReason | int8 | 1 | Rejection reason code. `34` (`SPEED_BUMPED`) with `bidStatus = 1` when a change to a speed-bumped side was not applied. See [Rejection Reason Codes](https://docs.deribit.com/starbase/binary-api-reference.md#rejection-reason-codes) for possible values. |
+| ->22 | askRejectReason | int8 | 1 | Rejection reason code. `34` (`SPEED_BUMPED`) with `askStatus = 1` when a change to a speed-bumped side was not applied. See [Rejection Reason Codes](https://docs.deribit.com/starbase/binary-api-reference.md#rejection-reason-codes) for possible values. |
+| 23 | blockLengthOfBidFills | uint16 | 2 | 32 (bytes) |
+| 24 | numberOfBidFills | uint16 | 2 | Indicates the length of the following repeating group containing all immediate buy fills when the order was submitted |
+| ->25 | matchId | int64 | 8 | Transaction ID representing match |
+| ->26 | instrumentId | int64 | 8 | Numeric instrument ID |
+| ->27 | fillPrice | Price9 | 8 | Price of fill |
+| ->28 | fillQty | Decimal72 | 9 | Quantity of fill |
+| 29 | blockLengthOfAskFills | uint16 | 2 | 32 (bytes) |
+| 30 | numberOfAskFills | uint16 | 2 | Indicates the length of the following repeating group containing all immediate sell fills when the order was submitted |
+| ->31 | matchId | int64 | 8 | Transaction ID representing match |
+| ->32 | instrumentId | int64 | 8 | Numeric instrument ID |
+| ->33 | fillPrice | Price9 | 8 | Price of fill |
+| ->34 | fillQuantity | Decimal72 | 9 | Quantity of fill |
+| 35 | blockLengthOfLegs | uint16 | 2 | 33 (bytes) |
+| 36 | numberOfLegs | uint16 | 2 | Indicates the length of the following repeating group containing all combo leg quantities and prices. Non-zero for trades on combo instruments only. |
+| ->37 | matchId | int64 | 8 | Transaction ID representing match. |
+| ->38 | instrumentId | int64 | 8 | Numeric instrument ID. |
+| ->39 | legPrice | Price9 | 8 | Price of this leg in the combo instrument |
+| ->40 | legQty | Decimal72 | 9 | Quantity of this leg in the combo instrument |
+| ->41 | legSide | int8 | 1 | `1`=BUY `-1`=SELL |
+
+> [!WARNING]
+>
+> **Schema version `24` and later only.** `messageFlags` and `MassQuoteFillsContinued` are sent only to sessions that negotiate schema version `24` or later. A session below `24` receives only the first `MassQuoteResponse` of an oversized event: the quote and order state covers every fill, but the fills groups hold only the fills that fit. Move to schema version `24` to receive every fill.
 
 ### MassQuoteReject (232)
 

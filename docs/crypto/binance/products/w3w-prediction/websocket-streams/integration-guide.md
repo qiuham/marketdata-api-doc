@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/w3w-prediction/websocket-streams/integration-guide
 api_type: WebSocket
-updated_at: 2026-12-14 18:40:38.677710
+updated_at: 2026-12-15 18:41:26.068193
 ---
 
 # Prediction Market — WebSocket Streams (Integration Guide)

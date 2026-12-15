@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/block-rfq/block_rfqtakercurrency
 api_type: WebSocket
-updated_at: 2026-12-14 19:04:44.296749
+updated_at: 2026-12-15 19:07:30.686902
 ---
 
 # block_rfq.taker.(currency)
@@ -149,6 +149,27 @@ operations:
                     required: false
                   - name: asks
                     type: array
+                    description: >
+                      Best asks of the Block RFQ as aggregated price levels,
+                      sorted lowest price first. Visible only to the taker.
+
+
+                      - Each `all_or_none` quote is its own level for the full
+                      Block RFQ amount.
+
+                      - `any_part_of` quotes are combined in price-time priority
+                      into one multi-maker level. The level appears only when
+                      their total amount reaches the Block RFQ amount; until
+                      then it is omitted. At most one `any_part_of` level is
+                      returned. Its `price` is the price of the last quote
+                      needed to fill the amount.
+
+                      - The array is empty when there are no levels and during
+                      the quote grace period after the Block RFQ is created.
+
+                      - After the Block RFQ is closed, only the top level at
+                      closing time is kept. It stays empty if the Block RFQ
+                      closed during the grace period.
                     required: false
                     properties:
                       - name: makers
@@ -157,11 +178,14 @@ operations:
                         properties:
                           - name: item
                             type: string
-                            description: Maker of the quote
+                            description: >-
+                              Aliases of the makers whose quotes form this
+                              level. Shown as anonymous unless the Block RFQ is
+                              disclosed.
                             required: false
                       - name: price
                         type: number
-                        description: Price of a quote
+                        description: Price of the level
                         required: false
                       - name: last_update_timestamp
                         type: integer
@@ -192,18 +216,41 @@ operations:
                       - name: amount
                         type: number
                         description: >-
-                          This value multiplied by the ratio of a leg gives
-                          trade size on that leg.
+                          Amount available at this level, capped at the Block
+                          RFQ amount. This value multiplied by the ratio of a
+                          leg gives trade size on that leg.
                         required: false
                       - name: expires_at
                         type: integer
                         description: >-
-                          The timestamp when the quote expires (milliseconds
+                          The timestamp when the level expires (milliseconds
                           since the Unix epoch), equal to the earliest expiry of
-                          placed quotes
+                          the quotes that form it. Omitted when none of them has
+                          an explicit expiry.
                         required: false
                   - name: bids
                     type: array
+                    description: >
+                      Best bids of the Block RFQ as aggregated price levels,
+                      sorted highest price first. Visible only to the taker.
+
+
+                      - Each `all_or_none` quote is its own level for the full
+                      Block RFQ amount.
+
+                      - `any_part_of` quotes are combined in price-time priority
+                      into one multi-maker level. The level appears only when
+                      their total amount reaches the Block RFQ amount; until
+                      then it is omitted. At most one `any_part_of` level is
+                      returned. Its `price` is the price of the last quote
+                      needed to fill the amount.
+
+                      - The array is empty when there are no levels and during
+                      the quote grace period after the Block RFQ is created.
+
+                      - After the Block RFQ is closed, only the top level at
+                      closing time is kept. It stays empty if the Block RFQ
+                      closed during the grace period.
                     required: false
                     properties:
                       - name: makers
@@ -212,11 +259,14 @@ operations:
                         properties:
                           - name: item
                             type: string
-                            description: Maker of the quote
+                            description: >-
+                              Aliases of the makers whose quotes form this
+                              level. Shown as anonymous unless the Block RFQ is
+                              disclosed.
                             required: false
                       - name: price
                         type: number
-                        description: Price of a quote
+                        description: Price of the level
                         required: false
                       - name: last_update_timestamp
                         type: integer
@@ -247,15 +297,17 @@ operations:
                       - name: amount
                         type: number
                         description: >-
-                          This value multiplied by the ratio of a leg gives
-                          trade size on that leg.
+                          Amount available at this level, capped at the Block
+                          RFQ amount. This value multiplied by the ratio of a
+                          leg gives trade size on that leg.
                         required: false
                       - name: expires_at
                         type: integer
                         description: >-
-                          The timestamp when the quote expires (milliseconds
+                          The timestamp when the level expires (milliseconds
                           since the Unix epoch), equal to the earliest expiry of
-                          placed quotes
+                          the quotes that form it. Omitted when none of them has
+                          an explicit expiry.
                         required: false
                   - name: legs
                     type: array
@@ -528,6 +580,27 @@ operations:
                   x-parser-schema-id: <anonymous-schema-1623>
                 asks:
                   type: array
+                  description: >
+                    Best asks of the Block RFQ as aggregated price levels,
+                    sorted lowest price first. Visible only to the taker.
+
+
+                    - Each `all_or_none` quote is its own level for the full
+                    Block RFQ amount.
+
+                    - `any_part_of` quotes are combined in price-time priority
+                    into one multi-maker level. The level appears only when
+                    their total amount reaches the Block RFQ amount; until then
+                    it is omitted. At most one `any_part_of` level is returned.
+                    Its `price` is the price of the last quote needed to fill
+                    the amount.
+
+                    - The array is empty when there are no levels and during the
+                    quote grace period after the Block RFQ is created.
+
+                    - After the Block RFQ is closed, only the top level at
+                    closing time is kept. It stays empty if the Block RFQ closed
+                    during the grace period.
                   items:
                     type: object
                     properties:
@@ -535,11 +608,14 @@ operations:
                         type: array
                         items:
                           type: string
-                          description: Maker of the quote
+                          description: >-
+                            Aliases of the makers whose quotes form this level.
+                            Shown as anonymous unless the Block RFQ is
+                            disclosed.
                           x-parser-schema-id: <anonymous-schema-1627>
                         x-parser-schema-id: <anonymous-schema-1626>
                       price:
-                        description: Price of a quote
+                        description: Price of the level
                         type: number
                         x-parser-schema-id: <anonymous-schema-1628>
                       last_update_timestamp:
@@ -571,22 +647,45 @@ operations:
                         x-parser-schema-id: <anonymous-schema-1630>
                       amount:
                         description: >-
-                          This value multiplied by the ratio of a leg gives
-                          trade size on that leg.
+                          Amount available at this level, capped at the Block
+                          RFQ amount. This value multiplied by the ratio of a
+                          leg gives trade size on that leg.
                         type: number
                         x-parser-schema-id: <anonymous-schema-1631>
                       expires_at:
                         type: integer
                         example: 1745312540321
                         description: >-
-                          The timestamp when the quote expires (milliseconds
+                          The timestamp when the level expires (milliseconds
                           since the Unix epoch), equal to the earliest expiry of
-                          placed quotes
+                          the quotes that form it. Omitted when none of them has
+                          an explicit expiry.
                         x-parser-schema-id: <anonymous-schema-1632>
                     x-parser-schema-id: <anonymous-schema-1625>
                   x-parser-schema-id: <anonymous-schema-1624>
                 bids:
                   type: array
+                  description: >
+                    Best bids of the Block RFQ as aggregated price levels,
+                    sorted highest price first. Visible only to the taker.
+
+
+                    - Each `all_or_none` quote is its own level for the full
+                    Block RFQ amount.
+
+                    - `any_part_of` quotes are combined in price-time priority
+                    into one multi-maker level. The level appears only when
+                    their total amount reaches the Block RFQ amount; until then
+                    it is omitted. At most one `any_part_of` level is returned.
+                    Its `price` is the price of the last quote needed to fill
+                    the amount.
+
+                    - The array is empty when there are no levels and during the
+                    quote grace period after the Block RFQ is created.
+
+                    - After the Block RFQ is closed, only the top level at
+                    closing time is kept. It stays empty if the Block RFQ closed
+                    during the grace period.
                   items:
                     type: object
                     properties:
@@ -594,11 +693,14 @@ operations:
                         type: array
                         items:
                           type: string
-                          description: Maker of the quote
+                          description: >-
+                            Aliases of the makers whose quotes form this level.
+                            Shown as anonymous unless the Block RFQ is
+                            disclosed.
                           x-parser-schema-id: <anonymous-schema-1636>
                         x-parser-schema-id: <anonymous-schema-1635>
                       price:
-                        description: Price of a quote
+                        description: Price of the level
                         type: number
                         x-parser-schema-id: <anonymous-schema-1637>
                       last_update_timestamp:
@@ -630,17 +732,19 @@ operations:
                         x-parser-schema-id: <anonymous-schema-1639>
                       amount:
                         description: >-
-                          This value multiplied by the ratio of a leg gives
-                          trade size on that leg.
+                          Amount available at this level, capped at the Block
+                          RFQ amount. This value multiplied by the ratio of a
+                          leg gives trade size on that leg.
                         type: number
                         x-parser-schema-id: <anonymous-schema-1640>
                       expires_at:
                         type: integer
                         example: 1745312540321
                         description: >-
-                          The timestamp when the quote expires (milliseconds
+                          The timestamp when the level expires (milliseconds
                           since the Unix epoch), equal to the earliest expiry of
-                          placed quotes
+                          the quotes that form it. Omitted when none of them has
+                          an explicit expiry.
                         x-parser-schema-id: <anonymous-schema-1641>
                     x-parser-schema-id: <anonymous-schema-1634>
                   x-parser-schema-id: <anonymous-schema-1633>

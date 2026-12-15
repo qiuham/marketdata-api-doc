@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/getting_started/rate_limits'
-updated_at: 2026-12-14
+updated_at: 2026-12-15
 ---
 
 # Rate Limits and Tiers
@@ -207,7 +207,7 @@ Perps Write bucket capacity is three times the per-second budget above the Basic
 
 * **Basic**: complete account signup.
 * **Advanced**: call the [Upgrade Account API Usage Level endpoint](https://docs.kalshi.com/api-reference/account/upgrade-account-api-usage-level.md). At least one of your latest 100 Predictions orders must have been created through the API; otherwise the call returns `403` with an empty body. Place an order through the API, then call it again. The call costs 30 tokens from your Write bucket.
-* **Expert, Premier, Paragon, Prime, and Prestige**: earned automatically from your trading volume (see [Earning higher tiers](#earning-higher-tiers-by-volume) below), or assigned by Kalshi.
+* **Expert, Premier, Paragon, Prime, and Prestige**: earned automatically from your trading volume (see [Earning higher tiers](#earning-higher-tiers-by-volume) below).
 
 ## Earning higher tiers by volume
 

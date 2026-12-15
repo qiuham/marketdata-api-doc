@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/api-reference/wallet/list-positions-for-a-user-or-market'
-updated_at: 2026-12-14
+updated_at: 2026-12-15
 ---
 
 # List positions for a user or market
@@ -606,6 +606,7 @@ components:
         - redeemable
         - mergeable
         - negative_risk
+        - metadata
         - archived
         - title
         - slug
@@ -702,6 +703,11 @@ components:
           description: |-
             Whether the wallet also holds the opposite outcome, so the pair can
             merge back into collateral.
+        metadata:
+          $ref: '#/components/schemas/MarketMetadata'
+          description: |-
+            The module that issued the token and, on a directional market, which
+            instrument of its ladder the market is.
         name:
           type: string
           description: Profile display name of the wallet.
@@ -839,6 +845,78 @@ components:
         - rate_limited
         - dependency_unavailable
         - internal
+    MarketMetadata:
+      type: object
+      description: Typed facts about the market a row is on.
+      required:
+        - module
+        - module_id
+      properties:
+        instrument:
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/Instrument'
+              description: >-
+                Which instrument of its ladder the market is; present only when
+
+                `module` is `directional`. A `bucket` or `void` market is not
+                traded
+
+                on the book, so a client links its positions to the event
+                instead.
+        module:
+          $ref: '#/components/schemas/TokenModule'
+          description: The contract family that issued the token.
+        module_id:
+          type: integer
+          format: int32
+          description: |-
+            The numeric id of `module`: 0 `v1_ctf`, 1 `binary`, 2 `neg_risk`,
+            3 `combo`, 4 `directional`.
+    Instrument:
+      type: object
+      description: One instrument of a directional ladder.
+      required:
+        - kind
+        - index
+        - bucket_count
+      properties:
+        bucket_count:
+          type: integer
+          format: int32
+          description: The ladder's bucket capacity, fixed when its event is created.
+          minimum: 0
+        index:
+          type: integer
+          format: int32
+          description: |-
+            The slot in the ladder: the bucket in `[0, bucket_count)`;
+            `bucket_count` for Void; for a threshold, the line in
+            `[1, bucket_count)` between buckets `index - 1` and `index`.
+          minimum: 0
+        kind:
+          $ref: '#/components/schemas/InstrumentKind'
+          description: Which instrument of the ladder the market is.
+    TokenModule:
+      type: string
+      description: >-
+        The contract family that issued a token. `v1_ctf` is the
+        ConditionalTokens
+
+        market (module 0); every other value is a polymarket-v2 module.
+      enum:
+        - v1_ctf
+        - binary
+        - neg_risk
+        - combo
+        - directional
+    InstrumentKind:
+      type: string
+      description: Which instrument of a directional ladder a market is.
+      enum:
+        - bucket
+        - void
+        - threshold
 
 ````
 

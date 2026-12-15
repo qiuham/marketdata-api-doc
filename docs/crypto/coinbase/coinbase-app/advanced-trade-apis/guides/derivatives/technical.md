@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/derivatives/technical
 api_type: Guide
-updated_at: 2026-12-14 18:59:58.612001
+updated_at: 2026-12-15 19:02:40.906469
 ---
 
 # Technical Migration Guide
@@ -14,12 +14,11 @@ On October 1, 2026, Advanced Trade moved international derivatives from INTX ont
 ## HTTP API
 
 The new gateway is JSON-RPC 2.0 over HTTP (and WebSocket). Hosts are on the [API reference overview](/api-reference/advanced-trade-api/rest-api/introduction). These are the schema changes most likely to break an existing integration.
-
-  * **Envelope.** Responses follow JSON-RPC: a top-level result or error object plus the request ID, not a bare REST body.
-  * **Numeric values.** Send prices and sizes as JSON numbers, and expect them back as JSON numbers. This differs from the Coinbase spot API, which encodes decimals as decimal strings.
-  * **Order size.** `amount` is in the base coin for spot, options, and linear instruments — including the USDC-settled perpetuals used here, so `amount: 0.001` is 0.001 of the base coin. It is in USD only for inverse futures and inverse perpetuals. Pass `contracts` instead to specify contract units.
-  * **Client order ID.** Carried in the `label` field, not a dedicated client-order-ID field. Unlike `client_order_id` today, `label` is not guaranteed unique, so don’t rely on it as an idempotency key.
-  * **Instrument names.** Instrument names replace the old symbol field and use a new format (see below).
+    * **Envelope.** Responses follow JSON-RPC: a top-level result or error object plus the request ID, not a bare REST body.
+    * **Numeric values.** Send prices and sizes as JSON numbers, and expect them back as JSON numbers. This differs from the Coinbase spot API, which encodes decimals as decimal strings.
+    * **Order size.** `amount` is in the base coin for spot, options, and linear instruments — including the USDC-settled perpetuals used here, so `amount: 0.001` is 0.001 of the base coin. It is in USD only for inverse futures and inverse perpetuals. Pass `contracts` instead to specify contract units.
+    * **Client order ID.** Carried in the `label` field, not a dedicated client-order-ID field. Unlike `client_order_id` today, `label` is not guaranteed unique, so don’t rely on it as an idempotency key.
+    * **Instrument names.** Instrument names replace the old symbol field and use a new format (see below).
 
 ## WebSocket API
 
@@ -27,10 +26,10 @@ The new gateway is JSON-RPC 2.0 over HTTP (and WebSocket). Hosts are on the [API
 
 Every JSON-RPC HTTP method can be sent on the main WebSocket. The public streams host is subscribe-only. Hosts are on the [API reference overview](/api-reference/advanced-trade-api/rest-api/introduction).
 
-  * **Two hosts.** Public market data is `public/subscribe` on the streams host. HTTP methods and authenticated order flow are on the main WebSocket. Authenticate by calling `public/auth` after connecting; the socket then stays authenticated, and you re-send `public/auth` on it before the session expires.
-  * **Subscriptions.** Subscribe to channels by name. Market-data channels cover the order book, ticker, trades, and charts; private channels cover your orders, position changes, and portfolio.
-  * **Cancel on Disconnect (CoD).** An opt-in safety mechanism: your orders auto-cancel if the connection drops.
-  * **Heartbeats.** The server sends periodic test requests that your client must answer to keep the connection alive. You set the heartbeat interval from `public/set_heartbeat`.
+    * **Two hosts.** Public market data is `public/subscribe` on the streams host. HTTP methods and authenticated order flow are on the main WebSocket. Authenticate by calling `public/auth` after connecting; the socket then stays authenticated, and you re-send `public/auth` on it before the session expires.
+    * **Subscriptions.** Subscribe to channels by name. Market-data channels cover the order book, ticker, trades, and charts; private channels cover your orders, position changes, and portfolio.
+    * **Cancel on Disconnect (CoD).** An opt-in safety mechanism: your orders auto-cancel if the connection drops.
+    * **Heartbeats.** The server sends periodic test requests that your client must answer to keep the connection alive. You set the heartbeat interval from `public/set_heartbeat`.
 
 ## Symbology
 
@@ -56,7 +55,6 @@ Aspect| Current API| New gateway
 
 Exchange your CDP key for an access token, then trade:
     
-    
     // public/auth — exchange your CDP key for an access token
     {
       "jsonrpc": "2.0",
@@ -80,30 +78,27 @@ Exchange your CDP key for an access token, then trade:
     }
     
 
-  * HTTP
+    * HTTP
 
-  * WebSocket
+    * WebSocket
 
 ![CDP key authentication over HTTP](https://mintcdn.com/coinbase-prod/A5C6GnUDQYs1tVJd/coinbase-app/advanced-trade-apis/guides/derivatives/images/auth-cdp-http-fp.svg?fit=max&auto=format&n=A5C6GnUDQYs1tVJd&q=85&s=1d12d48f39983816ab0879def4726d74)
-
-  * You create a JWT, no round-trip to Coinbase. See [creating a JWT](/coinbase-app/authentication-authorization/api-key-authentication#generating-a-jwt).
-  * It lasts only ~120s, use a fresh JWT for every `public/auth` call.
-  * You need to provide the Deribit access token on each private method call.
-  * Refresh the Deribit access token every 15 minutes.
+    * You create a JWT, no round-trip to Coinbase. See [creating a JWT](/coinbase-app/authentication-authorization/api-key-authentication#generating-a-jwt).
+    * It lasts only ~120s, use a fresh JWT for every `public/auth` call.
+    * You need to provide the Deribit access token on each private method call.
+    * Refresh the Deribit access token every 15 minutes.
 
 ![CDP key authentication over WebSocket](https://mintcdn.com/coinbase-prod/A5C6GnUDQYs1tVJd/coinbase-app/advanced-trade-apis/guides/derivatives/images/auth-cdp-ws-fp.svg?fit=max&auto=format&n=A5C6GnUDQYs1tVJd&q=85&s=e44065dec8d63d86311406ca5921c655)
-
-  * You create a JWT, no round-trip to Coinbase. See [creating a JWT](/coinbase-app/authentication-authorization/api-key-authentication#generating-a-jwt).
-  * It lasts only ~120s, use a fresh JWT for every `public/auth` call.
-  * When you call `public/auth` that authorizes the websocket session, no return token is needed to access private methods.
-  * Refresh the websockets authentication before it expires (~50 minutes).
+    * You create a JWT, no round-trip to Coinbase. See [creating a JWT](/coinbase-app/authentication-authorization/api-key-authentication#generating-a-jwt).
+    * It lasts only ~120s, use a fresh JWT for every `public/auth` call.
+    * When you call `public/auth` that authorizes the websocket session, no return token is needed to access private methods.
+    * Refresh the websockets authentication before it expires (~50 minutes).
 
 **Tip** : Send `public/auth` as a `POST` with the credential in the request body, so it stays out of URLs, browser history, and access logs. The example below shows the calls.
 
 ## Attaching a Take Profit / Stop Loss (OTOCO)
 
 The combined take-profit / stop-loss order is replaced by an entry order with two attached exit legs. Set `linked_order_type` to `one_triggers_one_cancels_other` and supply the legs in `otoco_config`. When the entry fills it places both exits; whichever fills first cancels the other. Each leg returns its own order ID.
-    
     
     {
       "jsonrpc": "2.0",

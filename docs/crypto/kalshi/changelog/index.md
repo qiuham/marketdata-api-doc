@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/changelog/index'
-updated_at: 2026-12-14
+updated_at: 2026-12-15
 ---
 
 # API Changelog
@@ -26,6 +26,22 @@ Predictions and Margin exchanges. Use the entry tags to filter by API
 surface (`REST`, `WebSocket`, `FIX`) or exchange (`Predictions`, `Margin`).
 FIX API changes, previously tracked on a separate page, now live here under
 the `FIX` tag.
+
+**December 17, 2026**
+
+ExecutionReports for immediate-or-cancel orders canceled with nothing filled
+now carry Text (58) = `IMMEDIATE_OR_CANCELLED` on all sessions.
+
+**December 17, 2026**
+
+`PUT /margin/isolated/positions/{ticker}/exit_trigger`,
+`PUT /margin/cross/positions/{ticker}/exit_trigger` and
+`PUT /margin/cross/positions/{ticker}/exit_trigger/{trigger_id}` accept a cap
+for each leg, in dollars (`stop_loss_slippage_amount`,
+`take_profit_slippage_amount`) or basis points (`stop_loss_slippage_bps`,
+`take_profit_slippage_bps`): how far that leg's exit order may fill past the
+mark (stop-loss, trailing stop) or the take-profit price. An edit that omits a
+leg's cap keeps it. Exit triggers return the caps.
 
 **December 17, 2026**
 

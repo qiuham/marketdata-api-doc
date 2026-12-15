@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/speed-bumps
 api_type: Starbase
-updated_at: 2026-12-14 19:04:46.776752
+updated_at: 2026-12-15 19:07:32.997628
 ---
 
 # Speed Bumps
@@ -36,14 +36,39 @@ The speed bump is considered a permanent feature of the market, particularly for
 
 ## How Speed Bumps Work
 
-The speed bump applies to anything entering the order book that would immediately match: new orders, quotes, and edits that cause an order or quote to aggress. Cancellations are never speed bumped. Trades that do not go through the order book, such as Block Trades, Block RFQ trades and position moves, are never speed bumped. For amendments, see the table below:
+The speed bump applies to anything entering the order book that would immediately match: new orders, quotes, and edits that cause a resting order or quote to aggress. Cancellations are never speed bumped. Trades that do not go through the order book, such as Block Trades, Block RFQ trades and position moves, are never speed bumped. For amendments, see the table below:
 
 | | **Resting** | **Pending** |
 | - | - | - |
-| **Order amended to aggress** | Removed from book and made pending | Made pending for speed bump duration again |
-| **Order amended to rest** | Immediately amended | Immediately added to book |
-| **Quote replaced to aggress** | Old quote removed and new quote made pending | Old quote removed and new quote made pending |
-| **Quote replaced to rest** | Old quote removed and new quote added to book | Old quote removed and new quote added to book |
+| **Order amended to aggress** | Removed from book and made pending | Rejected with `SPEED_BUMPED`; order unchanged |
+| **Order amended to rest** | Immediately amended | Rejected with `SPEED_BUMPED`; order unchanged |
+| **Quote replaced to aggress** | Old quote removed and new quote made pending | Side reported `UNMODIFIED` with `SPEED_BUMPED`; quote unchanged |
+| **Quote replaced to rest** | Old quote removed and new quote added to book | Side reported `UNMODIFIED` with `SPEED_BUMPED`; quote unchanged |
+
+## Amending speed-bumped orders and quotes
+
+A speed-bumped order or quote side cannot be amended. It keeps its place in the speed bump queue and its release time, and enters the book unchanged when the speed bump elapses. Once it has been released, it can be amended as usual. To stop a speed-bumped order from trading, cancel it: it is converted to IOC (see [Cancelling Pending Orders](#cancelling-pending-orders)).
+
+### Orders
+
+An `AmendOrderRequest` for a speed-bumped order (`orderState = 4`) is rejected with [`AmendOrderReject`](https://docs.deribit.com/starbase/amending-order#amendorderreject-212) reason `SPEED_BUMPED` (`34`). This applies to any change of price, quantity or both, including a quantity reduction and a re-price to a passive price.
+
+An amend sent while the order is still awaiting its pre-trade risk check is also rejected if the order has been speed-bumped by the time the amend is processed.
+
+### Mass quotes
+
+Each quote side is handled separately. Sides that are not speed-bumped are processed as usual.
+
+| Scenario | Result for the speed-bumped side |
+| - | - |
+| Change of price or quantity, including a quantity reduction at the same price | `bidStatus` / `askStatus` = `1` (Unmodified) with `bidRejectReason` / `askRejectReason` = `SPEED_BUMPED` (`34`). Quote left unchanged in the queue |
+| Same price and quantity re-sent | `1` (Unmodified), no reject reason |
+| Quantity `0` | Converted to IOC, like a cancel |
+| Request fails validation (bid at or above ask, or an invalid quantity) | Converted to IOC and reported `8` (Queued) with no reject reason. It can still trade at its existing price on release. The other side is rejected and its resting quote cancelled |
+| Other side moved to or through the speed-bumped side's price | `1` (Unmodified) with `SPEED_BUMPED`, stays at its old price. The other side is processed normally and can rest at or through that price |
+| Request trips MMP | Converted to IOC and reported `8` (Queued). It can still trade on release |
+
+In the case where the other side is moved to or through the speed-bumped side's price, for example an ask speed-bumped at `100` and a new bid at `101` with an ask at `102`, the speed-bumped side matches like a new order on release. [Self-match prevention](https://docs.deribit.com/starbase/smp.md) cancels it if it would trade against your own quote.
 
 The lifecycle of an aggressing order is: accepted by the gateway, held in the FIFO queue for the fixed speed bump duration, then released to the matching engine unchanged. How acceptance is exposed to the client depends on the protocol. The SBE gateway reports the queued state immediately, while WebSocket, REST, and FIX hide this intermediate state.
 
@@ -149,6 +174,8 @@ If a cancel reaches the matching engine before the order it targets (for example
 
 When MMP triggers, resting MMP orders are cancelled and the group is frozen, but any speed-bumped aggressor already in the queue is converted to IOC and can still trade when released, including during the freeze interval. That means MMP trade limits (quantity / delta / vega) can be exceeded by a fill from a previously queued order.
 
+This also applies to speed-bumped quote sides in the mass quote that trips MMP, whether they were already speed-bumped or were speed-bumped earlier in the same request. They are converted to IOC and reported with status `8` (Queued) in the `MassQuoteResponse`.
+
 Use post-only attributes if you need to avoid this path. The same IOC conversion applies to portfolio lock.
 
 ## Additional Behavior
@@ -196,8 +223,8 @@ See [Execution Reports](https://docs.deribit.com/fix-api/production/execution-re
 
 ## Related topics
 
+- [Amending an Order](https://docs.deribit.com/starbase/amending-order.md)
 - [JSON-RPC API Changelog](https://docs.deribit.com/changelogs/jsonrpc.md)
+- [Mass Quotes](https://docs.deribit.com/starbase/mass-quotes.md)
 - [Starbase API Changelog](https://docs.deribit.com/changelogs/starbase.md)
 - [Starbase Mass Cancel Messages](https://docs.deribit.com/starbase/mass-cancel.md)
-- [Starbase Market Maker Protection (MMP)](https://docs.deribit.com/starbase/mmp.md)
-- [Starbase FIX Drop Copy API](https://docs.deribit.com/starbase/fix-drop-copy-api.md)

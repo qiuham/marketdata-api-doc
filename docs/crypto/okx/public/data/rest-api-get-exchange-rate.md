@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data-rest-api-get-exchange-rate
 anchor_id: public-data-rest-api-get-exchange-rate
 api_type: REST
-updated_at: 2026-12-14 19:03:30.628848
+updated_at: 2026-12-15 19:06:04.661819
 ---
 
 # Get exchange rate

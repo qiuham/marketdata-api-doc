@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/changelogs/starbase
 api_type: Changelog
-updated_at: 2026-12-14 19:04:42.594967
+updated_at: 2026-12-15 19:07:28.680704
 ---
 
 # Starbase API Changelog
@@ -53,7 +53,7 @@ This is a preventative change: no order on production has exceeded the message s
 
 ### Schema
 
-The production order entry SBE schema is updated to version `25` (`semanticVersion` remains `1.5`). The same schema is available now as the [testnet](https://docs.deribit.com/specifications/deribit-sbe-xmls/deribit-sbe-order-api-testnet.xml) order entry XML. All changes are additive.
+The production order entry SBE schema is updated to version `25` (`semanticVersion` remains `1.5`). The updated schema is available as the [production](https://docs.deribit.com/specifications/deribit-sbe-xmls/deribit-sbe-order-api.xml) and [testnet](https://docs.deribit.com/specifications/deribit-sbe-xmls/deribit-sbe-order-api-testnet.xml) order entry XML. All changes are additive.
 
 Version `24`:
 
@@ -67,7 +67,7 @@ Version `25`:
 
 Schema version `23` (the `SPEED_BUMPED` reject reason) is released to production on 8 December 2026, see below.
 
-See [Multi-part fill messages](https://docs.deribit.com/starbase/upcoming/binary-api-reference.md#multi-part-fill-messages), [OrderFillsContinued (316)](https://docs.deribit.com/starbase/upcoming/unsolicited-events.md#orderfillscontinued-316), [MassQuoteFillsContinued (318)](https://docs.deribit.com/starbase/upcoming/unsolicited-events.md#massquotefillscontinued-318), [OrdersCanceled (310)](https://docs.deribit.com/starbase/upcoming/unsolicited-events.md#orderscanceled-310) and [Cross-session cancels](https://docs.deribit.com/starbase/upcoming/cancelling-order.md#cross-session-cancels).
+See [Multi-part fill messages](https://docs.deribit.com/starbase/binary-api-reference.md#multi-part-fill-messages), [OrderFillsContinued (316)](https://docs.deribit.com/starbase/unsolicited-events.md#orderfillscontinued-316), [MassQuoteFillsContinued (318)](https://docs.deribit.com/starbase/unsolicited-events.md#massquotefillscontinued-318), [OrdersCanceled (310)](https://docs.deribit.com/starbase/unsolicited-events.md#orderscanceled-310) and [Cross-session cancels](https://docs.deribit.com/starbase/cancelling-order.md#cross-session-cancels).
 
 **Starbase Update 08.12.2026**
 
@@ -83,7 +83,7 @@ See [Multi-part fill messages](https://docs.deribit.com/starbase/upcoming/binary
 >
 > **Breaking change: speed-bumped orders and quotes can no longer be amended.** Clients that amend or re-quote orders while they are queued in the speed bump must update their handling.
 
-**Amends of speed-bumped orders are rejected.** An `AmendOrderRequest` for an order that is queued in the [speed bump](https://docs.deribit.com/starbase/upcoming/speed-bumps.md) (`orderState = 4`) is rejected with the new reason `SPEED_BUMPED` (`34`). This applies to any change of price, quantity or both, including a quantity reduction and a re-price to a passive price. The order is not changed: it keeps its place in the speed bump queue and its release time, and enters the book unchanged when the speed bump elapses.
+**Amends of speed-bumped orders are rejected.** An `AmendOrderRequest` for an order that is queued in the [speed bump](https://docs.deribit.com/starbase/speed-bumps.md) (`orderState = 4`) is rejected with the new reason `SPEED_BUMPED` (`34`). This applies to any change of price, quantity or both, including a quantity reduction and a re-price to a passive price. The order is not changed: it keeps its place in the speed bump queue and its release time, and enters the book unchanged when the speed bump elapses.
 
 * An amend sent while the order is still awaiting its pre-trade risk check is also rejected if the order is speed-bumped by the time the amend is processed
 * Cancelling a speed-bumped order is unchanged: the order is converted to IOC and can still trade at release
@@ -103,7 +103,7 @@ Each quote side is handled separately. Changes to a side that is not speed-bumpe
 
 ### Market Maker Protection
 
-When a mass quote trips MMP, speed-bumped quote sides in that same request are converted to IOC and reported with status `SPEED_BUMPED` (`8`). They can still trade when the speed bump elapses. This covers sides that were already speed-bumped and sides newly speed-bumped earlier in the same request. Previously, these sides were removed. Speed-bumped quotes that are not in the triggering request are converted to IOC, as before. See [MMP and speed bumps](https://docs.deribit.com/starbase/upcoming/speed-bumps.md#mmp-and-speed-bumps).
+When a mass quote trips MMP, speed-bumped quote sides in that same request are converted to IOC and reported with status `SPEED_BUMPED` (`8`). They can still trade when the speed bump elapses. This covers sides that were already speed-bumped and sides newly speed-bumped earlier in the same request. Previously, these sides were removed. Speed-bumped quotes that are not in the triggering request are converted to IOC, as before. See [MMP and speed bumps](https://docs.deribit.com/starbase/speed-bumps.md#mmp-and-speed-bumps).
 
 ### Schema
 
@@ -118,7 +118,7 @@ The reject is sent regardless of the session's schema version. A decoder generat
 
 The same rule applies to orders and quotes submitted through the JSON-RPC API: [private/edit](https://docs.deribit.com/api-reference/trading/private-edit.md) and [private/edit\_by\_label](https://docs.deribit.com/api-reference/trading/private-edit_by_label.md) on a speed-bumped order are rejected, and in [private/mass\_quote](https://docs.deribit.com/api-reference/trading/private-mass_quote.md) a change to a speed-bumped quote is not applied. See the [JSON-RPC API Changelog](https://docs.deribit.com/changelogs/jsonrpc.md).
 
-See [Amending speed-bumped orders and quotes](https://docs.deribit.com/starbase/upcoming/speed-bumps.md#amending-speed-bumped-orders-and-quotes), [Amending an Order](https://docs.deribit.com/starbase/upcoming/amending-order.md), [Mass Quotes](https://docs.deribit.com/starbase/upcoming/mass-quotes.md) and [Rejection Reason Codes](https://docs.deribit.com/starbase/upcoming/binary-api-reference.md#rejection-reason-codes).
+See [Amending speed-bumped orders and quotes](https://docs.deribit.com/starbase/speed-bumps.md#amending-speed-bumped-orders-and-quotes), [Amending an Order](https://docs.deribit.com/starbase/amending-order.md), [Mass Quotes](https://docs.deribit.com/starbase/mass-quotes.md) and [Rejection Reason Codes](https://docs.deribit.com/starbase/binary-api-reference.md#rejection-reason-codes).
 
 ## Fixes
 

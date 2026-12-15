@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/fix-margin/order-entry'
-updated_at: 2026-12-14
+updated_at: 2026-12-15
 ---
 
 # Order Entry
@@ -207,7 +207,7 @@ Common values include:
 * `ORDER_GROUP_CANCEL`
 * `TAKER_CANCEL_FOR_SELF_TRADE_PREVENTION`
 * `MAKER_CANCEL_FOR_SELF_TRADE_PREVENTION`
-* `IMMEDIATE_OR_CANCELLED`
+* `IMMEDIATE_OR_CANCELLED` - an immediate-or-cancel order canceled with nothing filled, or the unfilled remainder of a partially filled one on a session with `EnableIocCancelReport` (21007)
 * `REDUCE_ONLY`
 * `CLOSE_CANCEL` - canceled when the market closed, or reopened after a halt
 * `EXPIRY_CANCEL` - canceled at the order's expiration time

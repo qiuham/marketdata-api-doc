@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#funding-account-rest-api-buy-sell-trade
 anchor_id: funding-account-rest-api-buy-sell-trade
 api_type: REST
-updated_at: 2026-12-14 19:03:31.530210
+updated_at: 2026-12-15 19:06:06.377924
 ---
 
 # Buy/sell trade

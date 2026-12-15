@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/tax/register-time
 api_type: REST
-updated_at: 2026-12-14 18:56:59.150445
+updated_at: 2026-12-15 18:57:42.977071
 ---
 
 # Get User Register Date

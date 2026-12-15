@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-set-fee-type
 anchor_id: trading-account-rest-api-set-fee-type
 api_type: REST
-updated_at: 2026-12-14 19:03:26.089031
+updated_at: 2026-12-15 19:05:56.016483
 ---
 
 # Set fee type

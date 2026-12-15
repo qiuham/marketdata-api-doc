@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/websocket
 api_type: WebSocket
-updated_at: 2026-12-14 18:59:59.063480
+updated_at: 2026-12-15 19:02:41.145000
 ---
 
 # Advanced Trade WebSockets. Setup, Authentication, and Subscriptions
@@ -16,10 +16,8 @@ You can quickly scroll to any section of this article by using the links on the 
 ### Overview of WebSocket Functionality
 
 The Coinbase Developer Platform’s Advanced Trade product provides two WebSocket endpoints:
-
-  * **Market Data Endpoint** : `wss://advanced-trade-ws.coinbase.com` This public WebSocket feed delivers real-time updates on market orders and trades for various cryptocurrency products.
-  * **User Order Data Endpoint** : `wss://advanced-trade-ws-user.coinbase.com` This authenticated WebSocket feed provides real-time updates on the user’s orders, including order status and updates on active trades.
-
+    * **Market Data Endpoint** : `wss://advanced-trade-ws.coinbase.com` This public WebSocket feed delivers real-time updates on market orders and trades for various cryptocurrency products.
+    * **User Order Data Endpoint** : `wss://advanced-trade-ws-user.coinbase.com` This authenticated WebSocket feed provides real-time updates on the user’s orders, including order status and updates on active trades.
 Both endpoints provide live data streams using WebSocket connections, enabling developers to receive real-time updates on trading activity, order books, and market movements. This guide will cover how to correctly establish these WebSocket connections, manage subscriptions, and handle potential errors during integration.
 
 ## 2\. Setting Up WebSocket Connections
@@ -37,7 +35,6 @@ After establishing a WebSocket connection, the server expects a subscription mes
 ### Example: Connecting Without Authentication (Market Data Endpoint)
 
 For public data, you can set up a basic WebSocket connection without authentication. Here is an example in Python that connects to the market data WebSocket and subscribes to the `ticker` channel for the BTC-USD product. First, let’s install the necessary dependency:: `pip install websocket`
-    
     
     import websocket
     import json
@@ -81,7 +78,6 @@ In this example, once the connection is established, the client sends a subscrip
 ### Example: Connecting With Authentication (User Order Data Endpoint)
 
 For user-specific data, such as order updates, you must authenticate using a JWT. Below is an example in Python that connects to the User Order Data WebSocket and subscribes to the `user` channel. First, let’s install the necessary dependencies:
-    
     
     pip install websocket "pyjwt[crypto]"
     
@@ -161,14 +157,13 @@ To subscribe to user-specific channels, such as the `user` or `futures_balance_s
 
 ### Steps to Generate a JWT Token:
 
-  * Obtain your API key and signing key from the Coinbase Developer Platform.
-  * Use the JWT to authenticate when subscribing to user-related data channels.
-  * JWT tokens expire after 2 minutes, so they must be refreshed regularly.
+    * Obtain your API key and signing key from the Coinbase Developer Platform.
+    * Use the JWT to authenticate when subscribing to user-related data channels.
+    * JWT tokens expire after 2 minutes, so they must be refreshed regularly.
 
 ### Example: Generating a JWT in Python
 
 First, ensure you have the required dependencies installed: `pip install websocket-client PyJWT cryptography` Then, generate the JWT for authentication:
-    
     
     import jwt  # PyJWT library
     import time
@@ -208,7 +203,6 @@ To receive data from WebSocket channels, you need to send a subscription message
 
 Here’s how to subscribe to the `user` channel for receiving updates on your orders:
     
-    
     subscribe_message = {
         "type": "subscribe",
         "channel": "user",
@@ -220,7 +214,6 @@ Here’s how to subscribe to the `user` channel for receiving updates on your or
 ### Example Subscription Message (Market Data Channel)
 
 For public market data, no JWT is required:
-    
     
     subscribe_message = {
         "type": "subscribe",
@@ -249,11 +242,10 @@ Each subscription can handle only one channel at a time, so if you want to recei
 
 ### Best Practices for Subscriptions
 
-  1. **Load Balancing Across WebSocket Connections** When subscribing to multiple channels or products, it is recommended to spread the load across different WebSocket connections. For example, instead of subscribing to multiple high-volume products (like BTC-USD and ETH-USD) on the same connection, open separate WebSocket connections for each. This reduces the risk of dropped messages and helps distribute inbound traffic more efficiently.
-  2. **Using the Heartbeats Channel** The `heartbeats` channel sends periodic heartbeat messages to ensure the WebSocket connection remains active, especially when there are no frequent updates in other channels (e.g., illiquid markets). It is a best practice to subscribe to the `heartbeats` channel alongside other channels to prevent connections from closing due to inactivity.
+    1. **Load Balancing Across WebSocket Connections** When subscribing to multiple channels or products, it is recommended to spread the load across different WebSocket connections. For example, instead of subscribing to multiple high-volume products (like BTC-USD and ETH-USD) on the same connection, open separate WebSocket connections for each. This reduces the risk of dropped messages and helps distribute inbound traffic more efficiently.
+    2. **Using the Heartbeats Channel** The `heartbeats` channel sends periodic heartbeat messages to ensure the WebSocket connection remains active, especially when there are no frequent updates in other channels (e.g., illiquid markets). It is a best practice to subscribe to the `heartbeats` channel alongside other channels to prevent connections from closing due to inactivity.
 
 ### Example Heartbeats Subscription:
-    
     
     subscribe_message = {
         "type": "subscribe",
@@ -269,17 +261,17 @@ Coinbase’s Advanced Trade WebSockets offer various channels that provide real-
 
 ### Which Channels Require Authentication?
 
-  * Public Channels (No Authentication Required): These channels are used to receive market data and do not require authentication. They include:
-    * level2
-    * ticker
-    * ticker_batch
-    * candles
-    * heartbeats
-    * market_trades
-    * status
-  * Private Channels (JWT Authentication Required): These channels provide user-specific data and require the inclusion of a valid JWT token in the subscription message. They include:
-    * user
-    * futures_balance_summary
+    * Public Channels (No Authentication Required): These channels are used to receive market data and do not require authentication. They include:
+      * level2
+      * ticker
+      * ticker_batch
+      * candles
+      * heartbeats
+      * market_trades
+      * status
+    * Private Channels (JWT Authentication Required): These channels provide user-specific data and require the inclusion of a valid JWT token in the subscription message. They include:
+      * user
+      * futures_balance_summary
 
 ### Sample Code for Subscriptions
 
@@ -288,7 +280,6 @@ Below are examples of how to subscribe to and unsubscribe from various channels 
 ### Subscribing to a Public Channel (e.g., Ticker Channel)
 
 Public channels do not require authentication, so you can simply send a subscription message after establishing the WebSocket connection.
-    
     
     import websocket
     import json
@@ -311,7 +302,6 @@ Public channels do not require authentication, so you can simply send a subscrip
 ### Subscribing to a Private Channel (e.g., User Channel)
 
 Private channels require a JWT for authentication. Use the following code to subscribe to the `user` channel:
-    
     
     import websocket
     import json
@@ -338,7 +328,6 @@ Private channels require a JWT for authentication. Use the following code to sub
 
 To unsubscribe from a channel, send a message similar to the subscription message but with “type”: “unsubscribe”. You can unsubscribe from either public or private channels using this format. Example: Unsubscribing from the Ticker Channel
     
-    
     def unsubscribe(ws):
         unsubscribe_message = {
             "type": "unsubscribe",
@@ -352,7 +341,6 @@ To unsubscribe from a channel, send a message similar to the subscription messag
 ### Example in JavaScript for Subscribing to a Channel
 
 If developers are using JavaScript, they can use the ws library in a Node.js environment to subscribe to a WebSocket channel. Here’s how to subscribe to the ticker channel:
-    
     
     const WebSocket = require('ws');
     
@@ -377,15 +365,13 @@ If developers are using JavaScript, they can use the ws library in a Node.js env
 ## 5\. Conclusion
 
 Successfully integrating with Coinbase’s Advanced Trade WebSocket API begins with a solid understanding of connection setup, authentication, and subscription management. Below is a summary of the essential best practices covered in this guide:
-
-  1. **Ensuring Stable WebSocket Connections**
-     * Send a subscription message within 5 seconds of establishing a connection to prevent disconnection.
-     * Include the heartbeats channel in your subscriptions to keep connections alive during periods of low activity.
-  2. **Authenticating with JWTs for Secure Data Access**
-     * Use JWT tokens for authenticated channels like the user channel.
-     * Refresh JWT tokens every 2 minutes to maintain uninterrupted access to private data channels.
-  3. **Managing Subscriptions Across Channels**
-     * Use a unique subscription message for each channel and product combination.
-     * Spread subscriptions across multiple WebSocket connections to optimize data flow and maintain stability, especially when handling multiple high-volume channels.
-
+    1. **Ensuring Stable WebSocket Connections**
+       * Send a subscription message within 5 seconds of establishing a connection to prevent disconnection.
+       * Include the heartbeats channel in your subscriptions to keep connections alive during periods of low activity.
+    2. **Authenticating with JWTs for Secure Data Access**
+       * Use JWT tokens for authenticated channels like the user channel.
+       * Refresh JWT tokens every 2 minutes to maintain uninterrupted access to private data channels.
+    3. **Managing Subscriptions Across Channels**
+       * Use a unique subscription message for each channel and product combination.
+       * Spread subscriptions across multiple WebSocket connections to optimize data flow and maintain stability, especially when handling multiple high-volume channels.
 By following these practices, you can build a robust, high-performance system capable of handling the demands of real-time data and trading insights. With this in-depth understanding of WebSocket optimization and advanced features, your application will be well-equipped to provide a seamless experience for end-users in Coinbase’s Advanced Trade environment.

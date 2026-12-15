@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#announcement-get-announcements
 anchor_id: announcement-get-announcements
 api_type: API
-updated_at: 2026-12-14 19:03:32.500504
+updated_at: 2026-12-15 19:06:08.257229
 ---
 
 # GET / Announcements

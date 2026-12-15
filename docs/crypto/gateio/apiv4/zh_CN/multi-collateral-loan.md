@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN/multi-collateral-loan
 api_type: REST
-updated_at: 2026-12-14 19:01:34.771072
+updated_at: 2026-12-15 19:04:27.782623
 ---
 
 # Multi-collateral-loan

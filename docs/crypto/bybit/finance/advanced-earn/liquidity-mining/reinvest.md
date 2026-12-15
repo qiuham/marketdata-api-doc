@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/liquidity-mining/reinvest
 api_type: REST
-updated_at: 2026-12-14 18:55:45.279450
+updated_at: 2026-12-15 18:55:42.004568
 ---
 
 # Reinvest

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-grid-trading-post-cancel-close-position-order-for-contract-grid
 anchor_id: order-book-trading-grid-trading-post-cancel-close-position-order-for-contract-grid
 api_type: API
-updated_at: 2026-12-14 19:03:28.037232
+updated_at: 2026-12-15 19:05:59.777954
 ---
 
 # POST / Cancel close position order for contract grid

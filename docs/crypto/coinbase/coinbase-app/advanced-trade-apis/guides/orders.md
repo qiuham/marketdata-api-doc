@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/orders
 api_type: Guide
-updated_at: 2026-12-14 18:59:58.811587
+updated_at: 2026-12-15 19:02:40.874977
 ---
 
 # Advanced API Order Management
@@ -12,10 +12,9 @@ Advanced Trade API offers order management with the Orders API (`/orders`). You 
 ## Fulfillment Policies
 
 Order type **fulfillment policies** (`GTC`, `GTD`, `IOC`, etc.) correspond to the **time-in-force** policy for that order type.
-
-  * **Good Till Canceled** (`gtc`): orders remain open on the book until canceled.
-  * **Good Till Date** (`gtd`): orders are valid till a specified date or time.
-  * **Immediate Or Cancel** (`ioc`): orders instantly cancel the remaining size of the limit order instead of opening it on the book.
+    * **Good Till Canceled** (`gtc`): orders remain open on the book until canceled.
+    * **Good Till Date** (`gtd`): orders are valid till a specified date or time.
+    * **Immediate Or Cancel** (`ioc`): orders instantly cancel the remaining size of the limit order instead of opening it on the book.
 
 ## Order Types
 
@@ -25,8 +24,8 @@ Market orders are used to `BUY` or `SELL` a desired product at the given market 
 
 ##### Possible Market Order Types
 
-  * `market_market_ioc`
-  * `market_market_fok` (Perpetuals only)
+    * `market_market_ioc`
+    * `market_market_fok` (Perpetuals only)
 
 ### Limit Orders
 
@@ -34,9 +33,9 @@ Limit orders are triggered based on the instructions around quantity and price: 
 
 ##### Possible Limit Order Types
 
-  * `limit_limit_gtc`
-  * `limit_limit_gtd`
-  * `sor_limit_ioc`
+    * `limit_limit_gtc`
+    * `limit_limit_gtd`
+    * `sor_limit_ioc`
 
 ### Stop Orders
 
@@ -44,8 +43,8 @@ Stop orders are triggered based on the movement of the last trade price. The las
 
 ##### Possible Stop Order Types
 
-  * `stop_limit_stop_limit_gtc`
-  * `stop_limit_stop_limit_gtd`
+    * `stop_limit_stop_limit_gtc`
+    * `stop_limit_stop_limit_gtd`
 
 ### Fill or Kill (FOK) Orders
 
@@ -53,7 +52,7 @@ Fill or Kill orders will only be posted to the order book if they would be immed
 
 ##### Possible Fill or Kill Order Types
 
-  * `limit_limit_fok`
+    * `limit_limit_fok`
 
 ### Bracket Orders
 
@@ -61,13 +60,12 @@ Bracket orders are an order type that allows selling with a limit price while mi
 
 ##### Possible Bracket Order Types
 
-  * `trigger_bracket_gtc`
-  * `trigger_bracket_gtd`
+    * `trigger_bracket_gtc`
+    * `trigger_bracket_gtd`
 
 ### Attached Take Profit/Stop Loss Orders
 
 An Attached Take Profit/Stop Loss (TP/SL) order allows you to set profit and loss levels on order configuration. Include `attached_order_configuration` in the [Create Order request body](/api-reference/advanced-trade-api/rest-api/orders/create-order) with `trigger_bracket_gtc` to create a TP/SL order. Do not include size as the attached TP/SL order will have the same size as the originating order. Example Attached TP/SL PostOrder request body:
-    
     
     {
       "client_order_id": "YOUR_CLIENT_ORDER_ID",

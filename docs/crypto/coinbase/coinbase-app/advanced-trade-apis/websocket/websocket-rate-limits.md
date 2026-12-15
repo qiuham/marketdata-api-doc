@@ -2,12 +2,11 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/websocket/websocket-rate-limits
 api_type: WebSocket
-updated_at: 2026-12-14 18:59:59.718096
+updated_at: 2026-12-15 19:02:41.763431
 ---
 
 # Advanced Trade WebSocket Rate Limits
 
 WebSocket connections and unauthenticated messages are each limited to **8 per second per IP**. Read the stream and keep the messages you need — for example to build a live order book or track trades. **See Also:**
-
-  * [WebSocket Best Practices](/coinbase-app/advanced-trade-apis/guides/websocket)
-  * [WebSocket Endpoints](/coinbase-app/advanced-trade-apis/websocket/websocket-endpoints)
+    * [WebSocket Best Practices](/coinbase-app/advanced-trade-apis/guides/websocket)
+    * [WebSocket Endpoints](/coinbase-app/advanced-trade-apis/websocket/websocket-endpoints)

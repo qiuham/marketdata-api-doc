@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/demo-mode/DEMO-TERMS-OF-USE
 api_type: Guide
-updated_at: 2026-12-14 18:41:02.038884
+updated_at: 2026-12-15 18:41:50.638417
 ---
 
 # SPOT Demo Mode Terms of Use

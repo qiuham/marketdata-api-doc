@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/block-rfq/private-cancel_block_rfq_trigger
 api_type: JSON-RPC
-updated_at: 2026-12-14 19:04:49.049241
+updated_at: 2026-12-15 19:07:35.830423
 ---
 
 # private/cancel_block_rfq_trigger
@@ -312,98 +312,50 @@ components:
       type: object
     quote_asks:
       items:
-        properties:
-          makers:
-            type: array
-            items:
-              type: string
-              description: Maker of the quote
-          price:
-            type: number
-            description: Price of a quote
-          last_update_timestamp:
-            type: integer
-            example: 1536569522277
-            description: >-
-              Timestamp of the last update of the quote (milliseconds since the
-              UNIX epoch)
-          execution_instruction:
-            type: string
-            enum:
-              - any_part_of
-              - all_or_none
-            description: >-
-              Execution instruction of the quote. Default - `any_part_of`
-
-
-              - `"all_or_none (AON)"` - The quote can only be filled entirely or
-              not at all, ensuring that its amount matches the amount specified
-              in the Block RFQ. Additionally, 'all_or_none' quotes have priority
-              over 'any_part_of' quotes at the same price level.
-
-              - `"any_part_of (APO)"` - The quote can be filled either partially
-              or fully, with the filled amount potentially being less than the
-              Block RFQ amount.
-          amount:
-            type: number
-            description: >-
-              This value multiplied by the ratio of a leg gives trade size on
-              that leg.
-          expires_at:
-            type: integer
-            example: 1745312540321
-            description: >-
-              The timestamp when the quote expires (milliseconds since the Unix
-              epoch), equal to the earliest expiry of placed quotes
-        type: object
+        $ref: '#/components/schemas/block_rfq_quote_level'
       type: array
+      description: >
+        Best asks of the Block RFQ as aggregated price levels, sorted lowest
+        price first. Visible only to the taker.
+
+
+        - Each `all_or_none` quote is its own level for the full Block RFQ
+        amount.
+
+        - `any_part_of` quotes are combined in price-time priority into one
+        multi-maker level. The level appears only when their total amount
+        reaches the Block RFQ amount; until then it is omitted. At most one
+        `any_part_of` level is returned. Its `price` is the price of the last
+        quote needed to fill the amount.
+
+        - The array is empty when there are no levels and during the quote grace
+        period after the Block RFQ is created.
+
+        - After the Block RFQ is closed, only the top level at closing time is
+        kept. It stays empty if the Block RFQ closed during the grace period.
     quote_bids:
       items:
-        properties:
-          makers:
-            type: array
-            items:
-              type: string
-              description: Maker of the quote
-          price:
-            type: number
-            description: Price of a quote
-          last_update_timestamp:
-            type: integer
-            example: 1536569522277
-            description: >-
-              Timestamp of the last update of the quote (milliseconds since the
-              UNIX epoch)
-          execution_instruction:
-            type: string
-            enum:
-              - any_part_of
-              - all_or_none
-            description: >-
-              Execution instruction of the quote. Default - `any_part_of`
-
-
-              - `"all_or_none (AON)"` - The quote can only be filled entirely or
-              not at all, ensuring that its amount matches the amount specified
-              in the Block RFQ. Additionally, 'all_or_none' quotes have priority
-              over 'any_part_of' quotes at the same price level.
-
-              - `"any_part_of (APO)"` - The quote can be filled either partially
-              or fully, with the filled amount potentially being less than the
-              Block RFQ amount.
-          amount:
-            type: number
-            description: >-
-              This value multiplied by the ratio of a leg gives trade size on
-              that leg.
-          expires_at:
-            type: integer
-            example: 1745312540321
-            description: >-
-              The timestamp when the quote expires (milliseconds since the Unix
-              epoch), equal to the earliest expiry of placed quotes
-        type: object
+        $ref: '#/components/schemas/block_rfq_quote_level'
       type: array
+      description: >
+        Best bids of the Block RFQ as aggregated price levels, sorted highest
+        price first. Visible only to the taker.
+
+
+        - Each `all_or_none` quote is its own level for the full Block RFQ
+        amount.
+
+        - `any_part_of` quotes are combined in price-time priority into one
+        multi-maker level. The level appears only when their total amount
+        reaches the Block RFQ amount; until then it is omitted. At most one
+        `any_part_of` level is returned. Its `price` is the price of the last
+        quote needed to fill the amount.
+
+        - The array is empty when there are no levels and during the quote grace
+        period after the Block RFQ is created.
+
+        - After the Block RFQ is closed, only the top level at closing time is
+        kept. It stays empty if the Block RFQ closed during the grace period.
     block_rfq_legs:
       items:
         properties:
@@ -519,6 +471,54 @@ components:
         between different (sub)accounts or broker clients. Each allocation must
         specify either `user_id` (for direct allocation) or `client_info` object
         (for broker allocation), and amount. Visible only to the taker.
+    block_rfq_quote_level:
+      properties:
+        makers:
+          type: array
+          items:
+            type: string
+            description: >-
+              Aliases of the makers whose quotes form this level. Shown as
+              anonymous unless the Block RFQ is disclosed.
+        price:
+          type: number
+          description: Price of the level
+        last_update_timestamp:
+          type: integer
+          example: 1536569522277
+          description: >-
+            Timestamp of the last update of the quote (milliseconds since the
+            UNIX epoch)
+        execution_instruction:
+          type: string
+          enum:
+            - any_part_of
+            - all_or_none
+          description: >-
+            Execution instruction of the quote. Default - `any_part_of`
+
+
+            - `"all_or_none (AON)"` - The quote can only be filled entirely or
+            not at all, ensuring that its amount matches the amount specified in
+            the Block RFQ. Additionally, 'all_or_none' quotes have priority over
+            'any_part_of' quotes at the same price level.
+
+            - `"any_part_of (APO)"` - The quote can be filled either partially
+            or fully, with the filled amount potentially being less than the
+            Block RFQ amount.
+        amount:
+          type: number
+          description: >-
+            Amount available at this level, capped at the Block RFQ amount. This
+            value multiplied by the ratio of a leg gives trade size on that leg.
+        expires_at:
+          type: integer
+          example: 1745312540321
+          description: >-
+            The timestamp when the level expires (milliseconds since the Unix
+            epoch), equal to the earliest expiry of the quotes that form it.
+            Omitted when none of them has an explicit expiry.
+      type: object
     trade_trigger_state:
       enum:
         - triggered

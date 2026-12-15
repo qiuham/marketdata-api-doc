@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/perps/learn-about-trading/markets/pre-ipo'
-updated_at: 2026-12-14
+updated_at: 2026-12-15
 ---
 
 # Pre-IPO Perps: Asset Specifications
@@ -45,8 +45,7 @@ We rebase a market once the company publicly files its S-1 with a fully diluted 
 The specifications below cover each market before and after its rebase.
 
 Ramp, Revolut, and Stripe are scheduled to open in post-only mode on
-**Friday, December 11, 2026 at 10:00 AM ET (15:00 UTC)**. DeepSeek is targeted
-for listing on **Monday, December 14, 2026**.
+**Friday, December 11, 2026 at 10:00 AM ET (15:00 UTC)**.
 
 | Market | Status | Description | Quote Unit | Collateral | Trading Hours | Price / Size Precision | Oracle | Oracle Bounds | Funding | Margin Mode | Max Leverage | Maint. Margin | Listing Event | Listing Date | Rebase | No-IPO Resolution Date |
 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
@@ -58,6 +57,7 @@ for listing on **Monday, December 14, 2026**.
 | **RAMP** (`RAMP-USD`) | Post-only scheduled December 11, 2026 | RAMP references the pre-IPO valuation of Ramp. Ramp is an American financial technology company that offers corporate cards, expense management and bill payment tools for businesses. | USD valuation units (\$1 of price = \$1B of implied valuation) | pUSD | 24/7 | 0.01 tick; 0.0001 size step; \$10 min notional | Internal EMA orderbook price. See [Internal Pricing](https://docs.polymarket.com/perps/learn-about-trading/internal-pricing.md). | Internal pricing, no external feed. The Mark stays within ±1% of the Index and moves at most 1% per 30 s. The Index moves at most 1% per 30 s. If either side of the book can't fill \$2.5k within a 2% impact spread, the Index holds its last value. | Standard non-crypto (0.5 scale) against the Index; hourly, ±4%/hr cap | Isolated Only | 3x | 16.67% | US exchange listing (likely Nasdaq or NYSE) | Expected in 2027-2028 | To be announced following release of final S-1 ahead of IPO | — |
 | **REVOLUT** (`REVOLUT-USD`) | Post-only scheduled December 11, 2026 | REVOLUT references the pre-IPO valuation of Revolut. Revolut is a British financial technology company that provides digital banking, payments and other financial services. | USD valuation units (\$1 of price = \$1B of implied valuation) | pUSD | 24/7 | 0.01 tick; 0.0001 size step; \$10 min notional | Internal EMA orderbook price. See [Internal Pricing](https://docs.polymarket.com/perps/learn-about-trading/internal-pricing.md). | Internal pricing, no external feed. The Mark stays within ±1% of the Index and moves at most 1% per 30 s. The Index moves at most 1% per 30 s. If either side of the book can't fill \$2.5k within a 2% impact spread, the Index holds its last value. | Standard non-crypto (0.5 scale) against the Index; hourly, ±4%/hr cap | Isolated Only | 3x | 16.67% | US exchange listing (likely Nasdaq or NYSE) | Expected in 2027-2028 | To be announced following release of final S-1 ahead of IPO | — |
 | **STRIPE** (`STRIPE-USD`) | Post-only scheduled December 11, 2026 | STRIPE references the pre-IPO valuation of Stripe, a financial technology company that provides payments and financial infrastructure for businesses. | USD valuation units (\$1 of price = \$1B of implied valuation) | pUSD | 24/7 | 0.01 tick; 0.0001 size step; \$10 min notional | Internal EMA orderbook price. See [Internal Pricing](https://docs.polymarket.com/perps/learn-about-trading/internal-pricing.md). | Internal pricing, no external feed. The Mark stays within ±1% of the Index and moves at most 1% per 30 s. The Index moves at most 1% per 30 s. If either side of the book can't fill \$2.5k within a 2% impact spread, the Index holds its last value. | Standard non-crypto (0.5 scale) against the Index; hourly, ±4%/hr cap | Isolated Only | 3x | 16.67% | US exchange listing (likely Nasdaq or NYSE) | Expected in 2027-2028+ | To be announced following release of final S-1 ahead of IPO | — |
+| **DEEPSEEK** (`DEEPSEEK-USD`) | Listed December 14, 2026 | DEEPSEEK references the pre-IPO valuation of DeepSeek, a Chinese AI company that develops large language models. | USD valuation units (\$1 of price = \$1B of implied valuation) | pUSD | 24/7 | 0.01 tick; 0.0001 size step; \$10 min notional | Internal EMA orderbook price. See [Internal Pricing](https://docs.polymarket.com/perps/learn-about-trading/internal-pricing.md). | Internal pricing, no external feed. The Mark stays within ±1% of the Index and moves at most 1% per 30 s. The Index moves at most 1% per 30 s. If either side of the book can't fill \$2.5k within a 2% impact spread, the Index holds its last value. | Standard non-crypto (0.5 scale) against the Index; hourly, ±4%/hr cap | Isolated Only | 3x | 16.67% | Shanghai STAR Market IPO planned | Mid-2027 (unconfirmed) | To be announced following release of final filings ahead of IPO | — |
 
 ## Pre-IPO Pricing
 

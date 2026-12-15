@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/abandon/order-record
 api_type: REST
-updated_at: 2026-12-14 18:54:41.840398
+updated_at: 2026-12-15 18:54:09.214666
 ---
 
 # Get Order Records

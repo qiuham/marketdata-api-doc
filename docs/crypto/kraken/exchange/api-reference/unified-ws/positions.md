@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/api-reference/unified-ws/positions'
-updated_at: 2026-12-14
+updated_at: 2026-12-15
 ---
 
 # Positions
@@ -175,7 +175,7 @@ Example: `2022-12-25T09:30:59.123456789Z`\\
 
 Condition: if the fill time is known.
 
-The time of the fill that last changed this position.
+The time the position was opened. Later fills that change the size of the position do not update it. To see each fill, subscribe to the [executions](https://docs.kraken.com/exchange/api-reference/unified-ws/executions.md) channel.
 
 **options** `object[]`
 
@@ -205,7 +205,7 @@ Example: `2022-12-25T09:30:59.123456789Z`\\
 
 Condition: if the fill time is known.
 
-The time of the fill that last changed this position.
+The time the position was opened. Later fills that change the size of the position do not update it. To see each fill, subscribe to the [executions](https://docs.kraken.com/exchange/api-reference/unified-ws/executions.md) channel.
 
 **error** `string`
 
@@ -283,7 +283,7 @@ Example: `2022-12-25T09:30:59.123456789Z`\\
 
 Condition: if the fill time is known.
 
-The time of the fill that last changed this position.
+The time the position was opened. Later fills that change the size of the position do not update it. To see each fill, subscribe to the [executions](https://docs.kraken.com/exchange/api-reference/unified-ws/executions.md) channel.
 
 **pnl** `float`
 
@@ -369,7 +369,7 @@ Example: `2022-12-25T09:30:59.123456789Z`\\
 
 Condition: if the fill time is known.
 
-The time of the fill that last changed this position.
+The time the position was opened. Later fills that change the size of the position do not update it. To see each fill, subscribe to the [executions](https://docs.kraken.com/exchange/api-reference/unified-ws/executions.md) channel.
 
 **pnl** `float`
 

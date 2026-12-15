@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/crypto-loan/general-info
 api_type: Guide
-updated_at: 2026-12-14 18:37:11.467841
+updated_at: 2026-12-15 18:38:15.345016
 ---
 
 # General Info

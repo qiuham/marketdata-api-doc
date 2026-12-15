@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-get_supported_index_names
 api_type: JSON-RPC
-updated_at: 2026-12-14 19:04:50.970176
+updated_at: 2026-12-15 19:07:38.282978
 ---
 
 # public/get_supported_index_names
@@ -185,5 +185,5 @@ components:
 - [JSON-RPC API Changelog](https://docs.deribit.com/changelogs/jsonrpc.md)
 - [public/get_index_price](https://docs.deribit.com/api-reference/market-data/public-get_index_price.md)
 - [public/get_index_price_names](https://docs.deribit.com/api-reference/market-data/public-get_index_price_names.md)
+- [public/get_basket_index_composition](https://docs.deribit.com/api-reference/market-data/public-get_basket_index_composition.md)
 - [public/get_index_chart_data](https://docs.deribit.com/api-reference/market-data/public-get_index_chart_data.md)
-- [public/get_volatility_index_data](https://docs.deribit.com/api-reference/market-data/public-get_volatility_index_data.md)

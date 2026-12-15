@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/openapi.yaml'
-updated_at: 2026-12-14
+updated_at: 2026-12-15
 ---
 
 # openapi.yaml
@@ -6680,7 +6680,7 @@ components:
 
   schemas:
     EventContractExitSlippage:
-      description: Execution allowance below the trigger price, shared by TP and SL. Use bps (0-9999) or whole cents (0-99). Zero allows no slippage. Omit on creation to save the backend default, or on edits to keep the existing setting.
+      description: A leg's execution allowance past its trigger price. Use bps (0-9999) or whole cents (0-99). Zero allows no slippage. Omitted, a leg the trigger already has keeps its setting, and a new leg takes Kalshi's default.
       type: object
       additionalProperties: false
       required: [unit, value]
@@ -6710,7 +6710,17 @@ components:
       additionalProperties: false
       properties:
         slippage:
-          $ref: '#/components/schemas/EventContractExitSlippage'
+          allOf:
+            - $ref: '#/components/schemas/EventContractExitSlippage'
+          description: Sets both legs' allowance. Not sent with `stop_loss_slippage` or `take_profit_slippage`.
+        stop_loss_slippage:
+          allOf:
+            - $ref: '#/components/schemas/EventContractExitSlippage'
+          description: The stop loss's allowance. Requires `stop_loss_price`.
+        take_profit_slippage:
+          allOf:
+            - $ref: '#/components/schemas/EventContractExitSlippage'
+          description: The take profit's allowance. Requires `take_profit_price`.
         kind:
           type: string
           enum: [bracket]
@@ -6726,6 +6736,13 @@ components:
       required: [id, ticker, side, subaccount_number, kind, status, created_time, updated_time]
       properties:
         slippage:
+          allOf:
+            - $ref: '#/components/schemas/EventContractExitSlippage'
+          deprecated: true
+          description: The stop loss's allowance, or the take profit's when there is no stop loss. Use `stop_loss_slippage` and `take_profit_slippage`.
+        stop_loss_slippage:
+          $ref: '#/components/schemas/EventContractExitSlippage'
+        take_profit_slippage:
           $ref: '#/components/schemas/EventContractExitSlippage'
         id:
           type: string
@@ -11238,7 +11255,17 @@ components:
       type: object
       properties:
         slippage:
-          $ref: '#/components/schemas/EventContractExitSlippage'
+          allOf:
+            - $ref: '#/components/schemas/EventContractExitSlippage'
+          description: Sets both legs' allowance. Not sent with `stop_loss_slippage` or `take_profit_slippage`.
+        stop_loss_slippage:
+          allOf:
+            - $ref: '#/components/schemas/EventContractExitSlippage'
+          description: The stop loss's allowance. Requires `stop_loss_price`.
+        take_profit_slippage:
+          allOf:
+            - $ref: '#/components/schemas/EventContractExitSlippage'
+          description: The take profit's allowance. Requires `take_profit_price`.
         stop_loss_price:
           $ref: '#/components/schemas/FixedPointDollars'
         take_profit_price:

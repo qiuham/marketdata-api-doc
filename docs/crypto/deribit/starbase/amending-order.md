@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/amending-order
 api_type: Starbase
-updated_at: 2026-12-14 19:04:46.100986
+updated_at: 2026-12-15 19:07:32.123583
 ---
 
 # Amending an Order
@@ -22,13 +22,19 @@ updated_at: 2026-12-14 19:04:46.100986
 >
 > **Response Routing**: When those sessions differ, `AmendOrderResponse` is delivered to both the session that sent the `AmendOrderRequest` and the session that submitted the order. Fills stay on the submitting session. See [Cross-session acknowledgements](#cross-session-acknowledgements).
 
+### Speed-bumped orders
+
+An `AmendOrderRequest` for an order that is queued in the speed bump (`orderState = 4`) is rejected with [`AmendOrderReject`](#amendorderreject-212) reason `34` ([`SPEED_BUMPED`](https://docs.deribit.com/starbase/binary-api-reference#rejection-reason-codes)). This applies to any change of price, quantity or both, including a quantity reduction and a re-price to a passive price. An amend sent while the order is awaiting its pre-trade risk check is also rejected if the order has been speed-bumped by the time the amend is processed.
+
+The order is not changed. It keeps its place in the speed bump queue and its release time, and enters the book unchanged when the speed bump elapses. After that it can be amended as usual. Cancels are still accepted and convert the order to IOC. See [Amending speed-bumped orders and quotes](https://docs.deribit.com/starbase/speed-bumps.md#amending-speed-bumped-orders-and-quotes).
+
 ### Cross-session acknowledgements
 
 On a hot-hot A/B gateway pair, an amend or cancel can be sent from the side that did not place the order.
 
 **Amend.** When the requesting session and the submitting session differ, [`AmendOrderResponse`](#amendorderresponse-210) is delivered to both. The matching-engine event carries two session stamps: the session that submitted the order, and the session that sent the request. Each gateway forwards the acknowledgement to its own session. Both copies share `clientOrderId`, `orderId`, and `correlationId`. The per-session sequence number differs. Dedupe the copies by `correlationId` and `orderId` across the two sessions.
 
-**Cancel.** The session that sends the cancel receives [`CancelOrderResponse`](https://docs.deribit.com/starbase/cancelling-order#cancelorderresponse-220). When that session is not the one that submitted the order, and the submitting session has negotiated schema version `17` or later, the submitting session receives an unsolicited [`OrdersCanceled` (310)](https://docs.deribit.com/starbase/unsolicited-events#orderscanceled-310). Schema version `17` is additive and backward-compatible: the `OrdersCanceled` layout is unchanged. Sessions negotiated below `17` keep the previous routing, with `CancelOrderResponse` delivered to both sessions. See [Cancelling an Order](https://docs.deribit.com/starbase/cancelling-order.md).
+**Cancel.** The session that sends the cancel receives [`CancelOrderResponse`](https://docs.deribit.com/starbase/cancelling-order#cancelorderresponse-220). When that session is not the one that submitted the order, and the submitting session has negotiated schema version `17` or later, the submitting session receives an unsolicited [`OrdersCanceled` (310)](https://docs.deribit.com/starbase/unsolicited-events#orderscanceled-310). From schema version `25`, that message carries `cancelCorrelationId` and `cancelApiKeyId` of the cancel request, so it can be matched to the `CancelOrderResponse` by `correlationId`. Sessions negotiated below `17` keep the previous routing, with `CancelOrderResponse` delivered to both sessions. See [Cross-session cancels](https://docs.deribit.com/starbase/cancelling-order.md#cross-session-cancels).
 
 Fills are delivered to the session that submitted the order. A fill carries that submitting session only, so after an amend sent on the other side the fill still arrives on the owning session.
 
@@ -70,7 +76,7 @@ The table below outlines the content of field 7 (flags) of `AmendOrderRequest`.
 | Bit number (from last to first) | Name | Description |
 | - | - | - |
 | 1 | postOnly | Enables post-only that amends the order to the best bid/ask if the edit would make it immediately executable. The amended price is then validated against price limits. Mutually exclusive with `postOnlyReject`. |
-| 2 | postOnlyReject | Enables post-only that rejects the edit if it would make the order immediately executable. Mutually exclusive with `postOnly`. |
+| 2 | postOnlyReject | Enables post-only that rejects the edit if it would make the order immediately executable. The original order remains in the book unchanged. Mutually exclusive with `postOnly`. |
 | 3 | Reserved for future use | |
 | 4 | Reserved for future use | |
 | 5 | Reserved for future use | |
@@ -87,7 +93,9 @@ The table below outlines the content of field 7 (flags) of `AmendOrderRequest`.
 
 Response to confirm an `AmendOrderRequest` was successful, sent from the exchange to the client. When the amend is sent from a different session than the one that submitted the order, this response is delivered on both sessions. See [Cross-session acknowledgements](#cross-session-acknowledgements). Any immediate fills generated by the `AmendOrderRequest` will be included in the `AmendOrderResponse` and will NOT be sent additionally in an `OrderUpdate`.
 
-If the amendment causes the order to aggress and it is speed bumped, the `AmendOrderResponse` is sent immediately with `orderState = 4` (queued). Once the speed bump period expires, an unsolicited `OrderPlaced` message is sent. See [Speed Bumps](https://docs.deribit.com/starbase/speed-bumps.md) for details.
+If the amendment causes a resting order to aggress and it is speed bumped, the `AmendOrderResponse` is sent immediately with `orderState = 4` (queued). Once the speed bump period expires, an unsolicited `OrderPlaced` message is sent. An order that is already speed-bumped cannot be amended. See [Speed-bumped orders](#speed-bumped-orders) and [Speed Bumps](https://docs.deribit.com/starbase/speed-bumps.md).
+
+If the immediate fills do not fit in one message, the `AmendOrderResponse` carries the final order state and as many fills as fit, with `messageFlags.isLastMessage` unset. The remaining fills follow in one or more [`OrderFillsContinued` (316)](https://docs.deribit.com/starbase/unsolicited-events#orderfillscontinued-316) messages. See [Multi-part fill messages](https://docs.deribit.com/starbase/binary-api-reference.md#multi-part-fill-messages).
 
 | Field | Name | Type | Length | Description |
 | - | - | - | - | - |
@@ -104,18 +112,23 @@ If the amendment causes the order to aggress and it is speed bumped, the `AmendO
 | 11 | receiveTime | int64 | 8 | Nanoseconds since epoch. Time of receipt of order on the gateway. |
 | 12 | status | int8 | 1 | `1`=Active `2`=filled `3`=cancelled `4`=queued (speed bumped) |
 | 13 | cancelReason | int8 | 1 | See [Cancel Reason Codes](https://docs.deribit.com/starbase/binary-api-reference.md#cancel-reason-codes) |
-| 14 | blockLengthOfFills | uint16 | 2 | 24 (bytes) |
-| 15 | numberOfFills | uint16 | 2 | Indicates the length of the following repeating group containing all immediate fills when the order was submitted |
-| ->16 | matchId | int64 | 8 | Transaction ID representing match, shared by all fills within match |
-| ->17 | fillPrice | Price9 | 8 | Price of fill |
-| ->18 | fillQty | Decimal72 | 9 | Quantity of fill |
-| 19 | blockLengthOfLegs | uint16 | 2 | 33 (bytes) |
-| 20 | numberOfLegs | uint16 | 2 | Indicates the length of the following repeating group containing all combo leg quantities and prices. Non-zero for trades on combo instruments only. |
-| ->21 | matchId | int64 | 8 | Transaction ID representing match. |
-| ->22 | instrumentId | int64 | 8 | Numeric instrument ID. |
-| ->23 | legPrice | Price9 | 8 | Price of this leg in the combo instrument |
-| ->24 | legQty | Decimal72 | 9 | Quantity of this leg in the combo instrument |
-| ->25 | legSide | int8 | 1 | `1`=BUY `-1`=SELL |
+| 14 | messageFlags | uint8 | 1 | Bit 0: `isLastMessage`. `1` when this message holds every fill. `0` when the remaining fills follow in [`OrderFillsContinued` (316)](https://docs.deribit.com/starbase/unsolicited-events#orderfillscontinued-316) messages. The order state in this message is final in both cases. Added in schema version `24`. |
+| 15 | blockLengthOfFills | uint16 | 2 | 24 (bytes) |
+| 16 | numberOfFills | uint16 | 2 | Indicates the length of the following repeating group containing all immediate fills when the order was submitted |
+| ->17 | matchId | int64 | 8 | Transaction ID representing match, shared by all fills within match |
+| ->18 | fillPrice | Price9 | 8 | Price of fill |
+| ->19 | fillQty | Decimal72 | 9 | Quantity of fill |
+| 20 | blockLengthOfLegs | uint16 | 2 | 33 (bytes) |
+| 21 | numberOfLegs | uint16 | 2 | Indicates the length of the following repeating group containing all combo leg quantities and prices. Non-zero for trades on combo instruments only. |
+| ->22 | matchId | int64 | 8 | Transaction ID representing match. |
+| ->23 | instrumentId | int64 | 8 | Numeric instrument ID. |
+| ->24 | legPrice | Price9 | 8 | Price of this leg in the combo instrument |
+| ->25 | legQty | Decimal72 | 9 | Quantity of this leg in the combo instrument |
+| ->26 | legSide | int8 | 1 | `1`=BUY `-1`=SELL |
+
+> [!WARNING]
+>
+> **Schema version `24` and later only.** `messageFlags` and `OrderFillsContinued` are sent only to sessions that negotiate schema version `24` or later. A session below `24` receives only the first `AmendOrderResponse` of an oversized event: the order state covers every fill, but the fills groups hold only the fills that fit. Move to schema version `24` to receive every fill.
 
 ### AmendOrderReject (212)
 
@@ -129,7 +142,7 @@ Reject generated in case an `AmendOrderRequest` is unsuccessful.
 | 4 | correlationId | int64 | 8 | Client-assigned ID |
 | 5 | orderId | int64 | 8 | Numeric exchange assigned order ID |
 | 6 | instrumentId | int64 | 8 | Numeric instrument ID |
-| 7 | reason | int8 | 1 | Rejection reason code. See [Rejection Reason Codes](https://docs.deribit.com/starbase/binary-api-reference.md#rejection-reason-codes) for possible values. |
+| 7 | reason | int8 | 1 | Rejection reason code. `34` (`SPEED_BUMPED`) when the order is speed-bumped. See [Rejection Reason Codes](https://docs.deribit.com/starbase/binary-api-reference.md#rejection-reason-codes) for possible values. |
 | 8 | details | char | 0-255 | ASCII-encoded string |
 
 

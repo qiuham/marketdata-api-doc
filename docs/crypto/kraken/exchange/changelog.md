@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/changelog'
-updated_at: 2026-12-14
+updated_at: 2026-12-15
 ---
 
 # Release notes
@@ -37,6 +37,10 @@ updated_at: 2026-12-14
 * A stop, take-profit or trailing stop sent through `POST /batchorder` with a limit price offset and no `limitPrice` now places a limit order when it triggers, as it does through `sendorder`. It used to place a market order, which was refused if it could not fill at once
 * `POST /cancelallorders` now answers `status: cancelled` when the only orders it cancels are triggers. It used to answer `noOrdersToCancel` while listing them in `cancelledOrders`
 * `POST /portfolio-margining/simulate`, `POST /portfolio-margining/simulate-iv`, `POST /rfqs/open-rfqs` and `POST /rfqs/place-offer/{rfqUid}` now answer a JSON parameter that is not valid JSON, or does not fit the expected shape, with `invalidArgument: <parameter>`. It used to return HTTP 500
+
+### 15 December 2026 — Unified WebSocket
+
+* Corrected the `fill_time` description on the [`positions`](https://docs.kraken.com/exchange/api-reference/unified-ws/positions) channel. `fill_time` is the time the position was opened. Later fills that change the size of the position do not update it. The field itself is unchanged. To see each fill, subscribe to the [`executions`](https://docs.kraken.com/exchange/api-reference/unified-ws/executions) channel
 
 ### 11 December 2026 — Derivatives
 

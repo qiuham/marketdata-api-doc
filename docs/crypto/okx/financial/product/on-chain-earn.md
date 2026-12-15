@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#financial-product-on-chain-earn
 anchor_id: financial-product-on-chain-earn
 api_type: API
-updated_at: 2026-12-14 19:03:31.881409
+updated_at: 2026-12-15 19:06:07.061194
 ---
 
 # On-chain earn

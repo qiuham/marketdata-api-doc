@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#financial-product-dual-investment-get-currency-pairs
 anchor_id: financial-product-dual-investment-get-currency-pairs
 api_type: API
-updated_at: 2026-12-14 19:03:32.303190
+updated_at: 2026-12-15 19:06:07.883540
 ---
 
 # GET / Currency pairs

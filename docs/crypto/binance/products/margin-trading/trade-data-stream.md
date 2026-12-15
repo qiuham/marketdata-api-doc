@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/margin-trading/trade-data-stream
 api_type: WebSocket
-updated_at: 2026-12-14 18:35:06.338184
+updated_at: 2026-12-15 18:36:38.923370
 ---
 
 # (deprecated) Trade Data Stream

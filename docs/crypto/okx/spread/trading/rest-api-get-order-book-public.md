@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#spread-trading-rest-api-get-order-book-public
 anchor_id: spread-trading-rest-api-get-order-book-public
 api_type: REST
-updated_at: 2026-12-14 19:03:29.976410
+updated_at: 2026-12-15 19:06:03.403889
 ---
 
 # Get order book (Public)

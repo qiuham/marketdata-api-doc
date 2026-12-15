@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/liquidity-mining/position
 api_type: REST
-updated_at: 2026-12-14 18:55:45.220349
+updated_at: 2026-12-15 18:55:41.906877
 ---
 
 # Get Position Info

@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/sdk-websocket
 api_type: WebSocket
-updated_at: 2026-12-14 18:59:59.013820
+updated_at: 2026-12-15 19:02:41.079820
 ---
 
 # Listen for Order Updates with the WebSocket SDK
@@ -25,14 +25,12 @@ To you use the SDK, you must first create your own [API key](/coinbase-app/authe
 
 To install the Coinbase Advanced API Python SDK, run the following command in a terminal:
     
-    
     pip3 install coinbase-advanced-py
     
 
 ## Setting up your Client
 
 Create a Python project with the following code we have set up for you. Replace the `api_key` and `api_secret` with your own CDP API Key and Secret. You must specify an `on_message` function that is called when a message is received from the WebSocket API. This function takes in a single argument, which is the raw message received from the WebSocket API. In the following example, we simply print the message to the console.
-    
     
     from coinbase.websocket import WSClient
     
@@ -51,7 +49,6 @@ You are now ready to start subscribing to channels!
 
 We offer a WebSocket User API client that allows you to connect to the Coinbase Advanced Trade WebSocket [heartbeats channel](/api-reference/advanced-trade-api/websocket/heartbeats), [user channel](/api-reference/advanced-trade-api/websocket/user) and [futures_balance_summary channel](/api-reference/advanced-trade-api/websocket/futures-balance-summary). In your code, import the WSUserClient class instead of WSClient.
     
-    
     from coinbase.websocket import WSUserClient
     
     api_key = "organizations/{org_id}/apiKeys/{key_id}"
@@ -67,17 +64,13 @@ We offer a WebSocket User API client that allows you to connect to the Coinbase 
 
 Let’s start by opening a connection to the WebSocket API. Add the following call to `open` to your code, using the same client you just created.
     
-    
     ws_client.open()
     
 
 With an open connection, you can now subscribe to channels.
-
-  * The [Heartbeats](/api-reference/advanced-trade-api/websocket/heartbeats) channel receives heartbeats messages for specific products every second, which is used to keep the connection alive.
-  * The [Ticker](/api-reference/advanced-trade-api/websocket/ticker) channel provides real-time price updates every time a match happens for a given product.
-
+    * The [Heartbeats](/api-reference/advanced-trade-api/websocket/heartbeats) channel receives heartbeats messages for specific products every second, which is used to keep the connection alive.
+    * The [Ticker](/api-reference/advanced-trade-api/websocket/ticker) channel provides real-time price updates every time a match happens for a given product.
 Using your same client, send the following message to subscribe to the `heartbeats` and `ticker` channels for the `BTC-USD` product. The received message is printed to the console.
-    
     
     ws_client.subscribe(["BTC-USD"], ["heartbeats", "ticker"])
     
@@ -85,7 +78,6 @@ Using your same client, send the following message to subscribe to the `heartbea
 ## Running the Client for 10 Seconds
 
 The above code only runs once and then exits. Use the `sleep_with_exception_check` method to run the client for a specified number of seconds. This method checks for exceptions every second, and exits if an exception is raised. Run the following code to keep the client open for 10 seconds. It prints all of the messages it receives, then closes the connection:
-    
     
     def on_message(msg):
         print(msg)
@@ -102,7 +94,6 @@ The above code only runs once and then exits. Use the `sleep_with_exception_chec
 
 To keep the client open indefinitely, use the `run_forever_with_exception_check` method. This method runs the client forever, and exits if an exception is raised.
     
-    
     def on_message(msg):
         print(msg)
     
@@ -116,10 +107,9 @@ To keep the client open indefinitely, use the `run_forever_with_exception_check`
 ## Listening for Order Updates
 
 Now let’s get a bit more… _advanced!_ In this final section, we integrate both the REST and WebSocket APIs to:
-
-  1. Place a limit-buy order 5% below said price (in the [REST SDK tutorial](/coinbase-app/advanced-trade-apis/guides/sdk-rest-api)).
-  2. Subscribe to the [user channel](/api-reference/advanced-trade-api/websocket/user) for updates on a Limit order.
-  3. Print when the order is filled.
+    1. Place a limit-buy order 5% below said price (in the [REST SDK tutorial](/coinbase-app/advanced-trade-apis/guides/sdk-rest-api)).
+    2. Subscribe to the [user channel](/api-reference/advanced-trade-api/websocket/user) for updates on a Limit order.
+    3. Print when the order is filled.
 
 ### Placing an Order 5% below Price
 
@@ -128,12 +118,9 @@ This section assumes that you used the REST SDK Client to [place a limit-buy ord
 ### Subscribing to the User Channel
 
 Now let’s integrate the WebSocket SDK! Let’s call the [User](/api-reference/advanced-trade-api/websocket/user) channel to receive updates on the order. This channel sends updates on all of a user’s open orders. First, let’s define the `on_message` function. This function:
-
-  * Checks for all messages from the `user` channel’
-  * Checks if the message is an update on our order.
-  * Sets the `order_filled` variable to `True` if the order is filled.
-
-    
+    * Checks for all messages from the `user` channel’
+    * Checks if the message is an update on our order.
+    * Sets the `order_filled` variable to `True` if the order is filled.
     
     def on_message(msg):
         global order_filled
@@ -148,7 +135,6 @@ Now let’s integrate the WebSocket SDK! Let’s call the [User](/api-reference/
     
 
 Now, let’s subscribe to the `user` and `heartbeats` channels and run the client in a `while` loop to wait for the order to be filled before closing the connection.
-    
     
     limit_order_id = ""
     order_filled = False
@@ -168,7 +154,6 @@ Now, let’s subscribe to the `user` and `heartbeats` channels and run the clien
 Lastly, let’s put it all together! We will integrate the REST SDK code from the [Placing a Limit-buy Order](/coinbase-app/advanced-trade-apis/guides/sdk-rest-api#placing-a-limit-buy-order) exercise with the WebSocket SDK code from the previous section.
 
 Don’t forget to add your own custom `client_order_id`. For learning purposes, we’ve pre-filled it to an arbitrary string.
-    
     
     from coinbase.rest import RESTClient
     from coinbase.websocket import WSClient

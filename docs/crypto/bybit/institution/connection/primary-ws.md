@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/institution/connection/primary-ws
 api_type: REST
-updated_at: 2026-12-14 18:56:07.995348
+updated_at: 2026-12-15 18:56:28.902229
 ---
 
 # Primary WS Integration

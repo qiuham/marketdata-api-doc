@@ -10,12 +10,26 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/changelog/predictions'
-updated_at: 2026-12-14
+updated_at: 2026-12-15
 ---
 
 # Predictions Changelog
 
 > Important changes to Polymarket prediction markets, including the CLOB, APIs, web application, and mobile applications.
+
+**Dec 15, 2026**
+
+Data API: market metadata on positions
+
+* **`/v2/positions`**: every row carries a `metadata` object that names the
+  market's position system, so an integration can route a position without
+  decoding its ID.
+  * `module` takes the values `/v2/tokens` uses: `v1_ctf` for CTF markets, and
+    `binary`, `neg_risk`, `combo`, or `directional` for Polymarket Protocol V2
+    markets. `module_id` is the same module as a number, `0` to `4`.
+  * `instrument` is present only on `directional` markets. Its `kind`
+    (`bucket`, `void`, or `threshold`) and `index` place the market within its
+    event, and `bucket_count` is the event's number of buckets.
 
 **Dec 11, 2026**
 

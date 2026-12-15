@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/trading/private-move_positions
 api_type: JSON-RPC
-updated_at: 2026-12-14 19:04:53.005365
+updated_at: 2026-12-15 19:07:40.779005
 ---
 
 # private/move_positions
