@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-options/api/rest-api
 api_type: REST
-updated_at: 2026-12-15 18:53:40.813469
+updated_at: 2026-12-16 18:48:07.905490
 ---
 
 # Options REST API

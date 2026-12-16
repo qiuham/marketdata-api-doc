@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/concepts/markets-events'
-updated_at: 2026-12-15
+updated_at: 2026-12-16
 ---
 
 # Markets & Events
@@ -51,33 +51,6 @@ This creates two outcome positions:
 * **Yes position** - Redeemable for `$1` if Bitcoin reaches `$150k`
 * **No position** - Redeemable for `$1` if Bitcoin doesn't reach `$150k`
 
-## Events
-
-An **event** is a container that groups one or more related markets together. Events provide organizational structure and enable multi-outcome predictions.
-
-### Single-Market Events
-
-When an event contains just one market, it creates a simple market pair. The event and market are essentially equivalent.
-
-```
-Event: Will Bitcoin reach $100,000 by December 2024?
-└── Market: Will Bitcoin reach $100,000 by December 2024? (Yes/No)
-```
-
-### Multi-Market Events
-
-When an event contains two or more markets, it groups related binary questions under one event. Some multi-market events represent mutually exclusive outcomes.
-
-Polymarket links these mutually exclusive markets as a [negative-risk group](https://docs.polymarket.com/concepts/negative-risk.md). Exactly one market in the group resolves Yes, while every other market resolves No.
-
-```
-Event: Who will win the 2024 Presidential Election?
-├── Market: Donald Trump? (Yes/No)
-├── Market: Joe Biden? (Yes/No)
-├── Market: Kamala Harris? (Yes/No)
-└── Market: Other? (Yes/No)
-```
-
 ## Identifying Markets
 
 Every market and event has a unique **slug** that appears in the Polymarket URL:
@@ -93,6 +66,26 @@ You can use slugs to fetch specific markets or events from the API:
 # Fetch event by slug
 curl "https://gamma-api.polymarket.com/events?slug=fed-decision-in-october"
 ```
+
+## Events
+
+An **event** is a container that groups one or more related markets together. Events provide organizational structure and enable multi-outcome predictions.
+
+### Single-Market Events
+
+When an event contains just one market, it creates a simple market pair. The event and market are essentially equivalent.
+
+```
+Event: Will Bitcoin reach $100,000 by December 2024?
+└── Market: Will Bitcoin reach $100,000 by December 2024? (Yes/No)
+```
+
+### Multi-Market Events
+
+A multi-market event groups two or more related binary markets. The markets can resolve independently or be linked by the event's rules.
+
+* [Negative Risk Markets](https://docs.polymarket.com/concepts/negative-risk.md) represent mutually exclusive outcomes. Exactly one market resolves Yes.
+* [Directional Markets](https://docs.polymarket.com/concepts/directional-markets.md) track different thresholds for the same value. Every threshold the final value reaches resolves Yes.
 
 ## Sports Markets
 

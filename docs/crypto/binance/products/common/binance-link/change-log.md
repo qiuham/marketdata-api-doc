@@ -2,10 +2,21 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/common/binance-link/change-log
 api_type: Changelog
-updated_at: 2026-12-15 18:46:46.557940
+updated_at: 2026-12-16 18:40:43.590393
 ---
 
 # Change Log
+
+## 2026-12-17
+
+- The following Sub-account futures commission adjustment endpoints will be deprecated from
+  2026-12-17
+  - GET `/sapi/v1/broker/subAccountApi/commission/futures`
+  - POST `/sapi/v1/broker/subAccountApi/commission/futures`
+  - GET `/sapi/v1/broker/subAccountApi/commission/coinFutures`
+  - POST `/sapi/v1/broker/subAccountApi/commission/coinFutures`
+
+---
 
 ## 2026-09-10
 
@@ -564,6 +575,17 @@ updated_at: 2026-12-15 18:46:46.557940
 ---
 
 # Change Log
+
+## 2026-12-17
+
+- The following Sub-account futures commission adjustment endpoints will be deprecated from
+  2026-12-17
+  - GET `/sapi/v1/broker/subAccountApi/commission/futures`
+  - POST `/sapi/v1/broker/subAccountApi/commission/futures`
+  - GET `/sapi/v1/broker/subAccountApi/commission/coinFutures`
+  - POST `/sapi/v1/broker/subAccountApi/commission/coinFutures`
+
+---
 
 ## 2026-09-10
 

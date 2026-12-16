@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-market-data-get-order-book
 anchor_id: order-book-trading-market-data-get-order-book
 api_type: API
-updated_at: 2026-12-15 19:06:01.585031
+updated_at: 2026-12-16 18:57:34.941916
 ---
 
 # GET / Order book

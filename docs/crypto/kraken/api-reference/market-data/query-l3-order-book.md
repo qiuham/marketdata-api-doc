@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/market-data/query-l3-order-book'
-updated_at: 2026-12-15
+updated_at: 2026-12-16
 ---
 
 # Query L3 Order Book
@@ -87,6 +87,7 @@ tags:
   - name: Funding
     x-group: Funding (Legacy)
     x-displayName: Funding (Legacy)
+  - name: Transfers
   - name: Subaccounts
     description: >-
       Subaccounts are currently only available to institutional clients. Please

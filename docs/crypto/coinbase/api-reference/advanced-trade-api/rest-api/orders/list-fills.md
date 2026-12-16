@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/orders/list-fills
 api_type: Trading
-updated_at: 2026-12-15 19:02:39.176649
+updated_at: 2026-12-16 18:54:33.551542
 ---
 
 # List Fills

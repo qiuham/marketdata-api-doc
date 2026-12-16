@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/fix-margin/listener-sessions'
-updated_at: 2026-12-15
+updated_at: 2026-12-16
 ---
 
 # Listener Sessions
@@ -54,6 +54,8 @@ Listener sessions receive **ExecutionReport (35=8)** messages for all order acti
 * Fills and partial fills
 * Order cancellations
 * Order replacements
+
+Fills on a spread market are the exception. They send no execution report to any FIX session, and that includes a listener session for an order placed over REST.
 
 ## What You Cannot Do
 

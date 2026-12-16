@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/market/corporate-action
 api_type: Market Data
-updated_at: 2026-12-15 18:56:31.337112
+updated_at: 2026-12-16 18:49:58.922789
 ---
 
 # Query Corporate Action
@@ -37,7 +37,7 @@ list| array| List of corporate action records
 > symbol| string| Symbol name, such as `NVDAUSDT`  
 > baseCoin| string| Underlying asset ticker, such as `NVDA`  
 > actionType| string| Corporate action type. `ForwardSplit`, `ReverseSplit`, or `Dividend`  
-> status| string| Corporate action status  
+> [status](/docs/v5/enum#corporateactionstatus)| string| Corporate action status  
 > effectiveTime| integer| Effective timestamp (ms)  
 > details| object| Corporate-action-specific details. See the applicable action type below  
 >> splitFactor| string| Split factor. Only returned for forward or reverse splits  
@@ -94,7 +94,7 @@ For forward and reverse splits in `PROCESSING` status, `effectiveTime` is `limit
             "symbol": "AAPLUSDT",  
             "baseCoin": "AAPL",  
             "actionType": "ForwardSplit",  
-            "status": "Completed",  
+            "status": "SUCCESS",  
             "effectiveTime": 1788278400000,  
             "details": {  
               "splitFactor": "4",  
@@ -121,7 +121,7 @@ For forward and reverse splits in `PROCESSING` status, `effectiveTime` is `limit
             "symbol": "AAPLUSDT",  
             "baseCoin": "AAPL",  
             "actionType": "Dividend",  
-            "status": "Announced",  
+            "status": "WAITING",  
             "effectiveTime": 1788278400000,  
             "details": {  
               "dividendAmountPerShare": "0.25",  
@@ -195,7 +195,7 @@ list| array| 公司行動記錄列表
 > symbol| string| 交易對名稱，例如 `NVDAUSDT`  
 > baseCoin| string| 標的資產代碼，例如 `NVDA`  
 > actionType| string| 公司行動類型：`ForwardSplit`、`ReverseSplit` 或 `Dividend`  
-> status| string| 公司行動狀態  
+> [status](/docs/zh-TW/v5/enum#corporateactionstatus)| string| 公司行動狀態  
 > effectiveTime| integer| 生效時間戳（毫秒）  
 > details| object| 公司行動專屬詳情。請參閱下方各行動類型欄位  
 >> splitFactor| string| 拆股比例。僅拆股或合股時返回  
@@ -241,7 +241,7 @@ list| array| 公司行動記錄列表
             "symbol": "AAPLUSDT",  
             "baseCoin": "AAPL",  
             "actionType": "ForwardSplit",  
-            "status": "Completed",  
+            "status": "SUCCESS",  
             "effectiveTime": 1788278400000,  
             "details": {  
               "splitFactor": "4",  
@@ -268,7 +268,7 @@ list| array| 公司行動記錄列表
             "symbol": "AAPLUSDT",  
             "baseCoin": "AAPL",  
             "actionType": "Dividend",  
-            "status": "Announced",  
+            "status": "WAITING",  
             "effectiveTime": 1788278400000,  
             "details": {  
               "dividendAmountPerShare": "0.25",  

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/Sortable
 api_type: Guide
-updated_at: 2026-12-15 18:47:36.432672
+updated_at: 2026-12-16 18:41:32.100956
 ---
 
 # Sortable

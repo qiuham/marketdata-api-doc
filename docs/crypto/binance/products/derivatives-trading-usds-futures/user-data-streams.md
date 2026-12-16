@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/user-data-streams
 api_type: WebSocket
-updated_at: 2026-12-15 18:37:43.981353
+updated_at: 2026-12-16 18:30:35.198181
 ---
 
 # User Data Streams

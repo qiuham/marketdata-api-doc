@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/alpha/lp/position-list
 api_type: REST
-updated_at: 2026-12-15 18:54:26.036242
+updated_at: 2026-12-16 18:48:45.552185
 ---
 
 # Get LP Position List

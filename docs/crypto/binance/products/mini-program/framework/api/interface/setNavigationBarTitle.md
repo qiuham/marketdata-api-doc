@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/interface/setNavigationBarTitle
 api_type: Guide
-updated_at: 2026-12-15 18:51:17.665182
+updated_at: 2026-12-16 18:45:37.486100
 ---
 
 # bn.setNavigationBarTitle

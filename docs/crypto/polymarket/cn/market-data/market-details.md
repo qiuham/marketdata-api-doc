@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/market-data/market-details'
-updated_at: 2026-12-15
+updated_at: 2026-12-16
 ---
 
 # 市场详情
@@ -315,27 +315,40 @@ updated_at: 2026-12-15
 > | `restricted` | boolean | 市场在部分司法管辖区受到地域限制。 |
 > | `archived` | boolean | 市场已归档且为只读：不能交易，也不会更新结算状态。 |
 
-### 识别增强型负风险
+### 识别事件类型
 
-负风险成员关系是市场级属性，但增强型负风险在事件上配置。确认市场的 `negRisk` 值为 `true` 后，获取其事件，并检查是否已启用增强型负风险：
+通过市场所属的事件，判断它是否使用增强型负风险，或是否包含定向市场。
 
 > [tab] TypeScript
 >
-> 获取市场引用的事件，然后检查其交易配置：
+> 获取市场所属的事件。如果已有事件对象，直接使用它。
 >
 > ```ts theme={null}
-> const event = await client.fetchEvent({
->   id: market.events[0].id,
-> });
+> const event = await client.fetchEvent({ id: market.events[0].id });
 >
 > const isAugmentedNegativeRisk =
 >   event.trading.enableNegRisk === true &&
 >   event.trading.negRiskAugmented === true;
+> const isDirectional = event.moduleType === "directional";
+>
+> if (isDirectional) {
+>   const thresholds = event.markets
+>     .flatMap((market) => {
+>       const instrument = market.instrument;
+>       return instrument?.kind === "threshold"
+>         ? [{ market, index: instrument.index }]
+>         : [];
+>     })
+>     .sort((a, b) => a.index - b.index)
+>     .map(({ market }) => market);
+> }
 > ```
+>
+> 阈值按从低到高的顺序排列。你可以从中选出一对阈值来拆分或合并持仓。
 
 > [tab] Python
 >
-> 获取市场引用的事件，然后检查其交易配置：
+> 获取市场所属的事件。如果已有事件对象，直接使用它。
 >
 > ```python theme={null}
 > event = await client.get_event(id=market.events[0].id)
@@ -344,17 +357,30 @@ updated_at: 2026-12-15
 >     event.trading.enable_neg_risk is True
 >     and event.trading.neg_risk_augmented is True
 > )
+> is_directional = event.module_type == "directional"
+>
+> if is_directional:
+>     indexed_thresholds = []
+>     for market in event.markets:
+>         instrument = market.instrument
+>         if instrument is not None and instrument.kind == "threshold":
+>             indexed_thresholds.append((instrument.index, market))
+>
+>     indexed_thresholds.sort(key=lambda row: row[0])
+>     thresholds = [market for _, market in indexed_thresholds]
 > ```
+>
+> 阈值按从低到高的顺序排列。你可以从中选出一对阈值来拆分或合并持仓。
 
 > [tab] API
 >
-> 从市场的 `events` 数组中读取事件 ID，然后获取该事件：
+> 使用市场的 `events` 数组中引用的事件。如果已有事件响应，直接使用它。
 >
 > ```bash theme={null}
 > curl "https://gamma-api.polymarket.com/events/$EVENT_ID"
 > ```
 >
-> 当两个字段均为 `true` 时，该事件使用增强型负风险：
+> 增强型负风险事件的两个标志均为 `true`：
 >
 > ```json theme={null}
 > {
@@ -362,6 +388,23 @@ updated_at: 2026-12-15
 >   "negRiskAugmented": true
 > }
 > ```
+>
+> 定向事件的 `moduleType` 为 `"directional"`：
+>
+> ```json theme={null}
+> {
+>   "moduleType": "directional",
+>   "markets": [
+>     {
+>       "instrumentKind": "threshold",
+>       "instrumentIndex": 1,
+>       "groupItemTitle": "$100,000 or higher"
+>     }
+>   ]
+> }
+> ```
+>
+> 在 `markets` 中保留 `instrumentKind` 为 `"threshold"` 的市场，并按 `instrumentIndex` 排序。索引 `1` 表示最低阈值。
 
 有关命名结果、占位符和 Other 的行为，请参阅[负风险市场](https://docs.polymarket.com/cn/concepts/negative-risk.md)。
 

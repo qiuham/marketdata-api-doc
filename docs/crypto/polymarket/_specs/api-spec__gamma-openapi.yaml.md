@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/api-spec/gamma-openapi.yaml'
-updated_at: 2026-12-15
+updated_at: 2026-12-16
 ---
 
 # gamma-openapi.yaml
@@ -874,6 +874,52 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/MarketClarification'
+  /market-notifications:
+    get:
+      tags:
+      - Markets
+      summary: List market notifications
+      description: >
+        Returns published announcements about changes that can affect multiple
+        markets, such as updates to resolution rules. Notifications are global
+        and appear newest first after their scheduled publication time.
+      operationId: listMarketNotifications
+      parameters:
+      - name: limit
+        in: query
+        description: Maximum number of notifications to return.
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: after_cursor
+        in: query
+        description: Pass the `next_cursor` from the previous response to get the next page.
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Published market notifications
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublishedMarketNotificationsResponse'
+        '422':
+          description: Invalid limit or cursor
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - type
+                - error
+                properties:
+                  type:
+                    type: string
+                  error:
+                    type: string
   /markets/{id}/tags:
     get:
       tags:
@@ -2024,6 +2070,35 @@ components:
         relname:
           type: string
           nullable: true
+    PublishedMarketNotificationsResponse:
+      type: object
+      required:
+      - notifications
+      properties:
+        notifications:
+          type: array
+          nullable: true
+          description: Published notifications, newest first.
+          items:
+            $ref: '#/components/schemas/PublishedMarketNotification'
+        next_cursor:
+          type: string
+          description: Cursor for the next page. Omitted on the last page.
+    PublishedMarketNotification:
+      type: object
+      required:
+      - id
+      - message
+      - publishedAt
+      properties:
+        id:
+          type: integer
+          format: int64
+        message:
+          type: string
+        publishedAt:
+          type: string
+          format: date-time
     MarketClarification:
       type: object
       properties:

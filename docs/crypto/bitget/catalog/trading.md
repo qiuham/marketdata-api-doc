@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/trading
 api_type: REST
-updated_at: 2026-12-15 19:09:42.185635
+updated_at: 2026-12-16 19:01:41.602023
 ---
 
 # Trading

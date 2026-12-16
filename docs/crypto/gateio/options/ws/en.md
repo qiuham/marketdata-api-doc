@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/options/ws/en
 api_type: WebSocket
-updated_at: 2026-12-15 19:05:07.009742
+updated_at: 2026-12-16 18:56:52.249463
 ---
 
 # Gate Options WebSocket v4.0.0

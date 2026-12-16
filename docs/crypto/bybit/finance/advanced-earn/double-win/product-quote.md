@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/double-win/product-quote
 api_type: REST
-updated_at: 2026-12-15 18:55:37.623001
+updated_at: 2026-12-16 18:49:32.480911
 ---
 
 # Get Fixed Product Quote

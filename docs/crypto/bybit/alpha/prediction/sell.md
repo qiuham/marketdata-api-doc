@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/alpha/prediction/sell
 api_type: REST
-updated_at: 2026-12-15 18:54:32.276882
+updated_at: 2026-12-16 18:48:49.760405
 ---
 
 # Execute Sell

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-get_position
 api_type: JSON-RPC
-updated_at: 2026-12-15 19:07:34.527242
+updated_at: 2026-12-16 18:59:25.173949
 ---
 
 # private/get_position

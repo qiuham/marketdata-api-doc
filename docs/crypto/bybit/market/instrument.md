@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/market/instrument
 api_type: Market Data
-updated_at: 2026-12-15 18:56:33.834715
+updated_at: 2026-12-16 18:50:00.695137
 ---
 
 # Get Instruments Info
@@ -169,6 +169,10 @@ list| array| Object
 >> minPrice| string| Minimum order price   
 >> maxPrice| string| Maximum order price   
 >> tickSize| string| The step to increase/reduce order price   
+>>> tickSizeStep| array<object>| Order price tick sizes by price range  
+>>>> min| string| Lower bound of the price range  
+>>>> max| string| Upper bound of the price range. An empty string means no upper bound  
+>>>> tickSize| string| The step to increase/reduce order price within this price range  
 > lotSizeFilter| Object| Size attributes   
 >> maxOrderQty| string| Maximum order quantity   
 >> minOrderQty| string| Minimum order quantity   
@@ -576,37 +580,45 @@ relationship: stock_price = token_price / mutiplier; stock_qty = token_qty * mut
     
     {  
         "retCode": 0,  
-        "retMsg": "OK",  
+        "retMsg": "success",  
         "result": {  
             "category": "option",  
             "nextPageCursor": "",  
             "list": [  
                 {  
-                    "symbol": "BTC-27MAR26-70000-P-USDT",  
+                    "symbolId": 466841,  
+                    "symbol": "BTC-24SEP27-35000-P-USDT",  
                     "status": "Trading",  
                     "baseCoin": "BTC",  
                     "quoteCoin": "USDT",  
                     "settleCoin": "USDT",  
                     "optionsType": "Put",  
-                    "launchTime": "1743669649256",  
-                    "deliveryTime": "1774598400000",  
+                    "launchTime": "1796427600000",  
+                    "deliveryTime": "1821772800000",  
                     "deliveryFeeRate": "0.00015",  
                     "priceFilter": {  
                         "minPrice": "5",  
                         "maxPrice": "1110000",  
-                        "tickSize": "5"  
+                        "tickSize": "5",  
+                        "tickSizeStep": [  
+                            {  
+                                "min": "0",  
+                                "max": "",  
+                                "tickSize": "5"  
+                            }  
+                        ]  
                     },  
                     "lotSizeFilter": {  
                         "maxOrderQty": "500",  
                         "minOrderQty": "0.01",  
                         "qtyStep": "0.01"  
                     },  
-                    "displayName": "BTCUSDT-27MAR26-70000-P"  
+                    "displayName": "BTCUSDT-24SEP27-35000-P"  
                 }  
             ]  
         },  
         "retExtInfo": {},  
-        "time": 1672712537130  
+        "time": 1797403912112  
     }  
     
     
@@ -812,6 +824,10 @@ list| array| Object
 >> minPrice| string| 最小訂單價格   
 >> maxPrice| string| 最大訂單價格   
 >> tickSize| string| 修改訂單價格的步長   
+>>> tickSizeStep| array<object>| 價格區間對應的訂單價格步長  
+>>>> min| string| 價格區間下限  
+>>>> max| string| 價格區間上限，空字串表示無上限  
+>>>> tickSize| string| 該價格區間內的訂單價格步長  
 > lotSizeFilter| Object| 訂單量屬性   
 >> maxOrderQty| string| 單筆訂單最大下單量   
 >> minOrderQty| string| 單筆訂單最小下單量   
@@ -1217,37 +1233,45 @@ list| array| Object
     
     {  
         "retCode": 0,  
-        "retMsg": "OK",  
+        "retMsg": "success",  
         "result": {  
             "category": "option",  
             "nextPageCursor": "",  
             "list": [  
                 {  
-                    "symbol": "BTC-27MAR26-70000-P-USDT",  
+                    "symbolId": 466841,  
+                    "symbol": "BTC-24SEP27-35000-P-USDT",  
                     "status": "Trading",  
                     "baseCoin": "BTC",  
                     "quoteCoin": "USDT",  
                     "settleCoin": "USDT",  
                     "optionsType": "Put",  
-                    "launchTime": "1743669649256",  
-                    "deliveryTime": "1774598400000",  
+                    "launchTime": "1796427600000",  
+                    "deliveryTime": "1821772800000",  
                     "deliveryFeeRate": "0.00015",  
                     "priceFilter": {  
                         "minPrice": "5",  
                         "maxPrice": "1110000",  
-                        "tickSize": "5"  
+                        "tickSize": "5",  
+                        "tickSizeStep": [  
+                            {  
+                                "min": "0",  
+                                "max": "",  
+                                "tickSize": "5"  
+                            }  
+                        ]  
                     },  
                     "lotSizeFilter": {  
                         "maxOrderQty": "500",  
                         "minOrderQty": "0.01",  
                         "qtyStep": "0.01"  
                     },  
-                    "displayName": "BTCUSDT-27MAR26-70000-P"  
+                    "displayName": "BTCUSDT-24SEP27-35000-P"  
                 }  
             ]  
         },  
         "retExtInfo": {},  
-        "time": 1672712537130  
+        "time": 1797403912112  
     }  
     
     

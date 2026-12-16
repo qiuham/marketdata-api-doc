@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/derivatives/deribit-partners
 api_type: Guide
-updated_at: 2026-12-14 18:59:58.467973
+updated_at: 2026-12-16 18:54:34.898783
 ---
 
 # Deribit Registered Partners — Migration Guide

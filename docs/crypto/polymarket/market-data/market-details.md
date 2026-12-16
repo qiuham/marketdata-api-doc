@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/market-data/market-details'
-updated_at: 2026-12-15
+updated_at: 2026-12-16
 ---
 
 # Market Details
@@ -345,32 +345,40 @@ markets can resolve YES.
 | `restricted` | boolean | Market is geo-restricted for some jurisdictions. |
 | `archived` | boolean | Market is archived and read-only: no trading, no resolution updates. |
 
-### Identify Augmented Negative Risk
+### Identify the Event Type
 
-Negative-risk membership is a market-level property, but augmented negative
-risk is configured on the event. After confirming that the market's `negRisk`
-value is `true`, fetch its event and check that augmented negative risk is
-enabled:
+Use the market’s parent event to check for augmented negative risk or directional markets.
 
 > [tab] TypeScript
 >
-> Fetch the event referenced by the market, then check its trading
-> configuration:
+> Fetch the event referenced by the market. If you already have the event, reuse it.
 >
 > ```ts theme={null}
-> const event = await client.fetchEvent({
->   id: market.events[0].id,
-> });
+> const event = await client.fetchEvent({ id: market.events[0].id });
 >
 > const isAugmentedNegativeRisk =
 >   event.trading.enableNegRisk === true &&
 >   event.trading.negRiskAugmented === true;
+> const isDirectional = event.moduleType === "directional";
+>
+> if (isDirectional) {
+>   const thresholds = event.markets
+>     .flatMap((market) => {
+>       const instrument = market.instrument;
+>       return instrument?.kind === "threshold"
+>         ? [{ market, index: instrument.index }]
+>         : [];
+>     })
+>     .sort((a, b) => a.index - b.index)
+>     .map(({ market }) => market);
+> }
 > ```
+>
+> The thresholds are ordered from lowest to highest. Use them to choose a pair to split or merge.
 
 > [tab] Python
 >
-> Fetch the event referenced by the market, then check its trading
-> configuration:
+> Fetch the event referenced by the market. If you already have the event, reuse it.
 >
 > ```python theme={null}
 > event = await client.get_event(id=market.events[0].id)
@@ -379,17 +387,30 @@ enabled:
 >     event.trading.enable_neg_risk is True
 >     and event.trading.neg_risk_augmented is True
 > )
+> is_directional = event.module_type == "directional"
+>
+> if is_directional:
+>     indexed_thresholds = []
+>     for market in event.markets:
+>         instrument = market.instrument
+>         if instrument is not None and instrument.kind == "threshold":
+>             indexed_thresholds.append((instrument.index, market))
+>
+>     indexed_thresholds.sort(key=lambda row: row[0])
+>     thresholds = [market for _, market in indexed_thresholds]
 > ```
+>
+> The thresholds are ordered from lowest to highest. Use them to choose a pair to split or merge.
 
 > [tab] API
 >
-> Read the event ID from the market's `events` array, then fetch that event:
+> Use the event referenced in the market’s `events` array. If you already have the event response, reuse it.
 >
 > ```bash theme={null}
 > curl "https://gamma-api.polymarket.com/events/$EVENT_ID"
 > ```
 >
-> An event uses augmented negative risk when both fields are `true`:
+> An augmented negative-risk event has both flags set:
 >
 > ```json theme={null}
 > {
@@ -397,9 +418,25 @@ enabled:
 >   "negRiskAugmented": true
 > }
 > ```
+>
+> A directional event has `moduleType: "directional"`:
+>
+> ```json theme={null}
+> {
+>   "moduleType": "directional",
+>   "markets": [
+>     {
+>       "instrumentKind": "threshold",
+>       "instrumentIndex": 1,
+>       "groupItemTitle": "$100,000 or higher"
+>     }
+>   ]
+> }
+> ```
+>
+> In `markets`, keep rows with `instrumentKind: "threshold"` and sort by `instrumentIndex`. Index `1` is the lowest threshold.
 
-See [Augmented Negative Risk](https://docs.polymarket.com/concepts/negative-risk.md#augmented-negative-risk)
-for how named outcomes, placeholders, and Other behave.
+See [Augmented Negative Risk](https://docs.polymarket.com/concepts/negative-risk.md#augmented-negative-risk) for named outcomes, placeholders, and Other.
 
 ## Market Clarifications
 

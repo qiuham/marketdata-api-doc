@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/market/order-price-limit
 api_type: Market Data
-updated_at: 2026-12-15 18:56:38.026463
+updated_at: 2026-12-16 18:50:03.323892
 ---
 
 # Get Order Price Limit

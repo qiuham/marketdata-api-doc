@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/device/offMemoryWarning
 api_type: Guide
-updated_at: 2026-12-15 18:52:10.473683
+updated_at: 2026-12-16 18:46:32.573346
 ---
 
 # bn.offMemoryWarning

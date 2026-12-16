@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/funding-beta/claim-funding-deposit-address'
-updated_at: 2026-12-15
+updated_at: 2026-12-16
 ---
 
 # Claim Funding Deposit Address
@@ -90,6 +90,7 @@ tags:
   - name: Funding
     x-group: Funding (Legacy)
     x-displayName: Funding (Legacy)
+  - name: Transfers
   - name: Subaccounts
     description: >-
       Subaccounts are currently only available to institutional clients. Please

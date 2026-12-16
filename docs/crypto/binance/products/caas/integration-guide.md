@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/caas/integration-guide
 api_type: Guide
-updated_at: 2026-12-15 18:39:05.396626
+updated_at: 2026-12-16 18:32:06.676489
 ---
 
 # Crypto-As-A-Service — Integration Guideline

@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/perps_scm_openapi.yaml'
-updated_at: 2026-12-15
+updated_at: 2026-12-16
 ---
 
 # perps_scm_openapi.yaml
@@ -503,6 +503,81 @@ paths:
         '403': { $ref: '#/components/responses/ForbiddenError' }
         '500': { $ref: '#/components/responses/InternalServerError' }
 
+  /margin/subtrader_groups:
+    get:
+      operationId: GetSelfClearingMarginSubtraderGroups
+      summary: Get Self-Clearing Subtrader Groups
+      description: List the margin subtrader groups of a self-clearing member's own subaccounts (primary and numbered 1-63).
+
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/GetMarginSubtraderGroupsResponse' }
+        '400': { $ref: '#/components/responses/BadRequestError' }
+        '401': { $ref: '#/components/responses/UnauthorizedError' }
+        '403': { $ref: '#/components/responses/ForbiddenError' }
+        '500': { $ref: '#/components/responses/InternalServerError' }
+    post:
+      operationId: CreateSelfClearingMarginSubtraderGroup
+      summary: Create Self-Clearing Subtrader Group
+      description: Create a margin subtrader group from a self-clearing member's own subaccounts (primary and numbered 1-63).
+
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateMarginSubtraderGroupRequest' }
+      responses:
+        '200':
+          description: Group created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CreateMarginSubtraderGroupResponse' }
+        '400': { $ref: '#/components/responses/BadRequestError' }
+        '401': { $ref: '#/components/responses/UnauthorizedError' }
+        '403': { $ref: '#/components/responses/ForbiddenError' }
+        '404': { $ref: '#/components/responses/NotFoundError' }
+        '409': { $ref: '#/components/responses/ConflictError' }
+        '500': { $ref: '#/components/responses/InternalServerError' }
+
+  /margin/subtrader_groups/{group_id}:
+    parameters:
+      - name: group_id
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    put:
+      operationId: UpdateSelfClearingMarginSubtraderGroup
+      summary: Update Self-Clearing Subtrader Group
+      description: Replace a margin subtrader group's members with a self-clearing member's own subaccounts (primary and numbered 1-63). This also replaces the group's name, so resend the current name to keep it; an omitted name clears it.
+
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/UpdateMarginSubtraderGroupRequest' }
+      responses:
+        '200': { description: Group updated }
+        '400': { $ref: '#/components/responses/BadRequestError' }
+        '401': { $ref: '#/components/responses/UnauthorizedError' }
+        '403': { $ref: '#/components/responses/ForbiddenError' }
+        '404': { $ref: '#/components/responses/NotFoundError' }
+        '409': { $ref: '#/components/responses/ConflictError' }
+        '500': { $ref: '#/components/responses/InternalServerError' }
+    delete:
+      operationId: DeleteSelfClearingMarginSubtraderGroup
+      summary: Delete Self-Clearing Subtrader Group
+      description: Delete a margin subtrader group of a self-clearing member's own subaccounts (primary and numbered 1-63).
+
+      responses:
+        '200': { description: Group deleted or already absent }
+        '400': { $ref: '#/components/responses/BadRequestError' }
+        '401': { $ref: '#/components/responses/UnauthorizedError' }
+        '403': { $ref: '#/components/responses/ForbiddenError' }
+        '500': { $ref: '#/components/responses/InternalServerError' }
+
   /fcm/margin/subtrader_groups:
     get:
       operationId: GetMarginSubtraderGroups
@@ -551,7 +626,7 @@ paths:
     put:
       operationId: UpdateMarginSubtraderGroup
       summary: Update Subtrader Group
-      description: Replace a margin subtrader group's membership.
+      description: Replace a margin subtrader group's membership. This also replaces the group's name, so resend the current name to keep it; an omitted name clears it.
 
       requestBody:
         required: true
@@ -780,11 +855,13 @@ components:
             - interest_on_collateral_monthly
             - interest_on_collateral_monthly_fp
             - daily_statement
+            - monthly_statement
           description: >-
             Report file type. Every type is a CSV except `daily_statement`,
             the end-of-day PDF statement that lays out the same date's
             position, trade, settlement, funding, and cash files with an
-            account summary. The `_fp` variants are companion CSV files with
+            account summary, and `monthly_statement`, the same PDF for the
+            calendar month, dated at the month's last day. The `_fp` variants are companion CSV files with
             the same columns as the original report, selected monetary amounts
             formatted to 6 decimal places, and contract quantities to 2 decimal
             places. Prices, fees, and margin requirements retain their existing
@@ -1433,6 +1510,10 @@ components:
           minItems: 1
           items: { type: string, minLength: 1 }
           description: List of subtrader IDs belonging to the clearing member that will comprise the group. Subtraders must not belong to another group.
+        name:
+          type: string
+          maxLength: 128
+          description: Optional group name. Surrounding spaces are trimmed, and a non-empty name must be unique among the clearing member's groups (409 on a duplicate).
 
     CreateMarginSubtraderGroupResponse:
       type: object
@@ -1449,15 +1530,22 @@ components:
           minItems: 1
           items: { type: string, minLength: 1 }
           description: Full desired list of subtrader IDs belonging to the clearing member. Subtraders must not belong to another group.
+        name:
+          type: string
+          maxLength: 128
+          description: Optional group name. Surrounding spaces are trimmed, and a non-empty name must be unique among the clearing member's groups (409 on a duplicate).
 
     MarginSubtraderGroup:
       type: object
-      required: [group_id, member_subtrader_ids]
+      required: [group_id, member_subtrader_ids, name]
       properties:
         group_id: { type: string, format: uuid }
         member_subtrader_ids:
           type: array
           items: { type: string }
+        name:
+          type: string
+          description: Group name, empty for a group without one.
 
     GetMarginSubtraderGroupsResponse:
       type: object

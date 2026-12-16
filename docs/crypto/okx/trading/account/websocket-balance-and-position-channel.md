@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-websocket-balance-and-position-channel
 anchor_id: trading-account-websocket-balance-and-position-channel
 api_type: WebSocket
-updated_at: 2026-12-15 19:05:56.667497
+updated_at: 2026-12-16 18:57:32.304851
 ---
 
 # Balance and position channel

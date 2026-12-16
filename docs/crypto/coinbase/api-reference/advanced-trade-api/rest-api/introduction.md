@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/introduction
 api_type: REST
-updated_at: 2026-12-15 19:02:38.707796
+updated_at: 2026-12-16 18:54:33.159637
 ---
 
 # Coinbase Advanced Trade API
@@ -25,13 +25,14 @@ Order entry and management, accounts, portfolios, and market data over REST.Down
 
 Real-time market data and user order, position, and futures balance streams.Download the [AsyncAPI spec](/api-reference/advanced-trade-api/advanced-trade-asyncapi.json).
 
-## Global Derivatives
+## Global Derivatives & Margin
 
 Advanced Trade Global Derivatives trade on a Deribit-powered gateway running on the Starbase platform. International derivatives moved there from INTX on October 1, 2026. If you are migrating an INTX integration, see the [Migration Overview](/coinbase-app/advanced-trade-apis/guides/derivatives/overview).
 
   * New native order types and features — trailing stops, market-limit orders and WebSocket order entry.
   * Deeper liquidity, lower-latency execution and a broader product set. Options and dated futures are not yet available through the gateway.
   * The gateway is **JSON-RPC 2.0** over both HTTP and WebSocket.
+  * Spot margin: borrow against your collateral to place loan-backed spot orders, and read your loans and max buying power. See the [Spot Margin guide](/coinbase-app/advanced-trade-apis/guides/derivatives/margin).
 
 ## REST
 

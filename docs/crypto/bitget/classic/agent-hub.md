@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/classic/agent-hub
 api_type: Guide
-updated_at: 2026-12-15 19:07:44.341132
+updated_at: 2026-12-16 18:59:31.924207
 ---
 
 # Agent Hub

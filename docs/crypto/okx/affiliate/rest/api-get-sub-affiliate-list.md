@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#affiliate-rest-api-get-sub-affiliate-list
 anchor_id: affiliate-rest-api-get-sub-affiliate-list
 api_type: REST
-updated_at: 2026-12-15 19:06:08.177183
+updated_at: 2026-12-16 18:57:38.448128
 ---
 
 # Get sub-affiliate list

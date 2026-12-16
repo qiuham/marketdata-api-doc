@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/deribit-quickstart
 api_type: Guide
-updated_at: 2026-12-15 19:07:27.341394
+updated_at: 2026-12-16 18:59:20.315451
 ---
 
 # Quickstart Guide

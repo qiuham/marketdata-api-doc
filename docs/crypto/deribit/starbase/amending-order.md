@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/amending-order
 api_type: Starbase
-updated_at: 2026-12-15 19:07:32.123583
+updated_at: 2026-12-16 18:59:23.704897
 ---
 
 # Amending an Order

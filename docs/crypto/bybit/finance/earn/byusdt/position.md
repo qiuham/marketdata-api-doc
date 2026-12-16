@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/earn/byusdt/position
 api_type: REST
-updated_at: 2026-12-15 18:55:57.029290
+updated_at: 2026-12-16 18:49:40.672113
 ---
 
 # Get Position Info

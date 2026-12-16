@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/error
 api_type: REST
-updated_at: 2026-12-15 18:55:24.771313
+updated_at: 2026-12-16 18:49:24.448625
 ---
 
 # Error Codes

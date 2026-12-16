@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/rest-api
 api_type: Trading
-updated_at: 2026-12-15 19:02:41.269536
+updated_at: 2026-12-16 18:54:35.501467
 ---
 
 # Advanced Trade REST Endpoints
@@ -11,9 +11,9 @@ REST endpoints for Advanced Trade across spot, US derivatives, and Global Deriva
 
 Public and private methods share one URL on each venue. Send a JWT on the request for private methods.
 
-    * Spot and US Derivatives
+  * Spot and US Derivatives
 
-    * Global Derivatives
+  * Global Derivatives
 
 ## API Reference
 
@@ -44,8 +44,8 @@ Endpoint| Description
   
 #### Notes
 
-    * A JWT is not required.
-    * Public responses are cached for 1 second. For live data, use the [WebSocket](/coinbase-app/advanced-trade-apis/websocket/websocket-overview), send `cache-control: no-cache`, or call the private product endpoints.
+  * A JWT is not required.
+  * Public responses are cached for 1 second. For live data, use the [WebSocket](/coinbase-app/advanced-trade-apis/websocket/websocket-overview), send `cache-control: no-cache`, or call the private product endpoints.
 
 * * *
 
@@ -105,9 +105,9 @@ Endpoint| Description
   
 #### Notes
 
-    * Same URL as the public methods. A CDP JWT is required. See [API key authentication](/coinbase-app/authentication-authorization/api-key-authentication).
-    * Endpoints require `view`, `trade`, or `transfer` on the key, depending on the call.
-    * `/intx/*` endpoints are retired. INTX perpetuals trading ended on October 1, 2026, and international derivatives now trade on the Global Derivatives gateway. The read endpoints stay available for pre-migration INTX history for a limited period. See the [Migration Overview](/coinbase-app/advanced-trade-apis/guides/derivatives/overview).
+  * Same URL as the public methods. A CDP JWT is required. See [API key authentication](/coinbase-app/authentication-authorization/api-key-authentication).
+  * Endpoints require `view`, `trade`, or `transfer` on the key, depending on the call.
+  * `/intx/*` endpoints are retired. INTX perpetuals trading ended on October 1, 2026, and international derivatives now trade on the Global Derivatives gateway. The read endpoints stay available for pre-migration INTX history for a limited period. See the [Migration Overview](/coinbase-app/advanced-trade-apis/guides/derivatives/overview).
 
 ## API Reference
 
@@ -170,10 +170,10 @@ Endpoint| Description
   
 #### Notes
 
-    * Send JSON-RPC 2.0 in the request body. The method name goes in `method`.
-    * A JWT is not required, except on `public/auth`.
-    * These methods also run on the main WebSocket (`wss://drb.coinbase.com/ws/api/v2`). They are not available on the public streams host.
-    * Subscribe, unsubscribe, and heartbeat methods are WebSocket-only. See [WebSocket Endpoints](/coinbase-app/advanced-trade-apis/websocket/websocket-endpoints).
+  * Send JSON-RPC 2.0 in the request body. The method name goes in `method`.
+  * A JWT is not required, except on `public/auth`.
+  * These methods also run on the main WebSocket (`wss://drb.coinbase.com/ws/api/v2`). They are not available on the public streams host.
+  * Subscribe, unsubscribe, and heartbeat methods are WebSocket-only. See [WebSocket Endpoints](/coinbase-app/advanced-trade-apis/websocket/websocket-endpoints).
 
 * * *
 
@@ -255,7 +255,7 @@ Endpoint| Description
   
 #### Notes
 
-    * Send JSON-RPC 2.0 in the request body. The method name goes in `method`.
-    * Same URL as the public methods. Call `public/auth` with a CDP JWT, then send the returned access token as `Authorization: Bearer` on each private method. See the [Technical Migration Guide](/coinbase-app/advanced-trade-apis/guides/derivatives/technical).
-    * These methods also run on the main WebSocket (`wss://drb.coinbase.com/ws/api/v2`). They are not available on the public streams host.
-    * Subscribe methods are WebSocket-only. See [WebSocket Endpoints](/coinbase-app/advanced-trade-apis/websocket/websocket-endpoints).
+  * Send JSON-RPC 2.0 in the request body. The method name goes in `method`.
+  * Same URL as the public methods. Call `public/auth` with a CDP JWT, then send the returned access token as `Authorization: Bearer` on each private method. See the [Technical Migration Guide](/coinbase-app/advanced-trade-apis/guides/derivatives/technical).
+  * These methods also run on the main WebSocket (`wss://drb.coinbase.com/ws/api/v2`). They are not available on the public streams host.
+  * Subscribe methods are WebSocket-only. See [WebSocket Endpoints](/coinbase-app/advanced-trade-apis/websocket/websocket-endpoints).

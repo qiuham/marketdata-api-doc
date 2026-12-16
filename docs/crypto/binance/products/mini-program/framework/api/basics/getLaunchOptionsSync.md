@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/basics/getLaunchOptionsSync
 api_type: Guide
-updated_at: 2026-12-15 18:53:00.927113
+updated_at: 2026-12-16 18:47:28.281069
 ---
 
 # bn.getLaunchOptionsSync

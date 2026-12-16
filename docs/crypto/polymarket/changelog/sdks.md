@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/changelog/sdks'
-updated_at: 2026-12-15
+updated_at: 2026-12-16
 ---
 
 # SDK Changelog
@@ -19,9 +19,24 @@ updated_at: 2026-12-15
 
 > [tab] TypeScript
 >
+> ### `0.24.0`
+>
+> * `listPositions()` now returns optional `position.metadata` with the token module and its ID (`moduleId`). For directional positions, `metadata.instrument` can identify a `bucket`, `void`, or `threshold` and provide its `index` and `bucketCount`.
+>
 > ### `0.23.0`
 >
+> * Added directional market support. Plan a collateral return with `planCollateralReturn({ scope: "directional" })`, or plan the reverse split with `planDirectionalSplit()`.
+> * Added `executePlan()`, which executes every plan type. It replaces `executeCollateralReturnPlan()`, which is deprecated:
+>
+> ```diff theme={null}
+> -const handle = await client.executeCollateralReturnPlan({ plan });
+> +const handle = await client.executePlan({ plan });
+> ```
+>
+> * `splitPosition()` and `mergePositions()` accept a directional pair of positions.
+> * Added `Event.moduleType` and `Market.instrument` to identify directional events and their threshold markets.
 > * `matchedAt` on account trades and user trade events now has microsecond precision.
+> * `wait()` now throws `TransactionFailedError` when a transaction sent through the viem or Privy signer reverts.
 >
 > ### `0.22.0`
 >
@@ -658,8 +673,22 @@ updated_at: 2026-12-15
 
 > [tab] Python
 >
+> ### `0.24.0`
+>
+> * `list_positions()` now returns optional `position.metadata` with the token module and its ID (`module_id`). For directional positions, `metadata.instrument` can identify a `bucket`, `void`, or `threshold` and provide its `index` and `bucket_count`.
+>
 > ### `0.23.0`
 >
+> * Added directional market support. Plan a collateral return with `plan_collateral_return(scope="directional")`, or plan the reverse split with `plan_directional_split()`.
+> * Added `execute_plan()`, which executes every plan type. It replaces `execute_collateral_return_plan()`, which is deprecated:
+>
+> ```diff theme={null}
+> -handle = client.execute_collateral_return_plan(plan=plan)
+> +handle = client.execute_plan(plan=plan)
+> ```
+>
+> * `split_position()` and `merge_positions()` accept a directional pair of positions.
+> * Added `Event.module_type` and `Market.instrument` to identify directional events and their threshold markets.
 > * `matched_at` on account trades and user trade events now has microsecond precision.
 >
 > ### `0.22.0`

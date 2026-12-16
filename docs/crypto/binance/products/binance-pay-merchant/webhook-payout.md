@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/webhook-payout
 api_type: Guide
-updated_at: 2026-12-15 18:39:27.255664
+updated_at: 2026-12-16 18:32:51.236089
 ---
 
 # Batch Payout Notification

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-get_order_book_by_instrument_id
 api_type: JSON-RPC
-updated_at: 2026-12-15 19:07:38.254247
+updated_at: 2026-12-16 18:59:27.355257
 ---
 
 # public/get_order_book_by_instrument_id

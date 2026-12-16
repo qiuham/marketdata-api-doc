@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/market-data-snapshot
 api_type: FIX
-updated_at: 2026-12-15 19:07:30.994985
+updated_at: 2026-12-16 18:59:22.668021
 ---
 
 # Market Data Snapshot (W) (Production FIX API)

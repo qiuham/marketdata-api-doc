@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-get_last_trades_by_currency_and_time
 api_type: JSON-RPC
-updated_at: 2026-12-15 19:07:38.039475
+updated_at: 2026-12-16 18:59:27.238933
 ---
 
 # public/get_last_trades_by_currency_and_time

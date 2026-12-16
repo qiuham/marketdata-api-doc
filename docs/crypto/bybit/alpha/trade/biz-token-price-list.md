@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/alpha/trade/biz-token-price-list
 api_type: Trading
-updated_at: 2026-12-15 18:54:36.880319
+updated_at: 2026-12-16 18:48:52.850865
 ---
 
 # Get Token Price List

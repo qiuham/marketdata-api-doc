@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/devtools/custom-compilation
 api_type: Guide
-updated_at: 2026-12-15 18:43:44.639862
+updated_at: 2026-12-16 18:37:42.612790
 ---
 
 # Custom Compilation

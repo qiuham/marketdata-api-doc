@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/margin/subtrader-groups'
-updated_at: 2026-12-15
+updated_at: 2026-12-16
 ---
 
 # Subtrader Groups
@@ -28,6 +28,8 @@ Groups are useful when one customer account trades through several subtraders, f
 ## Who Can Use Groups
 
 Subtrader groups are available to FCM customer accounts on the Clearing Member API and in the Klear portal. A group contains subtraders of one FCM account only, and a subtrader can belong to at most one group at a time.
+
+Self-clearing members can group any of their own subaccounts (primary and numbered 1-63). A subaccount can belong to at most one group, and a group has no balance of its own.
 
 ## What Grouping Changes
 
@@ -62,14 +64,21 @@ Each settlement compares every margin portfolio, whether a subtrader on its own 
 
 ## Managing Groups
 
-| Action | Endpoint |
+| Action | FCM endpoint |
 | - | - |
 | List groups and their members | [`GET /fcm/margin/subtrader_groups`](https://docs.kalshi.com/api-reference/get-subtrader-groups) |
 | Create a group | [`POST /fcm/margin/subtrader_groups`](https://docs.kalshi.com/api-reference/create-subtrader-group) |
 | Replace a group's members | [`PUT /fcm/margin/subtrader_groups/{group_id}`](https://docs.kalshi.com/api-reference/update-subtrader-group) |
 | Delete a group | [`DELETE /fcm/margin/subtrader_groups/{group_id}`](https://docs.kalshi.com/api-reference/delete-subtrader-group) |
 
-In the Klear portal, groups are on the **Groups** tab of **Subtrader Management**.
+| Action | Self-clearing member endpoint |
+| - | - |
+| List groups and their members | [`GET /margin/subtrader_groups`](https://docs.kalshi.com/api-reference/get-self-clearing-subtrader-groups) |
+| Create a group | [`POST /margin/subtrader_groups`](https://docs.kalshi.com/api-reference/create-self-clearing-subtrader-group) |
+| Replace a group's members | [`PUT /margin/subtrader_groups/{group_id}`](https://docs.kalshi.com/api-reference/update-self-clearing-subtrader-group) |
+| Delete a group | [`DELETE /margin/subtrader_groups/{group_id}`](https://docs.kalshi.com/api-reference/delete-self-clearing-subtrader-group) |
+
+In the Klear portal, FCMs find groups on the **Groups** tab of **Subtrader Management**.
 
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

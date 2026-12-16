@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/trading/wallet-activity'
-updated_at: 2026-12-15
+updated_at: 2026-12-16
 ---
 
 # Wallet Activity
@@ -46,6 +46,7 @@ Inspect a wallet's current outcome exposure and unrealized performance.
 > >   wallet: EvmAddress;
 > >   assetId: TokenId | PositionId;
 > >   conditionId: ConditionId;
+> >   metadata?: PositionMetadata;
 > >   /** The current holding, in shares. */
 > >   currentSize: DecimalString;
 > >   avgPrice: DecimalString;
@@ -134,6 +135,7 @@ Inspect a wallet's current outcome exposure and unrealized performance.
 > >     wallet: EvmAddress
 > >     asset_id: ClobAssetId
 > >     condition_id: ConditionId
+> >     metadata: PositionMetadata | None
 > >     current_size: Decimal
 > >     avg_price: Decimal
 > >     entry_cost_usdc: Decimal
@@ -277,6 +279,82 @@ Inspect a wallet's current outcome exposure and unrealized performance.
 >
 > Follow `pagination.next_cursor` with the `cursor` parameter for the next
 > page.
+
+### Position Metadata
+
+Position metadata identifies which token module issued the position’s outcome token. The module has a name and a numeric ID.
+
+| Token module | ID |
+| - | - |
+| CTF | 0 |
+| Binary | 1 |
+| Negative risk | 2 |
+| Combos | 3 |
+| Directional | 4 |
+
+Positions in [directional markets](https://docs.polymarket.com/concepts/directional-markets.md) can also include instrument details. The instrument kind is threshold, bucket, or void. Its index identifies it within the event, and the bucket count describes the event. When instrument details are absent, the kind is unknown.
+
+> [tab] TypeScript
+>
+> `listPositions()` returns positions with this optional metadata.
+>
+> ```ts theme={null}
+> // Trimmed to the metadata fields.
+> type Position = {
+>   metadata?: PositionMetadata;
+> };
+>
+> type PositionMetadata =
+>   | { module: TokenModule.V1Ctf; moduleId: 0; instrument?: never }
+>   | { module: TokenModule.Binary; moduleId: 1; instrument?: never }
+>   | { module: TokenModule.NegRisk; moduleId: 2; instrument?: never }
+>   | { module: TokenModule.Combo; moduleId: 3; instrument?: never }
+>   | {
+>       module: TokenModule.Directional;
+>       moduleId: 4;
+>       instrument?: PositionInstrument;
+>     };
+>
+> type PositionInstrument = {
+>   kind: MarketInstrumentKind;
+>   index: number;
+>   bucketCount: number;
+> };
+> ```
+
+> [tab] Python
+>
+> `list_positions()` returns positions with optional metadata. The directional variant can include an instrument.
+>
+> ```python theme={null}
+> # Trimmed to the metadata fields and the directional variant.
+> class Position:
+>     metadata: PositionMetadata | None = None
+>
+> class DirectionalPositionMetadata:
+>     module: Literal[TokenModule.DIRECTIONAL]
+>     module_id: Literal[4]
+>     instrument: PositionInstrument | None = None
+>
+> class PositionInstrument:
+>     kind: MarketInstrumentKind
+>     index: int
+>     bucket_count: int
+> ```
+
+> [tab] API
+>
+> Read `metadata` on each row returned by `GET /v2/positions`. This example shows a position in a bucket market.
+>
+> ```json theme={null}
+> {
+>   "metadata": {
+>     "module": "directional",
+>     "module_id": 4,
+>     "instrument": { "kind": "bucket", "index": 2, "bucket_count": 5 }
+>   }
+> }
+> ```
 
 ### Filter Positions by Title
 

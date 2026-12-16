@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#affiliate
 anchor_id: affiliate
 api_type: API
-updated_at: 2026-12-15 19:06:08.015696
+updated_at: 2026-12-16 18:57:38.356108
 ---
 
 # Affiliate

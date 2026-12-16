@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/agentic-wallet/use-cases/security-settings
 api_type: Guide
-updated_at: 2026-12-15 18:47:01.202717
+updated_at: 2026-12-16 18:40:59.473959
 ---
 
 # Security & Settings

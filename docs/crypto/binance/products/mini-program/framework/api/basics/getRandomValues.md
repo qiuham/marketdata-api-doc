@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/basics/getRandomValues
 api_type: Guide
-updated_at: 2026-12-15 18:52:58.308238
+updated_at: 2026-12-16 18:47:25.191350
 ---
 
 # bn.getRandomValues

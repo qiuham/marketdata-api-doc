@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/get-margin-reports'
-updated_at: 2026-12-15
+updated_at: 2026-12-16
 ---
 
 # Get Margin Reports
@@ -147,16 +147,18 @@ components:
             - interest_on_collateral_monthly
             - interest_on_collateral_monthly_fp
             - daily_statement
+            - monthly_statement
           description: >-
             Report file type. Every type is a CSV except `daily_statement`, the
             end-of-day PDF statement that lays out the same date's position,
-            trade, settlement, funding, and cash files with an account summary.
-            The `_fp` variants are companion CSV files with the same columns as
-            the original report, selected monetary amounts formatted to 6
-            decimal places, and contract quantities to 2 decimal places. Prices,
-            fees, and margin requirements retain their existing precision.
-            Companion filenames append `_fp` before `.csv`, after the date,
-            timestamp, or `intraday` suffix.
+            trade, settlement, funding, and cash files with an account summary,
+            and `monthly_statement`, the same PDF for the calendar month, dated
+            at the month's last day. The `_fp` variants are companion CSV files
+            with the same columns as the original report, selected monetary
+            amounts formatted to 6 decimal places, and contract quantities to 2
+            decimal places. Prices, fees, and margin requirements retain their
+            existing precision. Companion filenames append `_fp` before `.csv`,
+            after the date, timestamp, or `intraday` suffix.
         url:
           type: string
           description: Presigned download URL (omitted from logs).

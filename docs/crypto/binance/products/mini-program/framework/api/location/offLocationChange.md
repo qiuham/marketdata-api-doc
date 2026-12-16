@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/location/offLocationChange
 api_type: Guide
-updated_at: 2026-12-15 18:50:43.591421
+updated_at: 2026-12-16 18:44:32.354175
 ---
 
 # bn.offLocationChange

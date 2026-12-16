@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/trading/private-close_position
 api_type: JSON-RPC
-updated_at: 2026-12-15 19:07:39.560071
+updated_at: 2026-12-16 18:59:28.278389
 ---
 
 # private/close_position

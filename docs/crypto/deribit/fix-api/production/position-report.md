@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/position-report
 api_type: FIX
-updated_at: 2026-12-15 19:07:31.344183
+updated_at: 2026-12-16 18:59:23.167504
 ---
 
 # Position Report(AP) (Production FIX API)

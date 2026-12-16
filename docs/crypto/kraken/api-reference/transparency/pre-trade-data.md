@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/transparency/pre-trade-data'
-updated_at: 2026-12-15
+updated_at: 2026-12-16
 ---
 
 # Pre-Trade Data
@@ -83,6 +83,7 @@ tags:
   - name: Funding
     x-group: Funding (Legacy)
     x-displayName: Funding (Legacy)
+  - name: Transfers
   - name: Subaccounts
     description: >-
       Subaccounts are currently only available to institutional clients. Please

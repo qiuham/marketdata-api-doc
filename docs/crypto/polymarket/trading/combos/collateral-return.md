@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/trading/combos/collateral-return'
-updated_at: 2026-12-15
+updated_at: 2026-12-16
 ---
 
 # Collateral Return
@@ -234,7 +234,7 @@ continuing.
 > Finally, execute the inspected plan and wait for the transaction to confirm.
 >
 > ```ts theme={null}
-> const handle = await client.executeCollateralReturnPlan({ plan });
+> const handle = await client.executePlan({ plan });
 > const outcome = await handle.wait();
 >
 > // outcome.transactionHash: TxHash
@@ -422,7 +422,7 @@ continuing.
 > Finally, execute the inspected plan and wait for the transaction to confirm.
 >
 > ```python theme={null}
-> handle = await client.execute_collateral_return_plan(plan=plan)
+> handle = await client.execute_plan(plan=plan)
 > outcome = await handle.wait()
 >
 > # outcome.transaction_hash: TransactionHash
@@ -1185,7 +1185,7 @@ new plan depends on the resulting onchain state.
 >
 >   // Inspect the return and residual-position impact, and apply any
 >   // application-specific limits before signing.
->   const handle = await client.executeCollateralReturnPlan({ plan });
+>   const handle = await client.executePlan({ plan });
 >   await handle.wait();
 > } while (plan.truncated);
 > ```
@@ -1200,7 +1200,7 @@ new plan depends on the resulting onchain state.
 >     plan = await client.plan_collateral_return()
 >
 >     # Inspect the return and residual-position impact before signing.
->     handle = await client.execute_collateral_return_plan(plan=plan)
+>     handle = await client.execute_plan(plan=plan)
 >     await handle.wait()
 >
 >     if not plan.truncated:

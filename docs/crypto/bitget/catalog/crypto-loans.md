@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/crypto-loans
 api_type: REST
-updated_at: 2026-12-15 19:09:33.416078
+updated_at: 2026-12-16 19:01:32.028710
 ---
 
 # Crypto Loans

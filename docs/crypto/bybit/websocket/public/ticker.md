@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/websocket/public/ticker
 api_type: WebSocket
-updated_at: 2026-12-15 18:58:07.951334
+updated_at: 2026-12-16 18:50:58.030507
 ---
 
 # Ticker

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/broker/api-broker/guidance
 api_type: REST
-updated_at: 2026-12-15 18:55:09.301654
+updated_at: 2026-12-16 18:49:14.538429
 ---
 
 # OAuth Integration Guidance

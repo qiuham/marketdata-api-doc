@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/account-data/get-trade-balance'
-updated_at: 2026-12-15
+updated_at: 2026-12-16
 ---
 
 # Get Trade Balance
@@ -86,6 +86,7 @@ tags:
   - name: Funding
     x-group: Funding (Legacy)
     x-displayName: Funding (Legacy)
+  - name: Transfers
   - name: Subaccounts
     description: >-
       Subaccounts are currently only available to institutional clients. Please

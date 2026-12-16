@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#funding-account-rest-api-unlock-travel-rule-deposit
 anchor_id: funding-account-rest-api-unlock-travel-rule-deposit
 api_type: REST
-updated_at: 2026-12-15 19:06:06.076903
+updated_at: 2026-12-16 18:57:37.316822
 ---
 
 # Unlock Travel Rule deposit

@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/options/ws/zh_CN
 api_type: WebSocket
-updated_at: 2026-12-15 19:05:08.974001
+updated_at: 2026-12-16 18:56:53.682567
 ---
 
 # Gate 期权 WebSocket v4.0.0

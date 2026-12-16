@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/interface/hideHomeButton
 api_type: Guide
-updated_at: 2026-12-15 18:51:33.094023
+updated_at: 2026-12-16 18:45:53.427913
 ---
 
 # bn.hideHomeButton

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/trading/private-reset_mmp
 api_type: JSON-RPC
-updated_at: 2026-12-15 19:07:40.880028
+updated_at: 2026-12-16 18:59:28.989538
 ---
 
 # private/reset_mmp

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/pre-upgrade/settlement
 api_type: REST
-updated_at: 2026-12-15 18:57:10.482468
+updated_at: 2026-12-16 18:50:24.560051
 ---
 
 # Get Pre-upgrade USDC Session Settlement

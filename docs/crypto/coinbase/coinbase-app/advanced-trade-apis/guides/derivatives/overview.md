@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/derivatives/overview
 api_type: Guide
-updated_at: 2026-12-15 19:02:40.808026
+updated_at: 2026-12-16 18:54:35.039837
 ---
 
 # Global Derivatives Overview
@@ -15,30 +15,31 @@ Coinbase International Exchange and Deribit have come together as a unified deri
 
 ### Who is this guide for:
 
-    * These guides are for new or existing Coinbase retail clients and partners who trade Global Derivatives, including anyone moving an INTX integration to the new gateway.
-    * Existing Deribit clients can continue to use Deribit services and APIs as they do today.
+  * These guides are for new or existing Coinbase retail clients and partners who trade Global Derivatives, including anyone moving an INTX integration to the new gateway.
+  * Existing Deribit clients can continue to use Deribit services and APIs as they do today.
 
 ### What’s new for you:
 
-    * 125+ perpetual contracts: Including equity and commodity perpetuals
-    * Up to 50x maximum leverage
-    * Deeper liquidity: Unified order books from a combined global user base
-    * Starbase platform: Faster, more scalable, lower-latency execution
-    * Options and dated futures are not yet available through the gateway
+  * 125+ perpetual contracts: Including equity and commodity perpetuals
+  * Up to 50x maximum leverage
+  * Deeper liquidity: Unified order books from a combined global user base
+  * Starbase platform: Faster, more scalable, lower-latency execution
+  * Options and dated futures are not yet available through the gateway
 
 ### What’s changing
 
-    * **New API endpoints.** Derivatives trading runs on a Deribit-powered gateway. The protocol is JSON-RPC 2.0 over HTTP or WebSocket, not REST. Hosts are on the [API reference overview](/api-reference/advanced-trade-api/rest-api/introduction); protocol detail is in the [Technical Guide](/coinbase-app/advanced-trade-apis/guides/derivatives/technical).
-    * **New products.** 125+ perpetual contracts, including equity and commodity perpetuals, with up to 50x maximum leverage.
-    * **A richer trading surface.** New native order types and features are available, including trailing stops, market-limit orders, iceberg orders, and WebSocket order entry.
-    * **More order controls.** Choose your margin model per portfolio, trigger stop and take orders on the index, mark, or last price, and auto-cancel resting orders if your WebSocket connection drops (Cancel on Disconnect).
+  * **New API endpoints.** Derivatives trading runs on a Deribit-powered gateway. The protocol is JSON-RPC 2.0 over HTTP or WebSocket, not REST. Hosts are on the [API reference overview](/api-reference/advanced-trade-api/rest-api/introduction); protocol detail is in the [Technical Guide](/coinbase-app/advanced-trade-apis/guides/derivatives/technical).
+  * **New products.** 125+ perpetual contracts, including equity and commodity perpetuals, with up to 50x maximum leverage.
+  * **A richer trading surface.** New native order types and features are available, including trailing stops, market-limit orders, iceberg orders, and WebSocket order entry.
+  * **More order controls.** Choose your margin model per portfolio, trigger stop and take orders on the index, mark, or last price, and auto-cancel resting orders if your WebSocket connection drops (Cancel on Disconnect).
 
 ### What’s not changing
 
-    * **Your API key.** Keep your existing CDP API key. There are no new credentials to create, and the same key authenticates to the new gateway.
-    * **Spot trading.** Spot API endpoints are unaffected and remain on api.coinbase.com.
-    * **Funding.** You fund your derivatives account through Coinbase, as today — see Funding below.
-    * **Key management.** API keys are still created and managed in the CDP Portal, as today.
+  * **Your API key.** Keep your existing CDP API key. There are no new credentials to create, and the same key authenticates to the new gateway.
+  * **Spot trading.** Spot API endpoints are unaffected and remain on api.coinbase.com.
+  * **Funding.** You fund your derivatives account through Coinbase, as today — see Funding below.
+  * **Key management.** API keys are still created and managed in the CDP Portal, as today.
+
 This is a different protocol and order model. Some behaviours change — see Order types below. Plan integration time accordingly.
 
 ### Migration Guides
@@ -66,22 +67,27 @@ For partners on Coinbase’s international (INTX) platform moving to the new Der
 ## What happened at migration
 
 The migration completed on October 1, 2026. INTX perpetuals trading through the Advanced Trade API ended, and there was no parallel run. An integration that still calls the INTX endpoints to trade must move to the new gateway. Positions and balances migrated automatically, but open orders did not.
-    * **Open orders were cancelled.** Resting orders on International Exchange were cancelled at migration. Re-place any you still need on the new gateway.
-    * **Positions were settled and recreated.** Open positions settled at the mark price (PnL crystallized, funding paid), then were recreated at the settlement price on the new platform.
-    * **Balances transferred.** Collateral moved to your account on the combined platform.
+
+  * **Open orders were cancelled.** Resting orders on International Exchange were cancelled at migration. Re-place any you still need on the new gateway.
+  * **Positions were settled and recreated.** Open positions settled at the mark price (PnL crystallized, funding paid), then were recreated at the settlement price on the new platform.
+  * **Balances transferred.** Collateral moved to your account on the combined platform.
+
 You may see multiple trade records, a reset of your average entry price, and a small PnL variance around the migration. These are standard migration artifacts. No trading or settlement fees were charged for the migration.
 
 ## Funding
 
 Funding stays on Coinbase. Only derivatives _trading_ moves to the new gateway. Fund your derivatives portfolio in the same way via the UI or API before you place orders:
-    * Retrieve the portfolio’s account ID with `GET /api/v3/brokerage/portfolios`
-    * Transfer collateral with `POST /api/v3/brokerage/portfolios/move_funds`.
+
+  * Retrieve the portfolio’s account ID with `GET /api/v3/brokerage/portfolios`
+  * Transfer collateral with `POST /api/v3/brokerage/portfolios/move_funds`.
 
 ## Margin models
 
 You choose a margin model per portfolio, and the choice combines two independent settings.
-    * **Cross or segregated.** Cross margin pools collateral across all your positions, so a gain on one cushions a loss on another. Segregated (isolated) margin ring-fences collateral to a single position, so a loss there can’t drain the rest of your account.
-    * **Portfolio or standard.** Portfolio margin nets the risk of related positions and can lower your total requirement. Standard margin sizes each position’s requirement on its own, with no netting.
+
+  * **Cross or segregated.** Cross margin pools collateral across all your positions, so a gain on one cushions a loss on another. Segregated (isolated) margin ring-fences collateral to a single position, so a loss there can’t drain the rest of your account.
+  * **Portfolio or standard.** Portfolio margin nets the risk of related positions and can lower your total requirement. Standard margin sizes each position’s requirement on its own, with no netting.
+
 The four models combine these two settings:
 
 Model| Plain meaning  
@@ -128,8 +134,9 @@ Detailed auth, endpoint, and schema specifics are in the [Technical Guide](/coin
 
 Update base URLs and move to JSON-RPC 2.0
 
-    * REST `https://drb.coinbase.com/api/v2`
-    * WebSocket `wss://drb.coinbase.com/ws/api/v2`
+  * REST `https://drb.coinbase.com/api/v2`
+  * WebSocket `wss://drb.coinbase.com/ws/api/v2`
+
 Each request carries a method, parameters object, ID, and protocol version. Use REST for request-response, WebSocket for live event-driven flows.
 
 2

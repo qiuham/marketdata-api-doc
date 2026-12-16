@@ -2,10 +2,26 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/wallet/change-log
 api_type: Changelog
-updated_at: 2026-12-15 18:34:29.190966
+updated_at: 2026-12-16 18:26:24.961189
 ---
 
 # Change Log
+
+## 2026-12-16
+
+- Updated the Kazakhstan local entity travel rule questionnaires:
+  - `Withdraw Questionnaire Content` - `Kazakhstan` section updated: new beneficiary name
+    (`bnfFirstName`, `bnfLastName`), identifier (`documentType`, `documentNumber`, `dateOfBirth`,
+    `placeOfBirth`) and corporate (`bin`, `corpCountry`) fields, and a new `txnPurpose` value list.
+    `beneficiaryName` is now the corporate beneficiary name.
+  - `Deposit Questionnaire Content` - `Kazakhstan` section updated: new `depositOriginator` (`1` =
+    Deposited by myself, `2` = Deposited by someone else), `receiveFrom`, originator name
+    (`orgFirstName`, `orgLastName`), identifier and corporate (`bin`, `corpCountry`) fields, a new
+    `txnPurpose` value list and `declaration`. `originatorName` is now the corporate originator
+    name.
+  - Both formats are shown in each `Kazakhstan` section. The previous format is still accepted and
+    no end-of-support date has been set yet; we recommend switching to the new format.
+- `GET /sapi/v1/localentity/country/list` (Get Country List) now supports the KZ entity.
 
 ## 2026-10-01
 
@@ -722,6 +738,19 @@ startTime and endTime, the data of the last 7 days will be returned by default.
 ---
 
 # 更新日志
+
+## 2026-12-16
+
+- 更新哈萨克斯坦本地站旅行规则问卷：
+  - `提币问卷内容` - 更新 `哈萨克斯坦`
+    章节：新增收款人姓名（`bnfFirstName`、`bnfLastName`）、证件标识（`documentType`、`documentNumber`、`dateOfBirth`、`placeOfBirth`）及企业（`bin`、`corpCountry`）字段，并更新
+    `txnPurpose` 取值列表。`beneficiaryName` 现为收款企业名称。
+  - `充值问卷内容` - 更新 `哈萨克斯坦` 章节：新增 `depositOriginator`（`1` = 本人充值，`2`
+    = 他人充值）、`receiveFrom`、汇款人姓名（`orgFirstName`、`orgLastName`）、证件标识及企业（`bin`、`corpCountry`）字段，更新
+    `txnPurpose` 取值列表，并新增 `declaration`。`originatorName` 现为汇款企业名称。
+  - 各 `哈萨克斯坦`
+    章节同时列出新旧两种格式。旧格式目前仍可使用，暂未设定停止支持日期；建议切换至新格式。
+- `GET /sapi/v1/localentity/country/list`（国家列表）新增支持哈萨克斯坦站。
 
 ## 2026-10-01
 

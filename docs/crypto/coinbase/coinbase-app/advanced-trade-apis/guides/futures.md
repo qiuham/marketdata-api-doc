@@ -2,15 +2,16 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/futures
 api_type: Guide
-updated_at: 2026-12-15 19:02:40.863916
+updated_at: 2026-12-16 18:54:35.087674
 ---
 
 # Advanced Trade US Derivatives
 
 Advanced Trade API supports trading for US derivatives products offered by Coinbase Financial Markets (CFM) at the following endpoints:
-    * [Order Management](/api-reference/advanced-trade-api/rest-api/orders/get-order)
-    * [Market Data](/api-reference/advanced-trade-api/rest-api/products/get-best-bid-ask)
-    * [Futures-specific](/api-reference/advanced-trade-api/rest-api/futures/get-futures-balance-summary)
+
+  * [Order Management](/api-reference/advanced-trade-api/rest-api/orders/get-order)
+  * [Market Data](/api-reference/advanced-trade-api/rest-api/products/get-best-bid-ask)
+  * [Futures-specific](/api-reference/advanced-trade-api/rest-api/futures/get-futures-balance-summary)
 
 Sign Up for a futures accountTo apply for a futures account, click **Sign Up** at [coinbase.com/futures](https://www.coinbase.com/futures) or **Apply Now** from the [Futures tab](https://www.coinbase.com/advanced-trade?marketType=futures) within the trading app.
 
@@ -41,9 +42,11 @@ If you are [opted in](/api-reference/advanced-trade-api/rest-api/futures/set-int
 ## Margin Ratio Calculation
 
 The margin ratio is computed using the following fields from the [Get Futures Balance Summary](/api-reference/advanced-trade-api/rest-api/futures/get-futures-balance-summary) endpoint:
-    * `liquidation_threshold`
-    * `available_margin`
+
+  * `liquidation_threshold`
+  * `available_margin`
 
 ### Formula
+    
     
     margin_ratio = available_margin ÷ liquidation_threshold

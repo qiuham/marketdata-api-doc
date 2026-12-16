@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/sub-uid-list
 api_type: REST
-updated_at: 2026-12-15 18:54:53.804998
+updated_at: 2026-12-16 18:49:03.910873
 ---
 
 # Get Sub UID

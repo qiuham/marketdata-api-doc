@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-statistics-rest-api
 anchor_id: trading-statistics-rest-api
 api_type: REST
-updated_at: 2026-12-15 19:06:05.273460
+updated_at: 2026-12-16 18:57:36.881959
 ---
 
 # REST API

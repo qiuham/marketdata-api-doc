@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#error-code-rest-api
 anchor_id: error-code-rest-api
 api_type: REST
-updated_at: 2026-12-15 19:06:08.525293
+updated_at: 2026-12-16 18:57:38.621123
 ---
 
 # REST API

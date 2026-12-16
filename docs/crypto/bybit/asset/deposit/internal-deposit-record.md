@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/deposit/internal-deposit-record
 api_type: REST
-updated_at: 2026-12-15 18:54:47.568259
+updated_at: 2026-12-16 18:48:59.819236
 ---
 
 # Get Internal Deposit Records (off-chain)

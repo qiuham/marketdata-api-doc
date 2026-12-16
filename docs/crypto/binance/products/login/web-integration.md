@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/login/web-integration
 api_type: Guide
-updated_at: 2026-12-15 18:36:55.127222
+updated_at: 2026-12-16 18:29:06.044909
 ---
 
 # Integrate Binance Login with your web application

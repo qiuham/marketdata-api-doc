@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/gateway-connectivity
 api_type: Starbase
-updated_at: 2026-12-15 19:07:33.200948
+updated_at: 2026-12-16 18:59:24.392880
 ---
 
 # Gateway Connectivity

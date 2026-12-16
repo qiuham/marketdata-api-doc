@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/w3w-prediction/change-log
 api_type: Changelog
-updated_at: 2026-12-15 18:34:23.643162
+updated_at: 2026-12-16 18:26:53.539237
 ---
 
 # Change Log

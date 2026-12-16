@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api
 api_type: REST
-updated_at: 2026-12-15 18:53:43.410061
+updated_at: 2026-12-16 18:48:10.362176
 ---
 
 # Wallet REST API
@@ -1396,9 +1396,9 @@ Operation ID: `checkQuestionnaireRequirements`
 
 `GET /sapi/v1/localentity/country/list`
 
-Query the active country list for travel rule questionnaires. Currently supports AU and BR entities.
+Query the active country list for travel rule questionnaires. Currently supports AU, BR and KZ entities.
 
-查询旅行规则问卷使用的活跃国家列表。目前支持澳大利亚站和巴西站。
+查询旅行规则问卷使用的活跃国家列表。目前支持澳大利亚站、巴西站和哈萨克斯坦站。
 
 Operation ID: `getCountryList`
 

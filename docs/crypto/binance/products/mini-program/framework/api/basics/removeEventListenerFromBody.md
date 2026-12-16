@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/basics/removeEventListenerFromBody
 api_type: Guide
-updated_at: 2026-12-15 18:52:21.329733
+updated_at: 2026-12-16 18:46:44.659449
 ---
 
 # bn.removeEventListenerFromBody

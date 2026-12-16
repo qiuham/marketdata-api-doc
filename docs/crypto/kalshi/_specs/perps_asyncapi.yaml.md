@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/perps_asyncapi.yaml'
-updated_at: 2026-12-15
+updated_at: 2026-12-16
 ---
 
 # perps_asyncapi.yaml
@@ -249,7 +249,10 @@ channels:
     address: market_lifecycle_v2
     title: Market Lifecycle
     description: |
-      Market deactivation and activation notifications.
+      Market deactivation, pre-open and activation notifications.
+
+      The channel sends nothing when a market is finally settled. Drop a market's
+      `is_deactivated` and `is_pre_open` when `corporate_actions` sends its `final_settlement`.
 
       Requirements:
       - no additional channel-level auth beyond the authenticated WebSocket connection
@@ -384,7 +387,7 @@ operations:
   receiveMarketLifecycleV2:
     action: send
     title: Market Lifecycle Event
-    summary: Receive market deactivation and activation notifications
+    summary: Receive market deactivation, pre-open and activation notifications
     channel:
       $ref: '#/channels/market_lifecycle_v2'
     messages:
@@ -776,7 +779,7 @@ components:
     marketLifecycleV2:
       name: market_lifecycle_v2
       title: Market Lifecycle V2
-      summary: Market deactivated or activated
+      summary: Market deactivated, entered a pre-open session or activated
       contentType: application/json
       payload:
         $ref: '#/components/schemas/marginMarketLifecycleV2Payload'
@@ -792,17 +795,34 @@ components:
               market_ticker: "KXBTCPERP"
               event_type: "deactivated"
               is_deactivated: true
+              is_pre_open: false
+        - name: marketPreOpen
+          summary: Market in a pre-open session
+          payload:
+            type: market_lifecycle_v2
+            sending_ts_ms: 1792000840150
+            sid: 13
+            seq: 5
+            msg:
+              market_ticker: "KXNVDAPERP"
+              event_type: "deactivated"
+              is_deactivated: true
+              is_pre_open: true
+              pre_open:
+                start_ts_ms: 1792000840000
+                end_ts_ms: 1792000900000
         - name: marketActivated
           summary: Market activated
           payload:
             type: market_lifecycle_v2
             sending_ts_ms: 1792000900150
             sid: 13
-            seq: 5
+            seq: 6
             msg:
               market_ticker: "KXBTCPERP"
               event_type: "activated"
               is_deactivated: false
+              is_pre_open: false
     ticker:
       name: ticker
       title: Ticker Update
@@ -1407,7 +1427,7 @@ components:
           $ref: '#/components/schemas/sequenceNumber'
         msg:
           type: object
-          required: ["market_ticker", "event_type", "is_deactivated"]
+          required: ["market_ticker", "event_type", "is_deactivated", "is_pre_open"]
           properties:
             market_ticker:
               $ref: '#/components/schemas/marketTicker'
@@ -1416,9 +1436,28 @@ components:
               enum: ["activated", "deactivated"]
             is_deactivated:
               type: boolean
-              description: Whether trading on the market is paused, because it is halted or outside its trading hours.
+              description: Whether trading on the market is paused, because it is halted, outside its trading hours, waiting for its first open or past its close time.
+            is_pre_open:
+              type: boolean
+              description: Whether the market is in a pre-open session while it is halted, outside its trading hours or waiting for its first open, when non-crossing limit orders that can rest, with or without an expiration, can be placed, amended and canceled but nothing executes. `is_deactivated` is true throughout. False once the market's close time has passed.
+            pre_open:
+              $ref: '#/components/schemas/marginMarketPreOpen'
         sending_ts_ms:
           $ref: '#/components/schemas/sendingTimestampMs'
+
+    marginMarketPreOpen:
+      type: object
+      description: The pre-open session the market is in. Present while `is_pre_open` is true and omitted otherwise.
+      required: [start_ts_ms, end_ts_ms]
+      properties:
+        start_ts_ms:
+          type: integer
+          format: int64
+          description: Unix timestamp in milliseconds for the start of the session.
+        end_ts_ms:
+          type: integer
+          format: int64
+          description: Unix timestamp in milliseconds for the scheduled end of the session.
 
     marginTickerPayload:
       type: object
@@ -1437,7 +1476,7 @@ components:
               $ref: '#/components/schemas/marketTicker'
             price:
               type: string
-              description: Last traded price in USD as a fixed-point decimal string (4 decimals).
+              description: Last traded price in USD as a fixed-point decimal string (4 decimals). Spread-leg executions do not update this price.
               x-rust-type: common::types::Price
               x-rust-serialize-with: ws::dto::serde_money::serialize_price_dollars
             bid:

@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/classic/websocket/margin/cross/private/Cross-Orders
 api_type: WebSocket
-updated_at: 2026-12-15 19:08:19.052342
+updated_at: 2026-12-16 19:00:10.673158
 ---
 
 # Cross-Margin Orders Channel

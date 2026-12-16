@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/deposit/set-deposit-acct
 api_type: REST
-updated_at: 2026-12-15 18:54:47.674064
+updated_at: 2026-12-16 18:48:59.903322
 ---
 
 # Set Deposit Account

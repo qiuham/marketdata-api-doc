@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/new-crypto-loan/reduce-max-collateral-amt
 api_type: REST
-updated_at: 2026-12-15 18:56:52.966488
+updated_at: 2026-12-16 18:50:13.104712
 ---
 
 # Get Max. Allowed Collateral Reduction Amount

@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/earn
 api_type: Earn
-updated_at: 2026-12-15 19:03:29.445755
+updated_at: 2026-12-16 18:55:21.825092
 ---
 
 # Earn

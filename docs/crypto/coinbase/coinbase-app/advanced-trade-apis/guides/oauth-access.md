@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/oauth-access
 api_type: Guide
-updated_at: 2026-12-15 19:02:40.826338
+updated_at: 2026-12-16 18:54:35.150991
 ---
 
 # OAuth Portfolio Access
@@ -12,6 +12,7 @@ updated_at: 2026-12-15 19:02:40.826338
 ### What should be done to prepare for this change?
 
 For OAuth connections, you must specify the portfolio ID when submitting spot orders to the [Create Order API](/api-reference/advanced-trade-api/rest-api/orders/create-order). This change is only required for OAuth connections and spot products. API key connections should not specify a portfolio ID, as it is derived from the API key itself. Set request body property `retail_portfolio_id` to the portfolio available when making POST calls to Create Order on spot products. You can retrieve portfolio IDs from the [List Portfolios API](/api-reference/advanced-trade-api/rest-api/portfolios/list-portfolios) and then see which accounts you were granted access to from the [List Accounts API](/api-reference/advanced-trade-api/rest-api/accounts/list-accounts). If all accounts belong to the same portfolio ID then you can use it for all OAuth based Create Order calls or you can present portfolio selection to your users or deduce the correct portfolio based on the accounts available. Example request body on Create Order API for OAuth connections only:
+    
     
     {
       "client_order_id": "SET_CLIENT_ORDER_ID",
@@ -29,6 +30,7 @@ Advanced Trade APIs (V3 endpoints) only, V2 endpoints are not impacted. Most V3 
 ### What does Create Order error response “Target Account Not Tradable” or “Source Account Not Tradeable” mean?
 
 An error response on the Create Order API containing messages “Target Account Not Tradable” or “Source Account Not Tradeable” is an indication that the user has not granted your application access to the fiat or crypto accounts specified by the currencies of the product. This is only relevant for spot products. Example error response on Create Order API
+    
     
     {
       "error": "PERMISSION_DENIED",

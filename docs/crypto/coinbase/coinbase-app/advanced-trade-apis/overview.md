@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/overview
 api_type: Guide
-updated_at: 2026-12-15 19:02:41.177838
+updated_at: 2026-12-16 18:54:35.462533
 ---
 
 # Welcome to Advanced Trade API
@@ -38,9 +38,10 @@ Market| What it covers
 ## Global Derivatives on Deribit
 
 Advanced Trade international derivatives trade on a Deribit-powered gateway running on the **Starbase** platform. They moved there from INTX on October 1, 2026, and INTX perpetuals are no longer traded through the Advanced Trade API. Spot and US futures are unaffected and stay on the [Advanced Trade API](/api-reference/advanced-trade-api/rest-api/introduction). The Global Derivatives gateway offers:
-    * **A broader product set** — 125+ perpetual contracts, including equity and commodity perpetuals, with up to 50x leverage. Options and dated futures are not yet available.
-    * **New native order types** — trailing stops, market-limit, and iceberg orders, plus WebSocket order entry.
-    * **A new protocol** — JSON-RPC 2.0 over HTTP or WebSocket. Keep your existing CDP API key.
+
+  * **A broader product set** — 125+ perpetual contracts, including equity and commodity perpetuals, with up to 50x leverage. Options and dated futures are not yet available.
+  * **New native order types** — trailing stops, market-limit, and iceberg orders, plus WebSocket order entry.
+  * **A new protocol** — JSON-RPC 2.0 over HTTP or WebSocket. Keep your existing CDP API key.
 
 ## Migration Overview
 

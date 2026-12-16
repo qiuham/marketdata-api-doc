@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/enum
 api_type: REST
-updated_at: 2026-12-15 18:55:24.667851
+updated_at: 2026-12-16 18:49:24.388145
 ---
 
 # Enums Definitions
@@ -490,6 +490,17 @@ updated_at: 2026-12-15 18:55:24.667851
   * `Trading`
   * `Delivering`
   * `Closed`
+
+
+
+### corporateActionStatus
+
+Corporate action status. Used by [Get Corporate Actions](/docs/v5/market/corporate-action).
+
+  * `WAITING`
+  * `PROCESSING`
+  * `SUCCESS`
+  * `POST_ONLY`
 
 
 
@@ -1771,6 +1782,17 @@ ban_tag_value| description
   * `Trading` 線上可交易
   * `Delivering` 交割中
   * `Closed` 已下架
+
+
+
+### corporateActionStatus
+
+公司行動狀態。適用於 [查詢公司行動](/docs/zh-TW/v5/market/corporate-action)。
+
+  * `WAITING`
+  * `PROCESSING`
+  * `SUCCESS`
+  * `POST_ONLY`
 
 
 

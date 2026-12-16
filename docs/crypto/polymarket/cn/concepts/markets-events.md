@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/concepts/markets-events'
-updated_at: 2026-12-15
+updated_at: 2026-12-16
 ---
 
 # 市场与事件
@@ -52,33 +52,6 @@ Polymarket 上的每个预测都围绕一个**事件**、一个或多个 **condi
 * **Yes 持仓**：如果比特币达到 $150k，可兑换 `$1\`
 * **No 持仓**：如果比特币未达到 $150k，可兑换 `$1\`
 
-## 事件
-
-**事件**是将一个或多个相关市场组合在一起的容器。事件提供组织结构，并支持多结果预测。
-
-### 单市场事件
-
-当事件只包含一个市场时，形成一个简单的市场对。事件和市场实质上是等价的。
-
-```
-Event: Will Bitcoin reach $100,000 by December 2024?
-└── Market: Will Bitcoin reach $100,000 by December 2024? (Yes/No)
-```
-
-### 多市场事件
-
-当事件包含两个或更多市场时，会在一个事件下组合相关的二元问题。部分多市场事件表示互斥的结果。
-
-Polymarket 会将这些互斥市场关联为一个[负风险组](https://docs.polymarket.com/cn/concepts/negative-risk.md)。组内只会有一个市场判定为 Yes，其余市场都会判定为 No。
-
-```
-Event: Who will win the 2024 Presidential Election?
-├── Market: Donald Trump? (Yes/No)
-├── Market: Joe Biden? (Yes/No)
-├── Market: Kamala Harris? (Yes/No)
-└── Market: Other? (Yes/No)
-```
-
 ## 市场标识
 
 每个市场和事件都有一个唯一的 **slug**，出现在 Polymarket 的 URL 中：
@@ -94,6 +67,26 @@ https://polymarket.com/event/fed-decision-in-october
 # Fetch event by slug
 curl "https://gamma-api.polymarket.com/events?slug=fed-decision-in-october"
 ```
+
+## 事件
+
+**事件**是将一个或多个相关市场组合在一起的容器。事件提供组织结构，并支持多结果预测。
+
+### 单市场事件
+
+当事件只包含一个市场时，形成一个简单的市场对。事件和市场实质上是等价的。
+
+```
+Event: Will Bitcoin reach $100,000 by December 2024?
+└── Market: Will Bitcoin reach $100,000 by December 2024? (Yes/No)
+```
+
+### 多市场事件
+
+多市场事件将两个或更多相关的二元市场归在一起。各市场可以独立判定，也可以由同一事件的规则关联。
+
+* [负风险市场](https://docs.polymarket.com/cn/concepts/negative-risk.md)代表互斥的结果。只有一个市场会判定为 Yes。
+* [定向市场](https://docs.polymarket.com/cn/concepts/directional-markets.md)跟踪同一数值的不同阈值。最终数值达到的每个阈值对应的市场都会判定为 Yes。
 
 ## 体育市场
 

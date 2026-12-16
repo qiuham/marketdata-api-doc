@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-grid-trading-post-instant-trigger-grid-algo-order
 anchor_id: order-book-trading-grid-trading-post-instant-trigger-grid-algo-order
 api_type: API
-updated_at: 2026-12-15 19:05:59.787209
+updated_at: 2026-12-16 18:57:33.924862
 ---
 
 # POST / Instant trigger grid algo order

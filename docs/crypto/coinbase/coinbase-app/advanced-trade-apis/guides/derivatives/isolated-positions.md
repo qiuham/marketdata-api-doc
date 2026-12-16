@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/derivatives/isolated-positions
 api_type: Guide
-updated_at: 2026-12-15 19:02:40.705216
+updated_at: 2026-12-16 18:54:34.972563
 ---
 
 # Isolated Positions API Guide
@@ -18,17 +18,20 @@ Four behaviors differ from ordinary cross trading. Read these before the walkthr
 ### 1.1 The API provisions hidden subaccounts for you
 
 You never create an isolated subaccount yourself. Sending [`private/buy`](/api-reference/trading/private-buy) or [`private/sell`](/api-reference/trading/private-sell) from the main account with `isolated: true`:
-    1. claims a free isolated subaccount (slot) or creates one if none is free,
-    2. binds it to the requested instrument,
-    3. places the order under that subaccount’s ID.
+
+  1. claims a free isolated subaccount (slot) or creates one if none is free,
+  2. binds it to the requested instrument,
+  3. places the order under that subaccount’s ID.
+
 The order and position are owned by the isolated subaccount (`user_id`, for example `123456`), not the main account. Responses also carry `main_uid`, which identifies the owning main account. Cross and isolated positions can coexist on the same instrument. A main account can maintain a cross position while simultaneously holding an isolated position on the same instrument via a provisioned slot. Each position is margined, tracked, and managed independently under its respective account ID (`user_id`).
 
 ### 1.2 Two flags: routing versus visibility
 
 Because isolated records live on subaccounts, most operations take one of two flags. Mixing them up is the most common integration mistake.
-    * `isolated: true` routes a single-order operation (place, edit, cancel, close, leverage, per-order reads) to the subaccount that owns the instrument or order. The default is `false`, so omitting it silently targets cross margin instead of producing an error.
-    * `include_isolated: true` widens a main-account list, snapshot, or mass cancel to include hidden isolated subaccounts. Without it, hidden isolated slots are excluded.
-    * `subaccount_id` targets one discovered subaccount directly. History calls for a slot require `subaccount_id`; they do not aggregate with `include_isolated`.
+
+  * `isolated: true` routes a single-order operation (place, edit, cancel, close, leverage, per-order reads) to the subaccount that owns the instrument or order. The default is `false`, so omitting it silently targets cross margin instead of producing an error.
+  * `include_isolated: true` widens a main-account list, snapshot, or mass cancel to include hidden isolated subaccounts. Without it, hidden isolated slots are excluded.
+  * `subaccount_id` targets one discovered subaccount directly. History calls for a slot require `subaccount_id`; they do not aggregate with `include_isolated`.
 
 Operation| Methods| Flag| If omitted  
 ---|---|---|---  
@@ -40,11 +43,14 @@ History| [`private/get_order_history_by_currency`](/api-reference/trading/privat
 ### 1.3 Slots are recycled and IDs are reused
 
 A slot binds to one instrument at a time, reported as `isolated_margin_instrument`. A slot is recycled only when both conditions hold:
-    * no position has a non-zero size;
-    * no open order remains.
+
+  * no position has a non-zero size;
+  * no open order remains.
+
 On recycling, remaining collateral settles back to the main account and the binding clears. The subaccount ID itself is retained and can later be bound to a different instrument. Two consequences:
-    * History for one `subaccount_id` can span multiple instruments. Key audit trails by `subaccount_id`, `instrument_name`, and timestamp.
-    * Do not cache an instrument-to-subaccount mapping. Rediscover it.
+
+  * History for one `subaccount_id` can span multiple instruments. Key audit trails by `subaccount_id`, `instrument_name`, and timestamp.
+  * Do not cache an instrument-to-subaccount mapping. Rediscover it.
 
 ### 1.4 Orders auto-allocate margin and slots auto-sweep on close
 
@@ -55,6 +61,7 @@ Placing a risk-increasing order with `isolated: true` automatically transfers th
 ### 2.1 Authenticate and subscribe
 
 Authenticate HTTP and WebSocket sessions as the main account before you call private methods or subscribe. For the authentication flow, see the [Global Derivatives technical guide](/coinbase-app/advanced-trade-apis/guides/derivatives/technical). Subscribe to the [isolated order](/api-reference/coinbase-deribit-app-api/websocket/user/userisolatedorderskindcurrencyinterval), [isolated trade](/api-reference/coinbase-deribit-app-api/websocket/user/userisolatedtradeskindcurrencyinterval), [isolated change](/api-reference/coinbase-deribit-app-api/websocket/user/userisolatedchangeskindcurrencyinterval), [isolated portfolio](/api-reference/coinbase-deribit-app-api/websocket/user/userisolatedportfoliocurrency), and [isolated liquidation](/api-reference/coinbase-deribit-app-api/websocket/user/userisolatedliquidation) channels. For all private channels and the AsyncAPI specification, see [Global Derivatives WebSocket endpoints](/coinbase-app/advanced-trade-apis/websocket/websocket-endpoints):
+    
     
     {
       "jsonrpc": "2.0",
@@ -72,6 +79,7 @@ Authenticate HTTP and WebSocket sessions as the main account before you call pri
     }
     
     
+    
     {
       "jsonrpc": "2.0",
       "id": 1,
@@ -86,9 +94,11 @@ Authenticate HTTP and WebSocket sessions as the main account before you call pri
     
 
 Channel grammar depends on the channel family:
-    * For `orders`, `trades`, and `changes`: `user.isolated.<family>.<kind>.<currency>.<interval>`, where `<kind>` is `future` or `any`, `<currency>` is a currency code or `any`, and `<interval>` is `raw`, `100ms`, or `agg2`. An instrument name can replace `<kind>.<currency>`, for example `user.isolated.orders.SOL_USDC-PERPETUAL.raw`.
-    * For `portfolio`: `user.isolated.portfolio.<currency>`, where `<currency>` is a currency code or `any` (e.g. `USDC` or `user.isolated.portfolio.any`).
-    * For `liquidation`: `user.isolated.liquidation`.
+
+  * For `orders`, `trades`, and `changes`: `user.isolated.<family>.<kind>.<currency>.<interval>`, where `<kind>` is `future` or `any`, `<currency>` is a currency code or `any`, and `<interval>` is `raw`, `100ms`, or `agg2`. An instrument name can replace `<kind>.<currency>`, for example `user.isolated.orders.SOL_USDC-PERPETUAL.raw`.
+  * For `portfolio`: `user.isolated.portfolio.<currency>`, where `<currency>` is a currency code or `any` (e.g. `USDC` or `user.isolated.portfolio.any`).
+  * For `liquidation`: `user.isolated.liquidation`.
+
 Compare the `result` array against the channels you requested: unsupported channels are silently omitted. Base channels (`user.orders.*`, `user.trades.*`, `user.changes.*`) carry main-account activity only; subscribe to both sets if you track cross and isolated activity. Events carry the owning slot’s `user_id`, plus `main_uid` and `isolated: true` on order, trade, and change records. When a slot is recycled, the portfolio channel emits a final frame with zeroed equity and margin fields. A liquidation notification reports an event, not slot readiness; refresh positions, orders, portfolio state, and the binding afterward.
 
 ### 2.2 Discover isolated subaccounts
@@ -96,6 +106,7 @@ Compare the `result` array against the channels you requested: unsupported chann
 Call [`private/get_subaccounts`](/api-reference/account-management/private-get_subaccounts) with `include_isolated: true` on application startup or reconnection to discover existing active slots and their assigned `subaccount_id`s.
 
 If you have not placed an isolated order yet, [`private/get_subaccounts`](/api-reference/account-management/private-get_subaccounts) returns **only your main account**. Isolated subaccounts are lazily provisioned when you submit your first order with `isolated: true` (see Place an isolated order).
+    
     
     {
       "jsonrpc": "2.0",
@@ -105,6 +116,7 @@ If you have not placed an isolated order yet, [`private/get_subaccounts`](/api-r
         "include_isolated": true
       }
     }
+    
     
     
     {
@@ -129,6 +141,7 @@ If you have not placed an isolated order yet, [`private/get_subaccounts`](/api-r
 
 `id` is the value to pass as `subaccount_id` on direct reads and history queries. `isolated: true` distinguishes a managed slot from a regular subaccount. `isolated_margin_instrument` is the reported binding. It becomes `null` after recycling and may later name another instrument. For per-slot positions and open orders in one call, use [`private/get_subaccounts_details`](/api-reference/account-management/private-get_subaccounts_details):
     
+    
     {
       "jsonrpc": "2.0",
       "id": 3,
@@ -142,6 +155,7 @@ If you have not placed an isolated order yet, [`private/get_subaccounts`](/api-r
     
 
 ### 2.3 Monitor risk
+    
     
     {
       "jsonrpc": "2.0",
@@ -160,6 +174,7 @@ The plural [`private/get_account_summaries`](/api-reference/account-management/p
 
 Before placing an isolated order, use [`private/get_margins`](/api-reference/trading/private-get_margins) with `isolated: true` to preview the margin requirement in isolated scope.
     
+    
     {
       "jsonrpc": "2.0",
       "id": 5,
@@ -172,6 +187,7 @@ Before placing an isolated order, use [`private/get_margins`](/api-reference/tra
         "isolated": true
       }
     }
+    
     
     
     {
@@ -198,6 +214,7 @@ The response identifies the provisioned slot through `order.user_id`.
 
 Collateral moves between the main account and the slot in three ways. Automatic allocation: on a risk-increasing order with `allocated_margin` omitted, the API calculates the required amount. If you supply it, the amount must meet the required minimum, or the order fails with `14033 isolated_allocated_too_low`; the error `data` returns `required_minimum` and `suggested_amount` (see 3.3). Manual top-up with [`private/submit_transfer_between_subaccounts`](/api-reference/wallet/private-submit_transfer_between_subaccounts):
     
+    
     {
       "jsonrpc": "2.0",
       "id": 6,
@@ -217,6 +234,7 @@ Collateral moves between the main account and the slot in three ways. Automatic 
 
 Both [`private/get_leverage`](/api-reference/account-management/private-get_leverage) and [`private/set_leverage`](/api-reference/trading/private-set_leverage) take `isolated: true` to target the isolated slot scope. Omitting `isolated: true` on [`private/get_leverage`](/api-reference/account-management/private-get_leverage) or [`private/set_leverage`](/api-reference/trading/private-set_leverage) silently acts on cross leverage instead of returning an error. Direct targeting via `subaccount_id` is not a substitute for the flag on leverage calls and is rejected with `14020 only_for_retail_brokers`. Isolated leverage can be configured before a slot is active or bound.
     
+    
     {
       "jsonrpc": "2.0",
       "id": 7,
@@ -226,6 +244,7 @@ Both [`private/get_leverage`](/api-reference/account-management/private-get_leve
         "isolated": true
       }
     }
+    
     
     
     {
@@ -243,6 +262,7 @@ Both [`private/get_leverage`](/api-reference/account-management/private-get_leve
 ### 2.7 Edit an isolated order
 
 Send [`private/edit`](/api-reference/trading/private-edit) or [`private/edit_by_label`](/api-reference/trading/private-edit_by_label) from the main account with `isolated: true`:
+    
     
     {
       "jsonrpc": "2.0",
@@ -263,6 +283,7 @@ An edit that increases risk can include `allocated_margin` to top up the slot in
 
 Single order:
     
+    
     {
       "jsonrpc": "2.0",
       "id": 9,
@@ -275,6 +296,7 @@ Single order:
     
 
 Without `isolated: true`, the cancel searches only the main account and returns `order_not_found` or `not_owner_of_order`. Treat either code as “the flag was missing or the ID is wrong”, not as proof the order no longer exists. Mass cancel:
+    
     
     {
       "jsonrpc": "2.0",
@@ -293,6 +315,7 @@ Without `isolated: true`, the cancel searches only the main account and returns 
 
 The simplest close is [`private/close_position`](/api-reference/trading/private-close_position) with `isolated: true`. The API resolves the slot, reads the current position, and submits an opposite-side reduce-only order for the full size:
     
+    
     {
       "jsonrpc": "2.0",
       "id": 11,
@@ -306,6 +329,7 @@ The simplest close is [`private/close_position`](/api-reference/trading/private-
     
 
 For manual control, submit an opposite-side reduce-only order with `isolated: true`:
+    
     
     {
       "jsonrpc": "2.0",
@@ -327,6 +351,7 @@ An isolated slot is recycled only after its position is closed and all open orde
 
 Main-account aggregates:
     
+    
     {
       "jsonrpc": "2.0",
       "id": 13,
@@ -336,6 +361,7 @@ Main-account aggregates:
         "include_isolated": true
       }
     }
+    
     
     
     {
@@ -357,6 +383,7 @@ Main-account aggregates:
 
 [`private/get_position`](/api-reference/account-management/private-get_position) (singular) with an instrument name and `include_isolated: true` resolves a position by instrument. When a bound isolated slot exists for the instrument, the singular call returns the isolated position and does not show a coexisting cross position; omit `include_isolated: true` to read the cross position, or use plural `get_positions` with `include_isolated: true` to retrieve both.
     
+    
     {
       "jsonrpc": "2.0",
       "id": 14,
@@ -365,6 +392,7 @@ Main-account aggregates:
         "include_isolated": true
       }
     }
+    
     
     
     {
@@ -385,6 +413,7 @@ Main-account aggregates:
 
 Direct reads target one slot by `subaccount_id`:
     
+    
     {
       "jsonrpc": "2.0",
       "id": 15,
@@ -394,6 +423,7 @@ Direct reads target one slot by `subaccount_id`:
         "subaccount_id": 123456
       }
     }
+    
     
     
     {
@@ -408,6 +438,7 @@ Direct reads target one slot by `subaccount_id`:
 
 Direct targeting requires authority over the subaccount; main-account credentials have it for their own slots. If rejected, use the aggregates instead. History is account-specific. Query order, trade, settlement, and transaction history for each isolated slot with `subaccount_id`. A recycled slot can contain records for multiple instruments, so key your records by `subaccount_id` and `instrument_name`. Settlements and transaction logs are also slot-scoped: To query isolated perpetual settlements, call [`private/get_settlement_history_by_currency`](/api-reference/trading/private-get_settlement_history_by_currency) with `subaccount_id`:
     
+    
     {
       "jsonrpc": "2.0",
       "id": 21,
@@ -421,6 +452,7 @@ Direct targeting requires authority over the subaccount; main-account credential
     
 
 Isolated perpetual settlements are recorded per slot (including funding fees when non-zero) and are ONLY visible when targeting the slot via `subaccount_id`. Passing `include_isolated: true` to `get_settlement_history_by_currency` has no effect on settlement history queries. To audit full ledger movements for a slot, call [`private/get_transaction_log`](/api-reference/account-management/private-get_transaction_log) with `subaccount_id`, `start_timestamp`, and `end_timestamp` (`start_timestamp` and `end_timestamp` are mandatory; omitting either returns `-32602 value required`):
+    
     
     {
       "jsonrpc": "2.0",
@@ -443,24 +475,26 @@ When an isolated position closes, the API may create transaction-log entries for
 ### 3.1 Production startup sequence
 
 Initialize in this order so you never trade on a partial view:
-    1. Authenticate the HTTP and WebSocket sessions as the main account.
-    2. Subscribe to the `user.isolated.*` channels and verify the accepted list.
-    3. Snapshot with [`private/get_subaccounts`](/api-reference/account-management/private-get_subaccounts) (`include_isolated: true`), [`private/get_positions`](/api-reference/account-management/private-get_positions) (`include_isolated: true`), [`private/get_open_orders`](/api-reference/trading/private-get_open_orders) (`include_isolated: true`), and [`private/get_account_summaries`](/api-reference/account-management/private-get_account_summaries) (`include_isolated: true`).
-    4. Reconcile positions and orders against slot IDs into local state.
-    5. Enable order placement.
+
+  1. Authenticate the HTTP and WebSocket sessions as the main account.
+  2. Subscribe to the `user.isolated.*` channels and verify the accepted list.
+  3. Snapshot with [`private/get_subaccounts`](/api-reference/account-management/private-get_subaccounts) (`include_isolated: true`), [`private/get_positions`](/api-reference/account-management/private-get_positions) (`include_isolated: true`), [`private/get_open_orders`](/api-reference/trading/private-get_open_orders) (`include_isolated: true`), and [`private/get_account_summaries`](/api-reference/account-management/private-get_account_summaries) (`include_isolated: true`).
+  4. Reconcile positions and orders against slot IDs into local state.
+  5. Enable order placement.
 
 ### 3.2 Cleanup checklist
 
-    1. Fetch [`private/get_subaccounts`](/api-reference/account-management/private-get_subaccounts) with `include_isolated: true` and record each active slot’s binding.
-    2. Cancel the slot’s resting orders with `include_isolated: true` on mass cancels or `isolated: true` on single cancels.
-    3. Close the remaining position with [`private/close_position`](/api-reference/trading/private-close_position) and `isolated: true`, or with a manual reduce-only order.
-    4. Confirm that the slot has no open orders or position. If it is missing from an aggregate, query it directly with `subaccount_id`.
-    5. Refresh subaccounts until `isolated_margin_instrument` clears and funds settle to the main account.
-    6. For audit evidence, key slot history by `subaccount_id` and `instrument_name`.
+  1. Fetch [`private/get_subaccounts`](/api-reference/account-management/private-get_subaccounts) with `include_isolated: true` and record each active slot’s binding.
+  2. Cancel the slot’s resting orders with `include_isolated: true` on mass cancels or `isolated: true` on single cancels.
+  3. Close the remaining position with [`private/close_position`](/api-reference/trading/private-close_position) and `isolated: true`, or with a manual reduce-only order.
+  4. Confirm that the slot has no open orders or position. If it is missing from an aggregate, query it directly with `subaccount_id`.
+  5. Refresh subaccounts until `isolated_margin_instrument` clears and funds settle to the main account.
+  6. For audit evidence, key slot history by `subaccount_id` and `instrument_name`.
 
 ### 3.3 Error reference
 
 Errors arrive in the JSON-RPC `error` object; some isolated validation errors include a `data` object with machine-readable fields:
+    
     
     {
       "jsonrpc": "2.0",
@@ -493,6 +527,6 @@ History looks mixed across instruments| The slot ID was recycled and reused. Key
   
 ## What to read next
 
-    * [Global Derivatives technical guide](/coinbase-app/advanced-trade-apis/guides/derivatives/technical)
-    * [Get positions API reference](/api-reference/account-management/private-get_positions)
-    * [Isolated orders WebSocket channel reference](/api-reference/coinbase-deribit-app-api/websocket/user/userisolatedorderskindcurrencyinterval)
+  * [Global Derivatives technical guide](/coinbase-app/advanced-trade-apis/guides/derivatives/technical)
+  * [Get positions API reference](/api-reference/account-management/private-get_positions)
+  * [Isolated orders WebSocket channel reference](/api-reference/coinbase-deribit-app-api/websocket/user/userisolatedorderskindcurrencyinterval)

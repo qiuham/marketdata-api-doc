@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/pwm/investment-plan/redeem
 api_type: REST
-updated_at: 2026-12-15 18:56:20.997937
+updated_at: 2026-12-16 18:49:51.826582
 ---
 
 # Redeem

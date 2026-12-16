@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/spot-margin-uta/fixedborrow-order-info
 api_type: REST
-updated_at: 2026-12-15 18:57:32.874651
+updated_at: 2026-12-16 18:50:39.697686
 ---
 
 # Get Fixed-Rate Borrow Order Info

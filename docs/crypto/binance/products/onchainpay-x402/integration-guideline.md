@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/onchainpay-x402/integration-guideline
 api_type: Guide
-updated_at: 2026-12-15 18:36:17.159087
+updated_at: 2026-12-16 18:28:33.509225
 ---
 
 # Integration Guideline

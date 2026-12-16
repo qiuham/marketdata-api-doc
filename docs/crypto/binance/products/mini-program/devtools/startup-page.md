@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/devtools/startup-page
 api_type: Guide
-updated_at: 2026-12-15 18:43:24.358372
+updated_at: 2026-12-16 18:37:19.145329
 ---
 
 # Startup Page

@@ -10,7 +10,7 @@ provider_name: Hyperliquid
 product: api
 product_id: hyperliquid
 source_url: 'https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/hip-3-deployer-actions'
-updated_at: 2026-12-15
+updated_at: 2026-12-16
 ---
 
 # HIP-3 deployer actions
@@ -46,6 +46,10 @@ type PerpDeployAction =
     }
   | {
       type: "perpDeploy";
+      setFundingPremiumFormulas: SetFundingPremiumFormulas;
+    }
+  | {
+      type: "perpDeploy";
       haltTrading: { coin: string; isHalted: boolean };
     }
   | {
@@ -59,6 +63,11 @@ type PerpDeployAction =
   | {
       type: "perpDeploy";
       setFeeRecipient: { dex: string; feeRecipient: address };
+    }
+  | {
+      type: "perpDeploy";
+      // When disabled, users on a fee trial pay their normal (non-trial) fee rates on this DEX
+      setFeeTrialsDisabled: { dex: string; disabled: boolean };
     }
   | {
       type: "perpDeploy";
@@ -196,6 +205,16 @@ type SetFundingInterestRates = Array<[string, string]>;
  * average premium toward the interest rate. Defaults to 0.0003.
  */
 type SetFundingClamps = Array<[string, string]>;
+
+/**
+ * A sorted list of asset and premium formula. The premium measures how far the book is from the
+ * oracle price, using the impact bid and impact ask prices: the average execution prices of a
+ * market sell and a market buy of the impact notional. Defaults to "m".
+ * "m" (impact mid): premium = (impactBid + impactAsk) / 2 / oraclePx - 1.
+ * "s" (impact spread): premium = (max(impactBid - oraclePx, 0) - max(oraclePx - impactAsk, 0)) / oraclePx.
+ * The impact spread premium is 0 while the oracle price is between the impact bid and impact ask.
+ */
+type SetFundingPremiumFormulas = Array<[string, "s" | "m"]>;
 
 /**
  * A sorted of asset and margin table ids.

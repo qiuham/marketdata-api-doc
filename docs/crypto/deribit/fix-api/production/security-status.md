@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/security-status
 api_type: FIX
-updated_at: 2026-12-15 19:07:31.089006
+updated_at: 2026-12-16 18:59:22.754734
 ---
 
 # Security Status(f) (Production FIX API)

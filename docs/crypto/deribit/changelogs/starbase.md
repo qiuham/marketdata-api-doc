@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/changelogs/starbase
 api_type: Changelog
-updated_at: 2026-12-15 19:07:28.680704
+updated_at: 2026-12-16 18:59:21.104990
 ---
 
 # Starbase API Changelog
@@ -12,7 +12,21 @@ updated_at: 2026-12-15 19:07:28.680704
 > Use this file to discover all available pages before exploring further.
 
 
-> Release notes for the Deribit Starbase binary and REST APIs covering new messages, protocol changes, performance updates, and compatibility notes.
+> Release notes for the Starbase binary, REST, and FIX Drop Copy APIs covering protocol changes, performance updates, and compatibility notes.
+
+**Starbase Update 17.12.2026 (Upcoming)**
+
+> [!NOTE]
+>
+> Available now on testnet. Production rollout is scheduled for Thursday, 17 December 2026, during the standard deployment window.
+
+### FIX Drop Copy
+
+Combo (spread) fills include `MultiLegReportingType` (442) = `3` and a `NoLegs` (555) repeating group in the same Execution Report (`35=8`). Each entry contains the leg symbol, side, execution price, and actual filled quantity. `LegReportID` (990) repeats the parent `TrdMatchID` (880); it is not a separate trade ID per leg.
+
+This is an additive change: there are no separate leg Execution Reports, existing fill identifiers are unchanged, and outright fills and FIX order entry are unaffected. The [testnet FIX XML](https://docs.deribit.com/specifications/FIX50-testnet.xml) has `custApplVerId='3'`. Clients with strict FIX dictionaries should update before the rollout.
+
+See [Combo fill legs](https://docs.deribit.com/starbase/upcoming/fix-drop-copy-api.md#combo-fill-legs) for the tag layout and example.
 
 **Starbase Update 15.12.2026**
 

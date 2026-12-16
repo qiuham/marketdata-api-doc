@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-copy-trading-get-existing-lead-positions
 anchor_id: order-book-trading-copy-trading-get-existing-lead-positions
 api_type: API
-updated_at: 2026-12-15 19:06:01.082994
+updated_at: 2026-12-16 18:57:34.650545
 ---
 
 # GET / Existing lead positions

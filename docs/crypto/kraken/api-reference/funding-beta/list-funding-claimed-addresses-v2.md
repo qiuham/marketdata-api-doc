@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/funding-beta/list-funding-claimed-addresses-v2'
-updated_at: 2026-12-15
+updated_at: 2026-12-16
 ---
 
 # List Funding Claimed Addresses (v2)
@@ -90,6 +90,7 @@ tags:
   - name: Funding
     x-group: Funding (Legacy)
     x-displayName: Funding (Legacy)
+  - name: Transfers
   - name: Subaccounts
     description: >-
       Subaccounts are currently only available to institutional clients. Please

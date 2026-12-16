@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/balance/all-balance
 api_type: REST
-updated_at: 2026-12-15 18:54:41.046371
+updated_at: 2026-12-16 18:48:55.566296
 ---
 
 # Get All Coins Balance

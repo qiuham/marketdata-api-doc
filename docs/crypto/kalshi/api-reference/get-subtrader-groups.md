@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/get-subtrader-groups'
-updated_at: 2026-12-15
+updated_at: 2026-12-16
 ---
 
 # Get Subtrader Groups
@@ -98,6 +98,7 @@ components:
       required:
         - group_id
         - member_subtrader_ids
+        - name
       properties:
         group_id:
           type: string
@@ -106,6 +107,9 @@ components:
           type: array
           items:
             type: string
+        name:
+          type: string
+          description: Group name, empty for a group without one.
     Error:
       type: object
       required:

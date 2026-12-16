@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/wallet/travel-rule/deposit-questionnaire
 api_type: Guide
-updated_at: 2026-12-15 18:41:28.744415
+updated_at: 2026-12-16 18:34:39.782186
 ---
 
 # Deposit Questionnaire Contents (for existing local entities)
@@ -42,6 +42,71 @@ updated_at: 2026-12-15 18:41:28.744415
 >       `luhansk`，should be `other`.
 
 ## Kazakhstan
+
+:::note
+
+**Updated 2026-12-16:** the Kazakhstan questionnaire has a new format. The previous format is still
+accepted, and no end-of-support date has been set yet. We recommend switching to the new format.
+
+:::
+
+### New format
+
+| Name              | Type    | Mandatory | Description                                                                                                                                                                                                               |
+| ----------------- | ------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| depositOriginator | INTEGER | YES       | 1 = Deposited by myself, 2 = Deposited by someone else                                                                                                                                                                    |
+| receiveFrom       | INTEGER | YES       | 1 = Self-hosted wallet, 2 = VASP / Exchange                                                                                                                                                                               |
+| vasp              | STRING  | YES \*7   | VASP identifier of the originator. Obtained from `Vasp List` API.                                                                                                                                                         |
+| vaspName          | STRING  | YES \*8   | VASP name.                                                                                                                                                                                                                |
+| orgType           | INTEGER | YES \*1   | 0 = Individual, 1 = Corporate/Entity                                                                                                                                                                                      |
+| orgFirstName      | STRING  | YES \*2   | Originator's First Name. For more information please refer to `Name Restrictions` below.                                                                                                                                  |
+| orgLastName       | STRING  | YES \*2   | Originator's Last Name. For more information please refer to `Name Restrictions` below.                                                                                                                                   |
+| documentType      | STRING  | YES \*2   | Originator identifier type: `PASSPORT`, `NATIONAL_ID`, `DATE_AND_PLACE_OF_BIRTH`. See `Identifier Rules` below.                                                                                                           |
+| documentNumber    | STRING  | YES \*4   | Passport / National ID number. See `Identifier Rules` below.                                                                                                                                                              |
+| dateOfBirth       | STRING  | YES \*5   | Originator date of birth, `yyyy-MM-dd`. See `Identifier Rules` below.                                                                                                                                                     |
+| placeOfBirth      | STRING  | YES \*5   | Originator place of birth country code, ISO 2 digit, lower case. Obtained from `Country List` API.                                                                                                                        |
+| country           | STRING  | YES \*2   | Originator's country code, ISO 2 digit, lower case. Obtained from `Country List` API.                                                                                                                                     |
+| originatorName    | STRING  | YES \*3   | Corporation/entity name. For more information please refer to `Name Restrictions` below.                                                                                                                                  |
+| bin               | STRING  | NO \*6    | Corporation BIN (Business Identification Number). See `Identifier Rules` below.                                                                                                                                           |
+| corpCountry       | STRING  | YES \*3   | Corporation country code, ISO 2 digit, lower case. Obtained from `Country List` API.                                                                                                                                      |
+| txnPurpose        | STRING  | YES       | Purpose of transaction. Value: payment_for_goods_services, personal_transfer, savings_own_funds, charity_donation, gambling_betting, investment, real_estate, movable_property, precious_metals_stones, commodity_trading |
+| declaration       | BOOLEAN | YES       | Declaration confirmation, must be `true`.                                                                                                                                                                                 |
+
+> 1. Required when `depositOriginator` is `2`.
+> 2. Required when `depositOriginator` is `2` and `orgType` is `0`(Individual).
+> 3. Required when `depositOriginator` is `2` and `orgType` is `1`(Corporate/Entity).
+> 4. Required when `documentType` is `PASSPORT` or `NATIONAL_ID`.
+> 5. Required when `documentType` is `DATE_AND_PLACE_OF_BIRTH`.
+> 6. Optional, only applicable when `depositOriginator` is `2` and `orgType` is
+>    `1`(Corporate/Entity).
+> 7. Required when `receiveFrom` is `2`.
+> 8. Required when `vasp` is `others`.
+
+The `Vasp List` API provides the VASP and identifier information. If the VASP cannot be found,
+please input `others` within `vasp` and the name of the exchange within `vaspName` field.
+
+Transactions involving prohibited countries (`kp`, `cu`, `ir`) are not allowed, as stated in the
+Binance Terms of Use.
+
+**Identifier Rules:**
+
+| Field          | Applicable When                                                            | Format                                                                                                                         |
+| -------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| documentNumber | `orgType` = 0 (Individual) and `documentType` = `PASSPORT` / `NATIONAL_ID` | 1–50 alphanumeric characters. Spaces are removed and letters are converted to upper case before validation: `^[A-Z0-9]{1,50}$` |
+| dateOfBirth    | `orgType` = 0 (Individual) and `documentType` = `DATE_AND_PLACE_OF_BIRTH`  | `yyyy-MM-dd`, must be a valid calendar date. Age must be between 18 and 150.                                                   |
+| placeOfBirth   | `orgType` = 0 (Individual) and `documentType` = `DATE_AND_PLACE_OF_BIRTH`  | Country code, ISO 2 digit, lower case. Obtained from `Country List` API.                                                       |
+| bin            | `orgType` = 1 (Corporate) (optional)                                       | 1–50 alphanumeric characters. Spaces are removed and letters are converted to upper case.                                      |
+
+**Name Restrictions:**
+
+| Field                     | Format                                                                                                                                               |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| orgFirstName, orgLastName | 1–99 characters, Latin or Cyrillic letters only. Digits and special symbols are not allowed. The same letter cannot appear 4 or more times in a row. |
+| originatorName            | 3–99 characters, cannot be digits only. The same letter cannot appear 4 or more times in a row.                                                      |
+
+### Previous format (still accepted)
+
+Still accepted for existing integrations. We recommend switching to the new format above.
 
 | Name             | Type   | Mandatory | Description                                                                                                                                   |
 | ---------------- | ------ | --------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -290,6 +355,68 @@ subject to the cap.
 >       `luhansk`(卢甘斯克), 可以为 `other`。
 
 ## 哈萨克斯坦
+
+:::note
+
+**2026-12-16 更新**：哈萨克斯坦问卷已启用新格式。旧格式目前仍可使用，暂未设定停止支持日期。建议尽快切换至新格式。
+
+:::
+
+### 新格式
+
+| 名称              | 类型    | 是否必须 | 描述                                                                                                                                                                                                       |
+| ----------------- | ------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| depositOriginator | INTEGER | YES      | 1 = 本人充值，2 = 他人充值                                                                                                                                                                                 |
+| receiveFrom       | INTEGER | YES      | 1 = 自托管钱包，2 = VASP / 交易所                                                                                                                                                                          |
+| vasp              | STRING  | YES \*7  | 汇款方 VASP 标识，取自 `Vasp List` API。                                                                                                                                                                   |
+| vaspName          | STRING  | YES \*8  | VASP 名称。                                                                                                                                                                                                |
+| orgType           | INTEGER | YES \*1  | 0 = 个人，1 = 企业 / 机构                                                                                                                                                                                  |
+| orgFirstName      | STRING  | YES \*2  | 汇款人名。格式要求见下方 `姓名规则`。                                                                                                                                                                      |
+| orgLastName       | STRING  | YES \*2  | 汇款人姓。格式要求见下方 `姓名规则`。                                                                                                                                                                      |
+| documentType      | STRING  | YES \*2  | 证件类型：`PASSPORT`（护照）、`NATIONAL_ID`（身份证）、`DATE_AND_PLACE_OF_BIRTH`（出生日期及出生地）。见下方 `证件标识规则`。                                                                              |
+| documentNumber    | STRING  | YES \*4  | 护照 / 身份证号码。见下方 `证件标识规则`。                                                                                                                                                                 |
+| dateOfBirth       | STRING  | YES \*5  | 汇款人出生日期，`yyyy-MM-dd`。见下方 `证件标识规则`。                                                                                                                                                      |
+| placeOfBirth      | STRING  | YES \*5  | 汇款人出生地国家代码，ISO 两位小写，取自 `Country List` API。                                                                                                                                              |
+| country           | STRING  | YES \*2  | 汇款人国家代码，ISO 两位小写，取自 `Country List` API。                                                                                                                                                    |
+| originatorName    | STRING  | YES \*3  | 汇款企业 / 机构名称。格式要求见下方 `姓名规则`。                                                                                                                                                           |
+| bin               | STRING  | NO \*6   | 企业 BIN（企业识别号）。见下方 `证件标识规则`。                                                                                                                                                            |
+| corpCountry       | STRING  | YES \*3  | 企业注册国家代码，ISO 两位小写，取自 `Country List` API。                                                                                                                                                  |
+| txnPurpose        | STRING  | YES      | 交易目的，取值：payment_for_goods_services, personal_transfer, savings_own_funds, charity_donation, gambling_betting, investment, real_estate, movable_property, precious_metals_stones, commodity_trading |
+| declaration       | BOOLEAN | YES      | 声明确认，必须为 `true`。                                                                                                                                                                                  |
+
+> 1. `depositOriginator` 为 `2` 时必填。
+> 2. `depositOriginator` 为 `2` 且 `orgType` 为 `0`（个人）时必填。
+> 3. `depositOriginator` 为 `2` 且 `orgType` 为 `1`（企业 / 机构）时必填。
+> 4. `documentType` 为 `PASSPORT` 或 `NATIONAL_ID` 时必填。
+> 5. `documentType` 为 `DATE_AND_PLACE_OF_BIRTH` 时必填。
+> 6. 选填，仅在 `depositOriginator` 为 `2` 且 `orgType` 为 `1`（企业 / 机构）时适用。
+> 7. `receiveFrom` 为 `2` 时必填。
+> 8. `vasp` 为 `others` 时必填。
+
+`Vasp List` API 提供 VASP 及其标识信息。如找不到对应 VASP，请在 `vasp` 中传 `others`，并在
+`vaspName` 中填写交易所名称。
+
+依据 Binance 用户协议，不允许涉及禁止国家（`kp`、`cu`、`ir`）的交易。
+
+**证件标识规则：**
+
+| 字段           | 适用场景                                                            | 格式                                                                |
+| -------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| documentNumber | `orgType` = 0（个人）且 `documentType` = `PASSPORT` / `NATIONAL_ID` | 1–50 位字母数字。校验前去除空格并将字母转为大写：`^[A-Z0-9]{1,50}$` |
+| dateOfBirth    | `orgType` = 0（个人）且 `documentType` = `DATE_AND_PLACE_OF_BIRTH`  | `yyyy-MM-dd`，须为有效日历日期，年龄须在 18–150 岁之间。            |
+| placeOfBirth   | `orgType` = 0（个人）且 `documentType` = `DATE_AND_PLACE_OF_BIRTH`  | 国家代码，ISO 两位小写，取自 `Country List` API。                   |
+| bin            | `orgType` = 1（企业）（选填）                                       | 1–50 位字母数字，去除空格并将字母转为大写。                         |
+
+**姓名规则：**
+
+| 字段                      | 格式                                                                                         |
+| ------------------------- | -------------------------------------------------------------------------------------------- |
+| orgFirstName, orgLastName | 1–99 个字符，仅限拉丁或西里尔字母，不得包含数字和特殊符号，同一字母不得连续出现 4 次及以上。 |
+| originatorName            | 3–99 个字符，不得为纯数字，同一字母不得连续出现 4 次及以上。                                 |
+
+### 旧格式（仍可使用）
+
+现有对接仍可继续使用此格式。建议切换至上方的新格式。
 
 | 名称             | 类型   | 是否必须 | 描述                                                                                         |
 | ---------------- | ------ | -------- | -------------------------------------------------------------------------------------------- |

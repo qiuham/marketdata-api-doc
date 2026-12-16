@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/pwm/customize-plan/product
 api_type: REST
-updated_at: 2026-12-15 18:56:16.604227
+updated_at: 2026-12-16 18:49:49.134965
 ---
 
 # Get Subscribable Product Info
