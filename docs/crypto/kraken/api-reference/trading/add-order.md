@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/trading/add-order'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # Add Order
@@ -18,6 +18,8 @@ updated_at: 2026-12-16
 > Place a new order.
 
 **Note**: See the [AssetPairs](/docs/rest-api/get-tradable-asset-pairs) endpoint for details on the available trading pairs, their price and quantity precisions, order minimums, available leverage, etc.
+
+**Note**: The `close[ordertype]` parameter attaches a **single** conditional close order, so it can specify either a take-profit or a stop-loss, but not both. To attach both, or to place a One-Cancels-the-Other (OCO) pair, use [AddGroup](/api-reference/trading/add-group). See the [group orders guide](/exchange/guides/general/group-orders).
 
 **API Key Permissions Required:** `Orders and trades - Create & modify orders`
 
@@ -161,6 +163,14 @@ paths:
         **Note**: See the [AssetPairs](/docs/rest-api/get-tradable-asset-pairs)
         endpoint for details on the available trading pairs, their price and
         quantity precisions, order minimums, available leverage, etc.
+
+
+        **Note**: The `close[ordertype]` parameter attaches a **single**
+        conditional close order, so it can specify either a take-profit or a
+        stop-loss, but not both. To attach both, or to place a
+        One-Cancels-the-Other (OCO) pair, use
+        [AddGroup](/api-reference/trading/add-group). See the [group orders
+        guide](/exchange/guides/general/group-orders).
 
 
         **API Key Permissions Required:** `Orders and trades - Create & modify
@@ -538,7 +548,8 @@ components:
       description: >-
         Authenticated requests should be signed with the "API-Sign" header,
         using a signature generated with your private key, nonce, encoded
-        payload, and URI path.
+        payload, and URI path (including any query string, signed exactly as
+        sent).
       name: API-Sign
       in: header
       x-default: <api-sign>

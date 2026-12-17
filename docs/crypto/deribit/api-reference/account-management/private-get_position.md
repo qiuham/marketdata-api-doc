@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-get_position
 api_type: JSON-RPC
-updated_at: 2026-12-16 18:59:25.173949
+updated_at: 2026-12-17 18:57:53.753590
 ---
 
 # private/get_position
@@ -242,7 +242,10 @@ components:
           description: Current mark price for position's instrument
         delta:
           type: number
-          description: Delta parameter
+          description: |
+            Position delta expressed in the instrument's base currency
+            (e.g., BTC for BTC instruments or AVAX for AVAX_USDC instruments).
+            This applies to both inverse and linear instruments.
         gamma:
           type: number
           description: Only for options, Gamma parameter
@@ -358,6 +361,6 @@ components:
 
 - [private/get_positions](https://docs.deribit.com/api-reference/account-management/private-get_positions.md)
 - [JSON-RPC API Changelog](https://docs.deribit.com/changelogs/jsonrpc.md)
+- [Legacy Thunder API Migration Guide](https://docs.deribit.com/articles/thunder-api-migration.md)
 - [Moving Positions](https://docs.deribit.com/articles/moving-positions-api.md)
 - [Using the currency Parameter](https://docs.deribit.com/articles/currency-parameter.md)
-- [Managing Subaccounts](https://docs.deribit.com/articles/managing-subaccounts-api.md)

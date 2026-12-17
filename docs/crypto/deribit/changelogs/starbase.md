@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/changelogs/starbase
 api_type: Changelog
-updated_at: 2026-12-16 18:59:21.104990
+updated_at: 2026-12-17 18:57:48.288677
 ---
 
 # Starbase API Changelog
@@ -917,8 +917,8 @@ Minor updates to the APIs can be expected as designs are adapted based on member
 
 ## Related topics
 
+- [FIX API Changelog](https://docs.deribit.com/changelogs/fix.md)
 - [JSON-RPC API Changelog](https://docs.deribit.com/changelogs/jsonrpc.md)
 - [Starbase API Rate Limits](https://docs.deribit.com/starbase/api-rate-limits.md)
 - [Starbase API Overview](https://docs.deribit.com/starbase/overview.md)
-- [FIX API Changelog](https://docs.deribit.com/changelogs/fix.md)
 - [Creating a Starbase API Key](https://docs.deribit.com/starbase/creating-api-key.md)

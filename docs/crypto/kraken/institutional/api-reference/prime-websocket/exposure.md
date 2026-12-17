@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-websocket/exposure'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # Exposure
@@ -44,6 +44,10 @@ Request for stream of Exposure updates. Provides real-time credit utilization an
 > **name** `string` *required*
 >
 > Subscription name. Value: `Exposure`
+>
+> **MarketAccounts** `array`
+>
+> If provided, array of market account names to filter by, for example `["default"]`. An unknown name returns the error `Invalid MarketAccounts: <name>`.
 
 > [tab] Example
 >
@@ -112,6 +116,10 @@ Request for stream of Exposure updates. Provides real-time credit utilization an
 > **Timestamp** `string` *required*
 >
 > The last time the credit was updated.
+>
+> **MarketAccount** `string`
+>
+> Market account this exposure belongs to, for example `default`.
 
 > [tab] Example
 >
@@ -128,7 +136,8 @@ Request for stream of Exposure updates. Provides real-time credit utilization an
 >       "Exposure": "1000000",
 >       "ExposureLimit": "5000000",
 >       "Status": "Online",
->       "Timestamp": "2021-09-16T16:17:06.892914Z"
+>       "Timestamp": "2021-09-16T16:17:06.892914Z",
+>       "MarketAccount": "default"
 >     }
 >   ]
 > }

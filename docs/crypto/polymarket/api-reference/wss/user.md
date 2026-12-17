@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/api-reference/wss/user'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # User Channel
@@ -27,7 +27,9 @@ title: User Channel
 description: >-
   Authenticated channel for real-time order and trade updates. Send API
   credentials in the initial subscription message. Optionally filter by market
-  condition IDs.
+  condition IDs. See [WebSocket connection
+  limits](/api-reference/rate-limits#websocket-connections) for the original and
+  v2 channel paths.
 servers:
   - id: production
     protocol: wss

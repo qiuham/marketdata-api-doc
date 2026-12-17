@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/api-reference/spot-websocket-v2/add_order'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # Add Order
@@ -26,6 +26,10 @@ Sends a single, new order into the exchange. A range of order types, Time-In-For
 For triggered order types (`stop-loss`, `take-profit`, `trailing-stop`), the `triggers` section contains the parameters for price tracking and trigger thresholds.
 
 For One-Triggers-Other (OTO) orders, the `conditional` section contains the parameters to add a secondary close order to the primary order.
+
+> [!NOTE]
+>
+> The `conditional` section supports a **single** close order, so it can attach either a take-profit or a stop-loss, but not both. To attach both, or to place a One-Cancels-the-Other (OCO) pair, use [`add_group`](https://docs.kraken.com/exchange/api-reference/spot-websocket-v2/add_group). See the [group orders guide](https://docs.kraken.com/exchange/guides/general/group-orders.md).
 
 > [tab] Request
 >

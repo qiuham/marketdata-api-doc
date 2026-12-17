@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#spread-trading-rest-api-cancel-all-after
 anchor_id: spread-trading-rest-api-cancel-all-after
 api_type: REST
-updated_at: 2026-12-16 18:57:35.942003
+updated_at: 2026-12-17 18:56:39.357037
 ---
 
 # Cancel All After

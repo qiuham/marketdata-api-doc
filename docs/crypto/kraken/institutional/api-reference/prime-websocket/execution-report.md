@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-websocket/execution-report'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # Execution Report
@@ -68,6 +68,10 @@ Request stream of Execution Reports. All order responses and updates are sent as
 > **RFQID** `string`
 >
 > If provided, filter by RFQID.
+>
+> **MarketAccounts** `array`
+>
+> If provided, array of market account names to filter by, for example `["default"]`.
 
 > [tab] Example
 >
@@ -278,6 +282,10 @@ Request stream of Execution Reports. All order responses and updates are sent as
 >
 > The Prime API user associated with this execution report.
 >
+> **MarketAccount** `string`
+>
+> Market account the order was placed on, for example `default`.
+>
 > **ExternalComments** `string`
 >
 > Free-text comment the trading desk set when it placed the order. Only present on orders the desk places. Up to 1000 characters. Omitted when no comment was set.
@@ -317,6 +325,7 @@ Request stream of Execution Reports. All order responses and updates are sent as
 >       "CumAmt": "0",
 >       "AmountCurrency": "USD",
 >       "CustomerUser": "tom@company.com",
+>       "MarketAccount": "default",
 >       "Parameters": {
 >         "ErrorAction": "Pause"
 >       }

@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/account-data/query-ledgers'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # Query Ledgers
@@ -683,7 +683,8 @@ components:
       description: >-
         Authenticated requests should be signed with the "API-Sign" header,
         using a signature generated with your private key, nonce, encoded
-        payload, and URI path.
+        payload, and URI path (including any query string, signed exactly as
+        sent).
       name: API-Sign
       in: header
       x-default: <api-sign>

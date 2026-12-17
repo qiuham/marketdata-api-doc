@@ -10,7 +10,7 @@ provider_name: Bitfinex
 product: api
 product_id: bitfinex
 source_url: 'https://docs.bitfinex.com/docs/ws-websocket-checksum'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # WebSocket Checksum

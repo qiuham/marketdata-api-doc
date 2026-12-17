@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/basics/offAppHide
 api_type: Guide
-updated_at: 2026-12-16 18:47:11.139006
+updated_at: 2026-12-17 18:45:23.083968
 ---
 
 # bn.offAppHide

@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/trading/place-orders'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # Place Orders
@@ -76,6 +76,9 @@ A limit order also defines how long any unfilled amount remains active:
 | Good Till Cancelled (GTC) | Remains active until it fills or you cancel it. | The order has no deadline. |
 | Good Till Date (GTD) | Remains active until the expiration time you specify. | The order should expire before a known event. |
 
+For either lifetime, if a partial fill leaves less than 0.01 shares open, the
+exchange cancels only that remainder.
+
 > [!NOTE]
 >
 > GTD orders expire one minute before their stated expiration as a security
@@ -136,24 +139,23 @@ A limit order also defines how long any unfilled amount remains active:
 > ```ts theme={null}
 > if (response.ok) {
 >   console.log(response.orderId, response.status);
->   console.log(response.tradeIds, response.transactionsHashes);
+>   console.log(response.tradeIds);
 > } else {
 >   console.error(response.code, response.message);
 > }
 > ```
 >
-> An accepted response includes the order ID and one of these statuses. If
-> the order fills fully or partially, the `tradeIds` collection identifies
-> the resulting trades. When available, `transactionsHashes` contains their
-> transaction hashes:
+> Several maker fills can settle together under one ID in `tradeIds`.
 >
 > | Status | Description |
 > | - | - |
 > | `live` | The order is resting on the book. |
-> | `matched` | The order matched immediately with resting liquidity. |
+> | `matched` | Some or all of the order filled. |
 > | `delayed` | The order is marketable but subject to a matching delay. |
 >
-> A rejected order returns `ok: false` with a code and message.
+> For a delayed order, follow [order updates](https://docs.polymarket.com/trading/realtime-order-updates.md#understand-order-updates)
+> for the matching result. For fills, follow [trade updates](https://docs.polymarket.com/trading/realtime-order-updates.md#understand-trade-updates)
+> through settlement. A rejected order returns `ok: false` with a code and message.
 
 > [tab] Python
 >
@@ -203,23 +205,22 @@ A limit order also defines how long any unfilled amount remains active:
 > ```python theme={null}
 > if response.ok:
 >     print(response.order_id, response.status)
->     print(response.trade_ids, response.transactions_hashes)
+>     print(response.trade_ids)
 > else:
 >     print(response.code, response.message)
 > ```
 >
-> An accepted response includes the order ID and one of these statuses. If
-> the order fills fully or partially, the `trade_ids` collection identifies
-> the resulting trades. When available, `transactions_hashes` contains their
-> transaction hashes:
+> Several maker fills can settle together under one ID in `trade_ids`.
 >
 > | Status | Description |
 > | - | - |
 > | `live` | The order is resting on the book. |
-> | `matched` | The order matched immediately with resting liquidity. |
+> | `matched` | Some or all of the order filled. |
 > | `delayed` | The order is marketable but subject to a matching delay. |
 >
-> A rejected order returns `ok=False` with a code and message.
+> For a delayed order, follow [order updates](https://docs.polymarket.com/trading/realtime-order-updates.md#understand-order-updates)
+> for the matching result. For fills, follow [trade updates](https://docs.polymarket.com/trading/realtime-order-updates.md#understand-trade-updates)
+> through settlement. A rejected order returns `ok=False` with a code and message.
 
 > [tab] API
 >
@@ -610,47 +611,38 @@ A limit order also defines how long any unfilled amount remains active:
 >
 > **7. Check the Response**
 >
-> Finally, check `success` to determine whether the CLOB accepted the order.
-> A successful response includes the order ID and its insertion status. A
-> failed response includes the reason in `errorMsg`:
+> Check whether the exchange accepted the order:
 >
 > ```json Success theme={null}
 > {
 >   "success": true,
 >   "errorMsg": "",
 >   "orderID": "<order_id>",
->   "status": "live",
+>   "status": "matched",
 >   "makingAmount": "<making_amount>",
 >   "takingAmount": "<taking_amount>",
->   "transactionsHashes": ["<transaction_hash>"],
 >   "tradeIDs": ["<trade_id>"]
 > }
 > ```
 >
 > ```json Failure theme={null}
 > {
->   "success": false,
->   "errorMsg": "not enough balance / allowance",
->   "orderID": "",
->   "status": "",
->   "makingAmount": "",
->   "takingAmount": ""
+>   "error": "not enough balance / allowance"
 > }
 > ```
 >
-> A successful response has one of the following statuses. When the order
-> fills fully or partially, the `tradeIDs` collection identifies the
-> resulting trades. When available, `transactionsHashes` contains their
-> transaction hashes (from December 14, 2026 on NEX, `POST /order` omits
-> `transactionsHashes` because settlement happens after the reply; see
-> [Settlement Updates](https://docs.polymarket.com/nex/trading-reference.md#settlement-updates)):
+> For an immediate fill, `tradeIDs` lists the groups of fills that settle
+> together. Several maker fills can share one ID. Follow the [user feed](https://docs.polymarket.com/trading/realtime-order-updates.md#understand-trade-updates)
+> for individual fills and settlement transaction hashes.
 >
-> | Status | Description |
+> | Status | Meaning |
 > | - | - |
 > | `live` | The order is resting on the book. |
-> | `matched` | The order matched immediately with resting liquidity. |
-> | `delayed` | The order is marketable but subject to a matching delay. |
-> | `unmatched` | The order is marketable but failed to delay. Placement still succeeded. |
+> | `matched` | Some or all of the order filled. |
+> | `delayed` | The order is waiting for the market’s delay to expire. |
+>
+> For a `delayed` order, follow [order updates](https://docs.polymarket.com/trading/realtime-order-updates.md#understand-order-updates)
+> for the matching result. On an HTTP error, read the rejection reason from `error`.
 
 ### Post-Only Orders
 
@@ -842,16 +834,13 @@ Types](#market-order-types) for Fill or Kill (FOK).
 > ```ts theme={null}
 > if (response.ok) {
 >   console.log(response.orderId, response.status);
->   console.log(response.tradeIds, response.transactionsHashes);
+>   console.log(response.tradeIds);
 > } else {
 >   console.error(response.code, response.message);
 > }
 > ```
 >
-> An accepted response includes the order ID and one of these statuses. If
-> the order fills fully or partially, `tradeIds` identifies the resulting
-> trades. When available, `transactionsHashes` contains their transaction
-> hashes:
+> Several maker fills can settle together under one ID in `tradeIds`.
 >
 > | Status | Description |
 > | - | - |
@@ -882,7 +871,7 @@ Types](#market-order-types) for Fill or Kill (FOK).
 > }
 > ```
 >
-> The call waits until every fill identified by `tradeIds` settles on-chain
+> The call waits until each trade in `tradeIds` settles on-chain
 > and returns the settlement transaction hashes. When `tradeIds` is empty, it
 > returns `transactionsHashes` immediately. It does not wait for a `delayed`
 > order to match. By default it waits up to 30 seconds (configurable with
@@ -972,15 +961,12 @@ Types](#market-order-types) for Fill or Kill (FOK).
 > ```python theme={null}
 > if response.ok:
 >     print(response.order_id, response.status)
->     print(response.trade_ids, response.transactions_hashes)
+>     print(response.trade_ids)
 > else:
 >     print(response.code, response.message)
 > ```
 >
-> An accepted response includes the order ID and one of these statuses. If
-> the order fills fully or partially, `trade_ids` identifies the resulting
-> trades. When available, `transactions_hashes` contains their transaction
-> hashes:
+> Several maker fills can settle together under one ID in `trade_ids`.
 >
 > | Status | Description |
 > | - | - |
@@ -1010,7 +996,7 @@ Types](#market-order-types) for Fill or Kill (FOK).
 >     # hashes: tuple[TransactionHash, ...]
 > ```
 >
-> The call waits until every fill identified by `trade_ids` settles on-chain
+> The call waits until each trade in `trade_ids` settles on-chain
 > and returns the settlement transaction hashes. When `trade_ids` is empty,
 > it returns `transactions_hashes` immediately. It does not wait for a
 > `delayed` order to match. By default it waits up to 30 seconds (configurable
@@ -1161,13 +1147,7 @@ Types](#market-order-types) for Fill or Kill (FOK).
 >
 > **5. Check the Response**
 >
-> Finally, check `success`. A FAK order may fill fully or partially. Any
-> unfilled remainder is canceled. Successful fills are identified by
-> `tradeIDs`. `transactionsHashes` contains any transaction hashes available
-> when the response is returned (from December 14, 2026 on NEX, `POST /order`
-> omits `transactionsHashes` and hashes arrive on `CONFIRMED`; see
-> [Settlement Updates](https://docs.polymarket.com/nex/trading-reference.md#settlement-updates)). A
-> rejected order explains the failure in `errorMsg`:
+> Check whether the exchange accepted the order:
 >
 > ```json Success theme={null}
 > {
@@ -1177,29 +1157,30 @@ Types](#market-order-types) for Fill or Kill (FOK).
 >   "status": "matched",
 >   "makingAmount": "<making_amount>",
 >   "takingAmount": "<taking_amount>",
->   "transactionsHashes": ["<transaction_hash>"],
 >   "tradeIDs": ["<trade_id>"]
 > }
 > ```
 >
 > ```json Failure theme={null}
 > {
->   "success": false,
->   "errorMsg": "not enough balance / allowance",
->   "orderID": "",
->   "status": "",
->   "makingAmount": "",
->   "takingAmount": ""
+>   "error": "not enough balance / allowance"
 > }
 > ```
 >
+> When a FAK order matches, `tradeIDs` identifies each group of fills that
+> settles together. Any unfilled remainder is canceled. Follow the
+> [user feed](https://docs.polymarket.com/trading/realtime-order-updates.md#understand-trade-updates) for
+> the settlement transaction hash. On an HTTP error, read the rejection reason from `error`.
+>
 > When `status` is `"delayed"`, the order is accepted but matching has not
 > happened yet. `makingAmount` and `takingAmount` may be empty, and
-> `tradeIDs` and `transactionsHashes` are empty because no fills exist yet.
+> there are no fills to track yet.
 > Treat the order as pending and use [real-time order
 > updates](https://docs.polymarket.com/trading/realtime-order-updates.md) to follow its outcome. To identify
 > markets with this behavior before submitting, read
-> [`secondsDelay`](https://docs.polymarket.com/market-data/market-details#market-timing).
+> [`secondsDelay`](https://docs.polymarket.com/market-data/market-details#market-timing). For the shorter,
+> synchronous taker delay, check `itode` on `GET /clob-markets/{condition_id}`.
+> When it is true, the order response waits for the hold to finish.
 
 ### Cap Market Buy Spending
 
@@ -1261,8 +1242,12 @@ fill is acceptable:
 
 | Type | Behavior |
 | - | - |
-| Fill and Kill (FAK) | Fills against the available liquidity immediately and cancels any unfilled remainder. |
-| Fill or Kill (FOK) | Fills the entire order immediately or does not fill any of it. |
+| Fill and Kill (FAK) | Fills against available liquidity when matching begins and cancels any remainder. |
+| Fill or Kill (FOK) | Fills only if the entire quantity is available when matching begins. |
+
+An immediate Fill or Kill rejection produces no order update. If the exchange
+accepts the order into a delay and it cannot fill when released, you receive
+a cancellation.
 
 > [tab] TypeScript
 >

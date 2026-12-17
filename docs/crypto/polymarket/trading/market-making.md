@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/trading/market-making'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # Market Making
@@ -147,6 +147,8 @@ Use these practices to keep quotes current and limit avoidable execution risk.
 
 ### Latency
 
+* **Connect from Dublin over AWS PrivateLink** if your trading clients run in
+  AWS Europe (Ireland). See [Dublin PrivateLink](https://docs.polymarket.com/trading/dublin-privatelink.md).
 * **Batch orders**: Submit related quotes in a [single
   request](https://docs.polymarket.com/trading/place-orders.md#post-a-batch-of-orders).
 * **Use real-time data**: Subscribe to [market

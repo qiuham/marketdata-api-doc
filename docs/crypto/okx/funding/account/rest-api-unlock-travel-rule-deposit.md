@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#funding-account-rest-api-unlock-travel-rule-deposit
 anchor_id: funding-account-rest-api-unlock-travel-rule-deposit
 api_type: REST
-updated_at: 2026-12-16 18:57:37.316822
+updated_at: 2026-12-17 18:56:40.921852
 ---
 
 # Unlock Travel Rule deposit
@@ -38,7 +38,8 @@ questionnaire | Object | Yes | Originator information. Required keys depend on t
 > origDob | String | Conditional | Originator date of birth, or date of incorporation / registration for a legal entity, `YYYY-MM-DD`.  
 > origPob | String | Conditional | Originator place of birth, or country of registration for a legal entity. ISO 3166-1 alpha-2 code, e.g. `SG`.  
 > origNationality | String | Conditional | Originator nationality. ISO 3166-1 alpha-2 code, e.g. `SG`. Required for a natural person.  
-> brazilClassificationCode | String | Conditional | Transfer purpose code. For deposits below USD 50,000, use an Annex I code. For deposits of USD 50,000 or more, use an Annex II code. Optional for OKX Brazil users for now; will become required.  
+> origCompanyType | String | Conditional | Select Annex III business type code. See [Travel Rule API reference values](https://www.okx.com/en-sg/help/travel-rule-api-reference-values) for the allowed values.  
+> brazilClassificationCode | String | Conditional | Transfer purpose code. For deposits below USD 50,000, use an Annex I code. For deposits of USD 50,000 or more, use an Annex II code. See [Travel Rule API reference values](https://www.okx.com/en-sg/help/travel-rule-api-reference-values) for the allowed values.  
   
 > Request Example
     
@@ -107,7 +108,7 @@ questionnaire | Object | 是 | 发起人信息。所需字段取决于用户所�
 > personType | String | 是 | 发起人类型。`1`：本人（存款人即账户持有人）；`2`：第三方。  
 > walletType | String | 是 | 来源钱包类型。`exchange`：交易所钱包；`private`：私人钱包。  
 > exchId | String | 条件必填 | 来源交易所 ID，可通过[获取交易所列表（公共）](/docs-v5/zh/#funding-account-rest-api-get-exchange-list-public)查询；未列出的交易所使用 `0`。当 `walletType` = `exchange` 时必填。  
-> exchName | String | 条件必填 | 来源交易所名称，如 `Example Exchange`。当 `exchId` = `0` 时必填。  
+> exchName | String | 条件必填 | 来源交易所名称，如 `Examp./build_okex.shle Exchange`。当 `exchId` = `0` 时必填。  
 > origFirstName | String | 条件必填 | 发起人名字。自然人未提供 `origCompanyName` 时必填。  
 > origLastName | String | 条件必填 | 发起人姓氏。自然人未提供 `origCompanyName` 时必填。  
 > origCompanyName | String | 条件必填 | 发起人公司名称。法人实体未提供 `origFirstName` 和 `origLastName` 时必填。  
@@ -116,7 +117,8 @@ questionnaire | Object | 是 | 发起人信息。所需字段取决于用户所�
 > origDob | String | 条件必填 | 发起人出生日期；法人实体填写注册/成立日期，格式为 `YYYY-MM-DD`。  
 > origPob | String | 条件必填 | 发起人出生地；法人实体填写注册国家。ISO 3166-1 alpha-2 代码，如 `SG`。  
 > origNationality | String | 条件必填 | 发起人国籍。ISO 3166-1 alpha-2 代码，如 `SG`。自然人必填。  
-> brazilClassificationCode | String | 条件必填 | 转账用途代码。充值金额低于 50,000 USD 时使用 Annex I 代码；达到或超过 50,000 USD 时使用 Annex II 代码。OKX Brazil 用户目前可选，后续将改为必填。  
+> origCompanyType | String | 条件必填 | 选择附录 III 中的业务类型代码。允许的取值请参阅[旅行规则 API 参考值](https://www.okx.com/en-sg/help/travel-rule-api-reference-values)。  
+> brazilClassificationCode | String | 条件必填 | 转账目的代码。充值金额低于 50,000 美元时，使用附录 I 中的代码；充值金额为 50,000 美元或以上时，使用附录 II 中的代码。允许的取值请参阅[旅行规则 API 参考值](https://www.okx.com/en-sg/help/travel-rule-api-reference-values)。  
   
 > 请求示例
     

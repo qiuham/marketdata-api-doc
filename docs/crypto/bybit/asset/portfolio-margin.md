@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/portfolio-margin
 api_type: REST
-updated_at: 2026-12-16 18:49:03.844958
+updated_at: 2026-12-17 18:47:19.470811
 ---
 
 # Get Portfolio Margin Info

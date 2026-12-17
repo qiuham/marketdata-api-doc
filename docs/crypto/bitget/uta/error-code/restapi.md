@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/error-code/restapi
 api_type: Error Code
-updated_at: 2026-12-16 19:00:38.188058
+updated_at: 2026-12-17 18:58:59.357741
 ---
 
 # REST API Error Code
@@ -146,6 +146,7 @@ updated_at: 2026-12-16 19:00:38.188058
 | 25654      | {0} trading price cannot be greater than the bankruptcy price of {1} {2}                                                                                    |
 | 25655      | {0} trading price cannot be lower than the bankruptcy price of {1} {2}                                                                                      |
 | 25657      | Manual borrowing requires switching to manual repayment mode                                                                                                |
+| 25659 | Switching the repayment mode is not supported while there are active fixed-term crypto-borrowing orders |
 | 41124      | For a short position, the stop-loss price must be higher than the current price {0}.                                                                        |
 | 40001      | ACCESS_KEY cannot be empty                                                                                                                                  |
 | 40002      | SECRET_KEY cannot be empty                                                                                                                                  |
@@ -370,6 +371,7 @@ updated_at: 2026-12-16 19:00:38.188058
 | 25654 | {0}交易价格不能高于爆仓价格{1}                                  |
 | 25655 | {0}交易价格不能低于爆仓价格{1}                                  |
 | 25657 | 手动借币需要切换至手动还币模式                                       |
+| 25659 | 当前存在进行中的定期借币订单，不支持切换还款模式 |
 | 41124 | 空头仓位止损价格请大于当前价格{0}                                                                |
 | 25620 | 没有访问权限                                              |
 | [25110](./common-error-handling#err-25110) | 该币种不支持转入统一账户                                        |

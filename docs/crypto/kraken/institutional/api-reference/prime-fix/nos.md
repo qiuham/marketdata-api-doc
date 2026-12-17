@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-fix/nos'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # New Order Single
@@ -32,7 +32,14 @@ The supported order types are:
 >
 > **1 - Account** `string`
 >
-> The specific account for this order. Required if multiple accounts are enabled.
+> Name of the market account to place the order on, for example `default`. Your organization's market accounts are listed in the [accounts overview](https://pro.kraken.com/app/prime/settlement) in the Prime UI.
+>
+> <ul>
+>   <li>Required when you can trade on more than one active market account. If you omit it, the order is rejected with OrdRejReason(103)=15 (Unknown account) and Text(58) `Bad Account`. If you can trade on only one active market account, you can omit it and the order uses that account.</li>
+>   <li>An unknown or inactive account name is rejected the same way. Use the account name, not a name in the `dealer/...` format.</li>
+> </ul>
+>
+> Execution Reports return this value in Account(1).
 >
 > **11 - ClOrdID** `string` *required*
 >

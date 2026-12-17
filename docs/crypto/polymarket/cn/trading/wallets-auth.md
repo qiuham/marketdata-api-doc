@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/trading/wallets-auth'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # 钱包与身份验证
@@ -915,7 +915,7 @@ updated_at: 2026-12-16
 
 ## 设置交易授权
 
-设置 ERC-20 和 ERC-1155 授权，使 Polymarket 的交易所合约能够在下单时支出账户钱包中的 pUSD 和条件代币。对于存款钱包、Safe Wallet 和 Proxy Wallet，这些授权会以免 Gas 交易的形式提交。
+设置 ERC-20 和 ERC-1155 授权，使交易所合约能够在下单时使用账户钱包中的 pUSD 和结果代币。买入时请将 pUSD 授权额度设为最大值。从 2026 年 12 月 29 日起，即使部分授权额度足以覆盖订单，买单仍会被拒绝。存款钱包、Safe Wallet 和 Proxy Wallet 可以通过免 Gas 交易提交这些授权。
 
 在 CTF 负风险市场下单还需要为 Neg Risk Adapter 设置 pUSD 和结果代币授权。缺少 pUSD 授权时 CLOB 会拒绝买单，缺少结果代币授权时会拒绝卖单。
 

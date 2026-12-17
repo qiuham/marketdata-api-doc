@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-websocket/quote-request'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # Quote Request
@@ -69,6 +69,16 @@ Command used to request a quote thereby opening a new RFQ. Results of this comma
 >
 > Timestamp of the message.
 >
+> **MarketAccount** `string`
+>
+> Name of the market account to request the quote for, for example `default`. Your organization's market accounts are listed in the [accounts overview](https://pro.kraken.com/app/prime/settlement) in the Prime UI. If your access is restricted to specific accounts, `MarketAccountAuthorizations` on the [User](https://docs.kraken.com/institutional/api-reference/prime-websocket/user.md) stream lists them.
+>
+> * Required when you can trade on more than one market account. If you omit it, the request fails with `Multiple MarketAccounts for Counterparty: <id>; must specify MarketAccount in payload`. If you can trade on only one market account, you can omit it and the request uses that account.
+> * An unknown name fails with `could not parse QuoteRequest data`. An account you can't trade on fails with `Unauthorized command: QuoteRequest`.
+> * Balances are checked per market account, so a quote on an account without enough balance is `Rejected`.
+>
+> The [Quote](https://docs.kraken.com/institutional/api-reference/prime-websocket/quote.md) stream returns this value in `MarketAccount`. To accept the quote, send [New Order Single](https://docs.kraken.com/institutional/api-reference/prime-websocket/new-order-single.md) with the same `MarketAccount`.
+>
 > **Parameters** `object`
 >
 > Optional parameters for the quote request.
@@ -86,6 +96,7 @@ Command used to request a quote thereby opening a new RFQ. Results of this comma
 >       "Currency": "BTC",
 >       "Symbol": "BTC-USD",
 >       "TransactTime": "2021-09-15T04:15:27.581000Z",
+>       "MarketAccount": "market-account-1",
 >       "Parameters": {}
 >     }
 >   ]

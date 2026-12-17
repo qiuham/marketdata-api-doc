@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/vip-and-institutional-kyc-saas/api/rest-api
 api_type: REST
-updated_at: 2026-12-16 18:48:18.989623
+updated_at: 2026-12-17 18:46:27.046632
 ---
 
 # KYC SaaS REST API

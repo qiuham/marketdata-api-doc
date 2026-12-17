@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-websocket/user'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # User
@@ -137,7 +137,12 @@ Request for updates for this Prime API user. No subscription parameters required
 >
 > **MarketAccountAuthorizations** `object`
 >
-> Market account authorizations mapping market accounts to their respective permissions.
+> Market accounts this user can access. Each key is a market account name, and each value is the list of permissions the user has on that account. Use these names as `MarketAccount` in [New Order Single](https://docs.kraken.com/institutional/api-reference/prime-websocket/new-order-single.md) and [Quote Request](https://docs.kraken.com/institutional/api-reference/prime-websocket/quote-request.md).
+>
+> * `read::*` permissions, such as `read::orders`, let the user see the account.
+> * To trade on an account, the user needs both `read::*` and `write::*` permissions, such as `read::orders` and `write::orders`. Orders and quote requests on an account with only `read::*` or only `write::*` permissions fail with `Unauthorized command`.
+>
+> If this field is absent, the user isn't restricted and can view and trade on every market account of its organization. These accounts are listed in the [accounts overview](https://pro.kraken.com/app/prime/settlement) in the Prime UI. Each update contains the user's full map, so replace any previous value instead of merging it. When a user's last authorization is removed, the stream might not send an update without this field. To get the current state, subscribe again.
 
 > [tab] Example
 >
@@ -176,6 +181,7 @@ Request for updates for this Prime API user. No subscription parameters required
 >       "MarketAccountAuthorizations": {
 >         "market-account-1": [
 >           "read::orders",
+>           "write::orders",
 >           "read::marketdata",
 >           "read::entity"
 >         ],

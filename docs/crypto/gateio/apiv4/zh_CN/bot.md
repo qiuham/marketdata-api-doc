@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN/bot
 api_type: REST
-updated_at: 2026-12-16 18:56:00.030604
+updated_at: 2026-12-17 18:55:04.963364
 ---
 
 # Bot
@@ -2873,158 +2873,77 @@ WARNING
 
 #  模型
 
-##  AIHubPortfolioRunningSuccessResponse
+##  SpotMartingaleCreateRequest
 
-查询运行中策略列表成功时的响应体。
+创建现货马丁策略的请求体。
 
 类型 | 约束  
 ---|---  
-object | required: ["code","message"]  
+object | required: ["strategy_type","market","create_params"]  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-code | integer(int32) | Required |  |   
-message | string | Required |  |   
-data | AIHubPortfolioRunningData | Optional | required: ["items","page","page_size","total"] | 运行中策略列表数据。  
-trace_id | string | Optional |  |   
-label | string | Optional |  | 存在时表示稳定的业务错误标签。HTTP 200 也可能包含非 200 的业务码；失败时 data 中仍可能保留真实标识。  
+strategy_type | string | Required | enum: ["spot_martingale"] |   
+market | string | Required |  |   
+create_params | SpotMartingaleCreateParams | Required | required: ["invest_amount","price_deviation","max_orders","take_profit_ratio"] | 现货马丁策略的创建参数（对应 `MartingaleBot` 序列化字段）。  
+  
+\- **止损** ：使用 `stop_loss_per_cycle`（每轮止损比例），与 App 一致；**不使用** `stop_loss_price`。  
+\- 可选 **`trigger_price`** ：触发价。  
+\- `stop_loss_per_cycle` 若传入且大于 0，服务端校验区间约为 `0.001`～`0.9999`（与 `check_martingale` 一致）。  
       
     
     {
-      "code": 200,
-      "message": "success",
-      "data": {
-        "items": [
-          {}
-        ],
-        "page": 0,
-        "page_size": 0,
-        "total": 0
-      },
-      "trace_id": "string",
-      "label": "string"
+      "strategy_type": "spot_martingale",
+      "market": "string",
+      "create_params": {
+        "invest_amount": "string",
+        "price_deviation": "string",
+        "max_orders": 1,
+        "take_profit_ratio": "string",
+        "stop_loss_per_cycle": "string",
+        "trigger_price": "string",
+        "profit_sharing_ratio": "string"
+      }
     }
     
     
 
-##  AIHubPortfolioStopSuccessResponse
+##  MarginGridCreateRequest
 
-终止策略成功时的响应体。
+创建杠杆网格策略的请求体。
 
 类型 | 约束  
 ---|---  
-object | required: ["code","message"]  
+object | required: ["strategy_type","market","create_params"]  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-code | integer(int32) | Required |  |   
-message | string | Required |  |   
-data | AIHubPortfolioStopData | Optional |  | 终止策略成功后返回的结果信息。  
-trace_id | string | Optional |  |   
-label | string | Optional |  | 存在时表示稳定的业务错误标签。HTTP 200 也可能包含非 200 的业务码；失败时 data 中仍可能保留真实标识。  
+strategy_type | string | Required | enum: ["margin_grid"] |   
+market | string | Required |  |   
+create_params | MarginGridCreateParams | Required | required: ["money","low_price","high_price","grid_num","price_type","leverage"] | 杠杆网格策略的创建参数。  
       
     
     {
-      "code": 200,
-      "message": "success",
-      "data": {
-        "strategy_id": "string",
-        "strategy_type": "spot_grid",
-        "status": "string",
-        "result_message": "string",
-        "operation_status": "string",
-        "recovery_required": true
-      },
-      "trace_id": "string",
-      "label": "string"
-    }
-    
-    
-
-##  AIHubPortfolioDetailSuccessResponse
-
-查询策略详情成功时的响应体。
-
-类型 | 约束  
----|---  
-object | required: ["code","message"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-code | integer(int32) | Required |  |   
-message | string | Required |  |   
-data | AIHubPortfolioDetailData | Optional | required: ["strategy_id","strategy_type","market","status","base_info","metrics","stop_supported"] | 策略详情数据。  
-trace_id | string | Optional |  |   
-label | string | Optional |  | 存在时表示稳定的业务错误标签。HTTP 200 也可能包含非 200 的业务码；失败时 data 中仍可能保留真实标识。  
-      
-    
-    {
-      "code": 200,
-      "message": "success",
-      "data": {
-        "strategy_id": "string",
-        "strategy_type": "spot_grid",
-        "market": "string",
-        "status": "string",
-        "base_info": {
-          "strategy_name": "string",
-          "created_at": "string",
-          "running_duration": 0,
-          "invest_amount": "string",
-          "total_profit": "string",
-          "profit_rate": "string"
-        },
-        "metrics": {
-          "grid_profit": "string",
-          "floating_pnl": "string",
-          "arbitrage_count": 0,
-          "price_range": "string",
-          "grid_count": 0,
-          "estimated_liquidation_price": "string",
-          "price_floor": "string",
-          "grid_profit_rate": "string",
-          "realized_pnl": "string",
-          "finished_rounds": 0,
-          "avg_cost": "string",
-          "take_profit_price": "string",
-          "maintenance_margin_ratio": "string"
-        },
-        "position": {
-          "amount": "string",
-          "entry_price": "string",
-          "quote_amount": "string",
-          "position_value": "string",
-          "margin": "string",
-          "side": "string"
-        },
-        "stop_supported": true,
-        "assets": [
-          "string"
-        ],
-        "markets": [
-          "string"
-        ],
-        "positions": [
-          {}
-        ],
-        "positions_status": "verified",
-        "configuration": {},
-        "stop_progress": {
-          "trading_finished": true,
-          "funds_returned": true,
-          "refund_amount": "string",
-          "refund_currency": "string",
-          "account_released": true
-        }
-      },
-      "trace_id": "string",
-      "label": "string"
+      "strategy_type": "margin_grid",
+      "market": "string",
+      "create_params": {
+        "money": "string",
+        "low_price": "string",
+        "high_price": "string",
+        "grid_num": 1,
+        "price_type": 0,
+        "leverage": "string",
+        "direction": "long",
+        "trigger_price": "string",
+        "stop_profit": "string",
+        "stop_loss": "string",
+        "profit_sharing_ratio": "string",
+        "is_use_base": true
+      }
     }
     
     
@@ -3147,31 +3066,6 @@ stop_mode | string | Required | enum: ["limit"] |
     
     
 
-##  AIHubFuturesComboCreateRequest
-
-创建合约拼盘策略的请求体。
-
-类型 | 约束  
----|---  
-object | required: ["strategy_type","create_params"]  
-additionalProperties: false  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-strategy_type | string | Required | enum: ["futures_combo"] |   
-create_params | AIHubFuturesComboCreateParams | Required | required: ["begin_money_amount","begin_money_currency","asset_info","leverage"]  
-additionalProperties: false | 合约拼盘策略的创建参数。  
-      
-    
-    {
-      "strategy_type": "futures_combo",
-      "create_params": {}
-    }
-    
-    
-
 ##  InfiniteGridCreateRequest
 
 创建无限网格策略的请求体。
@@ -3211,6 +3105,80 @@ create_params | InfiniteGridCreateParams | Required | required: ["money","price_
     
     
 
+##  FuturesGridCreateRequest
+
+创建合约网格策略的请求体。
+
+类型 | 约束  
+---|---  
+object | required: ["strategy_type","market","create_params"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+strategy_type | string | Required | enum: ["futures_grid"] |   
+market | string | Required |  |   
+create_params | FuturesGridCreateParams | Required | required: ["money","low_price","high_price","grid_num","price_type","leverage"] | 合约网格策略的创建参数。  
+      
+    
+    {
+      "strategy_type": "futures_grid",
+      "market": "string",
+      "create_params": {
+        "money": "string",
+        "low_price": "string",
+        "high_price": "string",
+        "grid_num": 1,
+        "price_type": 0,
+        "leverage": "string",
+        "direction": "long",
+        "trigger_price": "string",
+        "stop_profit": "string",
+        "stop_loss": "string",
+        "profit_sharing_ratio": "string",
+        "is_use_base": true
+      }
+    }
+    
+    
+
+##  AIHubPortfolioRunningSuccessResponse
+
+查询运行中策略列表成功时的响应体。
+
+类型 | 约束  
+---|---  
+object | required: ["code","message"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+code | integer(int32) | Required |  |   
+message | string | Required |  |   
+data | AIHubPortfolioRunningData | Optional | required: ["items","page","page_size","total"] | 运行中策略列表数据。  
+trace_id | string | Optional |  |   
+label | string | Optional |  | 存在时表示稳定的业务错误标签。HTTP 200 也可能包含非 200 的业务码；失败时 data 中仍可能保留真实标识。  
+      
+    
+    {
+      "code": 200,
+      "message": "success",
+      "data": {
+        "items": [
+          {}
+        ],
+        "page": 0,
+        "page_size": 0,
+        "total": 0
+      },
+      "trace_id": "string",
+      "label": "string"
+    }
+    
+    
+
 ##  ContractMartingaleCreateRequest
 
 创建合约马丁策略的请求体。
@@ -3246,33 +3214,209 @@ create_params | ContractMartingaleCreateParams | Required | required: ["invest_a
     
     
 
-##  AIHubPortfolioStopData
+##  AIHubRebalanceCreateRequest
 
-终止策略成功后返回的结果信息。
+创建智能调仓策略的请求体。
 
 类型 | 约束  
 ---|---  
-object |   
+object | required: ["strategy_type","create_params"]  
+additionalProperties: false  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-strategy_id | string | Optional |  |   
-strategy_type | StrategyType | Optional | enum: ["spot_grid","margin_grid","infinite_grid","futures_grid","spot_martingale","contract_martingale","smart_position","futures_combo"] | AIHub 支持的完整策略类型枚举。  
-status | string | Optional |  | 观测到的产品生命周期状态，或 unknown。创建已受理或 starting 不等于 running；仅 stopping/finished 不能证明资金已结算。  
-result_message | string | Optional |  |   
-operation_status | string | Optional |  | 写入结果需要核实时为 pending；已确认在产生副作用前拒绝时为 rejected。  
-recovery_required | boolean | Optional |  |   
+strategy_type | string | Required | enum: ["smart_position"] |   
+create_params | AIHubRebalanceCreateParams | Required | required: ["begin_money_amount","begin_money_currency","asset_info"]  
+additionalProperties: false | 智能调仓策略的创建参数。  
       
     
     {
-      "strategy_id": "string",
-      "strategy_type": "spot_grid",
-      "status": "string",
-      "result_message": "string",
-      "operation_status": "string",
-      "recovery_required": true
+      "strategy_type": "smart_position",
+      "create_params": {}
+    }
+    
+    
+
+##  AIHubDiscoverSuccessResponse
+
+获取策略推荐成功时的响应体。
+
+类型 | 约束  
+---|---  
+object | required: ["code","message"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+code | integer(int32) | Required |  |   
+message | string | Required |  |   
+data | AIHubDiscoverData | Optional | required: ["scene","recommendations","unsupported_filters"] | 策略推荐结果数据。  
+trace_id | string | Optional |  |   
+label | string | Optional |  | 存在时表示稳定的业务错误标签。HTTP 200 也可能包含非 200 的业务码；失败时 data 中仍可能保留真实标识。  
+      
+    
+    {
+      "code": 200,
+      "message": "success",
+      "data": {
+        "scene": "top1",
+        "recommendations": [
+          {}
+        ],
+        "unsupported_filters": [
+          "string"
+        ]
+      },
+      "trace_id": "string",
+      "label": "string"
+    }
+    
+    
+
+##  AIHubPortfolioDetailSuccessResponse
+
+查询策略详情成功时的响应体。
+
+类型 | 约束  
+---|---  
+object | required: ["code","message"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+code | integer(int32) | Required |  |   
+message | string | Required |  |   
+data | AIHubPortfolioDetailData | Optional | required: ["strategy_id","strategy_type","market","status","base_info","metrics","stop_supported"] | 策略详情数据。  
+trace_id | string | Optional |  |   
+label | string | Optional |  | 存在时表示稳定的业务错误标签。HTTP 200 也可能包含非 200 的业务码；失败时 data 中仍可能保留真实标识。  
+      
+    
+    {
+      "code": 200,
+      "message": "success",
+      "data": {
+        "strategy_id": "string",
+        "strategy_type": "spot_grid",
+        "market": "string",
+        "status": "string",
+        "base_info": {
+          "strategy_name": "string",
+          "created_at": "string",
+          "running_duration": 0,
+          "invest_amount": "string",
+          "total_profit": "string",
+          "profit_rate": "string"
+        },
+        "metrics": {
+          "grid_profit": "string",
+          "floating_pnl": "string",
+          "arbitrage_count": 0,
+          "price_range": "string",
+          "grid_count": 0,
+          "estimated_liquidation_price": "string",
+          "price_floor": "string",
+          "grid_profit_rate": "string",
+          "realized_pnl": "string",
+          "finished_rounds": 0,
+          "avg_cost": "string",
+          "take_profit_price": "string",
+          "maintenance_margin_ratio": "string"
+        },
+        "position": {
+          "amount": "string",
+          "entry_price": "string",
+          "quote_amount": "string",
+          "position_value": "string",
+          "margin": "string",
+          "side": "string"
+        },
+        "stop_supported": true,
+        "assets": [
+          "string"
+        ],
+        "markets": [
+          "string"
+        ],
+        "positions": [
+          {}
+        ],
+        "positions_status": "verified",
+        "configuration": {},
+        "stop_progress": {
+          "trading_finished": true,
+          "funds_returned": true,
+          "refund_amount": "string",
+          "refund_currency": "string",
+          "account_released": true
+        }
+      },
+      "trace_id": "string",
+      "label": "string"
+    }
+    
+    
+
+##  AIHubFuturesComboCreateRequest
+
+创建合约拼盘策略的请求体。
+
+类型 | 约束  
+---|---  
+object | required: ["strategy_type","create_params"]  
+additionalProperties: false  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+strategy_type | string | Required | enum: ["futures_combo"] |   
+create_params | AIHubFuturesComboCreateParams | Required | required: ["begin_money_amount","begin_money_currency","asset_info","leverage"]  
+additionalProperties: false | 合约拼盘策略的创建参数。  
+      
+    
+    {
+      "strategy_type": "futures_combo",
+      "create_params": {}
+    }
+    
+    
+
+##  AIHubPortfolioStopSuccessResponse
+
+终止策略成功时的响应体。
+
+类型 | 约束  
+---|---  
+object | required: ["code","message"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+code | integer(int32) | Required |  |   
+message | string | Required |  |   
+data | AIHubPortfolioStopData | Optional |  | 终止策略成功后返回的结果信息。  
+trace_id | string | Optional |  |   
+label | string | Optional |  | 存在时表示稳定的业务错误标签。HTTP 200 也可能包含非 200 的业务码；失败时 data 中仍可能保留真实标识。  
+      
+    
+    {
+      "code": 200,
+      "message": "success",
+      "data": {
+        "strategy_id": "string",
+        "strategy_type": "spot_grid",
+        "status": "string",
+        "result_message": "string",
+        "operation_status": "string",
+        "recovery_required": true
+      },
+      "trace_id": "string",
+      "label": "string"
     }
     
     
@@ -3332,395 +3476,6 @@ AIHubPortfolioRunningItem | required: ["strategy_id","strategy_type","strategy_n
     
     
 
-##  AIHubFuturesComboCreateParams
-
-合约拼盘策略的创建参数。
-
-类型 | 约束  
----|---  
-object | required: ["begin_money_amount","begin_money_currency","asset_info","leverage"]  
-additionalProperties: false  
-  
-**属性**
-
-名称 | 类型 | 当前对象内必填 | 约束 | 描述  
----|---|---|---|---  
-begin_money_amount | string | 是 |  |   
-begin_money_currency | string | 是 | enum: ["USDT"] |   
-asset_info | array | 是 | minItems: 2  
-maxItems: 10 |   
-leverage | integer | 是 | minimum: 1  
-maximum: 100 |   
-period | string | 否 | enum: ["30m","1h","4h","8h","12h","1d","3d","7d","14d","28d"] |   
-threshold | string | 否 |  | 比例范围为 0.01–0.50；与 period 互斥。  
-stop_profit | string|null | 否 | nullable: true |   
-stop_loss | string|null | 否 | nullable: true |   
-  
-**asset_info**
-
-类型 | 约束  
----|---  
-array | minItems: 2  
-maxItems: 10  
-  
-**asset_info / items**
-
-合约拼盘的单个合约成员。
-
-类型 | 约束  
----|---  
-AIHubFuturesComboAsset | required: ["market","side","rate"]  
-additionalProperties: false  
-  
-**oneOf[0]**
-
-类型 | 约束  
----|---  
-not | required: ["period"]  
-  
-**oneOf[0] / not**
-
-类型 | 约束  
----|---  
-any | required: ["threshold"]  
-  
-**oneOf[1]**
-
-类型 | 约束  
----|---  
-not | required: ["threshold"]  
-  
-**oneOf[1] / not**
-
-类型 | 约束  
----|---  
-any | required: ["period"]  
-      
-    
-    {}
-    
-    
-
-##  ContractMartingaleCreateParams
-
-合约马丁策略的创建参数。
-
-类型 | 约束  
----|---  
-object | required: ["invest_amount","price_deviation","max_orders","take_profit_ratio","direction","leverage"]  
-  
-**属性**
-
-名称 | 类型 | 当前对象内必填 | 约束 | 描述  
----|---|---|---|---  
-invest_amount | string | 是 |  | 策略总预算，不是首单保证金。服务端结合现有完整阶梯公式、用户费率及实时合约信息计算，向下量化数量，并在分配前重新检查；低于可行最低预算时拒绝。  
-price_deviation | string | 是 |  |   
-max_orders | integer(int32) | 是 | minimum: 1 | 最大追加建仓次数，不含首单；保留原有语义。  
-take_profit_ratio | string | 是 |  |   
-direction | ContractMartingaleDirection | 是 | enum: ["buy","sell"] | 合约马丁策略支持的方向枚举，和 App 原始接口保持一致。  
-leverage | string | 是 |  |   
-stop_loss_price | string | 否 |  | 正数固定止损价；必须显式提供 stop_loss_price_type。两者均不传时，保留原有不设置固定止损的请求行为。  
-profit_sharing_ratio | string | 否 |  |   
-stop_loss_price_type | string | 否 | enum: ["last","index","mark"] |   
-  
-**allOf[0]**
-
-类型 | 约束  
----|---  
-oneOf |   
-  
-**allOf[0] / oneOf[0]**
-
-类型 | 约束  
----|---  
-not |   
-  
-**allOf[0] / oneOf[0] / not**
-
-类型 | 约束  
----|---  
-anyOf |   
-  
-**allOf[0] / oneOf[0] / not / anyOf[0]**
-
-类型 | 约束  
----|---  
-any | required: ["stop_loss_price"]  
-  
-**allOf[0] / oneOf[0] / not / anyOf[1]**
-
-类型 | 约束  
----|---  
-any | required: ["stop_loss_price_type"]  
-  
-**allOf[0] / oneOf[1]**
-
-类型 | 约束  
----|---  
-any | required: ["stop_loss_price","stop_loss_price_type"]  
-      
-    
-    {
-      "invest_amount": "string",
-      "price_deviation": "string",
-      "max_orders": 1,
-      "take_profit_ratio": "string",
-      "direction": "buy",
-      "leverage": "string",
-      "stop_loss_price": "string",
-      "profit_sharing_ratio": "string",
-      "stop_loss_price_type": "last"
-    }
-    
-    
-
-##  AIHubDiscoverSuccessResponse
-
-获取策略推荐成功时的响应体。
-
-类型 | 约束  
----|---  
-object | required: ["code","message"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-code | integer(int32) | Required |  |   
-message | string | Required |  |   
-data | AIHubDiscoverData | Optional | required: ["scene","recommendations","unsupported_filters"] | 策略推荐结果数据。  
-trace_id | string | Optional |  |   
-label | string | Optional |  | 存在时表示稳定的业务错误标签。HTTP 200 也可能包含非 200 的业务码；失败时 data 中仍可能保留真实标识。  
-      
-    
-    {
-      "code": 200,
-      "message": "success",
-      "data": {
-        "scene": "top1",
-        "recommendations": [
-          {}
-        ],
-        "unsupported_filters": [
-          "string"
-        ]
-      },
-      "trace_id": "string",
-      "label": "string"
-    }
-    
-    
-
-##  InfiniteGridCreateParams
-
-无限网格策略的创建参数。
-
-与 App 口径对齐：**仅** `money`、`price_floor`、`profit_per_grid` 为必填； `grid_num`、`price_type` 可选（不传时由服务端按默认处理）。
-
-类型 | 约束  
----|---  
-object | required: ["money","price_floor","profit_per_grid"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-money | string | Required |  |   
-price_floor | string | Required |  | 价格地板  
-profit_per_grid | string | Required |  | 每格利润  
-grid_num | integer(int32) | Optional | minimum: 1 | 可选；与 App 一致可省略。  
-price_type | integer(int32) | Optional | enum: [0,1] | 可选。`0` 等差，`1` 等比；不传时按服务端默认。  
-trigger_price | string | Optional |  |   
-stop_profit | string | Optional |  |   
-stop_loss | string | Optional |  |   
-profit_sharing_ratio | string | Optional |  |   
-is_use_base | boolean | Optional |  |   
-      
-    
-    {
-      "money": "string",
-      "price_floor": "string",
-      "profit_per_grid": "string",
-      "grid_num": 1,
-      "price_type": 0,
-      "trigger_price": "string",
-      "stop_profit": "string",
-      "stop_loss": "string",
-      "profit_sharing_ratio": "string",
-      "is_use_base": true
-    }
-    
-    
-
-##  SpotMartingaleCreateRequest
-
-创建现货马丁策略的请求体。
-
-类型 | 约束  
----|---  
-object | required: ["strategy_type","market","create_params"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-strategy_type | string | Required | enum: ["spot_martingale"] |   
-market | string | Required |  |   
-create_params | SpotMartingaleCreateParams | Required | required: ["invest_amount","price_deviation","max_orders","take_profit_ratio"] | 现货马丁策略的创建参数（对应 `MartingaleBot` 序列化字段）。  
-  
-\- **止损** ：使用 `stop_loss_per_cycle`（每轮止损比例），与 App 一致；**不使用** `stop_loss_price`。  
-\- 可选 **`trigger_price`** ：触发价。  
-\- `stop_loss_per_cycle` 若传入且大于 0，服务端校验区间约为 `0.001`～`0.9999`（与 `check_martingale` 一致）。  
-      
-    
-    {
-      "strategy_type": "spot_martingale",
-      "market": "string",
-      "create_params": {
-        "invest_amount": "string",
-        "price_deviation": "string",
-        "max_orders": 1,
-        "take_profit_ratio": "string",
-        "stop_loss_per_cycle": "string",
-        "trigger_price": "string",
-        "profit_sharing_ratio": "string"
-      }
-    }
-    
-    
-
-##  AIHubRebalanceCreateRequest
-
-创建智能调仓策略的请求体。
-
-类型 | 约束  
----|---  
-object | required: ["strategy_type","create_params"]  
-additionalProperties: false  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-strategy_type | string | Required | enum: ["smart_position"] |   
-create_params | AIHubRebalanceCreateParams | Required | required: ["begin_money_amount","begin_money_currency","asset_info"]  
-additionalProperties: false | 智能调仓策略的创建参数。  
-      
-    
-    {
-      "strategy_type": "smart_position",
-      "create_params": {}
-    }
-    
-    
-
-##  AIHubPortfolioRunningItem
-
-运行中策略列表的一条记录。
-
-类型 | 约束  
----|---  
-object | required: ["strategy_id","strategy_type","strategy_name","market","status"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-strategy_id | string | Required |  |   
-strategy_type | StrategyType | Required | enum: ["spot_grid","margin_grid","infinite_grid","futures_grid","spot_martingale","contract_martingale","smart_position","futures_combo"] | AIHub 支持的完整策略类型枚举。  
-strategy_name | string | Required |  |   
-market | string | Required |  | 单个市场；组合策略可为空字符串，此时使用 assets/markets。  
-status | string | Required |  |   
-pnl | string | Optional |  |   
-pnl_rate | string | Optional |  |   
-invest_amount | string | Optional |  |   
-created_at | string | Optional |  | 创建时间  
-assets | array | Optional |  |   
-markets | array | Optional |  |   
-  
-**assets**
-
-类型 | 约束  
----|---  
-array |   
-  
-**assets / items**
-
-类型 | 约束  
----|---  
-string |   
-  
-**markets**
-
-类型 | 约束  
----|---  
-array |   
-  
-**markets / items**
-
-类型 | 约束  
----|---  
-string |   
-      
-    
-    {
-      "strategy_id": "string",
-      "strategy_type": "spot_grid",
-      "strategy_name": "string",
-      "market": "string",
-      "status": "string",
-      "pnl": "string",
-      "pnl_rate": "string",
-      "invest_amount": "string",
-      "created_at": "string",
-      "assets": [
-        "string"
-      ],
-      "markets": [
-        "string"
-      ]
-    }
-    
-    
-
-##  MarginGridCreateRequest
-
-创建杠杆网格策略的请求体。
-
-类型 | 约束  
----|---  
-object | required: ["strategy_type","market","create_params"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-strategy_type | string | Required | enum: ["margin_grid"] |   
-market | string | Required |  |   
-create_params | MarginGridCreateParams | Required | required: ["money","low_price","high_price","grid_num","price_type","leverage"] | 杠杆网格策略的创建参数。  
-      
-    
-    {
-      "strategy_type": "margin_grid",
-      "market": "string",
-      "create_params": {
-        "money": "string",
-        "low_price": "string",
-        "high_price": "string",
-        "grid_num": 1,
-        "price_type": 0,
-        "leverage": "string",
-        "direction": "long",
-        "trigger_price": "string",
-        "stop_profit": "string",
-        "stop_loss": "string",
-        "profit_sharing_ratio": "string",
-        "is_use_base": true
-      }
-    }
-    
-    
-
 ##  MarginGridCreateParams
 
 杠杆网格策略的创建参数。
@@ -3764,6 +3519,58 @@ is_use_base | boolean | Optional |  |
     
     
 
+##  AIHubRebalanceStopOptions
+
+智能调仓限价停止模式使用的参数。
+
+类型 | 约束  
+---|---  
+object | required: ["price","expiration"]  
+additionalProperties: false  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+price | string | Required |  | 产品支持的单个价格表达式，不是为每个成员分别指定表达式。  
+expiration | integer(int64) | Required | minimum: 1 | 有效时长，单位秒。到期后撤销委托并返还资产，不切换为市价。  
+slip | string | Optional |  | 可选比例，范围为 0.001–0.05，最多六位小数。  
+      
+    
+    {
+      "price": "string",
+      "expiration": 1,
+      "slip": "string"
+    }
+    
+    
+
+##  StrategyType
+
+AIHub 支持的完整策略类型枚举。
+
+类型 | 约束  
+---|---  
+string |   
+  
+**枚举值列表**
+
+值  
+---  
+"spot_grid"  
+"margin_grid"  
+"infinite_grid"  
+"futures_grid"  
+"spot_martingale"  
+"contract_martingale"  
+"smart_position"  
+"futures_combo"  
+      
+    
+    "spot_grid"
+    
+    
+
 ##  AIHubCreateSuccessResponse
 
 创建策略成功时的响应体。
@@ -3801,29 +3608,113 @@ label | string | Optional |  | 存在时表示稳定的业务错误标签。HTTP
     
     
 
-##  StrategyType
+##  SpotGridCreateRequest
 
-AIHub 支持的完整策略类型枚举。
+创建现货网格策略的请求体。
 
 类型 | 约束  
 ---|---  
-string |   
+object | required: ["strategy_type","market","create_params"]  
   
-**枚举值列表**
+**属性**
 
-值  
----  
-"spot_grid"  
-"margin_grid"  
-"infinite_grid"  
-"futures_grid"  
-"spot_martingale"  
-"contract_martingale"  
-"smart_position"  
-"futures_combo"  
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+strategy_type | string | Required | enum: ["spot_grid"] |   
+market | string | Required |  |   
+create_params | SpotGridCreateParams | Required | required: ["money","low_price","high_price","grid_num","price_type"] | 现货网格策略的创建参数。  
       
     
-    "spot_grid"
+    {
+      "strategy_type": "spot_grid",
+      "market": "string",
+      "create_params": {
+        "money": "string",
+        "low_price": "string",
+        "high_price": "string",
+        "grid_num": 1,
+        "price_type": 0,
+        "trigger_price": "string",
+        "stop_profit": "string",
+        "stop_loss": "string",
+        "profit_sharing_ratio": "string",
+        "is_use_base": true
+      }
+    }
+    
+    
+
+##  FuturesGridCreateParams
+
+合约网格策略的创建参数。
+
+类型 | 约束  
+---|---  
+object | required: ["money","low_price","high_price","grid_num","price_type","leverage"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+money | string | Required |  |   
+low_price | string | Required |  |   
+high_price | string | Required |  |   
+grid_num | integer(int32) | Required | minimum: 1 |   
+price_type | integer(int32) | Required | enum: [0,1] |   
+leverage | string | Required |  |   
+direction | FuturesDirection | Optional | enum: ["long","short","neutral"] | 合约类策略支持的方向枚举。  
+trigger_price | string | Optional |  |   
+stop_profit | string | Optional |  |   
+stop_loss | string | Optional |  |   
+profit_sharing_ratio | string | Optional |  |   
+is_use_base | boolean | Optional |  |   
+      
+    
+    {
+      "money": "string",
+      "low_price": "string",
+      "high_price": "string",
+      "grid_num": 1,
+      "price_type": 0,
+      "leverage": "string",
+      "direction": "long",
+      "trigger_price": "string",
+      "stop_profit": "string",
+      "stop_loss": "string",
+      "profit_sharing_ratio": "string",
+      "is_use_base": true
+    }
+    
+    
+
+##  AIHubPortfolioStopData
+
+终止策略成功后返回的结果信息。
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+strategy_id | string | Optional |  |   
+strategy_type | StrategyType | Optional | enum: ["spot_grid","margin_grid","infinite_grid","futures_grid","spot_martingale","contract_martingale","smart_position","futures_combo"] | AIHub 支持的完整策略类型枚举。  
+status | string | Optional |  | 观测到的产品生命周期状态，或 unknown。创建已受理或 starting 不等于 running；仅 stopping/finished 不能证明资金已结算。  
+result_message | string | Optional |  |   
+operation_status | string | Optional |  | 写入结果需要核实时为 pending；已确认在产生副作用前拒绝时为 rejected。  
+recovery_required | boolean | Optional |  |   
+      
+    
+    {
+      "strategy_id": "string",
+      "strategy_type": "spot_grid",
+      "status": "string",
+      "result_message": "string",
+      "operation_status": "string",
+      "recovery_required": true
+    }
     
     
 
@@ -3963,107 +3854,243 @@ AIHubPortfolioAssetPosition |
     
     
 
-##  SpotGridCreateRequest
+##  FuturesDirection
 
-创建现货网格策略的请求体。
+合约类策略支持的方向枚举。
 
 类型 | 约束  
 ---|---  
-object | required: ["strategy_type","market","create_params"]  
+string |   
+  
+**枚举值列表**
+
+值  
+---  
+"long"  
+"short"  
+"neutral"  
+      
+    
+    "long"
+    
+    
+
+##  AIHubPortfolioMetrics
+
+策略详情指标信息，按策略类型返回对应字段。
+
+类型 | 约束  
+---|---  
+object |   
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-strategy_type | string | Required | enum: ["spot_grid"] |   
-market | string | Required |  |   
-create_params | SpotGridCreateParams | Required | required: ["money","low_price","high_price","grid_num","price_type"] | 现货网格策略的创建参数。  
+grid_profit | string | Optional |  |   
+floating_pnl | string | Optional |  |   
+arbitrage_count | integer(int64) | Optional |  |   
+price_range | string | Optional |  |   
+grid_count | integer(int64) | Optional |  |   
+estimated_liquidation_price | string | Optional |  |   
+price_floor | string | Optional |  |   
+grid_profit_rate | string | Optional |  |   
+realized_pnl | string | Optional |  |   
+finished_rounds | integer(int64) | Optional |  |   
+avg_cost | string | Optional |  |   
+take_profit_price | string | Optional |  |   
+maintenance_margin_ratio | string | Optional |  |   
       
     
     {
+      "grid_profit": "string",
+      "floating_pnl": "string",
+      "arbitrage_count": 0,
+      "price_range": "string",
+      "grid_count": 0,
+      "estimated_liquidation_price": "string",
+      "price_floor": "string",
+      "grid_profit_rate": "string",
+      "realized_pnl": "string",
+      "finished_rounds": 0,
+      "avg_cost": "string",
+      "take_profit_price": "string",
+      "maintenance_margin_ratio": "string"
+    }
+    
+    
+
+##  AIHubCreateData
+
+策略创建成功后返回的策略信息。
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+strategy_id | string | Optional |  |   
+strategy_type | StrategyType | Optional | enum: ["spot_grid","margin_grid","infinite_grid","futures_grid","spot_martingale","contract_martingale","smart_position","futures_combo"] | AIHub 支持的完整策略类型枚举。  
+market | string | Optional |  |   
+status | string | Optional |  | 观测到的产品生命周期状态，或 unknown。创建已受理或 starting 不等于 running；仅 stopping/finished 不能证明资金已结算。  
+jump_url | string | Optional |  |   
+operation_status | string | Optional |  | 写入结果需要核实时为 pending；已确认在产生副作用前拒绝时为 rejected。  
+recovery_required | boolean | Optional |  |   
+      
+    
+    {
+      "strategy_id": "string",
       "strategy_type": "spot_grid",
       "market": "string",
-      "create_params": {
-        "money": "string",
-        "low_price": "string",
-        "high_price": "string",
-        "grid_num": 1,
-        "price_type": 0,
-        "trigger_price": "string",
-        "stop_profit": "string",
-        "stop_loss": "string",
-        "profit_sharing_ratio": "string",
-        "is_use_base": true
-      }
+      "status": "string",
+      "jump_url": "string",
+      "operation_status": "string",
+      "recovery_required": true
     }
     
     
 
-##  FuturesGridCreateRequest
+##  AIHubPortfolioRunningItem
 
-创建合约网格策略的请求体。
+运行中策略列表的一条记录。
 
 类型 | 约束  
 ---|---  
-object | required: ["strategy_type","market","create_params"]  
+object | required: ["strategy_id","strategy_type","strategy_name","market","status"]  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-strategy_type | string | Required | enum: ["futures_grid"] |   
-market | string | Required |  |   
-create_params | FuturesGridCreateParams | Required | required: ["money","low_price","high_price","grid_num","price_type","leverage"] | 合约网格策略的创建参数。  
+strategy_id | string | Required |  |   
+strategy_type | StrategyType | Required | enum: ["spot_grid","margin_grid","infinite_grid","futures_grid","spot_martingale","contract_martingale","smart_position","futures_combo"] | AIHub 支持的完整策略类型枚举。  
+strategy_name | string | Required |  |   
+market | string | Required |  | 单个市场；组合策略可为空字符串，此时使用 assets/markets。  
+status | string | Required |  |   
+pnl | string | Optional |  |   
+pnl_rate | string | Optional |  |   
+invest_amount | string | Optional |  |   
+created_at | string | Optional |  | 创建时间  
+assets | array | Optional |  |   
+markets | array | Optional |  |   
+  
+**assets**
+
+类型 | 约束  
+---|---  
+array |   
+  
+**assets / items**
+
+类型 | 约束  
+---|---  
+string |   
+  
+**markets**
+
+类型 | 约束  
+---|---  
+array |   
+  
+**markets / items**
+
+类型 | 约束  
+---|---  
+string |   
       
     
     {
-      "strategy_type": "futures_grid",
+      "strategy_id": "string",
+      "strategy_type": "spot_grid",
+      "strategy_name": "string",
       "market": "string",
-      "create_params": {
-        "money": "string",
-        "low_price": "string",
-        "high_price": "string",
-        "grid_num": 1,
-        "price_type": 0,
-        "leverage": "string",
-        "direction": "long",
-        "trigger_price": "string",
-        "stop_profit": "string",
-        "stop_loss": "string",
-        "profit_sharing_ratio": "string",
-        "is_use_base": true
-      }
+      "status": "string",
+      "pnl": "string",
+      "pnl_rate": "string",
+      "invest_amount": "string",
+      "created_at": "string",
+      "assets": [
+        "string"
+      ],
+      "markets": [
+        "string"
+      ]
     }
     
     
 
-##  AIHubPortfolioPosition
+##  ContractMartingaleCreateParams
 
-策略详情仓位信息，按策略类型返回对应字段。
+合约马丁策略的创建参数。
 
 类型 | 约束  
 ---|---  
-object|null | nullable: true  
+object | required: ["invest_amount","price_deviation","max_orders","take_profit_ratio","direction","leverage"]  
   
 **属性**
 
-名称 | 类型 | 必填 | 约束 | 描述  
+名称 | 类型 | 当前对象内必填 | 约束 | 描述  
 ---|---|---|---|---  
-amount | string | Optional |  |   
-entry_price | string | Optional |  |   
-quote_amount | string | Optional |  |   
-position_value | string | Optional |  |   
-margin | string | Optional |  |   
-side | string | Optional |  |   
+invest_amount | string | 是 |  | 策略总预算，不是首单保证金。服务端结合现有完整阶梯公式、用户费率及实时合约信息计算，向下量化数量，并在分配前重新检查；低于可行最低预算时拒绝。  
+price_deviation | string | 是 |  |   
+max_orders | integer(int32) | 是 | minimum: 1 | 最大追加建仓次数，不含首单；保留原有语义。  
+take_profit_ratio | string | 是 |  |   
+direction | ContractMartingaleDirection | 是 | enum: ["buy","sell"] | 合约马丁策略支持的方向枚举，和 App 原始接口保持一致。  
+leverage | string | 是 |  |   
+stop_loss_price | string | 否 |  | 正数固定止损价；必须显式提供 stop_loss_price_type。两者均不传时，保留原有不设置固定止损的请求行为。  
+profit_sharing_ratio | string | 否 |  |   
+stop_loss_price_type | string | 否 | enum: ["last","index","mark"] |   
+  
+**allOf[0]**
+
+类型 | 约束  
+---|---  
+oneOf |   
+  
+**allOf[0] / oneOf[0]**
+
+类型 | 约束  
+---|---  
+not |   
+  
+**allOf[0] / oneOf[0] / not**
+
+类型 | 约束  
+---|---  
+anyOf |   
+  
+**allOf[0] / oneOf[0] / not / anyOf[0]**
+
+类型 | 约束  
+---|---  
+any | required: ["stop_loss_price"]  
+  
+**allOf[0] / oneOf[0] / not / anyOf[1]**
+
+类型 | 约束  
+---|---  
+any | required: ["stop_loss_price_type"]  
+  
+**allOf[0] / oneOf[1]**
+
+类型 | 约束  
+---|---  
+any | required: ["stop_loss_price","stop_loss_price_type"]  
       
     
     {
-      "amount": "string",
-      "entry_price": "string",
-      "quote_amount": "string",
-      "position_value": "string",
-      "margin": "string",
-      "side": "string"
+      "invest_amount": "string",
+      "price_deviation": "string",
+      "max_orders": 1,
+      "take_profit_ratio": "string",
+      "direction": "buy",
+      "leverage": "string",
+      "stop_loss_price": "string",
+      "profit_sharing_ratio": "string",
+      "stop_loss_price_type": "last"
     }
     
     
@@ -4105,114 +4132,74 @@ profit_sharing_ratio | string | Optional |  |
     
     
 
-##  AIHubStopProgress
+##  InfiniteGridCreateParams
 
-持久化事实的只读投影。字段缺失表示未核实。最终退款不包含普通减本金划转。不能根据已停止状态或空账户推断账户已释放。
+无限网格策略的创建参数。
+
+与 App 口径对齐：**仅** `money`、`price_floor`、`profit_per_grid` 为必填； `grid_num`、`price_type` 可选（不传时由服务端按默认处理）。
 
 类型 | 约束  
 ---|---  
-object |   
+object | required: ["money","price_floor","profit_per_grid"]  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-trading_finished | boolean | Optional |  |   
-funds_returned | boolean | Optional |  |   
-refund_amount | string | Optional |  |   
-refund_currency | string | Optional |  |   
-account_released | boolean | Optional |  |   
+money | string | Required |  |   
+price_floor | string | Required |  | 价格地板  
+profit_per_grid | string | Required |  | 每格利润  
+grid_num | integer(int32) | Optional | minimum: 1 | 可选；与 App 一致可省略。  
+price_type | integer(int32) | Optional | enum: [0,1] | 可选。`0` 等差，`1` 等比；不传时按服务端默认。  
+trigger_price | string | Optional |  |   
+stop_profit | string | Optional |  |   
+stop_loss | string | Optional |  |   
+profit_sharing_ratio | string | Optional |  |   
+is_use_base | boolean | Optional |  |   
       
     
     {
-      "trading_finished": true,
-      "funds_returned": true,
-      "refund_amount": "string",
-      "refund_currency": "string",
-      "account_released": true
+      "money": "string",
+      "price_floor": "string",
+      "profit_per_grid": "string",
+      "grid_num": 1,
+      "price_type": 0,
+      "trigger_price": "string",
+      "stop_profit": "string",
+      "stop_loss": "string",
+      "profit_sharing_ratio": "string",
+      "is_use_base": true
     }
     
     
 
-##  AIHubFuturesComboAsset
+##  AIHubPortfolioPosition
 
-合约拼盘的单个合约成员。
+策略详情仓位信息，按策略类型返回对应字段。
 
 类型 | 约束  
 ---|---  
-object | required: ["market","side","rate"]  
-additionalProperties: false  
+object|null | nullable: true  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-market | string | Required |  |   
-side | string | Required | enum: ["buy","sell"] |   
-rate | string | Required |  | 比例范围为 0.01–1，步长 0.01；所有成员权重之和为 1。  
+amount | string | Optional |  |   
+entry_price | string | Optional |  |   
+quote_amount | string | Optional |  |   
+position_value | string | Optional |  |   
+margin | string | Optional |  |   
+side | string | Optional |  |   
       
     
     {
-      "market": "string",
-      "side": "buy",
-      "rate": "string"
-    }
-    
-    
-
-##  AIHubRebalanceStopOptions
-
-智能调仓限价停止模式使用的参数。
-
-类型 | 约束  
----|---  
-object | required: ["price","expiration"]  
-additionalProperties: false  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-price | string | Required |  | 产品支持的单个价格表达式，不是为每个成员分别指定表达式。  
-expiration | integer(int64) | Required | minimum: 1 | 有效时长，单位秒。到期后撤销委托并返还资产，不切换为市价。  
-slip | string | Optional |  | 可选比例，范围为 0.001–0.05，最多六位小数。  
-      
-    
-    {
-      "price": "string",
-      "expiration": 1,
-      "slip": "string"
-    }
-    
-    
-
-##  AIHubPortfolioBaseInfo
-
-策略详情基础信息。
-
-类型 | 约束  
----|---  
-object | required: ["strategy_name","created_at","running_duration","invest_amount","total_profit","profit_rate"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-strategy_name | string | Required |  |   
-created_at | string | Required |  | 创建时间  
-running_duration | integer(int64) | Required |  | 运行时长，单位秒  
-invest_amount | string | Required |  |   
-total_profit | string | Required |  |   
-profit_rate | string | Required |  |   
-      
-    
-    {
-      "strategy_name": "string",
-      "created_at": "string",
-      "running_duration": 0,
-      "invest_amount": "string",
-      "total_profit": "string",
-      "profit_rate": "string"
+      "amount": "string",
+      "entry_price": "string",
+      "quote_amount": "string",
+      "position_value": "string",
+      "margin": "string",
+      "side": "string"
     }
     
     
@@ -4287,6 +4274,75 @@ any | required: ["period"]
     
     
 
+##  AIHubFuturesComboCreateParams
+
+合约拼盘策略的创建参数。
+
+类型 | 约束  
+---|---  
+object | required: ["begin_money_amount","begin_money_currency","asset_info","leverage"]  
+additionalProperties: false  
+  
+**属性**
+
+名称 | 类型 | 当前对象内必填 | 约束 | 描述  
+---|---|---|---|---  
+begin_money_amount | string | 是 |  |   
+begin_money_currency | string | 是 | enum: ["USDT"] |   
+asset_info | array | 是 | minItems: 2  
+maxItems: 10 |   
+leverage | integer | 是 | minimum: 1  
+maximum: 100 |   
+period | string | 否 | enum: ["30m","1h","4h","8h","12h","1d","3d","7d","14d","28d"] |   
+threshold | string | 否 |  | 比例范围为 0.01–0.50；与 period 互斥。  
+stop_profit | string|null | 否 | nullable: true |   
+stop_loss | string|null | 否 | nullable: true |   
+  
+**asset_info**
+
+类型 | 约束  
+---|---  
+array | minItems: 2  
+maxItems: 10  
+  
+**asset_info / items**
+
+合约拼盘的单个合约成员。
+
+类型 | 约束  
+---|---  
+AIHubFuturesComboAsset | required: ["market","side","rate"]  
+additionalProperties: false  
+  
+**oneOf[0]**
+
+类型 | 约束  
+---|---  
+not | required: ["period"]  
+  
+**oneOf[0] / not**
+
+类型 | 约束  
+---|---  
+any | required: ["threshold"]  
+  
+**oneOf[1]**
+
+类型 | 约束  
+---|---  
+not | required: ["threshold"]  
+  
+**oneOf[1] / not**
+
+类型 | 约束  
+---|---  
+any | required: ["period"]  
+      
+    
+    {}
+    
+    
+
 ##  AIHubContractMartingaleConfiguration
 
 AIHub 支持的已保存合约配置，不是完整的高级原生配置。
@@ -4328,60 +4384,6 @@ stop_loss_price_rule | AIHubMartingalePriceRule | Optional |  | 仅表示已保�
     
     
 
-##  FuturesDirection
-
-合约类策略支持的方向枚举。
-
-类型 | 约束  
----|---  
-string |   
-  
-**枚举值列表**
-
-值  
----  
-"long"  
-"short"  
-"neutral"  
-      
-    
-    "long"
-    
-    
-
-##  AIHubCreateData
-
-策略创建成功后返回的策略信息。
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-strategy_id | string | Optional |  |   
-strategy_type | StrategyType | Optional | enum: ["spot_grid","margin_grid","infinite_grid","futures_grid","spot_martingale","contract_martingale","smart_position","futures_combo"] | AIHub 支持的完整策略类型枚举。  
-market | string | Optional |  |   
-status | string | Optional |  | 观测到的产品生命周期状态，或 unknown。创建已受理或 starting 不等于 running；仅 stopping/finished 不能证明资金已结算。  
-jump_url | string | Optional |  |   
-operation_status | string | Optional |  | 写入结果需要核实时为 pending；已确认在产生副作用前拒绝时为 rejected。  
-recovery_required | boolean | Optional |  |   
-      
-    
-    {
-      "strategy_id": "string",
-      "strategy_type": "spot_grid",
-      "market": "string",
-      "status": "string",
-      "jump_url": "string",
-      "operation_status": "string",
-      "recovery_required": true
-    }
-    
-    
-
 ##  AIHubSpotMartingaleConfiguration
 
 AIHub 支持的已保存配置，不能替代全部高级原生配置。上游参数缺失时表示未核实。
@@ -4415,62 +4417,42 @@ max_orders | integer(int32) | Optional |  | 已保存的最大追加建仓次数
     
     
 
-##  SpotGridCreateParams
+##  AIHubPortfolioAssetPosition
 
-现货网格策略的创建参数。
+组合策略中单个资产或市场的仓位信息。
 
 类型 | 约束  
 ---|---  
-object | required: ["money","low_price","high_price","grid_num","price_type"]  
+object |   
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-money | string | Required |  | 投入金额  
-low_price | string | Required |  | 区间下限  
-high_price | string | Required |  | 区间上限  
-grid_num | integer(int32) | Required | minimum: 1 | 网格数量  
-price_type | integer(int32) | Required | enum: [0,1] |   
-trigger_price | string | Optional |  |   
-stop_profit | string | Optional |  |   
-stop_loss | string | Optional |  |   
-profit_sharing_ratio | string | Optional |  |   
-is_use_base | boolean | Optional |  |   
+asset | string | Optional |  |   
+market | string | Optional |  |   
+side | string | Optional |  |   
+amount | string | Optional |  |   
+amount_unit | string | Optional |  |   
+entry_price | string | Optional |  |   
+position_value | string | Optional |  |   
+position_value_unit | string | Optional |  |   
+target_weight | string | Optional |  |   
+leverage | string | Optional |  |   
       
     
     {
-      "money": "string",
-      "low_price": "string",
-      "high_price": "string",
-      "grid_num": 1,
-      "price_type": 0,
-      "trigger_price": "string",
-      "stop_profit": "string",
-      "stop_loss": "string",
-      "profit_sharing_ratio": "string",
-      "is_use_base": true
+      "asset": "string",
+      "market": "string",
+      "side": "string",
+      "amount": "string",
+      "amount_unit": "string",
+      "entry_price": "string",
+      "position_value": "string",
+      "position_value_unit": "string",
+      "target_weight": "string",
+      "leverage": "string"
     }
-    
-    
-
-##  ContractMartingaleDirection
-
-合约马丁策略支持的方向枚举，和 App 原始接口保持一致。
-
-类型 | 约束  
----|---  
-string |   
-  
-**枚举值列表**
-
-值  
----  
-"buy"  
-"sell"  
-      
-    
-    "buy"
     
     
 
@@ -4540,25 +4522,80 @@ string |
     
     
 
-##  FuturesGridCreateParams
+##  AIHubPortfolioBaseInfo
 
-合约网格策略的创建参数。
+策略详情基础信息。
 
 类型 | 约束  
 ---|---  
-object | required: ["money","low_price","high_price","grid_num","price_type","leverage"]  
+object | required: ["strategy_name","created_at","running_duration","invest_amount","total_profit","profit_rate"]  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-money | string | Required |  |   
-low_price | string | Required |  |   
-high_price | string | Required |  |   
-grid_num | integer(int32) | Required | minimum: 1 |   
+strategy_name | string | Required |  |   
+created_at | string | Required |  | 创建时间  
+running_duration | integer(int64) | Required |  | 运行时长，单位秒  
+invest_amount | string | Required |  |   
+total_profit | string | Required |  |   
+profit_rate | string | Required |  |   
+      
+    
+    {
+      "strategy_name": "string",
+      "created_at": "string",
+      "running_duration": 0,
+      "invest_amount": "string",
+      "total_profit": "string",
+      "profit_rate": "string"
+    }
+    
+    
+
+##  AIHubFuturesComboAsset
+
+合约拼盘的单个合约成员。
+
+类型 | 约束  
+---|---  
+object | required: ["market","side","rate"]  
+additionalProperties: false  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+market | string | Required |  |   
+side | string | Required | enum: ["buy","sell"] |   
+rate | string | Required |  | 比例范围为 0.01–1，步长 0.01；所有成员权重之和为 1。  
+      
+    
+    {
+      "market": "string",
+      "side": "buy",
+      "rate": "string"
+    }
+    
+    
+
+##  SpotGridCreateParams
+
+现货网格策略的创建参数。
+
+类型 | 约束  
+---|---  
+object | required: ["money","low_price","high_price","grid_num","price_type"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+money | string | Required |  | 投入金额  
+low_price | string | Required |  | 区间下限  
+high_price | string | Required |  | 区间上限  
+grid_num | integer(int32) | Required | minimum: 1 | 网格数量  
 price_type | integer(int32) | Required | enum: [0,1] |   
-leverage | string | Required |  |   
-direction | FuturesDirection | Optional | enum: ["long","short","neutral"] | 合约类策略支持的方向枚举。  
 trigger_price | string | Optional |  |   
 stop_profit | string | Optional |  |   
 stop_loss | string | Optional |  |   
@@ -4572,8 +4609,6 @@ is_use_base | boolean | Optional |  |
       "high_price": "string",
       "grid_num": 1,
       "price_type": 0,
-      "leverage": "string",
-      "direction": "long",
       "trigger_price": "string",
       "stop_profit": "string",
       "stop_loss": "string",
@@ -4583,9 +4618,29 @@ is_use_base | boolean | Optional |  |
     
     
 
-##  AIHubPortfolioMetrics
+##  ContractMartingaleDirection
 
-策略详情指标信息，按策略类型返回对应字段。
+合约马丁策略支持的方向枚举，和 App 原始接口保持一致。
+
+类型 | 约束  
+---|---  
+string |   
+  
+**枚举值列表**
+
+值  
+---  
+"buy"  
+"sell"  
+      
+    
+    "buy"
+    
+    
+
+##  AIHubStopProgress
+
+持久化事实的只读投影。字段缺失表示未核实。最终退款不包含普通减本金划转。不能根据已停止状态或空账户推断账户已释放。
 
 类型 | 约束  
 ---|---  
@@ -4595,35 +4650,19 @@ object |
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-grid_profit | string | Optional |  |   
-floating_pnl | string | Optional |  |   
-arbitrage_count | integer(int64) | Optional |  |   
-price_range | string | Optional |  |   
-grid_count | integer(int64) | Optional |  |   
-estimated_liquidation_price | string | Optional |  |   
-price_floor | string | Optional |  |   
-grid_profit_rate | string | Optional |  |   
-realized_pnl | string | Optional |  |   
-finished_rounds | integer(int64) | Optional |  |   
-avg_cost | string | Optional |  |   
-take_profit_price | string | Optional |  |   
-maintenance_margin_ratio | string | Optional |  |   
+trading_finished | boolean | Optional |  |   
+funds_returned | boolean | Optional |  |   
+refund_amount | string | Optional |  |   
+refund_currency | string | Optional |  |   
+account_released | boolean | Optional |  |   
       
     
     {
-      "grid_profit": "string",
-      "floating_pnl": "string",
-      "arbitrage_count": 0,
-      "price_range": "string",
-      "grid_count": 0,
-      "estimated_liquidation_price": "string",
-      "price_floor": "string",
-      "grid_profit_rate": "string",
-      "realized_pnl": "string",
-      "finished_rounds": 0,
-      "avg_cost": "string",
-      "take_profit_price": "string",
-      "maintenance_margin_ratio": "string"
+      "trading_finished": true,
+      "funds_returned": true,
+      "refund_amount": "string",
+      "refund_currency": "string",
+      "account_released": true
     }
     
     
@@ -4695,45 +4734,6 @@ rate | string | Required |  | 保留两位小数，最小值 0.01；资产不得
     {
       "asset": "string",
       "rate": "string"
-    }
-    
-    
-
-##  AIHubPortfolioAssetPosition
-
-组合策略中单个资产或市场的仓位信息。
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-asset | string | Optional |  |   
-market | string | Optional |  |   
-side | string | Optional |  |   
-amount | string | Optional |  |   
-amount_unit | string | Optional |  |   
-entry_price | string | Optional |  |   
-position_value | string | Optional |  |   
-position_value_unit | string | Optional |  |   
-target_weight | string | Optional |  |   
-leverage | string | Optional |  |   
-      
-    
-    {
-      "asset": "string",
-      "market": "string",
-      "side": "string",
-      "amount": "string",
-      "amount_unit": "string",
-      "entry_price": "string",
-      "position_value": "string",
-      "position_value_unit": "string",
-      "target_weight": "string",
-      "leverage": "string"
     }
     
     

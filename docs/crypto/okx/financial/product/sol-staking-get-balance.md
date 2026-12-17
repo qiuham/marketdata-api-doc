@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#financial-product-sol-staking-get-balance
 anchor_id: financial-product-sol-staking-get-balance
 api_type: API
-updated_at: 2026-12-16 18:57:37.990224
+updated_at: 2026-12-17 18:56:41.677879
 ---
 
 # GET / Balance

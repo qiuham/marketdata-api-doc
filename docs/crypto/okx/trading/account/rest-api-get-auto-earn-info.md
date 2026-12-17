@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-get-auto-earn-info
 anchor_id: trading-account-rest-api-get-auto-earn-info
 api_type: REST
-updated_at: 2026-12-16 18:57:32.148054
+updated_at: 2026-12-17 18:56:35.096056
 ---
 
 # Get auto earn info

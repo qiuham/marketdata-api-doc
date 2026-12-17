@@ -10,16 +10,16 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/trading/quickstart'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # Place Your First Order
 
 > Learn how to authenticate with the CLOB and submit your first market order.
 
-This guide shows you how to place your first order using an existing Polymarket account. For this guide, we recommend having at least 10 pUSD available. Create or fund an account at [polymarket.com](https://polymarket.com/) before you start.
+This walkthrough uses the TypeScript or Python SDK. For the direct API workflow, see [Place a Market Order](https://docs.polymarket.com/trading/place-orders.md#place-a-market-order).
 
-Find your Polymarket wallet address in your profile menu:
+Create or fund your account at [polymarket.com](https://polymarket.com/). We recommend at least 10 pUSD for this example. Your deposit becomes available to trade once the exchange processes its block. Find your Polymarket wallet address in your profile menu:
 
 ![Polymarket profile menu showing the account wallet address on desktop](https://mintcdn.com/polymarket-292d1b1b/1lJ_npwaE_MShiVL/images/deposit-wallet-desktop.png?fit=max\&auto=format\&n=1lJ_npwaE_MShiVL\&q=85\&s=6be3b87c53d6718f973db37e134ee944)
 
@@ -148,16 +148,17 @@ Then, submit a small market buy. The order fills against available liquidity, an
 
 **4. Wait for Settlement**
 
-Your order matched, but its trade settles on-chain asynchronously. Wait for settlement before checking your position.
+For an immediate fill, wait for settlement before checking your position. If the order is delayed, follow [real-time order updates](https://docs.polymarket.com/trading/realtime-order-updates.md) for a fill or cancellation. Check your position only after a fill is confirmed.
 
 > [tab] TypeScript
 >
 > Use `waitForOrderFillSettlement` to wait for the trade to settle.
 >
 > ```ts theme={null}
-> const hashes = await client.waitForOrderFillSettlement(response);
->
-> // hashes: TxHash[]
+> if (response.status === "matched") {
+>   const hashes = await client.waitForOrderFillSettlement(response);
+>   // hashes: TxHash[]
+> }
 > ```
 
 > [tab] Python
@@ -165,14 +166,14 @@ Your order matched, but its trade settles on-chain asynchronously. Wait for sett
 > Use `wait_for_order_fill_settlement` to wait for the trade to settle.
 >
 > ```python theme={null}
-> hashes = await client.wait_for_order_fill_settlement(response)
->
-> # hashes: tuple[TransactionHash, ...]
+> if response.status == "matched":
+>     hashes = await client.wait_for_order_fill_settlement(response)
+>     # hashes: tuple[TransactionHash, ...]
 > ```
 
 **5. Check Your Position**
 
-Finally, list your positions for the selected market and find the outcome you bought.
+Once a fill is confirmed, list your positions for the selected market and find the outcome you bought. If a delayed order was canceled without a fill, skip this step.
 
 > [tab] TypeScript
 >

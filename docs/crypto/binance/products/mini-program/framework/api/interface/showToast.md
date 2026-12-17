@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/interface/showToast
 api_type: Guide
-updated_at: 2026-12-16 18:45:15.378351
+updated_at: 2026-12-17 18:43:34.048450
 ---
 
 # bn.showToast

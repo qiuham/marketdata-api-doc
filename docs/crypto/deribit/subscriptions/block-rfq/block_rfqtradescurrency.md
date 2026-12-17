@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/block-rfq/block_rfqtradescurrency
 api_type: WebSocket
-updated_at: 2026-12-16 18:59:22.356222
+updated_at: 2026-12-17 18:57:50.034402
 ---
 
 # block_rfq.trades.(currency)

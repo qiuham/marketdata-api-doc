@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/abandon/contract-transaction-log
 api_type: REST
-updated_at: 2026-12-16 18:48:30.140403
+updated_at: 2026-12-17 18:46:39.233124
 ---
 
 # Get Transaction Log

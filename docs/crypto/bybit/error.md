@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/error
 api_type: REST
-updated_at: 2026-12-16 18:49:24.448625
+updated_at: 2026-12-17 18:47:45.197779
 ---
 
 # Error Codes
@@ -652,6 +652,12 @@ Code| Description
 404011| Insufficient inventory  
 409011| VIP level limit  
 500001| Internal server error  
+  
+## Liquidity
+
+Code| Description  
+---|---  
+180002| Hourly data unconfirmed  
   
 ## Earn
 
@@ -1484,6 +1490,12 @@ Code| Description
 404011| Insufficient inventory 庫存不足  
 409011| VIP level limit VIP等級限制  
 500001| Internal server error 系統錯誤  
+  
+## 流動性
+
+錯誤碼| 描述  
+---|---  
+180002| Hourly data unconfirmed 小時資料尚未確認  
   
 ## 理財
 

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/institutional-loan/change-log
 api_type: Changelog
-updated_at: 2026-12-16 18:29:50.058514
+updated_at: 2026-12-17 18:29:45.493709
 ---
 
 # Change Log

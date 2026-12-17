@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/api-reference/trade/get-single-order-by-id'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # Get single order by ID
@@ -159,9 +159,15 @@ components:
           example: '0xabcdef1234567890abcdef1234567890abcdef12'
         status:
           type: string
-          description: >-
-            Order status. CANCELED_MARKET_RESOLVED cancels the unfilled
-            remainder when the market resolves; it does not undo settled fills.
+          description: >
+            MATCHED includes incoming orders that traded before their remainder
+            was canceled.
+
+            INVALID indicates that the exchange removed the order, for example
+            when the book was cleared.
+
+            CANCELED_MARKET_RESOLVED cancels the unfilled remainder when the
+            market resolves. Earlier fills stand.
           enum:
             - LIVE
             - INVALID

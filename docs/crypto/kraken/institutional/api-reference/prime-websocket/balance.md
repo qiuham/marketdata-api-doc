@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-websocket/balance'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # Balance
@@ -52,6 +52,10 @@ Request for stream of Balance updates. Provides real-time account balance inform
 > **EquivalentCurrency** `string`
 >
 > If provided, will provide converted equivalent amounts of each currency in the provided Equivalent Currency.
+>
+> **MarketAccounts** `array`
+>
+> If provided, array of market account names to filter by, for example `["default"]`. An unknown name returns the error `Invalid MarketAccounts: <name>`.
 
 > [tab] Example
 >
@@ -114,6 +118,10 @@ Request for stream of Balance updates. Provides real-time account balance inform
 >
 > Amount available for trading right now.
 >
+> **MarketAccount** `string`
+>
+> Market account this balance belongs to, for example `default`. Balances are tracked per market account. Accounts that have never held a balance don't appear.
+>
 > **Equivalent** `object`
 >
 > The balance converted to `EquivalentCurrency`. Present when the subscription sets `EquivalentCurrency`.
@@ -146,6 +154,7 @@ Request for stream of Balance updates. Provides real-time account balance inform
 >       "Currency": "USD",
 >       "Amount": "-1928479.77953598",
 >       "AvailableAmount": "-1928479.77953598",
+>       "MarketAccount": "default",
 >       "Equivalent": {
 >         "Currency": "USD",
 >         "Amount": "-1928479.78",
@@ -156,6 +165,7 @@ Request for stream of Balance updates. Provides real-time account balance inform
 >       "Currency": "BTC",
 >       "Amount": "40.15480673",
 >       "AvailableAmount": "40.15480673",
+>       "MarketAccount": "default",
 >       "Equivalent": {
 >         "Currency": "USD",
 >         "Amount": "1930241.56",

@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/reality
 api_type: REST
-updated_at: 2026-12-16 19:01:39.310970
+updated_at: 2026-12-17 18:59:53.731102
 ---
 
 # Reality

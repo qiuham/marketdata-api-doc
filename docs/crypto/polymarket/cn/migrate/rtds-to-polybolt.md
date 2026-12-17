@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/migrate/rtds-to-polybolt'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # 从 RTDS 迁移到 PolyBolt

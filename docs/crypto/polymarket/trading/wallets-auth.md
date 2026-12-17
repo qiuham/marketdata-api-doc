@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/trading/wallets-auth'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # Wallets and Authentication
@@ -971,8 +971,10 @@ wallet without paying gas.
 
 Set up the ERC-20 and ERC-1155 approvals that allow Polymarket's exchange
 contracts to spend the account wallet's pUSD and outcome tokens when
-placing orders. For Deposit Wallets, Safe Wallets, and Proxy Wallets, these
-approvals are submitted as a gasless transaction.
+placing orders. Set the maximum pUSD allowance for buys. From December 29,
+2026, a partial allowance will cause a rejection even if it covers the order.
+Deposit Wallets, Safe Wallets, and Proxy Wallets can submit these approvals
+as a gasless transaction.
 
 Orders on CTF negative-risk markets also require pUSD and outcome token
 approvals for the Neg Risk Adapter. The CLOB rejects buy orders without the

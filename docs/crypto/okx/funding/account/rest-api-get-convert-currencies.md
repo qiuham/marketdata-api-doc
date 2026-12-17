@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#funding-account-rest-api-get-convert-currencies
 anchor_id: funding-account-rest-api-get-convert-currencies
 api_type: REST
-updated_at: 2026-12-16 18:57:37.378231
+updated_at: 2026-12-17 18:56:40.989858
 ---
 
 # Get convert currencies

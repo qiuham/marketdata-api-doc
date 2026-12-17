@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/market-data/realtime-data'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # Real-Time Data
@@ -82,6 +82,7 @@ market's order book and trading state.
 > >     assetId: ClobAssetId;
 > >     bids: OrderBookLevel[];
 > >     asks: OrderBookLevel[];
+> >     sequence?: { epoch: string; value: number };
 > >     hash?: string | null;
 > >     timestamp?: string | null;
 > >     minOrderSize?: DecimalString | null;
@@ -116,6 +117,7 @@ market's order book and trading state.
 > >   size: DecimalString;
 > >   side: OrderSide;
 > >   hash?: string | null;
+> >   sequence?: { epoch: string; value: number };
 > >   bestBid?: DecimalString | null;
 > >   bestAsk?: DecimalString | null;
 > > };
@@ -143,6 +145,10 @@ market's order book and trading state.
 > >         "price": "0.08",
 > >         "size": "33343.4",
 > >         "side": "BUY",
+> >         "sequence": {
+> >           "epoch": "019b1a6e-4c2f-7a3d-8e51-3f9c0b7d2a64",
+> >           "value": 42
+> >         },
 > >         "hash": "56621a121a47ed9333273e21c83b660cff37ae50",
 > >         "bestBid": "0.08",
 > >         "bestAsk": "0.09"
@@ -152,6 +158,14 @@ market's order book and trading state.
 > >   }
 > > }
 > > ```
+> >
+> > Read `event.payload.sequence` on a book snapshot and `change.sequence` on each
+> > entry in `event.payload.priceChanges`. The `epoch` changes when the publisher restarts. Compare `value` only within an epoch.
+> > A subscription snapshot can omit `sequence`.
+> >
+> > If this stream misses a change, close the single-outcome subscription with
+> > `await stream.close()` and call `client.subscribe()` again for the same outcome.
+> > Wait for its new `book` event before applying further changes.
 > >
 > > #### Last Trade Price
 > >
@@ -430,11 +444,16 @@ market's order book and trading state.
 > >     price: Decimal
 > >     size: Decimal
 > >
+> > class OrderBookSequence:
+> >     epoch: str
+> >     value: int
+> >
 > > class MarketBookPayload:
 > >     condition_id: ConditionId
 > >     asset_id: ClobAssetId
 > >     bids: tuple[OrderBookLevel, ...]
 > >     asks: tuple[OrderBookLevel, ...]
+> >     sequence: OrderBookSequence | None
 > >     hash: str | None
 > >     timestamp: datetime | None
 > >     min_order_size: Decimal | None
@@ -471,6 +490,7 @@ market's order book and trading state.
 > >     price: Decimal
 > >     size: Decimal
 > >     side: Literal["BUY", "SELL"]
+> >     sequence: OrderBookSequence | None
 > >     hash: str | None
 > >     best_bid: Decimal | None
 > >     best_ask: Decimal | None
@@ -498,6 +518,10 @@ market's order book and trading state.
 > >         "price": "0.08",
 > >         "size": "33343.4",
 > >         "side": "BUY",
+> >         "sequence": {
+> >           "epoch": "019b1a6e-4c2f-7a3d-8e51-3f9c0b7d2a64",
+> >           "value": 42
+> >         },
 > >         "hash": "56621a121a47ed9333273e21c83b660cff37ae50",
 > >         "best_bid": "0.08",
 > >         "best_ask": "0.09"
@@ -507,6 +531,14 @@ market's order book and trading state.
 > >   }
 > > }
 > > ```
+> >
+> > Read `event.payload.sequence` on a book snapshot and `change.sequence` on each
+> > entry in `event.payload.price_changes`. The `epoch` changes when the publisher restarts. Compare `value` only within an epoch.
+> > On a subscription snapshot, `sequence` can be `None`.
+> >
+> > If this stream misses a change, exit the `async with` block and subscribe again
+> > with the same `MarketSpec`. Wait for the new `book` event before applying
+> > further changes.
 > >
 > > #### Last Trade Price
 > >
@@ -785,6 +817,8 @@ market's order book and trading state.
 > >       "price": "0.08",
 > >       "size": "33343.4",
 > >       "side": "BUY",
+> >       "epoch": "019b1a6e-4c2f-7a3d-8e51-3f9c0b7d2a64",
+> >       "seq": 42,
 > >       "hash": "56621a121a47ed9333273e21c83b660cff37ae50",
 > >       "best_bid": "0.08",
 > >       "best_ask": "0.09"
@@ -793,6 +827,10 @@ market's order book and trading state.
 > >   "timestamp": "1782753357257"
 > > }
 > > ```
+> >
+> > On a live `book`, `seq` is the last change included in the snapshot. On each
+> > `price_changes[]` entry, it identifies that level change. Compare numbers
+> > within the same `epoch`, which changes when the publisher restarts. The cached subscription snapshot can omit both fields.
 > >
 > > #### Last Trade Price
 > >
@@ -901,12 +939,41 @@ market's order book and trading state.
 > }
 > ```
 >
-> These frames update only the outcome set for the current market-stream
-> connection.
->
 > `"initial_dump": false` only skips snapshots on the opening `market` frame. A
 > subsequent `subscribe` frame ignores it and always sends a `book` snapshot for
-> each outcome ID it adds.
+> each outcome ID it adds. To rebuild one book, send `unsubscribe` and then
+> `subscribe` for its outcome ID. Discard intervening changes until the new
+> snapshot arrives.
+>
+> If you still verify the deprecated `hash`, check it after applying every entry
+> for that outcome in a message. Skip an empty hash. On a mismatch, resubscribe
+> to get a fresh stream snapshot.
+
+### Keep a Local Order Book in Sync
+
+Track the bids and asks for each outcome separately. A change on one side of a
+binary market and its mirror on the other outcome share a sequence number.
+
+**1. Start From a Snapshot**
+
+Replace the local bids and asks with the snapshot. If the snapshot has no
+sequence number, apply changes in arrival order until the first numbered
+change arrives. Apply that change and record its number.
+
+**2. Apply Consecutive Changes**
+
+If the last update was 42, apply 43. Skip any update numbered 42 or lower
+from the same publisher run. Set the quantity at the affected price to the
+new size. Remove the price level when its size reaches zero. A full snapshot
+replaces the book unless it is older than your current position in the same
+sequence.
+
+**3. Recover After a Missed Change**
+
+If 45 follows 43, you missed a change. Rebuild that outcome's book from a
+fresh snapshot and ignore changes until it arrives. Do the same if the
+publisher restarts its sequence or a change stops carrying a number. After a
+disconnect, start every subscribed book from a fresh snapshot.
 
 ## Sports Stream
 

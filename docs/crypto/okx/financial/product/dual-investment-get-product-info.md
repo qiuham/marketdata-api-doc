@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#financial-product-dual-investment-get-product-info
 anchor_id: financial-product-dual-investment-get-product-info
 api_type: API
-updated_at: 2026-12-16 18:57:38.289587
+updated_at: 2026-12-17 18:56:42.000660
 ---
 
 # GET / Product info

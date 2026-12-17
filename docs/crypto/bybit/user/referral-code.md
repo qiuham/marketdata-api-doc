@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/user/referral-code
 api_type: REST
-updated_at: 2026-12-16 18:50:51.018717
+updated_at: 2026-12-17 18:49:39.837050
 ---
 
 # Get Referral Code

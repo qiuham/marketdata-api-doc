@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/api-reference/trade/get-single-order-by-id'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # 按 ID 获取订单
@@ -19,6 +19,7 @@ updated_at: 2026-12-16
 Builder-authenticated clients can also use this endpoint to retrieve orders attributed to their builder account.
 
 
+`MATCHED` 包括新订单部分成交后余量被取消的情况。`INVALID` 表示交易所移除了订单，例如在清空订单簿时。`CANCELED_MARKET_RESOLVED` 表示市场结算时取消了未成交的余量，之前的成交仍然有效。
 
 
 ## OpenAPI
@@ -159,9 +160,15 @@ components:
           example: '0xabcdef1234567890abcdef1234567890abcdef12'
         status:
           type: string
-          description: >-
-            Order status. CANCELED_MARKET_RESOLVED cancels the unfilled
-            remainder when the market resolves; it does not undo settled fills.
+          description: >
+            MATCHED includes incoming orders that traded before their remainder
+            was canceled.
+
+            INVALID indicates that the exchange removed the order, for example
+            when the book was cleared.
+
+            CANCELED_MARKET_RESOLVED cancels the unfilled remainder when the
+            market resolves. Earlier fills stand.
           enum:
             - LIVE
             - INVALID

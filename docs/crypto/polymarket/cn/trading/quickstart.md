@@ -10,17 +10,16 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/trading/quickstart'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # 下第一笔订单
 
 > 了解如何通过 CLOB 进行身份验证并提交第一笔市价单。
 
-本指南介绍如何使用现有 Polymarket 账户下第一笔订单。建议开始前至少准备
-10 pUSD。请先在 [polymarket.com](https://polymarket.com/) 创建账户或充值。
+本指南使用 TypeScript 或 Python SDK。直接调用 API 的步骤见[下市价单](https://docs.polymarket.com/cn/trading/place-orders.md#下市价单)。
 
-你可以在个人资料菜单中找到 Polymarket 钱包地址：
+请先在 [polymarket.com](https://polymarket.com/) 创建账户或充值。建议为本示例准备至少 10 pUSD。交易所处理包含充值交易的区块后，这笔资金即可用于交易。你可以在个人资料菜单中找到自己的 Polymarket 钱包地址：
 
 ![桌面端 Polymarket 个人资料菜单中显示的账户钱包地址](https://mintcdn.com/polymarket-292d1b1b/1lJ_npwaE_MShiVL/images/deposit-wallet-desktop.png?fit=max\&auto=format\&n=1lJ_npwaE_MShiVL\&q=85\&s=6be3b87c53d6718f973db37e134ee944)
 
@@ -139,20 +138,17 @@ updated_at: 2026-12-16
 
 **4. 等待结算**
 
-确认订单已成交后，等待链上结算，再检查持仓。未立即成交的订单请先通过[实时订单更新](https://docs.polymarket.com/cn/trading/realtime-order-updates.md)跟踪成交。
+如果订单立即成交，请在结算完成后检查持仓。如果订单延迟撮合，通过[实时订单更新](https://docs.polymarket.com/cn/trading/realtime-order-updates.md)跟踪成交或取消。请在成交得到确认后再检查持仓。
 
 > [tab] TypeScript
 >
 > 使用 `waitForOrderFillSettlement` 等待交易结算。
 >
 > ```ts theme={null}
-> if (response.status !== "matched") {
->   throw new Error("Order not matched yet. Follow real-time order updates.");
+> if (response.status === "matched") {
+>   const hashes = await client.waitForOrderFillSettlement(response);
+>   // hashes: TxHash[]
 > }
->
-> const hashes = await client.waitForOrderFillSettlement(response);
->
-> // hashes: TxHash[]
 > ```
 
 > [tab] Python
@@ -160,17 +156,14 @@ updated_at: 2026-12-16
 > 使用 `wait_for_order_fill_settlement` 等待交易结算。
 >
 > ```python theme={null}
-> if response.status != "matched":
->     raise RuntimeError("Order not matched yet. Follow real-time order updates.")
->
-> hashes = await client.wait_for_order_fill_settlement(response)
->
-> # hashes: tuple[TransactionHash, ...]
+> if response.status == "matched":
+>     hashes = await client.wait_for_order_fill_settlement(response)
+>     # hashes: tuple[TransactionHash, ...]
 > ```
 
 **5. 检查仓位**
 
-最后，列出所选市场的仓位，并找到你买入的结果。
+一笔成交得到确认后，列出所选市场的持仓，找到你买入的结果。如果延迟撮合的订单未成交就被取消，请跳过此步。
 
 > [tab] TypeScript
 >

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/market-data/incremental_tickerinstrument_name
 api_type: WebSocket
-updated_at: 2026-12-16 18:59:21.304053
+updated_at: 2026-12-17 18:57:48.596563
 ---
 
 # incremental_ticker.(instrument_name)

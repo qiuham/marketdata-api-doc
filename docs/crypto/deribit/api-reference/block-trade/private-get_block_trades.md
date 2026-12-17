@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/block-trade/private-get_block_trades
 api_type: JSON-RPC
-updated_at: 2026-12-16 18:59:26.180322
+updated_at: 2026-12-17 18:57:55.283460
 ---
 
 # private/get_block_trades

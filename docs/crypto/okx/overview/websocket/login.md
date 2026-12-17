@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#overview-websocket-login
 anchor_id: overview-websocket-login
 api_type: WebSocket
-updated_at: 2026-12-16 18:57:31.039728
+updated_at: 2026-12-17 18:56:33.909407
 ---
 
 # Login

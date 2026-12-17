@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/spot-margin-uta/historical-interest
 api_type: REST
-updated_at: 2026-12-16 18:50:40.991451
+updated_at: 2026-12-17 18:49:27.635107
 ---
 
 # Get Historical Interest Rate

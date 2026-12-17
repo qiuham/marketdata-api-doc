@@ -10,14 +10,14 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/resources/error-codes'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # 错误码
 
 > CLOB API 错误响应完整参考
 
-所有 CLOB API 错误都返回一个包含 `error` 字段的 JSON 对象：
+大多数 CLOB API 错误会在 JSON 响应的 `error` 字段中给出原因：
 
 ```json theme={null}
 {
@@ -181,6 +181,10 @@ header](https://docs.polymarket.com/cn/getting-started/api.md#身份验证)。
 
 `'{address}' address in closed only mode`
 
+**400** `Bad Request`
+
+`not enough balance / allowance: the allowance is not enough -> spender: {exchange}, missing approvals: {ids}` 表示钱包缺少交易所所需的链上授权。买入需要 pUSD 授权，卖出需要 `setApprovalForAll`。对于 `POST /orders`，只要一个订单缺少所需授权，整个请求就会返回 HTTP `400`。请参阅[设置交易授权](https://docs.polymarket.com/cn/trading/wallets-auth.md#设置交易授权)。
+
 **503** `Service Unavailable`
 
 `Trading is currently cancel-only. New orders are not accepted, but cancels
@@ -214,7 +218,7 @@ post-only 订单会被拒绝。响应包含 `code: "post_only_mode"` 和
 `Too many orders in payload: {N}, max allowed: {M}` —
 批量请求中的订单数量超过了每次请求的最大允许数量。
 
-单个订单的错误会在 `200` 响应数组中返回，每个失败的订单都有独立的错误信息。
+单个订单的处理错误在 `200` 响应数组中逐项返回。如果请求本身未通过校验，例如其中一个订单缺少链上交易授权，整个请求会返回 HTTP `400`。
 
 在 post-only 模式下，批量请求中的非 post-only 订单会返回单独的错误：
 
@@ -243,7 +247,15 @@ post-only 订单会被拒绝。响应包含 `code: "post_only_mode"` 和
 
 ## 订单处理错误
 
-当订单通过初始验证但在处理过程中失败时，会返回这些错误。它们出现在 `POST /order` 和 `POST /orders` 的响应体中。
+对于失败的 `POST /order` 请求，请读取响应中的 `error`。对于 `POST /orders`，请读取相应订单的 `errorMsg`。如果消息中包含 ID 或金额，可根据 HTTP 状态码和稳定的消息前缀识别错误。
+
+| 消息 | 如何处理 |
+| - | - |
+| `account is frozen`、`account is paused` | 账户当前无法下新订单。 |
+| `account is not registered` | 交易所尚无该钱包的余额记录。 |
+| `open order limit reached` | 检查账户当前的挂单数量。 |
+| `order exceeded the matching work limit` | 该订单需要与过多挂单撮合。请减小下单数量。 |
+| `could not process order` | 重试前先查询订单的当前状态。 |
 
 **400** `Bad Request`
 
@@ -272,7 +284,8 @@ Post-only（maker）订单会立即成交。请调整价格使其挂在订单簿
 **400** `Bad Request`
 
 `not enough balance / allowance` — pUSD
-余额不足或代币授权额度不够。请确保账户持有足够的
+余额不足或代币授权额度不够。余额不足时，`required amount`
+包括已被挂单占用的资金。请确保账户持有足够的
 pUSD，并按照[设置交易授权](https://docs.polymarket.com/cn/trading/wallets-auth.md#设置交易授权)授予相应的交易授权。授权错误每次只会指出一个缺失的
 spender。如果错误指向 Neg Risk
 Adapter（`0xd91E80cF2E7be2e162c6513ceD06f1dD0dA35296`），说明账户钱包缺少 CTF
@@ -280,7 +293,9 @@ Adapter（`0xd91E80cF2E7be2e162c6513ceD06f1dD0dA35296`），说明账户钱包�
 
 **400** `Bad Request`
 
-`invalid expiration` — 订单过期时间已过或无效。
+`invalid expiration`
+表示订单过期时间已过或无效。如果下单请求等待撮合延迟结束，而订单在等待期间过期，原因会显示为
+`order expired while held for the market's taker delay`。
 
 **400** `Bad Request`
 
@@ -288,7 +303,10 @@ Adapter（`0xd91E80cF2E7be2e162c6513ceD06f1dD0dA35296`），说明账户钱包�
 
 **400** `Bad Request`
 
-`order match delayed due to market conditions`
+`order match delayed due to market
+    conditions`。如果下单请求等待延迟结束，而订单在恢复撮合时失败，可能的原因包括
+`order failed risk checks when released` 和 `market was cleared while the
+    order was held`。
 
 **400** `Bad Request`
 
@@ -341,7 +359,7 @@ Fill-or-Kill 订单无法被现有流动性完全填充，整个订单被拒绝�
 
 ## 取消订单
 
-取消订单端点的错误。
+如果取消响应在 `not_canceled` 中列出某个订单，且原因为 `could not cancel order`，请先确认订单是否仍在挂单，再决定是否重试。
 
 ### DELETE order
 
@@ -378,7 +396,7 @@ Fill-or-Kill 订单无法被现有流动性完全填充，整个订单被拒绝�
 
 ## 查询订单
 
-查询订单端点的错误。
+请使用文档中的路径，末尾不要加斜杠。例如，`GET /data/orders/` 返回 `404`。订单 ID、`market` 或 `asset_id` 格式错误时，请求可能返回 HTTP `400` 和纯文本错误消息。
 
 ### GET order by ID
 

@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/perpetuals/opt-in-or-out
 api_type: REST
-updated_at: 2026-12-16 18:54:34.004949
+updated_at: 2026-12-17 18:53:44.316444
 ---
 
 # Opt In or Out of Multi Asset Collateral

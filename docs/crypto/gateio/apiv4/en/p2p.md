@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/p2p
 api_type: REST
-updated_at: 2026-12-16 18:55:36.207112
+updated_at: 2026-12-17 18:54:42.814954
 ---
 
 # P2p
@@ -4211,6 +4211,1155 @@ Code samples
 
 #  Schemas
 
+##  P2pChatListResponse
+
+P2pChatListResponse
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+timestamp | number | Optional |  |   
+method | string | Optional |  |   
+code | integer | Optional |  |   
+message | string | Optional |  |   
+data | object | Optional |  |   
+version | string | Optional |  |   
+  
+**data**
+
+P2pChatListResult
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+messages | array | Optional |  | Message List  
+memo | string | Optional |  | Payment tip (displayed on homepage only)  
+has_history | boolean | Optional |  | Whether historical records exist  
+txid | integer | Optional |  | Order ID  
+SRVTM | integer | Optional |  | Timestamp of the latest message.  
+order_status | string | Optional |  | Raw order status in DB; typical values: `OPEN`, `PAID`, `LOCKED`, `ACCEPT`, `BCLOSED`, `CANCEL`, `BECANCEL`, `SCLOSED`, `SCANCEL`.  
+  
+**data / messages**
+
+Message List
+
+Type | Constraints  
+---|---  
+array |   
+  
+**data / messages / items**
+
+P2pChatMessage
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+is_sell | integer | Optional |  | Whether the current user is the seller. `1`: yes; `0`: no.  
+msg_type | integer | Optional |  | Message type: `0` text; `1` file; `2` template; `3` order-share; `4` payment-share; `5` status update.  
+msg | string | Optional |  | Message content; for file messages, usually URL or file key.  
+username | string | Optional |  | Message sender username  
+timest | integer | Optional |  | Message timestamp  
+msg_obj | object | Optional |  |   
+uid | string | Optional |  | Sender's crypto UID; system messages may use `System` or an empty string.  
+type | integer | Optional |  | Display type: `1` file message; `2` system message.  
+pic | string | Optional |  | File link  
+file_key | string | Optional |  | File key  
+file_type | string | Optional |  | File type: `image` for images, `video` for videos.  
+risk_type | integer | Optional | enum: [1] | Risk control display type. 1: off-platform traffic diversion risk; returned when a text message hits risk control  
+toast_msg | string | Optional |  | Risk control prompt message; returned only when risk_type=1  
+  
+**data / messages / items / msg_obj**
+
+P2pChatMessagePayload
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+status | string | Optional |  | Order status when sending a message. Typical values: `OPEN`, `PAID`, `LOCKED`, `ACCEPT`, `BCLOSED`, `CANCEL`, `BECANCEL`, `SCLOSED`, `SCANCEL`.  
+text | string | Optional |  | Message content  
+payment_voucher | array | Optional |  | Payment voucher  
+reason_id | integer | Optional |  | Cancel reason ID. `1` no longer want to buy; `2` cannot reach seller; `3` will not pay; `4` seller account not real; `5` payout account issue; `6` price mismatch; `7` mutually agreed cancel; `8` poor communication; `9` other; `10` seller cannot release with refund; `11` terms not met; `12` seller payout risk-controlled.  
+toast_id | integer | Optional |  | Cancellation reason popup  
+reason_memo | string | Optional |  | Cancel reason description.  
+cancel_time | integer | Optional |  | Cancellation time  
+seller_confirm | integer | Optional |  | Seller confirmation of cancel reason: `0` pending; `1` confirmed; `2` rejected.  
+id | string | Optional |  | Payment method information ID  
+account_des | string | Optional |  | Payment method description  
+pay_type | string | Optional |  | Payment method type  
+file | string | Optional |  | Payment method file link  
+file_key | string | Optional |  | Payment method file key  
+account | string | Optional |  | Payment account or masked payment account.  
+memo | string | Optional |  | Payment method note  
+code | string | Optional |  | Payment method code  
+memo_ext | string | Optional |  | Payment method additional note  
+trade_tips | string | Optional |  | Payment method tip  
+real_name | string | Optional |  | Payment method username  
+is_delete | integer | Optional |  | Whether the payment method was deleted. `1`: deleted; `0`: not deleted.  
+pay_name | string | Optional |  | Payment method full name  
+  
+**data / messages / items / msg_obj / payment_voucher**
+
+Payment voucher
+
+Type | Constraints  
+---|---  
+array |   
+  
+**data / messages / items / msg_obj / payment_voucher / items**
+
+Type | Constraints  
+---|---  
+string |   
+      
+    
+    {
+      "timestamp": 0,
+      "method": "string",
+      "code": 0,
+      "message": "string",
+      "data": {
+        "messages": [
+          {}
+        ],
+        "memo": "string",
+        "has_history": true,
+        "txid": 0,
+        "SRVTM": 0,
+        "order_status": "string"
+      },
+      "version": "string"
+    }
+    
+    
+
+##  CancelOrder
+
+Cancel order request
+
+Type | Constraints  
+---|---  
+object | required: ["txid"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+txid | string | Required |  | Order ID  
+reason_id | string | Optional |  | Cancel reason ID. `1` no longer want to buy; `2` cannot reach seller; `3` will not pay; `4` seller account not real; `5` payout account issue; `6` price mismatch; `7` mutually agreed cancel; `8` poor communication; `9` other; `10` seller cannot release with refund; `11` terms not met; `12` seller payout risk-controlled.  
+reason_memo | string | Optional |  | Extra cancel notes when `reason_id` is `9` or explanation is required.  
+      
+    
+    {
+      "txid": "40000001",
+      "reason_id": "1",
+      "reason_memo": "Canceled after agreement with the counterparty"
+    }
+    
+    
+
+##  AdsDetailRequest
+
+Get ad details request
+
+Type | Constraints  
+---|---  
+object | required: ["adv_no"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+adv_no | string | Required |  | Advertisement ID.  
+      
+    
+    {
+      "adv_no": "2124000001"
+    }
+    
+    
+
+##  SetMerchantWorkHoursRequest
+
+Request to set merchant working status or custom working hours
+
+Type | Constraints  
+---|---  
+object | required: ["work_status"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+work_status | integer | Required | enum: [0,1,2] | Working status. 0: resting, 1: working, 2: using custom working hours  
+cycle_type | string | Optional | enum: ["Weekly","Daily"] | Custom working cycle; required when work_status is 2  
+day_of_week | string | Optional |  | Weekly working days, comma-separated values 1-7 for Monday to Sunday; required when work_status is 2 and cycle_type is Weekly  
+time_zone | string | Optional |  | UTC timezone offset, ranging from -12 to +14; required when work_status is 2  
+start_time | string | Optional |  | Custom working start time in HH:mm format; required when work_status is 2 and must not be later than end_time  
+end_time | string | Optional |  | Custom working end time in HH:mm format; required when work_status is 2 and must not be earlier than start_time  
+      
+    
+    {
+      "work_status": 2,
+      "cycle_type": "Weekly",
+      "day_of_week": "1,2,3,4,5",
+      "time_zone": "+8",
+      "start_time": "09:00",
+      "end_time": "18:00"
+    }
+    
+    
+
+##  SendChatMessageRequest
+
+Send chat message request
+
+Type | Constraints  
+---|---  
+object | required: ["txid","message"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+txid | integer | Required |  | Order ID  
+type | integer | Optional | enum: [0,1] | Message type: 0 for text, 1 for files. Defaults to 0 when omitted.  
+message | string | Required |  | Message content. For type=0, provide text up to 500 characters. Off-platform solicitation risk checks may return risk_type=1 and toast_msg. For type=1, after a successful S3 upload, provide the file_key returned by pre_upload_chat_file.  
+      
+    
+    {
+      "txid": 40000001,
+      "type": 0,
+      "message": "Payment completed, please check"
+    }
+    
+    
+
+##  P2pTransactionDetailResponse
+
+P2pTransactionDetailResponse
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+timestamp | number | Optional |  |   
+method | string | Optional |  |   
+code | integer | Optional |  |   
+message | string | Optional |  |   
+data | object | Optional |  |   
+version | string | Optional |  |   
+  
+**data**
+
+P2pTransactionDetail
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+is_sell | integer | Optional |  | Whether the current user is the seller. `1`: yes; `0`: no.  
+txid | integer | Optional |  | Order ID (txid).  
+orderid | integer | Optional |  | ID of the posted order (orderid).  
+timest | integer | Optional |  | Order creation timestamp  
+last_pay_time | integer | Optional |  | Payment deadline  
+remain_pay_time | integer | Optional |  | Seconds left to pay; `<= 0` means overdue.  
+currency_type | string | Optional |  | Cryptocurrency symbol.  
+want_type | string | Optional |  | Fiat currency  
+symbol | string | Optional |  | Fiat currency symbol  
+rate | string | Optional |  | Order price in `want_type` units.  
+amount | string | Optional |  | Order size in cryptocurrency.  
+total | string | Optional |  | Total fiat amount of the order.  
+status | string | Optional |  | Display status: `unpay` unpaid; `hide_payment` unpaid with payment info hidden; `paid` buyer paid; `unconfirmed` awaiting seller confirmation; `locked` locked; `finished` done; `cancel` canceled; `expired` expired; `bclosed` arbitration filled; `sclosed` arbitration canceled.  
+reason_id | string | Optional |  | Cancel reason ID; empty string means none. Examples: `1` no longer want to buy; `2` cannot reach seller; `3` will not pay; `4` seller did not provide a real account; `6` price/amount mismatch; `9` other; `10` seller cannot release and refund issued; `11` terms not met; `12` seller payout account risk-controlled.  
+reason_desc | string | Optional |  | Cancel reason description.  
+cancel_time | string | Optional |  | Cancellation time  
+in_appeal | integer | Optional |  | Whether a dispute is active. `1`: yes; `0`: no.  
+dispute_time | integer | Optional |  | Earliest timestamp when a dispute may be opened.  
+cancelable | integer | Optional |  | Whether cancellation is allowed. `1`: yes; `0`: no.  
+hide_payment | integer | Optional |  | Whether payment methods are hidden. `1`: hidden; `0`: visible.  
+trade_tips | string | Optional |  | Trading terms  
+show_bank | string | Optional |  | Whether to show bank transfer details. `1`: show; `0`: hide.  
+bankname | string | Optional |  | Bank name  
+bankbranch | string | Optional |  | Bank branch name  
+bankid | string | Optional |  | Bank account or masked account.  
+bank_holder_realname | string | Optional |  | Bank cardholder name  
+show_ali | string | Optional |  | Whether to show Alipay details. `1`: show; `0`: hide.  
+aliname | string | Optional |  | Alipay account name  
+is_alicode | integer | Optional |  | Whether an Alipay QR exists. `1`: yes; `0`: no.  
+show_wechat | string | Optional |  | Whether to show WeChat details. `1`: show; `0`: hide.  
+wename | string | Optional |  | WeChat account name  
+show_others | string | Optional |  | Whether to show other payment methods. `1`: show; `0`: hide.  
+pay_others | array | Optional |  | Other payment methods  
+sel_paytype | string | Optional |  | Selected payment type for this order, e.g. `bank`, `alipay`, `wechat`, `paypal`, `swift`, `wu`.  
+its_uid | string | Optional |  | Counterparty crypto UID.  
+its_nickname | string | Optional |  | Counterparty nickname  
+its_realname | string | Optional |  | Counterparty real name or verified display name.  
+have_traded | integer | Optional |  | Whether you traded with the counterparty before. `1`: yes; `0`: no.  
+appeal_allow_cancel | integer | Optional |  | Whether the dispute can be withdrawn. `1`: allowed; `0`: not allowed.  
+appeal_verdict_has_open | string | Optional |  | Dispute outcome or in-dispute notice text.  
+im_unread | integer | Optional |  | Unread chat message count.  
+payment_voucher_url | array | Optional |  | Payment voucher  
+timest_paid | integer | Optional |  | Timestamp when the buyer confirmed payment.  
+own_realname | string | Optional |  | Current user's real name or verified display name.  
+order_type | integer | Optional |  | Order type: `1` standard; `2` partner; `3` flash swap; `4` Web3.  
+is_show_receive | integer | Optional |  | Whether to show confirm-receipt during dispute. `1`: show; `0`: hide.  
+show_seller_contact_info | boolean | Optional |  | Whether to display seller contact information  
+supported_pay_types | array | Optional |  | Supported payment method types for the order, e.g. `bank`, `alipay`, `wechat`, `paypal`, `swift`, `wu`.  
+  
+**data / pay_others**
+
+Other payment methods
+
+Type | Constraints  
+---|---  
+array |   
+  
+**data / pay_others / items**
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+id | string | Optional |  | Payment method record ID.  
+account_des | string | Optional |  | Payment method description  
+pay_type | string | Optional |  | Payment method type  
+account | string | Optional |  | Payment account or masked account.  
+memo | string | Optional |  | Payment note or memo.  
+trade_tips | string | Optional |  | Payment instructions or tips.  
+pay_name | string | Optional |  | Display name of the payment method.  
+  
+**data / payment_voucher_url**
+
+Payment voucher
+
+Type | Constraints  
+---|---  
+array |   
+  
+**data / payment_voucher_url / items**
+
+Type | Constraints  
+---|---  
+string |   
+  
+**data / supported_pay_types**
+
+Supported payment method types for the order, e.g. `bank`, `alipay`, `wechat`, `paypal`, `swift`, `wu`.
+
+Type | Constraints  
+---|---  
+array |   
+  
+**data / supported_pay_types / items**
+
+Type | Constraints  
+---|---  
+string |   
+      
+    
+    {
+      "timestamp": 0,
+      "method": "string",
+      "code": 0,
+      "message": "string",
+      "data": {
+        "is_sell": 0,
+        "txid": 0,
+        "orderid": 0,
+        "timest": 0,
+        "last_pay_time": 0,
+        "remain_pay_time": 0,
+        "currency_type": "string",
+        "want_type": "string",
+        "symbol": "string",
+        "rate": "string",
+        "amount": "string",
+        "total": "string",
+        "status": "string",
+        "reason_id": "string",
+        "reason_desc": "string",
+        "cancel_time": "string",
+        "in_appeal": 0,
+        "dispute_time": 0,
+        "cancelable": 0,
+        "hide_payment": 0,
+        "trade_tips": "string",
+        "show_bank": "string",
+        "bankname": "string",
+        "bankbranch": "string",
+        "bankid": "string",
+        "bank_holder_realname": "string",
+        "show_ali": "string",
+        "aliname": "string",
+        "is_alicode": 0,
+        "show_wechat": "string",
+        "wename": "string",
+        "show_others": "string",
+        "pay_others": [
+          {}
+        ],
+        "sel_paytype": "string",
+        "its_uid": "string",
+        "its_nickname": "string",
+        "its_realname": "string",
+        "have_traded": 0,
+        "appeal_allow_cancel": 0,
+        "appeal_verdict_has_open": "string",
+        "im_unread": 0,
+        "payment_voucher_url": [
+          "string"
+        ],
+        "timest_paid": 0,
+        "own_realname": "string",
+        "order_type": 0,
+        "is_show_receive": 0,
+        "show_seller_contact_info": true,
+        "supported_pay_types": [
+          "string"
+        ]
+      },
+      "version": "string"
+    }
+    
+    
+
+##  PreUploadChatFileRequest
+
+Request credentials for a direct chat file upload
+
+Type | Constraints  
+---|---  
+object | required: ["content_type"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+content_type | string | Required | enum: ["image/jpeg","image/jpg","image/png","image/webp","video/mp4"] | File MIME type.  
+      
+    
+    {
+      "content_type": "image/png"
+    }
+    
+    
+
+##  P2pAdsUpdateStatusResponse
+
+P2pAdsUpdateStatusResponse
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+timestamp | number | Optional |  |   
+method | string | Optional |  |   
+code | integer | Optional |  |   
+message | string | Optional |  |   
+data | object | Optional |  |   
+version | string | Optional |  |   
+  
+**data**
+
+P2pAdsUpdateStatusResult
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+status | integer | Optional |  | Ad status after update: `1` listed; `3` delisted; `4` closed.  
+      
+    
+    {
+      "timestamp": 0,
+      "method": "string",
+      "code": 0,
+      "message": "string",
+      "data": {
+        "status": 0
+      },
+      "version": "string"
+    }
+    
+    
+
+##  P2pMyAdsListResponse
+
+P2pMyAdsListResponse
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+timestamp | number | Optional |  |   
+method | string | Optional |  |   
+code | integer | Optional |  |   
+message | string | Optional |  |   
+data | object | Optional |  |   
+version | string | Optional |  | Version number  
+  
+**data**
+
+P2pMyAdsListResult
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+lists | array | Optional |  |   
+  
+**data / lists**
+
+Type | Constraints  
+---|---  
+array |   
+  
+**data / lists / items**
+
+P2pMyAd
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+type | string | Optional |  | Ad side: `buy` buy-crypto ad; `sell` sell-crypto ad.  
+rate | string | Optional |  | Price  
+original_rate | string | Optional |  | Original price  
+amount | string | Optional |  | Remaining crypto amount on the ad.  
+total | string | Optional |  | Remaining fiat amount of ad  
+limit_total | string | Optional |  | Single order limit range (cryptocurrency)  
+limit_fiat | string | Optional |  | Single order limit range (fiat)  
+min_amount | string | Optional |  | Minimum quantity per order  
+max_amount | string | Optional |  | Maximum quantity per order  
+pay_type_num | string | Optional |  | Payment method ID list  
+pay_type_json | string | Optional |  | JSON map of payment type -> payment method ID.  
+expire_min | string | Optional |  | Ad expiration time (minutes)  
+tier_limit | string | Optional |  | VIP limit  
+advertisers_limit | integer | Optional |  | Whether trading with the advertiser is restricted. `0`: no; `1`: yes.  
+reg_time_limit | integer | Optional |  | Registration time limit  
+verified_limit | integer | Optional |  | KYC level limit  
+min_completed_limit | integer | Optional |  | Minimum limit of completed orders by counterparty  
+max_completed_limit | integer | Optional |  | Maximum limit of completed orders by counterparty  
+user_country_limit | integer | Optional |  | KYC nationality restriction  
+completed_rate_limit | number | Optional |  | 30-day completion rate limit  
+user_orders_limit | integer | Optional |  | Maximum order limit for counterparty  
+hide_payment | string | Optional |  | Whether payment methods are hidden. `1`: hidden; `0`: visible.  
+currencyType | string | Optional |  | Cryptocurrency symbol.  
+want_type | string | Optional |  | Fiat currency  
+trade_tips | string | Optional |  | Trading terms  
+new_hand | integer | Optional |  | Special ad type. `0` normal; `1` newcomer guide; `2` newcomer discount; `3` featured promo; `4` KOL ad; `5` coupon ad.  
+id | string | Optional |  | Advertisement ID.  
+status | string | Optional |  | Ad status: `OPEN` listed; `OFFLIN` delisted; `CLOSED` closed; `CANCEL` canceled.  
+locked_amount | string | Optional |  | Ad frozen amount  
+hide_rate | string | Optional |  | Hidden price  
+is_out_time | integer | Optional |  | Whether the ad timed out. `1`: timed out; `0`: not yet.  
+rate_ref_id | integer | Optional |  | Floating reference: `1` platform; `2` Gate; `3` spot; `<= 0` means fixed price.  
+rate_offset | string | Optional |  | Floating ratio  
+rate_fixed | integer | Optional |  | Price type: `0` floating; `1` fixed.  
+float_trend | integer | Optional |  | Floating direction: `0` markup; `1` markdown.  
+in_dispute | integer | Optional |  | Whether the ad had a disputed trade. `1`: yes; `0`: no.  
+auto_reply | string | Optional |  | Auto reply data  
+timestamp | integer | Optional |  | Ad creation time  
+is_hedge | integer | Optional |  | Whether auto-delegation is enabled. `1`: yes; `0`: no.  
+      
+    
+    {
+      "timestamp": 0,
+      "method": "string",
+      "code": 0,
+      "message": "string",
+      "data": {
+        "lists": [
+          {}
+        ]
+      },
+      "version": "string"
+    }
+    
+    
+
+##  P2pTransactionActionResponse
+
+P2pTransactionActionResponse
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+timestamp | number | Optional |  | Response timestamp.  
+method | string | Optional |  | Placeholder for request method.  
+code | integer | Optional |  | Response code, 0 means success  
+message | string | Optional |  | Response message  
+data | object | Optional |  | Empty object on success.  
+version | string | Optional |  | API version.  
+      
+    
+    {
+      "timestamp": 0,
+      "method": "string",
+      "code": 0,
+      "message": "string",
+      "data": {},
+      "version": "string"
+    }
+    
+    
+
+##  GetCounterpartyUserInfoRequest
+
+Get counterparty user info request
+
+Type | Constraints  
+---|---  
+object | required: ["biz_uid"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+biz_uid | string | Required |  | Counterparty crypto UID from order list or detail field `its_uid`.  
+      
+    
+    {
+      "biz_uid": "biz_uid_demo_9f3a7c"
+    }
+    
+    
+
+##  ConfirmReceipt
+
+Confirm receipt request
+
+Type | Constraints  
+---|---  
+object | required: ["txid"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+txid | string | Required |  | Order ID  
+      
+    
+    {
+      "txid": "40000001"
+    }
+    
+    
+
+##  PlaceBizPushOrder
+
+Place ad order request
+
+Type | Constraints  
+---|---  
+object | required: ["currencyType","exchangeType","type","unitPrice","number","payType"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+currencyType | string | Required |  | Cryptocurrency symbol.  
+exchangeType | string | Required |  | Fiat currency  
+type | string | Required | enum: ["0","1","2","3"] | Ad operation type. `0`: publish sell ad; `1`: publish buy ad; `2`: edit sell ad; `3`: edit buy ad.  
+unitPrice | string | Required |  | Per-unit price in fixed-price mode.  
+number | string | Required |  | Ad amount priced in `currencyType`.  
+payType | string | Required |  | Payment types enabled for the ad, comma-separated; values can be obtained from `pay_type` in the payment method list, e.g. `bank`, `alipay`, `wechat`, `paypal`, `swift`, `wu`. `pay_type_json` uses the types in this field as keys to specify the corresponding payment accounts.  
+pay_type_json | string | Optional |  | JSON string of specific payment accounts corresponding to `payType`. Each key is a payment type listed in `payType`, and each value is the current user's payment method ID for that type. For example, when `payType` is `bank,swift`, this field can be {"bank":"10001","swift":"10002"}.  
+rateFixed | string | Optional |  | Price type: `0` floating; `1` fixed.  
+oid | string | Optional |  | Pass ad ID when editing; omit or empty when publishing a new ad.  
+minAmount | string | Optional |  | Minimum quantity per order, denominated by currencyType; required when limitBasis is not passed or is 0  
+maxAmount | string | Optional |  | Maximum quantity per order, denominated by currencyType; required when limitBasis is not passed or is 0  
+limitBasis | integer | Optional | enum: [0,1] | Trading limit unit. 0: by crypto quantity, 1: by fiat amount; defaults to 0 when not passed for a new ad. The limit unit of an existing ad cannot be changed when editing; a fiat-limit ad must keep passing 1 when edited  
+fiatMinAmount | string | Optional |  | Minimum amount per order, denominated by exchangeType; required when limitBasis is 1  
+fiatMaxAmount | string | Optional |  | Maximum amount per order, denominated by exchangeType; required when limitBasis is 1, and must not exceed the total fiat value of the ad quantity converted at the price  
+tierLimit | string | Optional |  | Minimum counterparty VIP level; `0` means no requirement.  
+verifiedLimit | string | Optional |  | Minimum counterparty verification level; `0` means no limit.  
+regTimeLimit | string | Optional |  | Minimum counterparty account age in days; `0` means no limit.  
+advertisersLimit | string | Optional |  | Whether trading with the advertiser is restricted. `0`: no; `1`: yes.  
+polymarket_limit | integer | Optional | enum: [0,1] | Whether to restrict trading with Polymarket users. 0: no restriction, 1: restricted  
+expire_min | string | Optional |  | Payment timeout in minutes.  
+trade_tips | string | Optional |  | Advertisement trade terms displayed to ordering users; goes through off-platform traffic diversion risk control on submission, and when hit, the advertisement is not saved and code 70305102 is returned  
+auto_reply | string | Optional |  | Auto reply content after order creation; goes through off-platform traffic diversion risk control on submission, and when hit, the advertisement is not saved and code 70305102 is returned  
+min_completed_limit | string | Optional |  | Minimum completed orders for counterparty; `-1` unlimited.  
+max_completed_limit | string | Optional |  | Maximum completed orders for counterparty; `-1` unlimited.  
+completed_rate_limit | string | Optional |  | Counterparty minimum 30-day completion rate; `-1` means no limit.  
+user_country_limit | string | Optional |  | KYC nationality restriction; `-1` means no restriction.  
+user_order_limit | string | Optional |  | Maximum concurrent orders allowed for the counterparty. `-1`: unlimited.  
+rateReferenceId | string | Optional |  | Floating price reference. `1`: platform reference; `2`: Gate reference; `3`: spot reference.  
+rateOffset | string | Optional |  | Absolute floating offset ratio, e.g. `0.5` means 0.5%.  
+float_trend | string | Optional |  | Floating direction: `0` markup; `1` markdown.  
+team_payment_uid | string | Optional |  | Team payee UID; optional for non-team merchants.  
+      
+    
+    {
+      "currencyType": "USDT",
+      "exchangeType": "USD",
+      "type": "0",
+      "unitPrice": "1.1",
+      "number": "100",
+      "payType": "bank,swift",
+      "pay_type_json": "{\"bank\":\"10001\",\"swift\":\"10002\"}",
+      "rateFixed": "1",
+      "oid": "2124000001",
+      "minAmount": "10",
+      "maxAmount": "500",
+      "limitBasis": 1,
+      "fiatMinAmount": "100",
+      "fiatMaxAmount": "1000",
+      "tierLimit": "0",
+      "verifiedLimit": "0",
+      "regTimeLimit": "0",
+      "advertisersLimit": "0",
+      "polymarket_limit": 0,
+      "expire_min": "20",
+      "trade_tips": "Please pay from an account under your own name",
+      "auto_reply": "Please tap Paid after completing the transfer",
+      "min_completed_limit": "-1",
+      "max_completed_limit": "-1",
+      "completed_rate_limit": "-1",
+      "user_country_limit": "-1",
+      "user_order_limit": "-1",
+      "rateReferenceId": "3",
+      "rateOffset": "0.5",
+      "float_trend": "0",
+      "team_payment_uid": "1000001"
+    }
+    
+    
+
+##  GetPendingTransactionListRequest
+
+Get pending transaction list request
+
+Type | Constraints  
+---|---  
+object | required: ["crypto_currency","fiat_currency"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+crypto_currency | string | Required |  | Cryptocurrency symbol.  
+fiat_currency | string | Required |  | Fiat currency  
+order_tab | string | Optional | enum: ["pending","dispute"] | Order tab: `pending` in progress (`OPEN`, `PAID`, `LOCKED`, `TEMP`); `dispute` in dispute; default `pending`.  
+select_type | string | Optional |  | Order side filter: `buy` buy orders; `sell` sell orders; empty: all.  
+status | string | Optional |  | Order status filter. `open` unpaid (`OPEN`); `paid` paid (`PAID`); `locked` locked (`LOCKED`);  
+`dispute` in dispute; empty or omitted uses the default range for `order_tab`.  
+txid | integer | Optional |  | Order ID  
+start_time | integer | Optional |  | Start timestamp, default is 00:00 89 days ago  
+end_time | integer | Optional |  | End timestamp, default is 23:59:59 today  
+      
+    
+    {
+      "crypto_currency": "USDT",
+      "fiat_currency": "USD",
+      "order_tab": "pending",
+      "select_type": "sell",
+      "status": "open",
+      "txid": 40000001,
+      "start_time": 1764547200,
+      "end_time": 1767139199
+    }
+    
+    
+
+##  P2pPaymentMethodsResponse
+
+P2pPaymentMethodsResponse
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+timestamp | number | Optional |  |   
+method | string | Optional |  |   
+code | integer | Optional |  |   
+message | string | Optional |  |   
+data | array | Optional |  |   
+version | string | Optional |  |   
+  
+**data**
+
+Type | Constraints  
+---|---  
+array |   
+  
+**data / items**
+
+P2pPaymentMethodGroup
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+pay_type | string | Optional |  | Payment method type  
+pay_name | string | Optional |  | Payment method name  
+ids | array | Optional |  | User's currently bound payment method (primary key ID)  
+list | array | Optional |  |   
+  
+**data / items / ids**
+
+User's currently bound payment method (primary key ID)
+
+Type | Constraints  
+---|---  
+array |   
+  
+**data / items / ids / items**
+
+Type | Constraints  
+---|---  
+integer |   
+  
+**data / items / list**
+
+Type | Constraints  
+---|---  
+array |   
+  
+**data / items / list / items**
+
+P2pPaymentMethodAccount
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+uid | integer | Optional |  | useruID  
+bankid | string | Optional |  | User's currently bound payment method (primary key ID)  
+nickname | integer | Optional |  | Cardholder UID  
+bankname | string | Optional |  | Bank name  
+bankbranch | string | Optional |  | Bank branch name  
+bankcity | string | Optional |  | Bank city  
+bankprov | string | Optional |  | Bank province  
+bankaddr | string | Optional |  | Bank card number or masked card number.  
+bankdesc | string | Optional |  | Bank note  
+hold_uid | integer | Optional |  | Cardholder UID  
+hold_username | string | Optional |  | Cardholder name  
+real_name | string | Optional |  | User verified display name.  
+id | string | Optional |  | User's currently bound payment method (primary key ID)  
+account_des | string | Optional |  | Payment method description  
+pay_type | string | Optional |  | Payment method type  
+file | string | Optional |  | Payment method file link  
+file_key | string | Optional |  | Payment method file key  
+account | string | Optional |  | Payment account or masked payment account.  
+memo | string | Optional |  | Payment method note  
+code | string | Optional |  | Payment method code  
+memo_ext | string | Optional |  | Payment method additional note  
+trade_tips | string | Optional |  | Payment method transaction information  
+      
+    
+    {
+      "timestamp": 0,
+      "method": "string",
+      "code": 0,
+      "message": "string",
+      "data": [
+        {
+          "pay_type": "string",
+          "pay_name": "string",
+          "ids": [],
+          "list": []
+        }
+      ],
+      "version": "string"
+    }
+    
+    
+
+##  P2pMerchantWorkHoursResponse
+
+P2pMerchantWorkHoursResponse
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+timestamp | number | Optional |  | Response timestamp.  
+method | string | Optional |  | Placeholder for request method.  
+code | integer | Optional |  | Response code, 0 means success  
+message | string | Optional |  | Response message  
+data | object | Optional |  |   
+version | string | Optional |  | API version.  
+  
+**data**
+
+P2pMerchantWorkHours
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+work_status | integer | Optional | enum: [0,1,2,3] | Merchant's current working status. 0: normal resting, 1: normal working, 2: custom resting, 3: custom working  
+      
+    
+    {
+      "timestamp": 0,
+      "method": "string",
+      "code": 0,
+      "message": "string",
+      "data": {
+        "work_status": 0
+      },
+      "version": "string"
+    }
+    
+    
+
+##  AdsUpdateStatus
+
+Ad status update request
+
+Type | Constraints  
+---|---  
+object | required: ["adv_no","adv_status"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+adv_no | integer | Required |  | Advertisement ID.  
+adv_status | integer | Required | enum: [1,3,4] | Ad status. `1`: listed; `3`: delisted; `4`: closed.  
+      
+    
+    {
+      "adv_no": 2124000001,
+      "adv_status": 3
+    }
+    
+    
+
+##  GetTransactionDetailsRequest
+
+Get transaction details request
+
+Type | Constraints  
+---|---  
+object | required: ["txid"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+txid | integer | Required |  | Order ID  
+channel | string | Optional |  | Channel tag: omit or empty for normal P2P; use `web3` for Web3 orders.  
+      
+    
+    {
+      "txid": 40000001,
+      "channel": ""
+    }
+    
+    
+
+##  P2pCounterpartyUserInfoResponse
+
+P2pCounterpartyUserInfoResponse
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+timestamp | number | Optional |  |   
+method | string | Optional |  |   
+code | integer | Optional |  |   
+message | string | Optional |  |   
+data | object | Optional |  |   
+version | string | Optional |  |   
+  
+**data**
+
+P2pCounterpartyUserInfo
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+user_timest | string | Optional |  | User registration time (formatted string)  
+email_verified | string | Optional |  | Whether email is verified. `1`: yes; `0`: no.  
+verified | string | Optional |  | Whether KYC is completed. `1`: yes; `0`: no.  
+has_phone | string | Optional |  | Whether a phone number is bound. `1`: yes; `0`: no.  
+user_name | string | Optional |  | Username  
+user_note | string | Optional |  | User note information  
+complete_transactions | string | Optional |  | Total completed orders  
+paid_transactions | string | Optional |  | Number of completed buy orders  
+accepted_transactions | string | Optional |  | Number of completed sell orders  
+transactions_used_time | string | Optional |  | Average time to confirm receipt  
+cancelled_used_time_month | string | Optional |  | Cancellation time in last 30 days  
+complete_transactions_month | string | Optional |  | Number of completed orders in last 30 days  
+complete_rate_month | number | Optional |  | Completion rate in last 30 days  
+is_follow | integer | Optional |  | Whether you follow this user. `1`: yes; `0`: no.  
+have_traded | integer | Optional |  | Whether you have traded with this user before. `1`: yes; `0`: no.  
+biz_uid | string | Optional |  | Encrypted UID  
+registration_days | integer | Optional |  | Registration days  
+first_trade_days | integer | Optional |  | Days since first trade  
+trade_versatile | boolean | Optional |  | Single user or composite user  
+      
+    
+    {
+      "timestamp": 0,
+      "method": "string",
+      "code": 0,
+      "message": "string",
+      "data": {
+        "user_timest": "string",
+        "email_verified": "string",
+        "verified": "string",
+        "has_phone": "string",
+        "user_name": "string",
+        "user_note": "string",
+        "complete_transactions": "string",
+        "paid_transactions": "string",
+        "accepted_transactions": "string",
+        "transactions_used_time": "string",
+        "cancelled_used_time_month": "string",
+        "complete_transactions_month": "string",
+        "complete_rate_month": 0,
+        "is_follow": 0,
+        "have_traded": 0,
+        "biz_uid": "string",
+        "registration_days": 0,
+        "first_trade_days": 0,
+        "trade_versatile": true
+      },
+      "version": "string"
+    }
+    
+    
+
+##  ConfirmPayment
+
+Confirm payment request
+
+Type | Constraints  
+---|---  
+object | required: ["txid"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+txid | string | Required |  | Order ID  
+payment_method | string | Optional |  | Payment type used for this payment; optional but must be among order-supported types. Use `supported_pay_types` on the order or `pay_type` list, e.g. `bank`, `alipay`, `wechat`, `paypal`, `swift`, `wu`.  
+      
+    
+    {
+      "txid": "40000001",
+      "payment_method": "bank"
+    }
+    
+    
+
+##  AdsListRequest
+
+Get market ads list request
+
+Type | Constraints  
+---|---  
+object | required: ["asset","fiat_unit","trade_type"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+asset | string | Required |  | Cryptocurrency symbol.  
+fiat_unit | string | Required |  | Fiat currency  
+trade_type | string | Required |  | Ad side: `buy` buy-crypto ad; `sell` sell-crypto ad.  
+      
+    
+    {
+      "asset": "USDT",
+      "fiat_unit": "USD",
+      "trade_type": "sell"
+    }
+    
+    
+
 ##  GetCompletedTransactionListRequest
 
 Get completed/historical transaction list request
@@ -4253,54 +5402,205 @@ per_page | integer | Optional |  | Orders per page; default 10, max 200.
     
     
 
-##  SetMerchantWorkHoursRequest
+##  P2pTransactionListResponse
 
-Request to set merchant working status or custom working hours
+P2pTransactionListResponse
 
 Type | Constraints  
 ---|---  
-object | required: ["work_status"]  
+object |   
   
 **Properties**
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-work_status | integer | Required | enum: [0,1,2] | Working status. 0: resting, 1: working, 2: using custom working hours  
-cycle_type | string | Optional | enum: ["Weekly","Daily"] | Custom working cycle; required when work_status is 2  
-day_of_week | string | Optional |  | Weekly working days, comma-separated values 1-7 for Monday to Sunday; required when work_status is 2 and cycle_type is Weekly  
-time_zone | string | Optional |  | UTC timezone offset, ranging from -12 to +14; required when work_status is 2  
-start_time | string | Optional |  | Custom working start time in HH:mm format; required when work_status is 2 and must not be later than end_time  
-end_time | string | Optional |  | Custom working end time in HH:mm format; required when work_status is 2 and must not be earlier than start_time  
+timestamp | number | Optional |  |   
+method | string | Optional |  |   
+code | integer | Optional |  |   
+message | string | Optional |  |   
+data | object | Optional |  |   
+version | string | Optional |  |   
+  
+**data**
+
+P2pTransactionListResult
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+list | array | Optional |  |   
+trans_time | array | Optional |  | Countdown time  
+count | integer | Optional |  | Number of orders  
+exported_num | integer | Optional |  | Export count  
+  
+**data / list**
+
+Type | Constraints  
+---|---  
+array |   
+  
+**data / list / items**
+
+P2pTransactionListItem
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+type_buy | integer | Optional |  | Order side from current user's view. `1`: buy; `0`: sell.  
+timest | string | Optional |  | Creation time of order  
+timest_expire | string | Optional |  | Order expiration time  
+timestamp | integer | Optional |  | Order creation timestamp  
+rate | string | Optional |  | Order price in fiat currency.  
+amount | string | Optional |  | Order size in cryptocurrency.  
+total | string | Optional |  | Total fiat amount of the order.  
+txid | integer | Optional |  | Order ID  
+status | string | Optional |  | Display status: `unpay` awaiting payment; `paid` buyer paid; `unconfirmed` awaiting seller confirmation; `locked` locked; `finished` completed; `cancel` canceled; `expired` expired; `bclosed` arbitration filled; `sclosed` arbitration canceled.  
+its_realname | string | Optional |  | Counterparty real name or verified display name.  
+its_uid | string | Optional |  | Counterparty crypto UID.  
+its_nick | string | Optional |  | Counterparty nickname  
+seller_realname | string | Optional |  | Seller real name or verified display name.  
+buyer_realname | string | Optional |  | Buyer real name or verified display name.  
+cancelable | integer | Optional |  | Whether the order can be canceled. `1`: yes; `0`: no.  
+currency_type | string | Optional |  | Cryptocurrency symbol.  
+want_type | string | Optional |  | Fiat currency  
+hide_payment | integer | Optional |  | Whether payment methods are hidden. `1`: hidden; `0`: visible.  
+sel_paytype | string | Optional |  | Selected payment type for this order, e.g. `bank`, `alipay`, `wechat`, `paypal`, `swift`, `wu`.  
+pay_others | array | Optional |  | Other payment method details; may appear on historical orders.  
+cd_time | integer | Optional |  | Countdown seconds for the current order.  
+order_type | integer | Optional |  | Order type: `1` standard; `2` partner; `3` flash swap; `4` Web3.  
+order_tag | array | Optional |  | Order tags  
+convert_info | object | Optional |  | Flash swap order information  
+  
+**data / list / items / pay_others**
+
+Other payment method details; may appear on historical orders.
+
+Type | Constraints  
+---|---  
+array |   
+  
+**data / list / items / pay_others / items**
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+pay_type | string | Optional |  | Payment method type  
+pay_name | string | Optional |  | Payment method name  
+  
+**data / list / items / order_tag**
+
+Order tags
+
+Type | Constraints  
+---|---  
+array |   
+  
+**data / list / items / order_tag / items**
+
+Type | Constraints  
+---|---  
+string |   
+  
+**data / list / items / convert_info**
+
+P2pTransactionConvertInfo
+
+Flash swap order information
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+convert_type | string | Optional |  | Flash swap target currency  
+convert_status | string | Optional |  | Flash swap order status  
+pre_rate | string | Optional |  | Expected price when placing order  
+rate | string | Optional |  | Execution price  
+pre_fiat_rate | string | Optional |  | Expected fiat price when placing order  
+fiat_rate | string | Optional |  | Fiat price at execution  
+amount | string | Optional |  | Size  
+convert_amount | string | Optional |  | Swap Amount  
+slippage | string | Optional |  | Slippage calculation: slippage = (expected price when placing order - real-time price during auto swap) / expected price when placing order  
+status | string | Optional |  | Flash swap order display status  
+  
+**data / trans_time**
+
+Countdown time
+
+Type | Constraints  
+---|---  
+array |   
+  
+**data / trans_time / items**
+
+P2pTransactionTimeMarker
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+od_time | integer | Optional |  |   
       
     
     {
-      "work_status": 2,
-      "cycle_type": "Weekly",
-      "day_of_week": "1,2,3,4,5",
-      "time_zone": "+8",
-      "start_time": "09:00",
-      "end_time": "18:00"
+      "timestamp": 0,
+      "method": "string",
+      "code": 0,
+      "message": "string",
+      "data": {
+        "list": [
+          {}
+        ],
+        "trans_time": [
+          {}
+        ],
+        "count": 0,
+        "exported_num": 0
+      },
+      "version": "string"
     }
     
     
 
-##  AdsDetailRequest
+##  GetMyselfPaymentRequest
 
-Get ad details request
+Get payment method list request
 
 Type | Constraints  
 ---|---  
-object | required: ["adv_no"]  
+object |   
   
 **Properties**
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-adv_no | string | Required |  | Advertisement ID.  
+fiat | string | Optional |  | Fiat currency; omit to return all available payment methods.  
       
     
     {
-      "adv_no": "2124000001"
+      "fiat": "USD"
     }
     
     
@@ -4434,9 +5734,32 @@ hide_payment | integer | Optional |  | Whether payment methods are hidden. `1`: 
     
     
 
-##  P2pCounterpartyUserInfoResponse
+##  UploadChatFile
 
-P2pCounterpartyUserInfoResponse
+Upload chat file request
+
+Type | Constraints  
+---|---  
+object | required: ["image_content_type","base64_img"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+image_content_type | string | Required | enum: ["image/jpeg","image/jpg","image/png","video/mp4"] | File MIME type: supports `image/jpeg`, `image/jpg`, `image/png`, `video/mp4`.  
+base64_img | string | Required |  | Base64-encoded file content.  
+      
+    
+    {
+      "image_content_type": "image/png",
+      "base64_img": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAAB..."
+    }
+    
+    
+
+##  MyAdsListRequest
+
+Get my ads list request
 
 Type | Constraints  
 ---|---  
@@ -4446,179 +5769,15 @@ object |
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-timestamp | number | Optional |  |   
-method | string | Optional |  |   
-code | integer | Optional |  |   
-message | string | Optional |  |   
-data | object | Optional |  |   
-version | string | Optional |  |   
-  
-**data**
-
-P2pCounterpartyUserInfo
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-user_timest | string | Optional |  | User registration time (formatted string)  
-email_verified | string | Optional |  | Whether email is verified. `1`: yes; `0`: no.  
-verified | string | Optional |  | Whether KYC is completed. `1`: yes; `0`: no.  
-has_phone | string | Optional |  | Whether a phone number is bound. `1`: yes; `0`: no.  
-user_name | string | Optional |  | Username  
-user_note | string | Optional |  | User note information  
-complete_transactions | string | Optional |  | Total completed orders  
-paid_transactions | string | Optional |  | Number of completed buy orders  
-accepted_transactions | string | Optional |  | Number of completed sell orders  
-transactions_used_time | string | Optional |  | Average time to confirm receipt  
-cancelled_used_time_month | string | Optional |  | Cancellation time in last 30 days  
-complete_transactions_month | string | Optional |  | Number of completed orders in last 30 days  
-complete_rate_month | number | Optional |  | Completion rate in last 30 days  
-is_follow | integer | Optional |  | Whether you follow this user. `1`: yes; `0`: no.  
-have_traded | integer | Optional |  | Whether you have traded with this user before. `1`: yes; `0`: no.  
-biz_uid | string | Optional |  | Encrypted UID  
-registration_days | integer | Optional |  | Registration days  
-first_trade_days | integer | Optional |  | Days since first trade  
-trade_versatile | boolean | Optional |  | Single user or composite user  
+asset | string | Optional |  | Crypto asset; omit to skip asset filter.  
+fiat_unit | string | Optional |  | Fiat currency; omit to skip fiat filter.  
+trade_type | string | Optional |  | Ad side: `buy` for buy-crypto ads, `sell` for sell-crypto ads; omit for all sides.  
       
     
     {
-      "timestamp": 0,
-      "method": "string",
-      "code": 0,
-      "message": "string",
-      "data": {
-        "user_timest": "string",
-        "email_verified": "string",
-        "verified": "string",
-        "has_phone": "string",
-        "user_name": "string",
-        "user_note": "string",
-        "complete_transactions": "string",
-        "paid_transactions": "string",
-        "accepted_transactions": "string",
-        "transactions_used_time": "string",
-        "cancelled_used_time_month": "string",
-        "complete_transactions_month": "string",
-        "complete_rate_month": 0,
-        "is_follow": 0,
-        "have_traded": 0,
-        "biz_uid": "string",
-        "registration_days": 0,
-        "first_trade_days": 0,
-        "trade_versatile": true
-      },
-      "version": "string"
-    }
-    
-    
-
-##  PlaceBizPushOrder
-
-Place ad order request
-
-Type | Constraints  
----|---  
-object | required: ["currencyType","exchangeType","type","unitPrice","number","payType"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-currencyType | string | Required |  | Cryptocurrency symbol.  
-exchangeType | string | Required |  | Fiat currency  
-type | string | Required | enum: ["0","1","2","3"] | Ad operation type. `0`: publish sell ad; `1`: publish buy ad; `2`: edit sell ad; `3`: edit buy ad.  
-unitPrice | string | Required |  | Per-unit price in fixed-price mode.  
-number | string | Required |  | Ad amount priced in `currencyType`.  
-payType | string | Required |  | Payment types enabled for the ad, comma-separated; values can be obtained from `pay_type` in the payment method list, e.g. `bank`, `alipay`, `wechat`, `paypal`, `swift`, `wu`. `pay_type_json` uses the types in this field as keys to specify the corresponding payment accounts.  
-pay_type_json | string | Optional |  | JSON string of specific payment accounts corresponding to `payType`. Each key is a payment type listed in `payType`, and each value is the current user's payment method ID for that type. For example, when `payType` is `bank,swift`, this field can be {"bank":"10001","swift":"10002"}.  
-rateFixed | string | Optional |  | Price type: `0` floating; `1` fixed.  
-oid | string | Optional |  | Pass ad ID when editing; omit or empty when publishing a new ad.  
-minAmount | string | Optional |  | Minimum quantity per order, denominated by currencyType; required when limitBasis is not passed or is 0  
-maxAmount | string | Optional |  | Maximum quantity per order, denominated by currencyType; required when limitBasis is not passed or is 0  
-limitBasis | integer | Optional | enum: [0,1] | Trading limit unit. 0: by crypto quantity, 1: by fiat amount; defaults to 0 when not passed for a new ad. The limit unit of an existing ad cannot be changed when editing; a fiat-limit ad must keep passing 1 when edited  
-fiatMinAmount | string | Optional |  | Minimum amount per order, denominated by exchangeType; required when limitBasis is 1  
-fiatMaxAmount | string | Optional |  | Maximum amount per order, denominated by exchangeType; required when limitBasis is 1, and must not exceed the total fiat value of the ad quantity converted at the price  
-tierLimit | string | Optional |  | Minimum counterparty VIP level; `0` means no requirement.  
-verifiedLimit | string | Optional |  | Minimum counterparty verification level; `0` means no limit.  
-regTimeLimit | string | Optional |  | Minimum counterparty account age in days; `0` means no limit.  
-advertisersLimit | string | Optional |  | Whether trading with the advertiser is restricted. `0`: no; `1`: yes.  
-polymarket_limit | integer | Optional | enum: [0,1] | Whether to restrict trading with Polymarket users. 0: no restriction, 1: restricted  
-expire_min | string | Optional |  | Payment timeout in minutes.  
-trade_tips | string | Optional |  | Advertisement trade terms displayed to ordering users; goes through off-platform traffic diversion risk control on submission, and when hit, the advertisement is not saved and code 70305102 is returned  
-auto_reply | string | Optional |  | Auto reply content after order creation; goes through off-platform traffic diversion risk control on submission, and when hit, the advertisement is not saved and code 70305102 is returned  
-min_completed_limit | string | Optional |  | Minimum completed orders for counterparty; `-1` unlimited.  
-max_completed_limit | string | Optional |  | Maximum completed orders for counterparty; `-1` unlimited.  
-completed_rate_limit | string | Optional |  | Counterparty minimum 30-day completion rate; `-1` means no limit.  
-user_country_limit | string | Optional |  | KYC nationality restriction; `-1` means no restriction.  
-user_order_limit | string | Optional |  | Maximum concurrent orders allowed for the counterparty. `-1`: unlimited.  
-rateReferenceId | string | Optional |  | Floating price reference. `1`: platform reference; `2`: Gate reference; `3`: spot reference.  
-rateOffset | string | Optional |  | Absolute floating offset ratio, e.g. `0.5` means 0.5%.  
-float_trend | string | Optional |  | Floating direction: `0` markup; `1` markdown.  
-team_payment_uid | string | Optional |  | Team payee UID; optional for non-team merchants.  
-      
-    
-    {
-      "currencyType": "USDT",
-      "exchangeType": "USD",
-      "type": "0",
-      "unitPrice": "1.1",
-      "number": "100",
-      "payType": "bank,swift",
-      "pay_type_json": "{\"bank\":\"10001\",\"swift\":\"10002\"}",
-      "rateFixed": "1",
-      "oid": "2124000001",
-      "minAmount": "10",
-      "maxAmount": "500",
-      "limitBasis": 1,
-      "fiatMinAmount": "100",
-      "fiatMaxAmount": "1000",
-      "tierLimit": "0",
-      "verifiedLimit": "0",
-      "regTimeLimit": "0",
-      "advertisersLimit": "0",
-      "polymarket_limit": 0,
-      "expire_min": "20",
-      "trade_tips": "Please pay from an account under your own name",
-      "auto_reply": "Please tap Paid after completing the transfer",
-      "min_completed_limit": "-1",
-      "max_completed_limit": "-1",
-      "completed_rate_limit": "-1",
-      "user_country_limit": "-1",
-      "user_order_limit": "-1",
-      "rateReferenceId": "3",
-      "rateOffset": "0.5",
-      "float_trend": "0",
-      "team_payment_uid": "1000001"
-    }
-    
-    
-
-##  CancelOrder
-
-Cancel order request
-
-Type | Constraints  
----|---  
-object | required: ["txid"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-txid | string | Required |  | Order ID  
-reason_id | string | Optional |  | Cancel reason ID. `1` no longer want to buy; `2` cannot reach seller; `3` will not pay; `4` seller account not real; `5` payout account issue; `6` price mismatch; `7` mutually agreed cancel; `8` poor communication; `9` other; `10` seller cannot release with refund; `11` terms not met; `12` seller payout risk-controlled.  
-reason_memo | string | Optional |  | Extra cancel notes when `reason_id` is `9` or explanation is required.  
-      
-    
-    {
-      "txid": "40000001",
-      "reason_id": "1",
-      "reason_memo": "Canceled after agreement with the counterparty"
+      "asset": "USDT",
+      "fiat_unit": "USD",
+      "trade_type": "sell"
     }
     
     
@@ -4666,27 +5825,6 @@ file_key | string | Optional |  | File key
         "file_key": "string"
       },
       "version": "string"
-    }
-    
-    
-
-##  GetMyselfPaymentRequest
-
-Get payment method list request
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-fiat | string | Optional |  | Fiat currency; omit to return all available payment methods.  
-      
-    
-    {
-      "fiat": "USD"
     }
     
     
@@ -4898,29 +6036,6 @@ trade_method_name | string | Optional |  | Payment method name
     
     
 
-##  ConfirmPayment
-
-Confirm payment request
-
-Type | Constraints  
----|---  
-object | required: ["txid"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-txid | string | Required |  | Order ID  
-payment_method | string | Optional |  | Payment type used for this payment; optional but must be among order-supported types. Use `supported_pay_types` on the order or `pay_type` list, e.g. `bank`, `alipay`, `wechat`, `paypal`, `swift`, `wu`.  
-      
-    
-    {
-      "txid": "40000001",
-      "payment_method": "bank"
-    }
-    
-    
-
 ##  P2pPreUploadChatFileResponse
 
 P2pPreUploadChatFileResponse
@@ -4963,254 +6078,6 @@ P2pPreUploadChatFileResult |
         "file_key": "string"
       },
       "version": "string"
-    }
-    
-    
-
-##  P2pPaymentMethodsResponse
-
-P2pPaymentMethodsResponse
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-timestamp | number | Optional |  |   
-method | string | Optional |  |   
-code | integer | Optional |  |   
-message | string | Optional |  |   
-data | array | Optional |  |   
-version | string | Optional |  |   
-  
-**data**
-
-Type | Constraints  
----|---  
-array |   
-  
-**data / items**
-
-P2pPaymentMethodGroup
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-pay_type | string | Optional |  | Payment method type  
-pay_name | string | Optional |  | Payment method name  
-ids | array | Optional |  | User's currently bound payment method (primary key ID)  
-list | array | Optional |  |   
-  
-**data / items / ids**
-
-User's currently bound payment method (primary key ID)
-
-Type | Constraints  
----|---  
-array |   
-  
-**data / items / ids / items**
-
-Type | Constraints  
----|---  
-integer |   
-  
-**data / items / list**
-
-Type | Constraints  
----|---  
-array |   
-  
-**data / items / list / items**
-
-P2pPaymentMethodAccount
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-uid | integer | Optional |  | useruID  
-bankid | string | Optional |  | User's currently bound payment method (primary key ID)  
-nickname | integer | Optional |  | Cardholder UID  
-bankname | string | Optional |  | Bank name  
-bankbranch | string | Optional |  | Bank branch name  
-bankcity | string | Optional |  | Bank city  
-bankprov | string | Optional |  | Bank province  
-bankaddr | string | Optional |  | Bank card number or masked card number.  
-bankdesc | string | Optional |  | Bank note  
-hold_uid | integer | Optional |  | Cardholder UID  
-hold_username | string | Optional |  | Cardholder name  
-real_name | string | Optional |  | User verified display name.  
-id | string | Optional |  | User's currently bound payment method (primary key ID)  
-account_des | string | Optional |  | Payment method description  
-pay_type | string | Optional |  | Payment method type  
-file | string | Optional |  | Payment method file link  
-file_key | string | Optional |  | Payment method file key  
-account | string | Optional |  | Payment account or masked payment account.  
-memo | string | Optional |  | Payment method note  
-code | string | Optional |  | Payment method code  
-memo_ext | string | Optional |  | Payment method additional note  
-trade_tips | string | Optional |  | Payment method transaction information  
-      
-    
-    {
-      "timestamp": 0,
-      "method": "string",
-      "code": 0,
-      "message": "string",
-      "data": [
-        {
-          "pay_type": "string",
-          "pay_name": "string",
-          "ids": [],
-          "list": []
-        }
-      ],
-      "version": "string"
-    }
-    
-    
-
-##  AdsUpdateStatus
-
-Ad status update request
-
-Type | Constraints  
----|---  
-object | required: ["adv_no","adv_status"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-adv_no | integer | Required |  | Advertisement ID.  
-adv_status | integer | Required | enum: [1,3,4] | Ad status. `1`: listed; `3`: delisted; `4`: closed.  
-      
-    
-    {
-      "adv_no": 2124000001,
-      "adv_status": 3
-    }
-    
-    
-
-##  GetChatsListRequest
-
-Get chat history request
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-txid | integer | Optional |  | Order ID; omit or `0` to return the latest order with chat for the user.  
-lastreceived | integer | Optional |  | Timestamp of the last received message for backward incremental fetch; omit on first load.  
-firstreceived | integer | Optional |  | Timestamp of first received message for paging backward; omit on first load.  
-      
-    
-    {
-      "txid": 40000001,
-      "lastreceived": 1767009884,
-      "firstreceived": 1767009000
-    }
-    
-    
-
-##  GetPendingTransactionListRequest
-
-Get pending transaction list request
-
-Type | Constraints  
----|---  
-object | required: ["crypto_currency","fiat_currency"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-crypto_currency | string | Required |  | Cryptocurrency symbol.  
-fiat_currency | string | Required |  | Fiat currency  
-order_tab | string | Optional | enum: ["pending","dispute"] | Order tab: `pending` in progress (`OPEN`, `PAID`, `LOCKED`, `TEMP`); `dispute` in dispute; default `pending`.  
-select_type | string | Optional |  | Order side filter: `buy` buy orders; `sell` sell orders; empty: all.  
-status | string | Optional |  | Order status filter. `open` unpaid (`OPEN`); `paid` paid (`PAID`); `locked` locked (`LOCKED`);  
-`dispute` in dispute; empty or omitted uses the default range for `order_tab`.  
-txid | integer | Optional |  | Order ID  
-start_time | integer | Optional |  | Start timestamp, default is 00:00 89 days ago  
-end_time | integer | Optional |  | End timestamp, default is 23:59:59 today  
-      
-    
-    {
-      "crypto_currency": "USDT",
-      "fiat_currency": "USD",
-      "order_tab": "pending",
-      "select_type": "sell",
-      "status": "open",
-      "txid": 40000001,
-      "start_time": 1764547200,
-      "end_time": 1767139199
-    }
-    
-    
-
-##  GetTransactionDetailsRequest
-
-Get transaction details request
-
-Type | Constraints  
----|---  
-object | required: ["txid"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-txid | integer | Required |  | Order ID  
-channel | string | Optional |  | Channel tag: omit or empty for normal P2P; use `web3` for Web3 orders.  
-      
-    
-    {
-      "txid": 40000001,
-      "channel": ""
-    }
-    
-    
-
-##  SendChatMessageRequest
-
-Send chat message request
-
-Type | Constraints  
----|---  
-object | required: ["txid","message"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-txid | integer | Required |  | Order ID  
-type | integer | Optional | enum: [0,1] | Message type: 0 for text, 1 for files. Defaults to 0 when omitted.  
-message | string | Required |  | Message content. For type=0, provide text up to 500 characters. Off-platform solicitation risk checks may return risk_type=1 and toast_msg. For type=1, after a successful S3 upload, provide the file_key returned by pre_upload_chat_file.  
-      
-    
-    {
-      "txid": 40000001,
-      "type": 0,
-      "message": "Payment completed, please check"
     }
     
     
@@ -5342,128 +6209,6 @@ market | string | Optional |  |
     
     
 
-##  ConfirmReceipt
-
-Confirm receipt request
-
-Type | Constraints  
----|---  
-object | required: ["txid"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-txid | string | Required |  | Order ID  
-      
-    
-    {
-      "txid": "40000001"
-    }
-    
-    
-
-##  P2pAdsUpdateStatusResponse
-
-P2pAdsUpdateStatusResponse
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-timestamp | number | Optional |  |   
-method | string | Optional |  |   
-code | integer | Optional |  |   
-message | string | Optional |  |   
-data | object | Optional |  |   
-version | string | Optional |  |   
-  
-**data**
-
-P2pAdsUpdateStatusResult
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-status | integer | Optional |  | Ad status after update: `1` listed; `3` delisted; `4` closed.  
-      
-    
-    {
-      "timestamp": 0,
-      "method": "string",
-      "code": 0,
-      "message": "string",
-      "data": {
-        "status": 0
-      },
-      "version": "string"
-    }
-    
-    
-
-##  P2pTransactionActionResponse
-
-P2pTransactionActionResponse
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-timestamp | number | Optional |  | Response timestamp.  
-method | string | Optional |  | Placeholder for request method.  
-code | integer | Optional |  | Response code, 0 means success  
-message | string | Optional |  | Response message  
-data | object | Optional |  | Empty object on success.  
-version | string | Optional |  | API version.  
-      
-    
-    {
-      "timestamp": 0,
-      "method": "string",
-      "code": 0,
-      "message": "string",
-      "data": {},
-      "version": "string"
-    }
-    
-    
-
-##  UploadChatFile
-
-Upload chat file request
-
-Type | Constraints  
----|---  
-object | required: ["image_content_type","base64_img"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-image_content_type | string | Required | enum: ["image/jpeg","image/jpg","image/png","video/mp4"] | File MIME type: supports `image/jpeg`, `image/jpg`, `image/png`, `video/mp4`.  
-base64_img | string | Required |  | Base64-encoded file content.  
-      
-    
-    {
-      "image_content_type": "image/png",
-      "base64_img": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAAB..."
-    }
-    
-    
-
 ##  P2pSendChatMessageResponse
 
 P2pSendChatMessageResponse
@@ -5521,28 +6266,9 @@ toast_msg | string | Optional |  | Risk control prompt message; returned only wh
     
     
 
-##  P2pMyAdsListResponse
+##  GetChatsListRequest
 
-P2pMyAdsListResponse
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-timestamp | number | Optional |  |   
-method | string | Optional |  |   
-code | integer | Optional |  |   
-message | string | Optional |  |   
-data | object | Optional |  |   
-version | string | Optional |  | Version number  
-  
-**data**
-
-P2pMyAdsListResult
+Get chat history request
 
 Type | Constraints  
 ---|---  
@@ -5552,741 +6278,15 @@ object |
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-lists | array | Optional |  |   
-  
-**data / lists**
-
-Type | Constraints  
----|---  
-array |   
-  
-**data / lists / items**
-
-P2pMyAd
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-type | string | Optional |  | Ad side: `buy` buy-crypto ad; `sell` sell-crypto ad.  
-rate | string | Optional |  | Price  
-original_rate | string | Optional |  | Original price  
-amount | string | Optional |  | Remaining crypto amount on the ad.  
-total | string | Optional |  | Remaining fiat amount of ad  
-limit_total | string | Optional |  | Single order limit range (cryptocurrency)  
-limit_fiat | string | Optional |  | Single order limit range (fiat)  
-min_amount | string | Optional |  | Minimum quantity per order  
-max_amount | string | Optional |  | Maximum quantity per order  
-pay_type_num | string | Optional |  | Payment method ID list  
-pay_type_json | string | Optional |  | JSON map of payment type -> payment method ID.  
-expire_min | string | Optional |  | Ad expiration time (minutes)  
-tier_limit | string | Optional |  | VIP limit  
-advertisers_limit | integer | Optional |  | Whether trading with the advertiser is restricted. `0`: no; `1`: yes.  
-reg_time_limit | integer | Optional |  | Registration time limit  
-verified_limit | integer | Optional |  | KYC level limit  
-min_completed_limit | integer | Optional |  | Minimum limit of completed orders by counterparty  
-max_completed_limit | integer | Optional |  | Maximum limit of completed orders by counterparty  
-user_country_limit | integer | Optional |  | KYC nationality restriction  
-completed_rate_limit | number | Optional |  | 30-day completion rate limit  
-user_orders_limit | integer | Optional |  | Maximum order limit for counterparty  
-hide_payment | string | Optional |  | Whether payment methods are hidden. `1`: hidden; `0`: visible.  
-currencyType | string | Optional |  | Cryptocurrency symbol.  
-want_type | string | Optional |  | Fiat currency  
-trade_tips | string | Optional |  | Trading terms  
-new_hand | integer | Optional |  | Special ad type. `0` normal; `1` newcomer guide; `2` newcomer discount; `3` featured promo; `4` KOL ad; `5` coupon ad.  
-id | string | Optional |  | Advertisement ID.  
-status | string | Optional |  | Ad status: `OPEN` listed; `OFFLIN` delisted; `CLOSED` closed; `CANCEL` canceled.  
-locked_amount | string | Optional |  | Ad frozen amount  
-hide_rate | string | Optional |  | Hidden price  
-is_out_time | integer | Optional |  | Whether the ad timed out. `1`: timed out; `0`: not yet.  
-rate_ref_id | integer | Optional |  | Floating reference: `1` platform; `2` Gate; `3` spot; `<= 0` means fixed price.  
-rate_offset | string | Optional |  | Floating ratio  
-rate_fixed | integer | Optional |  | Price type: `0` floating; `1` fixed.  
-float_trend | integer | Optional |  | Floating direction: `0` markup; `1` markdown.  
-in_dispute | integer | Optional |  | Whether the ad had a disputed trade. `1`: yes; `0`: no.  
-auto_reply | string | Optional |  | Auto reply data  
-timestamp | integer | Optional |  | Ad creation time  
-is_hedge | integer | Optional |  | Whether auto-delegation is enabled. `1`: yes; `0`: no.  
+txid | integer | Optional |  | Order ID; omit or `0` to return the latest order with chat for the user.  
+lastreceived | integer | Optional |  | Timestamp of the last received message for backward incremental fetch; omit on first load.  
+firstreceived | integer | Optional |  | Timestamp of first received message for paging backward; omit on first load.  
       
     
     {
-      "timestamp": 0,
-      "method": "string",
-      "code": 0,
-      "message": "string",
-      "data": {
-        "lists": [
-          {}
-        ]
-      },
-      "version": "string"
-    }
-    
-    
-
-##  P2pTransactionListResponse
-
-P2pTransactionListResponse
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-timestamp | number | Optional |  |   
-method | string | Optional |  |   
-code | integer | Optional |  |   
-message | string | Optional |  |   
-data | object | Optional |  |   
-version | string | Optional |  |   
-  
-**data**
-
-P2pTransactionListResult
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-list | array | Optional |  |   
-trans_time | array | Optional |  | Countdown time  
-count | integer | Optional |  | Number of orders  
-exported_num | integer | Optional |  | Export count  
-  
-**data / list**
-
-Type | Constraints  
----|---  
-array |   
-  
-**data / list / items**
-
-P2pTransactionListItem
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-type_buy | integer | Optional |  | Order side from current user's view. `1`: buy; `0`: sell.  
-timest | string | Optional |  | Creation time of order  
-timest_expire | string | Optional |  | Order expiration time  
-timestamp | integer | Optional |  | Order creation timestamp  
-rate | string | Optional |  | Order price in fiat currency.  
-amount | string | Optional |  | Order size in cryptocurrency.  
-total | string | Optional |  | Total fiat amount of the order.  
-txid | integer | Optional |  | Order ID  
-status | string | Optional |  | Display status: `unpay` awaiting payment; `paid` buyer paid; `unconfirmed` awaiting seller confirmation; `locked` locked; `finished` completed; `cancel` canceled; `expired` expired; `bclosed` arbitration filled; `sclosed` arbitration canceled.  
-its_realname | string | Optional |  | Counterparty real name or verified display name.  
-its_uid | string | Optional |  | Counterparty crypto UID.  
-its_nick | string | Optional |  | Counterparty nickname  
-seller_realname | string | Optional |  | Seller real name or verified display name.  
-buyer_realname | string | Optional |  | Buyer real name or verified display name.  
-cancelable | integer | Optional |  | Whether the order can be canceled. `1`: yes; `0`: no.  
-currency_type | string | Optional |  | Cryptocurrency symbol.  
-want_type | string | Optional |  | Fiat currency  
-hide_payment | integer | Optional |  | Whether payment methods are hidden. `1`: hidden; `0`: visible.  
-sel_paytype | string | Optional |  | Selected payment type for this order, e.g. `bank`, `alipay`, `wechat`, `paypal`, `swift`, `wu`.  
-pay_others | array | Optional |  | Other payment method details; may appear on historical orders.  
-cd_time | integer | Optional |  | Countdown seconds for the current order.  
-order_type | integer | Optional |  | Order type: `1` standard; `2` partner; `3` flash swap; `4` Web3.  
-order_tag | array | Optional |  | Order tags  
-convert_info | object | Optional |  | Flash swap order information  
-  
-**data / list / items / pay_others**
-
-Other payment method details; may appear on historical orders.
-
-Type | Constraints  
----|---  
-array |   
-  
-**data / list / items / pay_others / items**
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-pay_type | string | Optional |  | Payment method type  
-pay_name | string | Optional |  | Payment method name  
-  
-**data / list / items / order_tag**
-
-Order tags
-
-Type | Constraints  
----|---  
-array |   
-  
-**data / list / items / order_tag / items**
-
-Type | Constraints  
----|---  
-string |   
-  
-**data / list / items / convert_info**
-
-P2pTransactionConvertInfo
-
-Flash swap order information
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-convert_type | string | Optional |  | Flash swap target currency  
-convert_status | string | Optional |  | Flash swap order status  
-pre_rate | string | Optional |  | Expected price when placing order  
-rate | string | Optional |  | Execution price  
-pre_fiat_rate | string | Optional |  | Expected fiat price when placing order  
-fiat_rate | string | Optional |  | Fiat price at execution  
-amount | string | Optional |  | Size  
-convert_amount | string | Optional |  | Swap Amount  
-slippage | string | Optional |  | Slippage calculation: slippage = (expected price when placing order - real-time price during auto swap) / expected price when placing order  
-status | string | Optional |  | Flash swap order display status  
-  
-**data / trans_time**
-
-Countdown time
-
-Type | Constraints  
----|---  
-array |   
-  
-**data / trans_time / items**
-
-P2pTransactionTimeMarker
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-od_time | integer | Optional |  |   
-      
-    
-    {
-      "timestamp": 0,
-      "method": "string",
-      "code": 0,
-      "message": "string",
-      "data": {
-        "list": [
-          {}
-        ],
-        "trans_time": [
-          {}
-        ],
-        "count": 0,
-        "exported_num": 0
-      },
-      "version": "string"
-    }
-    
-    
-
-##  PreUploadChatFileRequest
-
-Request credentials for a direct chat file upload
-
-Type | Constraints  
----|---  
-object | required: ["content_type"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-content_type | string | Required | enum: ["image/jpeg","image/jpg","image/png","image/webp","video/mp4"] | File MIME type.  
-      
-    
-    {
-      "content_type": "image/png"
-    }
-    
-    
-
-##  P2pTransactionDetailResponse
-
-P2pTransactionDetailResponse
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-timestamp | number | Optional |  |   
-method | string | Optional |  |   
-code | integer | Optional |  |   
-message | string | Optional |  |   
-data | object | Optional |  |   
-version | string | Optional |  |   
-  
-**data**
-
-P2pTransactionDetail
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-is_sell | integer | Optional |  | Whether the current user is the seller. `1`: yes; `0`: no.  
-txid | integer | Optional |  | Order ID (txid).  
-orderid | integer | Optional |  | ID of the posted order (orderid).  
-timest | integer | Optional |  | Order creation timestamp  
-last_pay_time | integer | Optional |  | Payment deadline  
-remain_pay_time | integer | Optional |  | Seconds left to pay; `<= 0` means overdue.  
-currency_type | string | Optional |  | Cryptocurrency symbol.  
-want_type | string | Optional |  | Fiat currency  
-symbol | string | Optional |  | Fiat currency symbol  
-rate | string | Optional |  | Order price in `want_type` units.  
-amount | string | Optional |  | Order size in cryptocurrency.  
-total | string | Optional |  | Total fiat amount of the order.  
-status | string | Optional |  | Display status: `unpay` unpaid; `hide_payment` unpaid with payment info hidden; `paid` buyer paid; `unconfirmed` awaiting seller confirmation; `locked` locked; `finished` done; `cancel` canceled; `expired` expired; `bclosed` arbitration filled; `sclosed` arbitration canceled.  
-reason_id | string | Optional |  | Cancel reason ID; empty string means none. Examples: `1` no longer want to buy; `2` cannot reach seller; `3` will not pay; `4` seller did not provide a real account; `6` price/amount mismatch; `9` other; `10` seller cannot release and refund issued; `11` terms not met; `12` seller payout account risk-controlled.  
-reason_desc | string | Optional |  | Cancel reason description.  
-cancel_time | string | Optional |  | Cancellation time  
-in_appeal | integer | Optional |  | Whether a dispute is active. `1`: yes; `0`: no.  
-dispute_time | integer | Optional |  | Earliest timestamp when a dispute may be opened.  
-cancelable | integer | Optional |  | Whether cancellation is allowed. `1`: yes; `0`: no.  
-hide_payment | integer | Optional |  | Whether payment methods are hidden. `1`: hidden; `0`: visible.  
-trade_tips | string | Optional |  | Trading terms  
-show_bank | string | Optional |  | Whether to show bank transfer details. `1`: show; `0`: hide.  
-bankname | string | Optional |  | Bank name  
-bankbranch | string | Optional |  | Bank branch name  
-bankid | string | Optional |  | Bank account or masked account.  
-bank_holder_realname | string | Optional |  | Bank cardholder name  
-show_ali | string | Optional |  | Whether to show Alipay details. `1`: show; `0`: hide.  
-aliname | string | Optional |  | Alipay account name  
-is_alicode | integer | Optional |  | Whether an Alipay QR exists. `1`: yes; `0`: no.  
-show_wechat | string | Optional |  | Whether to show WeChat details. `1`: show; `0`: hide.  
-wename | string | Optional |  | WeChat account name  
-show_others | string | Optional |  | Whether to show other payment methods. `1`: show; `0`: hide.  
-pay_others | array | Optional |  | Other payment methods  
-sel_paytype | string | Optional |  | Selected payment type for this order, e.g. `bank`, `alipay`, `wechat`, `paypal`, `swift`, `wu`.  
-its_uid | string | Optional |  | Counterparty crypto UID.  
-its_nickname | string | Optional |  | Counterparty nickname  
-its_realname | string | Optional |  | Counterparty real name or verified display name.  
-have_traded | integer | Optional |  | Whether you traded with the counterparty before. `1`: yes; `0`: no.  
-appeal_allow_cancel | integer | Optional |  | Whether the dispute can be withdrawn. `1`: allowed; `0`: not allowed.  
-appeal_verdict_has_open | string | Optional |  | Dispute outcome or in-dispute notice text.  
-im_unread | integer | Optional |  | Unread chat message count.  
-payment_voucher_url | array | Optional |  | Payment voucher  
-timest_paid | integer | Optional |  | Timestamp when the buyer confirmed payment.  
-own_realname | string | Optional |  | Current user's real name or verified display name.  
-order_type | integer | Optional |  | Order type: `1` standard; `2` partner; `3` flash swap; `4` Web3.  
-is_show_receive | integer | Optional |  | Whether to show confirm-receipt during dispute. `1`: show; `0`: hide.  
-show_seller_contact_info | boolean | Optional |  | Whether to display seller contact information  
-supported_pay_types | array | Optional |  | Supported payment method types for the order, e.g. `bank`, `alipay`, `wechat`, `paypal`, `swift`, `wu`.  
-  
-**data / pay_others**
-
-Other payment methods
-
-Type | Constraints  
----|---  
-array |   
-  
-**data / pay_others / items**
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-id | string | Optional |  | Payment method record ID.  
-account_des | string | Optional |  | Payment method description  
-pay_type | string | Optional |  | Payment method type  
-account | string | Optional |  | Payment account or masked account.  
-memo | string | Optional |  | Payment note or memo.  
-trade_tips | string | Optional |  | Payment instructions or tips.  
-pay_name | string | Optional |  | Display name of the payment method.  
-  
-**data / payment_voucher_url**
-
-Payment voucher
-
-Type | Constraints  
----|---  
-array |   
-  
-**data / payment_voucher_url / items**
-
-Type | Constraints  
----|---  
-string |   
-  
-**data / supported_pay_types**
-
-Supported payment method types for the order, e.g. `bank`, `alipay`, `wechat`, `paypal`, `swift`, `wu`.
-
-Type | Constraints  
----|---  
-array |   
-  
-**data / supported_pay_types / items**
-
-Type | Constraints  
----|---  
-string |   
-      
-    
-    {
-      "timestamp": 0,
-      "method": "string",
-      "code": 0,
-      "message": "string",
-      "data": {
-        "is_sell": 0,
-        "txid": 0,
-        "orderid": 0,
-        "timest": 0,
-        "last_pay_time": 0,
-        "remain_pay_time": 0,
-        "currency_type": "string",
-        "want_type": "string",
-        "symbol": "string",
-        "rate": "string",
-        "amount": "string",
-        "total": "string",
-        "status": "string",
-        "reason_id": "string",
-        "reason_desc": "string",
-        "cancel_time": "string",
-        "in_appeal": 0,
-        "dispute_time": 0,
-        "cancelable": 0,
-        "hide_payment": 0,
-        "trade_tips": "string",
-        "show_bank": "string",
-        "bankname": "string",
-        "bankbranch": "string",
-        "bankid": "string",
-        "bank_holder_realname": "string",
-        "show_ali": "string",
-        "aliname": "string",
-        "is_alicode": 0,
-        "show_wechat": "string",
-        "wename": "string",
-        "show_others": "string",
-        "pay_others": [
-          {}
-        ],
-        "sel_paytype": "string",
-        "its_uid": "string",
-        "its_nickname": "string",
-        "its_realname": "string",
-        "have_traded": 0,
-        "appeal_allow_cancel": 0,
-        "appeal_verdict_has_open": "string",
-        "im_unread": 0,
-        "payment_voucher_url": [
-          "string"
-        ],
-        "timest_paid": 0,
-        "own_realname": "string",
-        "order_type": 0,
-        "is_show_receive": 0,
-        "show_seller_contact_info": true,
-        "supported_pay_types": [
-          "string"
-        ]
-      },
-      "version": "string"
-    }
-    
-    
-
-##  P2pMerchantWorkHoursResponse
-
-P2pMerchantWorkHoursResponse
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-timestamp | number | Optional |  | Response timestamp.  
-method | string | Optional |  | Placeholder for request method.  
-code | integer | Optional |  | Response code, 0 means success  
-message | string | Optional |  | Response message  
-data | object | Optional |  |   
-version | string | Optional |  | API version.  
-  
-**data**
-
-P2pMerchantWorkHours
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-work_status | integer | Optional | enum: [0,1,2,3] | Merchant's current working status. 0: normal resting, 1: normal working, 2: custom resting, 3: custom working  
-      
-    
-    {
-      "timestamp": 0,
-      "method": "string",
-      "code": 0,
-      "message": "string",
-      "data": {
-        "work_status": 0
-      },
-      "version": "string"
-    }
-    
-    
-
-##  MyAdsListRequest
-
-Get my ads list request
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-asset | string | Optional |  | Crypto asset; omit to skip asset filter.  
-fiat_unit | string | Optional |  | Fiat currency; omit to skip fiat filter.  
-trade_type | string | Optional |  | Ad side: `buy` for buy-crypto ads, `sell` for sell-crypto ads; omit for all sides.  
-      
-    
-    {
-      "asset": "USDT",
-      "fiat_unit": "USD",
-      "trade_type": "sell"
-    }
-    
-    
-
-##  P2pChatListResponse
-
-P2pChatListResponse
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-timestamp | number | Optional |  |   
-method | string | Optional |  |   
-code | integer | Optional |  |   
-message | string | Optional |  |   
-data | object | Optional |  |   
-version | string | Optional |  |   
-  
-**data**
-
-P2pChatListResult
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-messages | array | Optional |  | Message List  
-memo | string | Optional |  | Payment tip (displayed on homepage only)  
-has_history | boolean | Optional |  | Whether historical records exist  
-txid | integer | Optional |  | Order ID  
-SRVTM | integer | Optional |  | Timestamp of the latest message.  
-order_status | string | Optional |  | Raw order status in DB; typical values: `OPEN`, `PAID`, `LOCKED`, `ACCEPT`, `BCLOSED`, `CANCEL`, `BECANCEL`, `SCLOSED`, `SCANCEL`.  
-  
-**data / messages**
-
-Message List
-
-Type | Constraints  
----|---  
-array |   
-  
-**data / messages / items**
-
-P2pChatMessage
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-is_sell | integer | Optional |  | Whether the current user is the seller. `1`: yes; `0`: no.  
-msg_type | integer | Optional |  | Message type: `0` text; `1` file; `2` template; `3` order-share; `4` payment-share; `5` status update.  
-msg | string | Optional |  | Message content; for file messages, usually URL or file key.  
-username | string | Optional |  | Message sender username  
-timest | integer | Optional |  | Message timestamp  
-msg_obj | object | Optional |  |   
-uid | string | Optional |  | Sender's crypto UID; system messages may use `System` or an empty string.  
-type | integer | Optional |  | Display type: `1` file message; `2` system message.  
-pic | string | Optional |  | File link  
-file_key | string | Optional |  | File key  
-file_type | string | Optional |  | File type: `image` for images, `video` for videos.  
-risk_type | integer | Optional | enum: [1] | Risk control display type. 1: off-platform traffic diversion risk; returned when a text message hits risk control  
-toast_msg | string | Optional |  | Risk control prompt message; returned only when risk_type=1  
-  
-**data / messages / items / msg_obj**
-
-P2pChatMessagePayload
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-status | string | Optional |  | Order status when sending a message. Typical values: `OPEN`, `PAID`, `LOCKED`, `ACCEPT`, `BCLOSED`, `CANCEL`, `BECANCEL`, `SCLOSED`, `SCANCEL`.  
-text | string | Optional |  | Message content  
-payment_voucher | array | Optional |  | Payment voucher  
-reason_id | integer | Optional |  | Cancel reason ID. `1` no longer want to buy; `2` cannot reach seller; `3` will not pay; `4` seller account not real; `5` payout account issue; `6` price mismatch; `7` mutually agreed cancel; `8` poor communication; `9` other; `10` seller cannot release with refund; `11` terms not met; `12` seller payout risk-controlled.  
-toast_id | integer | Optional |  | Cancellation reason popup  
-reason_memo | string | Optional |  | Cancel reason description.  
-cancel_time | integer | Optional |  | Cancellation time  
-seller_confirm | integer | Optional |  | Seller confirmation of cancel reason: `0` pending; `1` confirmed; `2` rejected.  
-id | string | Optional |  | Payment method information ID  
-account_des | string | Optional |  | Payment method description  
-pay_type | string | Optional |  | Payment method type  
-file | string | Optional |  | Payment method file link  
-file_key | string | Optional |  | Payment method file key  
-account | string | Optional |  | Payment account or masked payment account.  
-memo | string | Optional |  | Payment method note  
-code | string | Optional |  | Payment method code  
-memo_ext | string | Optional |  | Payment method additional note  
-trade_tips | string | Optional |  | Payment method tip  
-real_name | string | Optional |  | Payment method username  
-is_delete | integer | Optional |  | Whether the payment method was deleted. `1`: deleted; `0`: not deleted.  
-pay_name | string | Optional |  | Payment method full name  
-  
-**data / messages / items / msg_obj / payment_voucher**
-
-Payment voucher
-
-Type | Constraints  
----|---  
-array |   
-  
-**data / messages / items / msg_obj / payment_voucher / items**
-
-Type | Constraints  
----|---  
-string |   
-      
-    
-    {
-      "timestamp": 0,
-      "method": "string",
-      "code": 0,
-      "message": "string",
-      "data": {
-        "messages": [
-          {}
-        ],
-        "memo": "string",
-        "has_history": true,
-        "txid": 0,
-        "SRVTM": 0,
-        "order_status": "string"
-      },
-      "version": "string"
-    }
-    
-    
-
-##  AdsListRequest
-
-Get market ads list request
-
-Type | Constraints  
----|---  
-object | required: ["asset","fiat_unit","trade_type"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-asset | string | Required |  | Cryptocurrency symbol.  
-fiat_unit | string | Required |  | Fiat currency  
-trade_type | string | Required |  | Ad side: `buy` buy-crypto ad; `sell` sell-crypto ad.  
-      
-    
-    {
-      "asset": "USDT",
-      "fiat_unit": "USD",
-      "trade_type": "sell"
-    }
-    
-    
-
-##  GetCounterpartyUserInfoRequest
-
-Get counterparty user info request
-
-Type | Constraints  
----|---  
-object | required: ["biz_uid"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-biz_uid | string | Required |  | Counterparty crypto UID from order list or detail field `its_uid`.  
-      
-    
-    {
-      "biz_uid": "biz_uid_demo_9f3a7c"
+      "txid": 40000001,
+      "lastreceived": 1767009884,
+      "firstreceived": 1767009000
     }
     
     

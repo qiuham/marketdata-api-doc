@@ -10,13 +10,14 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/api-reference/wss/user'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # 用户频道
 
-> Authenticated WebSocket for real-time order and trade updates.
+> 用于接收账户订单和交易更新的认证 WebSocket 频道。
 
+原版和 v2 频道的路径及并发连接上限见 [WebSocket 连接数](https://docs.polymarket.com/cn/api-reference/rate-limits.md#websocket-连接数)。
 
 
 ## AsyncAPI
@@ -27,7 +28,9 @@ title: User Channel
 description: >-
   Authenticated channel for real-time order and trade updates. Send API
   credentials in the initial subscription message. Optionally filter by market
-  condition IDs.
+  condition IDs. See [WebSocket connection
+  limits](/api-reference/rate-limits#websocket-connections) for the original and
+  v2 channel paths.
 servers:
   - id: production
     protocol: wss

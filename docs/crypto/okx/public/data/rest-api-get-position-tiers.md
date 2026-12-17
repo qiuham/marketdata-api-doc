@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data-rest-api-get-position-tiers
 anchor_id: public-data-rest-api-get-position-tiers
 api_type: REST
-updated_at: 2026-12-16 18:57:36.489162
+updated_at: 2026-12-17 18:56:39.989154
 ---
 
 # Get position tiers

@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/changelog'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # Release notes
@@ -37,6 +37,19 @@ updated_at: 2026-12-16
 * A stop, take-profit or trailing stop sent through `POST /batchorder` with a limit price offset and no `limitPrice` now places a limit order when it triggers, as it does through `sendorder`. It used to place a market order, which was refused if it could not fill at once
 * `POST /cancelallorders` now answers `status: cancelled` when the only orders it cancels are triggers. It used to answer `noOrdersToCancel` while listing them in `cancelledOrders`
 * `POST /portfolio-margining/simulate`, `POST /portfolio-margining/simulate-iv`, `POST /rfqs/open-rfqs` and `POST /rfqs/place-offer/{rfqUid}` now answer a JSON parameter that is not valid JSON, or does not fit the expected shape, with `invalidArgument: <parameter>`. It used to return HTTP 500
+
+### 17 December 2026 — Spot REST v1
+
+* Added [`AddGroup`](https://docs.kraken.com/api-reference/trading/add-group), which places a group of related orders in one request. The `group_type` sets how the orders interact: `oco` (One Cancels the Other), `oto` (One Triggers the Other) or `bracket` (an entry order whose take-profit and stop-loss exits are created as an OCO pair when it fills). The orders are validated together, and if any of them fails, the whole group is rejected and nothing is placed
+* Added [`CancelGroup`](https://docs.kraken.com/api-reference/trading/cancel-group), which cancels every order in a group by its `group_id` and closes the group. Use `CancelOrder` to cancel a single order in a group
+* Orders in a group accept `cl_ord_id`, and each order in the group needs a different value. `userref` cannot be set on an order in a group
+* [`AddOrder`](https://docs.kraken.com/api-reference/trading/add-order) and `AddOrderBatch` now point out that `close[ordertype]` attaches one take-profit or one stop-loss, never both. To attach both, use a `bracket` group
+* Added the [group orders guide](https://docs.kraken.com/exchange/guides/general/group-orders.md), which covers order roles, the template lifecycle, validation rules, current restrictions, and amending and cancelling orders in a group
+
+### 17 December 2026 — Spot WS v2
+
+* Added the [`add_group`](https://docs.kraken.com/exchange/api-reference/spot-websocket-v2/add_group) and [`cancel_group`](https://docs.kraken.com/exchange/api-reference/spot-websocket-v2/cancel_group) methods, which do the same as `AddGroup` and `CancelGroup` over REST. Orders in a group accept `cl_ord_id` but not `order_userref`
+* The [`executions`](https://docs.kraken.com/exchange/api-reference/spot-websocket-v2/executions) channel adds `group_id`, `group_type` (`oco`, `oto`, `bracket`) and `group_role` (`primary`, `template`, `secondary`, `child`) to orders that belong to a group
 
 ### 15 December 2026 — Unified WebSocket
 

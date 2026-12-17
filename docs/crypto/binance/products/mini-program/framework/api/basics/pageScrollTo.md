@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/basics/pageScrollTo
 api_type: Guide
-updated_at: 2026-12-16 18:46:46.074575
+updated_at: 2026-12-17 18:44:59.182272
 ---
 
 # bn.pageScrollTo

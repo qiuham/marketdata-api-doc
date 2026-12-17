@@ -10,14 +10,14 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/resources/error-codes'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # Error Codes
 
 > Complete reference for CLOB API error responses
 
-All CLOB API errors return a JSON object with a single `error` field:
+Most CLOB API errors include a message in the JSON `error` field:
 
 ```json theme={null}
 {
@@ -192,9 +192,9 @@ the order doesn't match the address associated with your API key.
 **400** `Bad Request`
 
 `not enough balance / allowance: the allowance is not enough -> spender:   {exchange}, missing approvals: {ids}` — The wallet is missing a required
-on-chain exchange approval (maximum pUSD allowance for buys, or
-`setApprovalForAll` for sells). On `POST /orders`, one order missing its
-approval rejects the whole request with HTTP `400` rather than returning a
+on-chain exchange approval (pUSD allowance for buys or `setApprovalForAll`
+for sells). On `POST /orders`, one order missing its approval rejects the
+whole request with HTTP `400` rather than returning a
 per-order error in a `200` array. See [Set Up Trading
 Approvals](https://docs.polymarket.com/trading/wallets-auth.md#set-up-trading-approvals).
 
@@ -265,7 +265,17 @@ In post-only mode, non-post-only orders in a batch return per-order errors:
 
 ## Order Processing Errors
 
-These errors are returned when an order passes initial validation but fails during processing. They appear in the response body of `POST /order` and `POST /orders`.
+Read `error` in a failed `POST /order` response or the individual order’s `errorMsg` on
+`POST /orders`. Match on the HTTP status and a stable message prefix when a
+message includes an ID or amount.
+
+| Message | What to check |
+| - | - |
+| `account is frozen`, `account is paused` | The account cannot place new orders in its current state. |
+| `account is not registered` | The exchange has no balance on record for the wallet. |
+| `open order limit reached` | Check how many orders the account already has open. |
+| `order exceeded the matching work limit` | The order would match too many resting orders. Try a smaller order. |
+| `could not process order` | Check the order’s current state before retrying. |
 
 **400** `Bad Request`
 
@@ -295,7 +305,8 @@ order size is below the market minimum.
 **400** `Bad Request`
 
 `not enough balance / allowance` — Insufficient pUSD balance or token
-allowance. Make sure the account holds enough pUSD and grant the trading
+allowance. On a balance rejection, `required amount` includes funds committed
+to open orders. Make sure the account holds enough pUSD and grant the trading
 approvals with [Set Up Trading
 Approvals](https://docs.polymarket.com/trading/wallets-auth.md#set-up-trading-approvals). An allowance error
 names one missing spender at a time. If it names the Neg Risk Adapter
@@ -305,7 +316,9 @@ the adapter approvals required for CTF negative-risk markets.
 **400** `Bad Request`
 
 `invalid expiration` — The order expiration timestamp is in the past or
-invalid.
+invalid. If the submission waits for a taker delay and the order expires
+during the hold, the reason is `order expired while held for the market's
+    taker delay`.
 
 **400** `Bad Request`
 
@@ -313,7 +326,9 @@ invalid.
 
 **400** `Bad Request`
 
-`order match delayed due to market conditions`
+`order match delayed due to market conditions` — If the submission waits for
+the delay and the order fails at release, the reason can be `order failed risk
+    checks when released` or `market was cleared while the order was held`.
 
 **400** `Bad Request`
 
@@ -371,7 +386,8 @@ satisfied.
 
 ## Cancel Orders
 
-Errors from order cancellation endpoints.
+If a cancellation response lists an order in `not_canceled` with the reason
+`could not cancel order`, check whether the order is still open before retrying.
 
 ### DELETE order
 
@@ -409,7 +425,9 @@ filter parameters.
 
 ## Query Orders
 
-Errors from order query endpoints.
+Use the documented path without a trailing slash. For example,
+`GET /data/orders/` returns `404`. A malformed order ID, `market`, or
+`asset_id` can return HTTP `400` with a plain-text body.
 
 ### GET order by ID
 

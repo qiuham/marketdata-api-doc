@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/trading/manage-orders'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # 管理订单
@@ -430,9 +430,9 @@ updated_at: 2026-12-16
 > )
 > ```
 >
-> CLOB 以传输响应格式返回匹配的订单：
+> 响应中包含符合条件的一页订单：
 >
-> ```ts Order Type theme={null}
+> ```ts OrdersResponse Type theme={null}
 > type Order = {
 >   id: string;
 >   market: string;
@@ -451,30 +451,42 @@ updated_at: 2026-12-16
 >   created_at: number;
 >   expiration: string;
 > };
+>
+> type OrdersResponse = {
+>   data: Order[];
+>   next_cursor: string;
+>   limit: number;
+>   count: number;
+> };
 > ```
 >
-> ```json Order Example theme={null}
-> [
->   {
->     "id": "ORDER_ID",
->     "market": "0x747dc809fb79e1b05be09c42d6179459a58de2ef3e40f02484a4e1260f741f75",
->     "asset_id": "107505882767731489358349912513945399560393482969656700824895970500493757150417",
->     "owner": "0x1234...",
->     "maker_address": "0x1234...",
->     "side": "BUY",
->     "price": "0.52",
->     "original_size": "10",
->     "size_matched": "0",
->     "outcome": "Yes",
->     "order_type": "GTC",
->     "status": "LIVE",
->     "created_at": 1748779200,
->     "expiration": "0"
->   }
-> ]
+> ```json OrdersResponse Example theme={null}
+> {
+>   "data": [
+>     {
+>       "id": "ORDER_ID",
+>       "market": "0x747dc809fb79e1b05be09c42d6179459a58de2ef3e40f02484a4e1260f741f75",
+>       "asset_id": "107505882767731489358349912513945399560393482969656700824895970500493757150417",
+>       "owner": "0x1234...",
+>       "maker_address": "0x1234...",
+>       "side": "BUY",
+>       "price": "0.52",
+>       "original_size": "10",
+>       "size_matched": "0",
+>       "outcome": "Yes",
+>       "order_type": "GTC",
+>       "status": "LIVE",
+>       "created_at": 1748779200,
+>       "expiration": "0"
+>     }
+>   ],
+>   "next_cursor": "MQ==",
+>   "limit": 500,
+>   "count": 1
+> }
 > ```
-
-请参阅[订单状态](https://docs.polymarket.com/cn/concepts/order-lifecycle.md#订单状态)，了解每个订单的 `status`。
+>
+> 下一次请求沿用相同的筛选条件，并传回 `next_cursor`。即使当前页的订单较少，也要继续请求，直到 `next_cursor` 为 `"LTE="`。完整响应结构见[获取用户订单](https://docs.polymarket.com/cn/api-reference/trade/get-user-orders.md)。
 
 ## 列出账户交易
 
@@ -573,7 +585,7 @@ updated_at: 2026-12-16
 >       "price": "0.52",
 >       "size": "10",
 >       "outcome": "Yes",
->       "status": "TRADE_STATUS_MATCHED",
+>       "status": "TRADE_STATUS_CONFIRMED",
 >       "feeRateBps": "0",
 >       "bucketIndex": 0,
 >       "transactionHash": "0xabcdefabcdefabcdefabcdefabcdefabcdefabcdefabcdefabcdefabcdefabcd",
@@ -679,7 +691,7 @@ updated_at: 2026-12-16
 >       "price": "0.52",
 >       "size": "10",
 >       "outcome": "Yes",
->       "status": "TRADE_STATUS_MATCHED",
+>       "status": "CONFIRMED",
 >       "fee_rate_bps": "0",
 >       "bucket_index": 0,
 >       "transaction_hash": "0xabcdefabcdefabcdefabcdefabcdefabcdefabcdefabcdefabcdefabcdefabcd",
@@ -754,32 +766,39 @@ updated_at: 2026-12-16
 > };
 > ```
 >
-> ```json Trade Example theme={null}
-> [
->   {
->     "id": "TRADE_ID",
->     "market": "0x747dc809fb79e1b05be09c42d6179459a58de2ef3e40f02484a4e1260f741f75",
->     "asset_id": "107505882767731489358349912513945399560393482969656700824895970500493757150417",
->     "owner": "0x1234...",
->     "maker_address": "0x1234...",
->     "taker_order_id": "ORDER_ID",
->     "side": "BUY",
->     "trader_side": "TAKER",
->     "price": "0.52",
->     "size": "10",
->     "outcome": "Yes",
->     "status": "MATCHED",
->     "fee_rate_bps": "0",
->     "bucket_index": 0,
->     "transaction_hash": "0xabc...",
->     "maker_orders": [],
->     "match_time": "1748779205",
->     "last_update": "1748779205"
->   }
-> ]
+> ```json Trades Response theme={null}
+> {
+>   "limit": 300,
+>   "next_cursor": "LTE=",
+>   "count": 1,
+>   "data": [
+>     {
+>       "id": "TRADE_ID",
+>       "market": "0x747dc809fb79e1b05be09c42d6179459a58de2ef3e40f02484a4e1260f741f75",
+>       "asset_id": "107505882767731489358349912513945399560393482969656700824895970500493757150417",
+>       "owner": "0x1234...",
+>       "maker_address": "0x1234...",
+>       "taker_order_id": "ORDER_ID",
+>       "side": "BUY",
+>       "trader_side": "TAKER",
+>       "price": "0.52",
+>       "size": "10",
+>       "outcome": "Yes",
+>       "status": "TRADE_STATUS_CONFIRMED",
+>       "fee_rate_bps": "0",
+>       "bucket_index": 0,
+>       "transaction_hash": "0xabcdefabcdefabcdefabcdefabcdefabcdefabcdefabcdefabcdefabcdefabcd",
+>       "maker_orders": [],
+>       "match_time": "1748779205",
+>       "last_update": "1748779205"
+>     }
+>   ]
+> }
 > ```
+>
+> 要获取下一页，请保留相同的筛选条件并传回 `next_cursor`。当它等于 `"LTE="` 时停止请求。
 
-请参阅[交易状态](https://docs.polymarket.com/cn/concepts/order-lifecycle.md#交易状态)，跟踪每笔交易的 `status` 直至结算。
+请参阅[交易状态](https://docs.polymarket.com/cn/concepts/order-lifecycle.md#交易状态)，了解每笔交易的结算进度。
 
 ## 列出 Builder 交易
 
@@ -876,7 +895,7 @@ updated_at: 2026-12-16
 >       "size": "10",
 >       "sizeUsdc": "5.2",
 >       "price": "0.52",
->       "status": "TRADE_STATUS_MATCHED",
+>       "status": "TRADE_STATUS_CONFIRMED",
 >       "outcome": "Yes",
 >       "outcomeIndex": 0,
 >       "owner": "9180014b-33c8-9240-a14b-bdca11c0a465",
@@ -980,7 +999,7 @@ updated_at: 2026-12-16
 >       "size": "10",
 >       "size_usdc": "5.2",
 >       "price": "0.52",
->       "status": "TRADE_STATUS_MATCHED",
+>       "status": "TRADE_STATUS_CONFIRMED",
 >       "outcome": "Yes",
 >       "outcome_index": 0,
 >       "owner": "9180014b-33c8-9240-a14b-bdca11c0a465",
@@ -1028,7 +1047,7 @@ updated_at: 2026-12-16
 >       "size": "10",
 >       "sizeUsdc": "5.2",
 >       "price": "0.52",
->       "status": "TRADE_STATUS_MATCHED",
+>       "status": "TRADE_STATUS_CONFIRMED",
 >       "outcome": "Yes",
 >       "outcomeIndex": 0,
 >       "owner": "9180014b-33c8-9240-a14b-bdca11c0a465",

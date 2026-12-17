@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-websocket/new-order-single'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # New Order Single
@@ -89,6 +89,16 @@ Command used to submit a new order either against any provided liquidity or an o
 >
 > Optional allowed price slippage for Limit order placed against RFQ.
 >
+> **MarketAccount** `string`
+>
+> Name of the market account to place the order on, for example `default`. Your organization's market accounts are listed in the [accounts overview](https://pro.kraken.com/app/prime/settlement) in the Prime UI. If your access is restricted to specific accounts, `MarketAccountAuthorizations` on the [User](https://docs.kraken.com/institutional/api-reference/prime-websocket/user.md) stream lists them.
+>
+> * Required when you can trade on more than one market account. If you omit it, the request fails with `Multiple MarketAccounts for Counterparty: <id>; must specify MarketAccount in payload`. If you can trade on only one market account, you can omit it and the order uses that account.
+> * An unknown name fails with `could not parse NewOrderSingle data`. An account you can't trade on fails with `Unauthorized command: NewOrderSingle`.
+> * When `OrdType` is `RFQ`, use the same market account as the [Quote Request](https://docs.kraken.com/institutional/api-reference/prime-websocket/quote-request.md). Otherwise, the order is rejected with `OrdRejReason` `BrokerOption` and `Text` `Order MarketAccount must match Quote Market Account`.
+>
+> The [Execution Report](https://docs.kraken.com/institutional/api-reference/prime-websocket/execution-report.md) and [Trade](https://docs.kraken.com/institutional/api-reference/prime-websocket/trade.md) streams return this value in `MarketAccount`.
+>
 > **TransactTime** `string`
 >
 > Transaction timestamp. Format: ISO-8601 UTC (for example, `2019-02-13T05:17:32.000000Z`)
@@ -115,7 +125,8 @@ Command used to submit a new order either against any provided liquidity or an o
 >       "OrdType": "Limit",
 >       "Price": "43000",
 >       "Currency": "BTC",
->       "TimeInForce": "GoodTillCancel"
+>       "TimeInForce": "GoodTillCancel",
+>       "MarketAccount": "market-account-1"
 >     }
 >   ]
 > }
@@ -138,7 +149,8 @@ Command used to submit a new order either against any provided liquidity or an o
 >       "OrderQty": "0.30000000",
 >       "OrdType": "RFQ",
 >       "QuoteID": "20e240c5-9a82-4731-809e-91b3a2bf2f49",
->       "RFQID": "8688ceab-ea67-416c-8ce1-9b63d6c0fe4e"
+>       "RFQID": "8688ceab-ea67-416c-8ce1-9b63d6c0fe4e",
+>       "MarketAccount": "market-account-1"
 >     }
 >   ]
 > }

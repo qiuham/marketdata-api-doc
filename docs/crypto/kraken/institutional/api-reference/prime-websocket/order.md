@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-websocket/order'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # Order Updates
@@ -68,6 +68,10 @@ Request stream of Order updates. Each Order update carries the latest state of a
 > **RFQID** `string`
 >
 > If provided, filter by RFQID.
+>
+> **MarketAccounts** `array`
+>
+> If provided, array of market account names to filter by, for example `["default"]`.
 
 > [tab] Example
 >
@@ -165,6 +169,10 @@ Request stream of Order updates. Each Order update carries the latest state of a
 > **CustomerUser** `string`
 >
 > The Prime API user associated with this order.
+>
+> **MarketAccount** `string`
+>
+> Market account the order was placed on, for example `default`.
 
 > [tab] Example
 >
@@ -200,7 +208,8 @@ Request stream of Order updates. Each Order update carries the latest state of a
 >       "CumAmt": "0",
 >       "DecisionStatus": "Active",
 >       "AmountCurrency": "USD",
->       "CustomerUser": "tom@company.com"
+>       "CustomerUser": "tom@company.com",
+>       "MarketAccount": "default"
 >     }
 >   ]
 > }

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api
 api_type: REST
-updated_at: 2026-12-16 18:48:06.425129
+updated_at: 2026-12-17 18:46:15.789408
 ---
 
 # Futures (COIN-M) REST API

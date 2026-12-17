@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/market-data/prices-order-books'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # 价格与订单簿
@@ -73,7 +73,7 @@ Polymarket 的每个结果都有一个在 CLOB 上交易的资产。资产价格
 
 ## 订单簿
 
-获取某个结果当前挂出的买单和卖单。买单按价格升序排列，卖单按价格降序排列，因此最优买价和卖价分别位于对应数组的最后一项。每个响应还包含订单簿状态的 `hash`。将其与上一次响应的哈希比较，即可判断两次读取之间订单簿是否发生变化。
+订单簿显示单个结果在各买价和卖价上可成交的份额。计算深度时请保留完整精度，数量最多可以有六位小数。例如，某个价位可以有 2.005 份。
 
 ### 获取订单簿
 
@@ -133,6 +133,8 @@ Polymarket 的每个结果都有一个在 CLOB 上交易的资产。资产价格
 >   "hash": "a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2"
 > }
 > ```
+>
+> 比较两次读取返回的 `hash`，即可判断订单簿是否发生变化。
 
 > [tab] Python
 >
@@ -188,6 +190,8 @@ Polymarket 的每个结果都有一个在 CLOB 上交易的资产。资产价格
 >   "hash": "a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2"
 > }
 > ```
+>
+> 比较两次读取返回的 `hash`，即可判断订单簿是否发生变化。
 
 > [tab] API
 >
@@ -223,6 +227,10 @@ Polymarket 的每个结果都有一个在 CLOB 上交易的资产。资产价格
 >   "last_trade_price": "0.090"
 > }
 > ```
+>
+> 比较两次读取返回的 `hash`，即可判断订单簿是否发生变化。
+
+买单按价格升序排列，卖单按价格降序排列。两侧的最后一项分别是最优买价和最优卖价。
 
 ### 获取多个订单簿
 

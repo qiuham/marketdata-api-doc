@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/rest-api
 api_type: Guide
-updated_at: 2026-12-16 19:00:42.946288
+updated_at: 2026-12-17 18:59:03.518611
 ---
 
 # REST API

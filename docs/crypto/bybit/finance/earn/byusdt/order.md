@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/earn/byusdt/order
 api_type: REST
-updated_at: 2026-12-16 18:49:39.498390
+updated_at: 2026-12-17 18:48:07.388284
 ---
 
 # Get Order List

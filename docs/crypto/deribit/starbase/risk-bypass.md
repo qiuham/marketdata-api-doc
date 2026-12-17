@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/risk-bypass
 api_type: Starbase
-updated_at: 2026-12-16 18:59:24.322039
+updated_at: 2026-12-17 18:57:52.509699
 ---
 
 # Risk Bypass

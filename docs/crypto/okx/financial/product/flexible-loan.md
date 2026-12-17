@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#financial-product-flexible-loan
 anchor_id: financial-product-flexible-loan
 api_type: API
-updated_at: 2026-12-16 18:57:38.181242
+updated_at: 2026-12-17 18:56:41.883352
 ---
 
 # Flexible loan

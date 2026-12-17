@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/trading/realtime-order-updates'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # Real-Time Order Updates
@@ -29,9 +29,8 @@ Data](https://docs.polymarket.com/market-data/realtime-data.md).
 
 ## User Stream
 
-The user stream delivers order changes and trade updates for the authenticated
-account. Subscribe without a market filter to follow the entire account, or
-provide condition IDs to follow selected markets.
+Follow all orders and trades for an account, or choose individual markets
+to monitor.
 
 > [tab] TypeScript
 >
@@ -104,6 +103,13 @@ provide condition IDs to follow selected markets.
 > > }
 > > ```
 > >
+> > For an incoming order, read `orderEventType` together with `status`:
+> >
+> > * `PLACEMENT` with `MATCHED`: the order filled completely on entry.
+> > * `CANCELLATION` with `MATCHED`: part filled and the remainder was canceled.
+> >   This can be the only order event you receive.
+> > * `CANCELLATION` with `CANCELED`: the incoming order was canceled without a fill.
+> >
 > > #### Trade Update
 > >
 > > ```ts UserTradeEvent Type theme={null}
@@ -173,6 +179,10 @@ provide condition IDs to follow selected markets.
 > >   }
 > > }
 > > ```
+> >
+> > For new trades, `TRADE_STATUS_MATCHED` reports the fill and
+> > `TRADE_STATUS_CONFIRMED` or `TRADE_STATUS_FAILED` reports the settlement result.
+> > On confirmation, read `event.payload.transactionHash`.
 >
 > Use `sizeMatched` on order updates for cumulative filled quantity. For
 > individual fills, match trade updates by `takerOrderId` or
@@ -261,6 +271,13 @@ provide condition IDs to follow selected markets.
 > > }
 > > ```
 > >
+> > For an incoming order, read `order_event_type` together with `status`:
+> >
+> > * `PLACEMENT` with `MATCHED`: the order filled completely on entry.
+> > * `CANCELLATION` with `MATCHED`: part filled and the remainder was canceled.
+> >   This can be the only order event you receive.
+> > * `CANCELLATION` with `CANCELED`: the incoming order was canceled without a fill.
+> >
 > > #### Trade Update
 > >
 > > ```python UserTradeEvent Type theme={null}
@@ -330,6 +347,9 @@ provide condition IDs to follow selected markets.
 > >   }
 > > }
 > > ```
+> >
+> > For new trades, `MATCHED` reports the fill and `CONFIRMED` or `FAILED` reports
+> > the settlement result. On confirmation, read `event.payload.transaction_hash`.
 >
 > Use `size_matched` on order updates for cumulative filled quantity. For
 > individual fills, match trade updates by `taker_order_id` or
@@ -360,9 +380,9 @@ provide condition IDs to follow selected markets.
 > > The user WebSocket uses an application-level heartbeat. Send the text frame
 > > `PING` every 10 seconds. The server replies with `PONG`.
 >
-> Once connected, send a `user` subscription frame with the CLOB API
-> credentials created through [API
-> Authentication](https://docs.polymarket.com/getting-started/api.md#authentication):
+> Send the `user` subscription frame immediately after connecting. The server
+> can close an unsubscribed connection. Use the credentials from
+> [API Authentication](https://docs.polymarket.com/getting-started/api.md#authentication):
 >
 > ```json theme={null}
 > {
@@ -374,11 +394,6 @@ provide condition IDs to follow selected markets.
 >   "type": "user"
 > }
 > ```
->
-> > [!WARNING]
-> >
-> > Send the subscription frame immediately after connecting. The server may close
-> > a connection that remains unsubscribed.
 >
 > > [!WARNING]
 > >
@@ -417,6 +432,13 @@ provide condition IDs to follow selected markets.
 > > }
 > > ```
 > >
+> > For an incoming order, read `type` together with `status`:
+> >
+> > * `PLACEMENT` with `MATCHED`: the order filled completely on entry.
+> > * `CANCELLATION` with `MATCHED`: part filled and the remainder was canceled.
+> >   This can be the only order event you receive.
+> > * `CANCELLATION` with `CANCELED`: the incoming order was canceled without a fill.
+> >
 > > #### Trade Update
 > >
 > > ```json theme={null}
@@ -438,7 +460,7 @@ provide condition IDs to follow selected markets.
 > >   "owner": "<clob_api_key>",
 > >   "trade_owner": "<clob_api_key>",
 > >   "maker_address": "<maker_address>",
-> >   "transaction_hash": null,
+> >   "transaction_hash": "",
 > >   "bucket_index": 0,
 > >   "maker_orders": [
 > >     {
@@ -458,6 +480,9 @@ provide condition IDs to follow selected markets.
 > >   "timestamp": "1782753357257"
 > > }
 > > ```
+> >
+> > A `MATCHED` trade has an empty `transaction_hash`. The hash arrives with
+> > `CONFIRMED`.
 >
 > Use `size_matched` on order events for cumulative filled quantity. For
 > individual fills, match trade events by `taker_order_id` or
@@ -494,38 +519,47 @@ provide condition IDs to follow selected markets.
 >   "markets": ["<condition_id>"]
 > }
 > ```
+>
+> A burst of events can disconnect a slow consumer. Reconnect, resend your
+> subscription, then [reconcile missed activity](#recover-after-reconnecting).
 
 ## Understand Order Updates
 
-Order updates tell you why the account's open-order state changed:
+Order updates tell you when an order starts resting, fills, or is canceled. If
+an order was accepted into a delay, use the update at release to find out how
+much filled and whether any quantity is still open.
 
 | Update | Meaning |
 | - | - |
-| Placement | A new order was accepted. |
+| Placement | The exchange accepted the order. A placement for an order that filled completely on entry is its final order update. |
 | Update | Some or all of the order matched. |
-| Cancellation | The remaining open amount was canceled. |
+| Cancellation | Only the remaining quantity was canceled. After a partial fill on entry, this can be the only order update. |
 
 ## Understand Trade Updates
 
-Trade updates follow a match through onchain settlement. Confirmation and
-permanent failure are terminal. A trade being retried may later be mined and
-confirmed.
+An order can fill against several makers, and you may learn that a trade
+has settled before you hear about the match.
 
-| State | Terminal | Meaning |
-| - | - | - |
-| Matched, not broadcast | No | The orders matched before an onchain transaction was broadcast. |
-| Matched | No | The orders matched and the transaction was submitted for execution. |
-| Mined | No | The transaction was observed onchain but has not reached finality. |
-| Confirmed | Yes | The trade reached finality successfully. |
-| Retrying | No | Settlement failed temporarily and is being retried. |
-| Failed | Yes | Settlement failed permanently. |
+**1. Identify the Trade**
+
+Use the trade ID to find or create its record, even if you are still waiting
+for the order submission to finish.
+
+**2. Record the Fills**
+
+Record the quantity filled against each maker. Several fills can belong to
+the same trade.
+
+**3. Keep the Settlement Result**
+
+On confirmation, save the transaction hash with the trade. On failure,
+record the failed settlement. Keep that result if the match update arrives
+later.
 
 ## Recover After Reconnecting
 
-Real-time updates do not replace authoritative account reads or replay every
-change missed during a disconnection. After reconnecting, fetch the account's
-open orders and recent trades from [Manage Orders](https://docs.polymarket.com/trading/manage-orders.md), then
-resume applying new stream events from that refreshed state.
+Once the user stream reconnects, [fetch open orders and recent trades](https://docs.polymarket.com/trading/manage-orders.md)
+to reconcile changes you may have missed while disconnected.
 
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

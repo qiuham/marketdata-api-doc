@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/guides/rest/authentication'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # Spot REST Authentication
@@ -47,7 +47,7 @@ The value for the `API-Sign` HTTP header parameter is a signature generated from
   HMAC-SHA512 of (URI path + SHA256(nonce + POST data)) and base64 decoded secret API key
 ```
 
-Note: The URI path used for API-Sign should be the part starting with "/0/private" of the API URL.
+Note: The URI path used for API-Sign should be the part starting with "/0/private" of the API URL, including the query string if the request has one (ie `/0/private/BalanceEx?account_id=...`). Sign the query string exactly as it is sent, percent-encoded.
 
 ### Examples
 

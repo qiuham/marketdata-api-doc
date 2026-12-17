@@ -2,12 +2,12 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en
 api_type: REST
-updated_at: 2026-12-16 18:55:11.384123
+updated_at: 2026-12-17 18:54:19.384994
 ---
 
-# Gate API v4.106.193
+# Gate API v4.106.194
 
-v4.106.193 · Stable
+v4.106.194 · Stable
 
 
 Welcome to Gate API APIv4 provides operations related to spot, margin, and contract trading, including public interfaces for querying market data and authenticated private interfaces for implementing API-based automated trading.
@@ -102,6 +102,17 @@ DANGER
 Even if you submit a problem, you should not submit the API key information to customer service or others, otherwise there will be serious asset risk. If it has been accidentally leaked, please delete the existing API and rebuild it.
 
 #  Changelog
+
+**v4.106.194**
+
+2026-12-17
+
+  * Added `GET /crossex/prediction/rule/symbols` to list prediction market outcomes, trading increments, and minimum order requirements.
+  * Added `GET /crossex/fund_accounts` and `GET /crossex/fund_account_book` to retrieve prediction market account balances and account entries, respectively.
+  * Added `POST /crossex/prediction/orders` to place limit and market orders. For market buys, specify the USDC amount in `quote_qty`. For market sells, specify the number of shares in `qty`.
+  * Added `GET /crossex/prediction/orders/{order_id}` and `DELETE /crossex/prediction/orders/{order_id}` to look up and cancel orders by system or client order ID.
+  * Added `GET /crossex/prediction/open_orders`, `GET /crossex/prediction/history_orders`, and `GET /crossex/prediction/history_trades` to list open orders, historical orders, and trades, respectively.
+  * Added `GET /crossex/prediction/positions` and `GET /crossex/prediction/history_positions` to list current positions and historical position closures, respectively.
 
 **v4.106.193**
 

@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/earnuni
 api_type: Earn
-updated_at: 2026-12-16 18:55:23.889863
+updated_at: 2026-12-17 18:54:31.740911
 ---
 
 # EarnUni
@@ -1258,9 +1258,9 @@ update_time | integer(int64) | Optional | readOnly: true | Lending Order Last Up
     
     
 
-##  UniLendRecord
+##  UniCurrency
 
-Lending Record
+Currency detail
 
 Type | Constraints  
 ---|---  
@@ -1271,22 +1271,18 @@ object |
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
 currency | string | Optional | readOnly: true | Currency name  
-amount | string | Optional | readOnly: true | Current Amount  
-last_wallet_amount | string | Optional | readOnly: true | Previous Available Amount  
-last_lent_amount | string | Optional | readOnly: true | Previous Lent Amount  
-last_frozen_amount | string | Optional | readOnly: true | Previous Frozen Amount  
-type | string | Optional | readOnly: true | Record Type: lend - Lend, redeem - Redeem  
-create_time | integer(int64) | Optional | readOnly: true | Created time  
+min_lend_amount | string | Optional | readOnly: true | The minimum lending amount, in the unit of the currency  
+max_lend_amount | string | Optional | readOnly: true | The total maximum lending amount, in USDT  
+max_rate | string | Optional | readOnly: true | Maximum rate (Hourly)  
+min_rate | string | Optional | readOnly: true | Minimum rate (Hourly)  
       
     
     {
       "currency": "string",
-      "amount": "string",
-      "last_wallet_amount": "string",
-      "last_lent_amount": "string",
-      "last_frozen_amount": "string",
-      "type": "string",
-      "create_time": 0
+      "min_lend_amount": "string",
+      "max_lend_amount": "string",
+      "max_rate": "string",
+      "min_rate": "string"
     }
     
     
@@ -1310,33 +1306,6 @@ interest | string | Optional | readOnly: true | Interest income
     {
       "currency": "string",
       "interest": "string"
-    }
-    
-    
-
-##  CreateUniLend
-
-Create lending or redemption
-
-Type | Constraints  
----|---  
-object | required: ["currency","amount","type"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-currency | string | Required |  | Currency name  
-amount | string | Required |  | Amount to deposit into lending pool  
-type | string | Required | enum: ["lend","redeem"] | Operation type: lend - Lend, redeem - Redeem  
-min_rate | string | Optional |  | Minimum interest rate. If set too high, lending may fail and no interest will be earned. Required for lending operations.  
-      
-    
-    {
-      "currency": "string",
-      "amount": "string",
-      "type": "lend",
-      "min_rate": "string"
     }
     
     
@@ -1395,9 +1364,9 @@ create_time | integer(int64) | Optional | readOnly: true | Created time
     
     
 
-##  UniCurrency
+##  UniLendRecord
 
-Currency detail
+Lending Record
 
 Type | Constraints  
 ---|---  
@@ -1408,16 +1377,47 @@ object |
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
 currency | string | Optional | readOnly: true | Currency name  
-min_lend_amount | string | Optional | readOnly: true | The minimum lending amount, in the unit of the currency  
-max_lend_amount | string | Optional | readOnly: true | The total maximum lending amount, in USDT  
-max_rate | string | Optional | readOnly: true | Maximum rate (Hourly)  
-min_rate | string | Optional | readOnly: true | Minimum rate (Hourly)  
+amount | string | Optional | readOnly: true | Current Amount  
+last_wallet_amount | string | Optional | readOnly: true | Previous Available Amount  
+last_lent_amount | string | Optional | readOnly: true | Previous Lent Amount  
+last_frozen_amount | string | Optional | readOnly: true | Previous Frozen Amount  
+type | string | Optional | readOnly: true | Record Type: lend - Lend, redeem - Redeem  
+create_time | integer(int64) | Optional | readOnly: true | Created time  
       
     
     {
       "currency": "string",
-      "min_lend_amount": "string",
-      "max_lend_amount": "string",
-      "max_rate": "string",
+      "amount": "string",
+      "last_wallet_amount": "string",
+      "last_lent_amount": "string",
+      "last_frozen_amount": "string",
+      "type": "string",
+      "create_time": 0
+    }
+    
+    
+
+##  CreateUniLend
+
+Create lending or redemption
+
+Type | Constraints  
+---|---  
+object | required: ["currency","amount","type"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+currency | string | Required |  | Currency name  
+amount | string | Required |  | Amount to deposit into lending pool  
+type | string | Required | enum: ["lend","redeem"] | Operation type: lend - Lend, redeem - Redeem  
+min_rate | string | Optional |  | Minimum interest rate. If set too high, lending may fail and no interest will be earned. Required for lending operations.  
+      
+    
+    {
+      "currency": "string",
+      "amount": "string",
+      "type": "lend",
       "min_rate": "string"
     }

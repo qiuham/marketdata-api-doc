@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/sdks-tools/connectors/go
 api_type: Guide
-updated_at: 2026-12-16 18:26:08.192238
+updated_at: 2026-12-17 18:26:27.885814
 ---
 
 # Go

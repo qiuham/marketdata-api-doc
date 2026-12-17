@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/portfolios/create-portfolio
 api_type: Account
-updated_at: 2026-12-16 18:54:34.064665
+updated_at: 2026-12-17 18:53:44.344555
 ---
 
 # Create Portfolio

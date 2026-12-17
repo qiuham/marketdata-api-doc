@@ -10,7 +10,7 @@ provider_name: Bitfinex
 product: api
 product_id: bitfinex
 source_url: 'https://docs.bitfinex.com/reference/rest-auth-settings'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # User Settings Read

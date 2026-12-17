@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/trading/private-get_order_state
 api_type: JSON-RPC
-updated_at: 2026-12-16 18:59:28.577189
+updated_at: 2026-12-17 18:57:58.500710
 ---
 
 # private/get_order_state

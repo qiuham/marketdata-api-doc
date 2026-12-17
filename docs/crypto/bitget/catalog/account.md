@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/account
 api_type: REST
-updated_at: 2026-12-16 19:01:07.216910
+updated_at: 2026-12-17 18:59:24.833659
 ---
 
 # Account
@@ -46,6 +46,13 @@ Unified account assets, settings, margin & borrow, trading risk config, sub-acco
 - `POST /api/v3/account/borrow` — Borrow
 - `GET /api/v3/account/max-borrowable` — Get Max Borrowable
 - `POST /api/v3/account/set-repay-mode` — Set Repay Mode
+- `POST /api/v3/account/fixed-loan/borrow` — Fixed-rate Loan Borrow
+- `GET /api/v3/account/fixed-loan/orders` — Get Fixed-rate Loan Orders
+- `GET /api/v3/account/fixed-loan/history-orders` — Get Fixed-rate Loan History Orders
+- `POST /api/v3/account/fixed-loan/repay` — Fixed-rate Loan Repay
+- `POST /api/v3/account/fixed-loan/renew` — Fixed-rate Loan Renew
+- `GET /api/v3/account/fixed-loan/max-renewable` — Get Max Renewable
+- `GET /api/v3/account/fixed-loan/rates` — Get Fixed-rate Loan Rates
 - `GET /api/v3/account/open-interest-limit` — Get OI Limit
 - `GET /api/v3/account/all-fee-rate` — Get All Symbol Fee Rates
 - `GET /api/v3/account/eligible-symbols` — Get Eligible Symbols
@@ -121,11 +128,12 @@ Operation ID: `assetsBalanceGetAccountAssets`
 | data.assets[].usdValue | string |  | Coin equity (USD) |
 | data.assets[].balance | string |  | Coin balance (net of borrowed amount) |
 | data.assets[].balanceOriginal | string |  | Coin balance (excluding borrowed amount deduction) |
-| data.assets[].debt | string |  | Debt<br><br>_Applicable when placing margin orders_ |
+| data.assets[].debt | string |  | Debt<br><br>Formula: `available - loan + upl`, where `upl` is the unrealized PnL<br><br>_Applicable when placing margin orders_ |
+| data.assets[].loan | string |  | Total borrowed amount<br><br>Sum of the outstanding principal of all active borrowing orders of the coin, including floating-rate and fixed-rate borrowing |
 | data.assets[].available | string |  | Available |
 | data.assets[].locked | string |  | Locked<br><br>_Applicable when placing spot orders_ |
 | data.assets[].bonus | string |  | USDT bonus amount |
-| data.assets[].interestBase | string |  | Interest calculation base<br><br>Formula: debt + abs(min(0, balance + unrealized PnL)) |
+| data.assets[].interestBase | string |  | Interest calculation base for floating-rate borrowing<br><br>Formula: `MAX(0, autoborrow - fixedLoan) + abs(min(0, balance + unrealized PnL))`<br><br>The value is unchanged for users without fixed-rate loans. Holding fixed-rate orders lowers it, because fixed-rate principal is no longer included in the floating-rate interest base.<br><br>`autoborrow` is the account-level floating-rate borrowed amount and `fixedLoan` is the account-level fixed-rate borrowed amount |
 | data.assets[].collateralLimitStatus | string |  | Platform collateral limit status<br><br>`normal` Normal<br><br>`user_warning` User limit warning: the limit has not been triggered, but this coin is approaching the user's collateral limit<br><br>`platform_warning` Platform limit warning: the limit has not been triggered, but this coin is approaching the platform's collateral limit<br><br>`user_limited` User limit triggered<br><br>`platform_limited` Platform limit triggered<br><br>Returns `normal` for coins not under collateral limit management |
 
 ```json
@@ -156,6 +164,7 @@ Operation ID: `assetsBalanceGetAccountAssets`
         "balanceOriginal": "6.19300826",
         "available": "6.19300826",
         "debt": "0",
+        "loan": "0",
         "locked": "0",
         "bonus": "10",
         "interestBase": "0",
@@ -169,6 +178,7 @@ Operation ID: `assetsBalanceGetAccountAssets`
         "balanceOriginal": "1.15582129",
         "available": "1.15582129",
         "debt": "0",
+        "loan": "0",
         "locked": "0",
         "bonus": "0",
         "interestBase": "0",
@@ -1459,6 +1469,8 @@ Set the repayment mode for manual borrowing. Supports both manual and automatic 
 
 Permission: UTA mgt. (read & write)
 
+When there are active fixed-rate loan orders (`fixedLoan` > 0), the request is rejected and the repayment mode cannot be switched.
+
 Operation ID: `marginBorrowSetRepayMode`
 
 ### 请求体（application/json）
@@ -1488,6 +1500,478 @@ Operation ID: `marginBorrowSetRepayMode`
   "msg": "success",
   "requestTime": 1758512000000.0,
   "data": {}
+}
+```
+
+## Fixed-rate Loan Borrow
+
+`POST /api/v3/account/fixed-loan/borrow`
+
+Rate limit: 2/sec/UID
+
+Create a fixed-rate borrowing order for the specified coin, amount and term. Once the order is placed, the current fixed annual rate is locked, the borrowed funds are credited to the Unified Trading Account immediately, and interest is deducted at each full hour until maturity or early full repayment. You can set whether the outstanding principal is converted to floating-rate borrowing at maturity.
+
+Pre-checks (in order):
+
+1. The account is a Unified Trading Account and is not in Basic or Isolated mode
+2. The repayment mode is `manual`
+3. The coin is a UTA borrowable coin and a fixed rate is configured for the selected term
+4. `amount` does not exceed the maximum borrowable amount returned by `/api/v3/account/max-borrowable`
+5. The platform lending pool has sufficient liquidity
+
+Permission: UTA trade
+
+Operation ID: `marginBorrowFixedLoanBorrow`
+
+### 请求体（application/json）
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| coin | string | 是 | Coin to borrow<br><br>Must be a UTA borrowable coin with a fixed rate configured for the selected term |
+| amount | string | 是 | Amount to borrow<br><br>Must be greater than 0. The precision follows the borrowing precision of the coin |
+| term | string | 是 | Term (days)<br><br>`7` 7 days<br><br>`14` 14 days<br><br>`30` 30 days<br><br>`60` 60 days<br><br>`90` 90 days<br><br>`180` 180 days<br><br>Additional terms may be supported later |
+| autoToFloating | string |  | Whether to convert the outstanding principal to floating-rate borrowing at maturity<br><br>`yes` Convert to floating-rate borrowing<br><br>`no` Repay automatically at maturity<br><br>Default:`no` |
+
+```json
+{
+  "coin": "USDT",
+  "amount": "10000",
+  "term": "30",
+  "autoToFloating": "no"
+}
+```
+
+### 响应 200：Successful response
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| code | string |  |  |
+| msg | string |  |  |
+| requestTime | integer |  |  |
+| data | object |  |  |
+| data.orderId | string |  | Fixed-rate borrowing order ID |
+| data.coin | string |  | Coin borrowed |
+| data.amount | string |  | Actual principal borrowed |
+| data.term | string |  | Term (days)<br><br>`7` 7 days<br><br>`14` 14 days<br><br>`30` 30 days<br><br>`60` 60 days<br><br>`90` 90 days<br><br>`180` 180 days<br><br>Additional terms may be supported later |
+| data.fixedHourlyRate | string |  | Fixed hourly rate |
+| data.borrowTime | string |  | Order creation time<br><br>A Unix millisecond timestamp |
+| data.maturityTime | string |  | Maturity time<br><br>A Unix millisecond timestamp |
+| data.autoToFloating | string |  | Whether to convert the outstanding principal to floating-rate borrowing at maturity<br><br>`yes` Convert to floating-rate borrowing<br><br>`no` Repay automatically at maturity |
+| data.status | string |  | Order status<br><br>`active` Active<br><br>`partiallyRepaid` Partially repaid<br><br>`repaid` Repaid<br><br>`convertedToFloating` Converted to floating-rate borrowing<br><br>An order is `active` once it is placed successfully |
+
+```json
+{
+  "code": "00000",
+  "msg": "success",
+  "requestTime": 1790000000000.0,
+  "data": {
+    "orderId": "1234567890123456789",
+    "coin": "USDT",
+    "amount": "10000",
+    "term": "30",
+    "fixedHourlyRate": "0.087600",
+    "borrowTime": "1790000000000",
+    "maturityTime": "1792592000000",
+    "autoToFloating": "no",
+    "status": "active"
+  }
+}
+```
+
+## Get Fixed-rate Loan Orders
+
+`GET /api/v3/account/fixed-loan/orders`
+
+Rate limit: 10/sec/UID
+
+Query the fixed-rate borrowing orders that are still in progress. Only orders in `active` or `partiallyRepaid` status are returned. The response contains the original principal, outstanding principal, locked rate, cumulative interest deducted and penalty interest charged, start and end time, and status, for programmatic monitoring and reconciliation of open positions. For settled orders (repaid or converted to floating-rate borrowing), use `/api/v3/account/fixed-loan/history-orders`.
+
+Business rules:
+
+* At maturity, the outstanding principal is repaid automatically, or converted to floating-rate borrowing when `autoToFloating` is `yes`. When several orders of the same coin mature at the same time, they are repaid in FIFO order by borrow time
+* When `autoborrow < fixedLoan` (forced liquidation), all active fixed-rate orders of the coin are treated as matured early and converted to floating-rate borrowing
+
+Permission: UTA mgt. (read)
+
+Operation ID: `marginBorrowFixedLoanGetOrders`
+
+### 参数
+
+| 名称 | 位置 | 类型 | 必填 | 说明 |
+|---|---|---|---|---|
+| orderId | query | string |  | Order ID<br><br>When provided, the other filters are ignored |
+| coin | query | string |  | Filter by coin |
+| status | query | string |  | Filter by order status. If omitted, all in-progress statuses are returned<br><br>`active` Active<br><br>`partiallyRepaid` Partially repaid |
+
+### 响应 200：Successful response
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| code | string |  |  |
+| msg | string |  |  |
+| requestTime | integer |  |  |
+| data | object |  |  |
+| data.cursor | string |  | Cursor for the next page. An empty value indicates no more data |
+| data.list | object[] |  | Order list, sorted by creation time in descending order |
+| data.list[].orderId | string |  | Fixed-rate borrowing order ID |
+| data.list[].coin | string |  | Coin borrowed |
+| data.list[].amount | string |  | Original principal borrowed (unchanged by renewal) |
+| data.list[].outstandingAmount | string |  | Current outstanding principal = original principal + cumulative renewed amount - cumulative repaid principal |
+| data.list[].term | string |  | Term (days)<br><br>`7` 7 days<br><br>`14` 14 days<br><br>`30` 30 days<br><br>`60` 60 days<br><br>`90` 90 days<br><br>`180` 180 days<br><br>Additional terms may be supported later |
+| data.list[].fixedRate | string |  | Locked fixed annual rate |
+| data.list[].paidInterest | string |  | Total fixed-rate interest deducted |
+| data.list[].penaltyInterest | string |  | Total penalty interest charged<br><br>`0` when no early repayment has occurred |
+| data.list[].borrowTime | string |  | Order creation time<br><br>A Unix millisecond timestamp |
+| data.list[].maturityTime | string |  | Maturity time<br><br>A Unix millisecond timestamp |
+| data.list[].autoToFloating | string |  | Whether to convert the outstanding principal to floating-rate borrowing at maturity<br><br>`yes` Convert to floating-rate borrowing<br><br>`no` Repay automatically at maturity |
+| data.list[].status | string |  | Order status<br><br>`active` Active<br><br>`partiallyRepaid` Partially repaid |
+| data.list[].updatedTime | string |  | Last update time<br><br>A Unix millisecond timestamp |
+
+```json
+{
+  "code": "00000",
+  "msg": "success",
+  "requestTime": 1790000000000.0,
+  "data": {
+    "cursor": "1234567890123456788",
+    "list": [
+      {
+        "orderId": "1234567890123456789",
+        "coin": "USDT",
+        "amount": "10000",
+        "outstandingAmount": "12000",
+        "term": "30",
+        "fixedRate": "0.087600",
+        "paidInterest": "2.75",
+        "penaltyInterest": "0",
+        "borrowTime": "1790000000000",
+        "maturityTime": "1792592000000",
+        "autoToFloating": "no",
+        "status": "active",
+        "updatedTime": "1790090000000"
+      }
+    ]
+  }
+}
+```
+
+## Get Fixed-rate Loan History Orders
+
+`GET /api/v3/account/fixed-loan/history-orders`
+
+Rate limit: 10/sec/UID
+
+Query settled fixed-rate borrowing orders. Only orders in `repaid` or `convertedToFloating` status are returned. The response contains the original principal, outstanding principal, locked rate, cumulative interest deducted and penalty interest charged, start and end time, and status, for reconciliation and historical position review. Orders created within the last 90 days can be queried.
+
+Permission: UTA mgt. (read)
+
+Operation ID: `marginBorrowFixedLoanGetHistoryOrders`
+
+### 参数
+
+| 名称 | 位置 | 类型 | 必填 | 说明 |
+|---|---|---|---|---|
+| orderId | query | string |  | Order ID<br><br>When provided, the other filters are ignored |
+| coin | query | string |  | Filter by coin |
+| status | query | string |  | Filter by order status. Multiple values are separated by commas, e.g. `repaid` to query repaid orders. If omitted, all settled statuses are returned<br><br>`repaid` Repaid<br><br>`convertedToFloating` Converted to floating-rate borrowing |
+| startTime | query | string |  | Start timestamp<br><br>A Unix timestamp in milliseconds, filtered by order creation time |
+| endTime | query | string |  | End timestamp<br><br>A Unix timestamp in milliseconds. The time range of a single query must not exceed 90 days, and the earliest queryable time is 90 days ago. If both are omitted, the last 90 days are queried by default |
+| limit | query | string |  | Limit per page<br><br>Default:`10`. Maximum:`100` |
+| cursor | query | string |  | Cursor<br><br>Take the `cursor` returned in the previous response. Omit it for the first page |
+
+### 响应 200：Successful response
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| code | string |  |  |
+| msg | string |  |  |
+| requestTime | integer |  |  |
+| data | object |  |  |
+| data.cursor | string |  | Cursor for the next page. An empty value indicates no more data |
+| data.list | object[] |  | Order list, sorted by creation time in descending order |
+| data.list[].orderId | string |  | Fixed-rate borrowing order ID |
+| data.list[].coin | string |  | Coin borrowed |
+| data.list[].amount | string |  | Original principal borrowed (unchanged by renewal) |
+| data.list[].outstandingAmount | string |  | Current outstanding principal = original principal + cumulative renewed amount - cumulative repaid principal |
+| data.list[].term | string |  | Term (days)<br><br>`7` 7 days<br><br>`14` 14 days<br><br>`30` 30 days<br><br>`60` 60 days<br><br>`90` 90 days<br><br>`180` 180 days<br><br>Additional terms may be supported later |
+| data.list[].fixedRate | string |  | Locked fixed annual rate |
+| data.list[].paidInterest | string |  | Total fixed-rate interest deducted |
+| data.list[].penaltyInterest | string |  | Total penalty interest charged<br><br>`0` when no early repayment has occurred |
+| data.list[].borrowTime | string |  | Order creation time<br><br>A Unix millisecond timestamp |
+| data.list[].maturityTime | string |  | Maturity time<br><br>A Unix millisecond timestamp |
+| data.list[].autoToFloating | string |  | Whether to convert the outstanding principal to floating-rate borrowing at maturity<br><br>`yes` Convert to floating-rate borrowing<br><br>`no` Repay automatically at maturity |
+| data.list[].status | string |  | Order status (settled orders only)<br><br>`repaid` Repaid<br><br>`convertedToFloating` Converted to floating-rate borrowing |
+| data.list[].updatedTime | string |  | Last update time<br><br>A Unix millisecond timestamp<br><br>For a settled order, this is the time when it was fully repaid or converted to floating-rate borrowing |
+
+```json
+{
+  "code": "00000",
+  "msg": "success",
+  "requestTime": 1790000000000.0,
+  "data": {
+    "cursor": "1234567890123456790",
+    "list": [
+      {
+        "orderId": "1234567890123456780",
+        "coin": "USDT",
+        "amount": "10000",
+        "outstandingAmount": "0",
+        "term": "30",
+        "fixedRate": "0.087600",
+        "paidInterest": "72",
+        "penaltyInterest": "0",
+        "borrowTime": "1790000000000",
+        "maturityTime": "1792592000000",
+        "autoToFloating": "no",
+        "status": "repaid",
+        "updatedTime": "1792592000000"
+      }
+    ]
+  }
+}
+```
+
+## Fixed-rate Loan Repay
+
+`POST /api/v3/account/fixed-loan/repay`
+
+Rate limit: 2/sec/UID
+
+Repay a specified fixed-rate order before maturity. Full and partial repayment are supported. A penalty interest based on the remaining term is charged, and the principal and the penalty interest are deducted from the account balance at the same time. After a full repayment the order becomes `repaid`; when the repayment is partial, the remaining principal continues to accrue interest at the original locked rate.
+
+Penalty interest:
+
+* Penalty interest = repaid principal × remaining hours (rounded up) × hourly rate × 50%
+* Remaining hours = (maturityTime - repay time) / 3600000, rounded up
+* Hourly rate = fixedRate / 365 / 24
+
+Example: repay principal `1000` USDT with `fixedRate` = `0.087600` and 99.2 hours to maturity → remaining hours 100, hourly rate 0.00001, penalty interest = 1000 × 100 × 0.00001 × 50% = `0.5` USDT
+
+Validation:
+
+1. The order status must be `active` or `partiallyRepaid`
+2. Balance check: `available balance - repaid principal - penalty interest >= 0`, otherwise the repayment fails
+3. `amount` must not exceed the current outstanding principal of the order
+
+Permission: UTA trade
+
+Operation ID: `marginBorrowFixedLoanRepay`
+
+### 请求体（application/json）
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| orderId | string | 是 | Fixed-rate order ID to repay |
+| coin | string | 是 | Coin |
+| amount | string | 是 | Principal to repay |
+
+```json
+{
+  "orderId": "1234567890123456789",
+  "coin": "USDT",
+  "amount": "1000"
+}
+```
+
+### 响应 200：Successful response
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| code | string |  |  |
+| msg | string |  |  |
+| requestTime | integer |  |  |
+| data | object |  |  |
+| data.orderId | string |  | Fixed-rate borrowing order ID |
+| data.repaidAmount | string |  | Principal actually repaid in this request |
+| data.penaltyInterest | string |  | Penalty interest charged in this request |
+| data.remainingHours | string |  | Remaining hours to maturity used for the penalty interest calculation |
+| data.outstandingAmount | string |  | Outstanding principal of the order after this repayment |
+| data.status | string |  | Order status<br><br>`active` Active<br><br>`partiallyRepaid` Partially repaid<br><br>`repaid` Repaid (full repayment) |
+| data.repayTime | string |  | Repayment time<br><br>A Unix millisecond timestamp |
+
+```json
+{
+  "code": "00000",
+  "msg": "success",
+  "requestTime": 1790000000000.0,
+  "data": {
+    "orderId": "1234567890123456789",
+    "repaidAmount": "1000",
+    "penaltyInterest": "0.5",
+    "remainingHours": "100",
+    "outstandingAmount": "11000",
+    "status": "partiallyRepaid",
+    "repayTime": "1790200000000"
+  }
+}
+```
+
+## Fixed-rate Loan Renew
+
+`POST /api/v3/account/fixed-loan/renew`
+
+Rate limit: 2/sec/UID
+
+Add borrowing to an existing fixed-rate order. No new order is created: the original order ID, locked rate and maturity time are kept, and only the outstanding principal of the order and `fixedLoan` of the account are increased. The added amount accrues interest at the original locked rate from the renewal time.
+
+Validation:
+
+1. The order status must be `active` or `partiallyRepaid`
+2. More than 6 hours must remain before `maturityTime`
+3. `amount` must not exceed the maximum renewable amount returned by `/api/v3/account/fixed-loan/max-renewable`
+4. Account mode and repayment mode checks are the same as those of the borrow endpoint
+
+Permission: UTA trade
+
+Operation ID: `marginBorrowFixedLoanRenew`
+
+### 请求体（application/json）
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| orderId | string | 是 | Fixed-rate order ID to renew |
+| coin | string | 是 | Coin |
+| amount | string | 是 | Renewal amount<br><br>Must be greater than 0 and must not exceed the maximum renewable amount |
+
+```json
+{
+  "orderId": "1234567890123456789",
+  "coin": "USDT",
+  "amount": "2000"
+}
+```
+
+### 响应 200：Successful response
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| code | string |  |  |
+| msg | string |  |  |
+| requestTime | integer |  |  |
+| data | object |  |  |
+| data.orderId | string |  | Fixed-rate borrowing order ID |
+| data.renewedAmount | string |  | Renewal amount in this request |
+| data.outstandingAmount | string |  | Outstanding principal of the order after the renewal |
+| data.fixedRate | string |  | Fixed annual rate (kept from the original order) |
+| data.maturityTime | string |  | Maturity time (unchanged)<br><br>A Unix millisecond timestamp |
+| data.status | string |  | Order status<br><br>`active` Active |
+| data.renewTime | string |  | Renewal time<br><br>A Unix millisecond timestamp |
+
+```json
+{
+  "code": "00000",
+  "msg": "success",
+  "requestTime": 1790000000000.0,
+  "data": {
+    "orderId": "1234567890123456789",
+    "renewedAmount": "2000",
+    "outstandingAmount": "12000",
+    "fixedRate": "0.087600",
+    "maturityTime": "1792592000000",
+    "status": "active",
+    "renewTime": "1790090000000"
+  }
+}
+```
+
+## Get Max Renewable
+
+`GET /api/v3/account/fixed-loan/max-renewable`
+
+Rate limit: 10/sec/UID
+
+Query the maximum renewable amount of a specified fixed-rate order, to determine the amount before renewing. The calculation is the same as the maximum borrowable check used when placing a manual borrow order. `0` is returned when the order cannot be renewed (settled status, or less than 6 hours to maturity).
+
+Permission: UTA mgt. (read)
+
+Operation ID: `marginBorrowFixedLoanGetMaxRenewable`
+
+### 参数
+
+| 名称 | 位置 | 类型 | 必填 | 说明 |
+|---|---|---|---|---|
+| orderId | query | string | 是 | Fixed-rate order ID |
+| coin | query | string | 是 | Coin |
+
+### 响应 200：Successful response
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| code | string |  |  |
+| msg | string |  |  |
+| requestTime | integer |  |  |
+| data | object |  |  |
+| data.orderId | string |  | Fixed-rate borrowing order ID |
+| data.coin | string |  | Coin of the order |
+| data.maxRenewable | string |  | Maximum renewable amount |
+
+```json
+{
+  "code": "00000",
+  "msg": "success",
+  "requestTime": 1790000000000.0,
+  "data": {
+    "orderId": "1234567890123456789",
+    "coin": "USDT",
+    "maxRenewable": "35000"
+  }
+}
+```
+
+## Get Fixed-rate Loan Rates
+
+`GET /api/v3/account/fixed-loan/rates`
+
+Rate limit: 10/sec/UID
+
+Query the current fixed annual rate of a coin across terms, to compare costs before placing an order and to check which coin and term combinations are borrowable. Only entries with a configured fixed rate are returned. The returned rate is a reference value; the rate actually locked is the one returned when the order is placed.
+
+Permission: UTA mgt. (read)
+
+Operation ID: `marginBorrowFixedLoanGetRates`
+
+### 参数
+
+| 名称 | 位置 | 类型 | 必填 | 说明 |
+|---|---|---|---|---|
+| coin | query | string | 是 | Coin filter |
+| term | query | string |  | Filter by term (days). If omitted, all configured terms of the coin are returned<br><br>`7` 7 days<br><br>`14` 14 days<br><br>`30` 30 days<br><br>`60` 60 days<br><br>`90` 90 days<br><br>`180` 180 days |
+
+### 响应 200：Successful response
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| code | string |  |  |
+| msg | string |  |  |
+| requestTime | integer |  |  |
+| data | object |  |  |
+| data.list | object[] |  | Rate list |
+| data.list[].coin | string |  | Coin |
+| data.list[].term | string |  | Term (days)<br><br>`7` 7 days<br><br>`14` 14 days<br><br>`30` 30 days<br><br>`60` 60 days<br><br>`90` 90 days<br><br>`180` 180 days<br><br>Additional terms may be supported later |
+| data.list[].fixedRate | string |  | Current fixed annual rate, with 6 decimal places |
+| data.list[].ts | string |  | Rate update time<br><br>A Unix millisecond timestamp |
+
+```json
+{
+  "code": "00000",
+  "msg": "success",
+  "requestTime": 1790000000000.0,
+  "data": {
+    "list": [
+      {
+        "coin": "USDT",
+        "term": "7",
+        "fixedRate": "0.065000",
+        "ts": "1789996400000"
+      },
+      {
+        "coin": "USDT",
+        "term": "30",
+        "fixedRate": "0.087600",
+        "ts": "1789996400000"
+      }
+    ]
+  }
 }
 ```
 
@@ -1847,7 +2331,7 @@ Operation ID: `subAccountsCreateSubAccount`
 
 | 字段 | 类型 | 必填 | 说明 |
 |---|---|---|---|
-| username | string | 是 | Generate a virtual email address username. It can only contain lowercase letters and cannot exceed 20 characters. |
+| username | string | 是 | Generate a virtual email address username. Cannot exceed 20 characters. |
 | accountMode | string |  | Sub-account Mode<br><br>`classic` Classic Account Sub-account<br><br>`unified` Unified Account Sub-account |
 | note | string |  | Note, cannot exceed 50 characters. |
 
@@ -2805,7 +3289,7 @@ Operation ID: `depositWithdrawalGetWithdrawalRecords`
 | data[].type | string |  | Operation type<br><br>`withdraw` Withdrawal |
 | data[].dest | string |  | Withdrawal type<br><br>`on_chain` On-chain withdrawal<br><br>`internal_transfer` Internal transfer |
 | data[].size | string |  | Withdrawal quantity |
-| data[].status | string |  | Withdrawal status<br><br>`pending` Pending<br><br>`success` Success<br><br>`fail` Fail |
+| data[].status | string |  | Withdrawal status<br><br>`pending` Pending<br><br>`success` Success<br><br>`fail` Fail<br><br>`cancel` Canceled |
 | data[].fromAddress | string |  | Withdrawal initiator<br><br>- If `dest` is `on_chain`, it is the on-chain address<br><br>- If `dest` is `internal_transfer`, it is the UID, email, or mobile number |
 | data[].toAddress | string |  | Withdrawal recipient<br><br>- If `dest` is `on_chain`, it is the on-chain address<br><br>- If `dest` is `internal_transfer`, it is the UID, email, or mobile number |
 | data[].chain | string |  | Withdrawal network<br><br>- This parameter can be ignored when `dest` is `internal_transfer` |
@@ -3521,6 +4005,13 @@ Operation ID: `utaUserRateLimitSetRateLimitQuota`
 - `POST /api/v3/account/borrow` — 手动借币
 - `GET /api/v3/account/max-borrowable` — 查询最大可借
 - `POST /api/v3/account/set-repay-mode` — 还币模式设置
+- `POST /api/v3/account/fixed-loan/borrow` — 定期借币下单
+- `GET /api/v3/account/fixed-loan/orders` — 当前定期利率订单
+- `GET /api/v3/account/fixed-loan/history-orders` — 历史定期利率订单
+- `POST /api/v3/account/fixed-loan/repay` — 定期提前还款
+- `POST /api/v3/account/fixed-loan/renew` — 定期续借
+- `GET /api/v3/account/fixed-loan/max-renewable` — 最大可续借查询
+- `GET /api/v3/account/fixed-loan/rates` — 定期利率查询
 - `GET /api/v3/account/open-interest-limit` — 获取OI限仓
 - `GET /api/v3/account/all-fee-rate` — 获取业务线所有交易对手续费
 - `GET /api/v3/account/eligible-symbols` — 获取准入用户杠杆交易对
@@ -3596,11 +4087,12 @@ Operation ID: `assetsBalanceGetAccountAssets`
 | data.assets[].usdValue | string |  | 当前币种折USD价值<br><br>单位为USD |
 | data.assets[].balance | string |  | 币种余额（扣除借币） |
 | data.assets[].balanceOriginal | string |  | 币种余额（不扣除借币） |
-| data.assets[].debt | string |  | 资产币种负债 |
+| data.assets[].debt | string |  | 资产币种负债<br><br>公式：`available - loan + upl`，其中 `upl` 即未实现盈亏 |
+| data.assets[].loan | string |  | 借币总额<br><br>该币种下所有生效中借币订单的待还本金合计，包含活期及定期借币 |
 | data.assets[].available | string |  | 资产币种可用 |
 | data.assets[].locked | string |  | 下单占用<br><br>仅现货下单场景有值 |
 | data.assets[].bonus | string |  | USDT 体验金金额 |
-| data.assets[].interestBase | string |  | 计息基础<br><br>计息 = 借币 + abs(min(0, 余额 + 未实现盈亏)) |
+| data.assets[].interestBase | string |  | 活期计息基础<br><br>公式：`MAX(0, autoborrow - fixedLoan) + abs(min(0, 余额 + 未实现盈亏))`<br><br>未使用定期借币的用户值不变；持有定期订单后该值变小（定期本金不再计入活期计息基础）。<br><br>`autoborrow` 为账户级活期借币总额，`fixedLoan` 为账户级定期借币总额 |
 | data.assets[].collateralLimitStatus | string |  | 平台抵押品限额状态<br><br>`normal`正常<br><br>`user_warning`用户限额预警。未触发限额，但该币种已接近用户抵押品限额<br><br>`platform_warning`平台限额预警。未触发限额，但该币种已接近平台抵押品限额<br><br>`user_limited`用户已触发限额<br><br>`platform_limited`平台已触发限额<br><br>未纳入抵押品限额管理的币种返回 `normal` |
 
 ```json
@@ -3631,6 +4123,7 @@ Operation ID: `assetsBalanceGetAccountAssets`
         "balanceOriginal": "6.19300826",
         "available": "6.19300826",
         "debt": "0",
+        "loan": "0",
         "locked": "0",
         "bonus": "10",
         "interestBase": "0",
@@ -3644,6 +4137,7 @@ Operation ID: `assetsBalanceGetAccountAssets`
         "balanceOriginal": "1.15582129",
         "available": "1.15582129",
         "debt": "0",
+        "loan": "0",
         "locked": "0",
         "bonus": "0",
         "interestBase": "0",
@@ -4934,6 +5428,8 @@ Operation ID: `marginBorrowGetMaxBorrowable`
 
 需要统一账户管理读写权限
 
+当用户存在生效中定期订单（`fixedLoan` > 0）时，接口会拒绝切换还债模式。
+
 Operation ID: `marginBorrowSetRepayMode`
 
 ### 请求体（application/json）
@@ -4963,6 +5459,478 @@ Operation ID: `marginBorrowSetRepayMode`
   "msg": "success",
   "requestTime": 1758512000000.0,
   "data": {}
+}
+```
+
+## 定期借币下单
+
+`POST /api/v3/account/fixed-loan/borrow`
+
+限频规则: 2次/秒/UID
+
+按指定币种、数量、期限创建一笔定期借币订单。下单成功即锁定当前定期年利率，借入资金立即到账至统一账户，此后按小时整点逐时扣息直至到期或提前还清。可在下单时设定到期后是否自动转为活期借币。
+
+前置校验（按顺序）：
+
+1. 账户为统一账户且非基础/逐仓模式
+2. 还币模式为 `manual`
+3. 币种为 UTA 可借币种，且该期限档已配置定期利率
+4. `amount` 不超过 `/api/v3/account/max-borrowable` 返回的最大可借数量
+5. 平台借贷池余量充足
+
+需要统一账户交易权限
+
+Operation ID: `marginBorrowFixedLoanBorrow`
+
+### 请求体（application/json）
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| coin | string | 是 | 借入币种<br><br>须为 UTA 可借币种，且所选期限档已配置定期利率 |
+| amount | string | 是 | 借入数量<br><br>须大于 0，精度遵循该币种借贷精度 |
+| term | string | 是 | 期限档（天）<br><br>`7` 7 天<br><br>`14` 14 天<br><br>`30` 30 天<br><br>`60` 60 天<br><br>`90` 90 天<br><br>`180` 180 天<br><br>后续增加定期 |
+| autoToFloating | string |  | 到期是否自动转为活期借币<br><br>`yes` 转活期<br><br>`no` 到期自动还款<br><br>默认值：`no` |
+
+```json
+{
+  "coin": "USDT",
+  "amount": "10000",
+  "term": "30",
+  "autoToFloating": "no"
+}
+```
+
+### 响应 200：Successful response
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| code | string |  |  |
+| msg | string |  |  |
+| requestTime | integer |  |  |
+| data | object |  |  |
+| data.orderId | string |  | 定期借币订单 ID |
+| data.coin | string |  | 借入币种 |
+| data.amount | string |  | 实际借入本金 |
+| data.term | string |  | 期限档（天）<br><br>`7` 7 天<br><br>`14` 14 天<br><br>`30` 30 天<br><br>`60` 60 天<br><br>`90` 90 天<br><br>`180` 180 天<br><br>后续增加定期 |
+| data.fixedHourlyRate | string |  | 固定小时利率 |
+| data.borrowTime | string |  | 借款成立时间<br><br>毫秒时间戳 |
+| data.maturityTime | string |  | 到期时间<br><br>毫秒时间戳 |
+| data.autoToFloating | string |  | 到期是否自动转为活期借币<br><br>`yes` 转活期<br><br>`no` 到期自动还款 |
+| data.status | string |  | 订单状态<br><br>`active` 生效中<br><br>`partiallyRepaid` 部分还款<br><br>`repaid` 已还款<br><br>`convertedToFloating` 已转活期借币<br><br>下单成功为 `active` |
+
+```json
+{
+  "code": "00000",
+  "msg": "success",
+  "requestTime": 1790000000000.0,
+  "data": {
+    "orderId": "1234567890123456789",
+    "coin": "USDT",
+    "amount": "10000",
+    "term": "30",
+    "fixedHourlyRate": "0.087600",
+    "borrowTime": "1790000000000",
+    "maturityTime": "1792592000000",
+    "autoToFloating": "no",
+    "status": "active"
+  }
+}
+```
+
+## 当前定期利率订单
+
+`GET /api/v3/account/fixed-loan/orders`
+
+限频规则: 10次/秒/UID
+
+查询当前用户的定期借币存续订单，仅返回生效中的订单（`active` / `partiallyRepaid`）。返回订单的本金、待还本金、锁定利率、累计已扣利息与已收罚息、起止时间及状态，用于程序化监控存续头寸与对账。历史订单（已还款、已转活期借币）请使用 `/api/v3/account/fixed-loan/history-orders` 查询。
+
+业务规则：
+
+* 到期处理：未开启转活期时系统自动还款；开启转活期时剩余本金转为活期借币。同币种多笔订单同时到期，按借币时间先后（FIFO）依次还款
+* 强平联动：当 `autoborrow < fixedLoan`（发生强平）时，该币种下所有生效中的定期订单立即视为提前到期并转为活期借币
+
+需要统一账户管理只读权限
+
+Operation ID: `marginBorrowFixedLoanGetOrders`
+
+### 参数
+
+| 名称 | 位置 | 类型 | 必填 | 说明 |
+|---|---|---|---|---|
+| orderId | query | string |  | 按订单 ID 精确查询；传入时其余过滤条件不生效 |
+| coin | query | string |  | 按币种过滤 |
+| status | query | string |  | 按状态过滤，不传默认返回全部存续状态<br><br>`active` 生效中<br><br>`partiallyRepaid` 部分还款 |
+
+### 响应 200：Successful response
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| code | string |  |  |
+| msg | string |  |  |
+| requestTime | integer |  |  |
+| data | object |  |  |
+| data.cursor | string |  | 下一页游标，为空表示无更多数据 |
+| data.list | object[] |  | 订单列表，按创建时间倒序 |
+| data.list[].orderId | string |  | 定期借币订单 ID |
+| data.list[].coin | string |  | 借入币种 |
+| data.list[].amount | string |  | 原始借款本金（续借不改变该值） |
+| data.list[].outstandingAmount | string |  | 当前待还本金 = 原始本金 + 累计续借 - 累计已还本金 |
+| data.list[].term | string |  | 期限档（天）<br><br>`7` 7 天<br><br>`14` 14 天<br><br>`30` 30 天<br><br>`60` 60 天<br><br>`90` 90 天<br><br>`180` 180 天<br><br>后续增加定期 |
+| data.list[].fixedRate | string |  | 锁定的固定年利率 |
+| data.list[].paidInterest | string |  | 累计已扣定期利息 |
+| data.list[].penaltyInterest | string |  | 累计已收违约罚息<br><br>无提前还款时为 `0` |
+| data.list[].borrowTime | string |  | 借款成立时间<br><br>毫秒时间戳 |
+| data.list[].maturityTime | string |  | 到期时间<br><br>毫秒时间戳 |
+| data.list[].autoToFloating | string |  | 到期是否自动转为活期借币<br><br>`yes` 转活期<br><br>`no` 到期自动还款 |
+| data.list[].status | string |  | 订单状态<br><br>`active` 生效中<br><br>`partiallyRepaid` 部分还款 |
+| data.list[].updatedTime | string |  | 最后更新时间<br><br>毫秒时间戳 |
+
+```json
+{
+  "code": "00000",
+  "msg": "success",
+  "requestTime": 1790000000000.0,
+  "data": {
+    "cursor": "1234567890123456788",
+    "list": [
+      {
+        "orderId": "1234567890123456789",
+        "coin": "USDT",
+        "amount": "10000",
+        "outstandingAmount": "12000",
+        "term": "30",
+        "fixedRate": "0.087600",
+        "paidInterest": "2.75",
+        "penaltyInterest": "0",
+        "borrowTime": "1790000000000",
+        "maturityTime": "1792592000000",
+        "autoToFloating": "no",
+        "status": "active",
+        "updatedTime": "1790090000000"
+      }
+    ]
+  }
+}
+```
+
+## 历史定期利率订单
+
+`GET /api/v3/account/fixed-loan/history-orders`
+
+限频规则: 10次/秒/UID
+
+查询当前用户的定期借币历史订单，仅返回已终结的订单（`repaid` 已还款、`convertedToFloating` 已转活期借币）。返回订单的本金、待还本金、锁定利率、累计已扣利息与已收罚息、起止时间及状态，用于对账与历史头寸复盘。可查询近 90 天内创建的订单。
+
+需要统一账户管理只读权限
+
+Operation ID: `marginBorrowFixedLoanGetHistoryOrders`
+
+### 参数
+
+| 名称 | 位置 | 类型 | 必填 | 说明 |
+|---|---|---|---|---|
+| orderId | query | string |  | 按订单 ID 精确查询；传入时其余过滤条件不生效 |
+| coin | query | string |  | 按币种过滤 |
+| status | query | string |  | 按状态过滤，多值用 `,` 分隔，如 `repaid` 查询已还款订单；不传返回全部终态<br><br>`repaid` 已还款<br><br>`convertedToFloating` 已转活期借币 |
+| startTime | query | string |  | 起始时间（毫秒），按订单创建时间过滤 |
+| endTime | query | string |  | 结束时间（毫秒）。单次查询时间跨度最大 90 天，最早可查近 90 天；均不传默认查询最近 90 天 |
+| limit | query | string |  | 每页条数<br><br>默认 `10`，最大 `100` |
+| cursor | query | string |  | 分页游标，取上一页响应的 `cursor`；首页不传 |
+
+### 响应 200：Successful response
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| code | string |  |  |
+| msg | string |  |  |
+| requestTime | integer |  |  |
+| data | object |  |  |
+| data.cursor | string |  | 下一页游标，为空表示无更多数据 |
+| data.list | object[] |  | 订单列表，按创建时间倒序 |
+| data.list[].orderId | string |  | 定期借币订单 ID |
+| data.list[].coin | string |  | 借入币种 |
+| data.list[].amount | string |  | 原始借款本金（续借不改变该值） |
+| data.list[].outstandingAmount | string |  | 当前待还本金 = 原始本金 + 累计续借 - 累计已还本金 |
+| data.list[].term | string |  | 期限档（天）<br><br>`7` 7 天<br><br>`14` 14 天<br><br>`30` 30 天<br><br>`60` 60 天<br><br>`90` 90 天<br><br>`180` 180 天<br><br>后续增加定期 |
+| data.list[].fixedRate | string |  | 锁定的固定年利率 |
+| data.list[].paidInterest | string |  | 累计已扣定期利息 |
+| data.list[].penaltyInterest | string |  | 累计已收违约罚息<br><br>无提前还款时为 `0` |
+| data.list[].borrowTime | string |  | 借款成立时间<br><br>毫秒时间戳 |
+| data.list[].maturityTime | string |  | 到期时间<br><br>毫秒时间戳 |
+| data.list[].autoToFloating | string |  | 到期是否自动转为活期借币<br><br>`yes` 转活期<br><br>`no` 到期自动还款 |
+| data.list[].status | string |  | 订单状态，仅返回终态<br><br>`repaid` 已还款<br><br>`convertedToFloating` 已转活期借币 |
+| data.list[].updatedTime | string |  | 最后更新时间<br><br>毫秒时间戳；终态订单即为还清或转活期的时间 |
+
+```json
+{
+  "code": "00000",
+  "msg": "success",
+  "requestTime": 1790000000000.0,
+  "data": {
+    "cursor": "1234567890123456790",
+    "list": [
+      {
+        "orderId": "1234567890123456780",
+        "coin": "USDT",
+        "amount": "10000",
+        "outstandingAmount": "0",
+        "term": "30",
+        "fixedRate": "0.087600",
+        "paidInterest": "72",
+        "penaltyInterest": "0",
+        "borrowTime": "1790000000000",
+        "maturityTime": "1792592000000",
+        "autoToFloating": "no",
+        "status": "repaid",
+        "updatedTime": "1792592000000"
+      }
+    ]
+  }
+}
+```
+
+## 定期提前还款
+
+`POST /api/v3/account/fixed-loan/repay`
+
+限频规则: 2次/秒/UID
+
+对指定定期订单在到期前发起提前还款，支持全额与部分还款。还款时按剩余期限收取违约罚息，本金与罚息同时从账户余额扣除。全额还清后订单变为 `repaid`；部分还款时，剩余本金继续按原锁定利率逐时计息。
+
+违约罚息计算：
+
+* 违约罚息 = 本次还款本金 × 剩余小时数（向上取整）× 小时利率 × 50%
+* 剩余小时数 = (maturityTime - 还款时间) / 3600000，向上取整
+* 小时利率 = fixedRate / 365 / 24
+
+示例：还款本金 `1000` USDT，`fixedRate` = `0.087600`，距到期 99.2 小时 → 剩余小时数 100，小时利率 0.00001，违约罚息 = 1000 × 100 × 0.00001 × 50% = `0.5` USDT
+
+校验规则：
+
+1. 订单状态须为 `active` 或 `partiallyRepaid`
+2. 余额校验：`可用余额 - 还款本金 - 违约罚息 >= 0`，否则还款失败
+3. `amount` 不超过订单当前待还本金
+
+需要统一账户交易权限
+
+Operation ID: `marginBorrowFixedLoanRepay`
+
+### 请求体（application/json）
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| orderId | string | 是 | 待还款的定期订单 ID |
+| coin | string | 是 | 币种 |
+| amount | string | 是 | 还款本金 |
+
+```json
+{
+  "orderId": "1234567890123456789",
+  "coin": "USDT",
+  "amount": "1000"
+}
+```
+
+### 响应 200：Successful response
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| code | string |  |  |
+| msg | string |  |  |
+| requestTime | integer |  |  |
+| data | object |  |  |
+| data.orderId | string |  | 定期借币订单 ID |
+| data.repaidAmount | string |  | 本次实际还款本金 |
+| data.penaltyInterest | string |  | 本次收取的违约罚息 |
+| data.remainingHours | string |  | 计算违约罚息时使用的距到期剩余小时数 |
+| data.outstandingAmount | string |  | 本次还款后订单的待还本金 |
+| data.status | string |  | 订单状态<br><br>`active` 生效中<br><br>`partiallyRepaid` 部分还款<br><br>`repaid` 已还款（全额还清） |
+| data.repayTime | string |  | 还款时间<br><br>毫秒时间戳 |
+
+```json
+{
+  "code": "00000",
+  "msg": "success",
+  "requestTime": 1790000000000.0,
+  "data": {
+    "orderId": "1234567890123456789",
+    "repaidAmount": "1000",
+    "penaltyInterest": "0.5",
+    "remainingHours": "100",
+    "outstandingAmount": "11000",
+    "status": "partiallyRepaid",
+    "repayTime": "1790200000000"
+  }
+}
+```
+
+## 定期续借
+
+`POST /api/v3/account/fixed-loan/renew`
+
+限频规则: 2次/秒/UID
+
+在现有定期订单上追加借款。续借不生成新订单，沿用原订单号、锁定利率与到期时间，仅增加订单待还本金及账户 `fixedLoan`；追加部分自续借时刻起按原锁定利率逐时计息。
+
+校验规则：
+
+1. 订单状态须为 `active` 或 `partiallyRepaid`
+2. 当前时间距 `maturityTime` 须大于 6 小时
+3. `amount` 不超过 `/api/v3/account/fixed-loan/max-renewable` 返回的最大可续借数量
+4. 账户模式与还币模式校验同下单接口
+
+需要统一账户交易权限
+
+Operation ID: `marginBorrowFixedLoanRenew`
+
+### 请求体（application/json）
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| orderId | string | 是 | 待续借的定期订单 ID |
+| coin | string | 是 | 币种名称 |
+| amount | string | 是 | 续借数量<br><br>须大于 0 且不超过最大可续借数量 |
+
+```json
+{
+  "orderId": "1234567890123456789",
+  "coin": "USDT",
+  "amount": "2000"
+}
+```
+
+### 响应 200：Successful response
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| code | string |  |  |
+| msg | string |  |  |
+| requestTime | integer |  |  |
+| data | object |  |  |
+| data.orderId | string |  | 定期借币订单 ID |
+| data.renewedAmount | string |  | 本次续借数量 |
+| data.outstandingAmount | string |  | 续借后订单的待还本金 |
+| data.fixedRate | string |  | 固定年利率（沿用原订单） |
+| data.maturityTime | string |  | 到期时间（不变）<br><br>毫秒时间戳 |
+| data.status | string |  | 订单状态<br><br>`active` 生效中 |
+| data.renewTime | string |  | 续借时间<br><br>毫秒时间戳 |
+
+```json
+{
+  "code": "00000",
+  "msg": "success",
+  "requestTime": 1790000000000.0,
+  "data": {
+    "orderId": "1234567890123456789",
+    "renewedAmount": "2000",
+    "outstandingAmount": "12000",
+    "fixedRate": "0.087600",
+    "maturityTime": "1792592000000",
+    "status": "active",
+    "renewTime": "1790090000000"
+  }
+}
+```
+
+## 最大可续借查询
+
+`GET /api/v3/account/fixed-loan/max-renewable`
+
+限频规则: 10次/秒/UID
+
+查询指定定期订单当前可续借的最大数量，供续借前确定下单数量。计算口径与手动借币下单的最大可借校验一致；订单不可续借（终态或距到期不足 6 小时）时返回 `0`。
+
+需要统一账户管理只读权限
+
+Operation ID: `marginBorrowFixedLoanGetMaxRenewable`
+
+### 参数
+
+| 名称 | 位置 | 类型 | 必填 | 说明 |
+|---|---|---|---|---|
+| orderId | query | string | 是 | 定期订单 ID |
+| coin | query | string | 是 | 币种名称 |
+
+### 响应 200：Successful response
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| code | string |  |  |
+| msg | string |  |  |
+| requestTime | integer |  |  |
+| data | object |  |  |
+| data.orderId | string |  | 定期借币订单 ID |
+| data.coin | string |  | 订单币种 |
+| data.maxRenewable | string |  | 最大可续借数量 |
+
+```json
+{
+  "code": "00000",
+  "msg": "success",
+  "requestTime": 1790000000000.0,
+  "data": {
+    "orderId": "1234567890123456789",
+    "coin": "USDT",
+    "maxRenewable": "35000"
+  }
+}
+```
+
+## 定期利率查询
+
+`GET /api/v3/account/fixed-loan/rates`
+
+限频规则: 10次/秒/UID
+
+查询指定币种各期限档当前的定期年利率，用于下单前比较成本、判断哪些币种/期限可借。仅返回已配置定期利率的条目。返回利率为参考值，实际锁定利率以下单成功时的返回为准。
+
+需要统一账户管理只读权限
+
+Operation ID: `marginBorrowFixedLoanGetRates`
+
+### 参数
+
+| 名称 | 位置 | 类型 | 必填 | 说明 |
+|---|---|---|---|---|
+| coin | query | string | 是 | 币种过滤 |
+| term | query | string |  | 期限档（天）过滤；不传返回该币种全部已配置期限档<br><br>`7` 7 天<br><br>`14` 14 天<br><br>`30` 30 天<br><br>`60` 60 天<br><br>`90` 90 天<br><br>`180` 180 天 |
+
+### 响应 200：Successful response
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| code | string |  |  |
+| msg | string |  |  |
+| requestTime | integer |  |  |
+| data | object |  |  |
+| data.list | object[] |  | 利率列表 |
+| data.list[].coin | string |  | 币种 |
+| data.list[].term | string |  | 期限档（天）<br><br>`7` 7 天<br><br>`14` 14 天<br><br>`30` 30 天<br><br>`60` 60 天<br><br>`90` 90 天<br><br>`180` 180 天<br><br>后续增加定期 |
+| data.list[].fixedRate | string |  | 当前定期年利率，精度 6 位小数 |
+| data.list[].ts | string |  | 利率更新时间<br><br>毫秒时间戳 |
+
+```json
+{
+  "code": "00000",
+  "msg": "success",
+  "requestTime": 1790000000000.0,
+  "data": {
+    "list": [
+      {
+        "coin": "USDT",
+        "term": "7",
+        "fixedRate": "0.065000",
+        "ts": "1789996400000"
+      },
+      {
+        "coin": "USDT",
+        "term": "30",
+        "fixedRate": "0.087600",
+        "ts": "1789996400000"
+      }
+    ]
+  }
 }
 ```
 
@@ -5322,7 +6290,7 @@ Operation ID: `subAccountsCreateSubAccount`
 
 | 字段 | 类型 | 必填 | 说明 |
 |---|---|---|---|
-| username | string | 是 | 生成虚拟邮箱地址的用户名。只能是小写字母且不能超过20个字符 |
+| username | string | 是 | 生成虚拟邮箱地址的用户名，不能超过20个字符 |
 | accountMode | string |  | 子账户模式<br><br>`classic` 经典账户子账户<br><br>`unified` 统一账户子账户 |
 | note | string |  | 备注，不能超过50个字符 |
 
@@ -6280,7 +7248,7 @@ Operation ID: `depositWithdrawalGetWithdrawalRecords`
 | data[].type | string |  | 操作类型<br><br>`withdraw` 提币 |
 | data[].dest | string |  | 提币类型<br><br>`on_chain` 链上提币<br><br>`internal_transfer` 内部转账 |
 | data[].size | string |  | 提币数量 |
-| data[].status | string |  | 提币状态<br><br>`pending` 确认中<br><br>`success` 成功<br><br>`fail` 失败 |
+| data[].status | string |  | 提币状态<br><br>`pending` 确认中<br><br>`success` 成功<br><br>`fail` 失败<br><br>`cancel` 已撤销 |
 | data[].fromAddress | string |  | 提币发起方<br><br>- 如果`dest`为`on_chain`，则为链上地址<br><br>- 如果`dest`为`internal_transfer`，则为`uid`, `email`或者`mobile` |
 | data[].toAddress | string |  | 提币接收方<br><br>- 如果`dest`为`on_chain`，则为链上地址<br><br>- 如果`dest`为`internal_transfer`，则为`uid`, `email`或者`mobile` |
 | data[].chain | string |  | 提币网络<br><br>- `dest`为`internal_transfer`时可忽略此参数 |

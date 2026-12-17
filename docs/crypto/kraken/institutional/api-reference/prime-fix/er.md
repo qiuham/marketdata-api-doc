@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-fix/er'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # Execution Report
@@ -24,6 +24,10 @@ The ExecutionReport message is used to acknowledge/reject an order or changes to
 > **header** *required*
 >
 > MsgType `8`
+>
+> **1 - Account** `string`
+>
+> Name of the market account the order was placed on, for example `default`. Present even if you omitted Account(1) on the [New Order Single](https://docs.kraken.com/institutional/api-reference/prime-fix/nos.md). Absent when the order is rejected with OrdRejReason(103)=15 (Unknown account).
 >
 > **11 - ClOrdID** `string` *required*
 >
@@ -150,6 +154,7 @@ The ExecutionReport message is used to acknowledge/reject an order or changes to
 >   <li>`6` : Duplicate order, for example a duplicate ClOrdID</li>
 >   <li>`7` : Duplicate of a verbally communicated order</li>
 >   <li>`8` : Stale order</li>
+>   <li>`15` : Unknown account, for example a missing or unknown Account(1)</li>
 > </ul>
 >
 > **31 - LastPx** `float`

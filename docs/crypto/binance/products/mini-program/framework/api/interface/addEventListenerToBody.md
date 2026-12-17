@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/interface/addEventListenerToBody
 api_type: Guide
-updated_at: 2026-12-16 18:46:00.133305
+updated_at: 2026-12-17 18:44:15.392482
 ---
 
 # bn.addEventListenerToBody

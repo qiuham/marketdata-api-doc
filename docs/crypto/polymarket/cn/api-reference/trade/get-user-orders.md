@@ -10,12 +10,13 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/api-reference/trade/get-user-orders'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # 获取用户订单
 
-> Retrieves live orders for the authenticated user. Returns paginated results.
+> Retrieves live orders for the authenticated user. Pass the returned next_cursor
+with the same filters until it equals "LTE=", even when a page is short.
 When filtering by asset_id, also include the market condition ID in market.
 From December 14, 2026, asset-only requests return HTTP 400 (asset_id requires market).
 Unfiltered and market-only queries remain supported.
@@ -67,8 +68,10 @@ paths:
         - Trade
       summary: Get user orders
       description: >
-        Retrieves live orders for the authenticated user. Returns paginated
-        results.
+        Retrieves live orders for the authenticated user. Pass the returned
+        next_cursor
+
+        with the same filters until it equals "LTE=", even when a page is short.
 
         When filtering by asset_id, also include the market condition ID in
         market.
@@ -112,7 +115,7 @@ paths:
           example: 0xabc123def456...
         - name: next_cursor
           in: query
-          description: Cursor for pagination (base64 encoded offset)
+          description: Cursor returned in the previous response. Omit on the first request.
           required: false
           schema:
             type: string
@@ -210,9 +213,7 @@ components:
           example: 100
         next_cursor:
           type: string
-          description: >-
-            Cursor for pagination (base64 encoded offset). Empty if no more
-            results.
+          description: Cursor for the next page. The final page returns "LTE=".
           example: MTAw
         count:
           type: integer
@@ -261,9 +262,15 @@ components:
           example: '0xabcdef1234567890abcdef1234567890abcdef12'
         status:
           type: string
-          description: >-
-            Order status. CANCELED_MARKET_RESOLVED cancels the unfilled
-            remainder when the market resolves; it does not undo settled fills.
+          description: >
+            MATCHED includes incoming orders that traded before their remainder
+            was canceled.
+
+            INVALID indicates that the exchange removed the order, for example
+            when the book was cleared.
+
+            CANCELED_MARKET_RESOLVED cancels the unfilled remainder when the
+            market resolves. Earlier fills stand.
           enum:
             - LIVE
             - INVALID

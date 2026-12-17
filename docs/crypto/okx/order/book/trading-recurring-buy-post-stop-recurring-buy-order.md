@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-recurring-buy-post-stop-recurring-buy-order
 anchor_id: order-book-trading-recurring-buy-post-stop-recurring-buy-order
 api_type: API
-updated_at: 2026-12-16 18:57:34.485439
+updated_at: 2026-12-17 18:56:37.754627
 ---
 
 # POST / Stop recurring buy order

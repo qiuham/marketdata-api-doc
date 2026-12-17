@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/network/downloadFile
 api_type: Guide
-updated_at: 2026-12-16 18:43:44.786507
+updated_at: 2026-12-17 18:42:43.295264
 ---
 
 # bn.downloadFile

@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/classic-spot-plan
 api_type: REST
-updated_at: 2026-12-16 19:01:29.739324
+updated_at: 2026-12-17 18:59:45.340183
 ---
 
 # Classic Spot Trigger API

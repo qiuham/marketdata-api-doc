@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/trading/place-orders'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # 下单
@@ -87,6 +87,8 @@ updated_at: 2026-12-16
 | 取消前有效 (GTC) | 保持有效，直至成交或被你取消。 | 订单没有截止时间。 |
 | 指定日期前有效 (GTD) | 保持有效，直至你指定的到期时间。 | 订单应在某个已知事件前到期。 |
 
+无论采用哪种有效期，如果部分成交后剩余数量不足 0.01 份，交易所只会取消这部分余量。
+
 > [!NOTE]
 >
 > 出于安全阈值考虑，GTD 订单会在标明的到期时间前一分钟失效。若要设置 N 秒的
@@ -142,23 +144,21 @@ updated_at: 2026-12-16
 > ```ts theme={null}
 > if (response.ok) {
 >   console.log(response.orderId, response.status);
->   console.log(response.tradeIds, response.transactionsHashes);
+>   console.log(response.tradeIds);
 > } else {
 >   console.error(response.code, response.message);
 > }
 > ```
 >
-> 接受订单的响应包含订单 ID 和以下状态之一。如果订单全部或部分成交，
-> `tradeIds` 集合会标识由此产生的交易；如有可用信息，`transactionsHashes`
-> 会包含这些交易的交易哈希：
+> 与多笔挂单的成交可以一起结算，在 `tradeIds` 中共用一个 ID。
 >
 > | 状态 | 说明 |
 > | - | - |
 > | `live` | 订单正在订单簿上挂单。 |
-> | `matched` | 订单立即与订单簿上的流动性撮合。 |
+> | `matched` | 订单已部分或全部成交。 |
 > | `delayed` | 订单可成交，但受到撮合延迟。 |
 >
-> 被拒绝的订单返回 `ok: false`，并附带代码和消息。
+> 对于延迟撮合的订单，请通过[订单更新](https://docs.polymarket.com/cn/trading/realtime-order-updates.md#理解订单更新)跟踪撮合结果。对于已经成交的部分，通过[交易更新](https://docs.polymarket.com/cn/trading/realtime-order-updates.md#理解交易更新)跟踪结算。被拒绝的订单返回 `ok: false`，并附带错误代码和消息。
 
 > [tab] Python
 >
@@ -206,22 +206,20 @@ updated_at: 2026-12-16
 > ```python theme={null}
 > if response.ok:
 >     print(response.order_id, response.status)
->     print(response.trade_ids, response.transactions_hashes)
+>     print(response.trade_ids)
 > else:
 >     print(response.code, response.message)
 > ```
 >
-> 接受订单的响应包含订单 ID 和以下状态之一。如果订单全部或部分成交，
-> `trade_ids` 集合会标识由此产生的交易；如有可用信息，`transactions_hashes`
-> 会包含这些交易的交易哈希：
+> 与多笔挂单的成交可以一起结算，在 `trade_ids` 中共用一个 ID。
 >
 > | 状态 | 说明 |
 > | - | - |
 > | `live` | 订单正在订单簿上挂单。 |
-> | `matched` | 订单立即与订单簿上的流动性撮合。 |
+> | `matched` | 订单已部分或全部成交。 |
 > | `delayed` | 订单可成交，但受到撮合延迟。 |
 >
-> 被拒绝的订单返回 `ok=False`，并附带代码和消息。
+> 对于延迟撮合的订单，请通过[订单更新](https://docs.polymarket.com/cn/trading/realtime-order-updates.md#理解订单更新)跟踪撮合结果。对于已经成交的部分，通过[交易更新](https://docs.polymarket.com/cn/trading/realtime-order-updates.md#理解交易更新)跟踪结算。被拒绝的订单返回 `ok=False`，并附带错误代码和消息。
 
 > [tab] API
 >
@@ -626,42 +624,35 @@ updated_at: 2026-12-16
 >
 > **8. 检查响应**
 >
-> 最后，检查 `success` 以确定 CLOB 是否接受了订单。成功响应包含订单 ID
-> 及其插入状态；失败响应则在 `errorMsg` 中包含原因：
+> 检查交易所是否接受了订单：
 >
 > ```json Success theme={null}
 > {
 >   "success": true,
 >   "errorMsg": "",
 >   "orderID": "<order_id>",
->   "status": "live",
+>   "status": "matched",
 >   "makingAmount": "<making_amount>",
 >   "takingAmount": "<taking_amount>",
->   "transactionsHashes": ["<transaction_hash>"],
 >   "tradeIDs": ["<trade_id>"]
 > }
 > ```
 >
 > ```json Failure theme={null}
 > {
->   "success": false,
->   "errorMsg": "not enough balance / allowance",
->   "orderID": "",
->   "status": "",
->   "makingAmount": "",
->   "takingAmount": ""
+>   "error": "not enough balance / allowance"
 > }
 > ```
 >
-> 成功响应具有以下状态之一。订单全部或部分成交时，`tradeIDs` 集合会标识
-> 由此产生的交易；如有可用信息，`transactionsHashes` 会包含这些交易的交易哈希：
+> 如果订单立即成交，`tradeIDs` 会列出结算组 ID。与不同挂单的多笔成交如果一起结算，就会共用同一个 ID。通过[用户流](https://docs.polymarket.com/cn/trading/realtime-order-updates.md#理解交易更新)跟踪每笔成交和结算交易哈希。
 >
-> | 状态 | 说明 |
+> | 状态 | 含义 |
 > | - | - |
 > | `live` | 订单正在订单簿上挂单。 |
-> | `matched` | 订单立即与订单簿上的流动性撮合。 |
-> | `delayed` | 订单可成交，但受到撮合延迟。 |
-> | `unmatched` | 订单可成交，但延迟失败；下单仍然成功。 |
+> | `matched` | 订单已部分或全部成交。 |
+> | `delayed` | 订单正在等待市场的撮合延迟结束。 |
+>
+> 如果订单状态为 `delayed`，请通过[订单更新](https://docs.polymarket.com/cn/trading/realtime-order-updates.md#理解订单更新)跟踪撮合结果。如果请求返回 HTTP 错误，请从 `error` 读取拒绝原因。
 
 ### 仅挂单订单
 
@@ -840,15 +831,13 @@ updated_at: 2026-12-16
 > ```ts theme={null}
 > if (response.ok) {
 >   console.log(response.orderId, response.status);
->   console.log(response.tradeIds, response.transactionsHashes);
+>   console.log(response.tradeIds);
 > } else {
 >   console.error(response.code, response.message);
 > }
 > ```
 >
-> 接受订单的响应包含订单 ID 和以下状态之一。如果订单全部或部分成交，
-> `tradeIds` 会标识由此产生的交易；如有可用信息，`transactionsHashes`
-> 会包含这些交易的交易哈希：
+> 与多笔挂单的成交可以一起结算，在 `tradeIds` 中共用一个 ID。
 >
 > | 状态 | 说明 |
 > | - | - |
@@ -877,7 +866,7 @@ updated_at: 2026-12-16
 > }
 > ```
 >
-> 该调用会等待 `tradeIds` 标识的每笔成交完成链上结算，并返回结算交易哈希。
+> 该调用会等待 `tradeIds` 中每笔交易完成链上结算，并返回对应的交易哈希。
 > 如果 `tradeIds` 为空，则立即返回 `transactionsHashes`。它不会等待 `delayed`
 > 订单完成撮合。默认最长等待 30 秒（可通过 `timeoutMs` 配置）；如果截止时成交仍在
 > 结算，则抛出 `TimeoutError`。已执行的交易不受影响。
@@ -961,14 +950,12 @@ updated_at: 2026-12-16
 > ```python theme={null}
 > if response.ok:
 >     print(response.order_id, response.status)
->     print(response.trade_ids, response.transactions_hashes)
+>     print(response.trade_ids)
 > else:
 >     print(response.code, response.message)
 > ```
 >
-> 接受订单的响应包含订单 ID 和以下状态之一。如果订单全部或部分成交，
-> `trade_ids` 会标识由此产生的交易；如有可用信息，`transactions_hashes`
-> 会包含这些交易的交易哈希：
+> 与多笔挂单的成交可以一起结算，在 `trade_ids` 中共用一个 ID。
 >
 > | 状态 | 说明 |
 > | - | - |
@@ -996,7 +983,7 @@ updated_at: 2026-12-16
 >     # hashes: tuple[TransactionHash, ...]
 > ```
 >
-> 该调用会等待 `trade_ids` 标识的每笔成交完成链上结算，并返回结算交易哈希。
+> 该调用会等待 `trade_ids` 中每笔交易完成链上结算，并返回对应的交易哈希。
 > 如果 `trade_ids` 为空，则立即返回 `transactions_hashes`。它不会等待 `delayed`
 > 订单完成撮合。默认最长等待 30 秒（可通过 `timeout_s` 配置）；如果截止时成交仍在
 > 结算，则抛出 `TimeoutError`。已执行的交易不受影响。
@@ -1134,9 +1121,7 @@ updated_at: 2026-12-16
 >
 > **5. 检查响应**
 >
-> 最后，检查 `success`。FAK 订单可能全部或部分成交；任何未成交的剩余数量都会被取消。
-> 成功成交由 `tradeIDs` 标识；`transactionsHashes` 包含返回响应时可用的交易哈希。
-> 被拒绝的订单会在 `errorMsg` 中说明失败原因：
+> 检查交易所是否接受了订单：
 >
 > ```json Success theme={null}
 > {
@@ -1146,21 +1131,19 @@ updated_at: 2026-12-16
 >   "status": "matched",
 >   "makingAmount": "<making_amount>",
 >   "takingAmount": "<taking_amount>",
->   "transactionsHashes": ["<transaction_hash>"],
 >   "tradeIDs": ["<trade_id>"]
 > }
 > ```
 >
 > ```json Failure theme={null}
 > {
->   "success": false,
->   "errorMsg": "not enough balance / allowance",
->   "orderID": "",
->   "status": "",
->   "makingAmount": "",
->   "takingAmount": ""
+>   "error": "not enough balance / allowance"
 > }
 > ```
+>
+> FAK 订单成交时，`tradeIDs` 中的每个 ID 对应一组一起结算的成交。未成交的余量会被取消。通过[用户流](https://docs.polymarket.com/cn/trading/realtime-order-updates.md#理解交易更新)获取结算交易哈希。如果请求返回 HTTP 错误，请从 `error` 读取拒绝原因。
+>
+> 当 `status` 为 `"delayed"` 时，订单已被接受，但尚未撮合。`makingAmount` 和 `takingAmount` 可能为空，此时还没有成交。请通过[实时订单更新](https://docs.polymarket.com/cn/trading/realtime-order-updates.md)跟踪撮合结果。下单前可查看 [`secondsDelay`](https://docs.polymarket.com/cn/market-data/market-details#市场时间) 了解市场是否采用这种延迟。对于较短的同步吃单延迟，请查看 `GET /clob-markets/{condition_id}` 返回的 `itode`。该字段为 `true` 时，下单请求会等待延迟结束。
 
 ### 限制市价买单支出
 
@@ -1218,8 +1201,10 @@ updated_at: 2026-12-16
 
 | 类型 | 行为 |
 | - | - |
-| Fill and Kill (FAK) | 立即与可用流动性成交，并取消任何未成交的剩余数量。 |
-| Fill or Kill (FOK) | 立即成交整个订单，否则完全不成交。 |
+| Fill and Kill (FAK) | 开始撮合时按可用流动性成交，随后取消未成交的余量。 |
+| Fill or Kill (FOK) | 只有在开始撮合时可以全部成交，才会执行订单。 |
+
+如果 FOK 订单被立即拒绝，你不会收到订单更新。如果交易所先接受订单并延迟撮合，而延迟结束时订单无法全部成交，你会收到取消通知。
 
 > [tab] TypeScript
 >

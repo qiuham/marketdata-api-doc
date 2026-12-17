@@ -2,12 +2,12 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN
 api_type: REST
-updated_at: 2026-12-16 18:55:54.784915
+updated_at: 2026-12-17 18:55:00.249295
 ---
 
-# Gate API v4.106.193
+# Gate API v4.106.194
 
-v4.106.193 · Stable
+v4.106.194 · Stable
 
 
 欢迎使用 Gate API APIv4 接口提供了现货、杠杆、合约交易相关的操作，包括公共接口查询市场行情，以及需要认证的私有接口， 实现基于 API 的自动交易。
@@ -104,6 +104,17 @@ DANGER
 即使是提交问题，也切勿将API key信息提交给客服及他人，否则会有严重的资产风险。如果已经不小心泄漏，请将已有API删除并重新生成。
 
 #  Changelog
+
+**v4.106.194**
+
+2026-12-17
+
+  * 新增 `GET /crossex/prediction/rule/symbols`，查询预测市场的结果选项、交易精度和最小委托要求。
+  * 新增 `GET /crossex/fund_accounts` 和 `GET /crossex/fund_account_book`，分别查询预测市场账户余额和资金流水。
+  * 新增 `POST /crossex/prediction/orders`，支持限价单和市价单。市价买单用 `quote_qty` 指定 USDC 金额，市价卖单用 `qty` 指定份额。
+  * 新增 `GET /crossex/prediction/orders/{order_id}` 和 `DELETE /crossex/prediction/orders/{order_id}`，支持按系统订单号或自定义订单号查询和撤销订单。
+  * 新增 `GET /crossex/prediction/open_orders`、`GET /crossex/prediction/history_orders` 和 `GET /crossex/prediction/history_trades`，分别查询当前委托、历史订单和成交记录。
+  * 新增 `GET /crossex/prediction/positions` 和 `GET /crossex/prediction/history_positions`，分别查询当前持仓和历史平仓记录。
 
 **v4.106.193**
 

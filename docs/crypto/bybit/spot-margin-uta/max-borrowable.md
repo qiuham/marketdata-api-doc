@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/spot-margin-uta/max-borrowable
 api_type: REST
-updated_at: 2026-12-16 18:50:41.071964
+updated_at: 2026-12-17 18:49:29.107342
 ---
 
 # Get Max Borrowable Amount

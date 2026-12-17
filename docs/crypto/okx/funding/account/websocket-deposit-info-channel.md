@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#funding-account-websocket-deposit-info-channel
 anchor_id: funding-account-websocket-deposit-info-channel
 api_type: WebSocket
-updated_at: 2026-12-16 18:57:37.523789
+updated_at: 2026-12-17 18:56:41.151464
 ---
 
 # Deposit info channel

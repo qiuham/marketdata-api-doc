@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/webhook-query-certificate-new
 api_type: Guide
-updated_at: 2026-12-16 18:32:49.561604
+updated_at: 2026-12-17 18:32:08.133666
 ---
 
 # Webhook query new certificate

@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/products/get-product
 api_type: Market Data
-updated_at: 2026-12-16 18:54:34.437040
+updated_at: 2026-12-17 18:53:44.621044
 ---
 
 # Get Product
@@ -736,6 +736,7 @@ Example:
     
     
     ["BTC-USDC"]
+    
 
 view_only
 

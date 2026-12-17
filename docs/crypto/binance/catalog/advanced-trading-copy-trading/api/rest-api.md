@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/advanced-trading-copy-trading/api/rest-api
 api_type: REST
-updated_at: 2026-12-16 18:48:13.644436
+updated_at: 2026-12-17 18:46:21.450249
 ---
 
 # Copy Trading REST API

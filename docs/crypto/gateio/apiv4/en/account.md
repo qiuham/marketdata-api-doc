@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/account
 api_type: Account
-updated_at: 2026-12-16 18:55:11.274957
+updated_at: 2026-12-17 18:54:19.451961
 ---
 
 # Account
@@ -1256,54 +1256,6 @@ Code samples
 
 #  Schemas
 
-##  StpGroupUser
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-user_id | integer(int64) | Optional |  | User ID  
-stp_id | integer(int64) | Optional | readOnly: true | STP Group ID  
-create_time | integer(int64) | Optional | readOnly: true | Created time  
-      
-    
-    {
-      "user_id": 0,
-      "stp_id": 0,
-      "create_time": 0
-    }
-    
-    
-
-##  StpGroup
-
-Type | Constraints  
----|---  
-object | required: ["name"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-id | integer(int64) | Optional | readOnly: true | STP Group ID  
-name | string | Required |  | STP Group name  
-creator_id | integer(int64) | Optional | readOnly: true | Creator ID  
-create_time | integer(int64) | Optional | readOnly: true | Created time  
-      
-    
-    {
-      "id": 0,
-      "name": "string",
-      "creator_id": 0,
-      "create_time": 0
-    }
-    
-    
-
 ##  AccountKeyInfo
 
 AccountKeyInfo
@@ -1522,21 +1474,69 @@ mode | integer(int32) | Optional |  | Mode: 1 - Classic mode, 2 - Legacy unified
     
     
 
-##  DebitFee
+##  AddSTPGroupUsersRequest
 
 Type | Constraints  
 ---|---  
-object | required: ["enabled"]  
+array |   
+  
+**items**
+
+Type | Constraints  
+---|---  
+integer(int64) |   
+      
+    
+    [
+      0
+    ]
+    
+    
+
+##  StpGroup
+
+Type | Constraints  
+---|---  
+object | required: ["name"]  
   
 **Properties**
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-enabled | boolean | Required |  | Whether GT fee deduction is enabled  
+id | integer(int64) | Optional | readOnly: true | STP Group ID  
+name | string | Required |  | STP Group name  
+creator_id | integer(int64) | Optional | readOnly: true | Creator ID  
+create_time | integer(int64) | Optional | readOnly: true | Created time  
       
     
     {
-      "enabled": true
+      "id": 0,
+      "name": "string",
+      "creator_id": 0,
+      "create_time": 0
+    }
+    
+    
+
+##  StpGroupUser
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+user_id | integer(int64) | Optional |  | User ID  
+stp_id | integer(int64) | Optional | readOnly: true | STP Group ID  
+create_time | integer(int64) | Optional | readOnly: true | Created time  
+      
+    
+    {
+      "user_id": 0,
+      "stp_id": 0,
+      "create_time": 0
     }
     
     
@@ -1566,19 +1566,19 @@ updated_at | string | Optional | readOnly: true | Update time
     
     
 
-##  AddSTPGroupUsersRequest
+##  DebitFee
 
 Type | Constraints  
 ---|---  
-array |   
+object | required: ["enabled"]  
   
-**items**
+**Properties**
 
-Type | Constraints  
----|---  
-integer(int64) |   
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+enabled | boolean | Required |  | Whether GT fee deduction is enabled  
       
     
-    [
-      0
-    ]
+    {
+      "enabled": true
+    }

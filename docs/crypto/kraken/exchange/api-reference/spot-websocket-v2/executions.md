@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/api-reference/spot-websocket-v2/executions'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # Executions
@@ -366,6 +366,39 @@ The preferred currency for paying fees.
 **fee\_usd\_equiv** `float`
 
 The total fee paid in USD.
+
+**group\_id** `string`
+
+Condition: Group orders only\\
+
+Example: `"GA5JGQ-SBMRC-SCJ7J7"`
+
+The Kraken identifier of the group this order belongs to. See the [group orders guide](https://docs.kraken.com/exchange/guides/general/group-orders.md).
+
+**group\_type** `string`
+
+One of: `oco`, `oto`, `bracket`\\
+
+Condition: Group orders only
+
+The strategy of the group this order belongs to.
+
+* `oco`: One Cancels the Other.
+* `oto`: One Triggers the Other.
+* `bracket`: A bracketed entry order with a take-profit and a stop-loss.
+
+**group\_role** `string`
+
+One of: `primary`, `template`, `secondary`, `child`\\
+
+Condition: Group orders only
+
+The role of this order within its group.
+
+* `primary`: the entry order. Fills on this order activate the secondary orders.
+* `template`: a blueprint for the secondary order, holding the quantity still waiting to be activated. Not a live order in the book.
+* `secondary`: a real order created from the template after the primary order fills.
+* `child`: an order that is live immediately and is not contingent on a primary fill, i.e. an `oco` order.
 
 **limit\_price** `float`
 

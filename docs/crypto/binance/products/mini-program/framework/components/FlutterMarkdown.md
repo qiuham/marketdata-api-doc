@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/FlutterMarkdown
 api_type: Guide
-updated_at: 2026-12-16 18:42:13.401887
+updated_at: 2026-12-17 18:40:49.409351
 ---
 
 # markdown

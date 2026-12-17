@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-set-auto-loan
 anchor_id: trading-account-rest-api-set-auto-loan
 api_type: REST
-updated_at: 2026-12-16 18:57:32.059113
+updated_at: 2026-12-17 18:56:34.998970
 ---
 
 # Set auto loan

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/managing-deposits-api
 api_type: Guide
-updated_at: 2026-12-16 18:59:20.600195
+updated_at: 2026-12-17 18:57:47.513220
 ---
 
 # Managing Deposits
@@ -14,11 +14,11 @@ updated_at: 2026-12-16 18:59:20.600195
 
 > Generate deposit addresses, check deposit status and history, and submit Travel Rule originator information using the Deribit deposit API endpoints.
 
-This section explains how to generate deposit addresses, check deposit history and submit originator information for the Travel Rule using API. Before calling any private method you must authenticate.
+This section explains how to generate deposit addresses, check deposit history and submit originator information for the Travel Rule using the API. Before calling any private method you must authenticate.
 
 > [!NOTE]
 >
-> Please refer to [API Authentication Guide](https://docs.deribit.com/articles/authentication.md) for more information regarding authentication.
+> Please refer to the [API Authentication Guide](https://docs.deribit.com/articles/authentication.md) for more information regarding authentication.
 
 ## Creating a deposit address
 
@@ -56,7 +56,7 @@ If you already generated an address and only want to retrieve it, use [`private/
 
 ## Retrieving deposit history
 
-In order to obtain a list of completed or pending deposits for a selected currency, use the [`private/get_deposits`](https://docs.deribit.com/api-reference/wallet/private-get_deposits) method. This method returns information about past deposits, including the deposit address, amount, status, and transaction hash.
+In order to obtain a list of completed or pending deposits for a selected currency, use the [`private/get_deposits`](https://docs.deribit.com/api-reference/wallet/private-get_deposits) method. This method returns information about past deposits, including the deposit address, amount, status, and transaction ID.
 
 ### Example Request
 
@@ -82,14 +82,15 @@ The result has the fields `count` and `data`. Each entry in `data` includes:
 * `state` - The state of the deposit (e.g., "completed", "pending")
 * `received_timestamp` - When the deposit was received
 * `updated_timestamp` - When the deposit was last updated
-* `transaction_hash` - The blockchain transaction hash
-* `confirmation_count` - Number of confirmations
+* `transaction_id` - The on-chain transaction ID (transaction hash)
 
 If you receive an empty list, the deposit may not have enough confirmations. Deposits on Deribit are credited a few minutes after the required number of confirmations. Ensure that you are using the correct network and that the transaction has sufficient confirmations.
 
 ## Submitting originator information
 
 For deposits exceeding AED 3,500 (about USD 953), Deribit must collect and exchange originator data with the sending VASP. If the required information is not received, the deposit will still be credited but may be subject to withdrawal restrictions until the information is provided.
+
+The methods and request fields below apply to standard Deribit wallets. Coinbase wallet type accounts use a different flow; see [Coinbase Wallet API](https://docs.deribit.com/articles/coinbase-wallet-api.md).
 
 In order to provide the originator's details for deposits that require Travel Rule compliance, you can either:
 
@@ -100,13 +101,12 @@ In the web interface, deposits arriving from a new blockchain address are marked
 
 ### Information to provide
 
-When submitting originator information, you need to provide:
+For `private/set_clearance_originator`, send two objects in the JSON-RPC `params`:
 
-* `currency` - The currency of the deposit
-* `transaction_hash` - The transaction hash of the deposit
-* `originator_name` - Name of the originator
-* `originator_address` - Address of the originator (optional)
-* `originator_account_number` - Account number of the originator (optional)
+* `deposit_id` identifies the deposit. Include `currency`, `user_id` (the ID of the authenticated user who owns the deposit), `address` (the deposit address), and `tx_hash` (the `transaction_id` from `private/get_deposits`).
+* `originator` contains `is_personal` (a boolean that defaults to `false`), `first_name`, `last_name`, `company_name`, and `address` (the originator's address, not the deposit address). When `is_personal` is `false`, provide `address` and either `company_name` or both `first_name` and `last_name`.
+
+You can submit these details only when the deposit's `clearance_state` is `pending_user_input`.
 
 ### Example Request
 
@@ -115,10 +115,18 @@ When submitting originator information, you need to provide:
   "jsonrpc": "2.0",
   "method": "private/set_clearance_originator",
   "params": {
-    "currency": "BTC",
-    "transaction_hash": "abc123...",
-    "originator_name": "John Doe",
-    "originator_address": "123 Main St, City, Country"
+    "deposit_id": {
+      "currency": "BTC",
+      "user_id": 123,
+      "address": "2NBqqD5GRJ8wHy1PYyCXTe9ke5226FhavBz",
+      "tx_hash": "230669110fdaf0a0dbcdc079b6b8b43d5af29cc73683835b9bc6b3406c065fda"
+    },
+    "originator": {
+      "is_personal": false,
+      "first_name": "Jane",
+      "last_name": "Doe",
+      "address": "123 Main St, Amsterdam, NL"
+    }
   },
   "id": 1
 }
@@ -126,12 +134,21 @@ When submitting originator information, you need to provide:
 
 ### Response
 
+On success, `result` contains the deposit object, including its `clearance_state`.
+
 ```json theme={null}
 {
   "jsonrpc": "2.0",
   "id": 1,
   "result": {
-    "success": true
+    "currency": "BTC",
+    "address": "2NBqqD5GRJ8wHy1PYyCXTe9ke5226FhavBz",
+    "amount": 0.4,
+    "state": "completed",
+    "transaction_id": "230669110fdaf0a0dbcdc079b6b8b43d5af29cc73683835b9bc6b3406c065fda",
+    "received_timestamp": 1550574558607,
+    "updated_timestamp": 1550574558807,
+    "clearance_state": "in_progress"
   }
 }
 ```

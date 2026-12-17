@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/asyncapi-user.json'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # asyncapi-user.json
@@ -37,7 +37,7 @@ Source: https://docs.polymarket.com/asyncapi-user.json
     "user": {
       "address": "/ws/user",
       "title": "User Channel",
-      "description": "Authenticated channel for real-time order and trade updates. Send API credentials in the initial subscription message. Optionally filter by market condition IDs.",
+      "description": "Authenticated channel for real-time order and trade updates. Send API credentials in the initial subscription message. Optionally filter by market condition IDs. See [WebSocket connection limits](/api-reference/rate-limits#websocket-connections) for the original and v2 channel paths.",
       "messages": {
         "userSubscriptionRequest": {
           "$ref": "#/components/messages/userSubscriptionRequest"

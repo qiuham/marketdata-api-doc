@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/enum
 api_type: Guide
-updated_at: 2026-12-16 19:00:37.085482
+updated_at: 2026-12-17 18:58:58.387885
 ---
 
 # Enumeration
@@ -217,6 +217,8 @@ updated_at: 2026-12-16 19:00:37.085482
 - `REBASE_COIN_SPLIT_IN` Split/merge shares - split in
 - `REBASE_COIN_MERGE_OUT` Split/merge shares - merge out
 - `REBASE_COIN_MERGE_IN` Split/merge shares - merge in
+- `TERM_PENALTY_INTEREST_OUT` Repayment penalty interest - user out
+- `TERM_PENALTY_INTEREST_IN` Penalty interest - system in
 
 
 ## groupType (funding financial records)
@@ -783,6 +785,8 @@ updated_at: 2026-12-16 19:00:37.085482
 - `REBASE_COIN_SPLIT_IN` 拆合股-拆股入账
 - `REBASE_COIN_MERGE_OUT` 拆合股-合股出账
 - `REBASE_COIN_MERGE_IN` 拆合股-合股入账
+- `TERM_PENALTY_INTEREST_OUT` 还债罚息-用户出
+- `TERM_PENALTY_INTEREST_IN` 罚息-系统账户入
 
 
 ## groupType (funding financial records)

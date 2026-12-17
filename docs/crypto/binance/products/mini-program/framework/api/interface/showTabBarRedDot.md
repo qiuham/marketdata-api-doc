@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/interface/showTabBarRedDot
 api_type: Guide
-updated_at: 2026-12-16 18:45:16.772793
+updated_at: 2026-12-17 18:43:35.329605
 ---
 
 # bn.showTabBarRedDot

@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-websocket/trade'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # Trade
@@ -64,6 +64,10 @@ Request stream of Trade messages. Upon subscription, the server returns all trad
 > **RFQID** `string`
 >
 > If provided, filter by RFQID.
+>
+> **MarketAccounts** `array`
+>
+> If provided, array of market account names to filter by, for example `["default"]`.
 
 > [tab] Example
 >

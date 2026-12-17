@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/advanced-earn/Introduction
 api_type: Guide
-updated_at: 2026-12-16 18:34:28.871620
+updated_at: 2026-12-17 18:34:02.293805
 ---
 
 # Introduction

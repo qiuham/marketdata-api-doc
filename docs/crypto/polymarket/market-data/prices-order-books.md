@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/market-data/prices-order-books'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # Prices and Order Books
@@ -99,11 +99,9 @@ the outcome IDs. To find or fetch one, see
 
 ## Order Book
 
-Retrieve the resting bids and asks for one outcome. Bids are ordered by
-ascending price and asks by descending price, so the best bid and ask are the
-last entries in their respective arrays. Each response also includes a `hash`
-for the order-book state. Compare it with the previous response's hash to
-determine whether the book changed between reads.
+The order book shows how many shares are available at each bid and ask price
+for one outcome. Preserve up to six decimal places when calculating depth. For
+example, a price level can hold 2.005 shares.
 
 ### Fetch an Order Book
 
@@ -165,6 +163,8 @@ determine whether the book changed between reads.
 >   "hash": "a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2"
 > }
 > ```
+>
+> Compare `hash` across reads to see whether the book changed.
 
 > [tab] Python
 >
@@ -223,6 +223,8 @@ determine whether the book changed between reads.
 >   "hash": "a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2"
 > }
 > ```
+>
+> Compare `hash` across reads to see whether the book changed.
 
 > [tab] API
 >
@@ -259,6 +261,11 @@ determine whether the book changed between reads.
 >   "last_trade_price": "0.090"
 > }
 > ```
+>
+> Compare `hash` across reads to see whether the book changed.
+
+The bids are sorted by ascending price and the asks by descending price, so
+the best price is the last entry on each side.
 
 ### Fetch Multiple Order Books
 

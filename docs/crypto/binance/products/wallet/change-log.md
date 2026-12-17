@@ -2,10 +2,38 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/wallet/change-log
 api_type: Changelog
-updated_at: 2026-12-16 18:26:24.961189
+updated_at: 2026-12-17 18:27:08.787666
 ---
 
 # Change Log
+
+## 2026-12-17
+
+The following will occur on **2027-01-05**.
+
+- New withdrawal status `7` (Pending Top-Up). A withdrawal in status `7` has passed review and is
+  waiting for hot wallet funds. It moves to `4` (Processing) automatically once funds are ready.
+  Funds stay frozen in the meantime. It can be cancelled (status becomes `1`) or rejected (status
+  becomes `3`).
+  - Withdrawals submitted through these endpoints can enter status `7`:
+    - `POST /sapi/v1/capital/withdraw/apply` (Withdraw)
+    - `POST /sapi/v1/localentity/withdraw/apply` (Withdraw Travel Rule)
+    - `POST /sapi/v1/localentity/broker/withdraw/apply` (Broker Withdraw)
+  - Status `7` is returned by:
+    - `GET /sapi/v1/capital/withdraw/history`: `status` request parameter and response field.
+    - `GET /sapi/v1/localentity/withdraw/history`: `withdrawalStatus` response field.
+    - `GET /sapi/v2/localentity/withdraw/history`: `withdrawalStatus` response field.
+- New endpoint: `POST /sapi/v1/capital/withdraw/cancel` (Cancel Withdraw) - cancel a withdrawal in
+  status `7`. Parameter `id` is the withdrawal `id`; for travel rule withdrawals, use the `id` from
+  the localentity withdraw history, not `trId`. Requires an API key with withdrawals enabled.
+- New error code `-4107` (The current withdrawal status does not allow cancellation.).
+
+Documentation update:
+
+- `GET /sapi/v1/capital/withdraw/history`: added the missing status value `1` (Cancelled), and a
+  description of the `status` response field.
+- `GET /sapi/v1/localentity/withdraw/history` and `GET /sapi/v2/localentity/withdraw/history`: the
+  `withdrawalStatus` values are now listed.
 
 ## 2026-12-16
 
@@ -738,6 +766,32 @@ startTime and endTime, the data of the last 7 days will be returned by default.
 ---
 
 # 更新日志
+
+## 2026-12-17
+
+以下变更将于 **2027-01-05** 生效。
+
+- 新增提币状态 `7`（待补款）。状态 `7`
+  表示该笔提币已通过审核，正在等待热钱包补款。资金到位后将自动转为
+  `4`（处理中），期间资金保持冻结。该笔提币可被取消（状态变为 `1`）或被拒绝（状态变为 `3`）。
+  - 通过以下接口提交的提币可能进入状态 `7`：
+    - `POST /sapi/v1/capital/withdraw/apply`（提币）
+    - `POST /sapi/v1/localentity/withdraw/apply`（提币（旅行规则））
+    - `POST /sapi/v1/localentity/broker/withdraw/apply`（经纪商提币）
+  - 以下接口将返回状态 `7`：
+    - `GET /sapi/v1/capital/withdraw/history`：请求参数 `status` 与返回字段 `status`。
+    - `GET /sapi/v1/localentity/withdraw/history`：返回字段 `withdrawalStatus`。
+    - `GET /sapi/v2/localentity/withdraw/history`：返回字段 `withdrawalStatus`。
+- 新增接口：`POST /sapi/v1/capital/withdraw/cancel`（取消提币）- 取消处于状态 `7` 的提币。参数 `id`
+  为提币 `id`；旅行规则提币请使用本地站提币历史返回的 `id`，而非 `trId`。API Key 需开启提现权限。
+- 新增错误码 `-4107`（当前提现状态不允许取消）。
+
+文档更新：
+
+- `GET /sapi/v1/capital/withdraw/history`：补充缺失的状态值 `1`（已取消），并补充返回字段 `status`
+  的说明。
+- `GET /sapi/v1/localentity/withdraw/history` 与 `GET /sapi/v2/localentity/withdraw/history`：补充
+  `withdrawalStatus` 的取值说明。
 
 ## 2026-12-16
 

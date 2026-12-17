@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/sub-account/error-code
 api_type: Guide
-updated_at: 2026-12-16 18:26:59.625310
+updated_at: 2026-12-17 18:27:23.752994
 ---
 
 # Error Codes
@@ -575,6 +575,10 @@ vary.
 ### -4106 TAG_NOT_SUPPORTED_FOR_NETWORK
 
 - This network does not support memo/tag. Please remove the `addressTag` field and try again.
+
+### -4107 CAPITAL_WITHDRAW_CANCEL_STATUS_NOT_ALLOWED
+
+- The current withdrawal status does not allow cancellation.
 
 ### -5001 ASSET_DRIBBLET_CONVERT_SWITCH_OFF
 
@@ -1639,6 +1643,10 @@ This code is sent when both the cancellation of the order failed and the new ord
 ### -4106 TAG_NOT_SUPPORTED_FOR_NETWORK
 
 - 该网络不支持 memo/tag。请移除 `addressTag` 字段后重试。
+
+### -4107 CAPITAL_WITHDRAW_CANCEL_STATUS_NOT_ALLOWED
+
+- 当前提现状态不允许取消。
 
 ### -5001 ASSET_DRIBBLET_CONVERT_SWITCH_OFF
 

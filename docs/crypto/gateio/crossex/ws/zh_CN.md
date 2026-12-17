@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/crossex/ws/zh_CN
 api_type: WebSocket
-updated_at: 2026-12-16 18:56:41.375727
+updated_at: 2026-12-17 18:55:44.674252
 ---
 
 # CrossEx WebSocket v1.0.0

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/multicast-subscription-guide
 api_type: Starbase
-updated_at: 2026-12-16 18:59:24.478491
+updated_at: 2026-12-17 18:57:52.696909
 ---
 
 # Multicast Subscription Guide
@@ -73,6 +73,6 @@ To confirm the ASM tree is building correctly toward the RP:
 
 - [Multicast Retransmit Gateway](https://docs.deribit.com/starbase/retransmit-gateway.md)
 - [Starbase Connectivity Quickstart](https://docs.deribit.com/starbase/quickstart.md)
+- [Legacy Thunder API Migration Guide](https://docs.deribit.com/articles/thunder-api-migration.md)
 - [Quickstart Guide](https://docs.deribit.com/articles/deribit-quickstart.md)
 - [Market Data Collection](https://docs.deribit.com/articles/market-data-collection-best-practices.md)
-- [Deribit Block RFQ API Walkthrough](https://docs.deribit.com/articles/block-rfq-api-walkthrough.md)

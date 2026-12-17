@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/api-reference/trade/post-a-new-order'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # Post a new order
@@ -121,8 +121,6 @@ paths:
                     status: matched
                     makingAmount: '100000000'
                     takingAmount: '200000000'
-                    transactionsHashes:
-                      - '0x1234567890abcdef1234567890abcdef12345678'
                     tradeIDs:
                       - trade-123
                     errorMsg: ''
@@ -297,14 +295,18 @@ components:
           example: '200000000'
         transactionsHashes:
           type: array
-          description: Array of transaction hashes (present when status is 'matched')
+          description: >-
+            Settlement transaction hashes when available. POST /order omits this
+            field because settlement follows matching.
           items:
             type: string
           example:
             - '0x1234567890abcdef1234567890abcdef12345678'
         tradeIDs:
           type: array
-          description: Array of trade IDs (present when status is 'matched')
+          description: >-
+            Settlement group IDs for matched trades. Several maker fills can
+            share one ID.
           items:
             type: string
         errorMsg:

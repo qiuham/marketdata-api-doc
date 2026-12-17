@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/changelog/predictions'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # Predictions Changelog
@@ -58,17 +58,26 @@ same.
 
 #### Order Book Hash Becomes an Empty String
 
-The `hash` field on market-channel `book` messages and `price_changes[]`
-entries will become `""`. The field stays in the payload. Removing hash
-calculations helps the feed keep up as volume grows.
+Sequence numbers become available on December 14. If you use book hashes to
+detect missed updates, switch to sequence numbers before the December 29
+maintenance window.
 
-If you check book hashes today, switch to `epoch` and `seq` to detect missed
-updates. They go live with NEX on **December 14**, and NEX keeps populating
-`hash` until the December 29 window, giving you time to switch.
+> [tab] TypeScript
+>
+> Read `sequence` when present on the book snapshot or on each entry in `priceChanges`.
 
-The latest TypeScript and Python SDKs already support sequencing. See
-[Market Feed Sequencing](https://docs.polymarket.com/nex/market-feed-sequencing.md) for examples and reference
-code.
+> [tab] Python
+>
+> Read `sequence` when present on the book snapshot or on each entry in `price_changes`.
+
+> [tab] API
+>
+> Use `epoch` and `seq` on live `book` messages and on each entry in
+> `price_changes`. During the December 29 window, `hash` stays in both
+> payloads and its value becomes `""`.
+
+See [Keep a Local Order Book in Sync](https://docs.polymarket.com/market-data/realtime-data.md#keep-a-local-order-book-in-sync)
+for recovery steps.
 
 #### Only Maximum pUSD Approvals Will Be Accepted
 

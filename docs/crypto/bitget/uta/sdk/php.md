@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/sdk/php
 api_type: Guide
-updated_at: 2026-12-16 19:00:45.809792
+updated_at: 2026-12-17 18:59:06.218342
 ---
 
 # PHP

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#financial-product-stable-rewards-get-product-info
 anchor_id: financial-product-stable-rewards-get-product-info
 api_type: API
-updated_at: 2026-12-16 18:57:38.021335
+updated_at: 2026-12-17 18:56:41.710561
 ---
 
 # GET / Product info

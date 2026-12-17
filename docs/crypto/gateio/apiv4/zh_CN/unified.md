@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN/unified
 api_type: Account
-updated_at: 2026-12-16 18:56:30.434321
+updated_at: 2026-12-17 18:55:35.105490
 ---
 
 # Unified
@@ -4131,6 +4131,376 @@ WARNING
 
 #  模型
 
+##  UnifiedBorrowable
+
+UnifiedBorrowable
+
+统一账户最多可借入额度
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+currency | string | Optional |  | 币种信息  
+amount | string | Optional |  | 最多可借入的额度  
+      
+    
+    {
+      "currency": "string",
+      "amount": "string"
+    }
+    
+    
+
+##  UnifiedLeverageConfig
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+current_leverage | string | Optional |  | 当前杠杆倍数  
+min_leverage | string | Optional |  | 最小可调杠杆倍数  
+max_leverage | string | Optional |  | 最大可调杠杆倍数  
+debit | string | Optional |  | 当前负债  
+available_margin | string | Optional |  | 可用保证金  
+borrowable | string | Optional |  | 当前选择杠杆可借  
+except_leverage_borrowable | string | Optional |  | 保证金最大可借、余币宝最大可借，两者取较小的值  
+      
+    
+    {
+      "current_leverage": "string",
+      "min_leverage": "string",
+      "max_leverage": "string",
+      "debit": "string",
+      "available_margin": "string",
+      "borrowable": "string",
+      "except_leverage_borrowable": "string"
+    }
+    
+    
+
+##  UnifiedCollateralRes
+
+统一账户抵押模式设置返回
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+is_success | boolean | Optional |  | 是否设置成功  
+      
+    
+    {
+      "is_success": true
+    }
+    
+    
+
+##  UnifiedLeverageSetting
+
+借贷币种杠杆倍数
+
+类型 | 约束  
+---|---  
+object | required: ["currency","leverage"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+currency | string | Required |  | 币种名称  
+leverage | string | Required |  | 倍数  
+      
+    
+    {
+      "currency": "string",
+      "leverage": "string"
+    }
+    
+    
+
+##  UnifiedRiskUnits
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+user_id | integer(int64) | Optional |  | 用户 ID  
+spot_hedge | boolean | Optional |  | 现货对冲状态, true - 启用，false - 未启用  
+risk_units | array | Optional |  | 风险单元  
+  
+**risk_units**
+
+风险单元
+
+类型 | 约束  
+---|---  
+array |   
+  
+**risk_units / items**
+
+RiskUnits
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+symbol | string | Optional |  | 风险单元标志  
+spot_in_use | string | Optional |  | 现货对冲占用数量  
+maintain_margin | string | Optional |  | 风险单元的维持保证金  
+initial_margin | string | Optional |  | 风险单元的起始保证金  
+delta | string | Optional |  | 风险单元的 总 delta  
+gamma | string | Optional |  | 风险单元的 总 gamma  
+theta | string | Optional |  | 风险单元的 总 theta  
+vega | string | Optional |  | 风险单元的 总 vega  
+      
+    
+    {
+      "user_id": 0,
+      "spot_hedge": true,
+      "risk_units": [
+        {
+          "symbol": "BTC_USDT",
+          "spot_in_use": "string",
+          "maintain_margin": "string",
+          "initial_margin": "string",
+          "delta": "string",
+          "gamma": "string",
+          "theta": "string",
+          "vega": "string"
+        }
+      ]
+    }
+    
+    
+
+##  QuickRepaymentRequest
+
+QuickRepaymentInfo
+
+类型 | 约束  
+---|---  
+object | required: ["debt_currencies","available_currencies"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+debt_currencies | array | Required |  | 负债币种列表  
+available_currencies | array | Required |  | 用于还款的币种列表  
+  
+**debt_currencies**
+
+负债币种列表
+
+类型 | 约束  
+---|---  
+array |   
+  
+**debt_currencies / items**
+
+类型 | 约束  
+---|---  
+string |   
+  
+**available_currencies**
+
+用于还款的币种列表
+
+类型 | 约束  
+---|---  
+array |   
+  
+**available_currencies / items**
+
+类型 | 约束  
+---|---  
+string |   
+      
+    
+    {
+      "debt_currencies": [
+        "string"
+      ],
+      "available_currencies": [
+        "string"
+      ]
+    }
+    
+    
+
+##  UnifiedAccount
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+mode | string | Optional |  | 统一账户模式：  
+\- classic: 经典账户模式  
+\- multi_currency: 跨币种保证金模式  
+\- portfolio: 组合保证金模式  
+\- single_currency: 单币种保证金模式  
+user_id | integer(int64) | Optional |  | 用户 ID  
+refresh_time | integer(int64) | Optional |  | 最近一次刷新时间  
+locked | boolean | Optional |  | 账户是否被锁定：在跨币种保证金模式和组合保证金模式下有效；其他模式（如单币种保证金模式）下为 false。  
+balances | object | Optional |  |   
+total | string | Optional |  | 折算成 USD 的账户总资产，即所有币种 `(available + freeze) * price` 之和,(已废弃，待下线字段，用unified_account_total代替)  
+borrowed | string | Optional |  | 折算成 USD 的账户总借入数量，即所有币种(不包括点卡)的 `borrowed * price` 之和,在跨币种保证金/组合保证金模式下有效，其他如单币种保证金模式下是0  
+total_initial_margin | string | Optional |  | 总初始保证金(全仓),在跨币种保证金/组合保证金模式下有效，其他如单币种保证金模式下是0  
+total_margin_balance | string | Optional |  | 总保证金余额(全仓),在跨币种保证金/组合保证金模式下有效，其他如单币种保证金模式下是0  
+total_maintenance_margin | string | Optional |  | 总维持保证金(全仓),在跨币种保证金/组合保证金模式下有效，其他如单币种保证金模式下是0  
+total_initial_margin_rate | string | Optional |  | 总初始保证金率(全仓),在跨币种保证金/组合保证金模式下有效，其他如单币种保证金模式下是0  
+total_maintenance_margin_rate | string | Optional |  | 总维持保证金率(全仓),在跨币种保证金/组合保证金模式下有效，其他如单币种保证金模式下是0  
+total_available_margin | string | Optional |  | 可用的保证金额度,在跨币种保证金/组合保证金模式下有效，其他如单币种保证金模式下是0  
+unified_account_total | string | Optional |  | 统一账户总资产,单币种/跨币种模式下包括全仓总资产和逐仓总资产,组合保证金模式下只包括全仓总资产  
+unified_account_total_liab | string | Optional |  | 统一账户总借贷,即全仓总借贷,在跨币种保证金/组合保证金模式下有效，其他如单币种保证金模式下是0  
+unified_account_total_equity | string | Optional |  | 统一账户总权益,单币种/跨币种模式下包括全仓总权益和逐仓总权益,组合保证金模式下只包括全仓总权益  
+leverage | string | Optional | readOnly: true | 账户杠杆倍数，在跨币种保证金/组合保证金模式下有效（已废弃）币种杠杆倍数查询接口：GET /unified/leverage/user_currency_setting  
+spot_order_loss | string | Optional |  | 现货挂单损失，单位为USDT，只在跨币种模式和组合保证金模式下有效。  
+options_order_loss | string | Optional |  | 期权挂单损失，单位为USDT，只在组合保证金模式下有效。  
+spot_hedge | boolean | Optional |  | 现货对冲状态, true - 启用，false - 未启用  
+use_funding | boolean | Optional |  | 是否将余币宝理财资金作为保证金  
+is_all_collateral | boolean | Optional |  | 是否所有币种均作为保证金，true - 所有币种作为保证金，false - 否  
+  
+**balances**
+
+类型 | 约束  
+---|---  
+object |   
+  
+**balances / additionalProperties**
+
+UnifiedBalance
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+available | string | Optional |  | 全仓可用余额，已扣除合约逐仓占用及冻结（合约逐仓占用，即合约逐仓余额），在单币种/跨币种/组合保证金模式下有效。  
+freeze | string | Optional |  | 被冻结的额度,在单币种保证金/跨币种保证金/组合保证金模式模式下有效  
+borrowed | string | Optional |  | 借入额度,在跨币种保证金/组合保证金模式下有效，其他如单币种保证金模式下是0  
+negative_liab | string | Optional |  | 负余额借贷,在跨币种保证金/组合保证金模式下有效，其他如单币种保证金模式下是0  
+futures_pos_liab | string | Optional |  | 合约开仓借币(已废弃,待下线字段)  
+equity | string | Optional |  | 币种权益数量（全仓）,在单币种保证金/跨币种保证金/组合保证金模式模式下有效  
+total_freeze | string | Optional |  | 总占用(已废弃,待下线字段)  
+total_liab | string | Optional |  | 总借款,在跨币种保证金/组合保证金模式下有效，其他如单币种保证金模式下是0  
+spot_in_use | string | Optional |  | 现货对冲占用数量,在组合保证金模式下有效，其他如单币种、跨币种保证金模式下是0  
+funding | string | Optional |  | 余币宝理财数量,在余币宝理财作为统一账户保证金开关打开有效  
+funding_version | string | Optional |  | 余币宝理财版本号  
+cross_balance | string | Optional |  | 全仓余额,在单币种保证金模式、跨币种保证金模式下有效，其他如组合保证金模式下是0  
+iso_balance | string | Optional |  | 合约逐仓余额，在单币种保证金模式、跨币种保证金模式下有效，其他如组合保证金模式下是0  
+im | string | Optional |  | 全仓初始保证金,在单币种保证金模式下的仅对USDT有效，其他如跨币种保证金/组合保证金模式下是0  
+mm | string | Optional |  | 全仓维持保证金,在单币种保证金模式下的仅对USDT有效，其他如跨币种保证金/组合保证金模式下是0  
+imr | string | Optional |  | 全仓初始保证金率,在单币种保证金模式下的仅对USDT有效，其他如跨币种保证金/组合保证金模式下是0  
+mmr | string | Optional |  | 全仓维持保证金率,在单币种保证金模式下的仅对USDT有效，其他如跨币种保证金/组合保证金模式下是0  
+margin_balance | string | Optional |  | 全仓保证金余额,在单币种保证金模式下的仅对USDT有效，其他如跨币种保证金/组合保证金模式下是0  
+available_margin | string | Optional |  | 全仓可用保证金,在单币种保证金模式下的仅对USDT有效，其他如跨币种保证金/组合保证金模式下是0  
+enabled_collateral | boolean | Optional |  | 币种开启作为保证金，true - 启用，false - 未启用  
+balance_version | number(int64) | Optional |  | 余额版本号  
+      
+    
+    {
+      "mode": "string",
+      "user_id": 0,
+      "refresh_time": 0,
+      "locked": true,
+      "balances": {
+        "property1": {
+          "available": "string",
+          "freeze": "string",
+          "borrowed": "string",
+          "negative_liab": "string",
+          "futures_pos_liab": "string",
+          "equity": "string",
+          "total_freeze": "string",
+          "total_liab": "string",
+          "spot_in_use": "string",
+          "funding": "string",
+          "funding_version": "string",
+          "cross_balance": "string",
+          "iso_balance": "string",
+          "im": "string",
+          "mm": "string",
+          "imr": "string",
+          "mmr": "string",
+          "margin_balance": "string",
+          "available_margin": "string",
+          "enabled_collateral": true,
+          "balance_version": 0
+        },
+        "property2": {
+          "available": "string",
+          "freeze": "string",
+          "borrowed": "string",
+          "negative_liab": "string",
+          "futures_pos_liab": "string",
+          "equity": "string",
+          "total_freeze": "string",
+          "total_liab": "string",
+          "spot_in_use": "string",
+          "funding": "string",
+          "funding_version": "string",
+          "cross_balance": "string",
+          "iso_balance": "string",
+          "im": "string",
+          "mm": "string",
+          "imr": "string",
+          "mmr": "string",
+          "margin_balance": "string",
+          "available_margin": "string",
+          "enabled_collateral": true,
+          "balance_version": 0
+        }
+      },
+      "total": "string",
+      "borrowed": "string",
+      "total_initial_margin": "string",
+      "total_margin_balance": "string",
+      "total_maintenance_margin": "string",
+      "total_initial_margin_rate": "string",
+      "total_maintenance_margin_rate": "string",
+      "total_available_margin": "string",
+      "unified_account_total": "string",
+      "unified_account_total_liab": "string",
+      "unified_account_total_equity": "string",
+      "leverage": "string",
+      "spot_order_loss": "string",
+      "options_order_loss": "string",
+      "spot_hedge": true,
+      "use_funding": true,
+      "is_all_collateral": true
+    }
+    
+    
+
 ##  UnifiedHistoryLoanRate
 
 类型 | 约束  
@@ -4178,6 +4548,234 @@ rate | string | Optional |  | 该整点小时的历史利率
           "rate": "string"
         }
       ]
+    }
+    
+    
+
+##  UnifiedCollateralReq
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+collateral_type | integer | Optional | enum: [0,1] | 用户设置抵押物模式 0(all)-全部币种作为抵押物,1(custom)-自定义币种作为抵押物,collateral_type为0(all)时，enable_list与disable_list参数无效  
+enable_list | array | Optional |  | 币种列表，collateral_type=1(custom)表示追加的逻辑  
+disable_list | array | Optional |  | 取消列表，表示取消的逻辑  
+  
+**enable_list**
+
+币种列表，collateral_type=1(custom)表示追加的逻辑
+
+类型 | 约束  
+---|---  
+array |   
+  
+**enable_list / items**
+
+类型 | 约束  
+---|---  
+string |   
+  
+**disable_list**
+
+取消列表，表示取消的逻辑
+
+类型 | 约束  
+---|---  
+array |   
+  
+**disable_list / items**
+
+类型 | 约束  
+---|---  
+string |   
+      
+    
+    {
+      "collateral_type": 0,
+      "enable_list": [
+        "string"
+      ],
+      "disable_list": [
+        "string"
+      ]
+    }
+    
+    
+
+##  UnifiedDiscount
+
+统一账户梯度discount
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+currency | string | Optional |  | 币种名称  
+discount_tiers | array | Optional |  | 阶梯式discount  
+  
+**discount_tiers**
+
+阶梯式discount
+
+类型 | 约束  
+---|---  
+array |   
+  
+**discount_tiers / items**
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+tier | string | Optional |  | 档位  
+discount | string | Optional |  | 保证金折扣系数  
+lower_limit | string | Optional |  | 下限  
+upper_limit | string | Optional |  | 上限, +表示正无穷  
+leverage | string | Optional |  | 杠杆倍数  
+      
+    
+    {
+      "currency": "string",
+      "discount_tiers": [
+        {
+          "tier": "string",
+          "discount": "string",
+          "lower_limit": "string",
+          "upper_limit": "string",
+          "leverage": "string"
+        }
+      ]
+    }
+    
+    
+
+##  QuickRepaymentResponse
+
+QuickRepaymentResp
+
+快捷还款信息
+
+类型 | 约束  
+---|---  
+object | required: ["order_id","repaid_infos","used_infos"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+order_id | string | Required |  | 订单ID  
+repaid_infos | array | Required |  | 还款币种信息：currency 是币种名称，repaid 是已还款数量，left 是剩余负债数量。  
+used_infos | array | Required |  | 用于还款的币种信息：currency 是币种名称，used 是已兑换数量。  
+  
+**repaid_infos**
+
+还款币种信息：currency 是币种名称，repaid 是已还款数量，left 是剩余负债数量。
+
+类型 | 约束  
+---|---  
+array |   
+  
+**repaid_infos / items**
+
+RepaidInfo
+
+还款信息
+
+类型 | 约束  
+---|---  
+object | required: ["currency","repaid","left"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+currency | string | Required |  | 币种名称  
+repaid | string | Required |  | 已还款数量  
+left | string | Required |  | 剩余负债数量  
+  
+**used_infos**
+
+用于还款的币种信息：currency 是币种名称，used 是已兑换数量。
+
+类型 | 约束  
+---|---  
+array |   
+  
+**used_infos / items**
+
+UsedInfo
+
+还款信息
+
+类型 | 约束  
+---|---  
+object | required: ["currency","used"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+currency | string | Required |  | 币种名称  
+used | string | Required |  | 已兑换数量  
+      
+    
+    {
+      "order_id": "string",
+      "repaid_infos": [
+        {
+          "currency": "string",
+          "repaid": "string",
+          "left": "string"
+        }
+      ],
+      "used_infos": [
+        {
+          "currency": "string",
+          "used": "string"
+        }
+      ]
+    }
+    
+    
+
+##  UnifiedLoan
+
+借入或还款
+
+类型 | 约束  
+---|---  
+object | required: ["currency","amount","type"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+currency | string | Required |  | 币种  
+type | string | Required | enum: ["borrow","repay"] | 类型 , borrow - 借入 , repay - 还款  
+amount | string | Required |  | 借入或还款数量  
+repaid_all | boolean | Optional |  | 全部还款，仅还款操作使用，为 `true` 时覆盖 `amount` ，直接全部还款  
+text | string | Optional |  | 用户自定义 ID  
+      
+    
+    {
+      "currency": "string",
+      "type": "borrow",
+      "amount": "string",
+      "repaid_all": true,
+      "text": "string"
     }
     
     
@@ -4337,31 +4935,156 @@ profit_loss | string | Optional |  | 盈亏
     
     
 
-##  UnifiedLoan
+##  DeltaNeutralEnabled
 
-借入或还款
+DeltaNeutralEnabled
 
 类型 | 约束  
 ---|---  
-object | required: ["currency","amount","type"]  
+object | required: ["enabled"]  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-currency | string | Required |  | 币种  
-type | string | Required | enum: ["borrow","repay"] | 类型 , borrow - 借入 , repay - 还款  
-amount | string | Required |  | 借入或还款数量  
-repaid_all | boolean | Optional |  | 全部还款，仅还款操作使用，为 `true` 时覆盖 `amount` ，直接全部还款  
-text | string | Optional |  | 用户自定义 ID  
+enabled | boolean | Required |  | 是否开启账户Delta中性策略模式  
+      
+    
+    {
+      "enabled": true
+    }
+    
+    
+
+##  GateErrorResponse
+
+非 2xx 状态码时的异常描述信息
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+label | string | Optional |  | 错误标识符  
+message | string | Optional |  | 详细错误描述  
+      
+    
+    {
+      "label": "string",
+      "message": "string"
+    }
+    
+    
+
+##  QuickEstimatedRepayment
+
+QuickEstimatedRepayment
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+debt_currencies | array | Optional |  | 负债币种列表  
+available_currencies | array | Optional |  | 可用于还款币种列表  
+  
+**debt_currencies**
+
+负债币种列表
+
+类型 | 约束  
+---|---  
+array |   
+  
+**debt_currencies / items**
+
+UnifiedDebtCurrencies
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+currency | string | Optional |  | 币种名称  
+debt_amount | string | Optional |  | 负债数量  
+estimated_usd | string | Optional |  | 预估USD价值  
+borrowed | string | Optional |  | 已借数量  
+neg_balance | string | Optional |  | 负余额  
+  
+**available_currencies**
+
+可用于还款币种列表
+
+类型 | 约束  
+---|---  
+array |   
+  
+**available_currencies / items**
+
+UnifiedAvailableCurrencies
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+currency | string | Optional |  | 币种名称  
+available | string | Optional |  | 可用余额  
+estimated_usd | string | Optional |  | 预估USD价值  
+      
+    
+    {
+      "debt_currencies": [
+        {
+          "currency": "string",
+          "debt_amount": "string",
+          "estimated_usd": "string",
+          "borrowed": "string",
+          "neg_balance": "string"
+        }
+      ],
+      "available_currencies": [
+        {
+          "currency": "string",
+          "available": "string",
+          "estimated_usd": "string"
+        }
+      ]
+    }
+    
+    
+
+##  UnifiedTransferable
+
+UnifiedTransferable
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+currency | string | Optional |  | 币种信息  
+amount | string | Optional |  | 最多可转出的额度  
       
     
     {
       "currency": "string",
-      "type": "borrow",
-      "amount": "string",
-      "repaid_all": true,
-      "text": "string"
+      "amount": "string"
     }
     
     
@@ -4413,7 +5136,7 @@ options | boolean | Optional |  | 期权开关。跨币种保证金模式下只�
     
     
 
-##  UnifiedAccount
+##  UnifiedCurrency
 
 类型 | 约束  
 ---|---  
@@ -4423,474 +5146,23 @@ object |
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-mode | string | Optional |  | 统一账户模式：  
-\- classic: 经典账户模式  
-\- multi_currency: 跨币种保证金模式  
-\- portfolio: 组合保证金模式  
-\- single_currency: 单币种保证金模式  
-user_id | integer(int64) | Optional |  | 用户 ID  
-refresh_time | integer(int64) | Optional |  | 最近一次刷新时间  
-locked | boolean | Optional |  | 账户是否被锁定：在跨币种保证金模式和组合保证金模式下有效；其他模式（如单币种保证金模式）下为 false。  
-balances | object | Optional |  |   
-total | string | Optional |  | 折算成 USD 的账户总资产，即所有币种 `(available + freeze) * price` 之和,(已废弃，待下线字段，用unified_account_total代替)  
-borrowed | string | Optional |  | 折算成 USD 的账户总借入数量，即所有币种(不包括点卡)的 `borrowed * price` 之和,在跨币种保证金/组合保证金模式下有效，其他如单币种保证金模式下是0  
-total_initial_margin | string | Optional |  | 总初始保证金(全仓),在跨币种保证金/组合保证金模式下有效，其他如单币种保证金模式下是0  
-total_margin_balance | string | Optional |  | 总保证金余额(全仓),在跨币种保证金/组合保证金模式下有效，其他如单币种保证金模式下是0  
-total_maintenance_margin | string | Optional |  | 总维持保证金(全仓),在跨币种保证金/组合保证金模式下有效，其他如单币种保证金模式下是0  
-total_initial_margin_rate | string | Optional |  | 总初始保证金率(全仓),在跨币种保证金/组合保证金模式下有效，其他如单币种保证金模式下是0  
-total_maintenance_margin_rate | string | Optional |  | 总维持保证金率(全仓),在跨币种保证金/组合保证金模式下有效，其他如单币种保证金模式下是0  
-total_available_margin | string | Optional |  | 可用的保证金额度,在跨币种保证金/组合保证金模式下有效，其他如单币种保证金模式下是0  
-unified_account_total | string | Optional |  | 统一账户总资产,单币种/跨币种模式下包括全仓总资产和逐仓总资产,组合保证金模式下只包括全仓总资产  
-unified_account_total_liab | string | Optional |  | 统一账户总借贷,即全仓总借贷,在跨币种保证金/组合保证金模式下有效，其他如单币种保证金模式下是0  
-unified_account_total_equity | string | Optional |  | 统一账户总权益,单币种/跨币种模式下包括全仓总权益和逐仓总权益,组合保证金模式下只包括全仓总权益  
-leverage | string | Optional | readOnly: true | 账户杠杆倍数，在跨币种保证金/组合保证金模式下有效（已废弃）币种杠杆倍数查询接口：GET /unified/leverage/user_currency_setting  
-spot_order_loss | string | Optional |  | 现货挂单损失，单位为USDT，只在跨币种模式和组合保证金模式下有效。  
-options_order_loss | string | Optional |  | 期权挂单损失，单位为USDT，只在组合保证金模式下有效。  
-spot_hedge | boolean | Optional |  | 现货对冲状态, true - 启用，false - 未启用  
-use_funding | boolean | Optional |  | 是否将余币宝理财资金作为保证金  
-is_all_collateral | boolean | Optional |  | 是否所有币种均作为保证金，true - 所有币种作为保证金，false - 否  
-  
-**balances**
-
-类型 | 约束  
----|---  
-object |   
-  
-**balances / additionalProperties**
-
-UnifiedBalance
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-available | string | Optional |  | 全仓可用余额，已扣除合约逐仓占用及冻结（合约逐仓占用，即合约逐仓余额），在单币种/跨币种/组合保证金模式下有效。  
-freeze | string | Optional |  | 被冻结的额度,在单币种保证金/跨币种保证金/组合保证金模式模式下有效  
-borrowed | string | Optional |  | 借入额度,在跨币种保证金/组合保证金模式下有效，其他如单币种保证金模式下是0  
-negative_liab | string | Optional |  | 负余额借贷,在跨币种保证金/组合保证金模式下有效，其他如单币种保证金模式下是0  
-futures_pos_liab | string | Optional |  | 合约开仓借币(已废弃,待下线字段)  
-equity | string | Optional |  | 币种权益数量（全仓）,在单币种保证金/跨币种保证金/组合保证金模式模式下有效  
-total_freeze | string | Optional |  | 总占用(已废弃,待下线字段)  
-total_liab | string | Optional |  | 总借款,在跨币种保证金/组合保证金模式下有效，其他如单币种保证金模式下是0  
-spot_in_use | string | Optional |  | 现货对冲占用数量,在组合保证金模式下有效，其他如单币种、跨币种保证金模式下是0  
-funding | string | Optional |  | 余币宝理财数量,在余币宝理财作为统一账户保证金开关打开有效  
-funding_version | string | Optional |  | 余币宝理财版本号  
-cross_balance | string | Optional |  | 全仓余额,在单币种保证金模式、跨币种保证金模式下有效，其他如组合保证金模式下是0  
-iso_balance | string | Optional |  | 合约逐仓余额，在单币种保证金模式、跨币种保证金模式下有效，其他如组合保证金模式下是0  
-im | string | Optional |  | 全仓初始保证金,在单币种保证金模式下的仅对USDT有效，其他如跨币种保证金/组合保证金模式下是0  
-mm | string | Optional |  | 全仓维持保证金,在单币种保证金模式下的仅对USDT有效，其他如跨币种保证金/组合保证金模式下是0  
-imr | string | Optional |  | 全仓初始保证金率,在单币种保证金模式下的仅对USDT有效，其他如跨币种保证金/组合保证金模式下是0  
-mmr | string | Optional |  | 全仓维持保证金率,在单币种保证金模式下的仅对USDT有效，其他如跨币种保证金/组合保证金模式下是0  
-margin_balance | string | Optional |  | 全仓保证金余额,在单币种保证金模式下的仅对USDT有效，其他如跨币种保证金/组合保证金模式下是0  
-available_margin | string | Optional |  | 全仓可用保证金,在单币种保证金模式下的仅对USDT有效，其他如跨币种保证金/组合保证金模式下是0  
-enabled_collateral | boolean | Optional |  | 币种开启作为保证金，true - 启用，false - 未启用  
-balance_version | number(int64) | Optional |  | 余额版本号  
+name | string | Optional |  | 币种名称  
+prec | string | Optional |  | 币种精度  
+min_borrow_amount | string | Optional |  | 最小可借限额，单位是币  
+user_max_borrow_amount | string | Optional |  | 用户最大可借限额，单位是 USDT  
+total_max_borrow_amount | string | Optional |  | 平台最大可借限额，单位是 USDT  
+loan_status | string | Optional |  | 是否借贷状态  
+\- `disable` : 禁止借贷  
+\- `enable` : 支持借贷  
       
     
     {
-      "mode": "string",
-      "user_id": 0,
-      "refresh_time": 0,
-      "locked": true,
-      "balances": {
-        "property1": {
-          "available": "string",
-          "freeze": "string",
-          "borrowed": "string",
-          "negative_liab": "string",
-          "futures_pos_liab": "string",
-          "equity": "string",
-          "total_freeze": "string",
-          "total_liab": "string",
-          "spot_in_use": "string",
-          "funding": "string",
-          "funding_version": "string",
-          "cross_balance": "string",
-          "iso_balance": "string",
-          "im": "string",
-          "mm": "string",
-          "imr": "string",
-          "mmr": "string",
-          "margin_balance": "string",
-          "available_margin": "string",
-          "enabled_collateral": true,
-          "balance_version": 0
-        },
-        "property2": {
-          "available": "string",
-          "freeze": "string",
-          "borrowed": "string",
-          "negative_liab": "string",
-          "futures_pos_liab": "string",
-          "equity": "string",
-          "total_freeze": "string",
-          "total_liab": "string",
-          "spot_in_use": "string",
-          "funding": "string",
-          "funding_version": "string",
-          "cross_balance": "string",
-          "iso_balance": "string",
-          "im": "string",
-          "mm": "string",
-          "imr": "string",
-          "mmr": "string",
-          "margin_balance": "string",
-          "available_margin": "string",
-          "enabled_collateral": true,
-          "balance_version": 0
-        }
-      },
-      "total": "string",
-      "borrowed": "string",
-      "total_initial_margin": "string",
-      "total_margin_balance": "string",
-      "total_maintenance_margin": "string",
-      "total_initial_margin_rate": "string",
-      "total_maintenance_margin_rate": "string",
-      "total_available_margin": "string",
-      "unified_account_total": "string",
-      "unified_account_total_liab": "string",
-      "unified_account_total_equity": "string",
-      "leverage": "string",
-      "spot_order_loss": "string",
-      "options_order_loss": "string",
-      "spot_hedge": true,
-      "use_funding": true,
-      "is_all_collateral": true
-    }
-    
-    
-
-##  UnifiedTransferable
-
-UnifiedTransferable
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-currency | string | Optional |  | 币种信息  
-amount | string | Optional |  | 最多可转出的额度  
-      
-    
-    {
-      "currency": "string",
-      "amount": "string"
-    }
-    
-    
-
-##  QuickRepaymentResponse
-
-QuickRepaymentResp
-
-快捷还款信息
-
-类型 | 约束  
----|---  
-object | required: ["order_id","repaid_infos","used_infos"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-order_id | string | Required |  | 订单ID  
-repaid_infos | array | Required |  | 还款币种信息：currency 是币种名称，repaid 是已还款数量，left 是剩余负债数量。  
-used_infos | array | Required |  | 用于还款的币种信息：currency 是币种名称，used 是已兑换数量。  
-  
-**repaid_infos**
-
-还款币种信息：currency 是币种名称，repaid 是已还款数量，left 是剩余负债数量。
-
-类型 | 约束  
----|---  
-array |   
-  
-**repaid_infos / items**
-
-RepaidInfo
-
-还款信息
-
-类型 | 约束  
----|---  
-object | required: ["currency","repaid","left"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-currency | string | Required |  | 币种名称  
-repaid | string | Required |  | 已还款数量  
-left | string | Required |  | 剩余负债数量  
-  
-**used_infos**
-
-用于还款的币种信息：currency 是币种名称，used 是已兑换数量。
-
-类型 | 约束  
----|---  
-array |   
-  
-**used_infos / items**
-
-UsedInfo
-
-还款信息
-
-类型 | 约束  
----|---  
-object | required: ["currency","used"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-currency | string | Required |  | 币种名称  
-used | string | Required |  | 已兑换数量  
-      
-    
-    {
-      "order_id": "string",
-      "repaid_infos": [
-        {
-          "currency": "string",
-          "repaid": "string",
-          "left": "string"
-        }
-      ],
-      "used_infos": [
-        {
-          "currency": "string",
-          "used": "string"
-        }
-      ]
-    }
-    
-    
-
-##  UnifiedLeverageSetting
-
-借贷币种杠杆倍数
-
-类型 | 约束  
----|---  
-object | required: ["currency","leverage"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-currency | string | Required |  | 币种名称  
-leverage | string | Required |  | 倍数  
-      
-    
-    {
-      "currency": "string",
-      "leverage": "string"
-    }
-    
-    
-
-##  UnifiedDiscount
-
-统一账户梯度discount
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-currency | string | Optional |  | 币种名称  
-discount_tiers | array | Optional |  | 阶梯式discount  
-  
-**discount_tiers**
-
-阶梯式discount
-
-类型 | 约束  
----|---  
-array |   
-  
-**discount_tiers / items**
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-tier | string | Optional |  | 档位  
-discount | string | Optional |  | 保证金折扣系数  
-lower_limit | string | Optional |  | 下限  
-upper_limit | string | Optional |  | 上限, +表示正无穷  
-leverage | string | Optional |  | 杠杆倍数  
-      
-    
-    {
-      "currency": "string",
-      "discount_tiers": [
-        {
-          "tier": "string",
-          "discount": "string",
-          "lower_limit": "string",
-          "upper_limit": "string",
-          "leverage": "string"
-        }
-      ]
-    }
-    
-    
-
-##  DeltaNeutralEnabled
-
-DeltaNeutralEnabled
-
-类型 | 约束  
----|---  
-object | required: ["enabled"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-enabled | boolean | Required |  | 是否开启账户Delta中性策略模式  
-      
-    
-    {
-      "enabled": true
-    }
-    
-    
-
-##  UniLoanInterestRecord
-
-扣息记录
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-currency | string | Optional | readOnly: true | 币种名称  
-currency_pair | string | Optional | readOnly: true | 交易对  
-actual_rate | string | Optional | readOnly: true | 实际利率  
-interest | string | Optional | readOnly: true | 利息  
-status | integer | Optional | readOnly: true | 状态 0 - 失败 , 1 - 成功  
-type | string | Optional | readOnly: true | 借贷类型，margin表示为杠杆借币  
-create_time | integer(int64) | Optional | readOnly: true | 创建时间戳  
-      
-    
-    {
-      "currency": "string",
-      "currency_pair": "string",
-      "actual_rate": "string",
-      "interest": "string",
-      "status": 0,
-      "type": "string",
-      "create_time": 0
-    }
-    
-    
-
-##  UnifiedCollateralReq
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-collateral_type | integer | Optional | enum: [0,1] | 用户设置抵押物模式 0(all)-全部币种作为抵押物,1(custom)-自定义币种作为抵押物,collateral_type为0(all)时，enable_list与disable_list参数无效  
-enable_list | array | Optional |  | 币种列表，collateral_type=1(custom)表示追加的逻辑  
-disable_list | array | Optional |  | 取消列表，表示取消的逻辑  
-  
-**enable_list**
-
-币种列表，collateral_type=1(custom)表示追加的逻辑
-
-类型 | 约束  
----|---  
-array |   
-  
-**enable_list / items**
-
-类型 | 约束  
----|---  
-string |   
-  
-**disable_list**
-
-取消列表，表示取消的逻辑
-
-类型 | 约束  
----|---  
-array |   
-  
-**disable_list / items**
-
-类型 | 约束  
----|---  
-string |   
-      
-    
-    {
-      "collateral_type": 0,
-      "enable_list": [
-        "string"
-      ],
-      "disable_list": [
-        "string"
-      ]
-    }
-    
-    
-
-##  UnifiedLeverageConfig
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-current_leverage | string | Optional |  | 当前杠杆倍数  
-min_leverage | string | Optional |  | 最小可调杠杆倍数  
-max_leverage | string | Optional |  | 最大可调杠杆倍数  
-debit | string | Optional |  | 当前负债  
-available_margin | string | Optional |  | 可用保证金  
-borrowable | string | Optional |  | 当前选择杠杆可借  
-except_leverage_borrowable | string | Optional |  | 保证金最大可借、余币宝最大可借，两者取较小的值  
-      
-    
-    {
-      "current_leverage": "string",
-      "min_leverage": "string",
-      "max_leverage": "string",
-      "debit": "string",
-      "available_margin": "string",
-      "borrowable": "string",
-      "except_leverage_borrowable": "string"
+      "name": "string",
+      "prec": "string",
+      "min_borrow_amount": "string",
+      "user_max_borrow_amount": "string",
+      "total_max_borrow_amount": "string",
+      "loan_status": "string"
     }
     
     
@@ -4952,33 +5224,24 @@ leverage | string | Optional |  | 杠杆倍数
     
     
 
-##  UnifiedCurrency
+##  EstimateRate
+
+预估当前小时的借贷利率，按币种进行返回
 
 类型 | 约束  
 ---|---  
 object |   
   
-**属性**
+**additionalProperties**
 
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-name | string | Optional |  | 币种名称  
-prec | string | Optional |  | 币种精度  
-min_borrow_amount | string | Optional |  | 最小可借限额，单位是币  
-user_max_borrow_amount | string | Optional |  | 用户最大可借限额，单位是 USDT  
-total_max_borrow_amount | string | Optional |  | 平台最大可借限额，单位是 USDT  
-loan_status | string | Optional |  | 是否借贷状态  
-\- `disable` : 禁止借贷  
-\- `enable` : 支持借贷  
+类型 | 约束  
+---|---  
+string |   
       
     
     {
-      "name": "string",
-      "prec": "string",
-      "min_borrow_amount": "string",
-      "user_max_borrow_amount": "string",
-      "total_max_borrow_amount": "string",
-      "loan_status": "string"
+      "property1": "string",
+      "property2": "string"
     }
     
     
@@ -5194,11 +5457,9 @@ left | string | Required |  | 未成交张数，参与实际计算
     
     
 
-##  UnifiedBorrowable
+##  UnifiedLoanResult
 
-UnifiedBorrowable
-
-统一账户最多可借入额度
+统一账户借还款响应结果
 
 类型 | 约束  
 ---|---  
@@ -5208,13 +5469,11 @@ object |
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-currency | string | Optional |  | 币种信息  
-amount | string | Optional |  | 最多可借入的额度  
+tran_id | integer(int64) | Optional |  | 交易id  
       
     
     {
-      "currency": "string",
-      "amount": "string"
+      "tran_id": 0
     }
     
     
@@ -5254,9 +5513,9 @@ create_time | integer(int64) | Optional | readOnly: true | 创建时间戳
     
     
 
-##  GateErrorResponse
+##  UniLoanInterestRecord
 
-非 2xx 状态码时的异常描述信息
+扣息记录
 
 类型 | 约束  
 ---|---  
@@ -5266,280 +5525,21 @@ object |
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-label | string | Optional |  | 错误标识符  
-message | string | Optional |  | 详细错误描述  
+currency | string | Optional | readOnly: true | 币种名称  
+currency_pair | string | Optional | readOnly: true | 交易对  
+actual_rate | string | Optional | readOnly: true | 实际利率  
+interest | string | Optional | readOnly: true | 利息  
+status | integer | Optional | readOnly: true | 状态 0 - 失败 , 1 - 成功  
+type | string | Optional | readOnly: true | 借贷类型，margin表示为杠杆借币  
+create_time | integer(int64) | Optional | readOnly: true | 创建时间戳  
       
     
     {
-      "label": "string",
-      "message": "string"
-    }
-    
-    
-
-##  UnifiedCollateralRes
-
-统一账户抵押模式设置返回
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-is_success | boolean | Optional |  | 是否设置成功  
-      
-    
-    {
-      "is_success": true
-    }
-    
-    
-
-##  QuickEstimatedRepayment
-
-QuickEstimatedRepayment
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-debt_currencies | array | Optional |  | 负债币种列表  
-available_currencies | array | Optional |  | 可用于还款币种列表  
-  
-**debt_currencies**
-
-负债币种列表
-
-类型 | 约束  
----|---  
-array |   
-  
-**debt_currencies / items**
-
-UnifiedDebtCurrencies
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-currency | string | Optional |  | 币种名称  
-debt_amount | string | Optional |  | 负债数量  
-estimated_usd | string | Optional |  | 预估USD价值  
-borrowed | string | Optional |  | 已借数量  
-neg_balance | string | Optional |  | 负余额  
-  
-**available_currencies**
-
-可用于还款币种列表
-
-类型 | 约束  
----|---  
-array |   
-  
-**available_currencies / items**
-
-UnifiedAvailableCurrencies
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-currency | string | Optional |  | 币种名称  
-available | string | Optional |  | 可用余额  
-estimated_usd | string | Optional |  | 预估USD价值  
-      
-    
-    {
-      "debt_currencies": [
-        {
-          "currency": "string",
-          "debt_amount": "string",
-          "estimated_usd": "string",
-          "borrowed": "string",
-          "neg_balance": "string"
-        }
-      ],
-      "available_currencies": [
-        {
-          "currency": "string",
-          "available": "string",
-          "estimated_usd": "string"
-        }
-      ]
-    }
-    
-    
-
-##  UnifiedLoanResult
-
-统一账户借还款响应结果
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-tran_id | integer(int64) | Optional |  | 交易id  
-      
-    
-    {
-      "tran_id": 0
-    }
-    
-    
-
-##  UnifiedRiskUnits
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-user_id | integer(int64) | Optional |  | 用户 ID  
-spot_hedge | boolean | Optional |  | 现货对冲状态, true - 启用，false - 未启用  
-risk_units | array | Optional |  | 风险单元  
-  
-**risk_units**
-
-风险单元
-
-类型 | 约束  
----|---  
-array |   
-  
-**risk_units / items**
-
-RiskUnits
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-symbol | string | Optional |  | 风险单元标志  
-spot_in_use | string | Optional |  | 现货对冲占用数量  
-maintain_margin | string | Optional |  | 风险单元的维持保证金  
-initial_margin | string | Optional |  | 风险单元的起始保证金  
-delta | string | Optional |  | 风险单元的 总 delta  
-gamma | string | Optional |  | 风险单元的 总 gamma  
-theta | string | Optional |  | 风险单元的 总 theta  
-vega | string | Optional |  | 风险单元的 总 vega  
-      
-    
-    {
-      "user_id": 0,
-      "spot_hedge": true,
-      "risk_units": [
-        {
-          "symbol": "BTC_USDT",
-          "spot_in_use": "string",
-          "maintain_margin": "string",
-          "initial_margin": "string",
-          "delta": "string",
-          "gamma": "string",
-          "theta": "string",
-          "vega": "string"
-        }
-      ]
-    }
-    
-    
-
-##  EstimateRate
-
-预估当前小时的借贷利率，按币种进行返回
-
-类型 | 约束  
----|---  
-object |   
-  
-**additionalProperties**
-
-类型 | 约束  
----|---  
-string |   
-      
-    
-    {
-      "property1": "string",
-      "property2": "string"
-    }
-    
-    
-
-##  QuickRepaymentRequest
-
-QuickRepaymentInfo
-
-类型 | 约束  
----|---  
-object | required: ["debt_currencies","available_currencies"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-debt_currencies | array | Required |  | 负债币种列表  
-available_currencies | array | Required |  | 用于还款的币种列表  
-  
-**debt_currencies**
-
-负债币种列表
-
-类型 | 约束  
----|---  
-array |   
-  
-**debt_currencies / items**
-
-类型 | 约束  
----|---  
-string |   
-  
-**available_currencies**
-
-用于还款的币种列表
-
-类型 | 约束  
----|---  
-array |   
-  
-**available_currencies / items**
-
-类型 | 约束  
----|---  
-string |   
-      
-    
-    {
-      "debt_currencies": [
-        "string"
-      ],
-      "available_currencies": [
-        "string"
-      ]
+      "currency": "string",
+      "currency_pair": "string",
+      "actual_rate": "string",
+      "interest": "string",
+      "status": 0,
+      "type": "string",
+      "create_time": 0
     }

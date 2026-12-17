@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-trade-get-easy-convert-currency-list
 anchor_id: order-book-trading-trade-get-easy-convert-currency-list
 api_type: API
-updated_at: 2026-12-16 18:57:33.361312
+updated_at: 2026-12-17 18:56:36.536986
 ---
 
 # GET / Easy convert currency list

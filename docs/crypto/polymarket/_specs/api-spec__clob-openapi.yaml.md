@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/api-spec/clob-openapi.yaml'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # clob-openapi.yaml
@@ -114,8 +114,6 @@ paths:
                     status: matched
                     makingAmount: '100000000'
                     takingAmount: '200000000'
-                    transactionsHashes:
-                      - '0x1234567890abcdef1234567890abcdef12345678'
                     tradeIDs:
                       - trade-123
                     errorMsg: ''
@@ -782,7 +780,8 @@ paths:
     get:
       summary: Get user orders
       description: |
-        Retrieves live orders for the authenticated user. Returns paginated results.
+        Retrieves live orders for the authenticated user. Pass the returned next_cursor
+        with the same filters until it equals "LTE=", even when a page is short.
         When filtering by asset_id, also include the market condition ID in market.
         From December 14, 2026, asset-only requests return HTTP 400 (asset_id requires market).
         Unfiltered and market-only queries remain supported.
@@ -828,7 +827,7 @@ paths:
           example: 0xabc123def456...
         - name: next_cursor
           in: query
-          description: Cursor for pagination (base64 encoded offset)
+          description: Cursor returned in the previous response. Omit on the first request.
           required: false
           schema:
             type: string
@@ -5135,14 +5134,14 @@ components:
           example: '200000000'
         transactionsHashes:
           type: array
-          description: Array of transaction hashes (present when status is 'matched')
+          description: Settlement transaction hashes when available. POST /order omits this field because settlement follows matching.
           items:
             type: string
           example:
             - '0x1234567890abcdef1234567890abcdef12345678'
         tradeIDs:
           type: array
-          description: Array of trade IDs (present when status is 'matched')
+          description: Settlement group IDs for matched trades. Several maker fills can share one ID.
           items:
             type: string
         errorMsg:
@@ -5335,7 +5334,10 @@ components:
           example: '0xabcdef1234567890abcdef1234567890abcdef12'
         status:
           type: string
-          description: Order status. CANCELED_MARKET_RESOLVED cancels the unfilled remainder when the market resolves; it does not undo settled fills.
+          description: |
+            MATCHED includes incoming orders that traded before their remainder was canceled.
+            INVALID indicates that the exchange removed the order, for example when the book was cleared.
+            CANCELED_MARKET_RESOLVED cancels the unfilled remainder when the market resolves. Earlier fills stand.
           enum:
             - LIVE
             - INVALID
@@ -5420,7 +5422,7 @@ components:
           example: 100
         next_cursor:
           type: string
-          description: Cursor for pagination (base64 encoded offset). Empty if no more results.
+          description: Cursor for the next page. The final page returns "LTE=".
           example: MTAw
         count:
           type: integer
@@ -5537,12 +5539,12 @@ components:
           example: a1b2c3d4e5f6...
         bids:
           type: array
-          description: List of bid orders (sorted by price descending)
+          description: List of bid orders sorted from lowest to highest price
           items:
             $ref: '#/components/schemas/OrderSummary'
         asks:
           type: array
-          description: List of ask orders (sorted by price ascending)
+          description: List of ask orders sorted from highest to lowest price
           items:
             $ref: '#/components/schemas/OrderSummary'
         min_order_size:
@@ -5962,7 +5964,9 @@ components:
         payload:
           type: object
           description: |
-            Notification-specific data. For type 11 (taker tier upgraded),
+            Notification-specific data. For a fill (type 2), transaction_hash is empty.
+            Deduplicate fill notifications by the pair (trade_id, order_id).
+            For type 11 (taker tier upgraded),
             previous_tier, tier, and rebate_bps are integers, and snapshot_date
             is the UTC snapshot day as a YYYY-MM-DD string.
           additionalProperties: true

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/deposit/deposit-record
 api_type: REST
-updated_at: 2026-12-16 18:48:59.772363
+updated_at: 2026-12-17 18:47:14.083112
 ---
 
 # Get Deposit Records (on-chain)

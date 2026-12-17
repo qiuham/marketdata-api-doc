@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/account-data/get-open-orders'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # Get Open Orders
@@ -469,17 +469,23 @@ components:
           description: Indicates a reduce-only order. Only present if `true`.
           type: boolean
         group_id:
-          description: >-
-            ID of the order group the order belongs to. Only present for orders
-            in a group.
+          description: >
+            The Kraken identifier of the group this order belongs to. Only
+            present for group orders.
+
+
+            See the [group orders guide](/exchange/guides/general/group-orders).
           type: string
+          example: GA5JGQ-SBMRC-SCJ7J7
         group_type:
-          description: |
-            Type of the order group. Only present for orders in a group.
-              * `oco` one-cancels-other
-              * `oto` one-triggers-other
-              * `bracket` bracket
-              * `unknown` group type not known to this API version
+          description: >
+            The strategy of the group this order belongs to. Only present for
+            group orders.
+
+              * &bull; `oco` One Cancels the Other
+              * &bull; `oto` One Triggers the Other
+              * &bull; `bracket` A bracketed entry order with a take-profit and a stop-loss
+              * &bull; `unknown` group type not known to this API version
           type: string
           enum:
             - oco
@@ -488,13 +494,14 @@ components:
             - unknown
         group_role:
           description: >
-            Role of the order within its group. Only present for orders in a
-            group.
-              * `primary`
-              * `secondary`
-              * `child`
-              * `template`
-              * `unknown` group role not known to this API version
+            The role of this order within its group. Only present for group
+            orders.
+
+              * &bull; `primary` the entry order. Fills on this order activate the secondary orders.
+              * &bull; `template` a blueprint for the secondary order, holding the quantity still waiting to be activated. Not a live order in the book.
+              * &bull; `secondary` a real order created from the template after the primary order fills.
+              * &bull; `child` an order that is live immediately and is not contingent on a primary fill, i.e. an `oco` order.
+              * &bull; `unknown` group role not known to this API version
           type: string
           enum:
             - primary
@@ -610,7 +617,8 @@ components:
       description: >-
         Authenticated requests should be signed with the "API-Sign" header,
         using a signature generated with your private key, nonce, encoded
-        payload, and URI path.
+        payload, and URI path (including any query string, signed exactly as
+        sent).
       name: API-Sign
       in: header
       x-default: <api-sign>

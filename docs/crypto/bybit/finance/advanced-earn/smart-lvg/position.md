@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/smart-lvg/position
 api_type: REST
-updated_at: 2026-12-16 18:49:37.831655
+updated_at: 2026-12-17 18:48:05.349507
 ---
 
 # Get Position Info

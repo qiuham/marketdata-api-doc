@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/trading/private-edit_by_label
 api_type: JSON-RPC
-updated_at: 2026-12-16 18:59:28.313952
+updated_at: 2026-12-17 18:57:58.102620
 ---
 
 # private/edit_by_label
@@ -336,6 +336,15 @@ components:
               type: array
               items:
                 $ref: '#/components/schemas/user_trade'
+              description: >
+                For spot orders routed to Coinbase Exchange, fills are reported
+                asynchronously.
+
+                `trades` can be empty (`[]`) in the edit response even if the
+                order has filled.
+
+                Subscribe to `user.trades.{instrument_name}.{interval}` to
+                receive fills.
           required:
             - order
             - trades

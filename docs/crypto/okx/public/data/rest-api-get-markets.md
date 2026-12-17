@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data-rest-api-get-markets
 anchor_id: public-data-rest-api-get-markets
 api_type: REST
-updated_at: 2026-12-16 18:57:36.400970
+updated_at: 2026-12-17 18:56:39.890260
 ---
 
 # Get markets

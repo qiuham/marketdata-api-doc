@@ -10,14 +10,14 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/api-reference/rate-limits'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # 速率限制
 
-> Polymarket API 的 Cloudflare IP 速率限制
+> Polymarket API 的 HTTP 请求速率限制和 CLOB WebSocket 连接数限制。
 
-本页列出的速率限制基于 IP 地址，并通过 Cloudflare 的限流系统执行。当你超过任何端点的限制时，请求会被限流（延迟/排队），而非立即拒绝。限制基于滑动时间窗口重置。
+Cloudflare 按 IP 地址统计滑动时间窗口内的 HTTP 请求数。超出限制的请求会排队等待。
 
 > [!NOTE]
 >
@@ -138,6 +138,18 @@ Cloudflare 对交易端点同时应用**突发**限制（允许短期峰值）�
 | `DELETE /orders` | 2,000 req / 10s | 15,000 req / 10 min |
 | `DELETE /cancel-all` | 250 req / 10s | 6,000 req / 10 min |
 | `DELETE /cancel-market-orders` | 1,500 req / 10s | 21,000 req / 10 min |
+
+### WebSocket 连接数
+
+连接 `wss://ws-subscriptions-clob.polymarket.com` 时，并发连接数上限取决于频道路径。
+
+| 频道路径 | 并发连接数上限 |
+| - | - |
+| `/ws/market`、`/ws/user` | 应用层不限制连接数 |
+| `/beta/ws/market` | 每个 IP 地址 50 个 |
+| `/beta/ws/user` | 每个 IP 地址 20 个，每个 API 密钥 10 个 |
+
+v2 用户频道同时执行两项限制。通过同一 NAT 访问的客户端共享同一个公网 IP 地址的额度。
 
 ***
 

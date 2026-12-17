@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/changelog/index'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # API Changelog
@@ -26,6 +26,16 @@ Predictions and Margin exchanges. Use the entry tags to filter by API
 surface (`REST`, `WebSocket`, `FIX`) or exchange (`Predictions`, `Margin`).
 FIX API changes, previously tracked on a separate page, now live here under
 the `FIX` tag.
+
+**December 24, 2026**
+
+Send both `count` and `price` on REST amendments. On FIX Cancel/Replace
+(`35=G`), send both `OrderQty` (`38`) and `Price` (`44`). This requirement
+also applies to binary FIX template 202.
+
+To change only the quantity, repeat the current limit price. To change only
+the price, repeat the total quantity, including any fills. To change only
+the expiry, repeat both values.
 
 **December 17, 2026**
 

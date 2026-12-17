@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/subscription-management/private-subscribe
 api_type: JSON-RPC
-updated_at: 2026-12-16 18:59:27.656798
+updated_at: 2026-12-17 18:57:57.243632
 ---
 
 # private/subscribe
@@ -239,4 +239,4 @@ components:
 - [Notifications](https://docs.deribit.com/articles/notifications.md)
 - [Rate Limits](https://docs.deribit.com/articles/rate-limits.md)
 - [JSON-RPC API Changelog](https://docs.deribit.com/changelogs/jsonrpc.md)
-- [Infrastructure, Connectivity & Best Practices](https://docs.deribit.com/starbase/connectivity-best-practices.md)
+- [private/edit](https://docs.deribit.com/api-reference/trading/private-edit.md)

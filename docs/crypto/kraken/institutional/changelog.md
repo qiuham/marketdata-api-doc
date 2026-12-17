@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/changelog'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # Release notes
@@ -18,6 +18,13 @@ updated_at: 2026-12-16
 > A history of changes to Kraken's Institutional APIs
 
 ## 2026
+
+### 17 December 2026 — Prime market accounts
+
+* Prime WebSocket: documented `MarketAccount` on NewOrderSingle and QuoteRequest. It's required when you can trade on more than one market account, and an RFQ order must use the quote's market account
+* Prime WebSocket: added the `MarketAccounts` subscription filter to Balance, Exposure, Order, ExecutionReport, Trade and Quote, and the `MarketAccount` field to Balance, Exposure, Order and ExecutionReport
+* Prime WebSocket: expanded `MarketAccountAuthorizations` on User
+* Prime FIX: Account(1) on New Order Single is required when you can trade on more than one active market account. A missing or unknown account is rejected with OrdRejReason(103)=15 and Text(58) `Bad Account`. Execution Report returns Account(1)
 
 ### 30 November 2026 — Prime documentation corrections
 

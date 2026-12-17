@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/market-data-collection-best-practices
 api_type: Guide
-updated_at: 2026-12-16 18:59:20.460245
+updated_at: 2026-12-17 18:57:47.306255
 ---
 
 # Market Data Collection
@@ -38,6 +38,10 @@ Deribit's trading platform distributes market data through a multi-node, paralle
 >
 > FIX connections provide the same latency as WebSocket for market data. FIX uses binary feeds compliant with financial industry norms, making it suitable for institutional trading systems.
 >
+> > [!WARNING]
+> >
+> > Deribit plans to retire the legacy FIX API on **2 February 2027**. See the [Legacy Thunder API Migration Guide](https://docs.deribit.com/articles/thunder-api-migration.md).
+>
 > > [card] [FIX API](https://docs.deribit.com/fix-api/production/overview.md)
 > >
 > > Learn about FIX API for institutional trading
@@ -48,7 +52,7 @@ Deribit's trading platform distributes market data through a multi-node, paralle
 >
 > > [!WARNING]
 > >
-> > This is the legacy SBE feed, which is scheduled for deprecation at the end of 2026. New low-latency integrations should target the Starbase multicast feed instead. See the Starbase tab.
+> > Deribit plans to retire this legacy Thunder multicast feed (`239.111.111.*`) on **2 February 2027**. See the [Legacy Thunder API Migration Guide](https://docs.deribit.com/articles/thunder-api-migration.md). Starbase multicast is not affected.
 
 > [tab] AWS Multicast
 >

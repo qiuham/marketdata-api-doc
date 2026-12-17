@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/trading/private-sell
 api_type: JSON-RPC
-updated_at: 2026-12-16 18:59:29.026644
+updated_at: 2026-12-17 18:57:58.995263
 ---
 
 # private/sell
@@ -571,6 +571,15 @@ components:
               type: array
               items:
                 $ref: '#/components/schemas/user_trade'
+              description: >
+                For spot orders routed to Coinbase Exchange, fills are reported
+                asynchronously.
+
+                `trades` can be empty (`[]`) in the initial response even if the
+                order has filled.
+
+                Subscribe to `user.trades.{instrument_name}.{interval}` to
+                receive fills.
             oco_orders:
               type: array
               items:

@@ -10,14 +10,14 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/api-reference/rate-limits'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # Rate Limits
 
-> Cloudflare IP-based request limits for Polymarket APIs
+> HTTP request limits for Polymarket APIs and connection limits for CLOB WebSockets.
 
-The limits on this page are IP-based and enforced using Cloudflare's throttling system. When you exceed the limit for any endpoint, requests are throttled (delayed/queued) rather than immediately rejected. Limits reset on sliding time windows.
+Cloudflare throttles HTTP requests by IP address over sliding time windows. Requests above the limit are queued.
 
 > [!NOTE]
 >
@@ -138,6 +138,20 @@ Cloudflare applies both **burst** limits (short spikes allowed) and **sustained*
 | `DELETE /orders` | 2,000 req / 10s | 15,000 req / 10 min |
 | `DELETE /cancel-all` | 250 req / 10s | 6,000 req / 10 min |
 | `DELETE /cancel-market-orders` | 1,500 req / 10s | 21,000 req / 10 min |
+
+### WebSocket Connections
+
+Concurrent connection limits on `wss://ws-subscriptions-clob.polymarket.com`
+depend on the channel path.
+
+| Channel path | Connection limit |
+| - | - |
+| `/ws/market`, `/ws/user` | No application-level connection limit |
+| `/beta/ws/market` | 50 per IP address |
+| `/beta/ws/user` | 20 per IP address and 10 per API key |
+
+Both limits apply to the v2 user channel. Clients behind the same NAT share
+the allowance for their public IP address.
 
 ***
 

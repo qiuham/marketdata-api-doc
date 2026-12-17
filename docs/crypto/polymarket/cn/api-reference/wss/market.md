@@ -10,13 +10,16 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/api-reference/wss/market'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # 市场频道
 
-> Public WebSocket for real-time orderbook, price, and market lifecycle updates.
+> 用于实时订阅订单簿、价格和市场状态的公开 WebSocket 频道。
 
+价格变化事件仅包含已订阅的结果。最优买价或卖价变化时，才会发出最优报价更新。[同步本地订单簿](https://docs.polymarket.com/cn/market-data/realtime-data.md#同步本地订单簿)介绍了序号与断线恢复。
+
+原版和 v2 频道的路径及并发连接上限见 [WebSocket 连接数](https://docs.polymarket.com/cn/api-reference/rate-limits.md#websocket-连接数)。
 
 
 ## AsyncAPI
@@ -27,7 +30,9 @@ title: Market Channel
 description: >-
   Public channel for real-time market data. Subscribe by providing asset IDs
   (token IDs). Receive orderbook snapshots, price updates, trade executions, and
-  market lifecycle events.
+  market lifecycle events. See [WebSocket connection
+  limits](/api-reference/rate-limits#websocket-connections) for the original and
+  v2 channel paths.
 servers:
   - id: production
     protocol: wss
@@ -339,9 +344,21 @@ operations:
                 type: string
                 description: Unix timestamp in milliseconds
                 required: true
+              - name: epoch
+                type: string
+                description: Publisher instance for the sequence.
+                required: false
+              - name: seq
+                type: integer
+                description: >-
+                  Latest sequence included in this snapshot. A cached
+                  subscription snapshot can omit the cursor.
+                required: false
               - name: hash
                 type: string
-                description: Hash of the orderbook content
+                description: >-
+                  Deprecated book hash for this outcome after the full update.
+                  May be empty.
                 required: true
         headers: []
         jsonPayloadSchema:
@@ -397,10 +414,23 @@ operations:
               type: string
               description: Unix timestamp in milliseconds
               x-parser-schema-id: <anonymous-schema-21>
+            epoch:
+              type: string
+              format: uuid
+              description: Publisher instance for the sequence.
+              x-parser-schema-id: <anonymous-schema-22>
+            seq:
+              type: integer
+              description: >-
+                Latest sequence included in this snapshot. A cached subscription
+                snapshot can omit the cursor.
+              x-parser-schema-id: <anonymous-schema-23>
             hash:
               type: string
-              description: Hash of the orderbook content
-              x-parser-schema-id: <anonymous-schema-22>
+              description: >-
+                Deprecated book hash for this outcome after the full update. May
+                be empty.
+              x-parser-schema-id: <anonymous-schema-24>
           x-parser-schema-id: BookEvent
         title: Orderbook Snapshot
         description: Full aggregated orderbook for an asset
@@ -459,7 +489,7 @@ operations:
         contentType: application/json
         payload:
           - name: Price Change
-            description: Orderbook price level delta update
+            description: Price level changes for subscribed outcomes only
             type: object
             properties:
               - name: event_type
@@ -491,9 +521,19 @@ operations:
                       - BUY
                       - SELL
                     required: true
+                  - name: epoch
+                    type: string
+                    description: Publisher instance for the sequence.
+                    required: false
+                  - name: seq
+                    type: integer
+                    description: Sequence of this price level change within the market.
+                    required: false
                   - name: hash
                     type: string
-                    description: Hash of the order that caused this change
+                    description: >-
+                      Deprecated book hash for this outcome after the full
+                      update. May be empty.
                     required: true
                   - name: best_bid
                     type: string
@@ -518,11 +558,11 @@ operations:
             event_type:
               type: string
               const: price_change
-              x-parser-schema-id: <anonymous-schema-23>
+              x-parser-schema-id: <anonymous-schema-25>
             market:
               type: string
               description: Condition ID of the market
-              x-parser-schema-id: <anonymous-schema-24>
+              x-parser-schema-id: <anonymous-schema-26>
             price_changes:
               type: array
               items:
@@ -537,40 +577,51 @@ operations:
                 properties:
                   asset_id:
                     type: string
-                    x-parser-schema-id: <anonymous-schema-26>
+                    x-parser-schema-id: <anonymous-schema-28>
                   price:
                     type: string
                     description: Price level affected
-                    x-parser-schema-id: <anonymous-schema-27>
+                    x-parser-schema-id: <anonymous-schema-29>
                   size:
                     type: string
                     description: New aggregate size (0 means level removed)
-                    x-parser-schema-id: <anonymous-schema-28>
+                    x-parser-schema-id: <anonymous-schema-30>
                   side:
                     type: string
                     enum:
                       - BUY
                       - SELL
-                    x-parser-schema-id: <anonymous-schema-29>
+                    x-parser-schema-id: <anonymous-schema-31>
+                  epoch:
+                    type: string
+                    format: uuid
+                    description: Publisher instance for the sequence.
+                    x-parser-schema-id: <anonymous-schema-32>
+                  seq:
+                    type: integer
+                    description: Sequence of this price level change within the market.
+                    x-parser-schema-id: <anonymous-schema-33>
                   hash:
                     type: string
-                    description: Hash of the order that caused this change
-                    x-parser-schema-id: <anonymous-schema-30>
+                    description: >-
+                      Deprecated book hash for this outcome after the full
+                      update. May be empty.
+                    x-parser-schema-id: <anonymous-schema-34>
                   best_bid:
                     type: string
-                    x-parser-schema-id: <anonymous-schema-31>
+                    x-parser-schema-id: <anonymous-schema-35>
                   best_ask:
                     type: string
-                    x-parser-schema-id: <anonymous-schema-32>
+                    x-parser-schema-id: <anonymous-schema-36>
                 x-parser-schema-id: PriceChangeMessage
-              x-parser-schema-id: <anonymous-schema-25>
+              x-parser-schema-id: <anonymous-schema-27>
             timestamp:
               type: string
               description: Unix timestamp in milliseconds
-              x-parser-schema-id: <anonymous-schema-33>
+              x-parser-schema-id: <anonymous-schema-37>
           x-parser-schema-id: PriceChangeEvent
         title: Price Change
-        description: Orderbook price level delta update
+        description: Price level changes for subscribed outcomes only
         example: |-
           {
             "event_type": "price_change",
@@ -581,6 +632,8 @@ operations:
                 "price": "0.5",
                 "size": "200",
                 "side": "BUY",
+                "epoch": "019b1a6e-4c2f-7a3d-8e51-3f9c0b7d2a64",
+                "seq": 42,
                 "hash": "56621a121a47ed9333273e21c83b660cff37ae50",
                 "best_bid": "0.5",
                 "best_ask": "1"
@@ -663,42 +716,42 @@ operations:
             event_type:
               type: string
               const: last_trade_price
-              x-parser-schema-id: <anonymous-schema-34>
+              x-parser-schema-id: <anonymous-schema-38>
             asset_id:
               type: string
-              x-parser-schema-id: <anonymous-schema-35>
+              x-parser-schema-id: <anonymous-schema-39>
             market:
               type: string
-              x-parser-schema-id: <anonymous-schema-36>
+              x-parser-schema-id: <anonymous-schema-40>
             price:
               type: string
               description: Trade execution price
-              x-parser-schema-id: <anonymous-schema-37>
+              x-parser-schema-id: <anonymous-schema-41>
             size:
               type: string
               description: Trade size
-              x-parser-schema-id: <anonymous-schema-38>
+              x-parser-schema-id: <anonymous-schema-42>
             fee_rate_bps:
               type: string
               deprecated: true
               description: >-
                 Deprecated. Always `0`; it does not show the fee charged. Fees
                 are set at match time from the market's fee schedule.
-              x-parser-schema-id: <anonymous-schema-39>
+              x-parser-schema-id: <anonymous-schema-43>
             side:
               type: string
               enum:
                 - BUY
                 - SELL
               description: From taker's perspective
-              x-parser-schema-id: <anonymous-schema-40>
+              x-parser-schema-id: <anonymous-schema-44>
             timestamp:
               type: string
               description: Unix timestamp in milliseconds
-              x-parser-schema-id: <anonymous-schema-41>
+              x-parser-schema-id: <anonymous-schema-45>
             transaction_hash:
               type: string
-              x-parser-schema-id: <anonymous-schema-42>
+              x-parser-schema-id: <anonymous-schema-46>
           x-parser-schema-id: LastTradePriceEvent
         title: Last Trade Price
         description: Trade execution event
@@ -768,22 +821,22 @@ operations:
             event_type:
               type: string
               const: tick_size_change
-              x-parser-schema-id: <anonymous-schema-43>
+              x-parser-schema-id: <anonymous-schema-47>
             asset_id:
               type: string
-              x-parser-schema-id: <anonymous-schema-44>
+              x-parser-schema-id: <anonymous-schema-48>
             market:
               type: string
-              x-parser-schema-id: <anonymous-schema-45>
+              x-parser-schema-id: <anonymous-schema-49>
             old_tick_size:
               type: string
-              x-parser-schema-id: <anonymous-schema-46>
+              x-parser-schema-id: <anonymous-schema-50>
             new_tick_size:
               type: string
-              x-parser-schema-id: <anonymous-schema-47>
+              x-parser-schema-id: <anonymous-schema-51>
             timestamp:
               type: string
-              x-parser-schema-id: <anonymous-schema-48>
+              x-parser-schema-id: <anonymous-schema-52>
           x-parser-schema-id: TickSizeChangeEvent
         title: Tick Size Change
         description: Market tick size update event
@@ -813,9 +866,7 @@ operations:
         contentType: application/json
         payload:
           - name: Best Bid/Ask
-            description: >-
-              Best bid and ask price update — requires custom_feature_enabled:
-              true
+            description: Sent when the best bid or ask changes
             type: object
             properties:
               - name: event_type
@@ -856,28 +907,28 @@ operations:
             event_type:
               type: string
               const: best_bid_ask
-              x-parser-schema-id: <anonymous-schema-49>
+              x-parser-schema-id: <anonymous-schema-53>
             asset_id:
               type: string
-              x-parser-schema-id: <anonymous-schema-50>
+              x-parser-schema-id: <anonymous-schema-54>
             market:
               type: string
-              x-parser-schema-id: <anonymous-schema-51>
+              x-parser-schema-id: <anonymous-schema-55>
             best_bid:
               type: string
-              x-parser-schema-id: <anonymous-schema-52>
+              x-parser-schema-id: <anonymous-schema-56>
             best_ask:
               type: string
-              x-parser-schema-id: <anonymous-schema-53>
+              x-parser-schema-id: <anonymous-schema-57>
             spread:
               type: string
-              x-parser-schema-id: <anonymous-schema-54>
+              x-parser-schema-id: <anonymous-schema-58>
             timestamp:
               type: string
-              x-parser-schema-id: <anonymous-schema-55>
+              x-parser-schema-id: <anonymous-schema-59>
           x-parser-schema-id: BestBidAskEvent
         title: Best Bid/Ask
-        description: 'Best bid and ask price update — requires custom_feature_enabled: true'
+        description: Sent when the best bid or ask changes
         example: |-
           {
             "event_type": "best_bid_ask",
@@ -1028,102 +1079,102 @@ operations:
             event_type:
               type: string
               const: new_market
-              x-parser-schema-id: <anonymous-schema-56>
+              x-parser-schema-id: <anonymous-schema-60>
             id:
               type: string
               description: Market ID
-              x-parser-schema-id: <anonymous-schema-57>
+              x-parser-schema-id: <anonymous-schema-61>
             question:
               type: string
-              x-parser-schema-id: <anonymous-schema-58>
+              x-parser-schema-id: <anonymous-schema-62>
             market:
               type: string
               description: Condition ID
-              x-parser-schema-id: <anonymous-schema-59>
+              x-parser-schema-id: <anonymous-schema-63>
             slug:
               type: string
-              x-parser-schema-id: <anonymous-schema-60>
+              x-parser-schema-id: <anonymous-schema-64>
             description:
               type: string
-              x-parser-schema-id: <anonymous-schema-61>
+              x-parser-schema-id: <anonymous-schema-65>
             assets_ids:
               type: array
               items:
                 type: string
-                x-parser-schema-id: <anonymous-schema-63>
-              x-parser-schema-id: <anonymous-schema-62>
+                x-parser-schema-id: <anonymous-schema-67>
+              x-parser-schema-id: <anonymous-schema-66>
             outcomes:
               type: array
               items:
                 type: string
-                x-parser-schema-id: <anonymous-schema-65>
-              x-parser-schema-id: <anonymous-schema-64>
+                x-parser-schema-id: <anonymous-schema-69>
+              x-parser-schema-id: <anonymous-schema-68>
             event_message: &ref_2
               type: object
               description: Parent event metadata for grouped markets
               properties:
                 id:
                   type: string
-                  x-parser-schema-id: <anonymous-schema-66>
+                  x-parser-schema-id: <anonymous-schema-70>
                 ticker:
                   type: string
-                  x-parser-schema-id: <anonymous-schema-67>
+                  x-parser-schema-id: <anonymous-schema-71>
                 slug:
                   type: string
-                  x-parser-schema-id: <anonymous-schema-68>
+                  x-parser-schema-id: <anonymous-schema-72>
                 title:
                   type: string
-                  x-parser-schema-id: <anonymous-schema-69>
+                  x-parser-schema-id: <anonymous-schema-73>
                 description:
                   type: string
-                  x-parser-schema-id: <anonymous-schema-70>
+                  x-parser-schema-id: <anonymous-schema-74>
               x-parser-schema-id: EventMessage
             timestamp:
               type: string
-              x-parser-schema-id: <anonymous-schema-71>
+              x-parser-schema-id: <anonymous-schema-75>
             tags:
               type: array
               items:
                 type: string
-                x-parser-schema-id: <anonymous-schema-73>
-              x-parser-schema-id: <anonymous-schema-72>
+                x-parser-schema-id: <anonymous-schema-77>
+              x-parser-schema-id: <anonymous-schema-76>
             condition_id:
               type: string
               description: Condition ID
-              x-parser-schema-id: <anonymous-schema-74>
+              x-parser-schema-id: <anonymous-schema-78>
             active:
               type: boolean
               description: Whether the market is active
-              x-parser-schema-id: <anonymous-schema-75>
+              x-parser-schema-id: <anonymous-schema-79>
             clob_token_ids:
               type: array
               description: CLOB token IDs for the market
               items:
                 type: string
-                x-parser-schema-id: <anonymous-schema-77>
-              x-parser-schema-id: <anonymous-schema-76>
+                x-parser-schema-id: <anonymous-schema-81>
+              x-parser-schema-id: <anonymous-schema-80>
             sports_market_type:
               type: string
               description: Sports market type such as spread or moneyline
-              x-parser-schema-id: <anonymous-schema-78>
+              x-parser-schema-id: <anonymous-schema-82>
             line:
               type: string
               description: Betting line value, or an empty string when not applicable
-              x-parser-schema-id: <anonymous-schema-79>
+              x-parser-schema-id: <anonymous-schema-83>
             game_start_time:
               type: string
               description: >-
                 Game start time in RFC3339 format, or an empty string when not
                 applicable
-              x-parser-schema-id: <anonymous-schema-80>
+              x-parser-schema-id: <anonymous-schema-84>
             order_price_min_tick_size:
               type: string
               description: Minimum tick size for order prices
-              x-parser-schema-id: <anonymous-schema-81>
+              x-parser-schema-id: <anonymous-schema-85>
             group_item_title:
               type: string
               description: Display title for the group item
-              x-parser-schema-id: <anonymous-schema-82>
+              x-parser-schema-id: <anonymous-schema-86>
           x-parser-schema-id: NewMarketEvent
         title: New Market
         description: 'New market creation event — requires custom_feature_enabled: true'
@@ -1256,36 +1307,36 @@ operations:
             event_type:
               type: string
               const: market_resolved
-              x-parser-schema-id: <anonymous-schema-83>
+              x-parser-schema-id: <anonymous-schema-87>
             id:
               type: string
-              x-parser-schema-id: <anonymous-schema-84>
+              x-parser-schema-id: <anonymous-schema-88>
             market:
               type: string
               description: Condition ID
-              x-parser-schema-id: <anonymous-schema-85>
+              x-parser-schema-id: <anonymous-schema-89>
             assets_ids:
               type: array
               items:
                 type: string
-                x-parser-schema-id: <anonymous-schema-87>
-              x-parser-schema-id: <anonymous-schema-86>
+                x-parser-schema-id: <anonymous-schema-91>
+              x-parser-schema-id: <anonymous-schema-90>
             winning_asset_id:
               type: string
-              x-parser-schema-id: <anonymous-schema-88>
+              x-parser-schema-id: <anonymous-schema-92>
             winning_outcome:
               type: string
-              x-parser-schema-id: <anonymous-schema-89>
+              x-parser-schema-id: <anonymous-schema-93>
             event_message: *ref_2
             timestamp:
               type: string
-              x-parser-schema-id: <anonymous-schema-90>
+              x-parser-schema-id: <anonymous-schema-94>
             tags:
               type: array
               items:
                 type: string
-                x-parser-schema-id: <anonymous-schema-92>
-              x-parser-schema-id: <anonymous-schema-91>
+                x-parser-schema-id: <anonymous-schema-96>
+              x-parser-schema-id: <anonymous-schema-95>
           x-parser-schema-id: MarketResolvedEvent
         title: Market Resolved
         description: 'Market resolution event — requires custom_feature_enabled: true'

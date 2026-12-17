@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/trading/add-order-batch'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # Add Order Batch
@@ -21,6 +21,8 @@ updated_at: 2026-12-16
 * All orders in batch are limited to a single pair.
 
 **Note**: See the [AssetPairs](/docs/rest-api/get-tradable-asset-pairs) endpoint for details on the available trading pairs, their price and quantity precisions, order minimums, available leverage, etc.
+
+**Note**: A batch places independent orders; it does not create a relationship between them. Each order in a batch supports a **single** conditional close via `close[ordertype]`. To place contingent orders, where a fill on one order triggers or cancels another, use [AddGroup](/api-reference/trading/add-group). See the [group orders guide](/exchange/guides/general/group-orders).
 
 **API Key Permissions Required:** `Orders and trades - Create & modify orders` and `Orders and trades - Cancel & close orders`
 
@@ -173,6 +175,14 @@ paths:
         **Note**: See the [AssetPairs](/docs/rest-api/get-tradable-asset-pairs)
         endpoint for details on the available trading pairs, their price and
         quantity precisions, order minimums, available leverage, etc.
+
+
+        **Note**: A batch places independent orders; it does not create a
+        relationship between them. Each order in a batch supports a **single**
+        conditional close via `close[ordertype]`. To place contingent orders,
+        where a fill on one order triggers or cancels another, use
+        [AddGroup](/api-reference/trading/add-group). See the [group orders
+        guide](/exchange/guides/general/group-orders).
 
 
         **API Key Permissions Required:** `Orders and trades - Create & modify
@@ -518,7 +528,8 @@ components:
       description: >-
         Authenticated requests should be signed with the "API-Sign" header,
         using a signature generated with your private key, nonce, encoded
-        payload, and URI path.
+        payload, and URI path (including any query string, signed exactly as
+        sent).
       name: API-Sign
       in: header
       x-default: <api-sign>

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/wallet/private-save_address_beneficiary
 api_type: JSON-RPC
-updated_at: 2026-12-16 18:59:29.542707
+updated_at: 2026-12-17 18:57:59.738994
 ---
 
 # private/save_address_beneficiary

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/advanced-trading-fpsl/api/rest-api
 api_type: REST
-updated_at: 2026-12-16 18:48:15.157049
+updated_at: 2026-12-17 18:46:23.457581
 ---
 
 # FPSL REST API

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/sdks-tools/connectors/php
 api_type: Guide
-updated_at: 2026-12-16 18:26:03.710554
+updated_at: 2026-12-17 18:26:23.996325
 ---
 
 # PHP

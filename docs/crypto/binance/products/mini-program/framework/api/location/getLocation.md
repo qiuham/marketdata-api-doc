@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/location/getLocation
 api_type: Guide
-updated_at: 2026-12-16 18:44:33.922860
+updated_at: 2026-12-17 18:42:57.003853
 ---
 
 # bn.getLocation

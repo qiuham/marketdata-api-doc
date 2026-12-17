@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/alpha/quick-start
 api_type: Guide
-updated_at: 2026-12-16 18:32:34.231824
+updated_at: 2026-12-17 18:33:41.503747
 ---
 
 # Quick Start

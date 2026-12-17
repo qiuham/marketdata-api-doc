@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/asyncapi.json'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # asyncapi.json
@@ -37,7 +37,7 @@ Source: https://docs.polymarket.com/asyncapi.json
     "market": {
       "address": "/ws/market",
       "title": "Market Channel",
-      "description": "Public channel for real-time market data. Subscribe by providing asset IDs (token IDs). Receive orderbook snapshots, price updates, trade executions, and market lifecycle events.",
+      "description": "Public channel for real-time market data. Subscribe by providing asset IDs (token IDs). Receive orderbook snapshots, price updates, trade executions, and market lifecycle events. See [WebSocket connection limits](/api-reference/rate-limits#websocket-connections) for the original and v2 channel paths.",
       "messages": {
         "subscriptionRequest": {
           "$ref": "#/components/messages/subscriptionRequest"
@@ -356,7 +356,7 @@ Source: https://docs.polymarket.com/asyncapi.json
       "priceChange": {
         "name": "PriceChange",
         "title": "Price Change",
-        "summary": "Orderbook price level delta update",
+        "summary": "Price level changes for subscribed outcomes only",
         "contentType": "application/json",
         "payload": {
           "$ref": "#/components/schemas/PriceChangeEvent"
@@ -373,6 +373,8 @@ Source: https://docs.polymarket.com/asyncapi.json
                   "price": "0.5",
                   "size": "200",
                   "side": "BUY",
+                  "epoch": "019b1a6e-4c2f-7a3d-8e51-3f9c0b7d2a64",
+                  "seq": 42,
                   "hash": "56621a121a47ed9333273e21c83b660cff37ae50",
                   "best_bid": "0.5",
                   "best_ask": "1"
@@ -433,7 +435,8 @@ Source: https://docs.polymarket.com/asyncapi.json
       "bestBidAsk": {
         "name": "BestBidAsk",
         "title": "Best Bid/Ask",
-        "summary": "Best bid and ask price update — requires custom_feature_enabled: true",
+        "summary": "Sent when the best bid or ask changes",
+        "description": "Set `custom_feature_enabled` to `true` when subscribing to receive this event.",
         "contentType": "application/json",
         "payload": {
           "$ref": "#/components/schemas/BestBidAskEvent"
@@ -673,9 +676,18 @@ Source: https://docs.polymarket.com/asyncapi.json
             "type": "string",
             "description": "Unix timestamp in milliseconds"
           },
+          "epoch": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Publisher instance for the sequence."
+          },
+          "seq": {
+            "type": "integer",
+            "description": "Latest sequence included in this snapshot. A cached subscription snapshot can omit the cursor."
+          },
           "hash": {
             "type": "string",
-            "description": "Hash of the orderbook content"
+            "description": "Deprecated book hash for this outcome after the full update. May be empty."
           }
         }
       },
@@ -708,9 +720,18 @@ Source: https://docs.polymarket.com/asyncapi.json
               "SELL"
             ]
           },
+          "epoch": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Publisher instance for the sequence."
+          },
+          "seq": {
+            "type": "integer",
+            "description": "Sequence of this price level change within the market."
+          },
           "hash": {
             "type": "string",
-            "description": "Hash of the order that caused this change"
+            "description": "Deprecated book hash for this outcome after the full update. May be empty."
           },
           "best_bid": {
             "type": "string"

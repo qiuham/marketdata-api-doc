@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/common/sapi/change-log
 api_type: Changelog
-updated_at: 2026-12-16 18:40:37.006313
+updated_at: 2026-12-17 18:39:28.198959
 ---
 
 # Change Log

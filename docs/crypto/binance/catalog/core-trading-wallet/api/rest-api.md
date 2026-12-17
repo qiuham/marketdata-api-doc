@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api
 api_type: REST
-updated_at: 2026-12-16 18:48:10.362176
+updated_at: 2026-12-17 18:46:19.369476
 ---
 
 # Wallet REST API
@@ -59,6 +59,7 @@ Query balances, manage assets, and perform wallet operations via the Binance Wal
 - `GET /sapi/v1/capital/withdraw/quota` — Fetch withdraw quota (USER_DATA)
 - `POST /sapi/v1/capital/deposit/credit-apply` — One click arrival deposit apply (for expired address deposit) (USER_DATA)
 - `POST /sapi/v1/capital/withdraw/apply` — Withdraw (USER_DATA)
+- `POST /sapi/v1/capital/withdraw/cancel` — Cancel Withdraw (USER_DATA)
 - `GET /sapi/v1/capital/withdraw/history` — Withdraw History (supporting network) (USER_DATA)
 - `GET /sapi/v1/spot/delist-schedule` — Get Spot Delist Schedule (MARKET_DATA)
 - `GET /sapi/v1/system/status` — System Status
@@ -1238,6 +1239,36 @@ Operation ID: `withdraw`
 |---|---|---|---|
 | id | string |  | 例: `7213fea8e94b4a5593d507237e5a555b` |
 
+## Cancel Withdraw (USER_DATA)（取消提币 (USER_DATA)）
+
+`POST /sapi/v1/capital/withdraw/cancel`
+
+Cancel a withdrawal in status `7` (Pending Top-Up) (USER_DATA)
+
+取消处于状态 `7`（待补款）的提币 (USER_DATA)
+
+Operation ID: `cancelWithdraw`
+
+### 参数
+
+| 名称 | 位置 | 类型 | 必填 | 说明 |
+|---|---|---|---|---|
+| X-MBX-APIKEY | header | string | 是 | An API Key is required to access this endpoint and must be included in the request headers. To create an API Key, refer to: [https://www.binance.com/en/support/faq/detail/360002502072](https://www.binance.com/en/support/faq/detail/360002502072).<br>访问此接口需要 API Key，并且必须在请求头中携带。关于如何创建 API Key，请参考：[https://www.binance.com/cn/support/faq/detail/360002502072](https://www.binance.com/cn/support/faq/detail/360002502072)。<br>例: `API_KEY` |
+
+### 请求体（application/x-www-form-urlencoded）
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| id | string | 是 | Withdrawal id<br>提币 ID<br>例: `b6ae22b3aa844210a7041aee7589627c` |
+| recvWindow | integer (int64) |  | 例: `5000` |
+| timestamp | integer (int64) | 是 | Unix timestamp in milliseconds used to sign the request. The value must reflect the current client<br>time and is validated by the server for signed endpoints.<br>用于请求签名的 Unix 时间戳，单位为毫秒. 该值必须反映客户端当前时间，并会在签名接口中由服务器进行校验.<br>例: `1770736694138` |
+
+### 响应 200：Cancel Withdraw / 取消提币
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| success | boolean |  | `true`: cancelled, `false`: cancellation failed<br>`true`：取消成功，`false`：取消失败<br>例: `True` |
+
 ## Withdraw History (supporting network) (USER_DATA)（获取提币历史(支持多网络) (USER_DATA)）
 
 `GET /sapi/v1/capital/withdraw/history`
@@ -1255,7 +1286,7 @@ Operation ID: `withdrawHistory`
 | X-MBX-APIKEY | header | string | 是 | An API Key is required to access this endpoint and must be included in the request headers. To create an API Key, refer to: [https://www.binance.com/en/support/faq/detail/360002502072](https://www.binance.com/en/support/faq/detail/360002502072).<br>访问此接口需要 API Key，并且必须在请求头中携带。关于如何创建 API Key，请参考：[https://www.binance.com/cn/support/faq/detail/360002502072](https://www.binance.com/cn/support/faq/detail/360002502072)。<br>例: `API_KEY` |
 | coin | query | string |  | 例: `BTC` |
 | withdrawOrderId | query | string |  | client side id for withdrawal, if provided in POST `/sapi/v1/capital/withdraw/apply`, can be used here for<br>query.<br>用户自定义提币ID，如果在 POST `/sapi/v1/capital/withdraw/apply` 时设置了该字段，则此时可以用该字段查询订单<br>例: `1` |
-| status | query | integer (int64) |  | 0(0: Email Sent, 2: Awaiting Approval 3: Rejected 4: Processing 6: Completed)<br>0(0:已发送确认Email, 2:等待确认 3:被拒绝 4:处理中 6 提现完成)<br>例: `0` |
+| status | query | integer (int64) |  | 0(0: Email Sent, 1: Cancelled, 2: Awaiting Approval, 3: Rejected, 4: Processing, 6: Completed, 7: Pending Top-Up)<br>0(0: 已发送确认Email, 1: 已取消, 2: 等待确认, 3: 被拒绝, 4: 处理中, 6: 提现完成, 7: 待补款)<br>例: `0` |
 | offset | query | integer (int64) |  | Default: 0<br>默认值：0<br>例: `0` |
 | limit | query | integer (int64) |  | 默认: `1000`<br>例: `1000` |
 | idList | query | string |  | id list returned in the response of POST `/sapi/v1/capital/withdraw/apply`, separated by `,`<br>POST `/sapi/v1/capital/withdraw/apply` 返回的 id 列表，以 `,` 分隔<br>例: `None` |
@@ -1272,7 +1303,7 @@ Operation ID: `withdrawHistory`
 | [].amount | string |  | withdrawal amount<br>提现转出金额<br>例: `8.91000000` |
 | [].transactionFee | string |  | transaction fee<br>手续费<br>例: `0.004` |
 | [].coin | string |  | 例: `USDT` |
-| [].status | integer (int64) |  | 例: `6` |
+| [].status | integer (int64) |  | 0: Email Sent, 1: Cancelled, 2: Awaiting Approval, 3: Rejected, 4: Processing, 6: Completed, 7: Pending Top-Up<br>0: 已发送确认Email, 1: 已取消, 2: 等待确认, 3: 被拒绝, 4: 处理中, 6: 提现完成, 7: 待补款<br>例: `6` |
 | [].address | string |  | 例: `0x94df8b352de7f46f64b01d3666bf6e936e44ce60` |
 | [].txId | string |  | withdrawal transaction id<br>提现交易id<br>例: `0xb5ef8c13b968a406cc62a93a8bd80f9e9a906ef1b3fcf20a2e48573c17659268` |
 | [].applyTime | string |  | UTC time<br>UTC 时间<br>例: `2019-10-12 11:12:02` |
@@ -1759,7 +1790,7 @@ Operation ID: `withdrawHistoryV1`
 | [].amount | string |  | withdrawal amount<br>提现转出金额<br>例: `8.91000000` |
 | [].transactionFee | string |  | only available for sAPI requests<br>手续费, 只在sAPI提现的记录中返回<br>例: `0.004` |
 | [].coin | string |  | 例: `USDT` |
-| [].withdrawalStatus | integer (int64) |  | Capital withdrawal status, only available for sAPI requests<br>提币状态, 只在sAPI提现的记录中返回<br>例: `6` |
+| [].withdrawalStatus | integer (int64) |  | Capital withdrawal status, only available for sAPI requests. 0: Email Sent, 1: Cancelled, 2: Awaiting Approval, 3: Rejected, 4: Processing, 6: Completed, 7: Pending Top-Up<br>提币状态, 只在sAPI提现的记录中返回。0: 已发送确认Email, 1: 已取消, 2: 等待确认, 3: 被拒绝, 4: 处理中, 6: 提现完成, 7: 待补款<br>例: `6` |
 | [].travelRuleStatus | integer (int64) |  | Travel rule status.<br>旅行规则处理状态，处理完成(0)之后才会继续提币流程<br>例: `0` |
 | [].address | string |  | 例: `0x94df8b352de7f46f64b01d3666bf6e936e44ce60` |
 | [].txId | string |  | withdrawal transaction id<br>提现交易id<br>例: `0xb5ef8c13b968a406cc62a93a8bd80f9e9a906ef1b3fcf20a2e48573c17659268` |
@@ -1811,7 +1842,7 @@ Operation ID: `withdrawHistoryV2`
 | [].amount | string |  | withdrawal amount<br>提现转出金额<br>例: `8.91000000` |
 | [].transactionFee | string |  | only available for sAPI requests<br>手续费, 只在sAPI提现的记录中返回<br>例: `0.004` |
 | [].coin | string |  | 例: `USDT` |
-| [].withdrawalStatus | integer (int64) |  | Capital withdrawal status, only available for sAPI requests<br>提币状态, 只在sAPI提现的记录中返回<br>例: `6` |
+| [].withdrawalStatus | integer (int64) |  | Capital withdrawal status, only available for sAPI requests. 0: Email Sent, 1: Cancelled, 2: Awaiting Approval, 3: Rejected, 4: Processing, 6: Completed, 7: Pending Top-Up<br>提币状态, 只在sAPI提现的记录中返回。0: 已发送确认Email, 1: 已取消, 2: 等待确认, 3: 被拒绝, 4: 处理中, 6: 提现完成, 7: 待补款<br>例: `6` |
 | [].travelRuleStatus | integer (int64) |  | Travel rule status.<br>旅行规则处理状态，处理完成(0)之后才会继续提币流程<br>例: `0` |
 | [].address | string |  | 例: `0x94df8b352de7f46f64b01d3666bf6e936e44ce60` |
 | [].txId | string |  | withdrawal transaction id<br>提现交易id<br>例: `0xb5ef8c13b968a406cc62a93a8bd80f9e9a906ef1b3fcf20a2e48573c17659268` |

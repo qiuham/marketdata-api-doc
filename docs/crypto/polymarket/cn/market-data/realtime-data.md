@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/market-data/realtime-data'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # 实时数据
@@ -77,6 +77,7 @@ updated_at: 2026-12-16
 > >     assetId: ClobAssetId;
 > >     bids: OrderBookLevel[];
 > >     asks: OrderBookLevel[];
+> >     sequence?: { epoch: string; value: number };
 > >     hash?: string | null;
 > >     timestamp?: string | null;
 > >     minOrderSize?: DecimalString | null;
@@ -110,6 +111,7 @@ updated_at: 2026-12-16
 > >   price: DecimalString;
 > >   size: DecimalString;
 > >   side: OrderSide;
+> >   sequence?: { epoch: string; value: number };
 > >   hash?: string | null;
 > >   bestBid?: DecimalString | null;
 > >   bestAsk?: DecimalString | null;
@@ -138,6 +140,10 @@ updated_at: 2026-12-16
 > >         "price": "0.08",
 > >         "size": "33343.4",
 > >         "side": "BUY",
+> >         "sequence": {
+> >           "epoch": "019b1a6e-4c2f-7a3d-8e51-3f9c0b7d2a64",
+> >           "value": 42
+> >         },
 > >         "hash": "56621a121a47ed9333273e21c83b660cff37ae50",
 > >         "bestBid": "0.08",
 > >         "bestAsk": "0.09"
@@ -147,6 +153,10 @@ updated_at: 2026-12-16
 > >   }
 > > }
 > > ```
+> >
+> > 订单簿快照的序号信息在 `event.payload.sequence` 中，每个价位更新的序号信息则在 `event.payload.priceChanges` 各项的 `sequence` 中。发布端重启时，`epoch` 会变化。只在同一 `epoch` 内比较 `value`。订阅时收到的快照可能没有 `sequence`。
+> >
+> > 在上面的单结果订阅中，如果发现漏掉了更新，请调用 `await stream.close()` 关闭订阅，再对同一结果调用 `client.subscribe()`。收到新的 `book` 事件后再处理后续更新。
 > >
 > > #### 最新成交价
 > >
@@ -420,11 +430,16 @@ updated_at: 2026-12-16
 > >     price: Decimal
 > >     size: Decimal
 > >
+> > class OrderBookSequence:
+> >     epoch: str
+> >     value: int
+> >
 > > class MarketBookPayload:
 > >     market: str
 > >     asset_id: ClobAssetId
 > >     bids: tuple[OrderBookLevel, ...]
 > >     asks: tuple[OrderBookLevel, ...]
+> >     sequence: OrderBookSequence | None
 > >     hash: str | None
 > >     timestamp: datetime | None
 > >     min_order_size: Decimal | None
@@ -461,6 +476,7 @@ updated_at: 2026-12-16
 > >     price: Decimal
 > >     size: Decimal
 > >     side: Literal["BUY", "SELL"]
+> >     sequence: OrderBookSequence | None
 > >     hash: str | None
 > >     best_bid: Decimal | None
 > >     best_ask: Decimal | None
@@ -488,6 +504,10 @@ updated_at: 2026-12-16
 > >         "price": "0.08",
 > >         "size": "33343.4",
 > >         "side": "BUY",
+> >         "sequence": {
+> >           "epoch": "019b1a6e-4c2f-7a3d-8e51-3f9c0b7d2a64",
+> >           "value": 42
+> >         },
 > >         "hash": "56621a121a47ed9333273e21c83b660cff37ae50",
 > >         "best_bid": "0.08",
 > >         "best_ask": "0.09"
@@ -497,6 +517,10 @@ updated_at: 2026-12-16
 > >   }
 > > }
 > > ```
+> >
+> > 订单簿快照的序号信息在 `event.payload.sequence` 中，每个价位更新的序号信息则在 `event.payload.price_changes` 各项的 `sequence` 中。发布端重启时，`epoch` 会变化。只在同一 `epoch` 内比较 `value`。订阅时收到的快照中，`sequence` 可能为 `None`。
+> >
+> > 如果发现漏掉了更新，请退出 `async with` 代码块，再使用相同的 `MarketSpec` 订阅。收到新的 `book` 事件后再处理后续更新。
 > >
 > > #### 最新成交价
 > >
@@ -773,6 +797,8 @@ updated_at: 2026-12-16
 > >       "price": "0.08",
 > >       "size": "33343.4",
 > >       "side": "BUY",
+> >       "epoch": "019b1a6e-4c2f-7a3d-8e51-3f9c0b7d2a64",
+> >       "seq": 42,
 > >       "hash": "56621a121a47ed9333273e21c83b660cff37ae50",
 > >       "best_bid": "0.08",
 > >       "best_ask": "0.09"
@@ -781,6 +807,8 @@ updated_at: 2026-12-16
 > >   "timestamp": "1782753357257"
 > > }
 > > ```
+> >
+> > 实时 `book` 消息中的 `seq` 是快照包含的最后一次变化的序号。`price_changes[]` 中每一项的 `seq` 对应一次价位变化。只在相同的 `epoch` 内比较序号。发布端重启时，`epoch` 会变化。订阅时收到的缓存快照可能不含这两个字段。
 > >
 > > #### 最新成交价
 > >
@@ -888,9 +916,28 @@ updated_at: 2026-12-16
 > }
 > ```
 >
-> 这些帧只会更新当前市场数据流连接的代币集合。
+> 首个 `market` 订阅帧中的 `"initial_dump": false` 会跳过初始快照。后续的 `subscribe` 帧会为每个新加入的结果发送 `book` 快照。要重建某个结果的订单簿，请先为该结果发送 `unsubscribe`，再发送 `subscribe`。忽略新快照到达前的增量更新。
 >
-> `"initial_dump": false` 仅对首个 `market` 订阅帧跳过快照。`subscribe` 帧总会为其新增的每个资产 ID 发送一条 `book` 快照，因此如需在不接收快照的情况下开始，请在首个订阅帧中发送全部资产 ID。
+> 如果仍在校验已弃用的 `hash`，请先应用同一条消息中该结果的全部变化，再校验哈希。遇到空哈希时跳过校验。如果哈希不符，请重新订阅以获取新的实时快照。
+
+### 同步本地订单簿
+
+分别跟踪每个结果的买单和卖单。在二元市场中，一个结果的价位变化与另一个结果的镜像变化使用相同的序号。
+
+**1. 从快照开始**
+
+用快照替换本地的买单和卖单。如果快照没有序号，按到达顺序应用更新。收到第一条带序号的更新时，应用该更新并记下序号。
+
+**2. 按序应用变化**
+
+如果上一条更新的序号是 42，下一条应为
+43。在发布端本次运行期间，跳过序号不大于 42
+的更新。用新数量替换该价位的数量。如果数量为零，移除该价位。收到完整快照时，用快照替换本地订单簿，除非它在同一序列中早于本地状态。
+
+**3. 漏掉更新后恢复**
+
+如果 43 之后收到
+45，就漏掉了一次变化。为该结果获取新快照，在此之前忽略增量更新。如果发布端重新开始计数，或者原本带序号的更新不再包含序号，也要重新获取快照。断线重连后，用新快照重建每个已订阅结果的订单簿。
 
 ## 体育数据流
 

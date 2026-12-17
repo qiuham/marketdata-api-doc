@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/api-reference/market-data/get-order-book'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # Get order book
@@ -154,12 +154,12 @@ components:
           example: a1b2c3d4e5f6...
         bids:
           type: array
-          description: List of bid orders (sorted by price descending)
+          description: List of bid orders sorted from lowest to highest price
           items:
             $ref: '#/components/schemas/OrderSummary'
         asks:
           type: array
-          description: List of ask orders (sorted by price ascending)
+          description: List of ask orders sorted from highest to lowest price
           items:
             $ref: '#/components/schemas/OrderSummary'
         min_order_size:

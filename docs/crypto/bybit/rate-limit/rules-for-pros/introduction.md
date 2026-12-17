@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/rate-limit/rules-for-pros/introduction
 api_type: REST
-updated_at: 2026-12-16 18:50:27.179942
+updated_at: 2026-12-17 18:49:10.854214
 ---
 
 # Introduction

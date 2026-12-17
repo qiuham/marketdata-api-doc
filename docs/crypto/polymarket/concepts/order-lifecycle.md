@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/concepts/order-lifecycle'
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # Order Lifecycle
@@ -68,12 +68,14 @@ The signed order is submitted to the Central Limit Order Book (CLOB) operator. T
 
 **3. Match or Rest**
 
-**If the order is marketable** (your buy price ≥ lowest ask, or your sell price ≤ highest bid), it matches against resting orders. Some markets apply a short taker delay before matching:
+A buy order is marketable when its limit price is at or above the lowest ask. A sell order is marketable when its limit price is at or below the highest bid. Matching stops if your incoming order reaches one of your own resting orders. The exchange cancels the incoming remainder and keeps any earlier fills.
 
-* **Taker delay:** used on selected crypto and finance up/down markets. The order is held for 150 ms, then validation runs again and the order is matched or placed on the book. The API waits for this hold and returns the final order result. To check a specific market, call the public CLOB endpoint `GET https://clob.polymarket.com/clob-markets/{condition_id}` and look for `itode: true`.
-* **Sports/game delay:** enabled on configured sports markets around live game conditions. The order waits for the market's configured delay window before matching. Each market reports its delay in seconds in its market data; see [Market Timing](https://docs.polymarket.com/market-data/market-details.md#market-timing).
+Selected crypto and finance up/down markets apply a short taker delay. Live sports markets can also [specify a delay in seconds](https://docs.polymarket.com/market-data/market-details.md#market-timing). The delay determines when you receive the matching result.
 
-During either delay, the order is pending and cannot be canceled. If the market, balance, allowance, or risk checks fail when the delay expires, the order is rejected instead of matching.
+* For a delay under one second, the submission waits and returns the result.
+* For a delay of one second or more, the exchange acknowledges the order as pending. Follow [real-time order updates](https://docs.polymarket.com/trading/realtime-order-updates.md) for the result.
+
+You cannot cancel or replace an order during the hold. When the delay ends, the exchange rechecks the order. If the market, balance, allowance, or risk checks fail, the order is rejected.
 
 **If the order is not marketable**, it rests on the book waiting for a counterparty. It remains open until:
 
@@ -93,26 +95,26 @@ The trade achieves finality on Polygon. Your position balances update and the tr
 
 ## Order Statuses
 
-When you place an order, it receives one of these statuses:
+When you submit a limit order, its initial status tells you what to track next.
 
-| Status | Description |
+| Status | Meaning |
 | - | - |
-| `live` | Order is resting on the book |
-| `matched` | Order matched immediately |
-| `delayed` | Marketable order accepted into an asynchronous delay window on configured seconds-delay markets, such as sports markets |
-| `unmatched` | Marketable order placed on the book after the delay expired without a match |
+| Live | The order is resting on the book. |
+| Matched | Some or all of the order filled. Any remaining quantity can still be open. |
+| Delayed | The exchange accepted the order and will attempt to match it after the delay. |
 
 ## Trade Statuses
 
-After matching, trades progress through these statuses:
+After orders match, their trade settles separately on Polygon.
 
-| Status | Terminal | Description |
-| - | - | - |
-| `MATCHED` | No | Trade matched, sent to executor for onchain submission |
-| `MINED` | No | Transaction mined into the blockchain |
-| `CONFIRMED` | Yes | Trade achieved finality, successful |
-| `RETRYING` | No | Transaction failed, being retried |
-| `FAILED` | Yes | Trade failed permanently |
+| Status | Meaning |
+| - | - |
+| Matched | The orders matched and the trade awaits settlement. |
+| Confirmed | Settlement succeeded and a transaction hash is available. |
+| Failed | Settlement failed. |
+
+You can receive confirmation or failure before you receive the match update.
+See [how to process trade updates](https://docs.polymarket.com/trading/realtime-order-updates.md#understand-trade-updates).
 
 ## Maker vs Taker
 
@@ -125,7 +127,7 @@ Price improvement always benefits the taker. If you place a buy order at `$0.55`
 
 ## Cancellation
 
-You can cancel orders at any time before they're matched via the CLOB API, except while a marketable order is in a pending delay window.
+You can cancel orders at any time before they're matched except while a marketable order is in a pending delay window.
 
 Partial fills cannot be cancelled: only the unfilled portion of an order can be cancelled.
 
@@ -137,7 +139,7 @@ Before placing orders, ensure:
 | - | - |
 | **Balance** | Sufficient pUSD for buys or outcome tokens for sells |
 | **Allowance** | Approve the market's settlement route to transfer your assets |
-| **API Credentials** | Valid API key for authenticated endpoints |
+| **Account access** | An authenticated trading account |
 
 > [!NOTE]
 >

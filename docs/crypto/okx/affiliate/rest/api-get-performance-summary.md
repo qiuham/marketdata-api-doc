@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#affiliate-rest-api-get-performance-summary
 anchor_id: affiliate-rest-api-get-performance-summary
 api_type: REST
-updated_at: 2026-12-16 18:57:38.401315
+updated_at: 2026-12-17 18:56:42.123666
 ---
 
 # Get performance summary

@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/withdrawal
 api_type: Account
-updated_at: 2026-12-16 18:55:49.668330
+updated_at: 2026-12-17 18:54:55.274015
 ---
 
 # Withdrawal
@@ -497,6 +497,29 @@ Code samples
 
 #  Schemas
 
+##  UidPushWithdrawal
+
+Type | Constraints  
+---|---  
+object | required: ["receive_uid","currency","amount"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+receive_uid | integer(int64) | Required |  | Recipient UID  
+currency | string | Required |  | Currency name  
+amount | string | Required |  | Transfer amount  
+      
+    
+    {
+      "receive_uid": 0,
+      "currency": "string",
+      "amount": "string"
+    }
+    
+    
+
 ##  UidPushWithdrawalResp
 
 Type | Constraints  
@@ -622,27 +645,4 @@ chain | string | Required |  | Name of the chain used in withdrawals
       "block_number": "string",
       "status": "string",
       "chain": "string"
-    }
-    
-    
-
-##  UidPushWithdrawal
-
-Type | Constraints  
----|---  
-object | required: ["receive_uid","currency","amount"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-receive_uid | integer(int64) | Required |  | Recipient UID  
-currency | string | Required |  | Currency name  
-amount | string | Required |  | Transfer amount  
-      
-    
-    {
-      "receive_uid": 0,
-      "currency": "string",
-      "amount": "string"
     }

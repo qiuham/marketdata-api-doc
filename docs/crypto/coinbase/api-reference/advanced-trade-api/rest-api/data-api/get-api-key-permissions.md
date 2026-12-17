@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/data-api/get-api-key-permissions
 api_type: REST
-updated_at: 2026-12-16 18:54:32.600384
+updated_at: 2026-12-17 18:53:43.042830
 ---
 
 # Get API Key Permissions

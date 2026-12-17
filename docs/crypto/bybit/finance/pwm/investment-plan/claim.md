@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/pwm/investment-plan/claim
 api_type: REST
-updated_at: 2026-12-16 18:49:50.406665
+updated_at: 2026-12-17 18:48:21.539344
 ---
 
 # Claim Withdrawable Funds

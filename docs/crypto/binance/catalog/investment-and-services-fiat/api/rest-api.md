@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/investment-and-services-fiat/api/rest-api
 api_type: REST
-updated_at: 2026-12-16 18:48:20.568071
+updated_at: 2026-12-17 18:46:28.438830
 ---
 
 # Fiat REST API

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/device/offNetworkStatusChange
 api_type: Guide
-updated_at: 2026-12-16 18:46:31.160993
+updated_at: 2026-12-17 18:44:45.695122
 ---
 
 # bn.offNetworkStatusChange

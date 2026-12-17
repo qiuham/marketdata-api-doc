@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-get_positions
 api_type: JSON-RPC
-updated_at: 2026-12-16 18:59:25.172221
+updated_at: 2026-12-17 18:57:53.825583
 ---
 
 # private/get_positions
@@ -293,7 +293,10 @@ components:
           description: Current mark price for position's instrument
         delta:
           type: number
-          description: Delta parameter
+          description: |
+            Position delta expressed in the instrument's base currency
+            (e.g., BTC for BTC instruments or AVAX for AVAX_USDC instruments).
+            This applies to both inverse and linear instruments.
         gamma:
           type: number
           description: Only for options, Gamma parameter

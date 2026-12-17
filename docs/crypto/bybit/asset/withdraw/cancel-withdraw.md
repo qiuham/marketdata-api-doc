@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/withdraw/cancel-withdraw
 api_type: REST
-updated_at: 2026-12-16 18:49:06.948137
+updated_at: 2026-12-17 18:47:23.263475
 ---
 
 # Cancel Withdrawal

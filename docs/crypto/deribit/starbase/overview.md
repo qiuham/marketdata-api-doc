@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/overview
 api_type: Starbase
-updated_at: 2026-12-16 18:59:23.423534
+updated_at: 2026-12-17 18:57:51.171476
 ---
 
 # Starbase API Overview
@@ -75,7 +75,7 @@ Starbase and the standard Deribit APIs are separate order-entry protocols with d
 ## Scope and migration
 
 * **No spot trading on Starbase.** Spot order books are not available on Starbase; spot trading will migrate to a brokered solution via Coinbase Exchange (CBE). Existing spot APIs remain unchanged in the meantime. See the [spot announcement](https://docs.deribit.com/changelogs/starbase.md) for details.
-* **Standard APIs are not going away.** The standard WebSocket API will be supported indefinitely. The legacy SBE feed is scheduled for deprecation at the end of 2026. One exception: portfolios added to a [Member](https://docs.deribit.com/starbase/account-model.md) can no longer use the classic mass quotes API and must quote through the [Starbase Binary API](https://docs.deribit.com/starbase/mass-quotes.md). All other standard API access, including regular order entry, is unaffected.
+* **The standard WebSocket API is not affected by the Thunder sunset.** Deribit plans to retire only the [legacy Thunder multicast feed and legacy FIX API](https://docs.deribit.com/changelogs/fix.md#legacy-thunder-multicast-and-fix-sunset) on 2 February 2027. Separately, portfolios added to a [Member](https://docs.deribit.com/starbase/account-model.md) can no longer use the classic mass quotes API and must quote through the [Starbase Binary API](https://docs.deribit.com/starbase/mass-quotes.md).
 
 ## Integration resources
 
@@ -96,6 +96,6 @@ Starbase and the standard Deribit APIs are separate order-entry protocols with d
 
 - [Starbase API Rate Limits](https://docs.deribit.com/starbase/api-rate-limits.md)
 - [Starbase API Changelog](https://docs.deribit.com/changelogs/starbase.md)
+- [Deribit Production FIX API Overview](https://docs.deribit.com/fix-api/production/overview.md)
 - [Creating a Starbase API Key](https://docs.deribit.com/starbase/creating-api-key.md)
 - [Starbase FIX Drop Copy API](https://docs.deribit.com/starbase/fix-drop-copy-api.md)
-- [Deribit Production FIX API Overview](https://docs.deribit.com/fix-api/production/overview.md)
