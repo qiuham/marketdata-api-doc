@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-trade-get-account-rate-limit
 anchor_id: order-book-trading-trade-get-account-rate-limit
 api_type: API
-updated_at: 2026-12-17 18:56:36.618367
+updated_at: 2026-12-18 18:58:54.479288
 ---
 
 # GET / Account rate limit

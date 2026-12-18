@@ -10,14 +10,14 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/custody-external-api/list-assets'
-updated_at: 2026-12-17
+updated_at: 2026-12-18
 ---
 
 # List assets
 
 > Lists custody assets that support inbound funding via on-chain deposit or spot-to-vault transfer. Withdraw-only assets are omitted.
 
-Each entry includes the currency code, display metadata, network, and supported actions (`deposit`, `withdraw`, `transfer_to_spot`, `transfer_to_vault`, `stake`).
+Each entry includes the currency code, display metadata, network, and supported actions (`deposit`, `withdraw`, `transfer_to_spot`, `transfer_to_vault`, `stake`). The action flags are platform-level: they indicate whether the platform supports the action for the asset, not whether a given organization or vault can use it. For the assets and funding actions available to a specific vault (accounting for vault configuration and organization restrictions), use `GET /v0/insto/custody/vaults/{vault_id}/assets`.
 
 No authentication is required.
 
@@ -52,7 +52,12 @@ paths:
 
         Each entry includes the currency code, display metadata, network, and
         supported actions (`deposit`, `withdraw`, `transfer_to_spot`,
-        `transfer_to_vault`, `stake`).
+        `transfer_to_vault`, `stake`). The action flags are platform-level: they
+        indicate whether the platform supports the action for the asset, not
+        whether a given organization or vault can use it. For the assets and
+        funding actions available to a specific vault (accounting for vault
+        configuration and organization restrictions), use `GET
+        /v0/insto/custody/vaults/{vault_id}/assets`.
 
 
         No authentication is required.

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/earn/byusdt/hourly-yield
 api_type: REST
-updated_at: 2026-12-17 18:48:07.352692
+updated_at: 2026-12-18 18:51:08.897414
 ---
 
 # Get Hourly Yield Records

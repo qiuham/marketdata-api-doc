@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/new-crypto-loan/crypto-loan-position
 api_type: REST
-updated_at: 2026-12-17 18:48:41.943549
+updated_at: 2026-12-18 18:52:03.454734
 ---
 
 # Get Crypto Loan Position
@@ -16,12 +16,22 @@ GET`/v5/crypto-loan-common/position`
 
 ### Request Parameters
 
-None
+Pass these parameters in the URL query string.
 
+Parameter| Required| Type| Comments  
+---|---|---|---  
+positionId| false| string| Position ID. Omit or pass an empty string to use the default normal position (`1`).  
+  
 ### Response Parameters
 
 Parameter| Type| Comments  
 ---|---|---  
+alias| string| Saved alias for the selected position; empty when unset or cleared.  
+marginCallLTV| string| Margin call LTV threshold for the selected position.  
+delayedLiqLTV| string| Delayed liquidation LTV threshold for the selected position.  
+liqLTV| string| Immediate liquidation LTV threshold for the selected position.  
+delayedLiqTime| string| Configured delayed liquidation grace period.  
+eMode| string| Position mode: `0`: normal; `1`: E-Mode.  
 borrowList| array| Object  
 > fixedTotalDebt| string| Total debt of fixed loan (coin)  
 > fixedTotalDebtUSD| string| Total debt of fixed loan (USD)  
@@ -52,7 +62,7 @@ colRes| string| Platform level collateral restriction status. `-1`: Unknown. `0`
 
     
     
-    GET /v5/crypto-loan-common/position HTTP/1.1  
+    GET /v5/crypto-loan-common/position?positionId=1 HTTP/1.1  
     Host: api-testnet.bybit.com  
     X-BAPI-SIGN: XXXXXX  
     X-BAPI-API-KEY: XXXXXX  
@@ -67,7 +77,7 @@ colRes| string| Platform level collateral restriction status. `-1`: Unknown. `0`
         api_key="xxxxxxxxxxxxxxxxxx",  
         api_secret="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",  
     )  
-    print(session.get_position_new_crypto_loan())  
+    print(session.get_position_new_crypto_loan(positionId="1"))  
     
     
     
@@ -132,7 +142,13 @@ colRes| string| Platform level collateral restriction status. `-1`: Unknown. `0`
             "totalCollateral": "18381.41",  
             "totalDebt": "9638.17",  
             "totalSupply": "800.13",  
-            "colRes": "0"  
+            "colRes": "0",  
+            "alias": "BTC position",  
+            "marginCallLTV": "0.85",  
+            "delayedLiqLTV": "0.90",  
+            "liqLTV": "0.95",  
+            "delayedLiqTime": "0",  
+            "eMode": "0"  
         },  
         "retExtInfo": {},  
         "time": 1752627962000  
@@ -151,12 +167,22 @@ GET`/v5/crypto-loan-common/position`
 
 ### 請求參數
 
-None
+透過 URL 查詢參數傳遞。
 
+參數| 是否必需| 類型| 說明  
+---|---|---|---  
+positionId| false| string| 倉位 ID。不傳或傳空字串時，使用默認普通倉位（`1`）。  
+  
 ### 響應參數
 
 參數| 類型| 說明  
 ---|---|---  
+alias| string| 所選倉位的別名，未設定或已清除時為空字串。  
+marginCallLTV| string| 所選倉位的追加抵押品 LTV 閾值。  
+delayedLiqLTV| string| 所選倉位的延遲強平 LTV 閾值。  
+liqLTV| string| 所選倉位的立即強平 LTV 閾值。  
+delayedLiqTime| string| 配置的延遲強平寬限期。  
+eMode| string| 倉位模式：`0`: 普通；`1`: E-Mode。  
 borrowList| array| Object  
 > fixedTotalDebt| string| 定期借款總負債（幣）  
 > fixedTotalDebtUSD| string| 定期借款總負債（美元）  
@@ -187,7 +213,7 @@ colRes| string| 平台層面的抵押品限制狀態。`-1`: 未知。`0`: 未�
 
     
     
-    GET /v5/crypto-loan-common/position HTTP/1.1  
+    GET /v5/crypto-loan-common/position?positionId=1 HTTP/1.1  
     Host: api-testnet.bybit.com  
     X-BAPI-SIGN: XXXXXX  
     X-BAPI-API-KEY: XXXXXX  
@@ -202,7 +228,7 @@ colRes| string| 平台層面的抵押品限制狀態。`-1`: 未知。`0`: 未�
         api_key="xxxxxxxxxxxxxxxxxx",  
         api_secret="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",  
     )  
-    print(session.get_position_new_crypto_loan())  
+    print(session.get_position_new_crypto_loan(positionId="1"))  
     
     
     
@@ -267,7 +293,13 @@ colRes| string| 平台層面的抵押品限制狀態。`-1`: 未知。`0`: 未�
             "totalCollateral": "18381.41",  
             "totalDebt": "9638.17",  
             "totalSupply": "800.13",  
-            "colRes": "0"  
+            "colRes": "0",  
+            "alias": "BTC position",  
+            "marginCallLTV": "0.85",  
+            "delayedLiqLTV": "0.90",  
+            "liqLTV": "0.95",  
+            "delayedLiqTime": "0",  
+            "eMode": "0"  
         },  
         "retExtInfo": {},  
         "time": 1752627962000  

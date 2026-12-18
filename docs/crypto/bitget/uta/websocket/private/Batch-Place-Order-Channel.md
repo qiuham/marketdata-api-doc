@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/websocket/private/Batch-Place-Order-Channel
 api_type: WebSocket
-updated_at: 2026-12-17 18:59:10.104540
+updated_at: 2026-12-18 19:01:46.481897
 ---
 
 # Batch Place Order Channel

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/new-crypto-loan/reduce-max-collateral-amt
 api_type: REST
-updated_at: 2026-12-17 18:48:52.602097
+updated_at: 2026-12-18 18:52:11.885619
 ---
 
 # Get Max. Allowed Collateral Reduction Amount
@@ -18,8 +18,11 @@ GET`/v5/crypto-loan-common/max-collateral-amount`
 
 ### Request Parameters
 
+Pass these parameters in the URL query string.
+
 Parameter| Required| Type| Comments  
 ---|---|---|---  
+positionId| false| string| Position ID. Omit or pass an empty string to use the default normal position (`1`).  
 currency| **true**|  string| Collateral coin  
   
 ### Response Parameters
@@ -37,7 +40,7 @@ maxCollateralAmount| string| Maximum reduction amount
 
     
     
-    GET /v5/crypto-loan-common/max-collateral-amount?currency=BTC HTTP/1.1  
+    GET /v5/crypto-loan-common/max-collateral-amount?currency=BTC&positionId=1 HTTP/1.1  
     Host: api-testnet.bybit.com  
     X-BAPI-SIGN: XXXXXX  
     X-BAPI-API-KEY: XXXXXX  
@@ -53,7 +56,8 @@ maxCollateralAmount| string| Maximum reduction amount
         api_secret="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",  
     )  
     print(session.get_max_allowed_collateral_reduction_amount_new_crypto_loan(  
-        collateralCurrency="BTC",  
+        positionId="1",  
+        currency="BTC",  
     ))  
     
     
@@ -89,8 +93,11 @@ GET`/v5/crypto-loan-common/max-collateral-amount`
 
 ### 請求參數
 
+透過 URL 查詢參數傳遞。
+
 參數| 是否必需| 類型| 說明  
 ---|---|---|---  
+positionId| false| string| 倉位 ID。不傳或傳空字串時，使用默認普通倉位（`1`）。  
 currency| **true**|  string| 質押幣種  
   
 ### 響應參數
@@ -108,7 +115,7 @@ maxCollateralAmount| string| 最大可減少金額
 
     
     
-    GET /v5/crypto-loan-common/max-collateral-amount?currency=BTC HTTP/1.1  
+    GET /v5/crypto-loan-common/max-collateral-amount?currency=BTC&positionId=1 HTTP/1.1  
     Host: api-testnet.bybit.com  
     X-BAPI-SIGN: XXXXXX  
     X-BAPI-API-KEY: XXXXXX  
@@ -124,7 +131,8 @@ maxCollateralAmount| string| 最大可減少金額
         api_secret="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",  
     )  
     print(session.get_max_allowed_collateral_reduction_amount_new_crypto_loan(  
-        collateralCurrency="BTC",  
+        positionId="1",  
+        currency="BTC",  
     ))  
     
     

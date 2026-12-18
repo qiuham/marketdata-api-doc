@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#block-trading-websocket-private-channel-rfqs-channel
 anchor_id: block-trading-websocket-private-channel-rfqs-channel
 api_type: WebSocket
-updated_at: 2026-12-17 18:56:38.917373
+updated_at: 2026-12-18 18:58:57.254695
 ---
 
 # Rfqs channel

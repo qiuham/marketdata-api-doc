@@ -10,7 +10,7 @@ provider_name: Hyperliquid
 product: api
 product_id: hyperliquid
 source_url: 'https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/hip-3-deployer-actions'
-updated_at: 2026-12-17
+updated_at: 2026-12-18
 ---
 
 # HIP-3 deployer actions
@@ -47,6 +47,10 @@ type PerpDeployAction =
   | {
       type: "perpDeploy";
       setFundingPremiumFormulas: SetFundingPremiumFormulas;
+    }
+  | {
+      type: "perpDeploy";
+      setExternalPerpPxBounds: SetExternalPerpPxBounds;
     }
   | {
       type: "perpDeploy";
@@ -215,6 +219,17 @@ type SetFundingClamps = Array<[string, string]>;
  * The impact spread premium is 0 while the oracle price is between the impact bid and impact ask.
  */
 type SetFundingPremiumFormulas = Array<[string, "s" | "m"]>;
+
+/**
+ * A sorted list of asset and external perp price bound. A new order cannot rest or trade more than the bound
+ * away from the external perp price in the aggressive direction: a buy above externalPerpPx * (1 + bound)
+ * or a sell below externalPerpPx * (1 - bound) is rejected. The mark price is used instead of the external
+ * perp price when no external perp price was set recently.
+ * The default bound is min(0.2, 1 / maxLeverage). A bound can only narrow the default: the smaller of the
+ * bound and the default applies, also after the max leverage changes.
+ * null removes the bound for an asset, which restores the default.
+ */
+type SetExternalPerpPxBounds = Array<[string, string | null]>;
 
 /**
  * A sorted of asset and margin table ids.

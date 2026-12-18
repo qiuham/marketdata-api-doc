@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/portfolios/delete-portfolio
 api_type: Account
-updated_at: 2026-12-17 18:53:44.335111
+updated_at: 2026-12-18 18:55:44.002927
 ---
 
 # Delete Portfolio

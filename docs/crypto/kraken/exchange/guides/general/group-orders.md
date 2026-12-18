@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/guides/general/group-orders'
-updated_at: 2026-12-17
+updated_at: 2026-12-18
 ---
 
 # Spot Group Orders
@@ -34,6 +34,26 @@ The request examples in this guide use WebSocket v2 field names. Over REST the s
 > [!NOTE]
 >
 > Group orders are available for Spot trading only, including synthetic pairs and xStocks. Futures group orders are not placed through these endpoints.
+
+> [!WARNING]
+>
+> **Conditional orders are being decommissioned.** From 1 February 2027, the conditional close on REST `AddOrder` and `AddOrderBatch` and WebSocket v1 `addOrder` (`close[ordertype]`, `close[price]`, `close[price2]`), and the `conditional` section on WebSocket v2 `add_order` and `batch_add` will no longer be supported. Group orders replace them. See [Migrating from conditional close](#migrating-from-conditional-close).
+
+## Migrating from conditional close
+
+A conditional close attaches one secondary order to an order, and the exchange creates it when the order fills. A group does the same with explicit, validated orders.
+
+| You used to send | Send instead |
+| - | - |
+| One order with a conditional close (a take-profit **or** a stop-loss) | An [`oto`](#one-triggers-the-other) group. The order becomes `primary_order` and the conditional close becomes the single entry in `orders`. |
+| Two orders, one with each exit, managed by your client | A `bracket` group. The entry order is the `primary_order` and both exits go in `orders`. |
+
+Differences to account for when you migrate:
+
+* The secondary order is a full order, so it needs its own symbol, side, quantity, order type and prices. It must be the opposite side to the primary and use the same quantity and symbol.
+* `userref` (REST) and `order_userref` (WebSocket v2) cannot be set on orders in a group. Use `cl_ord_id`, with a different value for each order.
+
+See [Parameters not supported in groups](#parameters-not-supported-in-groups) for the full list of restrictions.
 
 ## Order roles
 

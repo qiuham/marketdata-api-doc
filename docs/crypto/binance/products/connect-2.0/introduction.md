@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/connect-2.0/introduction
 api_type: Guide
-updated_at: 2026-12-17 18:31:36.345635
+updated_at: 2026-12-18 18:33:28.651195
 ---
 
 # Hosted Ramp & Onchain Payment APIs

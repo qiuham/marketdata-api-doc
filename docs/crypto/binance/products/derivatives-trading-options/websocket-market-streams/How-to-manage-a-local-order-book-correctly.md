@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/derivatives-trading-options/websocket-market-streams/How-to-manage-a-local-order-book-correctly
 api_type: WebSocket
-updated_at: 2026-12-17 18:37:35.673450
+updated_at: 2026-12-18 18:40:02.703898
 ---
 
 # How to manage a local order book correctly

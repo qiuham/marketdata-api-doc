@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/connect-2.0/send-primary-mode/send-primary-mode
 api_type: Guide
-updated_at: 2026-12-17 18:38:18.365520
+updated_at: 2026-12-18 18:40:51.376956
 ---
 
 # Onchain Payment APIs

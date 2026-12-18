@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/derivatives-trading-portfolio-margin-pro/general-info
 api_type: Guide
-updated_at: 2026-12-17 18:30:29.676141
+updated_at: 2026-12-18 18:32:14.627752
 ---
 
 # General Info

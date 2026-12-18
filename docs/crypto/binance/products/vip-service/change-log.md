@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/vip-service/change-log
 api_type: Changelog
-updated_at: 2026-12-17 18:27:12.861047
+updated_at: 2026-12-18 18:28:31.450319
 ---
 
 # Change Log

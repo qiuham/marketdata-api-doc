@@ -10,12 +10,16 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/trading/edit-order'
-updated_at: 2026-12-17
+updated_at: 2026-12-18
 ---
 
 # Edit Order
 
-> Sends a request to edit the order parameters of a live order. When an order has been successfully modified, the original order will be cancelled and a new order will be 
+> <Warning>
+**`EditOrder` is deprecated and will be decommissioned on 1 February 2027.** It is fully replaced by [`AmendOrder`](/api-reference/trading/amend-order). Migrate to `AmendOrder` before that date; `EditOrder` will no longer be available afterwards.
+</Warning>
+
+Sends a request to edit the order parameters of a live order. When an order has been successfully modified, the original order will be cancelled and a new order will be 
 created with the adjusted parameters a new `txid` will be returned in the response.
 
 **Note:** The new [AmendOrder](/exchange/guides/general/amends) endpoint resolves the caveats listed below and has additional performance gains.
@@ -164,6 +168,17 @@ paths:
         - Trading
       summary: Edit Order
       description: >
+        <Warning>
+
+        **`EditOrder` is deprecated and will be decommissioned on 1 February
+        2027.** It is fully replaced by
+        [`AmendOrder`](/api-reference/trading/amend-order). Migrate to
+        `AmendOrder` before that date; `EditOrder` will no longer be available
+        afterwards.
+
+        </Warning>
+
+
         Sends a request to edit the order parameters of a live order. When an
         order has been successfully modified, the original order will be
         cancelled and a new order will be 
@@ -223,6 +238,7 @@ paths:
                       orders_cancelled: 1
                       descr:
                         order: buy 0.00030000 XXBTZGBP @ limit 19500.0
+      deprecated: true
 components:
   schemas:
     edit:

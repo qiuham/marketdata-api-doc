@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/earn-classic-loan
 api_type: REST
-updated_at: 2026-12-17 18:59:50.108785
+updated_at: 2026-12-18 19:02:28.026280
 ---
 
 # Classic Earn Loan

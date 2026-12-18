@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/c2c/quick-start
 api_type: Guide
-updated_at: 2026-12-17 18:31:51.208151
+updated_at: 2026-12-18 18:33:44.705608
 ---
 
 # Quick Start

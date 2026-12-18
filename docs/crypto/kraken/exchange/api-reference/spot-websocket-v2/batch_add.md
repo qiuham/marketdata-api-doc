@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/api-reference/spot-websocket-v2/batch_add'
-updated_at: 2026-12-17
+updated_at: 2026-12-18
 ---
 
 # Batch Add
@@ -26,6 +26,10 @@ Sends a collection of orders (minimum of 2 and maximum 15):
 * Validation is performed on the whole batch prior to submission to the engine. If an order fails validation, the whole batch will be rejected.
 * On submission to the engine, if an order fails pre-match checks (i.e. funding), then the individual order will be rejected and remainder of the batch will be processed.
 * All orders in batch are limited to a single pair.
+
+> [!WARNING]
+>
+> **Conditional orders are being decommissioned.** From 1 February 2027, the `conditional` section will no longer be supported on `batch_add`. It is replaced by [`add_group`](https://docs.kraken.com/exchange/api-reference/spot-websocket-v2/add_group). Migrate before this date.
 
 > [tab] Request
 >
@@ -75,7 +79,9 @@ Sends a collection of orders (minimum of 2 and maximum 15):
 >
 > Order volume expressed in quote currency.
 >
-> **conditional** `object`
+> **conditional** `object` *deprecated*
+>
+> Deprecated: Conditional orders will be decommissioned from 1 February 2027. Use [`add_group`](https://docs.kraken.com/exchange/api-reference/spot-websocket-v2/add_group) instead.
 >
 > The conditional parameters are used as a template for generating the secondary close orders when the primary order fills. Each fill on the primary order will generate a new secondary order. The size of the secondary order will be the same size as the executed quantity and have the opposite side.
 >

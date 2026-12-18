@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/new-crypto-loan/max-loan-amt
 api_type: REST
-updated_at: 2026-12-17 18:48:51.174454
+updated_at: 2026-12-18 18:52:11.847520
 ---
 
 # Obtain Max Loan Amount
@@ -18,6 +18,7 @@ POST`/v5/crypto-loan-common/max-loan`
 
 Parameter| Required| Type| Comments  
 ---|---|---|---  
+positionId| false| string| Normal position ID. Omit or pass an empty string to use the default normal position (`1`).  
 currency| **true**|  string| Coin to borrow  
 collateralList| false| array<object>|   
 > amount| **true**|  string| Collateral amount. Only check funding account balance  
@@ -48,9 +49,10 @@ remainingQuota| string| The **remaining** individual platform borrowing limit (s
     X-BAPI-TIMESTAMP: 1768532512103  
     X-BAPI-RECV-WINDOW: 5000  
     Content-Type: application/json  
-    Content-Length: 208  
+    Content-Length: 231  
       
     {  
+        "positionId": "1",  
         "currency": "BTC",  
         "collateralList": [  
             {  
@@ -73,6 +75,7 @@ remainingQuota| string| The **remaining** individual platform borrowing limit (s
         api_secret="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",  
     )  
     print(session.get_max_loan_amount_new_crypto_loan(  
+        positionId="1",  
         currency="BTC",  
         collateralList=[  
             {  
@@ -122,6 +125,7 @@ POST`/v5/crypto-loan-common/max-loan`
 
 參數| 是否必需| 類型| 說明  
 ---|---|---|---  
+positionId| false| string| 普通倉位 ID。不傳或傳空字串時，使用默認普通倉位（`1`）。  
 currency| **true**|  string| 借款幣種  
 collateralList| false| array<object>|   
 > amount| **true**|  string| 抵押品金額. 僅檢查資金錢包可用  
@@ -152,9 +156,10 @@ remainingQuota| string| 該帳戶(母子帳戶共享)在平台上**剩餘** 可�
     X-BAPI-TIMESTAMP: 1768532512103  
     X-BAPI-RECV-WINDOW: 5000  
     Content-Type: application/json  
-    Content-Length: 208  
+    Content-Length: 231  
       
     {  
+        "positionId": "1",  
         "currency": "BTC",  
         "collateralList": [  
             {  

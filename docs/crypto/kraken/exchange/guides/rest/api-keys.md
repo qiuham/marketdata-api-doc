@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/guides/rest/api-keys'
-updated_at: 2026-12-17
+updated_at: 2026-12-18
 ---
 
 # API key permissions
@@ -41,7 +41,7 @@ When creating an API key at [Settings → API](https://www.kraken.com/u/security
 | Query Funds | `Balance`, `BalanceEx`, `TradeBalance` |
 | Query Open Orders & Trades | `OpenOrders`, `QueryOrders`, `TradesHistory`, `QueryTrades`, `OpenPositions` |
 | Query Closed Orders & Trades | `ClosedOrders`, `QueryOrders`, `TradesHistory`, `QueryTrades` |
-| Create & Modify Orders | `AddOrder`, `EditOrder`, `AmendOrder`, `AddOrderBatch` |
+| Create & Modify Orders | `AddOrder`, `EditOrder` (deprecated, to be decommissioned on 1 February 2027), `AmendOrder`, `AddOrderBatch` |
 | Cancel/Close Orders | `CancelOrder`, `CancelAll`, `CancelAllOrdersAfter`, `CancelOrderBatch` |
 | Query Ledger Entries | `Ledgers`, `QueryLedgers` |
 | Export Data | `AddExport`, `ExportStatus`, `RetrieveExport`, `RemoveExport` |

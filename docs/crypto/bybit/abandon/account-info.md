@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/abandon/account-info
 api_type: REST
-updated_at: 2026-12-17 18:46:37.141132
+updated_at: 2026-12-18 18:49:58.504935
 ---
 
 # Get Lending Account Info

@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/changelog/predictions'
-updated_at: 2026-12-17
+updated_at: 2026-12-18
 ---
 
 # Predictions Changelog
@@ -44,7 +44,7 @@ which replaced them in September.
 
 CLOB API updates: crypto taker delay, order book hash and approvals
 
-### Dec 18: Crypto Taker Delay Drops to 100 ms
+### Dec 18: Crypto Taker Delay and Order Book Hash
 
 **Maintenance window: December 18, 2026, 10:00–11:00 am ET (15:00–16:00 UTC).**
 
@@ -52,34 +52,37 @@ Crypto markets launch on NEX with the current **150 ms** taker delay. We plan
 to lower it to **100 ms** during this window. Delays on other markets stay the
 same.
 
-### Dec 29: Order Book Hash and pUSD Approvals
-
-**Maintenance window: December 29, 2026, 10:00–11:00 am ET (15:00–16:00 UTC).**
-
-#### Order Book Hash Becomes an Empty String
-
-Sequence numbers become available on December 14. If you use book hashes to
-detect missed updates, switch to sequence numbers before the December 29
-maintenance window.
+The hash change has moved from December 29 to December 18. If you use hashes
+to detect missed updates, switch to sequence numbers before the December 18
+window. Skip hash verification when `hash` is empty.
 
 > [tab] TypeScript
 >
-> Read `sequence` when present on the book snapshot or on each entry in `priceChanges`.
+> Read `sequence` when present on the book snapshot or on each entry in
+> `priceChanges`.
 
 > [tab] Python
 >
-> Read `sequence` when present on the book snapshot or on each entry in `price_changes`.
+> Read `sequence` when present on the book snapshot or on each entry in
+> `price_changes`.
 
 > [tab] API
 >
 > Use `epoch` and `seq` on live `book` messages and on each entry in
-> `price_changes`. During the December 29 window, `hash` stays in both
+> `price_changes`. During the December 18 window, `hash` stays in both
 > payloads and its value becomes `""`.
+
+We plan to add `epoch` (string) and `seq` (integer) to each `book` in initial
+and added subscription snapshots once the hash change takes effect. Update
+strict parsers to accept both fields. During rollout, an empty `hash` can
+still appear on snapshots without sequencing fields.
 
 See [Keep a Local Order Book in Sync](https://docs.polymarket.com/market-data/realtime-data.md#keep-a-local-order-book-in-sync)
 for recovery steps.
 
-#### Only Maximum pUSD Approvals Will Be Accepted
+### Dec 29: Only Maximum pUSD Approvals Will Be Accepted
+
+**Maintenance window: December 29, 2026, 10:00–11:00 am ET (15:00–16:00 UTC).**
 
 Partial pUSD allowances are supported at launch, but from December 29 only
 the maximum allowance will be accepted. Orders from wallets with a partial

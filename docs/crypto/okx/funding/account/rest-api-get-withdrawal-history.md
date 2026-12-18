@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#funding-account-rest-api-get-withdrawal-history
 anchor_id: funding-account-rest-api-get-withdrawal-history
 api_type: REST
-updated_at: 2026-12-17 18:56:40.958104
+updated_at: 2026-12-18 18:58:59.714118
 ---
 
 # Get withdrawal history

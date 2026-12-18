@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-trade-get-order-history-last-7-days
 anchor_id: order-book-trading-trade-get-order-history-last-7-days
 api_type: API
-updated_at: 2026-12-17 18:56:36.489091
+updated_at: 2026-12-18 18:58:54.319095
 ---
 
 # GET / Order history (last 7 days)

@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/account
 api_type: Account
-updated_at: 2026-12-17 18:54:19.451961
+updated_at: 2026-12-18 18:56:25.665678
 ---
 
 # Account

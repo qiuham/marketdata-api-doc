@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/DeprecatedTextArea
 api_type: Guide
-updated_at: 2026-12-17 18:41:03.481460
+updated_at: 2026-12-18 18:43:46.195611
 ---
 
 # TextArea

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/new-crypto-loan/flexible/borrow
 api_type: REST
-updated_at: 2026-12-17 18:48:49.385870
+updated_at: 2026-12-18 18:52:08.984406
 ---
 
 # Borrow
@@ -25,6 +25,7 @@ POST`/v5/crypto-loan-flexible/borrow`
 
 Parameter| Required| Type| Comments  
 ---|---|---|---  
+positionId| false| string| Position ID. Omit or pass an empty string to use the default normal position (`1`).  
 loanCurrency| **true**|  string| Loan coin name  
 loanAmount| **true**|  string| Amount to borrow  
 collateralList| false| array<object>| Collateral coin list, supports putting up to 100 currency in the array  
@@ -36,6 +37,13 @@ collateralList| false| array<object>| Collateral coin list, supports putting up 
 Parameter| Type| Comments  
 ---|---|---  
 orderId| string| Loan order ID  
+  
+### Error Codes
+
+Code| Description  
+---|---  
+148052| Account site does not match request site.  
+148053| This collateral asset is already used in another loan position.  
   
 ### Request Example
 
@@ -53,9 +61,10 @@ orderId| string| Loan order ID
     X-BAPI-TIMESTAMP: 1752569210041  
     X-BAPI-RECV-WINDOW: 5000  
     Content-Type: application/json  
-    Content-Length: 244  
+    Content-Length: 267  
       
     {  
+        "positionId": "1",  
         "loanCurrency": "BTC",  
         "loanAmount": "0.1",  
         "collateralList": [  
@@ -79,6 +88,7 @@ orderId| string| Loan order ID
         api_secret="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",  
     )  
     print(session.borrow_flexible_crypto_loan(  
+        positionId="1",  
         loanCurrency="BTC",  
         loanAmount="0.1",  
         collateralList=[  
@@ -133,6 +143,7 @@ POST`/v5/crypto-loan-flexible/borrow`
 
 參數| 是否必需| 類型| 說明  
 ---|---|---|---  
+positionId| false| string| 倉位 ID。不傳或傳空字串時，使用默認普通倉位（`1`）。  
 loanCurrency| **true**|  string| 借款幣種名稱  
 loanAmount| **true**|  string| 借款金額  
 collateralList| false| array<object>| 抵押幣種清單，最多支持放入 100 種幣種  
@@ -144,6 +155,13 @@ collateralList| false| array<object>| 抵押幣種清單，最多支持放入 10
 參數| 類型| 說明  
 ---|---|---  
 orderId| string| 借款單ID  
+  
+### 錯誤碼
+
+錯誤碼| 描述  
+---|---  
+148052| 帳戶站點與請求站點不匹配。  
+148053| 此抵押資產已用於另一個借貸倉位。  
   
 ### 請求示例
 
@@ -161,9 +179,10 @@ orderId| string| 借款單ID
     X-BAPI-TIMESTAMP: 1752569210041  
     X-BAPI-RECV-WINDOW: 5000  
     Content-Type: application/json  
-    Content-Length: 244  
+    Content-Length: 267  
       
     {  
+        "positionId": "1",  
         "loanCurrency": "BTC",  
         "loanAmount": "0.1",  
         "collateralList": [  
@@ -187,6 +206,7 @@ orderId| string| 借款單ID
         api_secret="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",  
     )  
     print(session.borrow_flexible_crypto_loan(  
+        positionId="1",  
         loanCurrency="BTC",  
         loanAmount="0.1",  
         collateralList=[  

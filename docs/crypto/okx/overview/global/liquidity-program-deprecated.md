@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#overview-global-liquidity-program-deprecated
 anchor_id: overview-global-liquidity-program-deprecated
 api_type: API
-updated_at: 2026-12-17 18:56:34.112896
+updated_at: 2026-12-18 18:58:51.578009
 ---
 
 # Deprecated

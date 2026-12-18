@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/trading/add-order'
-updated_at: 2026-12-17
+updated_at: 2026-12-18
 ---
 
 # Add Order
@@ -20,6 +20,10 @@ updated_at: 2026-12-17
 **Note**: See the [AssetPairs](/docs/rest-api/get-tradable-asset-pairs) endpoint for details on the available trading pairs, their price and quantity precisions, order minimums, available leverage, etc.
 
 **Note**: The `close[ordertype]` parameter attaches a **single** conditional close order, so it can specify either a take-profit or a stop-loss, but not both. To attach both, or to place a One-Cancels-the-Other (OCO) pair, use [AddGroup](/api-reference/trading/add-group). See the [group orders guide](/exchange/guides/general/group-orders).
+
+<Warning>
+**Conditional orders are being decommissioned.** From 1 February 2027, `close[ordertype]`, `close[price]` and `close[price2]` will no longer be supported on AddOrder. They are replaced by [AddGroup](/api-reference/trading/add-group). Migrate before this date.
+</Warning>
 
 **API Key Permissions Required:** `Orders and trades - Create & modify orders`
 
@@ -171,6 +175,16 @@ paths:
         One-Cancels-the-Other (OCO) pair, use
         [AddGroup](/api-reference/trading/add-group). See the [group orders
         guide](/exchange/guides/general/group-orders).
+
+
+        <Warning>
+
+        **Conditional orders are being decommissioned.** From 1 February 2027,
+        `close[ordertype]`, `close[price]` and `close[price2]` will no longer be
+        supported on AddOrder. They are replaced by
+        [AddGroup](/api-reference/trading/add-group). Migrate before this date.
+
+        </Warning>
 
 
         **API Key Permissions Required:** `Orders and trades - Create & modify
@@ -421,7 +435,13 @@ components:
                 * Note that URL encoding of the `+` character changes it to a space, so please use `%2b` followed by the number of seconds instead of `+`
           type: string
         close[ordertype]:
+          deprecated: true
           description: >
+            **Deprecated:** conditional orders will be decommissioned from 1
+            February 2027. Use [AddGroup](/api-reference/trading/add-group)
+            instead.
+
+
             Conditional close order type 
 
             > Note: [Conditional close
@@ -440,12 +460,24 @@ components:
             - trailing-stop
             - trailing-stop-limit
         close[price]:
-          description: |
+          deprecated: true
+          description: >
+            **Deprecated:** conditional orders will be decommissioned from 1
+            February 2027. Use [AddGroup](/api-reference/trading/add-group)
+            instead.
+
+
             Conditional close order `price`
           type: string
           example: '50000.0'
         close[price2]:
-          description: |
+          deprecated: true
+          description: >
+            **Deprecated:** conditional orders will be decommissioned from 1
+            February 2027. Use [AddGroup](/api-reference/trading/add-group)
+            instead.
+
+
             Conditional close order `price2`
           type: string
         deadline:

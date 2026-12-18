@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/account-information/get-portfolio-margin-parameters'
-updated_at: 2026-12-17
+updated_at: 2026-12-18
 ---
 
 # Get portfolio margin parameters

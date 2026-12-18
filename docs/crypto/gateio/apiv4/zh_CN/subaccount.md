@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN/subaccount
 api_type: Account
-updated_at: 2026-12-17 18:55:32.059738
+updated_at: 2026-12-18 18:57:52.888692
 ---
 
 # SubAccount

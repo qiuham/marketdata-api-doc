@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/sub-account/quick-start
 api_type: Guide
-updated_at: 2026-12-17 18:27:21.183732
+updated_at: 2026-12-18 18:28:40.296263
 ---
 
 # Quick Start

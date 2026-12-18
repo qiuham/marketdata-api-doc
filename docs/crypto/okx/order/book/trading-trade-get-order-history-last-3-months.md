@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-trade-get-order-history-last-3-months
 anchor_id: order-book-trading-trade-get-order-history-last-3-months
 api_type: API
-updated_at: 2026-12-17 18:56:36.505848
+updated_at: 2026-12-18 18:58:54.338664
 ---
 
 # GET / Order history (last 3 months)

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/account/fee-rate
 api_type: Account
-updated_at: 2026-12-17 18:46:44.791695
+updated_at: 2026-12-18 18:50:03.825213
 ---
 
 # Get Fee Rate

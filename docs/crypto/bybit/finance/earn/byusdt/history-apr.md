@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/earn/byusdt/history-apr
 api_type: REST
-updated_at: 2026-12-17 18:48:07.318837
+updated_at: 2026-12-18 18:51:08.855802
 ---
 
 # Get History APR

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/investment-and-services-rebate/api/rest-api
 api_type: REST
-updated_at: 2026-12-17 18:46:28.742046
+updated_at: 2026-12-18 18:49:50.018480
 ---
 
 # Rebate REST API

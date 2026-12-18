@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/quickstart
 api_type: Starbase
-updated_at: 2026-12-17 18:57:51.183865
+updated_at: 2026-12-18 19:00:12.211805
 ---
 
 # Starbase Connectivity Quickstart
@@ -181,7 +181,7 @@ Before production:
 * Estimate steady-state and burst order rates by product tier. Burst and steady-state rates are identical under the defaults; per-member overrides can decouple them.
 * Separate single-order traffic from [mass-quote](https://docs.deribit.com/starbase/mass-quotes.md) traffic. Within a product tier, options and futures share the same buckets.
 * Use both A and B gateways where appropriate. Multiple keys or sessions do **not** multiply limits. The independent A and B buckets (an effective 2x per pair) are the only scaling factor.
-* Remember that cancels are never rejected for rate limits but do consume tokens: standard cancels cost the same as a new order, mass-quote cancels 1/20th, and mass cancels nothing.
+* The rate limiter does not reject cancels, but they still count toward their buckets. A single-order or mass order cancel costs the same as a new order. A mass quote cancel costs 1/20th of a mass quote.
 * Confirm the number of API keys and active orders required.
 * Discuss non-default allocations with your Account Manager.
 

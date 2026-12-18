@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/creating-api-key
 api_type: Guide
-updated_at: 2026-12-17 18:57:47.093022
+updated_at: 2026-12-18 18:59:57.881621
 ---
 
 # Creating new API key

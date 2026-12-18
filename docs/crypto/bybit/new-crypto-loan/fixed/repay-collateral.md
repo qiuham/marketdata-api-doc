@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/new-crypto-loan/fixed/repay-collateral
 api_type: REST
-updated_at: 2026-12-17 18:48:45.866326
+updated_at: 2026-12-18 18:52:06.347126
 ---
 
 # Collateral Repayment
@@ -34,6 +34,7 @@ POST`/v5/crypto-loan-fixed/repay-collateral`
 
 Parameter| Required| Type| Comments  
 ---|---|---|---  
+positionId| false| string| Position ID. Omit or pass an empty string to use the default normal position (`1`).  
 loanId| false| string| Loan contract ID. If not passed, the fixed currency offset logic will apply.  
 loanCurrency| **true**|  string| Loan coin name  
 collateralCoin| **true**|  string| Collateral currencies: Use commas to separate multiple collateral currencies  
@@ -62,8 +63,10 @@ None
     X-BAPI-TIMESTAMP: 1752656296791  
     X-BAPI-RECV-WINDOW: 5000  
     Content-Type: application/json  
-    Content-Length: 50  
+    Content-Length: 96  
+      
     {  
+        "positionId": "1",  
       "loanCurrency": "ETH",  
       "amount": "0.1",  
       "collateralCoin":"USDT"  
@@ -78,6 +81,7 @@ None
         api_secret="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",  
     )  
     print(session.collateral_repayment_fixed_crypto_loan(  
+        positionId="1",  
         loanCurrency="ETH",  
         amount="0.1",  
         collateralCoin="USDT",  
@@ -130,6 +134,7 @@ POST`/v5/crypto-loan-fixed/repay-collateral`
 
 參數| 是否必需| 類型| 說明  
 ---|---|---|---  
+positionId| false| string| 倉位 ID。不傳或傳空字串時，使用默認普通倉位（`1`）。  
 loanId| false| string| 借款合同ID.如果不輸入，則按定期幣種沖銷邏輯來  
 loanCurrency| **true**|  string| 借款幣種  
 collateralCoin| **true**|  string| 抵押品幣種: 多個抵押品幣種使用英文逗號分開  
@@ -158,8 +163,10 @@ amount| **true**|  string| 還款數量
     X-BAPI-TIMESTAMP: 1752656296791  
     X-BAPI-RECV-WINDOW: 5000  
     Content-Type: application/json  
-    Content-Length: 50  
+    Content-Length: 96  
+      
     {  
+        "positionId": "1",  
       "loanCurrency": "ETH",  
       "amount": "0.1",  
       "collateralCoin":"USDT"  
@@ -174,6 +181,7 @@ amount| **true**|  string| 還款數量
         api_secret="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",  
     )  
     print(session.collateral_repayment_fixed_crypto_loan(  
+        positionId="1",  
         loanCurrency="ETH",  
         amount="0.1",  
         collateralCoin="USDT",  

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/trade-capture-report-request-ack
 api_type: FIX
-updated_at: 2026-12-17 18:57:50.991080
+updated_at: 2026-12-18 19:00:11.712715
 ---
 
 # TradeCaptureReportRequestAck(AQ) (Production FIX API)

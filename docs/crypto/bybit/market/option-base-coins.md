@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/market/option-base-coins
 api_type: Market Data
-updated_at: 2026-12-17 18:48:38.246574
+updated_at: 2026-12-18 18:52:00.530829
 ---
 
 # Get Option Base Coins

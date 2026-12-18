@@ -10,7 +10,7 @@ provider_name: Bitfinex
 product: api
 product_id: bitfinex
 source_url: 'https://docs.bitfinex.com/reference/rest-auth-position-increase'
-updated_at: 2026-12-17
+updated_at: 2026-12-18
 ---
 
 # Increase Position

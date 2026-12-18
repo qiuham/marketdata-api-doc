@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#financial-product-flexible-loan-post-adjust-collateral
 anchor_id: financial-product-flexible-loan-post-adjust-collateral
 api_type: API
-updated_at: 2026-12-17 18:56:41.919690
+updated_at: 2026-12-18 18:59:00.893587
 ---
 
 # POST / Adjust collateral

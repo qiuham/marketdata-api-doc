@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-toggle_subaccount_login
 api_type: JSON-RPC
-updated_at: 2026-12-17 18:57:54.510950
+updated_at: 2026-12-18 19:00:18.490716
 ---
 
 # private/toggle_subaccount_login

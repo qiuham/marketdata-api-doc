@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#funding-account-rest-api-get-buy-sell-trade-history
 anchor_id: funding-account-rest-api-get-buy-sell-trade-history
 api_type: REST
-updated_at: 2026-12-17 18:56:41.120873
+updated_at: 2026-12-18 18:58:59.924708
 ---
 
 # Get buy/sell trade history

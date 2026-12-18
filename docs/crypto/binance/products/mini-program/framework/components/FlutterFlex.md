@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/FlutterFlex
 api_type: Guide
-updated_at: 2026-12-17 18:40:52.185704
+updated_at: 2026-12-18 18:43:34.907852
 ---
 
 # flex

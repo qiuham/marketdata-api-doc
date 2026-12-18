@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/authentication
 api_type: Guide
-updated_at: 2026-12-17 18:32:29.692391
+updated_at: 2026-12-18 18:34:21.034478
 ---
 
 # Binance Pay API: Authentication

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/api-rate-limits
 api_type: Starbase
-updated_at: 2026-12-17 18:57:52.476950
+updated_at: 2026-12-18 19:00:13.997143
 ---
 
 # Starbase API Rate Limits
@@ -31,7 +31,7 @@ Starbase uses a leaky bucket algorithm. Each bucket has two parameters:
 | **B** | Bucket capacity (maximum number of tokens) |
 | **R** | Leak rate (tokens drained per millisecond) |
 
-Every request adds tokens to the bucket, up to the bucket capacity B. The bucket cannot exceed B. Tokens that would push it past capacity are discarded. When the bucket is full, subsequent requests are rejected until enough tokens have drained. The bucket drains at a constant rate of R tokens per millisecond.
+Rate-limited requests are rejected if their token cost would push the bucket past capacity B. Cancel requests still count toward the bucket but are not rejected by the rate limiter; any tokens above capacity are discarded. The bucket drains at a constant rate of R tokens per millisecond.
 
 This translates to two intuitive limits:
 
@@ -40,20 +40,20 @@ This translates to two intuitive limits:
 
 ### Token Cost per Request
 
-Each request type consumes a fixed number of tokens:
+The table shows the default token cost per request. The effective cost can vary with the member's rate-limit configuration.
 
-| Request | Tokens |
+| Request | Default tokens |
 | :- | :- |
 | `NewOrderRequest` | 2000 |
 | `AmendOrderRequest` | 2000 |
 | `CancelOrderRequest` | 2000 |
 | `MassQuoteRequest` | 2000 |
 | `MassQuoteCancelRequest` | 100 |
-| `MassCancelRequest` | 0 |
+| `MassCancelRequest` | 2000 |
 
 > [!NOTE]
 >
-> Cancel requests are unconditionally accepted and never rejected due to rate limits, even when the bucket is full. `CancelOrderRequest` consumes 2000 tokens from the order bucket, the same cost as a new order. `MassQuoteCancelRequest` consumes 100 tokens from the mass quote bucket, 1/20th the cost of a `MassQuoteRequest`. This reflects the fact that mass quote rate limits are lower than order limits because one mass quote can be equivalent to roughly 20 orders. `MassCancelRequest` (mass order cancel) consumes no tokens. Amends consume from the same order bucket as new orders.
+> The rate limiter does not reject cancel requests, even when the bucket is full. `CancelOrderRequest` and `MassCancelRequest` each charge the order bucket the same cost as a `NewOrderRequest` (2000 tokens by default). `MassCancelRequest` is charged once per request, regardless of how many orders it cancels. `AmendOrderRequest` also counts toward the order bucket. `MassQuoteCancelRequest` charges the mass quote bucket 1/20th of the cost of a `MassQuoteRequest` (100 tokens by default).
 
 ### Mass Quote Cancels
 

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/
 api_type: Guide
-updated_at: 2026-12-17 18:57:47.129988
+updated_at: 2026-12-18 18:59:57.661886
 ---
 
 # Welcome to Deribit API

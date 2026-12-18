@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/new-crypto-loan/ltv-adjust-history
 api_type: REST
-updated_at: 2026-12-17 18:48:51.146810
+updated_at: 2026-12-18 18:52:11.800662
 ---
 
 # Get Collateral Adjustment History
@@ -18,18 +18,22 @@ GET`/v5/crypto-loan-common/adjustment-history`
 
 ### Request Parameters
 
+Pass these parameters in the URL query string.
+
 Parameter| Required| Type| Comments  
 ---|---|---|---  
-adjustId| false| string| Collateral adjustment transaction ID  
+positionId| false| string| Position ID. Omit or pass an empty string to query all positions, including normal and E-Mode positions.  
+adjustId| false| long| Specific adjustment ID. When provided, returns only this adjustment without pagination; otherwise returns matching adjustments with pagination.  
 collateralCurrency| false| string| Collateral coin name  
-limit| false| string| Limit for data size per page. [`1`, `100`]. Default: `10`  
-cursor| false| string| Cursor. Use the `nextPageCursor` token from the response to retrieve the next page of the result set  
+limit| false| integer| Records per page. Default and maximum depend on server configuration. Recommended: `20`–`50`.  
+cursor| false| long| Pagination cursor (adjustId). Use the previous nextPageCursor; omit or pass `0` for the first page.  
   
 ### Response Parameters
 
 Parameter| Type| Comments  
 ---|---|---  
 list| array| Object  
+> positionId| string| Position ID saved on this record. Each item reports its own position when querying all positions.  
 > collateralCurrency| string| Collateral coin  
 > amount| string| amount  
 > adjustId| long| Collateral adjustment transaction ID  
@@ -49,7 +53,7 @@ nextPageCursor| string| Refer to the `cursor` request parameter
 
     
     
-    GET /v5/crypto-loan-common/adjustment-history?limit=2&collateralCurrency=BTC HTTP/1.1  
+    GET /v5/crypto-loan-common/adjustment-history?limit=2&collateralCurrency=BTC&positionId=1 HTTP/1.1  
     Host: api-testnet.bybit.com  
     X-BAPI-SIGN: XXXXXX  
     X-BAPI-API-KEY: XXXXXX  
@@ -65,7 +69,8 @@ nextPageCursor| string| Refer to the `cursor` request parameter
         api_secret="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",  
     )  
     print(session.get_ltv_adjustment_history_new_crypto_loan(  
-        limit="2",  
+        positionId="1",  
+        limit=2,  
         collateralCurrency="BTC",  
     ))  
     
@@ -90,7 +95,8 @@ nextPageCursor| string| Refer to the `cursor` request parameter
                     "collateralCurrency": "BTC",  
                     "direction": 1,  
                     "preLTV": "0.524602",  
-                    "status": 1  
+                    "status": 1,  
+                    "positionId": "1"  
                 },  
                 {  
                     "adjustId": 27491,  
@@ -100,7 +106,8 @@ nextPageCursor| string| Refer to the `cursor` request parameter
                     "collateralCurrency": "BTC",  
                     "direction": 1,  
                     "preLTV": "0.372314",  
-                    "status": 1  
+                    "status": 1,  
+                    "positionId": "1"  
                 }  
             ],  
             "nextPageCursor": "27491"  
@@ -124,18 +131,22 @@ GET`/v5/crypto-loan-common/adjustment-history`
 
 ### 請求參數
 
+透過 URL 查詢參數傳遞。
+
 參數| 是否必需| 類型| 說明  
 ---|---|---|---  
-adjustId| false| string| 質押金調整操作ID  
+positionId| false| string| 倉位 ID。不傳或傳空字串時，查詢所有倉位，包括普通倉位和 E-Mode 倉位。  
+adjustId| false| long| 指定調整 ID。傳入時僅返回此記錄，不分頁；不傳時返回符合條件的分頁記錄。  
 collateralCurrency| false| string| 質押幣種  
-limit| false| string| 每頁數量限制. [`1`, `100`]. 默認: `10`  
-cursor| false| string| 游標，用於分頁  
+limit| false| integer| 每頁記錄數，默認值和上限取決於伺服器配置。建議：`20`–`50`。  
+cursor| false| long| 分頁游標（adjustId）。使用上一頁的 nextPageCursor；不傳或傳 `0` 時返回第一頁。  
   
 ### 響應參數
 
 參數| 類型| 說明  
 ---|---|---  
 list| array| Object  
+> positionId| string| 此記錄所屬的倉位 ID。查詢所有倉位時，每筆記錄返回其自身的倉位 ID。  
 > collateralCurrency| string| 抵押幣種  
 > amount| string| 金額  
 > adjustId| long| 抵押調整交易 ID  
@@ -155,7 +166,7 @@ nextPageCursor| string| 下一頁游標
 
     
     
-    GET /v5/crypto-loan-common/adjustment-history?limit=2&collateralCurrency=BTC HTTP/1.1  
+    GET /v5/crypto-loan-common/adjustment-history?limit=2&collateralCurrency=BTC&positionId=1 HTTP/1.1  
     Host: api-testnet.bybit.com  
     X-BAPI-SIGN: XXXXXX  
     X-BAPI-API-KEY: XXXXXX  
@@ -171,7 +182,8 @@ nextPageCursor| string| 下一頁游標
         api_secret="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",  
     )  
     print(session.get_ltv_adjustment_history_new_crypto_loan(  
-        limit="2",  
+        positionId="1",  
+        limit=2,  
         collateralCurrency="BTC",  
     ))  
     
@@ -196,7 +208,8 @@ nextPageCursor| string| 下一頁游標
                     "collateralCurrency": "BTC",  
                     "direction": 1,  
                     "preLTV": "0.524602",  
-                    "status": 1  
+                    "status": 1,  
+                    "positionId": "1"  
                 },  
                 {  
                     "adjustId": 27491,  
@@ -206,7 +219,8 @@ nextPageCursor| string| 下一頁游標
                     "collateralCurrency": "BTC",  
                     "direction": 1,  
                     "preLTV": "0.372314",  
-                    "status": 1  
+                    "status": 1,  
+                    "positionId": "1"  
                 }  
             ],  
             "nextPageCursor": "27491"  

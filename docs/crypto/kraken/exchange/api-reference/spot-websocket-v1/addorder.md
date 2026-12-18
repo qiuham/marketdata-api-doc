@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/api-reference/spot-websocket-v1/addorder'
-updated_at: 2026-12-17
+updated_at: 2026-12-18
 ---
 
 # Add Order
@@ -22,6 +22,10 @@ ws-auth.kraken.com
 addOrder
 
 Sends a single, new order into the exchange. A range of order types, Time-In-Force (TIF) and order flags can be specified by the parameters below.
+
+> [!WARNING]
+>
+> **Conditional orders are being decommissioned.** From 1 February 2027, `close[ordertype]`, `close[price]` and `close[price2]` will no longer be supported on `addOrder`. They are replaced by group orders, placed with [`add_group`](https://docs.kraken.com/exchange/api-reference/spot-websocket-v2/add_group) on WebSocket v2 or [`AddGroup`](https://docs.kraken.com/api-reference/trading/add-group) on REST. See the [group orders guide](https://docs.kraken.com/exchange/guides/general/group-orders.md). Migrate before this date.
 
 > [tab] Request
 >
@@ -194,15 +198,21 @@ Sends a single, new order into the exchange. A range of order types, Time-In-For
 > * `IOC`: Immediate Or Cancel - immediately cancels back any quantity that cannot be filled on arrival.
 > * `FOK`: Fill Or Kill - immediately fills the full order quantity or cancels it entirely.
 >
-> **close\[ordertype]** `string`
+> **close\[ordertype]** `string` *deprecated*
+>
+> Deprecated: Conditional orders will be decommissioned from 1 February 2027. Use [`add_group`](https://docs.kraken.com/exchange/api-reference/spot-websocket-v2/add_group) instead.
 >
 > Order type of the secondary OTO order.
 >
-> **close\[price]** `string`
+> **close\[price]** `string` *deprecated*
+>
+> Deprecated: Conditional orders will be decommissioned from 1 February 2027. Use [`add_group`](https://docs.kraken.com/exchange/api-reference/spot-websocket-v2/add_group) instead.
 >
 > `price` of OTO secondary order - see `price` parameter.
 >
-> **close\[price2]** `string`
+> **close\[price2]** `string` *deprecated*
+>
+> Deprecated: Conditional orders will be decommissioned from 1 February 2027. Use [`add_group`](https://docs.kraken.com/exchange/api-reference/spot-websocket-v2/add_group) instead.
 >
 > `price2` of OTO secondary order - see `price2` parameter.
 >

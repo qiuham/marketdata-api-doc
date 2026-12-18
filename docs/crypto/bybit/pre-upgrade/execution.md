@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/pre-upgrade/execution
 api_type: REST
-updated_at: 2026-12-17 18:49:07.395487
+updated_at: 2026-12-18 18:52:23.722946
 ---
 
 # Get Pre-upgrade Trade History

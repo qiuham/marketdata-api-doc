@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/investment-and-services-c2-c/api/rest-api
 api_type: REST
-updated_at: 2026-12-17 18:46:28.265403
+updated_at: 2026-12-18 18:49:49.260762
 ---
 
 # C2C REST API

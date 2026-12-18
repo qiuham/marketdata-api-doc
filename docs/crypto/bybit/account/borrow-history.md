@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/account/borrow-history
 api_type: Account
-updated_at: 2026-12-17 18:46:43.062838
+updated_at: 2026-12-18 18:50:02.598601
 ---
 
 # Get Borrow History

@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/changelog'
-updated_at: 2026-12-17
+updated_at: 2026-12-18
 ---
 
 # Release notes
@@ -18,6 +18,11 @@ updated_at: 2026-12-17
 > A history of changes to Kraken's Institutional APIs
 
 ## 2026
+
+### 17 December 2026 — Custody REST vault assets endpoint
+
+* Added `GET /v0/insto/custody/vaults/{vault_id}/assets` (`List vault assets`), which returns the custody assets a specific vault can be funded with, including vault-scoped funding flags (`deposit`, `withdraw`, `transfer_to_spot`, `transfer_to_vault`) and organization restrictions.
+* Clarified that `GET /v0/insto/custody/assets` (`List assets`) returns the unauthenticated platform-level catalog; use `GET /v0/insto/custody/vaults/{vault_id}/assets` for vault-specific funding availability.
 
 ### 17 December 2026 — Prime market accounts
 

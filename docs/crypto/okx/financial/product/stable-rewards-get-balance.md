@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#financial-product-stable-rewards-get-balance
 anchor_id: financial-product-stable-rewards-get-balance
 api_type: API
-updated_at: 2026-12-17 18:56:41.717285
+updated_at: 2026-12-18 18:59:00.645651
 ---
 
 # GET / Balance

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/liquidity-mining/add-margin
 api_type: REST
-updated_at: 2026-12-17 18:47:59.777075
+updated_at: 2026-12-18 18:51:03.068719
 ---
 
 # Add Margin

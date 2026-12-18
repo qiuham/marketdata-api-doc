@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/market-data/realtime-data'
-updated_at: 2026-12-17
+updated_at: 2026-12-18
 ---
 
 # Real-Time Data
@@ -787,13 +787,20 @@ market's order book and trading state.
 > >
 > > #### Order Book
 > >
+> > After the hash change, we plan to add `epoch` and `seq` to each book in the
+> > snapshot array sent when you subscribe or add outcomes. This example shows
+> > one such book. During rollout, accept snapshots without these fields even
+> > when `hash` is empty.
+> >
 > > ```json theme={null}
 > > {
 > >   "event_type": "book",
 > >   "market": "0x747dc809fb79e1b05be09c42d6179459a58de2ef3e40f02484a4e1260f741f75",
 > >   "asset_id": "107505882767731489358349912513945399560393482969656700824895970500493757150417",
-> >   "timestamp": "1782753357257",
-> >   "hash": "0xabc123…",
+> >   "timestamp": "1797609900000",
+> >   "epoch": "019b1a6e-4c2f-7a3d-8e51-3f9c0b7d2a64",
+> >   "seq": 41,
+> >   "hash": "",
 > >   "bids": [
 > >     { "price": "0.08", "size": "33343.4" },
 > >     { "price": "0.09", "size": "163939.58" }
@@ -807,6 +814,8 @@ market's order book and trading state.
 > >
 > > #### Price Change
 > >
+> > The next change for this asset in the same epoch advances `seq` from 41 to 42.
+> >
 > > ```json theme={null}
 > > {
 > >   "event_type": "price_change",
@@ -815,22 +824,22 @@ market's order book and trading state.
 > >     {
 > >       "asset_id": "107505882767731489358349912513945399560393482969656700824895970500493757150417",
 > >       "price": "0.08",
-> >       "size": "33343.4",
+> >       "size": "33400",
 > >       "side": "BUY",
+> >       "hash": "",
+> >       "best_bid": "0.09",
+> >       "best_ask": "0.98",
 > >       "epoch": "019b1a6e-4c2f-7a3d-8e51-3f9c0b7d2a64",
-> >       "seq": 42,
-> >       "hash": "56621a121a47ed9333273e21c83b660cff37ae50",
-> >       "best_bid": "0.08",
-> >       "best_ask": "0.09"
+> >       "seq": 42
 > >     }
 > >   ],
-> >   "timestamp": "1782753357257"
+> >   "timestamp": "1797609900001"
 > > }
 > > ```
 > >
-> > On a live `book`, `seq` is the last change included in the snapshot. On each
+> > On a `book`, `seq` is the last change included in the snapshot. On each
 > > `price_changes[]` entry, it identifies that level change. Compare numbers
-> > within the same `epoch`, which changes when the publisher restarts. The cached subscription snapshot can omit both fields.
+> > within the same `epoch`, which changes when the publisher restarts.
 > >
 > > #### Last Trade Price
 > >
@@ -956,9 +965,14 @@ binary market and its mirror on the other outcome share a sequence number.
 
 **1. Start From a Snapshot**
 
-Replace the local bids and asks with the snapshot. If the snapshot has no
-sequence number, apply changes in arrival order until the first numbered
-change arrives. Apply that change and record its number.
+Replace the local bids and asks with the snapshot. Record its epoch and
+sequence number, including zero. If the snapshot covers changes through 41,
+skip changes through 41 in the same epoch and apply 42. If 43 arrives
+first, resubscribe.
+
+If the snapshot has no sequence number, clear the old position and apply
+changes in arrival order. Start tracking from the first numbered change.
+You cannot detect a gap between the snapshot and that change.
 
 **2. Apply Consecutive Changes**
 

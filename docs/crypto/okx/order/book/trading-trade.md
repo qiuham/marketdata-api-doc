@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-trade
 anchor_id: order-book-trading-trade
 api_type: API
-updated_at: 2026-12-17 18:56:36.351391
+updated_at: 2026-12-18 18:58:54.153825
 ---
 
 # Trade
@@ -4510,6 +4510,7 @@ Valid values and the corresponding meanings are:
 `44`: Your order was canceled because your available balance of this crypto was insufficient for auto conversion. Auto conversion was triggered when the total collateralized liabilities for this crypto reached the platform’s risk control limit.   
 `45`: Order cancelled because RPI order price verification failed  
 `46`: delta reducing cancel orders  
+`50`: Order canceled: The order was canceled by the system due to delisting.  
 > amendSource | String | Source of the order amendment.  
 `1`: Order amended by user  
 `2`: Order amended by user, but the order quantity is overridden by system due to reduce-only  
@@ -5003,18 +5004,14 @@ Trade Mode, when placing an order, you need to specify the trade mode.
 **Spot mode:**  
 \- SPOT and OPTION buyer: cash  
 **Futures mode:**  
-\- Isolated MARGIN: isolated  
-\- Cross MARGIN: cross  
 \- SPOT: cash  
 \- Cross FUTURES/SWAP/OPTION: cross  
 \- Isolated FUTURES/SWAP/OPTION: isolated  
 **Multi-currency margin:**  
-\- Isolated MARGIN: isolated  
 \- Cross SPOT: cross  
 \- Cross FUTURES/SWAP/OPTION: cross  
 \- Isolated FUTURES/SWAP/OPTION: isolated  
 **Portfolio margin:**  
-\- Isolated MARGIN: isolated  
 \- Cross SPOT: cross  
 \- Cross FUTURES/SWAP/OPTION: cross  
 \- Isolated FUTURES/SWAP/OPTION: isolated  clOrdId  
@@ -10529,6 +10526,7 @@ data | Array of objects | 订阅的数据
 `44`：由于该币种的可用余额不足，无法在触发自动换币后进行兑换，您的订单已撤销，撤销订单后恢复的余额将用于自动换币。当该币种的总抵押借贷量达到平台抵押借贷风控上限时，则会触发自动换币。  
 `45`：RPI订单价格校验失败  
 `46`：由于降低Delta而导致的撤单  
+`50`：已撤单：币种下线，系统已撤回该订单  
 > amendSource | String | 订单修改的来源  
 `1`: 用户主动改单，改单成功  
 `2`: 用户主动改单，并且当前这笔订单被只减仓修改，改单成功  
@@ -11024,18 +11022,14 @@ tdMode
 **现货模式：**  
 \- 币币和期权买方：cash  
 **合约模式：**  
-\- 逐仓杠杆：isolated  
-\- 全仓杠杆：cross  
 \- 币币：cash  
 \- 全仓交割/永续/期权：cross  
 \- 逐仓交割/永续/期权：isolated  
 **跨币种保证金模式：**  
-\- 逐仓杠杆：isolated  
 \- 全仓币币：cross  
 \- 全仓交割/永续/期权：cross  
 \- 逐仓交割/永续/期权：isolated  
 **组合保证金模式：**  
-\- 逐仓杠杆：isolated  
 \- 全仓币币：cross  
 \- 全仓交割/永续/期权：cross  
 \- 逐仓交割/永续/期权：isolated  

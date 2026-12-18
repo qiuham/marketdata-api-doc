@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/new-crypto-loan/fixed/supply-contract%20copy
 api_type: REST
-updated_at: 2026-12-17 18:48:47.699685
+updated_at: 2026-12-18 18:52:07.669132
 ---
 
 # Get Supply Contract Info

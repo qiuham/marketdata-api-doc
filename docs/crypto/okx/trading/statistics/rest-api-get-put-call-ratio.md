@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-statistics-rest-api-get-put-call-ratio
 anchor_id: trading-statistics-rest-api-get-put-call-ratio
 api_type: REST
-updated_at: 2026-12-17 18:56:40.523572
+updated_at: 2026-12-18 18:58:59.206588
 ---
 
 # Get put/call ratio

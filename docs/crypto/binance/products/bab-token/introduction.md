@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/bab-token/introduction
 api_type: Guide
-updated_at: 2026-12-17 18:33:33.398798
+updated_at: 2026-12-18 18:35:33.418028
 ---
 
 # Binance Account Bound Token

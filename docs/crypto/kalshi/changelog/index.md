@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/changelog/index'
-updated_at: 2026-12-17
+updated_at: 2026-12-18
 ---
 
 # API Changelog
@@ -26,6 +26,12 @@ Predictions and Margin exchanges. Use the entry tags to filter by API
 surface (`REST`, `WebSocket`, `FIX`) or exchange (`Predictions`, `Margin`).
 FIX API changes, previously tracked on a separate page, now live here under
 the `FIX` tag.
+
+**December 24, 2026**
+
+Reading an individual RFQ or RFQ batch by ID will require the same account
+access as listing it. Applicant accounts will receive `403 permission_denied`
+on these detail requests.
 
 **December 24, 2026**
 

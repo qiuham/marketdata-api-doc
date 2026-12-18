@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-wallet-transfer-query
 api_type: Guide
-updated_at: 2026-12-17 18:32:33.753524
+updated_at: 2026-12-18 18:34:25.209477
 ---
 
 # Query Transfer Result

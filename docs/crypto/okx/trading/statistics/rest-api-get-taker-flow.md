@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-statistics-rest-api-get-taker-flow
 anchor_id: trading-statistics-rest-api-get-taker-flow
 api_type: REST
-updated_at: 2026-12-17 18:56:40.545183
+updated_at: 2026-12-18 18:58:59.231493
 ---
 
 # Get taker flow

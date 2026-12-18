@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/custody-rest'
-updated_at: 2026-12-17
+updated_at: 2026-12-18
 ---
 
 # Custody REST overview
@@ -30,7 +30,8 @@ operation reference.
 
 | Method | Path | Purpose |
 | - | - | - |
-| `GET` | [`/v0/insto/custody/assets`](https://docs.kraken.com/api-reference/custody-external-api/list-assets) | Assets available in custody, with metadata. |
+| `GET` | [`/v0/insto/custody/assets`](https://docs.kraken.com/api-reference/custody-external-api/list-assets) | Platform-level catalog of custody assets (unauthenticated). |
+| `GET` | [`/v0/insto/custody/vaults/{vault_id}/assets`](https://docs.kraken.com/api-reference/custody-external-api/list-vault-assets) | Custody assets a vault can be funded with, with vault-scoped action flags. |
 
 ### Organizations
 

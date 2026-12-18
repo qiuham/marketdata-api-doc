@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/new-crypto-loan/fixed/borrow
 api_type: REST
-updated_at: 2026-12-17 18:48:43.647240
+updated_at: 2026-12-18 18:52:04.798471
 ---
 
 # Create Borrow Order
@@ -25,6 +25,7 @@ POST`/v5/crypto-loan-fixed/borrow`
 
 Parameter| Required| Type| Comments  
 ---|---|---|---  
+positionId| false| string| Position ID. Omit or pass an empty string to use the default normal position (`1`).  
 orderCurrency| **true**|  string| Currency to borrow  
 orderAmount| **true**|  string| Amount to borrow  
 annualRate| **true**|  string| Customizable annual interest rate, e.g., `0.02` means 2%  
@@ -43,6 +44,13 @@ Parameter| Type| Comments
 ---|---|---  
 orderId| string| Loan order ID  
   
+### Error Codes
+
+Code| Description  
+---|---  
+148052| Account site does not match request site.  
+148053| This collateral asset is already used in another loan position.  
+  
 ### Request Example
 
   * HTTP
@@ -59,9 +67,10 @@ orderId| string| Loan order ID
     X-BAPI-TIMESTAMP: 1752633649752  
     X-BAPI-RECV-WINDOW: 5000  
     Content-Type: application/json  
-    Content-Length: 208  
+    Content-Length: 231  
       
     {  
+        "positionId": "1",  
         "orderCurrency": "ETH",  
         "orderAmount": "1.5",  
         "annualRate": "0.022",  
@@ -82,6 +91,7 @@ orderId| string| Loan order ID
         api_secret="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",  
     )  
     print(session.borrow_fixed_crypto_loan(  
+        positionId="1",  
         loanCurrency="ETH",  
         loanAmount="1.5",  
         annualRate="0.022",  
@@ -133,6 +143,7 @@ POST`/v5/crypto-loan-fixed/borrow`
 
 參數| 是否必需| 類型| 說明  
 ---|---|---|---  
+positionId| false| string| 倉位 ID。不傳或傳空字串時，使用默認普通倉位（`1`）。  
 orderCurrency| **true**|  string| 借入幣種  
 orderAmount| **true**|  string| 借入金額  
 annualRate| **true**|  string| 可自訂年利率，例如 `0.02` 表示 2%  
@@ -151,6 +162,13 @@ collateralList| false| array<object>| 抵押幣種清單，最多支持陣列中
 ---|---|---  
 orderId| string| 借款單ID  
   
+### 錯誤碼
+
+錯誤碼| 描述  
+---|---  
+148052| 帳戶站點與請求站點不匹配。  
+148053| 此抵押資產已用於另一個借貸倉位。  
+  
 ### 請求示例
 
   * HTTP
@@ -167,9 +185,10 @@ orderId| string| 借款單ID
     X-BAPI-TIMESTAMP: 1752633649752  
     X-BAPI-RECV-WINDOW: 5000  
     Content-Type: application/json  
-    Content-Length: 208  
+    Content-Length: 231  
       
     {  
+        "positionId": "1",  
         "orderCurrency": "ETH",  
         "orderAmount": "1.5",  
         "annualRate": "0.022",  
@@ -190,6 +209,7 @@ orderId| string| 借款單ID
         api_secret="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",  
     )  
     print(session.borrow_fixed_crypto_loan(  
+        positionId="1",  
         loanCurrency="ETH",  
         loanAmount="1.5",  
         annualRate="0.022",  

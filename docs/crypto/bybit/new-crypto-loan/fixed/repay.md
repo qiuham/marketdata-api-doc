@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/new-crypto-loan/fixed/repay
 api_type: REST
-updated_at: 2026-12-17 18:48:45.835996
+updated_at: 2026-12-18 18:52:06.301877
 ---
 
 # Repay
@@ -18,6 +18,7 @@ POST`/v5/crypto-loan-fixed/fully-repay`
 
 Parameter| Required| Type| Comments  
 ---|---|---|---  
+positionId| false| string| Position ID. Omit or pass an empty string to use the default normal position (`1`).  
 loanId| false| string| Loan contract ID. Either `loanId` or `loanCurrency` needs to be passed  
 loanCurrency| false| string| Loan coin. Either `loanId` or `loanCurrency` needs to be passed  
   
@@ -43,9 +44,10 @@ repayId| string| Repayment transaction ID
     X-BAPI-TIMESTAMP: 1752656296791  
     X-BAPI-RECV-WINDOW: 5000  
     Content-Type: application/json  
-    Content-Length: 50  
+    Content-Length: 73  
       
     {  
+        "positionId": "1",  
         "loanId": "570",  
         "loanCurrency": "ETH"  
     }  
@@ -59,6 +61,7 @@ repayId| string| Repayment transaction ID
         api_secret="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",  
     )  
     print(session.repay_fixed_crypto_loan(  
+        positionId="1",  
         loanId="570",  
         loanCurrency="ETH",  
     ))  
@@ -96,6 +99,7 @@ POST`/v5/crypto-loan-fixed/fully-repay`
 
 參數| 是否必需| 類型| 說明  
 ---|---|---|---  
+positionId| false| string| 倉位 ID。不傳或傳空字串時，使用默認普通倉位（`1`）。  
 loanId| false| string| 借款合同ID. `loanId` 和 `loanCurrency`必須傳其中一個  
 loanCurrency| false| string| 借款幣種. `loanId` 和 `loanCurrency`必須傳其中一個  
   
@@ -121,9 +125,10 @@ repayId| string| 還款訂單ID
     X-BAPI-TIMESTAMP: 1752656296791  
     X-BAPI-RECV-WINDOW: 5000  
     Content-Type: application/json  
-    Content-Length: 50  
+    Content-Length: 73  
       
     {  
+        "positionId": "1",  
         "loanId": "570",  
         "loanCurrency": "ETH"  
     }  
@@ -137,6 +142,7 @@ repayId| string| 還款訂單ID
         api_secret="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",  
     )  
     print(session.repay_fixed_crypto_loan(  
+        positionId="1",  
         loanId="570",  
         loanCurrency="ETH",  
     ))  

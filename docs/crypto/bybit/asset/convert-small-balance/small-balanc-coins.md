@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/convert-small-balance/small-balanc-coins
 api_type: REST
-updated_at: 2026-12-17 18:47:10.373021
+updated_at: 2026-12-18 18:50:24.000605
 ---
 
 # Get Small Balance Coins

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-trade-ws-cancel-order
 anchor_id: order-book-trading-trade-ws-cancel-order
 api_type: WebSocket
-updated_at: 2026-12-17 18:56:36.708121
+updated_at: 2026-12-18 18:58:54.592551
 ---
 
 # WS / Cancel order

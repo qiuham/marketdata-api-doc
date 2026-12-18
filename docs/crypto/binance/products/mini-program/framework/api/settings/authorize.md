@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/settings/authorize
 api_type: Guide
-updated_at: 2026-12-17 18:41:47.207179
+updated_at: 2026-12-18 18:44:33.071173
 ---
 
 # bn.authorize

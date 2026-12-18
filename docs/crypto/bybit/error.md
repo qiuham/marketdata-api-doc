@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/error
 api_type: REST
-updated_at: 2026-12-17 18:47:45.197779
+updated_at: 2026-12-18 18:50:52.804006
 ---
 
 # Error Codes
@@ -580,6 +580,10 @@ Code| Description
 148047| The request collateral amount exceeds the maximum allowed. upper limit (initial limit: 300,000 USD-equivalent per repayment)  
 148048| The collateral amount has exceeded the platform limit. Please transfer in other supported assets as collateral.  
 148049| kyc region is not supported  
+148050| Maximum number of normal loan positions reached.  
+148051| Creating an additional loan position is not available for this account.  
+148052| Account site does not match request site.  
+148053| This collateral asset is already used in another loan position.  
   
 ## Crypto Loan (legacy)
 
@@ -1418,6 +1422,10 @@ Code| Description
 148047| The request collateral amount exceeds the maximum allowed. upper limit (初始限額: 每筆還款額度為 30 萬美元等值金額)  
 148048| The collateral amount has exceeded the platform limit. Please transfer in other supported assets as collateral. 抵押品金額已超出平台上限，請轉入其他支援的資產作為抵押品。  
 148049| kyc region is not supported kyc地區受限制  
+148050| Maximum number of normal loan positions reached. 已達普通借貸倉位數量上限。  
+148051| Creating an additional loan position is not available for this account. 此帳戶不支援建立額外借貸倉位。  
+148052| Account site does not match request site. 帳戶站點與請求站點不匹配。  
+148053| This collateral asset is already used in another loan position. 此抵押資產已用於另一個借貸倉位。  
   
 ## 質押借貸 (舊版)
 

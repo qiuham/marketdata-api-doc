@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/api-reference/spot-websocket-v2/edit_order'
-updated_at: 2026-12-17
+updated_at: 2026-12-18
 ---
 
 # Edit Order
@@ -20,6 +20,10 @@ updated_at: 2026-12-17
 WSS
 ws-auth.kraken.com/v2
 edit\_order
+
+> [!WARNING]
+>
+> **`edit_order` is deprecated and will be decommissioned on 1 February 2027.** It is fully replaced by [`amend_order`](https://docs.kraken.com/exchange/api-reference/spot-websocket-v2/amend_order). Migrate to `amend_order` before that date; `edit_order` will no longer be available afterwards.
 
 Sends a request to edit the order parameters of a live order. When an order has been successfully modified, the original order will be cancelled and a new order will be created with the adjusted parameters a new `order_id` will be returned in the response.
 

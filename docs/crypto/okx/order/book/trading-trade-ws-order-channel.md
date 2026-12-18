@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-trade-ws-order-channel
 anchor_id: order-book-trading-trade-ws-order-channel
 api_type: WebSocket
-updated_at: 2026-12-17 18:56:36.656050
+updated_at: 2026-12-18 18:58:54.523737
 ---
 
 # WS / Order channel
@@ -499,6 +499,7 @@ Valid values and the corresponding meanings are:
 `44`: Your order was canceled because your available balance of this crypto was insufficient for auto conversion. Auto conversion was triggered when the total collateralized liabilities for this crypto reached the platform’s risk control limit.   
 `45`: Order cancelled because RPI order price verification failed  
 `46`: delta reducing cancel orders  
+`50`: Order canceled: The order was canceled by the system due to delisting.  
 > amendSource | String | Source of the order amendment.  
 `1`: Order amended by user  
 `2`: Order amended by user, but the order quantity is overridden by system due to reduce-only  
@@ -1040,6 +1041,7 @@ data | Array of objects | 订阅的数据
 `44`：由于该币种的可用余额不足，无法在触发自动换币后进行兑换，您的订单已撤销，撤销订单后恢复的余额将用于自动换币。当该币种的总抵押借贷量达到平台抵押借贷风控上限时，则会触发自动换币。  
 `45`：RPI订单价格校验失败  
 `46`：由于降低Delta而导致的撤单  
+`50`：已撤单：币种下线，系统已撤回该订单  
 > amendSource | String | 订单修改的来源  
 `1`: 用户主动改单，改单成功  
 `2`: 用户主动改单，并且当前这笔订单被只减仓修改，改单成功  

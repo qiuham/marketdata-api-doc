@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-trade-ws-place-order
 anchor_id: order-book-trading-trade-ws-place-order
 api_type: WebSocket
-updated_at: 2026-12-17 18:56:36.682887
+updated_at: 2026-12-18 18:58:54.559518
 ---
 
 # WS / Place order
@@ -218,18 +218,14 @@ Trade Mode, when placing an order, you need to specify the trade mode.
 **Spot mode:**  
 \- SPOT and OPTION buyer: cash  
 **Futures mode:**  
-\- Isolated MARGIN: isolated  
-\- Cross MARGIN: cross  
 \- SPOT: cash  
 \- Cross FUTURES/SWAP/OPTION: cross  
 \- Isolated FUTURES/SWAP/OPTION: isolated  
 **Multi-currency margin:**  
-\- Isolated MARGIN: isolated  
 \- Cross SPOT: cross  
 \- Cross FUTURES/SWAP/OPTION: cross  
 \- Isolated FUTURES/SWAP/OPTION: isolated  
 **Portfolio margin:**  
-\- Isolated MARGIN: isolated  
 \- Cross SPOT: cross  
 \- Cross FUTURES/SWAP/OPTION: cross  
 \- Isolated FUTURES/SWAP/OPTION: isolated  clOrdId  
@@ -490,18 +486,14 @@ tdMode
 **现货模式：**  
 \- 币币和期权买方：cash  
 **合约模式：**  
-\- 逐仓杠杆：isolated  
-\- 全仓杠杆：cross  
 \- 币币：cash  
 \- 全仓交割/永续/期权：cross  
 \- 逐仓交割/永续/期权：isolated  
 **跨币种保证金模式：**  
-\- 逐仓杠杆：isolated  
 \- 全仓币币：cross  
 \- 全仓交割/永续/期权：cross  
 \- 逐仓交割/永续/期权：isolated  
 **组合保证金模式：**  
-\- 逐仓杠杆：isolated  
 \- 全仓币币：cross  
 \- 全仓交割/永续/期权：cross  
 \- 逐仓交割/永续/期权：isolated  

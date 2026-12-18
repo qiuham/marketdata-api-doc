@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/user/userlsp
 api_type: WebSocket
-updated_at: 2026-12-17 18:57:49.903228
+updated_at: 2026-12-18 19:00:08.798807
 ---
 
 # user.lsp

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/account/upgrade-unified-account
 api_type: Account
-updated_at: 2026-12-17 18:46:51.732349
+updated_at: 2026-12-18 18:50:09.247202
 ---
 
 # Upgrade to Unified Account Pro

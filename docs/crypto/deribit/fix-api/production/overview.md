@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/overview
 api_type: FIX
-updated_at: 2026-12-17 18:57:50.262176
+updated_at: 2026-12-18 19:00:08.934898
 ---
 
 # Deribit Production FIX API Overview

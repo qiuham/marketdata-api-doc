@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/new-crypto-loan/fixed/renew
 api_type: REST
-updated_at: 2026-12-17 18:48:45.752416
+updated_at: 2026-12-18 18:52:06.222309
 ---
 
 # Renew Borrow Order
@@ -36,6 +36,12 @@ collateralList| false| array<object>| Collateral coin list, supports putting up 
 Parameter| Type| Comments  
 ---|---|---  
 orderId| string| Loan order ID  
+  
+### Error Codes
+
+Code| Description  
+---|---  
+148053| This collateral asset is already used in another loan position.  
   
 ### Request Example
 
@@ -127,6 +133,12 @@ collateralList| false| array<object>| 抵押幣種清單，最多支持陣列中
 參數| 類型| 說明  
 ---|---|---  
 orderId| string| 借款單ID  
+  
+### 錯誤碼
+
+錯誤碼| 描述  
+---|---  
+148053| 此抵押資產已用於另一個借貸倉位。  
   
 ### 請求示例
 

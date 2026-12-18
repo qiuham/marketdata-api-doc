@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/new-crypto-loan/adjust-collateral
 api_type: REST
-updated_at: 2026-12-17 18:48:41.859578
+updated_at: 2026-12-18 18:52:03.379307
 ---
 
 # Adjust Collateral Amount
@@ -26,6 +26,7 @@ POST`/v5/crypto-loan-common/adjust-ltv`
 
 Parameter| Required| Type| Comments  
 ---|---|---|---  
+positionId| false| string| Position ID. Omit or pass an empty string to use the default normal position (`1`).  
 currency| **true**|  string| Collateral coin  
 amount| **true**|  string| Adjustment amount  
 direction| **true**|  string| `0`: add collateral; `1`: reduce collateral  
@@ -35,6 +36,12 @@ direction| **true**|  string| `0`: add collateral; `1`: reduce collateral
 Parameter| Type| Comments  
 ---|---|---  
 adjustId| long| Collateral adjustment transaction ID  
+  
+### Error Codes
+
+Code| Description  
+---|---  
+148053| This collateral asset is already used in another loan position.  
   
 ### Request Example
 
@@ -52,9 +59,10 @@ adjustId| long| Collateral adjustment transaction ID
     X-BAPI-TIMESTAMP: 1752627997649  
     X-BAPI-RECV-WINDOW: 5000  
     Content-Type: application/json  
-    Content-Length: 69  
+    Content-Length: 92  
       
     {  
+        "positionId": "1",  
         "currency": "BTC",  
         "amount": "0.08",  
         "direction": "1"  
@@ -69,6 +77,7 @@ adjustId| long| Collateral adjustment transaction ID
         api_secret="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",  
     )  
     print(session.adjust_collateral_amount_new_crypto_loan(  
+        positionId="1",  
         currency="BTC",  
         amount="0.08",  
         direction="1",  
@@ -115,6 +124,7 @@ POST`/v5/crypto-loan-common/adjust-ltv`
 
 參數| 是否必需| 類型| 說明  
 ---|---|---|---  
+positionId| false| string| 倉位 ID。不傳或傳空字串時，使用默認普通倉位（`1`）。  
 currency| **true**|  string| 質押幣種  
 amount| **true**|  string| 調整金額  
 direction| **true**|  string| `0`: 增加質押金; `1`: 減少質押金  
@@ -124,6 +134,12 @@ direction| **true**|  string| `0`: 增加質押金; `1`: 減少質押金
 參數| 類型| 說明  
 ---|---|---  
 adjustId| long| 質押金調整交易ID  
+  
+### 錯誤碼
+
+錯誤碼| 描述  
+---|---  
+148053| 此抵押資產已用於另一個借貸倉位。  
   
 ### 請求示例
 
@@ -141,9 +157,10 @@ adjustId| long| 質押金調整交易ID
     X-BAPI-TIMESTAMP: 1752627997649  
     X-BAPI-RECV-WINDOW: 5000  
     Content-Type: application/json  
-    Content-Length: 69  
+    Content-Length: 92  
       
     {  
+        "positionId": "1",  
         "currency": "BTC",  
         "amount": "0.08",  
         "direction": "1"  
@@ -158,6 +175,7 @@ adjustId| long| 質押金調整交易ID
         api_secret="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",  
     )  
     print(session.adjust_collateral_amount_new_crypto_loan(  
+        positionId="1",  
         currency="BTC",  
         amount="0.08",  
         direction="1",  

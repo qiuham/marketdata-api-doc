@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#error-code-rest-api-copy-trading
 anchor_id: error-code-rest-api-copy-trading
 api_type: REST
-updated_at: 2026-12-17 18:56:42.485712
+updated_at: 2026-12-18 18:59:01.589336
 ---
 
 # Copy trading

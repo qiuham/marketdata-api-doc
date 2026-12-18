@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/guides/general/ratelimits'
-updated_at: 2026-12-17
+updated_at: 2026-12-18
 ---
 
 # Spot Trading Limits
@@ -47,7 +47,7 @@ The table below shows the increase in the rate counter for different transaction
 | :- | - | - | - | - | - | - | - |
 | Add Order | +1 | - | - | - | - | - | - |
 | Amend Order | +1 | +3 | +2 | +1 | - | - | - |
-| Edit Order | +1 | +6 | +5 | +4 | +2 | +1 | - |
+| Edit Order (deprecated) | +1 | +6 | +5 | +4 | +2 | +1 | - |
 | Cancel Order | - | +8 | +6 | +5 | +4 | +2 | +1 |
 | Batch Add | +(n/2) | - | - | - | - | - | - |
 | Batch Cancel | - | +(8\*n) | +(6\*n) | +(5\*n) | +(4\*n) | +(2\*n) | (1\*n) |

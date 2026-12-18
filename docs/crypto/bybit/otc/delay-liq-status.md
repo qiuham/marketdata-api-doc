@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/otc/delay-liq-status
 api_type: REST
-updated_at: 2026-12-17 18:48:58.042571
+updated_at: 2026-12-18 18:52:16.759172
 ---
 
 # Get Delay Liquidation Status

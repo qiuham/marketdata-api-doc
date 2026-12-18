@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/guides/general/amends'
-updated_at: 2026-12-17
+updated_at: 2026-12-18
 ---
 
 # Spot Atomic Amends
@@ -39,6 +39,10 @@ A single order will be maintained across the lifetime of amend transactions. Eac
 ## How atomic amends compare to legacy edit transactions
 
 ### Legacy Edit Transactions
+
+> [!WARNING]
+>
+> Spot REST `EditOrder`, Spot WebSocket v1 `editOrder` and Spot WebSocket v2 `edit_order` are deprecated and will be decommissioned on 1 February 2027. Atomic amends fully replace them: use [`AmendOrder`](https://docs.kraken.com/api-reference/trading/amend-order), [`amendOrder`](https://docs.kraken.com/exchange/api-reference/spot-websocket-v1/amendorder) or [`amend_order`](https://docs.kraken.com/exchange/api-reference/spot-websocket-v2/amend_order).
 
 The legacy `editOrder` endpoints are implemented using a **cancel-new** transaction model in the engine. This offers an effective and clean model for adjusting many of the core order attributes but also has some disadvantages.
 

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/cancel-on-disconnect
 api_type: Starbase
-updated_at: 2026-12-17 18:57:52.513397
+updated_at: 2026-12-18 19:00:14.340723
 ---
 
 # Cancel on Disconnect

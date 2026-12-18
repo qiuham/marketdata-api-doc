@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/websockets/market-and-event-lifecycle'
-updated_at: 2026-12-17
+updated_at: 2026-12-18
 ---
 
 # Market & Event Lifecycle

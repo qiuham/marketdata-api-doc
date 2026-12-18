@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/trading/private-mass_quote
 api_type: JSON-RPC
-updated_at: 2026-12-17 18:57:58.888198
+updated_at: 2026-12-18 19:00:26.607863
 ---
 
 # private/mass_quote

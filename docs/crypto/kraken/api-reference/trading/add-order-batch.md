@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/trading/add-order-batch'
-updated_at: 2026-12-17
+updated_at: 2026-12-18
 ---
 
 # Add Order Batch
@@ -23,6 +23,10 @@ updated_at: 2026-12-17
 **Note**: See the [AssetPairs](/docs/rest-api/get-tradable-asset-pairs) endpoint for details on the available trading pairs, their price and quantity precisions, order minimums, available leverage, etc.
 
 **Note**: A batch places independent orders; it does not create a relationship between them. Each order in a batch supports a **single** conditional close via `close[ordertype]`. To place contingent orders, where a fill on one order triggers or cancels another, use [AddGroup](/api-reference/trading/add-group). See the [group orders guide](/exchange/guides/general/group-orders).
+
+<Warning>
+**Conditional orders are being decommissioned.** From 1 February 2027, `close[ordertype]`, `close[price]` and `close[price2]` will no longer be supported on AddOrderBatch. They are replaced by [AddGroup](/api-reference/trading/add-group). Migrate before this date.
+</Warning>
 
 **API Key Permissions Required:** `Orders and trades - Create & modify orders` and `Orders and trades - Cancel & close orders`
 
@@ -183,6 +187,16 @@ paths:
         where a fill on one order triggers or cancels another, use
         [AddGroup](/api-reference/trading/add-group). See the [group orders
         guide](/exchange/guides/general/group-orders).
+
+
+        <Warning>
+
+        **Conditional orders are being decommissioned.** From 1 February 2027,
+        `close[ordertype]`, `close[price]` and `close[price2]` will no longer be
+        supported on AddOrderBatch. They are replaced by
+        [AddGroup](/api-reference/trading/add-group). Migrate before this date.
+
+        </Warning>
 
 
         **API Key Permissions Required:** `Orders and trades - Create & modify

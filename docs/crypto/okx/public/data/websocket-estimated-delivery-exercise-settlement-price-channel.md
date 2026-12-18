@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data-websocket-estimated-delivery-exercise-settlement-price-channel
 anchor_id: public-data-websocket-estimated-delivery-exercise-settlement-price-channel
 api_type: WebSocket
-updated_at: 2026-12-17 18:56:40.292878
+updated_at: 2026-12-18 18:58:58.930046
 ---
 
 # Estimated delivery/exercise/settlement price channel

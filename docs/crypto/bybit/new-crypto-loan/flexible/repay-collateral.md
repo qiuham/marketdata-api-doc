@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/new-crypto-loan/flexible/repay-collateral
 api_type: REST
-updated_at: 2026-12-17 18:48:49.485779
+updated_at: 2026-12-18 18:52:09.111382
 ---
 
 # Collateral Repayment
@@ -26,6 +26,7 @@ POST`/v5/crypto-loan-flexible/repay-collateral`
 
 Parameter| Required| Type| Comments  
 ---|---|---|---  
+positionId| false| string| Position ID. Omit or pass an empty string to use the default normal position (`1`).  
 loanCurrency| **true**|  string| Loan coin name  
 collateralCoin| **true**|  string| Collateral currencies: Use commas to separate multiple collateral currencies  
 amount| **true**|  string| Repay amount  
@@ -50,9 +51,10 @@ None
     X-BAPI-TIMESTAMP: 1752569628364  
     X-BAPI-RECV-WINDOW: 5000  
     Content-Type: application/json  
-    Content-Length: 52  
+    Content-Length: 96  
       
     {  
+        "positionId": "1",  
       "loanCurrency": "USDT",  
       "amount": "500",  
       "collateralCoin":"BTC"  
@@ -67,6 +69,7 @@ None
         api_secret="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",  
     )  
     print(session.collateral_repayment_flexible_crypto_loan(  
+        positionId="1",  
         loanCurrency="USDT",  
         amount="500",  
         collateralCoin="BTC",  
@@ -111,6 +114,7 @@ POST`/v5/crypto-loan-flexible/repay-collateral`
 
 參數| 是否必需| 類型| 說明  
 ---|---|---|---  
+positionId| false| string| 倉位 ID。不傳或傳空字串時，使用默認普通倉位（`1`）。  
 loanCurrency| **true**|  string| 借款幣種  
 collateralCoin| **true**|  string| 抵押品幣種: 多個抵押品幣種使用英文逗號分開  
 amount| **true**|  string| 還款金額  
@@ -138,9 +142,10 @@ amount| **true**|  string| 還款金額
     X-BAPI-TIMESTAMP: 1752569628364  
     X-BAPI-RECV-WINDOW: 5000  
     Content-Type: application/json  
-    Content-Length: 52  
+    Content-Length: 96  
       
     {  
+        "positionId": "1",  
       "loanCurrency": "USDT",  
       "amount": "500",  
       "collateralCoin":"BTC"  
@@ -155,6 +160,7 @@ amount| **true**|  string| 還款金額
         api_secret="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",  
     )  
     print(session.collateral_repayment_flexible_crypto_loan(  
+        positionId="1",  
         loanCurrency="USDT",  
         amount="500",  
         collateralCoin="BTC",  

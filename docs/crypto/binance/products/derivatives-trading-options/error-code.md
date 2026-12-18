@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/derivatives-trading-options/error-code
 api_type: Guide
-updated_at: 2026-12-17 18:30:49.406030
+updated_at: 2026-12-18 18:32:36.920474
 ---
 
 # Error Codes

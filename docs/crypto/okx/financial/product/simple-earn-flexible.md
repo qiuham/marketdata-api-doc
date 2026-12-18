@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#financial-product-simple-earn-flexible
 anchor_id: financial-product-simple-earn-flexible
 api_type: API
-updated_at: 2026-12-17 18:56:41.817920
+updated_at: 2026-12-18 18:59:00.765381
 ---
 
 # Simple earn flexible

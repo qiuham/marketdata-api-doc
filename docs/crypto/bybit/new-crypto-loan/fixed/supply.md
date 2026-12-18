@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/new-crypto-loan/fixed/supply
 api_type: REST
-updated_at: 2026-12-17 18:48:47.667377
+updated_at: 2026-12-18 18:52:07.609496
 ---
 
 # Create Supply Order
@@ -29,6 +29,12 @@ availableSource| false| string| Source account for supply. `0`: Funding Account;
 Parameter| Type| Comments  
 ---|---|---  
 orderId| string| Supply order ID  
+  
+### Error Codes
+
+Code| Description  
+---|---  
+148052| Account site does not match request site.  
   
 ### Request Example
 
@@ -114,6 +120,12 @@ availableSource| false| string| 出借資金來源帳戶。`0`: 資金帳戶；`
 參數| 類型| 說明  
 ---|---|---  
 orderId| string| 存款單ID  
+  
+### 錯誤碼
+
+錯誤碼| 描述  
+---|---  
+148052| 帳戶站點與請求站點不匹配。  
   
 ### 請求示例
 

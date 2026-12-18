@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/changelog'
-updated_at: 2026-12-17
+updated_at: 2026-12-18
 ---
 
 # Release notes
@@ -24,6 +24,15 @@ updated_at: 2026-12-17
 * Public derivatives [`ticker`](https://docs.kraken.com/exchange/api-reference/unified-ws/ticker) snapshots and updates will no longer include the `index` price field. Update clients that depend on this field before the change is released
 * Position instrument index prices remain available as `index_price` on the authenticated [`positions`](https://docs.kraken.com/exchange/api-reference/unified-ws/positions) channel when subscribing with `with_margin: true`
 * The ticker's `mark` and `premium` fields are unchanged
+
+### Spot REST v1, Spot WS v1 and Spot WS v2 — Edit Order
+
+* **DEPRECATED** [`EditOrder`](https://docs.kraken.com/api-reference/trading/edit-order) on Spot REST v1, [`editOrder`](https://docs.kraken.com/exchange/api-reference/spot-websocket-v1/editorder) on Spot WS v1 and [`edit_order`](https://docs.kraken.com/exchange/api-reference/spot-websocket-v2/edit_order) on Spot WS v2. All three will be decommissioned on 1 February 2027
+* They are fully replaced by [`AmendOrder`](https://docs.kraken.com/api-reference/trading/amend-order), [`amendOrder`](https://docs.kraken.com/exchange/api-reference/spot-websocket-v1/amendorder) and [`amend_order`](https://docs.kraken.com/exchange/api-reference/spot-websocket-v2/amend_order). Migrate before that date. See [Order amends](https://docs.kraken.com/exchange/guides/general/amends.md) for how amends differ from edits
+
+### Spot REST v1, Spot WS v1 and Spot WS v2
+
+* Conditional orders on [`AddOrder`](https://docs.kraken.com/api-reference/trading/add-order), `AddOrderBatch`, [`add_order`](https://docs.kraken.com/exchange/api-reference/spot-websocket-v2/add_order), [`batch_add`](https://docs.kraken.com/exchange/api-reference/spot-websocket-v2/batch_add) and [`addOrder`](https://docs.kraken.com/exchange/api-reference/spot-websocket-v1/addorder) (WebSocket v1) are deprecated and will be decommissioned from 1 February 2027. On REST and WebSocket v1 this covers `close[ordertype]`, `close[price]` and `close[price2]`; on WebSocket v2 it covers the `conditional` section. Use [`AddGroup`](https://docs.kraken.com/api-reference/trading/add-group) or [`add_group`](https://docs.kraken.com/exchange/api-reference/spot-websocket-v2/add_group) instead
 
 ## 2026
 

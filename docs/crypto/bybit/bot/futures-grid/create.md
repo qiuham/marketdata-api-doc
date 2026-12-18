@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/bot/futures-grid/create
 api_type: REST
-updated_at: 2026-12-17 18:47:28.653805
+updated_at: 2026-12-18 18:50:39.359513
 ---
 
 # Create Grid Bot
