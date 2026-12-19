@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/classic/websocket/margin/cross/public/Margin-Index-Price
 api_type: WebSocket
-updated_at: 2026-12-18 19:01:09.310703
+updated_at: 2026-12-19 19:01:55.926078
 ---
 
 # Margin Index Price

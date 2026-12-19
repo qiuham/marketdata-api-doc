@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/devtools/remote-debug
 api_type: Guide
-updated_at: 2026-12-18 18:38:52.457122
+updated_at: 2026-12-19 18:37:53.063992
 ---
 
 # Remote Debug

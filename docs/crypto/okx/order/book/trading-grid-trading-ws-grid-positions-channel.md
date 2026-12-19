@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-grid-trading-ws-grid-positions-channel
 anchor_id: order-book-trading-grid-trading-ws-grid-positions-channel
 api_type: WebSocket
-updated_at: 2026-12-18 18:58:55.323782
+updated_at: 2026-12-19 18:59:48.769516
 ---
 
 # WS / Grid positions channel

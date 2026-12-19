@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/openservice/signature
 api_type: Guide
-updated_at: 2026-12-18 18:37:45.310103
+updated_at: 2026-12-19 18:36:58.134353
 ---
 
 # Description of External Interface Signature Authentication Algorithm

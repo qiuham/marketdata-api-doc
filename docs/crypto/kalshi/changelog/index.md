@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/changelog/index'
-updated_at: 2026-12-18
+updated_at: 2026-12-19
 ---
 
 # API Changelog
@@ -26,6 +26,14 @@ Predictions and Margin exchanges. Use the entry tags to filter by API
 surface (`REST`, `WebSocket`, `FIX`) or exchange (`Predictions`, `Margin`).
 FIX API changes, previously tracked on a separate page, now live here under
 the `FIX` tag.
+
+**December 24, 2026**
+
+[Create Order](https://docs.kalshi.com/api-reference/orders/create-order-v2.md) can return `409 order_in_progress`
+if an identical request with the same `client_order_id` is still pending.
+A one-order batch can return the same code in its entry error.
+Wait for the original response or [check the outcome](https://docs.kalshi.com/getting_started/order_errors.md#when-the-outcome-is-unknown)
+before retrying.
 
 **December 24, 2026**
 

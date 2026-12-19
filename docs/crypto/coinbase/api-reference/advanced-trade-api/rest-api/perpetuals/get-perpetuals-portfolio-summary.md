@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/perpetuals/get-perpetuals-portfolio-summary
 api_type: Account
-updated_at: 2026-12-18 18:55:43.846445
+updated_at: 2026-12-19 18:56:41.553376
 ---
 
 # Get Perpetuals Portfolio Summary

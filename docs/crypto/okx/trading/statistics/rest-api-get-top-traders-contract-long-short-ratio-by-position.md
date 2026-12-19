@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-statistics-rest-api-get-top-traders-contract-long-short-ratio-by-position
 anchor_id: trading-statistics-rest-api-get-top-traders-contract-long-short-ratio-by-position
 api_type: REST
-updated_at: 2026-12-18 18:58:59.164527
+updated_at: 2026-12-19 18:59:52.634859
 ---
 
 # Get top traders contract long/short ratio (by position)

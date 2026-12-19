@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/investment-and-services-staking/api/rest-api
 api_type: REST
-updated_at: 2026-12-18 18:49:48.104652
+updated_at: 2026-12-19 18:49:08.450207
 ---
 
 # Staking REST API

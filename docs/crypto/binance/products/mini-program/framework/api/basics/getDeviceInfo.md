@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/basics/getDeviceInfo
 api_type: Guide
-updated_at: 2026-12-18 18:48:54.359253
+updated_at: 2026-12-19 18:48:14.232440
 ---
 
 # bn.getDeviceInfo

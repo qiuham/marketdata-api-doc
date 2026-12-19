@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-create_api_key
 api_type: JSON-RPC
-updated_at: 2026-12-18 19:00:15.619168
+updated_at: 2026-12-19 19:01:10.879330
 ---
 
 # private/create_api_key

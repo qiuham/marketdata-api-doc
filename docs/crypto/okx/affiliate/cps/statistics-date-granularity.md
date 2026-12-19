@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#affiliate-cps-statistics-date-granularity
 anchor_id: affiliate-cps-statistics-date-granularity
 api_type: API
-updated_at: 2026-12-18 18:59:01.091428
+updated_at: 2026-12-19 18:59:54.583060
 ---
 
 # CPS statistics date granularity

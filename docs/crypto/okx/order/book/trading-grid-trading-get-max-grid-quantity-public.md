@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-grid-trading-get-max-grid-quantity-public
 anchor_id: order-book-trading-grid-trading-get-max-grid-quantity-public
 api_type: API
-updated_at: 2026-12-18 18:58:55.260441
+updated_at: 2026-12-19 18:59:48.702762
 ---
 
 # GET / Max grid quantity (public)

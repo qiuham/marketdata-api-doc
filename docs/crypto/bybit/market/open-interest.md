@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/market/open-interest
 api_type: Market Data
-updated_at: 2026-12-18 18:52:00.480691
+updated_at: 2026-12-19 18:51:43.467098
 ---
 
 # Get Open Interest

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/accessing-historical-trades-orders
 api_type: Guide
-updated_at: 2026-12-18 18:59:58.647294
+updated_at: 2026-12-19 19:01:05.797782
 ---
 
 # Accessing Historical Trades and Orders Using API

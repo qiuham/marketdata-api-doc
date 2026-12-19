@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/sbe/trade/order-entry
 api_type: Trading
-updated_at: 2026-12-18 18:52:36.795386
+updated_at: 2026-12-19 18:52:55.855555
 ---
 
 # SBE Order Entry Integration

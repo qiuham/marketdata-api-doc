@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/spot-margin-uta/set-auto-repay-mode
 api_type: REST
-updated_at: 2026-12-18 18:52:42.404801
+updated_at: 2026-12-19 18:53:02.909778
 ---
 
 # Set Auto Repay Mode

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/changelogs/starbase
 api_type: Changelog
-updated_at: 2026-12-18 18:59:58.918803
+updated_at: 2026-12-19 19:01:06.147767
 ---
 
 # Starbase API Changelog
@@ -13,6 +13,21 @@ updated_at: 2026-12-18 18:59:58.918803
 
 
 > Release notes for the Starbase binary, REST, and FIX Drop Copy APIs covering protocol changes, performance updates, and compatibility notes.
+
+**Starbase Update 22.12.2026 (Upcoming)**
+
+> [!NOTE]
+>
+> Order entry schema versions `26` and `27` are available on testnet. Production rollout is scheduled for Tuesday, 22 December 2026. Neither limit is enabled as part of this rollout; Deribit can enable them separately.
+
+### Order Entry
+
+* **Schema version `26` — `SYSTEM_RATE_LIMIT`.** If exchange-wide load shedding is enabled, this reason means the request hit a system limit, not the member's own rate limit. The code is `35` in `NewOrderReject` and `AmendOrderReject`, and `11` in `MassQuoteReject`.
+* **Schema version `27` — `INFLIGHT_LIMIT`.** If the in-flight limits are enabled, this reason means the session already has a request pending for the same instrument and side (an amend counts against both sides), or a mass quote pending for the same MMP group. The code is `36` in `NewOrderReject` and `AmendOrderReject`, and `12` in `MassQuoteReject`.
+
+Neither limit applies to cancel requests or mass quotes with all quantities set to zero. If a limit is enabled, sessions that negotiate below its schema version receive `RATE_LIMIT` instead (`25` for order rejects, `6` for mass quote rejects).
+
+These are enum additions only. Message layouts and semantic version `1.5` are unchanged. Download the [testnet order entry XML (version 27)](https://docs.deribit.com/specifications/deribit-sbe-xmls/deribit-sbe-order-api-testnet.xml), which includes both versions' additions. See [Rejection Reason Codes](https://docs.deribit.com/starbase/binary-api-reference.md#rejection-reason-codes) and [MassQuoteReject (232)](https://docs.deribit.com/starbase/mass-quotes.md#massquotereject-232).
 
 **Starbase Update 17.12.2026 (Upcoming)**
 

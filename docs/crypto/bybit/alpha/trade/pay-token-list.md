@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/alpha/trade/pay-token-list
 api_type: Trading
-updated_at: 2026-12-18 18:50:19.602220
+updated_at: 2026-12-19 18:50:12.549891
 ---
 
 # Get Payment Token List

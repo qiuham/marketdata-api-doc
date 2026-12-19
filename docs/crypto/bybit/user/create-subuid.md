@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/user/create-subuid
 api_type: REST
-updated_at: 2026-12-18 18:52:48.162297
+updated_at: 2026-12-19 18:53:09.807288
 ---
 
 # Create Sub UID

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#overview-account-mode
 anchor_id: overview-account-mode
 api_type: API
-updated_at: 2026-12-18 18:58:51.368193
+updated_at: 2026-12-19 18:59:44.725730
 ---
 
 # Account mode

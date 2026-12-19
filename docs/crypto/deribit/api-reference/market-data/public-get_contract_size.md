@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-get_contract_size
 api_type: JSON-RPC
-updated_at: 2026-12-18 19:00:21.690520
+updated_at: 2026-12-19 19:01:13.623219
 ---
 
 # public/get_contract_size

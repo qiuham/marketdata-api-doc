@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/announcement
 api_type: Guide
-updated_at: 2026-12-18 18:30:54.352372
+updated_at: 2026-12-19 18:29:37.633894
 ---
 
 # Announcement

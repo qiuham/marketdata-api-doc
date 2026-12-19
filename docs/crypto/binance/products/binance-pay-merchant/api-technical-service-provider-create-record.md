@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-technical-service-provider-create-record
 api_type: Guide
-updated_at: 2026-12-18 18:34:31.111710
+updated_at: 2026-12-19 18:33:28.966716
 ---
 
 # Create Authorization Request

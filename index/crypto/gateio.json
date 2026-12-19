@@ -10,7 +10,7 @@
   "status": "active",
   "docs_dir": "docs/crypto/gateio",
   "total": 76,
-  "updated_at": "2026-12-18 18:58:30.279852",
+  "updated_at": "2026-12-19 18:59:15.572040",
   "documents_by_type": {
     "REST": [
       {
@@ -23,7 +23,7 @@
         "source_url": "https://www.gate.com/docs/developers/agent/en",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:56:14.861991"
+        "updated_at": "2026-12-19 18:57:10.924589"
       },
       {
         "id": "zh_CN",
@@ -35,7 +35,7 @@
         "source_url": "https://www.gate.com/docs/developers/agent/zh_CN",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:56:15.998678"
+        "updated_at": "2026-12-19 18:57:11.208943"
       },
       {
         "id": "announcement",
@@ -47,7 +47,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/en/announcement",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:56:28.952872"
+        "updated_at": "2026-12-19 18:57:22.608981"
       },
       {
         "id": "bot",
@@ -59,7 +59,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/en/bot",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:56:29.255177"
+        "updated_at": "2026-12-19 18:57:23.306203"
       },
       {
         "id": "cfd",
@@ -71,7 +71,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/en/cfd",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:56:32.887474"
+        "updated_at": "2026-12-19 18:57:25.908406"
       },
       {
         "id": "flash-swap",
@@ -83,7 +83,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/en/flash-swap",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:56:43.335722"
+        "updated_at": "2026-12-19 18:57:35.461106"
       },
       {
         "id": "isolated-margin",
@@ -95,7 +95,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/en/isolated-margin",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:56:46.759556"
+        "updated_at": "2026-12-19 18:57:38.689233"
       },
       {
         "id": "multi-collateral-loan",
@@ -107,7 +107,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/en/multi-collateral-loan",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:56:49.107868"
+        "updated_at": "2026-12-19 18:57:41.736479"
       },
       {
         "id": "otc",
@@ -119,7 +119,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/en/otc",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:56:52.550341"
+        "updated_at": "2026-12-19 18:57:44.941065"
       },
       {
         "id": "p2p",
@@ -131,7 +131,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/en/p2p",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:56:54.343461"
+        "updated_at": "2026-12-19 18:57:46.215792"
       },
       {
         "id": "stock",
@@ -143,7 +143,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/en/stock",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:56:59.544573"
+        "updated_at": "2026-12-19 18:57:51.600143"
       },
       {
         "id": "stockoptions",
@@ -155,7 +155,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/en/stockoptions",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:57:01.969376"
+        "updated_at": "2026-12-19 18:57:53.408122"
       },
       {
         "id": "en",
@@ -167,7 +167,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/en",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:56:25.800295"
+        "updated_at": "2026-12-19 18:57:20.023912"
       },
       {
         "id": "announcement",
@@ -179,7 +179,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/announcement",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:57:17.469947"
+        "updated_at": "2026-12-19 18:58:08.253683"
       },
       {
         "id": "bot",
@@ -191,7 +191,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/bot",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:57:21.208787"
+        "updated_at": "2026-12-19 18:58:10.567543"
       },
       {
         "id": "cfd",
@@ -203,7 +203,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/cfd",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:57:21.022298"
+        "updated_at": "2026-12-19 18:58:11.544032"
       },
       {
         "id": "flash-swap",
@@ -215,7 +215,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/flash-swap",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:57:31.936283"
+        "updated_at": "2026-12-19 18:58:21.393691"
       },
       {
         "id": "isolated-margin",
@@ -227,7 +227,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/isolated-margin",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:57:35.180584"
+        "updated_at": "2026-12-19 18:58:24.350915"
       },
       {
         "id": "multi-collateral-loan",
@@ -239,7 +239,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/multi-collateral-loan",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:57:38.384440"
+        "updated_at": "2026-12-19 18:58:27.354959"
       },
       {
         "id": "otc",
@@ -251,7 +251,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/otc",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:57:41.881616"
+        "updated_at": "2026-12-19 18:58:30.598239"
       },
       {
         "id": "p2p",
@@ -263,7 +263,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/p2p",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:57:44.235887"
+        "updated_at": "2026-12-19 18:58:33.139122"
       },
       {
         "id": "stock",
@@ -275,7 +275,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/stock",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:57:49.668164"
+        "updated_at": "2026-12-19 18:58:37.272463"
       },
       {
         "id": "stockoptions",
@@ -287,7 +287,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/stockoptions",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:57:51.853506"
+        "updated_at": "2026-12-19 18:58:40.844240"
       },
       {
         "id": "zh_CN",
@@ -299,7 +299,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:57:14.518111"
+        "updated_at": "2026-12-19 18:58:05.450532"
       }
     ],
     "Trading": [
@@ -313,7 +313,7 @@
         "source_url": "https://www.gate.com/docs/developers/alpha/en",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:56:19.169329"
+        "updated_at": "2026-12-19 18:57:13.931663"
       },
       {
         "id": "zh_CN",
@@ -325,7 +325,7 @@
         "source_url": "https://www.gate.com/docs/developers/alpha/zh_CN",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:56:19.539166"
+        "updated_at": "2026-12-19 18:57:14.191097"
       },
       {
         "id": "crossex",
@@ -337,7 +337,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/en/crossex",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:56:33.355861"
+        "updated_at": "2026-12-19 18:57:27.032448"
       },
       {
         "id": "crossexprediction",
@@ -349,7 +349,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/en/crossexprediction",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:56:36.074493"
+        "updated_at": "2026-12-19 18:57:28.816335"
       },
       {
         "id": "delivery",
@@ -361,7 +361,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/en/delivery",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:56:37.352019"
+        "updated_at": "2026-12-19 18:57:30.633503"
       },
       {
         "id": "futures",
@@ -373,7 +373,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/en/futures",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:56:45.971679"
+        "updated_at": "2026-12-19 18:57:39.227161"
       },
       {
         "id": "options",
@@ -385,7 +385,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/en/options",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:56:50.458594"
+        "updated_at": "2026-12-19 18:57:42.668733"
       },
       {
         "id": "spot",
@@ -397,7 +397,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/en/spot",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:56:58.492495"
+        "updated_at": "2026-12-19 18:57:50.263633"
       },
       {
         "id": "crossex",
@@ -409,7 +409,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/crossex",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:57:24.760671"
+        "updated_at": "2026-12-19 18:58:14.332609"
       },
       {
         "id": "crossexprediction",
@@ -421,7 +421,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/crossexprediction",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:57:24.498503"
+        "updated_at": "2026-12-19 18:58:14.480095"
       },
       {
         "id": "delivery",
@@ -433,7 +433,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/delivery",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:57:28.847898"
+        "updated_at": "2026-12-19 18:58:18.017349"
       },
       {
         "id": "futures",
@@ -445,7 +445,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/futures",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:57:36.988469"
+        "updated_at": "2026-12-19 18:58:26.315992"
       },
       {
         "id": "options",
@@ -457,7 +457,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/options",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:57:40.516007"
+        "updated_at": "2026-12-19 18:58:29.623115"
       },
       {
         "id": "spot",
@@ -469,7 +469,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/spot",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:57:48.405591"
+        "updated_at": "2026-12-19 18:58:37.350549"
       },
       {
         "id": "en",
@@ -481,7 +481,7 @@
         "source_url": "https://www.gate.com/docs/developers/crossex/en",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:58:04.073845"
+        "updated_at": "2026-12-19 18:58:51.264695"
       },
       {
         "id": "zh_CN",
@@ -493,7 +493,7 @@
         "source_url": "https://www.gate.com/docs/developers/crossex/zh_CN",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:58:08.381861"
+        "updated_at": "2026-12-19 18:58:56.428859"
       }
     ],
     "WebSocket": [
@@ -507,7 +507,7 @@
         "source_url": "https://www.gate.com/docs/developers/announcements/ws/en",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:56:22.379426"
+        "updated_at": "2026-12-19 18:57:16.666862"
       },
       {
         "id": "zh_CN",
@@ -519,7 +519,7 @@
         "source_url": "https://www.gate.com/docs/developers/announcements/ws/zh_CN",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:56:22.457120"
+        "updated_at": "2026-12-19 18:57:16.919232"
       },
       {
         "id": "en",
@@ -531,7 +531,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/ws/en",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:57:10.910696"
+        "updated_at": "2026-12-19 18:58:02.223939"
       },
       {
         "id": "zh_CN",
@@ -543,7 +543,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/ws/zh_CN",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:57:13.825626"
+        "updated_at": "2026-12-19 18:58:04.503869"
       },
       {
         "id": "en",
@@ -555,7 +555,7 @@
         "source_url": "https://www.gate.com/docs/developers/cfd/ws/en",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:57:59.770065"
+        "updated_at": "2026-12-19 18:58:47.172490"
       },
       {
         "id": "zh_CN",
@@ -567,7 +567,7 @@
         "source_url": "https://www.gate.com/docs/developers/cfd/ws/zh_CN",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:58:01.043646"
+        "updated_at": "2026-12-19 18:58:49.052940"
       },
       {
         "id": "en",
@@ -579,7 +579,7 @@
         "source_url": "https://www.gate.com/docs/developers/crossex/ws/en",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:58:04.376053"
+        "updated_at": "2026-12-19 18:58:52.290457"
       },
       {
         "id": "zh_CN",
@@ -591,7 +591,7 @@
         "source_url": "https://www.gate.com/docs/developers/crossex/ws/zh_CN",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:58:07.575609"
+        "updated_at": "2026-12-19 18:58:54.437251"
       },
       {
         "id": "en",
@@ -603,7 +603,7 @@
         "source_url": "https://www.gate.com/docs/developers/delivery/ws/en",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:58:11.456216"
+        "updated_at": "2026-12-19 18:58:57.438689"
       },
       {
         "id": "zh_CN",
@@ -615,7 +615,7 @@
         "source_url": "https://www.gate.com/docs/developers/delivery/ws/zh_CN",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:58:12.627127"
+        "updated_at": "2026-12-19 18:58:59.451343"
       },
       {
         "id": "en",
@@ -627,7 +627,7 @@
         "source_url": "https://www.gate.com/docs/developers/futures/ws/en",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:58:16.107749"
+        "updated_at": "2026-12-19 18:59:02.319496"
       },
       {
         "id": "zh_CN",
@@ -639,7 +639,7 @@
         "source_url": "https://www.gate.com/docs/developers/futures/ws/zh_CN",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:58:18.165470"
+        "updated_at": "2026-12-19 18:59:04.126043"
       },
       {
         "id": "en",
@@ -651,7 +651,7 @@
         "source_url": "https://www.gate.com/docs/developers/options/ws/en",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:58:19.763255"
+        "updated_at": "2026-12-19 18:59:05.254977"
       },
       {
         "id": "zh_CN",
@@ -663,7 +663,7 @@
         "source_url": "https://www.gate.com/docs/developers/options/ws/zh_CN",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:58:21.323778"
+        "updated_at": "2026-12-19 18:59:07.100265"
       },
       {
         "id": "en",
@@ -675,7 +675,7 @@
         "source_url": "https://www.gate.com/docs/developers/stock/ws/en",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:58:22.735890"
+        "updated_at": "2026-12-19 18:59:08.048077"
       },
       {
         "id": "zh_CN",
@@ -687,7 +687,7 @@
         "source_url": "https://www.gate.com/docs/developers/stock/ws/zh_CN",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:58:24.333877"
+        "updated_at": "2026-12-19 18:59:09.911115"
       },
       {
         "id": "en",
@@ -699,7 +699,7 @@
         "source_url": "https://www.gate.com/docs/developers/unified/ws/en",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:58:25.941386"
+        "updated_at": "2026-12-19 18:59:10.824839"
       },
       {
         "id": "zh_CN",
@@ -711,7 +711,7 @@
         "source_url": "https://www.gate.com/docs/developers/unified/ws/zh_CN",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:58:27.137431"
+        "updated_at": "2026-12-19 18:59:12.716947"
       },
       {
         "id": "en",
@@ -723,7 +723,7 @@
         "source_url": "https://www.gate.com/docs/developers/websocket/en",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:58:28.869477"
+        "updated_at": "2026-12-19 18:59:13.675189"
       },
       {
         "id": "zh_CN",
@@ -735,7 +735,7 @@
         "source_url": "https://www.gate.com/docs/developers/websocket/zh_CN",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:58:30.279852"
+        "updated_at": "2026-12-19 18:59:15.572040"
       }
     ],
     "Account": [
@@ -749,7 +749,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/en/account",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:56:25.665678"
+        "updated_at": "2026-12-19 18:57:19.887139"
       },
       {
         "id": "subaccount",
@@ -761,7 +761,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/en/subaccount",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:57:02.654250"
+        "updated_at": "2026-12-19 18:57:54.494762"
       },
       {
         "id": "unified",
@@ -773,7 +773,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/en/unified",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:57:05.843443"
+        "updated_at": "2026-12-19 18:57:56.905073"
       },
       {
         "id": "wallet",
@@ -785,7 +785,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/en/wallet",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:57:06.162303"
+        "updated_at": "2026-12-19 18:57:57.806560"
       },
       {
         "id": "withdrawal",
@@ -797,7 +797,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/en/withdrawal",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:57:08.779090"
+        "updated_at": "2026-12-19 18:57:59.943596"
       },
       {
         "id": "account",
@@ -809,7 +809,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/account",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:57:17.322095"
+        "updated_at": "2026-12-19 18:58:07.341382"
       },
       {
         "id": "subaccount",
@@ -821,7 +821,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/subaccount",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:57:52.888692"
+        "updated_at": "2026-12-19 18:58:40.277914"
       },
       {
         "id": "unified",
@@ -833,7 +833,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/unified",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:57:55.238777"
+        "updated_at": "2026-12-19 18:58:43.542515"
       },
       {
         "id": "wallet",
@@ -845,7 +845,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/wallet",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:57:56.732405"
+        "updated_at": "2026-12-19 18:58:44.347500"
       },
       {
         "id": "withdrawal",
@@ -857,7 +857,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/withdrawal",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:57:58.199384"
+        "updated_at": "2026-12-19 18:58:46.318281"
       }
     ],
     "Earn": [
@@ -871,7 +871,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/en/earn",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:56:40.201833"
+        "updated_at": "2026-12-19 18:57:32.471195"
       },
       {
         "id": "earnuni",
@@ -883,7 +883,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/en/earnuni",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:56:40.345090"
+        "updated_at": "2026-12-19 18:57:33.756302"
       },
       {
         "id": "rebate",
@@ -895,7 +895,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/en/rebate",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:56:55.755822"
+        "updated_at": "2026-12-19 18:57:47.962218"
       },
       {
         "id": "earn",
@@ -907,7 +907,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/earn",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:57:28.749241"
+        "updated_at": "2026-12-19 18:58:18.594659"
       },
       {
         "id": "earnuni",
@@ -919,7 +919,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/earnuni",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:57:31.859345"
+        "updated_at": "2026-12-19 18:58:20.910542"
       },
       {
         "id": "rebate",
@@ -931,7 +931,7 @@
         "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/rebate",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-18 18:57:45.656646"
+        "updated_at": "2026-12-19 18:58:33.699327"
       }
     ]
   },
@@ -946,7 +946,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/en/account",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:56:25.665678"
+      "updated_at": "2026-12-19 18:57:19.887139"
     },
     {
       "id": "account",
@@ -958,7 +958,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/account",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:57:17.322095"
+      "updated_at": "2026-12-19 18:58:07.341382"
     },
     {
       "id": "subaccount",
@@ -970,7 +970,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/en/subaccount",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:57:02.654250"
+      "updated_at": "2026-12-19 18:57:54.494762"
     },
     {
       "id": "subaccount",
@@ -982,7 +982,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/subaccount",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:57:52.888692"
+      "updated_at": "2026-12-19 18:58:40.277914"
     },
     {
       "id": "unified",
@@ -994,7 +994,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/en/unified",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:57:05.843443"
+      "updated_at": "2026-12-19 18:57:56.905073"
     },
     {
       "id": "unified",
@@ -1006,7 +1006,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/unified",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:57:55.238777"
+      "updated_at": "2026-12-19 18:58:43.542515"
     },
     {
       "id": "wallet",
@@ -1018,7 +1018,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/en/wallet",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:57:06.162303"
+      "updated_at": "2026-12-19 18:57:57.806560"
     },
     {
       "id": "wallet",
@@ -1030,7 +1030,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/wallet",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:57:56.732405"
+      "updated_at": "2026-12-19 18:58:44.347500"
     },
     {
       "id": "withdrawal",
@@ -1042,7 +1042,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/en/withdrawal",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:57:08.779090"
+      "updated_at": "2026-12-19 18:57:59.943596"
     },
     {
       "id": "withdrawal",
@@ -1054,7 +1054,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/withdrawal",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:57:58.199384"
+      "updated_at": "2026-12-19 18:58:46.318281"
     },
     {
       "id": "earn",
@@ -1066,7 +1066,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/en/earn",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:56:40.201833"
+      "updated_at": "2026-12-19 18:57:32.471195"
     },
     {
       "id": "earn",
@@ -1078,7 +1078,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/earn",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:57:28.749241"
+      "updated_at": "2026-12-19 18:58:18.594659"
     },
     {
       "id": "earnuni",
@@ -1090,7 +1090,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/en/earnuni",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:56:40.345090"
+      "updated_at": "2026-12-19 18:57:33.756302"
     },
     {
       "id": "earnuni",
@@ -1102,7 +1102,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/earnuni",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:57:31.859345"
+      "updated_at": "2026-12-19 18:58:20.910542"
     },
     {
       "id": "rebate",
@@ -1114,7 +1114,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/en/rebate",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:56:55.755822"
+      "updated_at": "2026-12-19 18:57:47.962218"
     },
     {
       "id": "rebate",
@@ -1126,7 +1126,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/rebate",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:57:45.656646"
+      "updated_at": "2026-12-19 18:58:33.699327"
     },
     {
       "id": "announcement",
@@ -1138,7 +1138,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/en/announcement",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:56:28.952872"
+      "updated_at": "2026-12-19 18:57:22.608981"
     },
     {
       "id": "announcement",
@@ -1150,7 +1150,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/announcement",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:57:17.469947"
+      "updated_at": "2026-12-19 18:58:08.253683"
     },
     {
       "id": "bot",
@@ -1162,7 +1162,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/en/bot",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:56:29.255177"
+      "updated_at": "2026-12-19 18:57:23.306203"
     },
     {
       "id": "bot",
@@ -1174,7 +1174,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/bot",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:57:21.208787"
+      "updated_at": "2026-12-19 18:58:10.567543"
     },
     {
       "id": "cfd",
@@ -1186,7 +1186,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/en/cfd",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:56:32.887474"
+      "updated_at": "2026-12-19 18:57:25.908406"
     },
     {
       "id": "cfd",
@@ -1198,7 +1198,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/cfd",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:57:21.022298"
+      "updated_at": "2026-12-19 18:58:11.544032"
     },
     {
       "id": "flash-swap",
@@ -1210,7 +1210,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/en/flash-swap",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:56:43.335722"
+      "updated_at": "2026-12-19 18:57:35.461106"
     },
     {
       "id": "flash-swap",
@@ -1222,7 +1222,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/flash-swap",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:57:31.936283"
+      "updated_at": "2026-12-19 18:58:21.393691"
     },
     {
       "id": "en",
@@ -1234,7 +1234,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/en",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:56:25.800295"
+      "updated_at": "2026-12-19 18:57:20.023912"
     },
     {
       "id": "zh_CN",
@@ -1246,7 +1246,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:57:14.518111"
+      "updated_at": "2026-12-19 18:58:05.450532"
     },
     {
       "id": "en",
@@ -1258,7 +1258,7 @@
       "source_url": "https://www.gate.com/docs/developers/agent/en",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:56:14.861991"
+      "updated_at": "2026-12-19 18:57:10.924589"
     },
     {
       "id": "zh_CN",
@@ -1270,7 +1270,7 @@
       "source_url": "https://www.gate.com/docs/developers/agent/zh_CN",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:56:15.998678"
+      "updated_at": "2026-12-19 18:57:11.208943"
     },
     {
       "id": "isolated-margin",
@@ -1282,7 +1282,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/en/isolated-margin",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:56:46.759556"
+      "updated_at": "2026-12-19 18:57:38.689233"
     },
     {
       "id": "isolated-margin",
@@ -1294,7 +1294,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/isolated-margin",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:57:35.180584"
+      "updated_at": "2026-12-19 18:58:24.350915"
     },
     {
       "id": "multi-collateral-loan",
@@ -1306,7 +1306,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/en/multi-collateral-loan",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:56:49.107868"
+      "updated_at": "2026-12-19 18:57:41.736479"
     },
     {
       "id": "multi-collateral-loan",
@@ -1318,7 +1318,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/multi-collateral-loan",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:57:38.384440"
+      "updated_at": "2026-12-19 18:58:27.354959"
     },
     {
       "id": "otc",
@@ -1330,7 +1330,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/en/otc",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:56:52.550341"
+      "updated_at": "2026-12-19 18:57:44.941065"
     },
     {
       "id": "otc",
@@ -1342,7 +1342,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/otc",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:57:41.881616"
+      "updated_at": "2026-12-19 18:58:30.598239"
     },
     {
       "id": "p2p",
@@ -1354,7 +1354,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/en/p2p",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:56:54.343461"
+      "updated_at": "2026-12-19 18:57:46.215792"
     },
     {
       "id": "p2p",
@@ -1366,7 +1366,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/p2p",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:57:44.235887"
+      "updated_at": "2026-12-19 18:58:33.139122"
     },
     {
       "id": "stock",
@@ -1378,7 +1378,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/en/stock",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:56:59.544573"
+      "updated_at": "2026-12-19 18:57:51.600143"
     },
     {
       "id": "stockoptions",
@@ -1390,7 +1390,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/en/stockoptions",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:57:01.969376"
+      "updated_at": "2026-12-19 18:57:53.408122"
     },
     {
       "id": "stockoptions",
@@ -1402,7 +1402,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/stockoptions",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:57:51.853506"
+      "updated_at": "2026-12-19 18:58:40.844240"
     },
     {
       "id": "stock",
@@ -1414,7 +1414,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/stock",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:57:49.668164"
+      "updated_at": "2026-12-19 18:58:37.272463"
     },
     {
       "id": "crossex",
@@ -1426,7 +1426,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/en/crossex",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:56:33.355861"
+      "updated_at": "2026-12-19 18:57:27.032448"
     },
     {
       "id": "crossex",
@@ -1438,7 +1438,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/crossex",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:57:24.760671"
+      "updated_at": "2026-12-19 18:58:14.332609"
     },
     {
       "id": "crossexprediction",
@@ -1450,7 +1450,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/en/crossexprediction",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:56:36.074493"
+      "updated_at": "2026-12-19 18:57:28.816335"
     },
     {
       "id": "crossexprediction",
@@ -1462,7 +1462,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/crossexprediction",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:57:24.498503"
+      "updated_at": "2026-12-19 18:58:14.480095"
     },
     {
       "id": "delivery",
@@ -1474,7 +1474,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/en/delivery",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:56:37.352019"
+      "updated_at": "2026-12-19 18:57:30.633503"
     },
     {
       "id": "delivery",
@@ -1486,7 +1486,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/delivery",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:57:28.847898"
+      "updated_at": "2026-12-19 18:58:18.017349"
     },
     {
       "id": "futures",
@@ -1498,7 +1498,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/en/futures",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:56:45.971679"
+      "updated_at": "2026-12-19 18:57:39.227161"
     },
     {
       "id": "futures",
@@ -1510,7 +1510,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/futures",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:57:36.988469"
+      "updated_at": "2026-12-19 18:58:26.315992"
     },
     {
       "id": "en",
@@ -1522,7 +1522,7 @@
       "source_url": "https://www.gate.com/docs/developers/alpha/en",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:56:19.169329"
+      "updated_at": "2026-12-19 18:57:13.931663"
     },
     {
       "id": "zh_CN",
@@ -1534,7 +1534,7 @@
       "source_url": "https://www.gate.com/docs/developers/alpha/zh_CN",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:56:19.539166"
+      "updated_at": "2026-12-19 18:57:14.191097"
     },
     {
       "id": "en",
@@ -1546,7 +1546,7 @@
       "source_url": "https://www.gate.com/docs/developers/crossex/en",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:58:04.073845"
+      "updated_at": "2026-12-19 18:58:51.264695"
     },
     {
       "id": "zh_CN",
@@ -1558,7 +1558,7 @@
       "source_url": "https://www.gate.com/docs/developers/crossex/zh_CN",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:58:08.381861"
+      "updated_at": "2026-12-19 18:58:56.428859"
     },
     {
       "id": "options",
@@ -1570,7 +1570,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/en/options",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:56:50.458594"
+      "updated_at": "2026-12-19 18:57:42.668733"
     },
     {
       "id": "options",
@@ -1582,7 +1582,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/options",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:57:40.516007"
+      "updated_at": "2026-12-19 18:58:29.623115"
     },
     {
       "id": "spot",
@@ -1594,7 +1594,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/en/spot",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:56:58.492495"
+      "updated_at": "2026-12-19 18:57:50.263633"
     },
     {
       "id": "spot",
@@ -1606,7 +1606,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/zh_CN/spot",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:57:48.405591"
+      "updated_at": "2026-12-19 18:58:37.350549"
     },
     {
       "id": "en",
@@ -1618,7 +1618,7 @@
       "source_url": "https://www.gate.com/docs/developers/crossex/ws/en",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:58:04.376053"
+      "updated_at": "2026-12-19 18:58:52.290457"
     },
     {
       "id": "zh_CN",
@@ -1630,7 +1630,7 @@
       "source_url": "https://www.gate.com/docs/developers/crossex/ws/zh_CN",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:58:07.575609"
+      "updated_at": "2026-12-19 18:58:54.437251"
     },
     {
       "id": "en",
@@ -1642,7 +1642,7 @@
       "source_url": "https://www.gate.com/docs/developers/announcements/ws/en",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:56:22.379426"
+      "updated_at": "2026-12-19 18:57:16.666862"
     },
     {
       "id": "zh_CN",
@@ -1654,7 +1654,7 @@
       "source_url": "https://www.gate.com/docs/developers/announcements/ws/zh_CN",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:56:22.457120"
+      "updated_at": "2026-12-19 18:57:16.919232"
     },
     {
       "id": "en",
@@ -1666,7 +1666,7 @@
       "source_url": "https://www.gate.com/docs/developers/delivery/ws/en",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:58:11.456216"
+      "updated_at": "2026-12-19 18:58:57.438689"
     },
     {
       "id": "zh_CN",
@@ -1678,7 +1678,7 @@
       "source_url": "https://www.gate.com/docs/developers/delivery/ws/zh_CN",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:58:12.627127"
+      "updated_at": "2026-12-19 18:58:59.451343"
     },
     {
       "id": "en",
@@ -1690,7 +1690,7 @@
       "source_url": "https://www.gate.com/docs/developers/futures/ws/en",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:58:16.107749"
+      "updated_at": "2026-12-19 18:59:02.319496"
     },
     {
       "id": "zh_CN",
@@ -1702,7 +1702,7 @@
       "source_url": "https://www.gate.com/docs/developers/futures/ws/zh_CN",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:58:18.165470"
+      "updated_at": "2026-12-19 18:59:04.126043"
     },
     {
       "id": "en",
@@ -1714,7 +1714,7 @@
       "source_url": "https://www.gate.com/docs/developers/options/ws/en",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:58:19.763255"
+      "updated_at": "2026-12-19 18:59:05.254977"
     },
     {
       "id": "en",
@@ -1726,7 +1726,7 @@
       "source_url": "https://www.gate.com/docs/developers/stock/ws/en",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:58:22.735890"
+      "updated_at": "2026-12-19 18:59:08.048077"
     },
     {
       "id": "zh_CN",
@@ -1738,7 +1738,7 @@
       "source_url": "https://www.gate.com/docs/developers/stock/ws/zh_CN",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:58:24.333877"
+      "updated_at": "2026-12-19 18:59:09.911115"
     },
     {
       "id": "en",
@@ -1750,7 +1750,7 @@
       "source_url": "https://www.gate.com/docs/developers/cfd/ws/en",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:57:59.770065"
+      "updated_at": "2026-12-19 18:58:47.172490"
     },
     {
       "id": "zh_CN",
@@ -1762,7 +1762,7 @@
       "source_url": "https://www.gate.com/docs/developers/cfd/ws/zh_CN",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:58:01.043646"
+      "updated_at": "2026-12-19 18:58:49.052940"
     },
     {
       "id": "en",
@@ -1774,7 +1774,7 @@
       "source_url": "https://www.gate.com/docs/developers/unified/ws/en",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:58:25.941386"
+      "updated_at": "2026-12-19 18:59:10.824839"
     },
     {
       "id": "zh_CN",
@@ -1786,7 +1786,7 @@
       "source_url": "https://www.gate.com/docs/developers/options/ws/zh_CN",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:58:21.323778"
+      "updated_at": "2026-12-19 18:59:07.100265"
     },
     {
       "id": "zh_CN",
@@ -1798,7 +1798,7 @@
       "source_url": "https://www.gate.com/docs/developers/unified/ws/zh_CN",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:58:27.137431"
+      "updated_at": "2026-12-19 18:59:12.716947"
     },
     {
       "id": "en",
@@ -1810,7 +1810,7 @@
       "source_url": "https://www.gate.com/docs/developers/websocket/en",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:58:28.869477"
+      "updated_at": "2026-12-19 18:59:13.675189"
     },
     {
       "id": "en",
@@ -1822,7 +1822,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/ws/en",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:57:10.910696"
+      "updated_at": "2026-12-19 18:58:02.223939"
     },
     {
       "id": "zh_CN",
@@ -1834,7 +1834,7 @@
       "source_url": "https://www.gate.com/docs/developers/apiv4/ws/zh_CN",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:57:13.825626"
+      "updated_at": "2026-12-19 18:58:04.503869"
     },
     {
       "id": "zh_CN",
@@ -1846,7 +1846,7 @@
       "source_url": "https://www.gate.com/docs/developers/websocket/zh_CN",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-18 18:58:30.279852"
+      "updated_at": "2026-12-19 18:59:15.572040"
     }
   ]
 }

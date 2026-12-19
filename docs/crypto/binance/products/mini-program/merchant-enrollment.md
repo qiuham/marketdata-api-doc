@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/merchant-enrollment
 api_type: Guide
-updated_at: 2026-12-18 18:30:49.602037
+updated_at: 2026-12-19 18:29:32.742271
 ---
 
 # Mini Program Platform Merchant Enrollment

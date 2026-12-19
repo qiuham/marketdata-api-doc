@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#block-trading-rest-api-get-block-ticker
 anchor_id: block-trading-rest-api-get-block-ticker
 api_type: REST
-updated_at: 2026-12-18 18:58:57.178173
+updated_at: 2026-12-19 18:59:50.646536
 ---
 
 # Get block ticker

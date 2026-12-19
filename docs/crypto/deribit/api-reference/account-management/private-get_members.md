@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-get_members
 api_type: JSON-RPC
-updated_at: 2026-12-18 19:00:16.372209
+updated_at: 2026-12-19 19:01:11.403214
 ---
 
 # private/get_members

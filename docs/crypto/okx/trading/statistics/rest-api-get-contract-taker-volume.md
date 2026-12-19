@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-statistics-rest-api-get-contract-taker-volume
 anchor_id: trading-statistics-rest-api-get-contract-taker-volume
 api_type: REST
-updated_at: 2026-12-18 18:58:59.136246
+updated_at: 2026-12-19 18:59:52.609192
 ---
 
 # Get contract taker volume

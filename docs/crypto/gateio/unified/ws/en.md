@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/unified/ws/en
 api_type: WebSocket
-updated_at: 2026-12-18 18:58:25.941386
+updated_at: 2026-12-19 18:59:10.824839
 ---
 
 # Gate Unified WebSocket v1.0.0

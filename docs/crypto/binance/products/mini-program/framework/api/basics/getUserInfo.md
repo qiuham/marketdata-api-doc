@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/basics/getUserInfo
 api_type: Guide
-updated_at: 2026-12-18 18:48:41.564352
+updated_at: 2026-12-19 18:48:02.196537
 ---
 
 # bn.getUserInfo

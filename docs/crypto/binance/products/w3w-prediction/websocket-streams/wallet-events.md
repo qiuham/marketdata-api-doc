@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/w3w-prediction/websocket-streams/wallet-events
 api_type: WebSocket
-updated_at: 2026-12-18 18:36:06.681977
+updated_at: 2026-12-19 18:35:09.263257
 ---
 
 # Wallet Events WebSocket Streams

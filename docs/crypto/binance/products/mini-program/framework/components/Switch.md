@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/Switch
 api_type: Guide
-updated_at: 2026-12-18 18:42:42.081045
+updated_at: 2026-12-19 18:41:53.610158
 ---
 
 # Switch

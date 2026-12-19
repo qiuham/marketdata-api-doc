@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/Label
 api_type: Guide
-updated_at: 2026-12-18 18:43:14.826448
+updated_at: 2026-12-19 18:42:30.710791
 ---
 
 # label

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/caas/markup/overview
 api_type: Guide
-updated_at: 2026-12-18 18:42:10.281713
+updated_at: 2026-12-19 18:41:18.578477
 ---
 
 # Markup

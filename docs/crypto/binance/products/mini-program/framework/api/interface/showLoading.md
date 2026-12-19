@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/interface/showLoading
 api_type: Guide
-updated_at: 2026-12-18 18:46:45.277603
+updated_at: 2026-12-19 18:46:05.705004
 ---
 
 # bn.showLoading

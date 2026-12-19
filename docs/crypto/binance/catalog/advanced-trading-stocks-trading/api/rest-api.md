@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/advanced-trading-stocks-trading/api/rest-api
 api_type: REST
-updated_at: 2026-12-18 18:49:42.928750
+updated_at: 2026-12-19 18:49:03.714275
 ---
 
 # Stocks Trading REST API

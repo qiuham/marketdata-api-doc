@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/settings/openSetting
 api_type: Guide
-updated_at: 2026-12-18 18:44:30.022546
+updated_at: 2026-12-19 18:43:52.193667
 ---
 
 # bn.openSetting

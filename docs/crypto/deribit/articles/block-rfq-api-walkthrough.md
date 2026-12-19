@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/block-rfq-api-walkthrough
 api_type: Guide
-updated_at: 2026-12-18 18:59:58.719350
+updated_at: 2026-12-19 19:01:05.900991
 ---
 
 # Deribit Block RFQ API Walkthrough

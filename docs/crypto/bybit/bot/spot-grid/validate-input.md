@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/bot/spot-grid/validate-input
 api_type: REST
-updated_at: 2026-12-18 18:50:42.297617
+updated_at: 2026-12-19 18:50:39.901706
 ---
 
 # Validate Grid Input

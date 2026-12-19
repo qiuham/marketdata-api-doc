@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-get_supported_index_names
 api_type: JSON-RPC
-updated_at: 2026-12-18 19:00:23.091634
+updated_at: 2026-12-19 19:01:14.338980
 ---
 
 # public/get_supported_index_names

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-activate-option
 anchor_id: trading-account-rest-api-activate-option
 api_type: REST
-updated_at: 2026-12-18 18:58:52.611912
+updated_at: 2026-12-19 18:59:45.988880
 ---
 
 # Activate option

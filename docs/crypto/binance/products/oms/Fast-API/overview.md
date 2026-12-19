@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/oms/Fast-API/overview
 api_type: Guide
-updated_at: 2026-12-18 18:37:37.491355
+updated_at: 2026-12-19 18:36:38.576986
 ---
 
 # Fast API

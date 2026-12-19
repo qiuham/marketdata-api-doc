@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#block-trading-rest-api-get-counterparties
 anchor_id: block-trading-rest-api-get-counterparties
 api_type: REST
-updated_at: 2026-12-18 18:58:56.956490
+updated_at: 2026-12-19 18:59:50.421414
 ---
 
 # Get Counterparties

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/algo/general-info
 api_type: Guide
-updated_at: 2026-12-18 18:35:51.898837
+updated_at: 2026-12-19 18:34:48.790691
 ---
 
 # General Info

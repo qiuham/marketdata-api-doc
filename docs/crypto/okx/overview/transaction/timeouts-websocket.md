@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#overview-transaction-timeouts-websocket
 anchor_id: overview-transaction-timeouts-websocket
 api_type: WebSocket
-updated_at: 2026-12-18 18:58:51.409503
+updated_at: 2026-12-19 18:59:44.767573
 ---
 
 # WebSocket

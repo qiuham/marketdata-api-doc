@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-get_last_settlements_by_currency
 api_type: JSON-RPC
-updated_at: 2026-12-18 19:00:22.528511
+updated_at: 2026-12-19 19:01:14.026877
 ---
 
 # public/get_last_settlements_by_currency

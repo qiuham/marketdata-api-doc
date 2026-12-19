@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/audit-rules
 api_type: Guide
-updated_at: 2026-12-18 18:30:52.954139
+updated_at: 2026-12-19 18:29:36.167750
 ---
 
 # Mini Programs Audit Rules

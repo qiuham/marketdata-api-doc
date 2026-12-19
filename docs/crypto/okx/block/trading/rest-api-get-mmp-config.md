@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#block-trading-rest-api-get-mmp-config
 anchor_id: block-trading-rest-api-get-mmp-config
 api_type: REST
-updated_at: 2026-12-18 18:58:57.060727
+updated_at: 2026-12-19 18:59:50.530809
 ---
 
 # Get MMP Config

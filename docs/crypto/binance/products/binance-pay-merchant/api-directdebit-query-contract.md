@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-directdebit-query-contract
 api_type: Guide
-updated_at: 2026-12-18 18:35:11.612904
+updated_at: 2026-12-19 18:34:12.255380
 ---
 
 # Direct Debit/Pre Authorization Query Contract

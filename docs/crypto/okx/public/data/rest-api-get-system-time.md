@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data-rest-api-get-system-time
 anchor_id: public-data-rest-api-get-system-time
 api_type: REST
-updated_at: 2026-12-18 18:58:58.523992
+updated_at: 2026-12-19 18:59:52.009322
 ---
 
 # Get system time

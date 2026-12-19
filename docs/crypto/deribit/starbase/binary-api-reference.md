@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/binary-api-reference
 api_type: Starbase
-updated_at: 2026-12-18 19:00:12.182002
+updated_at: 2026-12-19 19:01:09.393630
 ---
 
 # Binary API Reference
@@ -21,7 +21,7 @@ updated_at: 2026-12-18 19:00:12.182002
 > Schema definition for SBE order entry.
 >
 > * [Production](https://docs.deribit.com/specifications/deribit-sbe-xmls/deribit-sbe-order-api.xml), latest version 25 (semantic version 1.5)
-> * [Testnet](https://docs.deribit.com/specifications/deribit-sbe-xmls/deribit-sbe-order-api-testnet.xml), latest version 25 (semantic version 1.5)
+> * [Testnet](https://docs.deribit.com/specifications/deribit-sbe-xmls/deribit-sbe-order-api-testnet.xml), latest version 27 (semantic version 1.5)
 
 > [card] SBE Market Data API XML
 >
@@ -213,7 +213,7 @@ Resting-order fills in [`OrderFilled` (300)](https://docs.deribit.com/starbase/u
 
 ## Rejection Reason Codes
 
-Reject messages in the Starbase Binary API include a `reason` field that indicates why the request was rejected. The following table lists all possible rejection reason codes:
+`OrderRejectReason` explains why an order or an individual quote side was rejected. For whole-request mass quote rejects, see [`MassQuoteReject` (232)](https://docs.deribit.com/starbase/mass-quotes#massquotereject-232), which uses a separate enum.
 
 | Value | Name | Description |
 | - | - | - |
@@ -250,12 +250,16 @@ Reject messages in the Starbase Binary API include a `reason` field that indicat
 | `30` | `MMP_MIN_FREEZE_TIME_NOT_ELAPSED` | MMP minimum freeze duration not yet elapsed |
 | `31` | `CANCEL_ONLY` | Only cancel-only orders can be submitted. While global algo cancel-only mode is active, new algo parent submissions are rejected with this reason. Added in schema version `18`. |
 | `34` | `SPEED_BUMPED` | The order or quote side is queued in the speed bump and cannot be amended. Used in `AmendOrderReject` and in `MassQuoteResponse` with status `1` (Unmodified). Added in schema version `23`. See [Amending speed-bumped orders and quotes](https://docs.deribit.com/starbase/speed-bumps.md#amending-speed-bumped-orders-and-quotes) |
+| `35` | `SYSTEM_RATE_LIMIT` | An exchange-wide load-shedding limit was reached, not the member's own rate limit. Added in schema version `26`. |
+| `36` | `INFLIGHT_LIMIT` | The session already has an in-flight new order or amend for the same instrument and side. An amend counts against both sides. Added in schema version `27`. |
 
 These rejection reason codes are used in the following reject messages:
 
-* [`NewOrderReject`](https://docs.deribit.com/starbase/placing-new-order#neworderreject) - Field 7 (`reason`)
-* [`AmendOrderReject`](https://docs.deribit.com/starbase/amending-order#amendorderreject) - Field 7 (`reason`)
-* [`MassQuoteResponse`](https://docs.deribit.com/starbase/mass-quotes#massquoteresponse) - Fields 20 (`bidRejectReason`) and 21 (`askRejectReason`)
+* [`NewOrderReject`](https://docs.deribit.com/starbase/placing-new-order#neworderreject-202) — `reason`
+* [`AmendOrderReject`](https://docs.deribit.com/starbase/amending-order#amendorderreject-212) — `reason`
+* [`MassQuoteResponse`](https://docs.deribit.com/starbase/mass-quotes#massquoteresponse-230) — `bidRejectReason` and `askRejectReason`. The new gateway limits reject the whole mass quote request instead (see `MassQuoteReject`).
+
+`SYSTEM_RATE_LIMIT` and `INFLIGHT_LIMIT` are defined in the testnet schema. Neither limit is enabled as part of the [scheduled production rollout](https://docs.deribit.com/changelogs/starbase.md#starbase-update-22-12-2026-upcoming). If Deribit enables either limit, sessions below the corresponding schema version receive `RATE_LIMIT` (`25`) instead.
 
 > [!NOTE]
 >

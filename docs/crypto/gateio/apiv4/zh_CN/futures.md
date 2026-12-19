@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN/futures
 api_type: Trading
-updated_at: 2026-12-18 18:57:36.988469
+updated_at: 2026-12-19 18:58:26.315992
 ---
 
 # Futures

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/interface/setControlButton
 api_type: Guide
-updated_at: 2026-12-18 18:46:58.979971
+updated_at: 2026-12-19 18:46:19.495362
 ---
 
 # bn.setControlButton

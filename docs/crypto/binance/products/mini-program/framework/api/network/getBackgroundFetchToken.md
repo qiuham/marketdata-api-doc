@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/network/getBackgroundFetchToken
 api_type: Guide
-updated_at: 2026-12-18 18:45:32.619151
+updated_at: 2026-12-19 18:44:54.560489
 ---
 
 # bn.getBackgroundFetchToken

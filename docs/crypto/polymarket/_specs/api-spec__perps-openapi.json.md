@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/api-spec/perps-openapi.json'
-updated_at: 2026-12-18
+updated_at: 2026-12-19
 ---
 
 # perps-openapi.json

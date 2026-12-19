@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/mass-quotes
 api_type: Starbase
-updated_at: 2026-12-18 19:00:12.495768
+updated_at: 2026-12-19 19:01:09.568102
 ---
 
 # Mass Quotes
@@ -192,8 +192,10 @@ Reject generated in case a `MassQuoteRequest` is unsuccessful.
 | 3 | quoteId | int64 | 8 | Numeric client quote ID |
 | 4 | correlationId | int64 | 8 | Client-assigned ID |
 | 5 | mmpGroupId | int64 | 8 | Identifier of MMP group |
-| 6 | reason | int8 | 1 | `0`=SystemError `1`=InvalidMmpGroup `2`=MmpGroupDisabled `3`=MmpGroupFrozen `4`=TooManyQuotes `5`=InvalidInstrument `6`=RateLimit `7`=PortfolioLocked `8`=DuplicateInstrument `9`=MmpMinFreezeTimeNotElapsed |
+| 6 | reason | int8 | 1 | `0`=SystemError `1`=InvalidMmpGroup `2`=MmpGroupDisabled `3`=MmpGroupFrozen `4`=TooManyQuotes `5`=InvalidInstrument `6`=RateLimit `7`=PortfolioLocked `8`=DuplicateInstrument `9`=MmpMinFreezeTimeNotElapsed `10`=PortfolioInstrumentNotAllowed `11`=`SYSTEM_RATE_LIMIT` (schema version `26`): exchange-wide load-shedding limit reached `12`=`INFLIGHT_LIMIT` (schema version `27`): the session already has an in-flight mass quote for this MMP group |
 | 7 | details | char | 0-255 | ASCII-encoded string |
+
+The new codes are defined in the testnet schema. Neither limit is enabled as part of the [scheduled production rollout](https://docs.deribit.com/changelogs/starbase.md#starbase-update-22-12-2026-upcoming). If Deribit enables either limit, sessions below the corresponding schema version receive `RATE_LIMIT` (`6`) instead. `MassQuoteCancelRequest` and `MassQuoteRequest` with all quantities set to zero are exempt from both limits.
 
 
 ## Related topics

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/otc/margin-product-info
 api_type: REST
-updated_at: 2026-12-18 18:52:18.131891
+updated_at: 2026-12-19 18:52:05.602292
 ---
 
 # Get Product Info

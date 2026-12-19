@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/devtools/memory
 api_type: Guide
-updated_at: 2026-12-18 18:38:57.180747
+updated_at: 2026-12-19 18:37:57.721084
 ---
 
 # Logical Layer Memory Debugging

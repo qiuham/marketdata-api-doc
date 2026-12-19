@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/classic/websocket/spot/public/Trades-Channel
 api_type: WebSocket
-updated_at: 2026-12-18 19:01:16.293975
+updated_at: 2026-12-19 19:02:03.153400
 ---
 
 # Trading Channel

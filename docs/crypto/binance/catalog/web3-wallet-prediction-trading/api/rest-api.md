@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/web3-wallet-prediction-trading/api/rest-api
 api_type: REST
-updated_at: 2026-12-18 18:49:51.498302
+updated_at: 2026-12-19 18:49:11.808978
 ---
 
 # Prediction Trading REST API

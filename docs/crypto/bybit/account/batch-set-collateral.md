@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/account/batch-set-collateral
 api_type: Account
-updated_at: 2026-12-18 18:50:02.526060
+updated_at: 2026-12-19 18:49:24.534083
 ---
 
 # Batch Set Collateral Coin

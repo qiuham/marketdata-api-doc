@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/trading/private-cancel_all_by_currency_pair
 api_type: JSON-RPC
-updated_at: 2026-12-18 19:00:24.689915
+updated_at: 2026-12-19 19:01:15.351226
 ---
 
 # private/cancel_all_by_currency_pair
