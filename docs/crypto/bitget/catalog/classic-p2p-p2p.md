@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/classic-p2p-p2p
 api_type: REST
-updated_at: 2026-12-19 19:03:03.800327
+updated_at: 2026-12-20 19:01:51.636734
 ---
 
 # Classic P2P API

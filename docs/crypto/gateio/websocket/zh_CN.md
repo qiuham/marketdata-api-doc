@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/websocket/zh_CN
 api_type: WebSocket
-updated_at: 2026-12-19 18:59:15.572040
+updated_at: 2026-12-20 18:58:17.297870
 ---
 
 # 摘要

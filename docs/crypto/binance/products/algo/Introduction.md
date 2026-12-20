@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/algo/Introduction
 api_type: Guide
-updated_at: 2026-12-19 18:34:53.106166
+updated_at: 2026-12-20 18:35:57.166548
 ---
 
 # Introduction

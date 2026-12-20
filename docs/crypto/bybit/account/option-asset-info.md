@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/account/option-asset-info
 api_type: Account
-updated_at: 2026-12-19 18:49:55.192471
+updated_at: 2026-12-20 18:49:00.833595
 ---
 
 # Get Option Asset Info

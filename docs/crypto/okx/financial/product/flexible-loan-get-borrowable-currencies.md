@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#financial-product-flexible-loan-get-borrowable-currencies
 anchor_id: financial-product-flexible-loan-get-borrowable-currencies
 api_type: API
-updated_at: 2026-12-19 18:59:54.345623
+updated_at: 2026-12-20 18:58:53.191892
 ---
 
 # GET / Borrowable currencies

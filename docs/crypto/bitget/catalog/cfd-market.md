@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/cfd-market
 api_type: REST
-updated_at: 2026-12-19 19:02:49.078607
+updated_at: 2026-12-20 19:01:38.797803
 ---
 
 # CFD Market

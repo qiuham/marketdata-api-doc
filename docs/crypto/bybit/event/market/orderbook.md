@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/event/market/orderbook
 api_type: Market Data
-updated_at: 2026-12-19 18:50:53.208404
+updated_at: 2026-12-20 18:50:01.819123
 ---
 
 # Get Orderbook

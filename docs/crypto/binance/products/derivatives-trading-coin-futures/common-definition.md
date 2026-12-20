@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/common-definition
 api_type: Guide
-updated_at: 2026-12-19 18:31:37.965894
+updated_at: 2026-12-20 18:33:03.018787
 ---
 
 # Public Endpoints Info

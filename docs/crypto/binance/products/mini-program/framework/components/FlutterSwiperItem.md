@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/FlutterSwiperItem
 api_type: Guide
-updated_at: 2026-12-19 18:42:42.907718
+updated_at: 2026-12-20 18:42:55.135126
 ---
 
 # SwiperItem

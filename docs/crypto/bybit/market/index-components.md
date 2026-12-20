@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/market/index-components
 api_type: Market Data
-updated_at: 2026-12-19 18:51:39.759398
+updated_at: 2026-12-20 18:50:51.158362
 ---
 
 # Get Index Price Components

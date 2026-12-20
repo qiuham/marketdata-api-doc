@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/classic-margin-cross-record
 api_type: REST
-updated_at: 2026-12-19 19:03:01.572996
+updated_at: 2026-12-20 19:01:49.127455
 ---
 
 # Classic Cross Margin Records API

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/rebate/general-info
 api_type: Guide
-updated_at: 2026-12-19 18:28:38.454734
+updated_at: 2026-12-20 18:30:23.717006
 ---
 
 # General Info

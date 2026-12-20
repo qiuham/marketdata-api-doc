@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/public/get-public-product
 api_type: Market Data
-updated_at: 2026-12-19 18:56:42.758665
+updated_at: 2026-12-20 18:55:43.910951
 ---
 
 # Get Public Product
@@ -486,7 +486,39 @@ Example:
 
 `"US Dollar"`
 
-watched
+watchedPublic
+
+# Get Public Product
+
+Get information on a single product by product ID.
+
+GET
+
+/
+
+api
+
+/
+
+v3
+
+/
+
+brokerage
+
+/
+
+market
+
+/
+
+products
+
+/
+
+{product_id}
+
+Get Public Product
 
 boolean
 

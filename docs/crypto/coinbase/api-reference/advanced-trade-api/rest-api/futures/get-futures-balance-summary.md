@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/futures/get-futures-balance-summary
 api_type: REST
-updated_at: 2026-12-19 18:56:40.150814
+updated_at: 2026-12-20 18:55:42.066203
 ---
 
 # Get US Derivatives Balance Summary

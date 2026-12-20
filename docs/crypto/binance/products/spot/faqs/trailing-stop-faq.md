@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/faqs/trailing-stop-faq
 api_type: Guide
-updated_at: 2026-12-19 18:35:40.100051
+updated_at: 2026-12-20 18:36:38.336949
 ---
 
 # Spot Trailing Stop order FAQ

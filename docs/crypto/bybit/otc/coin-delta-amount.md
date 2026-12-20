@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/otc/coin-delta-amount
 api_type: REST
-updated_at: 2026-12-19 18:52:03.772810
+updated_at: 2026-12-20 18:51:17.170251
 ---
 
 # Get Coin Delta Amount

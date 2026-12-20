@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/binary-api-reference
 api_type: Starbase
-updated_at: 2026-12-19 19:01:09.393630
+updated_at: 2026-12-20 19:00:02.364392
 ---
 
 # Binary API Reference

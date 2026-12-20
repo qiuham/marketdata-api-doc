@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/crypto-loan/acct-borrow-collateral
 api_type: REST
-updated_at: 2026-12-19 18:50:47.689447
+updated_at: 2026-12-20 18:49:56.141103
 ---
 
 # Get Account Borrowable/Collateralizable Limit

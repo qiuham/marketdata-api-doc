@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/derivatives/overview
 api_type: Guide
-updated_at: 2026-12-19 18:56:43.412193
+updated_at: 2026-12-20 18:55:44.285700
 ---
 
 # Global Derivatives Overview

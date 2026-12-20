@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/openservice/get-file-status
 api_type: Guide
-updated_at: 2026-12-19 18:37:10.345217
+updated_at: 2026-12-20 18:38:01.713199
 ---
 
 # GetFileStatus

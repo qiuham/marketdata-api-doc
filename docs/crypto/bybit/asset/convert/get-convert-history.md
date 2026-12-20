@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/convert/get-convert-history
 api_type: REST
-updated_at: 2026-12-19 18:50:19.689830
+updated_at: 2026-12-20 18:49:27.191530
 ---
 
 # Get Convert History

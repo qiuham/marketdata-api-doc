@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#block-trading-rest-api-cancel-quote
 anchor_id: block-trading-rest-api-cancel-quote
 api_type: REST
-updated_at: 2026-12-19 18:59:50.556796
+updated_at: 2026-12-20 18:58:49.667728
 ---
 
 # Cancel Quote

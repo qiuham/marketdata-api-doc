@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/earn/easy-onchain/apr-history
 api_type: REST
-updated_at: 2026-12-19 18:51:14.450310
+updated_at: 2026-12-20 18:50:24.849860
 ---
 
 # Get APR History

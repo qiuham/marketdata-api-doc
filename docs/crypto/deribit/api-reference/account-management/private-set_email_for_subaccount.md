@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-set_email_for_subaccount
 api_type: JSON-RPC
-updated_at: 2026-12-19 19:01:11.946200
+updated_at: 2026-12-20 19:00:05.330770
 ---
 
 # private/set_email_for_subaccount

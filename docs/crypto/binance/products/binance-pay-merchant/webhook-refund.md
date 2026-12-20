@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/webhook-refund
 api_type: Guide
-updated_at: 2026-12-19 18:32:50.135450
+updated_at: 2026-12-20 18:34:06.859093
 ---
 
 # Binance Pay: Refund Order Notification

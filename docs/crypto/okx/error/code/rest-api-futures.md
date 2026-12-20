@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#error-code-rest-api-futures
 anchor_id: error-code-rest-api-futures
 api_type: REST
-updated_at: 2026-12-19 18:59:55.008067
+updated_at: 2026-12-20 18:58:53.802534
 ---
 
 # Futures

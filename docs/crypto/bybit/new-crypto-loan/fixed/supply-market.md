@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/new-crypto-loan/fixed/supply-market
 api_type: REST
-updated_at: 2026-12-19 18:51:52.793629
+updated_at: 2026-12-20 18:51:05.562632
 ---
 
 # Get Lending Market

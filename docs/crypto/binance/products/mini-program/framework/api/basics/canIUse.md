@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/basics/canIUse
 api_type: Guide
-updated_at: 2026-12-19 18:48:26.600419
+updated_at: 2026-12-20 18:48:06.946362
 ---
 
 # bn.canIUse

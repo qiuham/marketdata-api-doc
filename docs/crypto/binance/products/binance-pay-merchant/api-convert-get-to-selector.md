@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-convert-get-to-selector
 api_type: Guide
-updated_at: 2026-12-19 18:34:20.162466
+updated_at: 2026-12-20 18:35:26.319239
 ---
 
 # List All Convert Pairs

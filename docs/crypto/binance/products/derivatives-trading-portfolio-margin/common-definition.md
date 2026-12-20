@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/derivatives-trading-portfolio-margin/common-definition
 api_type: Guide
-updated_at: 2026-12-19 18:31:13.660684
+updated_at: 2026-12-20 18:32:41.523080
 ---
 
 # Public API Definitions

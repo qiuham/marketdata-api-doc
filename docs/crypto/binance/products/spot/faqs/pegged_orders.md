@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/faqs/pegged_orders
 api_type: Guide
-updated_at: 2026-12-19 18:35:50.995994
+updated_at: 2026-12-20 18:36:48.030977
 ---
 
 # Pegged orders

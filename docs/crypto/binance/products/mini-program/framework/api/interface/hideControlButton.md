@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/interface/hideControlButton
 api_type: Guide
-updated_at: 2026-12-19 18:46:34.441873
+updated_at: 2026-12-20 18:46:25.787527
 ---
 
 # bn.hideControlButton

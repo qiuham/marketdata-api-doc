@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/wallet/private-get_transfers
 api_type: JSON-RPC
-updated_at: 2026-12-19 19:01:16.882099
+updated_at: 2026-12-20 19:00:11.038172
 ---
 
 # private/get_transfers

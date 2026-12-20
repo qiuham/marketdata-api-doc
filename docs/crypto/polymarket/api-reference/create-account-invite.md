@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/api-reference/create-account-invite'
-updated_at: 2026-12-19
+updated_at: 2026-12-20
 ---
 
 # Create Account Invite

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/market/corporate-action
 api_type: Market Data
-updated_at: 2026-12-19 18:51:37.853632
+updated_at: 2026-12-20 18:50:49.191692
 ---
 
 # Query Corporate Action

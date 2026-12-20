@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/block-trade/private-invalidate_block_trade_signature
 api_type: JSON-RPC
-updated_at: 2026-12-19 19:01:13.014815
+updated_at: 2026-12-20 19:00:06.587543
 ---
 
 # private/invalidate_block_trade_signature

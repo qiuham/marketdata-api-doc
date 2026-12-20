@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/web3-task-verification/on-chain-verification
 api_type: Guide
-updated_at: 2026-12-19 18:26:28.481880
+updated_at: 2026-12-20 18:28:34.063555
 ---
 
 # Binance Web3 ON-Chain API Specification

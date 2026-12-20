@@ -10,7 +10,7 @@ provider_name: Hyperliquid
 product: api
 product_id: hyperliquid
 source_url: 'https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint'
-updated_at: 2026-12-19
+updated_at: 2026-12-20
 ---
 
 # Info endpoint
@@ -1082,14 +1082,16 @@ Note that rewardHistory is for legacy rewards. Claimed rewards are now returned 
           "cross": "0.0004",
           "add": "0.00012",
           "spotCross": "0.0006",
-          "spotAdd": "0.0003"
+          "spotAdd": "0.0003",
+          "trialMinAccountValue": "1000.0"
         },
         ...
       ],
       "mm": [
         {
           "makerFractionCutoff": "0.005",
-          "add": "-0.00001"
+          "add": "-0.00001",
+          "trialMinAccountValue": "300000.0"
         },
         ...
       ]
@@ -1113,7 +1115,7 @@ Note that rewardHistory is for legacy rewards. Claimed rewards are now returned 
   "userSpotAddRate": "0.00028",
   "activeReferralDiscount": "0.0",
   "trial": null,
-  "feeTrialReward": "0.0",
+  "tokenToFeeTrialEscrow": [], // [token index, amount] pairs for every token with an escrowed fee trial amount
   "nextTrialAvailableTimestamp": null,
   "stakingLink": {
     "type": "tradingUser",
@@ -1497,6 +1499,37 @@ true
 
 ```json
 ["0x476fa87b4d3818f437f38f1263bee508d7672d82"]
+```
+
+{% endtab %}
+{% endtabs %}
+
+## Query a user's authentication state
+
+<mark style="color:green;">`POST`</mark> `https://api.hyperliquid.xyz/info`
+
+Returns the keys that sign a user's actions in addition to the key of the user's address.
+
+#### Headers
+
+| Name                                           | Type   | Description        |
+| ---------------------------------------------- | ------ | ------------------ |
+| Content-Type<mark style="color:red;">\*</mark> | String | "application/json" |
+
+#### Request Body
+
+| Name                                   | Type   | Description                                                          |
+| -------------------------------------- | ------ | -------------------------------------------------------------------- |
+| type<mark style="color:red;">\*</mark> | String | "userAuthState"                                                      |
+| user<mark style="color:red;">\*</mark> | String | hexadecimal format; e.g. 0x0000000000000000000000000000000000000000. |
+
+{% tabs %}
+{% tab title="200: OK" %}
+
+```json
+{
+  "slhPubKey": "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f" // SLH-DSA-SHA2-128s public key, 32 bytes in hexadecimal format; null if the user has not set one
+}
 ```
 
 {% endtab %}

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/routing/redirectTo
 api_type: Guide
-updated_at: 2026-12-19 18:43:58.271580
+updated_at: 2026-12-20 18:44:02.376722
 ---
 
 # bn.redirectTo

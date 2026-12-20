@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-submerchant-modify
 api_type: Guide
-updated_at: 2026-12-19 18:33:32.019731
+updated_at: 2026-12-20 18:34:44.004531
 ---
 
 # Modify SubMerchant

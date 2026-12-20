@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/derivatives/margin
 api_type: Guide
-updated_at: 2026-12-19 18:56:43.359986
+updated_at: 2026-12-20 18:55:44.303381
 ---
 
 # Spot Margin API Guide

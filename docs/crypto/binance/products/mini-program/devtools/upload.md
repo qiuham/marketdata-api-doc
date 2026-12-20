@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/devtools/upload
 api_type: Guide
-updated_at: 2026-12-19 18:37:42.158989
+updated_at: 2026-12-20 18:38:30.648946
 ---
 
 # Upload to mini program platform

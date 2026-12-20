@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/market-maker-protection
 api_type: Guide
-updated_at: 2026-12-19 19:01:05.717770
+updated_at: 2026-12-20 18:59:58.510469
 ---
 
 # Market Maker Protection (MMP) API Configuration

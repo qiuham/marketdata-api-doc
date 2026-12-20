@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/referral/referral-user-identity-profile
 api_type: REST
-updated_at: 2026-12-19 18:52:44.069255
+updated_at: 2026-12-20 18:51:30.515567
 ---
 
 # Get Referral User Identity Profile

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-copy-trading-get-my-lead-traders
 anchor_id: order-book-trading-copy-trading-get-my-lead-traders
 api_type: API
-updated_at: 2026-12-19 18:59:49.652118
+updated_at: 2026-12-20 18:58:48.831753
 ---
 
 # GET / My lead traders

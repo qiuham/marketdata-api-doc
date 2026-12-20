@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/deposit/submit-info
 api_type: REST
-updated_at: 2026-12-19 18:50:23.158959
+updated_at: 2026-12-20 18:49:30.948734
 ---
 
 # Submit Deposit Originator Info

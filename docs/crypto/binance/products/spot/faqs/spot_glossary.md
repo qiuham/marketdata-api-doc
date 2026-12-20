@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/faqs/spot_glossary
 api_type: Guide
-updated_at: 2026-12-19 18:35:42.982590
+updated_at: 2026-12-20 18:36:41.247787
 ---
 
 # SPOT API Glossary

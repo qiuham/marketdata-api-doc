@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/api-rate-limits
 api_type: Starbase
-updated_at: 2026-12-19 19:01:10.331792
+updated_at: 2026-12-20 19:00:03.398465
 ---
 
 # Starbase API Rate Limits

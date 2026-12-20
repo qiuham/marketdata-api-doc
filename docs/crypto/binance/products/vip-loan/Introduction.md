@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/vip-loan/Introduction
 api_type: Guide
-updated_at: 2026-12-19 18:27:21.424846
+updated_at: 2026-12-20 18:29:16.749725
 ---
 
 # Introduction

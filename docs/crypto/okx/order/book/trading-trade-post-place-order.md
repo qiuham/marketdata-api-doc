@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-trade-post-place-order
 anchor_id: order-book-trading-trade-post-place-order
 api_type: API
-updated_at: 2026-12-19 18:59:47.607739
+updated_at: 2026-12-20 18:58:46.864731
 ---
 
 # POST / Place order

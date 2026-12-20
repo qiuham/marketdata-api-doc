@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-grid-trading-ws-spot-grid-algo-orders-channel
 anchor_id: order-book-trading-grid-trading-ws-spot-grid-algo-orders-channel
 api_type: WebSocket
-updated_at: 2026-12-19 18:59:48.732714
+updated_at: 2026-12-20 18:58:47.985255
 ---
 
 # WS / Spot grid algo orders channel

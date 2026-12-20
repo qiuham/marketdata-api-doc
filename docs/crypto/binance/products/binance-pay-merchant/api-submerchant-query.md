@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-submerchant-query
 api_type: Guide
-updated_at: 2026-12-19 18:33:30.562396
+updated_at: 2026-12-20 18:34:42.602257
 ---
 
 # Query SubMerchant

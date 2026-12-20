@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/wallet/error-code
 api_type: Guide
-updated_at: 2026-12-19 18:27:01.746204
+updated_at: 2026-12-20 18:29:03.712813
 ---
 
 # Error Codes

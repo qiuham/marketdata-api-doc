@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/worker/createWorker
 api_type: Guide
-updated_at: 2026-12-19 18:43:30.771028
+updated_at: 2026-12-20 18:43:38.446129
 ---
 
 # bn.createWorker

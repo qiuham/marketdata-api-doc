@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/alpha/prediction/engine-status
 api_type: REST
-updated_at: 2026-12-19 18:50:05.426011
+updated_at: 2026-12-20 18:49:11.830793
 ---
 
 # Get Engine Status

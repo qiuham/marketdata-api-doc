@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/api-keys/generate-api-key'
-updated_at: 2026-12-19
+updated_at: 2026-12-20
 ---
 
 # Generate API Key

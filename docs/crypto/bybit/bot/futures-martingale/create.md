@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/bot/futures-martingale/create
 api_type: REST
-updated_at: 2026-12-19 18:50:38.044676
+updated_at: 2026-12-20 18:49:46.205924
 ---
 
 # Create Martingale Bot

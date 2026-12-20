@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/margin-trading/Introduction
 api_type: Guide
-updated_at: 2026-12-19 18:29:58.068130
+updated_at: 2026-12-20 18:31:33.815179
 ---
 
 # Introduction

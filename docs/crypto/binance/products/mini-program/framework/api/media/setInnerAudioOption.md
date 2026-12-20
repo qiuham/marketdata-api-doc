@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/media/setInnerAudioOption
 api_type: Guide
-updated_at: 2026-12-19 18:45:05.013221
+updated_at: 2026-12-20 18:45:03.560433
 ---
 
 # bn.setInnerAudioOption

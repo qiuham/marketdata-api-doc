@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/websocket/public/orderbook-rpi
 api_type: WebSocket
-updated_at: 2026-12-19 18:53:20.415174
+updated_at: 2026-12-20 18:52:09.792862
 ---
 
 # RPI Orderbook

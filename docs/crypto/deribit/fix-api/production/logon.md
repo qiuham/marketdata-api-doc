@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/logon
 api_type: FIX
-updated_at: 2026-12-19 19:01:07.825317
+updated_at: 2026-12-20 19:00:00.869009
 ---
 
 # Logon(A) (Production FIX API)

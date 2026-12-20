@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/media/createLottieContext
 api_type: Guide
-updated_at: 2026-12-19 18:45:19.977239
+updated_at: 2026-12-20 18:45:17.431048
 ---
 
 # bn.createLottieContext

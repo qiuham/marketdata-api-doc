@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/perps/learn-about-trading/markets/pre-ipo'
-updated_at: 2026-12-19
+updated_at: 2026-12-20
 ---
 
 # Pre-IPO Perps: Asset Specifications

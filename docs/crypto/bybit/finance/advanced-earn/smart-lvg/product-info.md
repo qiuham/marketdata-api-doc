@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/smart-lvg/product-info
 api_type: REST
-updated_at: 2026-12-19 18:51:10.976242
+updated_at: 2026-12-20 18:50:21.006067
 ---
 
 # Get Product Info

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/vip-and-institutional-vip-service/api/rest-api
 api_type: REST
-updated_at: 2026-12-19 18:49:05.178324
+updated_at: 2026-12-20 18:48:39.994463
 ---
 
 # VIP Service REST API

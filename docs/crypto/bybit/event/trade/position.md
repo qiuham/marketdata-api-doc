@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/event/trade/position
 api_type: Trading
-updated_at: 2026-12-19 18:50:56.757742
+updated_at: 2026-12-20 18:50:05.342195
 ---
 
 # Get Event Contract Position Info

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/account/set-margin-mode
 api_type: Account
-updated_at: 2026-12-19 18:49:58.480383
+updated_at: 2026-12-20 18:49:04.332531
 ---
 
 # Set Margin Mode
