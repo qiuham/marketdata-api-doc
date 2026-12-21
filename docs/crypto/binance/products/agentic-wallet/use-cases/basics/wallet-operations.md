@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/agentic-wallet/use-cases/basics/wallet-operations
 api_type: Guide
-updated_at: 2026-12-20 18:43:35.343755
+updated_at: 2026-12-21 18:44:58.466693
 ---
 
 # Wallet Operations

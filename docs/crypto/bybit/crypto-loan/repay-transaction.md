@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/crypto-loan/repay-transaction
 api_type: REST
-updated_at: 2026-12-20 18:49:59.699965
+updated_at: 2026-12-21 18:51:28.946409
 ---
 
 # Get Loan Repayment History

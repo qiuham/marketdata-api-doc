@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/announcements/general-info
 api_type: Guide
-updated_at: 2026-12-20 18:35:38.512713
+updated_at: 2026-12-21 18:36:12.965238
 ---
 
 # WebSocket API Basic Information

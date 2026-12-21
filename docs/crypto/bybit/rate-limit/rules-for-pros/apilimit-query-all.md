@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/rate-limit/rules-for-pros/apilimit-query-all
 api_type: REST
-updated_at: 2026-12-20 18:51:28.589784
+updated_at: 2026-12-21 18:52:34.169054
 ---
 
 # Get All Rate Limits

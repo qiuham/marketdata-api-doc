@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/staking/change-log
 api_type: Changelog
-updated_at: 2026-12-20 18:29:56.531570
+updated_at: 2026-12-21 18:29:53.654501
 ---
 
 # Change Log

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/hk-stocks/websocket-streams-general-info
 api_type: WebSocket
-updated_at: 2026-12-20 18:31:52.170082
+updated_at: 2026-12-21 18:32:02.317460
 ---
 
 # WebSocket Streams — General Info

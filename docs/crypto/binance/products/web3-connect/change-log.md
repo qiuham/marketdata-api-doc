@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/web3-connect/change-log
 api_type: Changelog
-updated_at: 2026-12-20 18:28:52.245807
+updated_at: 2026-12-21 18:28:45.306413
 ---
 
 # Change Log

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/earn/hold-to-earn/yield-history
 api_type: REST
-updated_at: 2026-12-20 18:50:32.419711
+updated_at: 2026-12-21 18:51:52.361833
 ---
 
 # Get Airdrop Daily PnL Records

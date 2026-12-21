@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data-rest-api-get-mark-price-candlesticks-history
 anchor_id: public-data-rest-api-get-mark-price-candlesticks-history
 api_type: REST
-updated_at: 2026-12-20 18:58:51.116615
+updated_at: 2026-12-21 18:58:55.665931
 ---
 
 # Get mark price candlesticks history

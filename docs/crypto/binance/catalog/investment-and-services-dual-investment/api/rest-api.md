@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/investment-and-services-dual-investment/api/rest-api
 api_type: REST
-updated_at: 2026-12-20 18:48:43.751390
+updated_at: 2026-12-21 18:50:33.932710
 ---
 
 # Dual Investment REST API

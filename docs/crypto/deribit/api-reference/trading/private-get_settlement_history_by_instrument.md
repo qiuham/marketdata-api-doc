@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/trading/private-get_settlement_history_by_instrument
 api_type: JSON-RPC
-updated_at: 2026-12-20 19:00:09.914927
+updated_at: 2026-12-21 19:00:33.333618
 ---
 
 # private/get_settlement_history_by_instrument
@@ -12,7 +12,9 @@ updated_at: 2026-12-20 19:00:09.914927
 > Use this file to discover all available pages before exploring further.
 
 
-> Retrieves settlement, delivery, and bankruptcy events for a specific instrument that have affected your account.
+> Retrieves settlement, delivery, and exercise events for a specific instrument that have affected your account.
+
+**Account values:** `position`, `profit_loss` and `funding` are your account's own values. `session_profit_loss` is the exception: it is a platform-wide value, the same on every record from the same settlement session.
 
 **Settlement vs. delivery:** Settlement is a daily event (at 08:00 UTC) for futures and perpetual positions that converts unrealized profit and loss into realized profit and loss. Option positions do not settle. Delivery is a one-time event that occurs when a futures or options contract expires — any remaining open position is closed at the delivery price. Delivery does not apply to perpetual or spot instruments. Both events take place at 08:00 UTC, which is why they are sometimes conflated.
 
@@ -75,8 +77,14 @@ paths:
         - Trading
         - Private
       description: >+
-        Retrieves settlement, delivery, and bankruptcy events for a specific
+        Retrieves settlement, delivery, and exercise events for a specific
         instrument that have affected your account.
+
+
+        **Account values:** `position`, `profit_loss` and `funding` are your
+        account's own values. `session_profit_loss` is the exception: it is a
+        platform-wide value, the same on every record from the same settlement
+        session.
 
 
         **Settlement vs. delivery:** Settlement is a daily event (at 08:00 UTC)
@@ -168,7 +176,7 @@ paths:
                       settlements:
                         - type: settlement
                           timestamp: 1550475692526
-                          session_profit_loss: 0.038358299
+                          session_profit_loss: 1289.267632868
                           profit_loss: -0.001783937
                           position: -66
                           mark_price: 121.67
@@ -212,7 +220,8 @@ components:
         loss into realized profit and loss (option positions do not settle).
         `delivery`: one-time expiration of a futures or options contract at
         08:00 UTC, closing any remaining open position at the delivery price
-        (does not apply to perpetual or spot instruments). `bankruptcy`.
+        (does not apply to perpetual or spot instruments). `bankruptcy`:
+        historical only; no longer produced.
     timestamp:
       example: 1536569522277
       type: integer
@@ -234,7 +243,7 @@ components:
             settlements:
               type: array
               items:
-                $ref: '#/components/schemas/settlement'
+                $ref: '#/components/schemas/user_settlement'
           required:
             - continuation
             - settlements
@@ -247,76 +256,95 @@ components:
       example: xY7T6cutS3t2B9YtaDkE6TS379oKnkzTvmEDUnEUP2Msa9xKWNNaT
       type: string
       description: Continuation token for pagination.
-    settlement:
+    user_settlement:
       properties:
         funding:
           example: -0.000002511
           type: number
-          description: funding (in base currency ; settlement for perpetual product only)
+          description: >-
+            Funding paid or received by the user in the settlement session (in
+            settlement currency). Present only on `settlement` records of
+            perpetual instruments.
         funded:
           example: 0
           type: number
-          description: funded amount (bankruptcy only)
+          description: >-
+            funded amount (historical `bankruptcy` records only; no longer
+            produced)
         index_price:
           example: 11008.37
           type: number
           description: >-
-            underlying index price at time of event (in quote currency;
-            settlement and delivery only)
+            Underlying index price at the time of the event (in quote currency).
+            For `delivery` and `exercise`, the delivery price. Settlement,
+            delivery and exercise only.
         instrument_name:
           example: BTC-30MAR18
           type: string
-          description: instrument name (settlement and delivery only)
+          description: Instrument name (settlement, delivery and exercise only)
         mark_price:
           example: 11000
           type: number
           description: >-
-            mark price for at the settlement time (in quote currency; settlement
-            and delivery only)
+            Mark price at the settlement time (in quote currency). For
+            `delivery` and `exercise`, the price at which the position was
+            closed. Settlement, delivery and exercise only.
         position:
           example: 1000
           type: number
-          description: position size (in quote currency; settlement and delivery only)
+          description: >-
+            The user's position size in the instrument at the time of the event.
+            For futures, in quote currency; for options, in contracts. Negative
+            for short positions. Settlement, delivery and exercise only.
         profit_loss:
-          example: 0
+          example: -0.001783937
           type: number
           description: >-
-            Platform-wide aggregate realized profit and loss for this settlement
-            event, in base currency. This is the sum of the realized P&L of
-            every position holder at the settlement or delivery price — it is
-            **not** a per-account value. Present for `settlement` and `delivery`
-            types only.
+            The user's profit and loss in this instrument from this event, in
+            the instrument's settlement currency. For `settlement`, the P&L from
+            the change in mark price since the previous settlement (or since the
+            position was opened, if later); funding is reported separately in
+            `funding`. For `delivery` and `exercise`, the P&L from closing the
+            position at the delivery price. Settlement, delivery and exercise
+            only.
         session_bankruptcy:
           example: 0.001160788
           type: number
-          description: value of session bankruptcy (in base currency; bankruptcy only)
+          description: >-
+            value of session bankruptcy (in base currency; historical
+            `bankruptcy` records only; no longer produced)
         session_profit_loss:
-          example: 0.001160788
+          example: 4587.697221535
           type: number
           description: >-
-            Platform-wide aggregate total session profit and loss for this
-            settlement event, in base currency. This is the sum of each position
-            holder's session P&L (combining realized and unrealized components)
-            across all users who held positions in the instrument — it is
-            **not** a per-account value.
+            Platform-wide value, **not** the user's P&L: the total profit of all
+            accounts that ended the settlement session with a net profit, in
+            settlement currency. Each account's P&L is netted across all
+            instruments settled in the session, and accounts with a net loss are
+            excluded. The same value is returned on every record from the same
+            session. The user's own result is in `profit_loss`.
         session_tax:
           example: -0.001160788
           type: number
-          description: total amount of paid taxes/fees (in base currency; bankruptcy only)
+          description: >-
+            total amount of paid taxes/fees (in base currency; historical
+            `bankruptcy` records only; no longer produced)
         session_tax_rate:
           example: 0.000103333
           type: number
-          description: rate of paid taxes/fees (in base currency; bankruptcy only)
+          description: >-
+            rate of paid taxes/fees (in base currency; historical `bankruptcy`
+            records only; no longer produced)
         socialized:
           example: -0.001160788
           type: number
           description: >-
-            the amount of the socialized losses (in base currency; bankruptcy
-            only)
+            the amount of the socialized losses (in base currency; historical
+            `bankruptcy` records only; no longer produced)
         timestamp:
           $ref: '#/components/schemas/timestamp'
         type:
-          $ref: '#/components/schemas/settlement_type'
+          $ref: '#/components/schemas/settlement_event_type'
       required:
         - type
         - timestamp
@@ -324,8 +352,24 @@ components:
         - position
         - instrument_name
         - index_price
-        - funding
       type: object
+    settlement_event_type:
+      enum:
+        - settlement
+        - delivery
+        - exercise
+        - bankruptcy
+      type: string
+      description: >-
+        The type of settlement event. `settlement`: daily settlement of futures
+        and perpetual positions at 08:00 UTC, converting unrealized profit and
+        loss into realized profit and loss (option positions do not settle).
+        `delivery`: one-time expiration of a futures or options contract at
+        08:00 UTC, closing any remaining open position at the delivery price
+        (does not apply to perpetual or spot instruments). `exercise`:
+        expiration of an option on a futures contract, delivered into a position
+        in the underlying future; it cannot be used as the `type` filter.
+        `bankruptcy`: historical only; no longer produced.
 
 ````
 

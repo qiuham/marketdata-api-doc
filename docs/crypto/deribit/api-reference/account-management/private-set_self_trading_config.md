@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-set_self_trading_config
 api_type: JSON-RPC
-updated_at: 2026-12-20 19:00:05.508417
+updated_at: 2026-12-21 19:00:29.537665
 ---
 
 # private/set_self_trading_config

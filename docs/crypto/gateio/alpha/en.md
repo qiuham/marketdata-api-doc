@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/alpha/en
 api_type: Trading
-updated_at: 2026-12-20 18:56:14.224335
+updated_at: 2026-12-21 18:56:19.994853
 ---
 
 # Gate Alpha API v1.1.1

@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/classic/sdk/node
 api_type: Guide
-updated_at: 2026-12-20 19:00:36.585960
+updated_at: 2026-12-21 19:01:02.381352
 ---
 
 # Node.js

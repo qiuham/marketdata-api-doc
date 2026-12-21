@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/openservice/create-sku-in-audit
 api_type: Guide
-updated_at: 2026-12-20 18:38:03.230396
+updated_at: 2026-12-21 18:38:50.853360
 ---
 
 # CreateSKUInAudit

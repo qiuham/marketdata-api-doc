@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-set-risk-offset-amount
 anchor_id: trading-account-rest-api-set-risk-offset-amount
 api_type: REST
-updated_at: 2026-12-20 18:58:45.353462
+updated_at: 2026-12-21 18:58:49.880038
 ---
 
 # Set risk offset amount

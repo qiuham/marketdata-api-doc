@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-get-account-risk-state
 anchor_id: trading-account-rest-api-get-account-risk-state
 api_type: REST
-updated_at: 2026-12-20 18:58:45.273373
+updated_at: 2026-12-21 18:58:49.799346
 ---
 
 # Get account risk state

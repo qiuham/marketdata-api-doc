@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/institutional-loan
 api_type: REST
-updated_at: 2026-12-20 19:01:59.569953
+updated_at: 2026-12-21 19:02:32.856526
 ---
 
 # Institutional Loan

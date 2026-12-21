@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/account/set-delta-mode
 api_type: Account
-updated_at: 2026-12-20 18:49:02.635954
+updated_at: 2026-12-21 18:50:48.803050
 ---
 
 # Set Delta Neutral Mode

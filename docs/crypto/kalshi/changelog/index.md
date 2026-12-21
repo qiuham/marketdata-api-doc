@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/changelog/index'
-updated_at: 2026-12-20
+updated_at: 2026-12-21
 ---
 
 # API Changelog
@@ -26,6 +26,17 @@ Predictions and Margin exchanges. Use the entry tags to filter by API
 surface (`REST`, `WebSocket`, `FIX`) or exchange (`Predictions`, `Margin`).
 FIX API changes, previously tracked on a separate page, now live here under
 the `FIX` tag.
+
+**January 7, 2027**
+
+After the January 7 release, `balance_available_fp` on
+[Get Settlement Balance](https://docs.kalshi.com/api-reference/get-settlement-balance.md) and
+`settlement_balance_fp` in settlement estimates will include the cash backing
+maintenance margin, so from then on stop adding maintenance margin back to
+them. Withdrawals must still leave enough for maintenance margin and any
+estimated settlement payment. Obligation `amount_fp` and estimate
+`total_amount_fp` will exclude maintenance margin changes, which are still
+reported separately. The matching `_centicents` fields change the same way.
 
 **December 24, 2026**
 

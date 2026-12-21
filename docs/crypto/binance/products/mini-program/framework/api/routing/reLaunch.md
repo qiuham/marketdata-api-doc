@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/routing/reLaunch
 api_type: Guide
-updated_at: 2026-12-20 18:44:03.804705
+updated_at: 2026-12-21 18:45:29.406434
 ---
 
 # bn.reLaunch

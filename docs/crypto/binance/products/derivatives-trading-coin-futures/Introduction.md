@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/Introduction
 api_type: Guide
-updated_at: 2026-12-20 18:33:05.935333
+updated_at: 2026-12-21 18:33:24.514146
 ---
 
 # Introduction

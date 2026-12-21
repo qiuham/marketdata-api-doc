@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/websocket/sbe/sbe-trade
 api_type: SBE
-updated_at: 2026-12-20 19:01:36.008922
+updated_at: 2026-12-21 19:02:06.159608
 ---
 
 # SBE Public Trade Integration Guide

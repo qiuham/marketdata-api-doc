@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/derivatives-trading-options/quick-start
 api_type: Guide
-updated_at: 2026-12-20 18:32:47.462536
+updated_at: 2026-12-21 18:33:03.649688
 ---
 
 # Quick Start

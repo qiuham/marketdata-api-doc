@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-get-instruments
 anchor_id: trading-account-rest-api-get-instruments
 api_type: REST
-updated_at: 2026-12-20 18:58:44.995505
+updated_at: 2026-12-21 18:58:49.516594
 ---
 
 # Get instruments

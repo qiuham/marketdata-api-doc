@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-get_subaccounts_details
 api_type: JSON-RPC
-updated_at: 2026-12-20 19:00:04.833702
+updated_at: 2026-12-21 19:00:29.108959
 ---
 
 # private/get_subaccounts_details

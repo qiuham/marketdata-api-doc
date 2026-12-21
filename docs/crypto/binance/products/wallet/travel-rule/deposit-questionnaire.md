@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/wallet/travel-rule/deposit-questionnaire
 api_type: Guide
-updated_at: 2026-12-20 18:36:08.451847
+updated_at: 2026-12-21 18:36:45.879812
 ---
 
 # Deposit Questionnaire Contents (for existing local entities)

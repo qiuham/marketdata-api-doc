@@ -10,14 +10,14 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/home/mcp'
-updated_at: 2026-12-20
+updated_at: 2026-12-21
 ---
 
 # MCP server
 
 > Give AI agents Kraken CLI commands as tools through the kraken-mcp Model Context Protocol server
 
-kraken-cli ships a [Model Context Protocol](https://modelcontextprotocol.io) server, `kraken-mcp`, over stdio. It serves 155 of the CLI's commands as MCP tools that any MCP-compatible AI agent can call: Grok Bot, Claude, Cursor, Codex, GitHub Copilot, Windsurf, and others. Tool calls run through the same command path as the CLI, with the same error handling and rate-limit behavior.
+kraken-cli ships a [Model Context Protocol](https://modelcontextprotocol.io) server, `kraken-mcp`, over stdio. It serves 155 of the CLI's commands as MCP tools that any MCP-compatible AI agent can call: Grok Bot, Claude, Grok Build (formerly Cursor), Codex, GitHub Copilot, Windsurf, and others. Tool calls run through the same command path as the CLI, with the same error handling and rate-limit behavior.
 
 Streams (WebSocket feeds, recording, replay, session start), interactive commands, and the local credential commands `auth set`, `auth switch` and `auth reset` stay CLI-only. A tool call is one request and one response; a stream never returns. Run streams with the CLI, for example `kraken record`, and read the results back with tools such as `kraken_tape_list` and `kraken_explain_pnl`, or `kraken_session_show` with the `workspace` service.
 
@@ -110,9 +110,9 @@ This starts the server with market data, paper trading, and the feedback tool, w
 >
 > Restart Claude Desktop to pick up the change.
 
-> [tab] Cursor
+> [tab] Grok Build
 >
-> Create or edit `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` in your project:
+> Grok Build, formerly Cursor, still reads Cursor's MCP config files ([Grok Build MCP docs](https://docs.grok.com/build/agents-window/mcp)). Create or edit `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` in your project:
 >
 > ```json theme={null}
 > {
@@ -125,7 +125,7 @@ This starts the server with market data, paper trading, and the feedback tool, w
 > }
 > ```
 >
-> Reload the Cursor window after saving.
+> Reload the Grok Build window after saving.
 
 > [tab] VS Code (Copilot)
 >

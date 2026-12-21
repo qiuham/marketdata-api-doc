@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/classic/websocket/contract/private/Account-Channel
 api_type: WebSocket
-updated_at: 2026-12-20 19:00:39.668828
+updated_at: 2026-12-21 19:01:05.933729
 ---
 
 # Account channel

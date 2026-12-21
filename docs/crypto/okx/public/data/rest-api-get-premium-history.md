@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data-rest-api-get-premium-history
 anchor_id: public-data-rest-api-get-premium-history
 api_type: REST
-updated_at: 2026-12-20 18:58:51.075926
+updated_at: 2026-12-21 18:58:55.624901
 ---
 
 # Get premium history

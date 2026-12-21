@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/spot-margin-uta/get-trade-auto-repay
 api_type: REST
-updated_at: 2026-12-20 18:51:48.701429
+updated_at: 2026-12-21 18:52:52.891496
 ---
 
 # Get Trade Auto Repay

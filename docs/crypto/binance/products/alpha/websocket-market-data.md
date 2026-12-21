@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/alpha/websocket-market-data
 api_type: WebSocket
-updated_at: 2026-12-20 18:35:42.425570
+updated_at: 2026-12-21 18:36:17.403026
 ---
 
 # WebSocket Market Data API

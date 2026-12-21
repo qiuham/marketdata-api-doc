@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/wallet/private-cancel_transfer_by_id
 api_type: JSON-RPC
-updated_at: 2026-12-20 19:00:10.561298
+updated_at: 2026-12-21 19:00:33.826702
 ---
 
 # private/cancel_transfer_by_id

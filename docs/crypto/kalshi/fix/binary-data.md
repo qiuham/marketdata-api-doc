@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/fix/binary-data'
-updated_at: 2026-12-20
+updated_at: 2026-12-21
 ---
 
 # Binary FIX sessions

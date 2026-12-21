@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#funding-account-rest-api-get-funds-transfer-state
 anchor_id: funding-account-rest-api-get-funds-transfer-state
 api_type: REST
-updated_at: 2026-12-20 18:58:52.032536
+updated_at: 2026-12-21 18:58:56.570934
 ---
 
 # Get funds transfer state

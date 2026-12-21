@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/sbe/sbe-basic-info
 api_type: REST
-updated_at: 2026-12-20 18:51:42.987932
+updated_at: 2026-12-21 18:52:48.965123
 ---
 
 # SBE Basic Information

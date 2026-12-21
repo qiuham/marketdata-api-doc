@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-delete_member
 api_type: JSON-RPC
-updated_at: 2026-12-20 19:00:04.190879
+updated_at: 2026-12-21 19:00:28.918605
 ---
 
 # private/delete_member

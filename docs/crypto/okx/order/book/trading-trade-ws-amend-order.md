@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-trade-ws-amend-order
 anchor_id: order-book-trading-trade-ws-amend-order
 api_type: WebSocket
-updated_at: 2026-12-20 18:58:47.354627
+updated_at: 2026-12-21 18:58:51.857740
 ---
 
 # WS / Amend order

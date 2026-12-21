@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/convert/create-convert-quote
 api_type: Trading
-updated_at: 2026-12-20 18:55:41.734559
+updated_at: 2026-12-21 18:55:46.777780
 ---
 
 # Create Convert Quote

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-recurring-buy-post-add-investment
 anchor_id: order-book-trading-recurring-buy-post-add-investment
 api_type: API
-updated_at: 2026-12-20 18:58:48.585313
+updated_at: 2026-12-21 18:58:53.100749
 ---
 
 # POST / Add investment

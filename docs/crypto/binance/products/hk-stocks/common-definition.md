@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/hk-stocks/common-definition
 api_type: Guide
-updated_at: 2026-12-20 18:31:57.717968
+updated_at: 2026-12-21 18:32:07.837551
 ---
 
 # Common Definition

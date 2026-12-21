@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-market-data-get-option-trades
 anchor_id: order-book-trading-market-data-get-option-trades
 api_type: API
-updated_at: 2026-12-20 18:58:49.124511
+updated_at: 2026-12-21 18:58:53.639644
 ---
 
 # GET / Option trades

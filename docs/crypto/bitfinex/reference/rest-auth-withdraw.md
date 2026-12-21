@@ -10,7 +10,7 @@ provider_name: Bitfinex
 product: api
 product_id: bitfinex
 source_url: 'https://docs.bitfinex.com/reference/rest-auth-withdraw'
-updated_at: 2026-12-20
+updated_at: 2026-12-21
 ---
 
 # Withdrawal
@@ -36,27 +36,31 @@ Allows you to request a withdrawal from one of your wallets.
 | USDT     | Tether(USD) on Ethereum            | tetheruse      |
 | USDT     | Tether(USD) on Tron                | tetherusx      |
 | USDT     | Tether(USD) on Liquid              | tetherusl      |
-| USDT     | Tether(USD) on Omni                | tetheruso      |
 | USDT     | Tether(USD) on Solana              | tetherusdtsol  |
 | USDT     | Tether(USD) on Avalanche (C Chain) | tetherusdtavax |
-| USDT     | Tether(USD) on Algorand            | tetherusdtalg  |
 | USDT     | Tether(USD) on Polkadot            | tetherusdtdot  |
-| USDT     | Tether(USD) on Kusama              | tetherusdtksm  |
-| USDT     | Tether(USD) on EOS                 | tetheruss      |
 | USDT     | Tether(USD) on NEAR                | tetherusdtnear |
-| USDT     | Tether(USD) on Polygon             | tetherusdtply  |
-| USDT     | Tether(USD) on Bitcoin Cash        | tetherusdtbch  |
 | USDT     | Tether(USD) on Tezos               | tetherusdtxtz  |
-| USDT     | Tether(USD) on KAVA                | tetherusdtkava |
-| USDT     | Tether(USD) on zkSync              | tetherusdtzk   |
+| USDT     | Tether(USD) on Cosmos              | tetherusdtkava |
 | USDT     | Tether(USD) on Celo                | tetherusdtcelo |
 | USDT     | Tether(USD) on Toncoin             | tetherusdtton  |
+| USDT     | Tether(USD) on Aptos               | thetersusdtapt |
+| USDT     | Tether(USD) on KAIA                | tetherusdtkaia |
 | EURT     | Tether(EUR) on Ethereum            | tethereue      |
-| CNHT     | Tether(CNH) on Ethereum            | tethercnhte    |
-| CNHT     | Tether(CNH) on Huobi Token         | tethercnhtx    |
 | XAUT     | Tether(XAU) on Ethereum            | tetherxaute    |
-| XAUT     | Tether(XAU) on zkSync              | tetherxautzk   |
 | MXNT     | Tether(MXN) on Ethereum            | tethermxnte    |
+| USDT0    | USDT0 on Arbitrum                  | USDT0ARB       |
+| USDT0    | USDT0 on Ink                       | USDT0INK       |
+| USDT0    | USDT0 on Optimism                  | USDT0OPX       |
+| USDT0    | USDT0 on Polygon                   | USDT0POL       |
+| USDT0    | USDT0 on Stable                    | USDT0STABLE    |
+| USDT0    | USDT0 on Plasma                    | USDT0XPL       |
+| XAUT0    | XAUT0 on Plasma                    | XAUT0XPL       |
+| XAUT0    | XAUT0 on Celo                      | XAUT0CELO      |
+| XAUT0    | XAUT0 on Ton                       | XAUT0TON       |
+| XAUT0    | XAUT0 on Solana                    | XAUT0SOL       |
+
+<br />
 
 #### Response data
 
@@ -350,8 +354,7 @@ Allows you to request a withdrawal from one of your wallets.
               }
             }
           }
-        },
-        "deprecated": false
+        }
       }
     }
   },

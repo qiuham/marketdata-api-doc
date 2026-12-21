@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data-rest-api-get-option-market-data
 anchor_id: public-data-rest-api-get-option-market-data
 api_type: REST
-updated_at: 2026-12-20 18:58:50.989791
+updated_at: 2026-12-21 18:58:55.536447
 ---
 
 # Get option market data

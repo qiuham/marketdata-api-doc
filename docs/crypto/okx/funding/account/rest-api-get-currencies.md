@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#funding-account-rest-api-get-currencies
 anchor_id: funding-account-rest-api-get-currencies
 api_type: REST
-updated_at: 2026-12-20 18:58:51.987260
+updated_at: 2026-12-21 18:58:56.525725
 ---
 
 # Get currencies

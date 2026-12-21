@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/institutional/api-reference/prime-fix/sl'
-updated_at: 2026-12-20
+updated_at: 2026-12-21
 ---
 
 # Security List

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/onchainpay-x402/quick-start
 api_type: Guide
-updated_at: 2026-12-20 18:30:53.944558
+updated_at: 2026-12-21 18:30:58.521710
 ---
 
 # Quick Start

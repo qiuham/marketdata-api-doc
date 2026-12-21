@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/Form
 api_type: Guide
-updated_at: 2026-12-20 18:42:49.695562
+updated_at: 2026-12-21 18:44:09.844907
 ---
 
 # Form

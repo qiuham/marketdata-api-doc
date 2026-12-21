@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/perpetuals/list-perpetuals-positions
 api_type: REST
-updated_at: 2026-12-20 18:55:43.244530
+updated_at: 2026-12-21 18:55:47.940070
 ---
 
 # List Perpetuals Positions

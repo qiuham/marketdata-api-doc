@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/openapi.yaml'
-updated_at: 2026-12-20
+updated_at: 2026-12-21
 ---
 
 # openapi.yaml
@@ -2559,7 +2559,7 @@ paths:
     post:
       operationId: AcceptBlockTradeProposal
       summary: Accept Block Trade Proposal
-      description: ' Endpoint for accepting a block trade proposal. The caller accepts as whichever side it is named on, and may book that side onto any of its own subaccounts, including one the proposal did not name. Without a subaccount, the side keeps the one the proposal named. A side that has already accepted may accept again to move to another subaccount until the trade executes. The trade executes once both sides have accepted. A proposal that is no longer pending returns 409, and a pending proposal past its expiration returns 400 with code `expired`.'
+      description: ' Endpoint for accepting a block trade proposal. The caller accepts as whichever side it is named on, and may book that side onto any of its own subaccounts, including one the proposal did not name. Without a subaccount, the side keeps the one the proposal named. A side that has already accepted may accept again to move to another subaccount until the trade executes. The trade executes once both sides have accepted. A proposal that is no longer pending returns 409, and a pending proposal past its expiration returns 400 with code `expired`. Before the trade executes, accepting or moving to another subaccount may return 400 with code `insufficient_balance`. A refused move leaves the previous acceptance in effect. Accepting reserves no funds, and execution checks both sides.'
       tags:
         - communications
       security:

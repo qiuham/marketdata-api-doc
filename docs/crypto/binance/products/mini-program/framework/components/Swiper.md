@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/Swiper
 api_type: Guide
-updated_at: 2026-12-20 18:42:16.012103
+updated_at: 2026-12-21 18:43:32.960039
 ---
 
 # swiper

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/onchainpay-x402/b402-bazaar
 api_type: Guide
-updated_at: 2026-12-20 18:30:59.488167
+updated_at: 2026-12-21 18:31:04.189546
 ---
 
 # B402 Bazaar

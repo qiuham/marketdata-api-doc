@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/wallet/private-get_current_deposit_address
 api_type: JSON-RPC
-updated_at: 2026-12-20 19:00:10.890000
+updated_at: 2026-12-21 19:00:34.234926
 ---
 
 # private/get_current_deposit_address

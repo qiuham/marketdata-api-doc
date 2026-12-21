@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/otc/bind-uid
 api_type: REST
-updated_at: 2026-12-20 18:51:17.130066
+updated_at: 2026-12-21 18:52:25.682114
 ---
 
 # Bind Or Unbind UID

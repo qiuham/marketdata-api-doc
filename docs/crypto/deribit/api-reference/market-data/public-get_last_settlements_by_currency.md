@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-get_last_settlements_by_currency
 api_type: JSON-RPC
-updated_at: 2026-12-20 19:00:07.842380
+updated_at: 2026-12-21 19:00:31.609256
 ---
 
 # public/get_last_settlements_by_currency
@@ -249,7 +249,8 @@ components:
         loss into realized profit and loss (option positions do not settle).
         `delivery`: one-time expiration of a futures or options contract at
         08:00 UTC, closing any remaining open position at the delivery price
-        (does not apply to perpetual or spot instruments). `bankruptcy`.
+        (does not apply to perpetual or spot instruments). `bankruptcy`:
+        historical only; no longer produced.
     timestamp:
       example: 1536569522277
       type: integer
@@ -271,7 +272,7 @@ components:
             settlements:
               type: array
               items:
-                $ref: '#/components/schemas/settlement'
+                $ref: '#/components/schemas/public_settlement'
           required:
             - continuation
             - settlements
@@ -284,12 +285,12 @@ components:
       example: xY7T6cutS3t2B9YtaDkE6TS379oKnkzTvmEDUnEUP2Msa9xKWNNaT
       type: string
       description: Continuation token for pagination.
-    settlement:
+    public_settlement:
       properties:
         funding:
           example: -0.000002511
           type: number
-          description: funding (in base currency ; settlement for perpetual product only)
+          description: funding (in base currency; settlement for perpetual product only)
         funded:
           example: 0
           type: number
@@ -308,8 +309,8 @@ components:
           example: 11000
           type: number
           description: >-
-            mark price for at the settlement time (in quote currency; settlement
-            and delivery only)
+            mark price at the settlement time (in quote currency; settlement and
+            delivery only)
         position:
           example: 1000
           type: number

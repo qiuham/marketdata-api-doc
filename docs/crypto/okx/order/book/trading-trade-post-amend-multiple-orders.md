@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-trade-post-amend-multiple-orders
 anchor_id: order-book-trading-trade-post-amend-multiple-orders
 api_type: API
-updated_at: 2026-12-20 18:58:46.929640
+updated_at: 2026-12-21 18:58:51.512908
 ---
 
 # POST / Amend multiple orders

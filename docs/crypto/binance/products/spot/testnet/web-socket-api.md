@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/testnet/web-socket-api
 api_type: WebSocket
-updated_at: 2026-12-20 18:36:17.411126
+updated_at: 2026-12-21 18:36:56.456896
 ---
 
 # Public WebSocket API for Binance SPOT Testnet

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#sub-account-rest-api-set-permission-of-transfer-out
 anchor_id: sub-account-rest-api-set-permission-of-transfer-out
 api_type: REST
-updated_at: 2026-12-20 18:58:52.592322
+updated_at: 2026-12-21 18:58:57.138214
 ---
 
 # Set permission of transfer out

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/collection-notification
 api_type: Guide
-updated_at: 2026-12-20 18:34:27.603404
+updated_at: 2026-12-21 18:34:53.897434
 ---
 
 # Collection Notification

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/pwm/customize-plan/create
 api_type: REST
-updated_at: 2026-12-20 18:50:36.088929
+updated_at: 2026-12-21 18:51:54.956467
 ---
 
 # Create Customize Investment Plan

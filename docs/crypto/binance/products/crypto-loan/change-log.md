@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/crypto-loan/change-log
 api_type: Changelog
-updated_at: 2026-12-20 18:33:12.796198
+updated_at: 2026-12-21 18:33:31.848296
 ---
 
 # Change Log

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/common/derivatives-trading/futures-data/general-info
 api_type: Guide
-updated_at: 2026-12-20 18:43:26.011934
+updated_at: 2026-12-21 18:44:48.190184
 ---
 
 # General Info

@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/classic/websocket/margin/isolated/private/Margin-isolated-account-assets
 api_type: WebSocket
-updated_at: 2026-12-20 19:00:48.818563
+updated_at: 2026-12-21 19:01:15.860215
 ---
 
 # Isolated-Margin Account Channel

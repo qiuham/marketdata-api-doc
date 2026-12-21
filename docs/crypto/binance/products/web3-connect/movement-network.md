@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/web3-connect/movement-network
 api_type: Guide
-updated_at: 2026-12-20 18:28:47.025966
+updated_at: 2026-12-21 18:28:39.784916
 ---
 
 # Movement Network

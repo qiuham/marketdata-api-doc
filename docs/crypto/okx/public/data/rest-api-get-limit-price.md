@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data-rest-api-get-limit-price
 anchor_id: public-data-rest-api-get-limit-price
 api_type: REST
-updated_at: 2026-12-20 18:58:50.979009
+updated_at: 2026-12-21 18:58:55.525566
 ---
 
 # Get limit price

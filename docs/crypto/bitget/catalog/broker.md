@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/broker
 api_type: REST
-updated_at: 2026-12-20 19:01:36.897833
+updated_at: 2026-12-21 19:02:07.772381
 ---
 
 # Broker

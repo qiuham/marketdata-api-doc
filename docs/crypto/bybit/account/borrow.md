@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/account/borrow
 api_type: Account
-updated_at: 2026-12-20 18:48:57.216081
+updated_at: 2026-12-21 18:50:44.988931
 ---
 
 # Manual Borrow

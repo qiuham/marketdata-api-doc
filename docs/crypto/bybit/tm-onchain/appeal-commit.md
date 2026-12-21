@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/tm-onchain/appeal-commit
 api_type: REST
-updated_at: 2026-12-20 18:51:56.077807
+updated_at: 2026-12-21 18:52:58.221495
 ---
 
 # Commit Appeal

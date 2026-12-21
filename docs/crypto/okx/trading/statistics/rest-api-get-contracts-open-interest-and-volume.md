@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-statistics-rest-api-get-contracts-open-interest-and-volume
 anchor_id: trading-statistics-rest-api-get-contracts-open-interest-and-volume
 api_type: REST
-updated_at: 2026-12-20 18:58:51.619886
+updated_at: 2026-12-21 18:58:56.165060
 ---
 
 # Get contracts open interest and volume

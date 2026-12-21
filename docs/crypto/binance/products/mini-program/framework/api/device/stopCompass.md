@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/device/stopCompass
 api_type: Guide
-updated_at: 2026-12-20 18:46:39.963725
+updated_at: 2026-12-21 18:48:17.477962
 ---
 
 # bn.stopCompass
