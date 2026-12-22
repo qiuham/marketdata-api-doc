@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/margin-ws/websockets/order-group-updates'
-updated_at: 2026-12-21
+updated_at: 2026-12-22
 ---
 
 # Order Group Updates
@@ -99,7 +99,7 @@ operations:
                   On channels whose data messages carry `seq`, `ok` and `error`
                   responses sent on that `sid` also take a sequence number.
 
-                  `ticker`, `fill` and `user_orders` data messages carry no
+                  `ticker`, `fill`, and `user_orders` data messages carry no
                   `seq`; on every channel the final `unsubscribed` does.
                 required: true
               - name: msg
@@ -150,7 +150,7 @@ operations:
             type:
               type: string
               const: order_group_updates
-              x-parser-schema-id: <anonymous-schema-134>
+              x-parser-schema-id: <anonymous-schema-144>
             sid:
               type: integer
               description: >-
@@ -171,8 +171,8 @@ operations:
                 On channels whose data messages carry `seq`, `ok` and `error`
                 responses sent on that `sid` also take a sequence number.
 
-                `ticker`, `fill` and `user_orders` data messages carry no `seq`;
-                on every channel the final `unsubscribed` does.
+                `ticker`, `fill`, and `user_orders` data messages carry no
+                `seq`; on every channel the final `unsubscribed` does.
               minimum: 1
               x-parser-schema-id: sequenceNumber
             msg:
@@ -191,11 +191,11 @@ operations:
                     - reset
                     - deleted
                     - limit_updated
-                  x-parser-schema-id: <anonymous-schema-136>
+                  x-parser-schema-id: <anonymous-schema-146>
                 order_group_id:
                   type: string
                   description: Order group identifier
-                  x-parser-schema-id: <anonymous-schema-137>
+                  x-parser-schema-id: <anonymous-schema-147>
                 contracts_limit_fp:
                   type: string
                   description: >-
@@ -204,15 +204,15 @@ operations:
                   x-rust-type: common::types::Amount
                   x-rust-serialize-with: >-
                     ws::dto::serde_money::serialize_option_amount_fixed_point_count
-                  x-parser-schema-id: <anonymous-schema-138>
+                  x-parser-schema-id: <anonymous-schema-148>
                 ts_ms:
                   type: integer
                   format: int64
                   description: >-
                     Matching engine timestamp at which the event was processed,
                     as Unix epoch milliseconds.
-                  x-parser-schema-id: <anonymous-schema-139>
-              x-parser-schema-id: <anonymous-schema-135>
+                  x-parser-schema-id: <anonymous-schema-149>
+              x-parser-schema-id: <anonymous-schema-145>
             sending_ts_ms:
               type: integer
               format: int64

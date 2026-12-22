@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#block-trading-rest-api-cancel-rfq
 anchor_id: block-trading-rest-api-cancel-rfq
 api_type: REST
-updated_at: 2026-12-21 18:58:54.094872
+updated_at: 2026-12-22 18:57:49.597981
 ---
 
 # Cancel RFQ

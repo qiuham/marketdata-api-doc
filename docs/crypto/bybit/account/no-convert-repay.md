@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/account/no-convert-repay
 api_type: Account
-updated_at: 2026-12-21 18:50:47.531315
+updated_at: 2026-12-22 18:50:31.925114
 ---
 
 # Manual Repay Without Asset Conversion

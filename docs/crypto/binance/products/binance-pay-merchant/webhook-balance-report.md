@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/webhook-balance-report
 api_type: Guide
-updated_at: 2026-12-21 18:34:43.806639
+updated_at: 2026-12-22 18:34:28.890512
 ---
 
 # Binance Pay: Balance Report Notification

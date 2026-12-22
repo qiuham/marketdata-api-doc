@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-statistics-rest-api-get-open-interest-and-volume-strike
 anchor_id: trading-statistics-rest-api-get-open-interest-and-volume-strike
 api_type: REST
-updated_at: 2026-12-21 18:58:56.197317
+updated_at: 2026-12-22 18:57:51.281048
 ---
 
 # Get open interest and volume (strike)

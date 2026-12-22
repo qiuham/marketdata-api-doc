@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/classic-broker-apikey
 api_type: REST
-updated_at: 2026-12-21 19:02:10.831228
+updated_at: 2026-12-22 19:00:29.148878
 ---
 
 # Classic Broker API Key API
@@ -41,7 +41,7 @@ Operation ID: `classicBrokerApikeyCreateSubaccountApiKey`
 | subUid | string | 是 | Sub account UID |
 | passphrase | string | 是 | Passphrase, length between 6 and 32 |
 | label | string | 是 | remark, length < 20 |
-| ipList | string[] | 是 | IP whitelist, max 30 IP entries<br><br>it's optional when `permType` is `readonly` |
+| ipList | string[] | 是 | IP whitelist<br><br>You can bind up to 60 IP addresses to each API Key.<br><br>This parameter is optional when `permType` is `readonly`. |
 | permType | string | 是 | Permission type<br><br>`read_and_write`<br><br>`readonly` |
 | permList | string[] | 是 | Permission list<br><br>contract_order<br><br>contract_position<br><br>spot_trade<br><br>margin_trade: spot margin trade<br><br>copytrading_trade<br><br>wallet_transfer: `permType` should be `read_and_write` |
 
@@ -192,7 +192,7 @@ Operation ID: `classicBrokerApikeyModifySubaccountApiKey`
 | apiKey | string | 是 | Sub account API Key |
 | label | string |  | remark, length < 20 |
 | passphrase | string | 是 | Passphrase, please recreate if forgot |
-| ipList | string[] |  | IP whitelist, override, max 30 IP entries. Empty means no change |
+| ipList | string[] |  | IP whitelist<br><br>You can bind up to 60 IP addresses to each API Key.<br><br>The new list replaces the existing list. Leave this parameter empty to keep the existing list. |
 | permType | string | 是 | Permission type, override. Empty means no change<br><br>`read_and_write`: read and write<br><br>`readonly`: read only |
 | permList | string[] | 是 | Permission list, override. Empty means not change<br><br>`contract_order`: contract orders<br><br>`contract_position`: contract positions<br><br>`spot_trade`: spot trade<br><br>`margin_trade`: spot margin trade<br><br>`copytrading_trade`: copy trading trade<br><br>`wallet_transfer`: wallet transfer(available when `permType` is `read_and_write`) |
 
@@ -266,7 +266,7 @@ Operation ID: `classicBrokerApikeyCreateSubaccountApiKey`
 | subUid | string | 是 | 子账户uid |
 | passphrase | string | 是 | Passphrase 是调用 API 接口的必要参数，如果遗失请重新创建API key |
 | label | string | 是 | 备注 |
-| ipList | string[] | 是 | IP数组，最多传入30个<br><br>当`permType`为`readonly`时为非必填 |
+| ipList | string[] | 是 | IP 白名单<br><br>每个 API Key 最多可绑定 60 个 IP 地址。<br><br>当 `permType` 为 `readonly` 时，此参数可选。 |
 | permType | string | 是 | 权限类型：<br><br>read_and_write 读写权限<br><br>readonly 只读权限 |
 | permList | string[] | 是 | 选择只读权限类型时传入钱包提币无效，提币没有只读权限<br><br>权限数组，权限枚举：<br><br>contract_order 合约订单<br><br>contract_position 合约持仓<br><br>spot_trade 现货交易<br><br>margin_trade 现货杠杆交易<br><br>copytrading_trade 跟单交易<br><br>wallet_transfer 钱包划转(`permType`需要为`read_and_write`类型) |
 
@@ -415,7 +415,7 @@ Operation ID: `classicBrokerApikeyModifySubaccountApiKey`
 | apiKey | string | 是 | 子账户apikey |
 | label | string |  | 备注 |
 | passphrase | string | 是 | 创建API key时的传入的口令，如果忘记passphrase请重新创建API key |
-| ipList | string[] |  | IP数组，新传入IP组会覆盖旧的IP组，最多传入30个；不传则视为不变 |
+| ipList | string[] |  | IP 白名单<br><br>每个 API Key 最多可绑定 60 个 IP 地址。<br><br>传入的 IP 地址列表会覆盖原列表。不传此参数则保留原列表。 |
 | permType | string | 是 | 新增权限组会覆盖旧权限组，不传则视为不变<br><br>权限类型：<br><br>`read_and_write`: 读写权限<br><br>`readonly`: 只读权限 |
 | permList | string[] |  | 新增权限组会覆盖旧权限组，不传则视为不变<br><br>权限枚举：<br><br>`contract_order`: 合约订单<br><br>`contract_position`: 合约持仓<br><br>`spot_trade`: 现货交易<br><br>`margin_trade`: 现货杠杆交易<br><br>`copytrading_trade`: 跟单交易<br><br>`wallet_transfer`: 钱包划转 |
 

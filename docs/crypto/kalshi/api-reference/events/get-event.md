@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/events/get-event'
-updated_at: 2026-12-21
+updated_at: 2026-12-22
 ---
 
 # Get Event
@@ -101,7 +101,7 @@ paths:
           in: query
           description: >-
             Return event metadata without loading child markets. Use GET
-            /markets with event_ticker, limit and cursor for bounded market
+            /markets with event_ticker, limit, and cursor for bounded market
             pages. Cannot be combined with with_nested_markets=true.
           required: false
           schema:

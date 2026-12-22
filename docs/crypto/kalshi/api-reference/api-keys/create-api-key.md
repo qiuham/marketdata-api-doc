@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/api-keys/create-api-key'
-updated_at: 2026-12-21
+updated_at: 2026-12-22
 ---
 
 # Create API Key
@@ -159,7 +159,7 @@ components:
             market-data sessions, plus margin WebSocket sessions scoped to the
             subtrader's own data. On REST it can only read its own subtrader's
             data through `GET /fcm/orders`, `GET /fcm/positions`, `GET
-            /fcm/subtraders/event_contract_daily_cap` and the Perps `GET
+            /fcm/subtraders/event_contract_daily_cap`, and the Perps `GET
             /margin/fcm/subtraders/risk_controls`; every other authenticated
             endpoint, including key management, is denied. Mutually exclusive
             with subaccount.

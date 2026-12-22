@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/perps_openapi.yaml'
-updated_at: 2026-12-21
+updated_at: 2026-12-22
 ---
 
 # perps_openapi.yaml
@@ -39,10 +39,10 @@ paths:
         Returns scheduled notices and notices updated in the last seven days for margin markets.
         Notices are sorted by ex-date ascending (earliest first), with notices without an ex-date last.
         Ties are ordered by updated_ts ascending, then id ascending.
-        Covers cash dividends, special dividends, cash spin-offs, stock splits, final settlements and ticker changes.
-        Each notice identifies its type and has a scheduled, cancelled, applied or lapsed status.
-        Scheduled, applied and lapsed notices include exactly one terms object matching the type:
-        cash, split, final_settlement or ticker_change. Cancelled notices omit all terms and
+        Covers cash dividends, special dividends, cash spin-offs, stock splits, final settlements, and ticker changes.
+        Each notice identifies its type and has a scheduled, cancelled, applied, or lapsed status.
+        Scheduled, applied, and lapsed notices include exactly one terms object matching the type:
+        cash, split, final_settlement, or ticker_change. Cancelled notices omit all terms and
         execution_time; use the stable notice id to associate a cancellation with an earlier announcement.
         Amounts are US dollar strings. Per-contract amounts are computed by clearing and are
         not recalculated from contract size by this endpoint.
@@ -348,7 +348,7 @@ paths:
           with that id has been booked from `source_subtrader_id`, a later request with the same id
           from that subtrader, to any target, books nothing unless the exchange has restarted in
           between. The exchange checks the id only after it re-checks the transfer switch, trading
-          status and both accounts' current risk, so a repeat returns 409 with error code
+          status, and both accounts' current risk, so a repeat returns 409 with error code
           `transfer_already_applied` only when it passes those checks. Otherwise it gets the error
           for the check it failed, such as 400 `insufficient_balance` once the earlier transfer has
           used the error account's margin, or 409 while trading is paused.
@@ -1670,11 +1670,11 @@ paths:
       operationId: GetMarginPremiumIndex
       summary: Get Premium Index
       description: |
-        Returns an informational per-second premium index for a market, for a window of up to one hour. Each point is the signed fraction by which the impact-price book sat above or below the underlying index at that second, before any time weighting.
+        Returns an informational per-second premium index for a market, for a window of up to one hour. Each point is the signed fraction by which the market sat above or below the underlying index, before any time weighting. Each market funds on bars of one second or longer, and every second of a bar carries that bar's premium: its impact-price book, or for markets that price funding from trades, such as equities, its mark price, against its average index price.
 
         **These values are for informational purposes only and may not exactly match the premium-index values used in actual funding calculations.**
 
-        A second with no measurable premium reports `0` — the book was halted, the underlying was closed, or an input was unavailable. Points are only those recorded, so the response may be sparse or empty for a range that predates the retention period or was never recorded.
+        A bar with no measurable premium reports `0` on each of its seconds — the book was halted, the underlying was closed, an input was unavailable, or, for a market that prices funding from trades, the bar had no qualifying trade. Points are only those recorded, so the response may be sparse or empty for a range that predates the retention period or was never recorded.
 
       tags:
         - funding
@@ -2368,7 +2368,7 @@ components:
     kalshiOauthAccessToken:
       type: http
       scheme: bearer
-      description: User OAuth access token. A token a user grants to a connected app is accepted with read::portfolio on margin balance, positions, orders (the list and a single order), fills, funding history, corporate action payment history and risk, and with write::trade on creating, amending, decreasing and canceling a single margin order. A token with read::compliance_partner, issued to an explicitly authorized partner, is accepted only on margin fills and margin positions in this lane. A resource-bound MCP token with read::mcp_portfolio is accepted on margin balance, positions, orders, fills and risk. Generic read and partner client-credentials tokens do not grant access.
+      description: User OAuth access token. A token a user grants to a connected app is accepted with read::portfolio on margin balance, positions, orders (the list and a single order), fills, funding history, corporate action payment history, and risk, and with write::trade on creating, amending, decreasing, and canceling a single margin order. A token with read::compliance_partner, issued to an explicitly authorized partner, is accepted only on margin fills and margin positions in this lane. A resource-bound MCP token with read::mcp_portfolio is accepted on margin balance, positions, orders, fills, and risk. Generic read and partner client-credentials tokens do not grant access.
     kalshiAccessKey:
       type: apiKey
       in: header
@@ -3504,7 +3504,7 @@ components:
           type: integer
           minimum: 0
           maximum: 63
-          description: Present when cancel, amend and decrease can target the order by subaccount number, 0 for the primary subaccount or 1-63 for a numbered subaccount. Pass it as the `subaccount` query parameter on those calls. Omitted otherwise, for example for managed isolated, ISV and swaps orders.
+          description: Present when cancel, amend, and decrease can target the order by subaccount number, 0 for the primary subaccount or 1-63 for a numbered subaccount. Pass it as the `subaccount` query parameter on those calls. Omitted otherwise, for example for managed isolated, ISV, and swaps orders.
         client_order_id:
           type: string
         ticker:
@@ -4148,7 +4148,7 @@ components:
           description: The order ID that generated this fill
         is_taker:
           type: boolean
-          description: Whether the user was the taker in this fill
+          description: Whether the user was the taker in this fill. True for every fill from an opening auction.
         side:
           $ref: '#/components/schemas/BookSide'
         count:
@@ -4174,7 +4174,7 @@ components:
           description: Incremental realized PnL contributed by this fill, in fixed-point dollars, before fees
         order_source:
           $ref: '#/components/schemas/OrderSource'
-          description: Whether the order behind this fill was placed by the user or by the system. `system` covers liquidation, TP/SL and auto-rebalance orders alike; to tell them apart, fetch the order by `order_id` and read its `order_reason`.
+          description: Whether the order behind this fill was placed by the user or by the system. `system` covers liquidation, TP/SL, and auto-rebalance orders alike; to tell them apart, fetch the order by `order_id` and read its `order_reason`.
 
     GetMarginPositionsResponse:
       type: object
@@ -4254,6 +4254,7 @@ components:
         - created_time
         - taker_side
         - is_block_trade
+        - is_auction_trade
       properties:
         trade_id:
           type: string
@@ -4277,6 +4278,9 @@ components:
         is_block_trade:
           type: boolean
           description: True if this trade was matched off-book as a block trade (e.g. via RFQ / negotiated block proposal); false for trades that filled on the standard order book.
+        is_auction_trade:
+          type: boolean
+          description: True if this trade came from a market's opening auction. Every trade of one auction has the same price, and its `taker_side` is always `bid` and names no aggressor.
     BookSide:
       type: string
       enum: ['bid', 'ask']
@@ -4674,8 +4678,8 @@ components:
     MarginCorporateAction:
       type: object
       description: >-
-        A margin corporate action notice. Scheduled, applied and lapsed notices have exactly one
-        terms object matching type: cash for cash_dividend, special_dividend or spin_off, split for stock_split,
+        A margin corporate action notice. Scheduled, applied, and lapsed notices have exactly one
+        terms object matching type: cash for cash_dividend, special_dividend, or spin_off, split for stock_split,
         final_settlement for final_settlement, or ticker_change for ticker_change.
         Cancelled notices omit all four terms objects and execution_time.
       required: [id, market_id, market_ticker, type, status, updated_ts]
@@ -4719,7 +4723,7 @@ components:
     MarginCorporateActionCashTerms:
       type: object
       nullable: true
-      description: "Terms for cash_dividend, special_dividend or spin_off. Omitted for other types and cancelled notices."
+      description: "Terms for cash_dividend, special_dividend, or spin_off. Omitted for other types and cancelled notices."
       properties:
         cash_per_share:
           $ref: '#/components/schemas/FixedPointDollars'
@@ -4756,7 +4760,7 @@ components:
       properties:
         reason:
           type: string
-          description: "Final settlement reason: bankruptcy, merger, delisting or other."
+          description: "Final settlement reason: bankruptcy, merger, delisting, or other."
         settlement_price_per_share:
           $ref: '#/components/schemas/FixedPointDollars'
           description: "Final settlement price in US dollars per underlying share."
@@ -4974,7 +4978,7 @@ components:
 
     PriceDistributionHistorical:
       type: object
-      description: Spread legs count toward volume and notional at their execution prices. Only outright trades set open, high, low, close and mean. All five are null when no outright trade occurs.
+      description: Spread legs count toward volume and notional at their execution prices. Only outright trades set open, high, low, close, and mean. All five are null when no outright trade occurs.
       required:
         - open
         - low

@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/api-reference/markets/list-market-notifications'
-updated_at: 2026-12-21
+updated_at: 2026-12-22
 ---
 
 # 列出市场公告

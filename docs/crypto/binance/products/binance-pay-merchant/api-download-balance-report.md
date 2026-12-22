@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-download-balance-report
 api_type: Guide
-updated_at: 2026-12-21 18:35:46.303768
+updated_at: 2026-12-22 18:35:31.373909
 ---
 
 # Download Balance Report

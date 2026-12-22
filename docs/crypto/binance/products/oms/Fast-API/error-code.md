@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/oms/Fast-API/error-code
 api_type: Guide
-updated_at: 2026-12-21 18:38:17.230543
+updated_at: 2026-12-22 18:38:05.292467
 ---
 
 # API Error Code

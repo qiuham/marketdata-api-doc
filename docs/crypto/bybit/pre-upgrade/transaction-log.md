@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/pre-upgrade/transaction-log
 api_type: REST
-updated_at: 2026-12-21 18:52:32.885346
+updated_at: 2026-12-22 18:52:05.760499
 ---
 
 # Get Pre-upgrade Transaction Log

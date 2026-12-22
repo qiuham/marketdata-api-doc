@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/network/createUDPSocket
 api_type: Guide
-updated_at: 2026-12-21 18:46:29.434222
+updated_at: 2026-12-22 18:46:15.597037
 ---
 
 # bn.createUDPSocket

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/moving-positions-api
 api_type: Guide
-updated_at: 2026-12-21 19:00:19.073777
+updated_at: 2026-12-22 18:58:46.920234
 ---
 
 # Moving Positions

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/device/stopGyroscope
 api_type: Guide
-updated_at: 2026-12-21 18:48:14.356297
+updated_at: 2026-12-22 18:48:02.147057
 ---
 
 # bn.stopGyroscope

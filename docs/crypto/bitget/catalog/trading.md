@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/trading
 api_type: REST
-updated_at: 2026-12-21 19:02:37.590501
+updated_at: 2026-12-22 19:00:50.862922
 ---
 
 # Trading
@@ -156,7 +156,7 @@ Operation ID: `utaTradeOrderPlaceOrder`
 | posSide | string |  | Position side<br/>`long`/`short`<br/>This field is required in hedge-mode position.<br/>Available only for futures |
 | clientOid | string |  | Client order ID |
 | reduceOnly | string |  | Reduce-only identifier<br/>`yes`/`no`, default `no`; <br/>`yes` indicates that your position may only be reduced in size upon the activation of this order |
-| stpMode | string |  | STP Mode(Self Trade Prevention)<br/>`none`: not setting STP(default)<br/>`cancel_taker`: cancel taker order <br/>`cancel_maker`: cancel maker order <br/>`cancel_both`: cancel both of taker and maker orders |
+| stpMode | string |  | STP Mode(Self Trade Prevention)<br/>`none`: not setting STP(default)<br/>`cancel_taker`: cancel taker order <br/>`cancel_maker`: cancel maker order <br/>`cancel_both`: cancel both of taker and maker orders<br/>For STP to apply between two sub-accounts, both must enable it when placing their orders. If either side omits `stpMode` or sets it to `none`, STP does not apply. |
 | tpTriggerBy | string |  | Preset Take-Profit Trigger Type<br/>`market`: Market Price<br/>`mark`: Mark Price<br/>If not specified, the default value is market price<br/>Note: This field is only valid for the contract business lines: USDT-Futures, COIN-Futures, and USDC-Futures. |
 | slTriggerBy | string |  | Preset Stop-Loss Trigger Type<br/>`market`: Market Price<br/>`mark`: Mark Price<br/>If not filled in, the default value is market price<br/>Note: This field is only valid for the contract business lines: USDT-Futures, COIN-Futures, and USDC-Futures |
 | takeProfit | string |  | Preset Take-Profit Trigger Price |
@@ -404,7 +404,7 @@ Operation ID: `utaTradeOrderPlaceBatch`
 | timeInForce | string |  | Time in force<br/>`ioc` Immediate or cancel. It must be executed immediately, with any unfilled portion canceled. <br/>`fok` Fill or kill. It must be fully executed immediately, or it is canceled entirely. <br/>`gtc` Good 'til canceled. It remains active until it is either filled or manually canceled.<br/>`post_only` Post only. It will only be added to the order book as a maker.<br/>`rpi` Retail Price Improvement order. A non-displayed limit order that provides price improvement for retail order flow. Only available for accounts with RPI market maker permissions.<br/>When orderType is `limit`, it defaults to `gtc`; <br/>when orderType is `market`, the system will execute it as `ioc` |
 | posSide | string |  | Position side<br/>`long`/`short`<br/>This field is required in hedge-mode position.<br/>Available only for futures |
 | clientOid | string |  | Client order ID |
-| stpMode | string |  | STP Mode, default `none` <br/>`none` not setting STP <br/>`cancel_taker` cancel taker order <br/>`cancel_maker` cancel maker order <br/>`cancel_both` cancel both of taker and maker orders |
+| stpMode | string |  | STP Mode, default `none` <br/>`none` not setting STP <br/>`cancel_taker` cancel taker order <br/>`cancel_maker` cancel maker order <br/>`cancel_both` cancel both of taker and maker orders<br/>For STP to apply between two sub-accounts, both must enable it when placing their orders. If either side omits `stpMode` or sets it to `none`, STP does not apply. |
 | pxAmendType | string |  | Order price amendment type<br/>`no` When the order price exceeds the price limit range, the system is not allowed to adjust the order price; the order will be rejected (default)<br/>`yes` When the order price exceeds the price limit range, the system is allowed to adjust the price to the best value within the limit range and place the order<br/>Only applicable to limit orders (`orderType`=`limit`) |
 | requestTime | string |  | Request time, used together with `receiveWindow` to calculate the validity window of the request. If this field is not provided, `receiveWindow` has no effect. |
 | receiveWindow | string |  | Receive window, in milliseconds. Valid range: `[10, 60000]`.<br/>If the matching engine receives the order before `requestTime + receiveWindow`, the order is accepted and placed into the order book as usual. If it is received after that window, the order is canceled. |
@@ -2936,7 +2936,7 @@ Operation ID: `utaTradeOrderPlaceOrder`
 | posSide | string |  | 仓位方向 <br/>双向持仓模式下必填，单向持仓时不要填，否则会报错<br/>`long`: 多头<br/>`short`: 空头   <br/>只适用于合约交易 |
 | clientOid | string |  | 自定义订单ID, `^[0-9A-Za-z_:#\\-+\\s]{1,32}$` |
 | reduceOnly | string |  | 是否只减仓:`yes`,`no`，默认`no`;<br/>`yes`表示确保委托的执行只以平仓为目的，减少仓位<br/>仅适用于**单向持仓**模式下 |
-| stpMode | string |  | STP模式（自成交预防）<br/>`none`：不设置STP（默认值）<br/>`cancel_taker`：取消taker单 <br/>`cancel_maker`：取消maker单 <br/>`cancel_both`：两者都取消 |
+| stpMode | string |  | STP模式（自成交预防）<br/>`none`：不设置STP（默认值）<br/>`cancel_taker`：取消taker单 <br/>`cancel_maker`：取消maker单 <br/>`cancel_both`：两者都取消<br/>子账户之间交易时，双方都必须在下单时启用 STP。若任一方未传 `stpMode` 或将其设为 `none`，STP 不生效。 |
 | tpTriggerBy | string |  | 预设止盈触发类型<br/>`market`：市场价格<br/>`mark`：标记价格<br/>如不填写，默认值为market市场价格<br/>该字段仅针对合约业务线usdt-futures，coin-futures及usdc-futures生效 |
 | slTriggerBy | string |  | 预设止损触发类型<br/>`market`市场价格<br/>`mark`标记价格<br/>如不填写，默认值为market市场价格<br/>该字段仅针对合约业务线usdt-futures，coin-futures及usdc-futures生效 |
 | takeProfit | string |  | 预设止盈触发价格 |
@@ -3225,7 +3225,7 @@ Operation ID: `utaTradeOrderPlaceBatch`
 | timeInForce | string |  | 订单执行策略<br/>`ioc`: 无法立即成交的部分就撤销<br/>`fok`: 无法全部立即成交就撤销<br/>`gtc`: 普通订单, 订单会一直有效，直到被成交或者取消<br/>`post_only`: 只做maker<br/>`rpi`: 零售价格优化订单，为零售订单流提供价格优化的非显示限价单。仅限拥有RPI做市商权限的账户使用。<br/>订单类型为限价单`limit`时，默认值为`gtc`；<br/>订单类型为市价单`market`时，系统会按照`ioc`执行 |
 | posSide | string |  | 仓位方向 <br/>双向持仓模式下必填，单向持仓时不要填，否则会报错<br/>`long`: 多头<br/>`short`: 空头   <br/>只适用于合约交易 |
 | clientOid | string |  | 自定义订单ID,  `[0-9A-Za-z_:#\\-+\\s]{1,32}$` |
-| stpMode | string |  | STP模式<br/>`none` 不设置STP（默认） <br/>`cancel_taker` 取消taker单 <br/>`cancel_maker` 取消maker单 <br/>`cancel_both` 两者都取消 |
+| stpMode | string |  | STP模式<br/>`none` 不设置STP（默认） <br/>`cancel_taker` 取消taker单 <br/>`cancel_maker` 取消maker单 <br/>`cancel_both` 两者都取消<br/>子账户之间交易时，双方都必须在下单时启用 STP。若任一方未传 `stpMode` 或将其设为 `none`，STP 不生效。 |
 | pxAmendType | string |  | 订单价格修正类型<br/>`no` 当委托价格超出价格限制时，不允许系统修改订单价格，委托单会被拒绝（默认）<br/>`yes` 当委托价格超出价格限制时，允许系统将价格修改为限制范围内的最优值进行下单<br/>仅对限价单（`orderType`=`limit`）生效 |
 | requestTime | string |  | 请求时间，用于配合`receiveWindow`计算请求的有效期窗口。若不传此参数，则`receiveWindow`参数无效 |
 | receiveWindow | string |  | 接收窗口有效期，单位毫秒，取值范围`[10, 60000]`<br/>若撮合引擎接收到订单的时间早于`requestTime + receiveWindow`，订单正常提交到订单簿；若超出该时间窗口，订单将被撤销 |

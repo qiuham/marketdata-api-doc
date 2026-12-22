@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/incentive-programs/get-incentive-schedules'
-updated_at: 2026-12-21
+updated_at: 2026-12-22
 ---
 
 # Get Incentive Schedules
@@ -141,7 +141,7 @@ components:
         source:
           type: string
           description: >-
-            The job that publishes the schedule. With the series, event and
+            The job that publishes the schedule. With the series, event, and
             type, it identifies the schedule.
         reward:
           type: integer

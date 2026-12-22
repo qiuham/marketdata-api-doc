@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/margin-rest/market/get-market-candlesticks'
-updated_at: 2026-12-21
+updated_at: 2026-12-22
 ---
 
 # Get Market Candlesticks
@@ -289,7 +289,7 @@ components:
       type: object
       description: >-
         Spread legs count toward volume and notional at their execution prices.
-        Only outright trades set open, high, low, close and mean. All five are
+        Only outright trades set open, high, low, close, and mean. All five are
         null when no outright trade occurs.
       required:
         - open

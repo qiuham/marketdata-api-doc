@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/classic/sdk/java
 api_type: Guide
-updated_at: 2026-12-21 19:01:01.458529
+updated_at: 2026-12-22 18:59:19.749681
 ---
 
 # Java

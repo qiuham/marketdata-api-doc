@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-trade-get-order-details
 anchor_id: order-book-trading-trade-get-order-details
 api_type: API
-updated_at: 2026-12-21 18:58:51.540605
+updated_at: 2026-12-22 18:57:47.610910
 ---
 
 # GET / Order details
@@ -270,6 +270,7 @@ category | String | Category:
 `delivery`: futures/options expiry settlement execution.  
 `ddh`: delta dynamic hedge order placed by the options market-maker system.  
 `auto_conversion`: system-triggered asset conversion.  
+`rebase`: Closing or opening a position as a result of a stock split or reverse stock split.  
 reduceOnly | String | Whether the order can only reduce the position size. Valid options: true or false.  
 isTpLimit | String | Whether it is TP limit order. true or false  
 cancelSource | String | Code of the cancellation source.  

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/derivatives-trading-options/general-info
 api_type: Guide
-updated_at: 2026-12-21 18:33:05.616227
+updated_at: 2026-12-22 18:32:51.811359
 ---
 
 # General Info

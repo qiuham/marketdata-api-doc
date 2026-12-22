@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/rest-authentication
 api_type: Starbase
-updated_at: 2026-12-21 19:00:27.772242
+updated_at: 2026-12-22 18:58:49.301825
 ---
 
 # REST Order Gateway Authentication
@@ -152,6 +152,6 @@ Any Starbase API key belonging to a direct-access-enabled portfolio can authenti
 
 - [Order Management](https://docs.deribit.com/articles/order-management-best-practices.md)
 - [Gateway Connectivity](https://docs.deribit.com/starbase/gateway-connectivity.md)
+- [Creating a Starbase API Key](https://docs.deribit.com/starbase/creating-api-key.md)
 - [Infrastructure, Connectivity & Best Practices](https://docs.deribit.com/starbase/connectivity-best-practices.md)
 - [Get Open Orders](https://docs.deribit.com/api-reference/trading/get-open-orders.md)
-- [Starbase Connectivity Quickstart](https://docs.deribit.com/starbase/quickstart.md)

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/referral/referral-commission-records
 api_type: REST
-updated_at: 2026-12-21 18:52:39.657182
+updated_at: 2026-12-22 18:52:08.328465
 ---
 
 # Get Referral Commission Records

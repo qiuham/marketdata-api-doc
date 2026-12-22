@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/classic/websocket/contract/private/Place-Order-Channel
 api_type: WebSocket
-updated_at: 2026-12-21 19:01:09.256809
+updated_at: 2026-12-22 18:59:27.532917
 ---
 
 # Place Order Channel
@@ -63,7 +63,7 @@ updated_at: 2026-12-21 19:01:09.256809
 | &gt;&gt; reduceOnly             | String             | No        | Whether or not to just reduce the position: `YES, NO`<br/>Default: `NO`.<br/>Applicable only in one-way-position mode                                                                                   |
 | &gt;&gt; presetStopSurplusPrice | String             | No        | Take-profit value<br/>No take-profit is set if the field is empty.                                                                                                                                      |
 | &gt;&gt; presetStopLossPrice    | String             | No        | Stop-loss value<br/>No stop-loss is set if the field is empty.                                                                                                                                          |
-| &gt;&gt; stpMode                | String             | No        | STP Mode(Self Trade Prevention)<br/>`none`：not setting STP(default)<br/>`cancel_taker`：cancel taker order<br/>`cancel_maker`：cancel maker order<br/>`cancel_both`：cancel both of taker and maker orders |
+| &gt;&gt; stpMode                | String             | No        | STP Mode(Self Trade Prevention)<br/>`none`：not setting STP(default)<br/>`cancel_taker`：cancel taker order<br/>`cancel_maker`：cancel maker order<br/>`cancel_both`：cancel both of taker and maker orders<br/>For STP to apply between two sub-accounts, both must enable it when placing their orders. If either side omits `stpMode` or sets it to `none`, STP does not apply. |
 
 </div>
 
@@ -181,7 +181,7 @@ updated_at: 2026-12-21 19:01:09.256809
 | &gt;&gt; reduceOnly             | String             | 否    | 只减仓(仅适用单向持仓模式下)<br/>`YES`<br/>`NO`(默认)                                                                                                          |
 | &gt;&gt; presetStopSurplusPrice | String             | 否    | 预设止盈值<br/>为空则默认不设止盈                                                                                                                             |
 | &gt;&gt; presetStopLossPrice    | String             | 否    | 预设止损值<br/>为空则默认不设止损                                                                                                                             |
-| &gt;&gt; stpMode                | String             | 否    | STP（自成交预防）模式<br/>`none`：不设置STP（默认值）<br/>`cancel_taker`：取消taker单<br/>`cancel_maker`：取消maker单<br/>`cancel_both`：两者都取消                             |
+| &gt;&gt; stpMode                | String             | 否    | STP（自成交预防）模式<br/>`none`：不设置STP（默认值）<br/>`cancel_taker`：取消taker单<br/>`cancel_maker`：取消maker单<br/>`cancel_both`：两者都取消<br/>子账户之间交易时，双方都必须在下单时启用 STP。若任一方未传 `stpMode` 或将其设为 `none`，STP 不生效。 |
 
 </div>
 

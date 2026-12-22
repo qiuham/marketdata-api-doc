@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/classic/Introduction
 api_type: Guide
-updated_at: 2026-12-21 19:00:37.091569
+updated_at: 2026-12-22 18:58:55.517127
 ---
 
 # Introduction

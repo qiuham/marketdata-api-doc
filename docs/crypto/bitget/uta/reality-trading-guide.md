@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/reality-trading-guide
 api_type: Guide
-updated_at: 2026-12-21 19:01:43.755554
+updated_at: 2026-12-22 19:00:02.058598
 ---
 
 # rToken Trading Guide
@@ -282,10 +282,10 @@ These rules are counted and enforced per UID per trading pair. Which orders are 
 
 The system monitors the status of terminal orders for each UID on each trading pair over a statistical cycle. The limit order function will be restricted when both of the following conditions are met:
 
-- The total number of terminal orders for a single UID on a single trading pair exceeds 1,000 within the statistical cycle;
-- The fill rate is below 10%.
+- The total number of terminal orders for a single UID on a single trading pair exceeds 5,000 within the statistical cycle;
+- The fill rate is below 5%.
 
-Filled order: an order that is fully filled.<br/>
+Filled orders include both fully filled and partially filled orders.<br/>
 Fill rate = number of filled orders / total number of orders.
 
 **2. Restriction details**
@@ -658,10 +658,10 @@ rToken订单暂不支持改单。如需调整挂单的价格或数量，请先�
 
 系统将按统计周期监测单个 UID 在单个币对下的终态订单情况。若同时满足以下条件，将触发限价单功能限制：
 
-- 单个 UID、单个币对在统计周期内的终态订单总数超过 1,000 笔；
-- 成交率低于 10%。
+- 单个 UID、单个币对在统计周期内的终态订单总数超过 5,000 笔；
+- 成交率低于 5%。
 
-成交订单：完全成交订单；<br/>
+成交订单：完全成交订单 + 部分成交订单；<br/>
 成交率 = 成交订单数 / 总订单数。
 
 **二、限制内容**

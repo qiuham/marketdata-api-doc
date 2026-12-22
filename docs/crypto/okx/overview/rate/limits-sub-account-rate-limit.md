@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#overview-rate-limits-sub-account-rate-limit
 anchor_id: overview-rate-limits-sub-account-rate-limit
 api_type: API
-updated_at: 2026-12-21 18:58:48.755672
+updated_at: 2026-12-22 18:57:45.480837
 ---
 
 # Sub-account rate limit

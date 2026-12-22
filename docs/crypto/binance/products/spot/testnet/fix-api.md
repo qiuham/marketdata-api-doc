@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/testnet/fix-api
 api_type: FIX
-updated_at: 2026-12-21 18:37:05.362763
+updated_at: 2026-12-22 18:36:51.486599
 ---
 
 # FIX API

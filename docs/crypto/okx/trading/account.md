@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account
 anchor_id: trading-account
 api_type: API
-updated_at: 2026-12-21 18:58:49.239457
+updated_at: 2026-12-22 18:57:45.907155
 ---
 
 # Trading Account
@@ -1828,6 +1828,7 @@ none
                 "acctLv": "2",
                 "acctStpMode": "cancel_maker",
                 "autoLoan": false,
+                "caOrdMode": "relist",
                 "ctIsoMode": "automatic",
                 "enableSpotBorrow": false,
                 "greeksType": "PA",
@@ -1878,6 +1879,11 @@ acctStpMode | String | Account self-trade prevention mode
 `cancel_taker`   
 `cancel_both`   
 The default value is `cancel_maker`. Users can log in to the webpage through the master account to modify this configuration  
+caOrdMode | String | Corporate action order handling mode  
+`relist`: open limit orders are canceled and a replacement order is placed at the adjusted price and size after the corporate action is processed  
+`cancel_only`: open limit orders are canceled and no replacement order is placed  
+Applies only to stock splits and reverse stock splits processed by the trading system.  
+The default value is `relist`.  
 posMode | String | Position mode  
 `long_short_mode`: long/short, only applicable to `FUTURES`/`SWAP`  
 `net_mode`: net  

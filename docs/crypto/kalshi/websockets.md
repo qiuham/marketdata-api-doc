@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/websockets'
-updated_at: 2026-12-21
+updated_at: 2026-12-22
 ---
 
 # WebSocket API
@@ -30,7 +30,7 @@ WebSocket connections use the same API key authentication and signing path as be
 * For all REST and WebSocket base URLs, see [API Environments and Endpoints](https://docs.kalshi.com/getting_started/api_environments.md).
 * For lower-latency `fill` and `user_orders` updates, see [Fill and order updates](https://docs.kalshi.com/getting_started/api_environments.md#fill-and-order-updates).
 * For JSON commands, responses, and channel payloads, download the [AsyncAPI specification](https://docs.kalshi.com/asyncapi.yaml).
-* For binary market, trading-account, RFQ and reference-price data, see [Binary Predictions WebSocket data](https://docs.kalshi.com/websockets/binary-data.md).
+* For binary market, trading-account, RFQ, and reference-price data, see [Binary Predictions WebSocket data](https://docs.kalshi.com/websockets/binary-data.md).
 * For detailed CF Benchmarks channel usage (`cfbenchmarks_value`), see [CF Benchmarks Value Feed](https://docs.kalshi.com/websockets/cfbenchmarks-value.md).
 * For real-time Pyth prices (`pyth_value`), see [Pyth Value Feed](https://docs.kalshi.com/websockets/pyth-value.md).
 

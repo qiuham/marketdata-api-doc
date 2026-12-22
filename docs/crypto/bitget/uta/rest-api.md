@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/rest-api
 api_type: Guide
-updated_at: 2026-12-21 19:01:43.826101
+updated_at: 2026-12-22 19:00:02.259663
 ---
 
 # REST API
@@ -44,7 +44,7 @@ After successfully created the API key, please remember the following informatio
 - `Passphrase` — The password is set by the user. If you forgot the Passphrase, it cannot be retrieved and the APIKey needs to be recreated.
 
 :::tip{title="Security"}
-For security reasons, it is strongly recommended that you bind to an IP address when you create the API key.
+For security, we strongly recommend binding an IP address when creating an API Key. You can bind up to 60 IP addresses to each API Key.
 :::
 
 :::tip{title="Risk Warning"}
@@ -345,7 +345,7 @@ There are currently only two supported request methods: GET and POST
 - `Passphrase` — 口令，由用户自己设定。需要注意的是，Passphrase 忘记之后是无法找回的，需要重新创建 APIKey。
 
 :::tip{title="安全提示"}
-出于安全考虑，在创建 API Key 时强烈建议您绑定 IP 地址。
+出于安全考虑，强烈建议您在创建 API Key 时绑定 IP 地址。每个 API Key 最多可绑定 60 个 IP 地址。
 :::
 
 :::tip{title="风险提示"}

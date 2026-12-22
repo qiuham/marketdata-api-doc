@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/event/websocket/public/public-trade
 api_type: WebSocket
-updated_at: 2026-12-21 18:51:34.200387
+updated_at: 2026-12-22 18:51:14.285553
 ---
 
 # Trade

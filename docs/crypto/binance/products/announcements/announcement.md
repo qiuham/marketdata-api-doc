@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/announcements/announcement
 api_type: Guide
-updated_at: 2026-12-21 18:36:16.017382
+updated_at: 2026-12-22 18:36:01.208881
 ---
 
 # Announcements

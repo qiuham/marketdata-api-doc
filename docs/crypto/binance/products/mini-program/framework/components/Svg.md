@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/Svg
 api_type: Guide
-updated_at: 2026-12-21 18:43:34.334776
+updated_at: 2026-12-22 18:43:19.966923
 ---
 
 # svg

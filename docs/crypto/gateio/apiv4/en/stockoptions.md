@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/stockoptions
 api_type: REST
-updated_at: 2026-12-21 18:57:01.945331
+updated_at: 2026-12-22 18:56:05.175474
 ---
 
 # Stock options

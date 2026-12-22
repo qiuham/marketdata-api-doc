@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/connect-prime/webhook/webhook
 api_type: Guide
-updated_at: 2026-12-21 18:40:52.491074
+updated_at: 2026-12-22 18:40:42.925971
 ---
 
 # Webhook

@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/communications/get-block-trade-proposals'
-updated_at: 2026-12-21
+updated_at: 2026-12-22
 ---
 
 # Get Block Trade Proposals
@@ -95,8 +95,8 @@ paths:
         - name: status
           in: query
           description: >-
-            Filter block trade proposals by status: pending, executed, cancelled
-            or rejected
+            Filter block trade proposals by status: pending, executed,
+            cancelled, or rejected
           schema:
             type: string
       responses:

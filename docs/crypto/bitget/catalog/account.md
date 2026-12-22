@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/account
 api_type: REST
-updated_at: 2026-12-21 19:02:06.716641
+updated_at: 2026-12-22 19:00:25.905153
 ---
 
 # Account
@@ -2630,7 +2630,7 @@ Operation ID: `subAccountsCreateSubAccountApiKey`
 | type | string | 是 | Permission Type<br><br>`read_write` Read/Write<br><br>`read_only` Read-only |
 | passphrase | string | 是 | passphrase<br><br>A combination of 8 to 32 characters of letters and numbers |
 | permissions | string[] | 是 | Permission values<br><br>Unified Account Permissions:<br><br>`uta_mgt` Unified Account Management<br><br>`uta_trade` Unified Account Trading |
-| ips | string[] | 是 | Withdrawal Whitelist IP<br><br>Multiple IP addresses are supported<br><br>A maximum of 30 IPs can be bound to a single key<br><br>Only supports IPv4 |
+| ips | string[] | 是 | Withdrawal IP whitelist<br><br>You can bind up to 60 IP addresses to each API Key. Only IPv4 addresses are supported. |
 
 ### 响应 200：Successful response
 
@@ -2689,7 +2689,7 @@ Operation ID: `subAccountsUpdateSubAccountApiKey`
 | passphrase | string | 是 | passphrase<br><br>A combination of 8 to 32 characters of letters and numbers |
 | type | string |  | Permission Type<br><br>`read_write` Read/Write<br><br>`read_only` Read-only<br><br>This parameter is required when `permissions` has a value. |
 | permissions | string[] |  | Permission values<br><br>Unified Account Permissions:<br><br>`uta_mgt` Unified Account Management<br><br>`uta_trade` Unified Account Trading<br><br>This parameter is required when `type` has a value. |
-| ips | string[] |  | Whitelist IP<br><br>If not provided, the IP address will not be modified.<br><br>If an empty value is provided, the IP whitelist will be deleted.<br><br>Multiple IP addresses are supported<br><br>A maximum of 30 IPs can be bound to a single key<br><br>Only supports IPv4 |
+| ips | string[] |  | IP whitelist<br><br>You can bind up to 60 IP addresses to each API Key. Only IPv4 addresses are supported.<br><br>Omit this parameter to keep the current IP whitelist. Pass an empty value to clear it. |
 
 ### 响应 200：Successful response
 
@@ -6589,7 +6589,7 @@ Operation ID: `subAccountsCreateSubAccountApiKey`
 | type | string | 是 | 权限类型<br><br>`read_write` 读写<br><br>`read_only` 只读 |
 | passphrase | string | 是 | 密钥<br><br>长度为8至32位的英文字母与数字组合 |
 | permissions | string[] | 是 | 权限值<br><br>统一账户权限：<br><br>`uta_mgt` 统一账户管理<br><br>`uta_trade` 统一账户交易 |
-| ips | string[] | 是 | 提币白名单IP<br><br>支持传入多个IP地址<br><br>单密钥最多支持绑定30个IP<br><br>只支持IPv4 |
+| ips | string[] | 是 | 提币 IP 白名单<br><br>每个 API Key 最多可绑定 60 个 IP 地址。仅支持 IPv4。 |
 
 ### 响应 200：Successful response
 
@@ -6648,7 +6648,7 @@ Operation ID: `subAccountsUpdateSubAccountApiKey`
 | passphrase | string | 是 | 密钥<br><br>长度为8至32位的英文字母与数字组合 |
 | type | string |  | 权限类型<br><br>`read_write` 读写<br><br>`read_only` 只读<br><br>`permissions`有值时此参数必传 |
 | permissions | string[] |  | 权限值<br><br>统一账户权限：<br><br>`uta_mgt` 统一账户管理<br><br>`uta_trade` 统一账户交易<br><br>`type`有值时此参数必传 |
-| ips | string[] |  | 白名单IP<br><br>如不传，则不修改IP地址<br><br>如传空值，则删除IP白名单<br><br>支持传入多个IP地址<br><br>单密钥最多支持绑定30个IP<br><br>只支持IPv4 |
+| ips | string[] |  | IP 白名单<br><br>每个 API Key 最多可绑定 60 个 IP 地址。仅支持 IPv4。<br><br>不传此参数则保留原 IP 白名单，传入空值则清空白名单。 |
 
 ### 响应 200：Successful response
 

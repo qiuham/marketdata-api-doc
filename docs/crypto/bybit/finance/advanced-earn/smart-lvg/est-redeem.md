@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/smart-lvg/est-redeem
 api_type: REST
-updated_at: 2026-12-21 18:51:43.440839
+updated_at: 2026-12-22 18:51:21.809999
 ---
 
 # Get Redeem Estimated Amount

@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/classic-margin-isolated-trade
 api_type: REST
-updated_at: 2026-12-21 19:02:22.789342
+updated_at: 2026-12-22 19:00:39.604741
 ---
 
 # Classic Isolated Margin Trade API
@@ -47,7 +47,7 @@ Operation ID: `classicMarginIsolatedTradeIsolatedPlaceOrder`
 | quoteSize | string |  | market buy is required, the buy order represents the number of quote coins (right coin). |
 | clientOid | string |  | Customized ID |
 | side | string | 是 | Direction<br><br>sell: Sell<br><br>buy: Buy |
-| stpMode | string |  | STP Mode, default `none` <br><br> `none` not setting STP <br><br> `cancel_taker` cancel taker order <br><br>  `cancel_maker` cancel maker order <br><br>  `cancel_both` cancel both of taker and maker orders |
+| stpMode | string |  | STP Mode, default `none` <br><br> `none` not setting STP <br><br> `cancel_taker` cancel taker order <br><br>  `cancel_maker` cancel maker order <br><br>  `cancel_both` cancel both of taker and maker orders<br><br>For STP to apply between two sub-accounts, both must enable it when placing their orders. If either side omits `stpMode` or sets it to `none`, STP does not apply. |
 
 ### 响应 200：Successful response
 
@@ -94,7 +94,7 @@ Operation ID: `classicMarginIsolatedTradeIsolatedBatchOrder`
 | quoteSize | string |  | market buy is required, the buy order represents the number of quote coins (right coin). |
 | clientOid | string |  | Customized ID |
 | side | string | 是 | Direction<br><br>sell: Sell<br><br>buy: Buy |
-| stpMode | string |  | STP Mode, default `none` <br><br> `none` not setting STP <br><br> `cancel_taker` cancel taker order <br><br>  `cancel_maker` cancel maker order <br><br>  `cancel_both` cancel both of taker and maker orders |
+| stpMode | string |  | STP Mode, default `none` <br><br> `none` not setting STP <br><br> `cancel_taker` cancel taker order <br><br>  `cancel_maker` cancel maker order <br><br>  `cancel_both` cancel both of taker and maker orders<br><br>For STP to apply between two sub-accounts, both must enable it when placing their orders. If either side omits `stpMode` or sets it to `none`, STP does not apply. |
 
 ### 响应 200：Successful response
 
@@ -587,7 +587,7 @@ Operation ID: `classicMarginIsolatedTradeIsolatedPlaceOrder`
 | quoteSize | string |  | market buy必填，买单代表quote Coin（右币）数量 |
 | clientOid | string |  | 自定义ID |
 | side | string | 是 | 交易方向<br><br>sell 卖<br><br>buy 买 |
-| stpMode | string |  | STP模式， default `none` <br><br> `none` 不设置STP <br><br> `cancel_taker` 取消taker单 <br><br>  `cancel_maker` 取消maker单 <br><br>  `cancel_both` 两者都取消 |
+| stpMode | string |  | STP模式， default `none` <br><br> `none` 不设置STP <br><br> `cancel_taker` 取消taker单 <br><br>  `cancel_maker` 取消maker单 <br><br>  `cancel_both` 两者都取消<br><br>子账户之间交易时，双方都必须在下单时启用 STP。若任一方未传 `stpMode` 或将其设为 `none`，STP 不生效。 |
 
 ### 响应 200：Successful response
 
@@ -634,7 +634,7 @@ Operation ID: `classicMarginIsolatedTradeIsolatedBatchOrder`
 | quoteSize | string |  | market buy必填，买单代表quote Coin（右币）数量 |
 | clientOid | string |  | 自定义ID |
 | side | string | 是 | 交易方向<br><br>sell 卖<br><br>buy 买 |
-| stpMode | string |  | STP模式， default `none` <br><br> `none` 不设置STP <br><br> `cancel_taker` 取消taker单 <br><br>  `cancel_maker` 取消maker单 <br><br>  `cancel_both` 两者都取消 |
+| stpMode | string |  | STP模式， default `none` <br><br> `none` 不设置STP <br><br> `cancel_taker` 取消taker单 <br><br>  `cancel_maker` 取消maker单 <br><br>  `cancel_both` 两者都取消<br><br>子账户之间交易时，双方都必须在下单时启用 STP。若任一方未传 `stpMode` 或将其设为 `none`，STP 不生效。 |
 
 ### 响应 200：Successful response
 

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading
 anchor_id: order-book-trading
 api_type: API
-updated_at: 2026-12-21 18:58:51.151598
+updated_at: 2026-12-22 18:57:47.325398
 ---
 
 # Order Book Trading
@@ -1523,6 +1523,7 @@ category | String | Category:
 `delivery`: futures/options expiry settlement execution.  
 `ddh`: delta dynamic hedge order placed by the options market-maker system.  
 `auto_conversion`: system-triggered asset conversion.  
+`rebase`: Closing or opening a position as a result of a stock split or reverse stock split.  
 reduceOnly | String | Whether the order can only reduce the position size. Valid options: true or false.  
 isTpLimit | String | Whether it is TP limit order. true or false  
 cancelSource | String | Code of the cancellation source.  
@@ -2112,6 +2113,7 @@ category | String | Category
 `delivery`   
 `ddh`: Delta dynamic hedge  
 `auto_conversion`  
+`rebase`: Closing or opening a position as a result of a stock split or reverse stock split  
 reduceOnly | String | Whether the order can only reduce the position size. Valid options: true or false.  
 cancelSource | String | Code of the cancellation source.  
 cancelSourceReason | String | Reason for the cancellation.  
@@ -2412,6 +2414,7 @@ category | String | Category
 `delivery`   
 `ddh`: Delta dynamic hedge  
 `auto_conversion`  
+`rebase`: Closing or opening a position as a result of a stock split or reverse stock split  
 reduceOnly | String | Whether the order can only reduce the position size. Valid options: true or false.  
 cancelSource | String | Code of the cancellation source.  
 cancelSourceReason | String | Reason for the cancellation.  
@@ -4528,6 +4531,7 @@ Valid values and the corresponding meanings are:
 `delivery`   
 `ddh`: Delta dynamic hedge  
 `auto_conversion`  
+`rebase`: Closing or opening a position as a result of a stock split or reverse stock split  
 > isTpLimit | String | Whether it is TP limit order. true or false  
 > uTime | String | Update time, Unix timestamp format in milliseconds, e.g. `1597026383085`  
 > cTime | String | Creation time, Unix timestamp format in milliseconds, e.g. `1597026383085`  

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/position/leverage
 api_type: Position
-updated_at: 2026-12-21 18:52:30.022130
+updated_at: 2026-12-22 18:52:02.994197
 ---
 
 # Set Leverage

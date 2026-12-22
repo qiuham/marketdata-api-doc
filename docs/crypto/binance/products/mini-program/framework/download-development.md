@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/download-development
 api_type: Guide
-updated_at: 2026-12-21 18:39:15.613002
+updated_at: 2026-12-22 18:39:05.542136
 ---
 
 # Download Development Version

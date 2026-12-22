@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-trade-ws-order-channel
 anchor_id: order-book-trading-trade-ws-order-channel
 api_type: WebSocket
-updated_at: 2026-12-21 18:58:51.771924
+updated_at: 2026-12-22 18:57:47.785053
 ---
 
 # WS / Order channel
@@ -515,6 +515,7 @@ Valid values and the corresponding meanings are:
 `delivery`   
 `ddh`: Delta dynamic hedge  
 `auto_conversion`  
+`rebase`: Closing or opening a position as a result of a stock split or reverse stock split  
 > isTpLimit | String | Whether it is TP limit order. true or false  
 > uTime | String | Update time, Unix timestamp format in milliseconds, e.g. `1597026383085`  
 > cTime | String | Creation time, Unix timestamp format in milliseconds, e.g. `1597026383085`  

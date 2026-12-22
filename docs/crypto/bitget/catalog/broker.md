@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/broker
 api_type: REST
-updated_at: 2026-12-21 19:02:07.772381
+updated_at: 2026-12-22 19:00:27.038549
 ---
 
 # Broker
@@ -117,7 +117,7 @@ Operation ID: `brokerCreateSubaccountApikey`
 | subUid | string | 是 | Sub-account UID |
 | passphrase | string | 是 | Passphrase<br><br>Required to call the API. If lost, please create a new API key. |
 | label | string | 是 | label |
-| ipList | string[] | 是 | IP whitelist<br><br>Up to 30 entries can be provided |
+| ipList | string[] | 是 | IP whitelist<br><br>You can bind up to 60 IP addresses to each API Key. |
 | permType | string | 是 | Permission type:<br><br>`read_write` read & write<br><br>`read_only` read-only |
 | permList | string[] | 是 | Permission list:<br><br>`uta_trade` UTA trading<br><br>`uta_mgt` UTA management<br><br>`withdraw` (permType must be read_write) |
 
@@ -479,7 +479,7 @@ Operation ID: `brokerModifySubaccountApikey`
 | passphrase | string | 是 | Passphrase<br><br>Required to call the API; if lost, please recreate the API key |
 | apiKey | string | 是 | API Key |
 | label | string |  | label |
-| ipList | string[] |  | IP whitelist<br><br>Up to 30 entries |
+| ipList | string[] |  | IP whitelist<br><br>You can bind up to 60 IP addresses to each API Key. |
 | permType | string |  | Permission type:<br><br>`read_write` read & write<br><br>`read_only` read-only |
 | permList | string[] |  | Permission list:<br><br>`uta_trade` UTA trading<br><br>`uta_mgt` UTA management<br><br>`withdraw` (permType must be read_write) |
 
@@ -1181,7 +1181,7 @@ Operation ID: `brokerCreateSubaccountApikey`
 | subUid | string | 是 | 子账户uid |
 | passphrase | string | 是 | Passphrase<br><br>passphrase是调用 API 接口的必要参数，如果遗失请重新创建API key |
 | label | string | 是 | 备注 |
-| ipList | string[] | 是 | IP白名单<br><br>最多传入30个 |
+| ipList | string[] | 是 | IP 白名单<br><br>每个 API Key 最多可绑定 60 个 IP 地址。 |
 | permType | string | 是 | 权限类型<br><br>`read_write` 读写权限<br><br>`read_only` 只读权限 |
 | permList | string[] | 是 | 权限<br><br>`uta_trade` UTA交易<br><br>`uta_mgt` UTA管理<br><br>`withdraw` 提币(permType需要为read_write类型) |
 
@@ -1543,7 +1543,7 @@ Operation ID: `brokerModifySubaccountApikey`
 | passphrase | string | 是 | Passphrase<br><br>passphrase是调用 API 接口的必要参数，如果遗失请重新创建API key |
 | apiKey | string | 是 | API Key |
 | label | string |  | 备注 |
-| ipList | string[] |  | IP白名单<br><br>最多传入30个 |
+| ipList | string[] |  | IP 白名单<br><br>每个 API Key 最多可绑定 60 个 IP 地址。 |
 | permType | string |  | 权限类型<br><br>`read_write` 读写权限<br><br>`read_only` 只读权限 |
 | permList | string[] |  | 权限<br><br>`uta_trade` UTA交易<br><br>`uta_mgt` UTA管理<br><br>`withdraw` 提币(permType需要为read_write类型) |
 

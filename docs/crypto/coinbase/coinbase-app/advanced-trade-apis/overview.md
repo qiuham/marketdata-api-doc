@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/overview
 api_type: Guide
-updated_at: 2026-12-21 18:55:49.116694
+updated_at: 2026-12-22 18:54:59.112916
 ---
 
 # Welcome to Advanced Trade API

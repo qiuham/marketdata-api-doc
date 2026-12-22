@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-trade-get-one-click-repay-history-new
 anchor_id: order-book-trading-trade-get-one-click-repay-history-new
 api_type: API
-updated_at: 2026-12-21 18:58:51.705180
+updated_at: 2026-12-22 18:57:47.734750
 ---
 
 # GET / One-click repay history (New)

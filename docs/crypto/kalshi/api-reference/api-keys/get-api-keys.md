@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/api-keys/get-api-keys'
-updated_at: 2026-12-21
+updated_at: 2026-12-22
 ---
 
 # Get API Keys
@@ -167,7 +167,7 @@ components:
             trading credential - FIX sessions and subtrader-scoped margin
             WebSocket sessions. On REST it can only read its own subtrader's
             data through `GET /fcm/orders`, `GET /fcm/positions`, `GET
-            /fcm/subtraders/event_contract_daily_cap` and the Perps `GET
+            /fcm/subtraders/event_contract_daily_cap`, and the Perps `GET
             /margin/fcm/subtraders/risk_controls`; every other authenticated
             endpoint is denied. Absent/null means the key carries no subtrader
             binding.

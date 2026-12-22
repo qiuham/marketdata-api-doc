@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/postman-files
 api_type: Trading
-updated_at: 2026-12-21 18:55:49.144600
+updated_at: 2026-12-22 18:54:59.112391
 ---
 
 # Advanced Trade Postman Files

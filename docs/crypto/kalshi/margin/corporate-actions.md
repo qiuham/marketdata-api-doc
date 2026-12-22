@@ -10,14 +10,14 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/margin/corporate-actions'
-updated_at: 2026-12-21
+updated_at: 2026-12-22
 ---
 
 # Corporate Actions
 
 > How corporate actions on the underlying stock adjust Kalshi single-stock perpetual futures
 
-When the stock behind a single-stock perp pays a dividend, splits, merges or delists, the exchange may adjust the number of contracts, the Daily Settlement Price, or the underlying security. The goal is to keep open positions economically equivalent before and after the event, as far as practicable.
+When the stock behind a single-stock perp pays a dividend, splits, merges, or delists, the exchange may adjust the number of contracts, the Daily Settlement Price, or the underlying security. The goal is to keep open positions economically equivalent before and after the event, as far as practicable.
 
 Corporate actions are covered in Part VII of [Chapter 14 of the rulebook](https://kalshi-public-docs.s3.amazonaws.com/regulatory/notices/KalshiEX_SFP_Rule_Submission_-_Chapter_14.pdf).
 
@@ -45,8 +45,6 @@ Cash adjustments without a halt leave trading open. Terminated contracts do not 
 ## Adjustments by Corporate Action
 
 The Simple Description column describes each action in general terms, as it applies to holders of the underlying stock. What the exchange does to the perp is in the other columns.
-
-The ordinary dividend row below describes the [Chapter 14 amendment](https://kalshi-public-docs.s3.amazonaws.com/regulatory/notices/KalshiEX_40.6_Ordinary_Dividends_Amendment_2026-12-08.pdf) scheduled to take effect on December 22, 2026. Under the prior rules, ordinary dividends were reflected indirectly through funding.
 
 | Corporate Action | Simple Description | Perp Price / Daily Settlement Price (DSP) Change | Number of Perp Contracts After the Corp Action | Cash / Funding Treatment | Timing of Corp Adjustment | Effect on Market Version |
 | - | - | - | - | - | - | - |

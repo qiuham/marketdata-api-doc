@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/alpha/general-info
 api_type: Guide
-updated_at: 2026-12-21 18:36:21.529405
+updated_at: 2026-12-22 18:36:07.939634
 ---
 
 # General Info

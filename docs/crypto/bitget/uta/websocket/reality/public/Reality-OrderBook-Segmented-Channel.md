@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/websocket/reality/public/Reality-OrderBook-Segmented-Channel
 api_type: WebSocket
-updated_at: 2026-12-21 19:02:03.928868
+updated_at: 2026-12-22 19:00:23.008241
 ---
 
 # Reality Orderbook Segmented Channel

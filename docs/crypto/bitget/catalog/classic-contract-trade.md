@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/classic-contract-trade
 api_type: REST
-updated_at: 2026-12-21 19:02:16.258357
+updated_at: 2026-12-22 19:00:33.588198
 ---
 
 # Classic Contract Trade API
@@ -79,7 +79,7 @@ Operation ID: `classicContractTradePlaceOrder`
 | presetStopLossPrice | string |  | Stop-loss value<br><br>No stop-loss is set if the field is empty. |
 | presetStopSurplusExecutePrice | string |  | Preset stop - profit execution price. |
 | presetStopLossExecutePrice | string |  | Preset stop-loss execution price. |
-| stpMode | string |  | [STP Mode(Self Trade Prevention)](https://www.bitget.com/support/articles/12560603812732)<br><br> `none`: not setting STP(default value)<br><br>`cancel_taker`: cancel taker order <br><br>`cancel_maker`: cancel maker order <br><br>`cancel_both`: cancel both of taker and maker orders |
+| stpMode | string |  | [STP Mode(Self Trade Prevention)](https://www.bitget.com/support/articles/12560603812732)<br><br> `none`: not setting STP(default value)<br><br>`cancel_taker`: cancel taker order <br><br>`cancel_maker`: cancel maker order <br><br>`cancel_both`: cancel both of taker and maker orders<br><br>For STP to apply between two sub-accounts, both must enable it when placing their orders. If either side omits `stpMode` or sets it to `none`, STP does not apply. |
 
 ### 响应 200：Successful response
 
@@ -220,7 +220,7 @@ Operation ID: `classicContractTradeBatchOrder`
 | orderList[].reduceOnly | string |  | Whether or not to just reduce the position: `YES`, `NO`<br><br>Default: `NO`<br><br>Applicable only in **one-way-position** mode |
 | orderList[].presetStopSurplusPrice | string |  | Take-profit value<br><br>No take-profit is set if the field is empty. |
 | orderList[].presetStopLossPrice | string |  | Stop-loss value<br><br>No stop-loss is set if the field is empty. |
-| orderList[].stpMode | string |  | STP Mode, default `none` <br><br> `none` not setting STP <br><br> `cancel_taker` cancel taker order <br><br>  `cancel_maker` cancel maker order <br><br>  `cancel_both` cancel both of taker and maker orders |
+| orderList[].stpMode | string |  | STP Mode, default `none` <br><br> `none` not setting STP <br><br> `cancel_taker` cancel taker order <br><br>  `cancel_maker` cancel maker order <br><br>  `cancel_both` cancel both of taker and maker orders<br><br>For STP to apply between two sub-accounts, both must enable it when placing their orders. If either side omits `stpMode` or sets it to `none`, STP does not apply. |
 
 ### 响应 200：Successful response
 
@@ -1129,7 +1129,7 @@ Operation ID: `classicContractTradePlaceOrder`
 | presetStopLossPrice | string |  | 预设止损值<br><br>为空则默认不设止损。 |
 | presetStopSurplusExecutePrice | string |  | 预设止盈执行价格 |
 | presetStopLossExecutePrice | string |  | 预设止损执行价格 |
-| stpMode | string |  | [STP模式（自成交预防）](https://www.bitget.com/zh-CN/support/articles/12560603812732)<br><br> `none`：不设置STP（默认值）<br><br>`cancel_taker`：取消taker单 <br><br>`cancel_maker`：取消maker单 <br><br>`cancel_both`：两者都取消 |
+| stpMode | string |  | [STP模式（自成交预防）](https://www.bitget.com/zh-CN/support/articles/12560603812732)<br><br> `none`：不设置STP（默认值）<br><br>`cancel_taker`：取消taker单 <br><br>`cancel_maker`：取消maker单 <br><br>`cancel_both`：两者都取消<br><br>子账户之间交易时，双方都必须在下单时启用 STP。若任一方未传 `stpMode` 或将其设为 `none`，STP 不生效。 |
 
 ### 响应 200：Successful response
 
@@ -1272,7 +1272,7 @@ Operation ID: `classicContractTradeBatchOrder`
 | orderList[].reduceOnly | string |  | 是否只减仓<br><br>`YES`，`NO`<br><br>默认为`NO`<br><br>仅适用于单向持仓模式。 |
 | orderList[].presetStopSurplusPrice | string |  | 止盈值<br><br>为空则默认不设止盈。 |
 | orderList[].presetStopLossPrice | string |  | 止损值<br><br>为空则默认不设止损。 |
-| orderList[].stpMode | string |  | STP模式， default `none` <br><br> `none` 不设置STP <br><br> `cancel_taker` 取消taker单 <br><br>  `cancel_maker` 取消maker单 <br><br>  `cancel_both` 两者都取消 |
+| orderList[].stpMode | string |  | STP模式， default `none` <br><br> `none` 不设置STP <br><br> `cancel_taker` 取消taker单 <br><br>  `cancel_maker` 取消maker单 <br><br>  `cancel_both` 两者都取消<br><br>子账户之间交易时，双方都必须在下单时启用 STP。若任一方未传 `stpMode` 或将其设为 `none`，STP 不生效。 |
 
 ### 响应 200：Successful response
 

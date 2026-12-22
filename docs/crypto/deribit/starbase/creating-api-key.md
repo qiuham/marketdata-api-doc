@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/creating-api-key
 api_type: Starbase
-updated_at: 2026-12-21 19:00:27.323612
+updated_at: 2026-12-22 18:58:49.019488
 ---
 
 # Creating a Starbase API Key
@@ -64,6 +64,8 @@ Provide an optional **Name** for the key, then select one or more scopes from th
 >
 > Multicast market data and the retransmit API are unauthenticated. No API key or scope is required to subscribe to them.
 
+To restrict where this key can be used, configure its [IP allowlist](#api-key-ip-allowlist).
+
 ![Create API Key Dialog](https://mintcdn.com/deribit/tO0Fri3Xhug1I2Vk/starbase/starbase_api_key.png?fit=max\&auto=format\&n=tO0Fri3Xhug1I2Vk\&q=85\&s=dfbc42e906239bfff26854c18b765dca)
 
 Click **Create API Key** to generate the key.
@@ -79,6 +81,14 @@ Once created, you will receive a **Client ID** and **Client Secret**.
 > The Client Secret is only shown once when the key is created. Store it securely, as you cannot retrieve it later.
 
 For a description of what these credentials are, see the [Client ID and Client Secret](https://docs.deribit.com/articles/creating-api-key.md#client-id) section of the Creating new API key guide.
+
+## API key IP allowlist
+
+The allowlist belongs to an individual Starbase API key. Set it in the **IP Whitelist** field if shown in the Starbase key dialog, or set `ip_whitelist` on an existing key with [`private/edit_api_key`](https://docs.deribit.com/api-reference/account-management/private-edit_api_key). Use individual IPv4 addresses or IPv4 ranges in CIDR notation. List the source addresses as seen by Starbase, including those used by backup hosts and failover routes.
+
+On gateways where per-key IP allowlisting is enabled, Starbase checks the source address at SBE Order Entry and FIX Drop Copy logon and on authenticated REST requests. If the list is non-empty and the address does not match an entry, authentication fails. An empty list adds no per-key IP restriction.
+
+This setting does not replace network allowlisting during [Starbase onboarding](https://docs.deribit.com/starbase/quickstart.md#2-request-starbase-access). Multicast market data and retransmit do not use API keys.
 
 ## API key limits
 

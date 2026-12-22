@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/abandon/borrow
 api_type: REST
-updated_at: 2026-12-21 18:50:41.306255
+updated_at: 2026-12-22 18:50:26.146169
 ---
 
 # Borrow

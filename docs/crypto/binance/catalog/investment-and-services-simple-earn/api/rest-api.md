@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/catalog/investment-and-services-simple-earn/api/rest-api
 api_type: REST
-updated_at: 2026-12-21 18:50:33.519208
+updated_at: 2026-12-22 18:50:18.536812
 ---
 
 # Simple Earn REST API

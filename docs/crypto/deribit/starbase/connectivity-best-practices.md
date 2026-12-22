@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/connectivity-best-practices
 api_type: Starbase
-updated_at: 2026-12-21 19:00:27.402261
+updated_at: 2026-12-22 18:58:49.032233
 ---
 
 # Infrastructure, Connectivity & Best Practices
@@ -286,7 +286,7 @@ Trades placed through Starbase also appear on the standard WebSocket/FIX feeds, 
 ### Access and Capacity Planning
 
 * Create a dedicated Starbase API key; standard Deribit API keys cannot authenticate to Starbase.
-* Allowlist all source IP addresses that will establish Starbase connections.
+* Provide all source IP addresses to Deribit for network allowlisting during onboarding. Separately, configure each [Starbase API key's IP allowlist](https://docs.deribit.com/starbase/creating-api-key.md#api-key-ip-allowlist) with the source IPs that will use that key, including failover routes. Test authentication from both primary and backup hosts.
 * Size connections by product gateway and resilience requirements, not to multiply throughput. Rate limits are shared per Member, per gateway, and per quoting type across all keys, sessions, and portfolios.
 * Use both sides of a gateway pair: A and B have independent rate-limit buckets.
 * Use mass quotes for option quoting rather than sending equivalent batches of single orders.

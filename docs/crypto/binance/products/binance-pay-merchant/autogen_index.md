@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/autogen_index
 api_type: Guide
-updated_at: 2026-12-21 18:34:57.043733
+updated_at: 2026-12-22 18:34:42.108753
 ---
 
 # Binance Pay API: Release Note V1.0.1

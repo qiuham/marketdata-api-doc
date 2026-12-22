@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/media/previewImage
 api_type: Guide
-updated_at: 2026-12-21 18:46:38.365825
+updated_at: 2026-12-22 18:46:24.606520
 ---
 
 # bn.previewImage

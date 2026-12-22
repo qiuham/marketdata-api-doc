@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/classic/websocket/spot/private/Place-Order-Channel
 api_type: WebSocket
-updated_at: 2026-12-21 19:01:18.444206
+updated_at: 2026-12-22 18:59:36.599109
 ---
 
 # Place Order Channel
@@ -55,7 +55,7 @@ updated_at: 2026-12-21 19:01:18.444206
 | &gt;&gt; force     | String             | Yes      | Execution strategy(It will be invalid when orderType is market) <br/>`gtc`：Normal limit order, good till cancelled<br/>`post_only`：Post only<br/>`fok`：Fill or kill<br/>`ioc`：Immediate or cancel                                     |
 | &gt;&gt; price     | String             | No       | Limit price<br/>The decimal places of price and the price step can be returned by the Get Symbol Info interface                                                                                                                       |
 | &gt;&gt; clientOid | String             | No       | Custom order ID.                                                                                                                                                                                                                      |
-| &gt;&gt; stpMode   | String             | No       | STP Mode(Self Trade Prevention)<br/>`none`：not setting STP(default)<br/>`cancel_taker`：cancel taker order<br/>`cancel_maker`：cancel maker order<br/>`cancel_both`：cancel both of taker and maker orders                               |
+| &gt;&gt; stpMode   | String             | No       | STP Mode(Self Trade Prevention)<br/>`none`：not setting STP(default)<br/>`cancel_taker`：cancel taker order<br/>`cancel_maker`：cancel maker order<br/>`cancel_both`：cancel both of taker and maker orders<br/>For STP to apply between two sub-accounts, both must enable it when placing their orders. If either side omits `stpMode` or sets it to `none`, STP does not apply. |
 
 </div>
 
@@ -159,7 +159,7 @@ updated_at: 2026-12-21 19:01:18.444206
 | &gt;&gt; force     | String             | 是    | 执行策略（orderType为market时无效）<br/>`gtc`：普通限价单，一直有效直至取消<br/>`post_only`：只做 maker 订单<br/>`fok`：全部成交或立即取消<br/>`ioc`：立即成交并取消剩余 |
 | &gt;&gt; price     | String             | 否    | 限价价格<br/>价格小数位、价格步长可以通过获取交易对信息接口获取                                                                                     |
 | &gt;&gt; clientOid | String             | 否    | 自定义订单ID                                                                                                                |
-| &gt;&gt; stpMode   | String             | 否    | STP（自成交预防）模式<br/>`none`：不设置STP（默认值）<br/>`cancel_taker`：取消taker单<br/>`cancel_maker`：取消maker单<br/>`cancel_both`：两者都取消    |
+| &gt;&gt; stpMode   | String             | 否    | STP（自成交预防）模式<br/>`none`：不设置STP（默认值）<br/>`cancel_taker`：取消taker单<br/>`cancel_maker`：取消maker单<br/>`cancel_both`：两者都取消<br/>子账户之间交易时，双方都必须在下单时启用 STP。若任一方未传 `stpMode` 或将其设为 `none`，STP 不生效。 |
 
 </div>
 <div className="api-br-10"></div>

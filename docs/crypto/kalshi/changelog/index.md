@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/changelog/index'
-updated_at: 2026-12-21
+updated_at: 2026-12-22
 ---
 
 # API Changelog
@@ -40,6 +40,25 @@ reported separately. The matching `_centicents` fields change the same way.
 
 **December 24, 2026**
 
+Predictions and Margin each allow one Cancel All request per minute per account.
+
+**December 24, 2026**
+
+SBE v2 adds microsecond timestamps on WebSocket and FIX.
+
+* **WebSocket SBE v2** for [Predictions](https://docs.kalshi.com/websockets/binary-data.md#connect) and [Margin](https://docs.kalshi.com/margin-ws/websockets/binary-data.md#connect) — `updatedTsMicros` on order book deltas, `eventTsMicros` on tickers, and `createdTsMicros`, `lastUpdatedTsMicros` and `expirationTsMicros` on user orders.
+* **[FIX SBE v2](https://docs.kalshi.com/fix/binary-data.md#market-data)** — `entryTimeMicros` on market data, plus higher precision for `transactTimeMicros`, `expireTimeMicros` and `estimatedResumeMicros`.
+
+**[Predictions FIX RFQ makers](https://docs.kalshi.com/fix/binary-data.md#maker-rfq-fields-in-v2)** can read `yesSettlementValue` on each leg of an individual or batch RFQ and `eventTicker` on the RFQ market. Zero is a known payout. Null means the value was unavailable at RFQ creation. Close reports add deletion times. Quote status reports include target costs when available. The displayed requester ID appears on individual quote acknowledgments and on individual and batch acceptances. Pending batch acknowledgments list the stored child quotes.
+
+Set bit 11 in both v2 maker Logon option masks to [subscribe to private maker outcomes](https://docs.kalshi.com/fix/binary-data.md#private-maker-outcomes). `MakerQuoteExecuted` (319) links quotes to maker orders. `MakerBatchQuoteExecuted` (320) lists the children your batch quote won and which executed or failed, including when all failed. Each subscribed session receives the outcomes for its account or locked subaccount.
+
+Templates 310–312 and 315–317 have changed. If you use an earlier v2 schema for maker RFQs, **regenerate your codec from the [updated v2 XML](https://docs.kalshi.com/fix/kalshi-fix-sbe-v2.xml)** before connecting to the updated gateway.
+
+Opt in through the WebSocket subprotocol or FIX Logon. WebSocket JSON, text FIX and SBE v1 are unchanged.
+
+**December 24, 2026**
+
 [Create Order](https://docs.kalshi.com/api-reference/orders/create-order-v2.md) can return `409 order_in_progress`
 if an identical request with the same `client_order_id` is still pending.
 A one-order batch can return the same code in its entry error.
@@ -51,6 +70,14 @@ before retrying.
 Reading an individual RFQ or RFQ batch by ID will require the same account
 access as listing it. Applicant accounts will receive `403 permission_denied`
 on these detail requests.
+
+**December 24, 2026**
+
+Creating an RFQ can cost more tokens when
+[few of your RFQs end with an accepted quote](https://docs.kalshi.com/getting_started/rfqs.md#unaccepted-rfqs). If that raises the
+cost above what your Write bucket holds, the create now returns `403` with code `rfq_cost_exceeds_limit`.
+It returned `429` `too_many_requests` before, although no retry could succeed. Retrying does not help until
+the cost falls. Creates that fit your Write bucket are not affected.
 
 **December 24, 2026**
 
@@ -67,6 +94,12 @@ the expiry, repeat both values.
 The lookback for settled markets, candlesticks, trades, fills and settled
 positions will gradually shorten from 60 to 35 days. The order lookback is
 unchanged. Check `GET /historical/cutoff` for current timestamps.
+
+**December 24, 2026**
+
+`GET /portfolio/deposits` can return `points` as a deposit's `type`, for
+deposits funded with a partner's loyalty points. Clients that validate
+`Deposit.type` against the previous values should accept the new one.
 
 **December 17, 2026**
 
@@ -466,6 +499,25 @@ around the reference price `reference_width_bps` and around the top of book `top
 [Price Banding](https://docs.kalshi.com/margin/price-banding.md). Pre-open sessions are not live
 yet, so `is_pre_open` is false and `next_pre_open_ts` and `pre_open` are
 null until they are.
+
+**TBD**
+
+`GET /margin/trades` adds `is_auction_trade`, true for a trade from a market's opening auction. On
+`GET /margin/fills` every fill from an auction has `is_taker` true.
+
+**TBD**
+
+The margin WebSocket adds the `auction` channel. While a market is in a
+pre-open session that accepts crossing orders, the channel sends an
+`indicative_opening_price` message each time the price or quantity at which
+the resting orders would trade changes. The message carries
+`indicative_opening_price` and `count`. When the orders do not cross it
+carries `count` "0.00" and no price. When an opening auction trades, the
+channel sends one `auction` message with the `price` every filled order
+traded at and the total `count`.
+Auction trades are not sent on `trade`. There is no snapshot on subscribe.
+On `fill`, an order filled in the auction gets one message for each order it
+traded against, with `is_taker` true on both sides.
 
 **TBD**
 

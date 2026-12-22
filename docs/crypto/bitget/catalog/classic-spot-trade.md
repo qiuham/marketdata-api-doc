@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/classic-spot-trade
 api_type: REST
-updated_at: 2026-12-21 19:02:27.135471
+updated_at: 2026-12-22 19:00:43.219127
 ---
 
 # Classic Spot Trade API
@@ -60,7 +60,7 @@ Operation ID: `classicSpotTradePlaceOrder`
 | tpslType | string |  | Order type<br><br>`normal`: SPOT order(default)<br><br>`tpsl`: SPOT TP/SL order |
 | requestTime | string |  | Request Time, Unix millisecond timestamp |
 | receiveWindow | string |  | Valid time window, Unix millisecond timestamp |
-| stpMode | string |  | STP Mode(Self Trade Prevention)<br><br>`none`: not setting STP(default)<br><br>`cancel_taker`: cancel taker order<br><br>`cancel_maker`: cancel maker order<br><br>`cancel_both`: cancel both of taker and maker orders |
+| stpMode | string |  | STP Mode(Self Trade Prevention)<br><br>`none`: not setting STP(default)<br><br>`cancel_taker`: cancel taker order<br><br>`cancel_maker`: cancel maker order<br><br>`cancel_both`: cancel both of taker and maker orders<br><br>For STP to apply between two sub-accounts, both must enable it when placing their orders. If either side omits `stpMode` or sets it to `none`, STP does not apply. |
 | presetTakeProfitPrice | string |  | Take profit price. It's invalid when `tpslType` is `tpsl` |
 | executeTakeProfitPrice | string |  | Take profit execute price. It's invalid when `tpslType` is `tpsl` |
 | presetStopLossPrice | string |  | Stop loss price. It's invalid when `tpslType` is `tpsl` |
@@ -118,7 +118,7 @@ Operation ID: `classicSpotTradeBatchPlaceOrders`
 | orderList[].price | string |  | Limit price |
 | orderList[].size | string |  | Amount. For Limit and Market-Sell orders, it represents the number of base coins. For Market-Buy orders, it represents the number of quote coins. |
 | orderList[].clientOid | string |  | Customed order ID |
-| orderList[].stpMode | string |  | STP Mode, default `none`<br><br>`none` not setting STP<br><br>`cancel_taker` cancel taker order<br><br>`cancel_maker` cancel maker order<br><br>`cancel_both` cancel both of taker and maker orders |
+| orderList[].stpMode | string |  | STP Mode, default `none`<br><br>`none` not setting STP<br><br>`cancel_taker` cancel taker order<br><br>`cancel_maker` cancel maker order<br><br>`cancel_both` cancel both of taker and maker orders<br><br>For STP to apply between two sub-accounts, both must enable it when placing their orders. If either side omits `stpMode` or sets it to `none`, STP does not apply. |
 | orderList[].presetTakeProfitPrice | string |  | Take profit price |
 | orderList[].executeTakeProfitPrice | string |  | Take profit execute price |
 | orderList[].presetStopLossPrice | string |  | Stop loss price |
@@ -829,7 +829,7 @@ Operation ID: `classicSpotTradePlaceOrder`
 | tpslType | string |  | 订单类型<br><br>`normal`：普通单（默认值）<br><br>`tpsl`：止盈止损单 |
 | requestTime | string |  | 请求时间, Unix毫秒时间戳格式 |
 | receiveWindow | string |  | 有效窗口期，单位毫秒，最大不超过60000 |
-| stpMode | string |  | STP（自成交预防）模式<br><br>`none`：不设置STP（默认值）<br><br>`cancel_taker`：取消taker单<br><br>`cancel_maker`：取消maker单<br><br>`cancel_both`：两者都取消 |
+| stpMode | string |  | STP（自成交预防）模式<br><br>`none`：不设置STP（默认值）<br><br>`cancel_taker`：取消taker单<br><br>`cancel_maker`：取消maker单<br><br>`cancel_both`：两者都取消<br><br>子账户之间交易时，双方都必须在下单时启用 STP。若任一方未传 `stpMode` 或将其设为 `none`，STP 不生效。 |
 | presetTakeProfitPrice | string |  | 止盈价格。当 `tpslType`为`tpsl` 时不生效 |
 | executeTakeProfitPrice | string |  | 止盈执行价格。当 `tpslType`为`tpsl` 时不生效 |
 | presetStopLossPrice | string |  | 止损价格。当 `tpslType`为`tpsl` 时不生效 |
@@ -887,7 +887,7 @@ Operation ID: `classicSpotTradeBatchPlaceOrders`
 | orderList[].price | string |  | 限价价格 |
 | orderList[].size | string |  | 委托数量。对于Limit和Market-Sell订单，表示base coin数量；对于Market-Buy订单，表示quote coin数量 |
 | orderList[].clientOid | string |  | 自定义订单ID |
-| orderList[].stpMode | string |  | STP模式， default `none`<br><br>`none` 不设置STP<br><br>`cancel_taker` 取消taker单<br><br>`cancel_maker` 取消maker单<br><br>`cancel_both` 两者都取消 |
+| orderList[].stpMode | string |  | STP模式， default `none`<br><br>`none` 不设置STP<br><br>`cancel_taker` 取消taker单<br><br>`cancel_maker` 取消maker单<br><br>`cancel_both` 两者都取消<br><br>子账户之间交易时，双方都必须在下单时启用 STP。若任一方未传 `stpMode` 或将其设为 `none`，STP 不生效。 |
 | orderList[].presetTakeProfitPrice | string |  | 止盈价格 |
 | orderList[].executeTakeProfitPrice | string |  | 止盈执行价格 |
 | orderList[].presetStopLossPrice | string |  | 止损价格 |

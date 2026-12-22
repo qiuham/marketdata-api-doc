@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/media/getImageInfo
 api_type: Guide
-updated_at: 2026-12-21 18:46:47.280840
+updated_at: 2026-12-22 18:46:33.235651
 ---
 
 # bn.getImageInfo

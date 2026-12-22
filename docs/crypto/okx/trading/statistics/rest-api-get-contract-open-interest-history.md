@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-statistics-rest-api-get-contract-open-interest-history
 anchor_id: trading-statistics-rest-api-get-contract-open-interest-history
 api_type: REST
-updated_at: 2026-12-21 18:58:56.098701
+updated_at: 2026-12-22 18:57:51.200938
 ---
 
 # Get contract open interest history

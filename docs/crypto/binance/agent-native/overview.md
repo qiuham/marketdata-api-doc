@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/agent-native/overview
 api_type: Guide
-updated_at: 2026-12-21 18:27:51.818084
+updated_at: 2026-12-22 18:27:36.233732
 ---
 
 # Agent Native

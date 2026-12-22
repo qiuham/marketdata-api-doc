@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/order-notification
 api_type: Guide
-updated_at: 2026-12-21 18:34:46.662982
+updated_at: 2026-12-22 18:34:32.263939
 ---
 
 # Binance Pay: Order Notification

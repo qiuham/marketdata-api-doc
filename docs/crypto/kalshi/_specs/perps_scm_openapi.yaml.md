@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/perps_scm_openapi.yaml'
-updated_at: 2026-12-21
+updated_at: 2026-12-22
 ---
 
 # perps_scm_openapi.yaml
@@ -1421,7 +1421,7 @@ components:
       properties:
         schedule:
           type: string
-          description: Cron expression evaluated in US Eastern Time (e.g. "0 */8 * * *" = midnight, 8AM and 4PM ET).
+          description: Cron expression evaluated in US Eastern Time (e.g. "0 */8 * * *" = midnight, 8AM, and 4PM ET).
 
     GetSettlementPricesResponse:
       type: object

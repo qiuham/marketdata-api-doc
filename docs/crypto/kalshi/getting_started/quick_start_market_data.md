@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/getting_started/quick_start_market_data'
-updated_at: 2026-12-21
+updated_at: 2026-12-22
 ---
 
 # Quick Start: Market Data
@@ -178,7 +178,7 @@ The Kalshi API uses cursor-based pagination to handle large datasets efficiently
 
 ## Data Freshness
 
-Market data responses such as `GET /markets` and `GET /markets/{ticker}` are cached for a short time, so prices, sizes and status can lag the exchange by several seconds, and filtered listings can lag longer than a read of a single market. Poll REST for discovery and reference data; when you need current prices or state, use [WebSockets](https://docs.kalshi.com/getting_started/quick_start_websockets.md).
+Market data responses such as `GET /markets` and `GET /markets/{ticker}` are cached for a short time, so prices, sizes, and status can lag the exchange by several seconds, and filtered listings can lag longer than a read of a single market. Poll REST for discovery and reference data; when you need current prices or state, use [WebSockets](https://docs.kalshi.com/getting_started/quick_start_websockets.md).
 
 ## Understanding Orderbook Responses
 

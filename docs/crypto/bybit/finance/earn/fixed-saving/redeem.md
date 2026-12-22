@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/earn/fixed-saving/redeem
 api_type: REST
-updated_at: 2026-12-21 18:51:51.110132
+updated_at: 2026-12-22 18:51:29.510668
 ---
 
 # Redeem

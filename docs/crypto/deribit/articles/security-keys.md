@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/security-keys
 api_type: Guide
-updated_at: 2026-12-21 19:00:18.822854
+updated_at: 2026-12-22 18:58:46.709813
 ---
 
 # Security Keys

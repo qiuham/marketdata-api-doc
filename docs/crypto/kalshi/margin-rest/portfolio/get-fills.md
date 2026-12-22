@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/margin-rest/portfolio/get-fills'
-updated_at: 2026-12-21
+updated_at: 2026-12-22
 ---
 
 # Get Fills
@@ -177,7 +177,9 @@ components:
           description: The order ID that generated this fill
         is_taker:
           type: boolean
-          description: Whether the user was the taker in this fill
+          description: >-
+            Whether the user was the taker in this fill. True for every fill
+            from an opening auction.
         side:
           $ref: '#/components/schemas/BookSide'
         count:
@@ -209,9 +211,9 @@ components:
           $ref: '#/components/schemas/OrderSource'
           description: >-
             Whether the order behind this fill was placed by the user or by the
-            system. `system` covers liquidation, TP/SL and auto-rebalance orders
-            alike; to tell them apart, fetch the order by `order_id` and read
-            its `order_reason`.
+            system. `system` covers liquidation, TP/SL, and auto-rebalance
+            orders alike; to tell them apart, fetch the order by `order_id` and
+            read its `order_reason`.
     ErrorResponse:
       type: object
       properties:
@@ -295,12 +297,12 @@ components:
         User OAuth access token. A token a user grants to a connected app is
         accepted with read::portfolio on margin balance, positions, orders (the
         list and a single order), fills, funding history, corporate action
-        payment history and risk, and with write::trade on creating, amending,
-        decreasing and canceling a single margin order. A token with
+        payment history, and risk, and with write::trade on creating, amending,
+        decreasing, and canceling a single margin order. A token with
         read::compliance_partner, issued to an explicitly authorized partner, is
         accepted only on margin fills and margin positions in this lane. A
         resource-bound MCP token with read::mcp_portfolio is accepted on margin
-        balance, positions, orders, fills and risk. Generic read and partner
+        balance, positions, orders, fills, and risk. Generic read and partner
         client-credentials tokens do not grant access.
 
 ````

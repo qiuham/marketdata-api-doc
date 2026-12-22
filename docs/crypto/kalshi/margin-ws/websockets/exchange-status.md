@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/margin-ws/websockets/exchange-status'
-updated_at: 2026-12-21
+updated_at: 2026-12-22
 ---
 
 # Exchange Status
@@ -110,7 +110,7 @@ operations:
                   On channels whose data messages carry `seq`, `ok` and `error`
                   responses sent on that `sid` also take a sequence number.
 
-                  `ticker`, `fill` and `user_orders` data messages carry no
+                  `ticker`, `fill`, and `user_orders` data messages carry no
                   `seq`; on every channel the final `unsubscribed` does.
                 required: true
               - name: msg
@@ -154,7 +154,7 @@ operations:
             type:
               type: string
               const: exchange_status
-              x-parser-schema-id: <anonymous-schema-140>
+              x-parser-schema-id: <anonymous-schema-150>
             sid:
               type: integer
               description: >-
@@ -175,8 +175,8 @@ operations:
                 On channels whose data messages carry `seq`, `ok` and `error`
                 responses sent on that `sid` also take a sequence number.
 
-                `ticker`, `fill` and `user_orders` data messages carry no `seq`;
-                on every channel the final `unsubscribed` does.
+                `ticker`, `fill`, and `user_orders` data messages carry no
+                `seq`; on every channel the final `unsubscribed` does.
               minimum: 1
               x-parser-schema-id: sequenceNumber
             msg:
@@ -189,22 +189,22 @@ operations:
                   description: >-
                     False while the exchange is paused and accepts no state
                     changes. Present on exchange status messages.
-                  x-parser-schema-id: <anonymous-schema-142>
+                  x-parser-schema-id: <anonymous-schema-152>
                 trading_active:
                   type: boolean
                   description: >-
                     False while trading is paused exchange-wide; trading is open
                     only while both this and `exchange_active` are true. Present
                     on trading messages.
-                  x-parser-schema-id: <anonymous-schema-143>
+                  x-parser-schema-id: <anonymous-schema-153>
                 ts_ms:
                   type: integer
                   format: int64
                   description: >-
                     Unix timestamp in milliseconds when the exchange published
                     the change.
-                  x-parser-schema-id: <anonymous-schema-144>
-              x-parser-schema-id: <anonymous-schema-141>
+                  x-parser-schema-id: <anonymous-schema-154>
+              x-parser-schema-id: <anonymous-schema-151>
             sending_ts_ms:
               type: integer
               format: int64

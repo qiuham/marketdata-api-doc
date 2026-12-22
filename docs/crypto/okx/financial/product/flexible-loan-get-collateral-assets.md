@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#financial-product-flexible-loan-get-collateral-assets
 anchor_id: financial-product-flexible-loan-get-collateral-assets
 api_type: API
-updated_at: 2026-12-21 18:58:57.741106
+updated_at: 2026-12-22 18:57:52.527711
 ---
 
 # GET / Collateral assets

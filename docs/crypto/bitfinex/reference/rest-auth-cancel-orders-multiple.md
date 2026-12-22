@@ -10,7 +10,7 @@ provider_name: Bitfinex
 product: api
 product_id: bitfinex
 source_url: 'https://docs.bitfinex.com/reference/rest-auth-cancel-orders-multiple'
-updated_at: 2026-12-21
+updated_at: 2026-12-22
 ---
 
 # Cancel Orders (multiple)

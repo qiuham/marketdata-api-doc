@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/alpha/prediction/price-history
 api_type: REST
-updated_at: 2026-12-21 18:50:58.060284
+updated_at: 2026-12-22 18:50:41.085225
 ---
 
 # Get Price History

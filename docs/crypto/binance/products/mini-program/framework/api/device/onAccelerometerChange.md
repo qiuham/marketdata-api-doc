@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/device/onAccelerometerChange
 api_type: Guide
-updated_at: 2026-12-21 18:48:37.142111
+updated_at: 2026-12-22 18:48:27.162984
 ---
 
 # bn.onAccelerometerChange

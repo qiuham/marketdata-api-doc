@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/quick-start
 api_type: Guide
-updated_at: 2026-12-21 19:01:41.604845
+updated_at: 2026-12-22 18:59:59.838103
 ---
 
 # Quick Start
@@ -44,7 +44,7 @@ After creation, please note the following information:
 - `Passphrase` Password is set by the user. It should be noted that if the Passphrase is forgotten, it cannot be retrieved and the APIKey needs to be re-created.
 
 :::tip{title="Security"}
-For security reasons, it is strongly recommended that you bind an IP address when creating the API Key.
+For security, we strongly recommend binding an IP address when creating an API Key. You can bind up to 60 IP addresses to each API Key.
 :::
 
 :::warning{title="Risk Warning"}
@@ -620,7 +620,7 @@ If login fails, the connection will be automatically disconnected.
 :::warning{title="风险提示"}
 - 这三个密钥与账号安全密切相关，请牢记`Passphrase`，无论何时都请勿向他人透露。
 这三个密钥任意一个泄露可能会造成您的资产损失，若发现APIKey泄露请尽快删除该APIKey
-- 出于安全考虑，在创建API Key时强烈建议您绑定 IP 地址
+- 出于安全考虑，强烈建议您在创建 API Key 时绑定 IP 地址。每个 API Key 最多可绑定 60 个 IP 地址。
 - `Passphrasse`一旦设置不可修改，忘记或者丢失后需要删除重新创建API Key
 :::
 

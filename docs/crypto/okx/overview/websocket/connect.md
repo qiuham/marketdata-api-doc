@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#overview-websocket-connect
 anchor_id: overview-websocket-connect
 api_type: WebSocket
-updated_at: 2026-12-21 18:58:48.650075
+updated_at: 2026-12-22 18:57:45.391551
 ---
 
 # Connect

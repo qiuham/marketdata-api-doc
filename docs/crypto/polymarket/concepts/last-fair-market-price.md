@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/concepts/last-fair-market-price'
-updated_at: 2026-12-21
+updated_at: 2026-12-22
 ---
 
 # Last Fair Market Price
@@ -109,6 +109,10 @@ A tennis match between **Player A** and **Player B** is scheduled for 3:00 PM UT
 > [accordion] Why did my market resolve at a price instead of Yes or No?
 >
 > Something happened that the market's rules treat as a "no result", such as a walkover, a cancellation or a postponement past the postponement window. The rules specify that the market resolves at its last fair market price rather than \$1.00 or \$0.00.
+
+> [accordion] One market in my multi-outcome event resolves at LFMP. What happens to the others?
+>
+> In a [negative risk](https://docs.polymarket.com/concepts/negative-risk.md) event, where only one outcome can win, the markets resolve together. If one market in the event resolves at LFMP, every market in the event resolves at LFMP. The prices are then adjusted in proportion so they add up to exactly \$1.00. For example, if a soccer match is abandoned, Team A, Draw and Team B all resolve at LFMP, and the three prices sum to \$1.00. An outcome that had already been ruled out stays at \$0.00. This does not apply when one outcome simply drops out, such as a player who withdraws from a tournament. That market usually resolves No under its rules, and the rest of the event carries on.
 
 > [accordion] My market says it resolves 50-50 if the event is cancelled. Does LFMP apply?
 >

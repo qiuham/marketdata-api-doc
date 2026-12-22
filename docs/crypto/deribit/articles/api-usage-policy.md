@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/api-usage-policy
 api_type: Guide
-updated_at: 2026-12-21 19:00:18.859347
+updated_at: 2026-12-22 18:58:46.735391
 ---
 
 # API Usage Policy

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/supporting/public-status
 api_type: JSON-RPC
-updated_at: 2026-12-21 19:00:32.563882
+updated_at: 2026-12-22 18:58:52.281000
 ---
 
 # public/status

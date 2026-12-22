@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/margin-rest/portfolio/get-positions'
-updated_at: 2026-12-21
+updated_at: 2026-12-22
 ---
 
 # Get Positions
@@ -288,12 +288,12 @@ components:
         User OAuth access token. A token a user grants to a connected app is
         accepted with read::portfolio on margin balance, positions, orders (the
         list and a single order), fills, funding history, corporate action
-        payment history and risk, and with write::trade on creating, amending,
-        decreasing and canceling a single margin order. A token with
+        payment history, and risk, and with write::trade on creating, amending,
+        decreasing, and canceling a single margin order. A token with
         read::compliance_partner, issued to an explicitly authorized partner, is
         accepted only on margin fills and margin positions in this lane. A
         resource-bound MCP token with read::mcp_portfolio is accepted on margin
-        balance, positions, orders, fills and risk. Generic read and partner
+        balance, positions, orders, fills, and risk. Generic read and partner
         client-credentials tokens do not grant access.
 
 ````

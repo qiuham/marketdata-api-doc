@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-trade-get-order-history-last-3-months
 anchor_id: order-book-trading-trade-get-order-history-last-3-months
 api_type: API
-updated_at: 2026-12-21 18:58:51.597118
+updated_at: 2026-12-22 18:57:47.652192
 ---
 
 # GET / Order history (last 3 months)
@@ -291,6 +291,7 @@ category | String | Category
 `delivery`   
 `ddh`: Delta dynamic hedge  
 `auto_conversion`  
+`rebase`: Closing or opening a position as a result of a stock split or reverse stock split  
 reduceOnly | String | Whether the order can only reduce the position size. Valid options: true or false.  
 cancelSource | String | Code of the cancellation source.  
 cancelSourceReason | String | Reason for the cancellation.  

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/openapis/authCapture
 api_type: Guide
-updated_at: 2026-12-21 18:46:13.621565
+updated_at: 2026-12-22 18:46:00.863506
 ---
 
 # bn.authCapture

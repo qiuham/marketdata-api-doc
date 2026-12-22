@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/portfolio/get-deposits'
-updated_at: 2026-12-21
+updated_at: 2026-12-22
 ---
 
 # Get Deposits
@@ -172,6 +172,7 @@ components:
             - apm
             - bank_transfer
             - cash_voucher
+            - points
           description: Payment method used for the deposit.
         amount_cents:
           type: integer

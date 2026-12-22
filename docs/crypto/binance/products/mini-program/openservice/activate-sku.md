@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/openservice/activate-sku
 api_type: Guide
-updated_at: 2026-12-21 18:38:55.352570
+updated_at: 2026-12-22 18:38:30.842685
 ---
 
 # ActivateSKU

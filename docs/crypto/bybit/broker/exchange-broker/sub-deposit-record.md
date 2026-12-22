@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/broker/exchange-broker/sub-deposit-record
 api_type: REST
-updated_at: 2026-12-21 18:51:23.663864
+updated_at: 2026-12-22 18:51:04.184626
 ---
 
 # Get Sub Account Deposit Records

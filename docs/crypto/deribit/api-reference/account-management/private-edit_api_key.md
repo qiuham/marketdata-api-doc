@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-edit_api_key
 api_type: JSON-RPC
-updated_at: 2026-12-21 19:00:28.784387
+updated_at: 2026-12-22 18:58:50.010029
 ---
 
 # private/edit_api_key
@@ -353,7 +353,7 @@ components:
 ## Related topics
 
 - [Creating new API key](https://docs.deribit.com/articles/creating-api-key.md)
+- [Creating a Starbase API Key](https://docs.deribit.com/starbase/creating-api-key.md)
 - [private/remove_api_key](https://docs.deribit.com/api-reference/account-management/private-remove_api_key.md)
 - [private/create_api_key](https://docs.deribit.com/api-reference/account-management/private-create_api_key.md)
 - [private/enable_api_key](https://docs.deribit.com/api-reference/account-management/private-enable_api_key.md)
-- [private/disable_api_key](https://docs.deribit.com/api-reference/account-management/private-disable_api_key.md)

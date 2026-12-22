@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/sub-account/error-code
 api_type: Guide
-updated_at: 2026-12-21 18:29:15.234790
+updated_at: 2026-12-22 18:29:02.530116
 ---
 
 # Error Codes

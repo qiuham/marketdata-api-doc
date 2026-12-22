@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/classic-common-vsubaccount
 api_type: REST
-updated_at: 2026-12-21 19:02:14.151907
+updated_at: 2026-12-22 19:00:31.692126
 ---
 
 # Classic Virtual Subaccount API
@@ -112,7 +112,7 @@ Operation ID: `classicCommonVsubaccountBatchCreateVirtualSubaccountAndApikey`
 | subAccountName | string | 是 | Virtual sub-account alias8-character English letters |
 | passphrase | string | 是 | Passcode English letters of 8-32 characters + numbers |
 | label | string | 是 | Sub-account note Length 20 |
-| ipList | string[] |  | Virtual sub-account ApiKey ip whitelist, Max. 30 |
+| ipList | string[] |  | IP whitelist for the virtual sub-account’s API Key<br><br>You can bind up to 60 IP addresses to each API Key. |
 | permList | string[] | 是 | Sub-account permissions<br><br>`spot_trade`: Spot trade<br><br>`margin_trade`: Spot Marign trade<br><br>`contract_trade`: Futures trade read-write<br><br>`read`: Read permissions |
 
 ### 响应 200：Successful response
@@ -175,7 +175,7 @@ Operation ID: `classicCommonVsubaccountCreateVirtualSubaccountApikey`
 | subAccountUid | string | 是 | Sub-account uid |
 | passphrase | string | 是 | Passcode English letters of 8-32 characters + numbers |
 | label | string | 是 | Note Length 20 |
-| ipList | string[] |  | ip whitelist<br><br>Up to 30, if not then ip whitelist is set to empty. |
+| ipList | string[] |  | IP whitelist<br><br>You can bind up to 60 IP addresses to each API Key. If omitted, the IP whitelist is set to empty. |
 | permList | string[] | 是 | Sub-account permissions<br><br>`spot_trade`: Spot trade<br><br>`margin_trade`: Spot Marign trade<br><br>`contract_trade`: Futures trade read-write<br><br>`transfer`:Wallet transfer<br><br> `read`: Read permissions |
 
 ### 响应 200：Successful response
@@ -271,7 +271,7 @@ Operation ID: `classicCommonVsubaccountModifyVirtualSubaccountApikey`
 | subAccountUid | string | 是 | Sub-account uid |
 | passphrase | string | 是 | Passcode English letters of 8-32 characters + numbers |
 | label | string | 是 | Note Length 20 |
-| ipList | string[] |  | ip whitelist<br><br>Up to 30, if not then ip whitelist is set to empty. |
+| ipList | string[] |  | IP whitelist<br><br>You can bind up to 60 IP addresses to each API Key. If omitted, the IP whitelist is set to empty. |
 | permList | string[] |  | Sub-account permissions<br><br>`spot_trade`: Spot trade<br><br>`margin_trade`: Spot Marign trade<br><br>`contract_trade`: Futures trade read-write<br><br>`transfer`:Wallet transfer<br><br>`read`: Read permissions<br><br>If this parameter is not passed, it will be ignored, and the existing permissions will be retained<br><br>If an empty value is passed, the existing permissions of this API Key will be removed |
 | subAccountApiKey | string | 是 | Sub-account ApiKey |
 
@@ -583,7 +583,7 @@ Operation ID: `classicCommonVsubaccountBatchCreateVirtualSubaccountAndApikey`
 | subAccountName | string | 是 | 虚拟子账户昵称 长度为8位的英文字母 |
 | passphrase | string | 是 | 口令 长度为 8~32位的英文字母+数字 |
 | label | string | 是 | 子账户备注 长度20 |
-| ipList | string[] |  | 虚拟子账户ApiKey ip 白名单, 最大30 |
+| ipList | string[] |  | 虚拟子账户 API Key 的 IP 白名单<br><br>每个 API Key 最多可绑定 60 个 IP 地址。 |
 | permList | string[] | 是 | 子账户apiKey 权限<br><br>`spot_trade`: 现货交易<br><br>`margin_trade`: 现货杠杆交易<br><br>`contract_trade`: 合约交易读写<br><br>`read`:读取权限 |
 
 ### 响应 200：Successful response
@@ -645,7 +645,7 @@ Operation ID: `classicCommonVsubaccountCreateVirtualSubaccountApikey`
 | subAccountUid | string | 是 | 子账户UID |
 | passphrase | string | 是 | 口令 长度为 8~32位的英文字母+数字 |
 | label | string | 是 | 子账户备注 长度20 |
-| ipList | string[] |  | 是否绑定ip，例如：1.1.1.1 |
+| ipList | string[] |  | IP 白名单<br><br>每个 API Key 最多可绑定 60 个 IP 地址。例如：`1.1.1.1`。 |
 | permList | string[] | 是 | 子账户apiKey 权限<br><br>`spot_trade`: 现货交易<br><br>`margin_trade`: 现货杠杆交易<br><br>`contract_trade`: 合约交易读写<br><br>`transfer`:钱包划转权限<br><br>`read`:读取权限 |
 
 ### 响应 200：Successful response
@@ -742,7 +742,7 @@ Operation ID: `classicCommonVsubaccountModifyVirtualSubaccountApikey`
 | subAccountUid | string | 是 | 子账户UID |
 | passphrase | string | 是 | 口令 长度为 8~32位的英文字母+数字 |
 | label | string | 是 | 子账户备注 长度20 |
-| ipList | string[] |  | 是否绑定ip，例如：1.1.1.1 |
+| ipList | string[] |  | IP 白名单<br><br>每个 API Key 最多可绑定 60 个 IP 地址。例如：`1.1.1.1`。 |
 | permList | string[] |  | 子账户apiKey 权限<br><br>`spot_trade`: 现货交易<br><br>`margin_trade`: 现货杠杆交易<br><br>`contract_trade`: 合约交易读写<br><br>`transfer`:钱包划转权限<br><br>`read`:读取权限<br><br>如果该参数不传，则忽略该入参，保留现有权限<br><br>如果该传空值，则移除该API Key现有权限 |
 | subAccountApiKey | string | 是 | 子账户Apikey |
 

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/convert/apply-quote
 api_type: REST
-updated_at: 2026-12-21 18:51:05.240221
+updated_at: 2026-12-22 18:50:47.151028
 ---
 
 # Request a Quote

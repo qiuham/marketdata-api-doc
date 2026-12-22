@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-directdebit-pay-notify
 api_type: Guide
-updated_at: 2026-12-21 18:35:52.775220
+updated_at: 2026-12-22 18:35:37.659086
 ---
 
 # Direct Debit Payment Notification
