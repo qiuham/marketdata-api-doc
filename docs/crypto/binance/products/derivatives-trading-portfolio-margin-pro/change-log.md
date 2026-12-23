@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/derivatives-trading-portfolio-margin-pro/change-log
 api_type: Changelog
-updated_at: 2026-12-22 18:32:35.058747
+updated_at: 2026-12-23 18:33:20.594927
 ---
 
 # Change Log

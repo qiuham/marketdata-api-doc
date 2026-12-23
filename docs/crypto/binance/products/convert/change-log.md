@@ -2,10 +2,18 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/convert/change-log
 api_type: Changelog
-updated_at: 2026-12-22 18:33:32.901462
+updated_at: 2026-12-23 18:34:22.772868
 ---
 
 # Change Log
+
+## 2026-12-23
+
+### REST API
+
+- Updated `POST /sapi/v1/convert/getQuote`: the `validTime` parameter no longer supports `1m`. Supported values are `10s` and `30s` (default `10s`).
+
+---
 
 ## 2025-12-26
 
@@ -67,6 +75,14 @@ updated_at: 2026-12-22 18:33:32.901462
 ---
 
 # 更新日志
+
+## 2026-12-23
+
+### REST API
+
+- 更新 `POST /sapi/v1/convert/getQuote`：参数 `validTime` 不再支持 `1m`，仅支持 `10s` 和 `30s`（默认值 `10s`）。
+
+---
 
 ## 2025-12-26
 

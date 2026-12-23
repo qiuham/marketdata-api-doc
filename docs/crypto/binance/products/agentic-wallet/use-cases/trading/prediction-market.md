@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/agentic-wallet/use-cases/trading/prediction-market
 api_type: Guide
-updated_at: 2026-12-22 18:44:40.784884
+updated_at: 2026-12-23 18:45:28.715997
 ---
 
 # Prediction Market

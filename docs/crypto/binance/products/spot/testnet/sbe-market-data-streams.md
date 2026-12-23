@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/testnet/sbe-market-data-streams
 api_type: WebSocket
-updated_at: 2026-12-22 18:36:45.980500
+updated_at: 2026-12-23 18:37:35.255619
 ---
 
 # SBE Market Data Streams

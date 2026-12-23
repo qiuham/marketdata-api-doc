@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/sbe/market/public-trade
 api_type: Market Data
-updated_at: 2026-12-22 18:52:15.206283
+updated_at: 2026-12-23 18:57:30.747436
 ---
 
 # SBE Public Trade Integration

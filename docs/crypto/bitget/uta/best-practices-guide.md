@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/best-practices-guide
 api_type: Guide
-updated_at: 2026-12-22 18:59:42.105039
+updated_at: 2026-12-23 19:05:28.354789
 ---
 
 # Best Practices Guide

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/alpha/prediction/order-list
 api_type: REST
-updated_at: 2026-12-22 18:50:39.895741
+updated_at: 2026-12-23 18:55:46.459983
 ---
 
 # Get Order List

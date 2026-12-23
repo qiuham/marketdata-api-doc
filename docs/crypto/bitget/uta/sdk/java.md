@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/sdk/java
 api_type: Guide
-updated_at: 2026-12-22 19:00:03.368140
+updated_at: 2026-12-23 19:05:49.935038
 ---
 
 # Java

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/market/risk-limit
 api_type: Market Data
-updated_at: 2026-12-22 18:51:46.502686
+updated_at: 2026-12-23 18:57:00.578373
 ---
 
 # Get Risk Limit

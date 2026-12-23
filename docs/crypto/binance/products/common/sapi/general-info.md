@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/common/sapi/general-info
 api_type: Guide
-updated_at: 2026-12-22 18:42:26.201603
+updated_at: 2026-12-23 18:43:14.690997
 ---
 
 # General Info

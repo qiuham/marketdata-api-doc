@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/margin-rest/fcm/get-fcm-subtrader-risk-controls'
-updated_at: 2026-12-22
+updated_at: 2026-12-23
 ---
 
 # Get FCM Subtrader Risk Controls
@@ -144,6 +144,9 @@ paths:
               - Crypto
               - Equities
               - Metals
+              - Indices
+              - Energy
+              - FX
       responses:
         '200':
           description: Risk controls retrieved successfully
@@ -216,6 +219,9 @@ components:
             - Crypto
             - Equities
             - Metals
+            - Indices
+            - Energy
+            - FX
         im_cap:
           allOf:
             - $ref: '#/components/schemas/FixedPointDollars'

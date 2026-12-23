@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/caas/getting-started
 api_type: Guide
-updated_at: 2026-12-22 18:33:57.208317
+updated_at: 2026-12-23 18:34:46.957111
 ---
 
 # Getting Started

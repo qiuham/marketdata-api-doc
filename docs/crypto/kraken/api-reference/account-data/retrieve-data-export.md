@@ -10,12 +10,20 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/account-data/retrieve-data-export'
-updated_at: 2026-12-22
+updated_at: 2026-12-23
 ---
 
 # Retrieve Data Export
 
-> Retrieve a processed data export 
+> Retrieve a processed data export.
+
+What you get depends on `packaging`:
+
+- `packaging=none`: the CSV, TSV or PDF file itself.
+- `packaging=zip`: a zip archive with the report inside.
+- `packaging` not set: a zip archive with the report inside.
+
+The `Content-Type` response header tells you which one you received.
 
 **API Key Permissions Required:** `Data - Export data`
 
@@ -153,7 +161,15 @@ paths:
         - Account Data
       summary: Retrieve Data Export
       description: |
-        Retrieve a processed data export 
+        Retrieve a processed data export.
+
+        What you get depends on `packaging`:
+
+        - `packaging=none`: the CSV, TSV or PDF file itself.
+        - `packaging=zip`: a zip archive with the report inside.
+        - `packaging` not set: a zip archive with the report inside.
+
+        The `Content-Type` response header tells you which one you received.
 
         **API Key Permissions Required:** `Data - Export data`
       operationId: retrieveExport
@@ -171,20 +187,69 @@ paths:
                 id:
                   type: string
                   description: Report ID to retrieve
-              example:
-                nonce: 1695828490
-                id: '1234556'
+                packaging:
+                  type: string
+                  description: >
+                    Optional. How the report is delivered:
+
+
+                    - `none`: the report file itself, not zipped, in the format
+                    the export was requested in (CSV, TSV or PDF).
+
+                    - `zip`: a zip archive with the report inside.
+
+                    - Not set: a zip archive with the report inside, the same as
+                    `zip`.
+
+
+                    An export with no file inside is returned as a zip archive,
+                    even with `none`.
+                  enum:
+                    - zip
+                    - none
+                  default: zip
+            examples:
+              Zip archive (packaging left out):
+                value:
+                  nonce: 1695828490
+                  id: '1234556'
+              Unzipped file:
+                value:
+                  nonce: 1695828490
+                  id: '1234556'
+                  packaging: none
       responses:
         '200':
           description: Data export report retrieved
           content:
-            application/octet-stream:
+            application/zip:
               schema:
-                properties:
-                  report:
-                    type: string
-                    format: binary
-                    description: Binary zip archive containing the report
+                type: string
+                format: binary
+                description: >-
+                  Zip archive holding the report. Returned by default and with
+                  `packaging=zip`.
+            text/csv:
+              schema:
+                type: string
+                format: binary
+                description: >-
+                  The CSV report file. Returned with `packaging=none` for a CSV
+                  export.
+            text/tab-separated-values:
+              schema:
+                type: string
+                format: binary
+                description: >-
+                  The TSV report file. Returned with `packaging=none` for a TSV
+                  export.
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+                description: >-
+                  The PDF report file. Returned with `packaging=none` for a PDF
+                  export.
 components:
   schemas:
     nonce:

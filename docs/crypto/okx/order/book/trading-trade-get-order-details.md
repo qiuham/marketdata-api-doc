@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-trade-get-order-details
 anchor_id: order-book-trading-trade-get-order-details
 api_type: API
-updated_at: 2026-12-22 18:57:47.610910
+updated_at: 2026-12-23 19:03:30.315538
 ---
 
 # GET / Order details
@@ -549,6 +549,7 @@ category | String | 订单种类：
 `delivery`：期货/期权到期结算执行。  
 `ddh`：期权做市商系统触发的Delta动态对冲单。  
 `auto_conversion`：系统触发的资产自动转换单。  
+`rebase`：公司行动CA拆股/合股触发的平/开仓。  
 reduceOnly | String | 是否只减仓，`true` 或 `false`  
 cancelSource | String | 订单取消来源的原因枚举值代码  
 cancelSourceReason | String | 订单取消来源的对应具体原因  

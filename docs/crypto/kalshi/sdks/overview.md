@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/sdks/overview'
-updated_at: 2026-12-22
+updated_at: 2026-12-23
 ---
 
 # Kalshi SDKs
@@ -18,6 +18,13 @@ updated_at: 2026-12-22
 > Official Python and TypeScript SDKs for the Kalshi API
 
 Kalshi publishes Python and TypeScript SDKs to help you get started quickly.
+
+Allow HTTPS access to both the read and trading hosts. In SDK versions
+3.41.0 and earlier, configure two clients. Use the read client for every
+GET, including private account reads, and the trading client for writes.
+The single-client examples require a future SDK release with automatic
+GET routing. See
+[REST endpoints and examples](https://docs.kalshi.com/getting_started/api_environments.md#rest-api).
 
 > [!WARNING]
 >

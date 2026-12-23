@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/classic-common-notice
 api_type: REST
-updated_at: 2026-12-22 19:00:30.577911
+updated_at: 2026-12-23 19:06:18.605872
 ---
 
 # Classic Notice API
@@ -100,32 +100,47 @@ Operation ID: `classicCommonNoticeGetAllNotices`
 | msg | string |  |  |
 | requestTime | integer |  |  |
 | data | object |  |  |
-| data.annId | string |  | Announcement ID |
-| data.annTitle | string |  | Announcement title |
-| data.annDesc | string |  | Announcement description (This field is deprecated) |
-| data.language | string |  | language type |
-| data.annUrl | string |  | Announcement URL |
-| data.annType | string |  | Announcement type<br><br>`latest_news`: Latest events<br><br>`coin_listings`: New coin listings<br><br>`product_updates`: Product update<br><br>`security`: Security<br><br>`api_trading`: Api trading<br><br>`maintenance_system_updates`: maintenance/system upgrades<br><br>`symbol_delisting`: Delisting information |
-| data.annSubType | string |  | Announcement sub-type |
-| data.cTime | string |  | Announcement release time<br><br>In the format of Unix timestamp in milliseconds |
+| data.list | object[] |  | List of announcements |
+| data.list[].annId | string |  | Announcement ID |
+| data.list[].annDesc | string |  | Announcement description (This field is deprecated) |
+| data.list[].annTitle | string |  | Announcement title |
+| data.list[].annType | string |  | Announcement type<br/>`latest_news`: Latest events<br/>`coin_listings`: New coin listings<br/>`product_updates`: Product update<br/>`security`: Security<br/>`api_trading`: Api trading<br/>`maintenance_system_updates`: maintenance/system upgrades<br/>`symbol_delisting`: Delisting information |
+| data.list[].annSubType | string |  | Announcement sub-type |
+| data.list[].createdTime | string |  | Announcement publication time as a Unix timestamp in milliseconds. |
+| data.list[].language | string |  | Announcement language |
+| data.list[].annUrl | string |  | Announcement URL |
+| data.cursor | string |  | Pagination cursor. Pass this value as the `cursor` parameter to request the next page. |
 
 ```json
 {
   "code": "00000",
   "msg": "success",
-  "requestTime": 1688008631614,
-  "data": [
-    {
-      "annId": "1",
-      "annTitle": "test0629",
-      "annDesc": "Latest announcement",
-      "annType": "maintenance_system_updates",
-      "annSubType": "asset_maintenance",
-      "cTime": "1688008040000",
-      "language": "zh_CN",
-      "annUrl": "https://www.bitget.com/zh_CN/support/articles/23685"
-    }
-  ]
+  "requestTime": 1797995603869,
+  "data": {
+    "list": [
+      {
+        "annId": "12560603904069",
+        "annDesc": "latest_news",
+        "annTitle": "[Important] Bitget Announcement on Cash Dividend Settlement for QLDUSDT Stock Futures",
+        "annType": "latest_news",
+        "annSubType": "news",
+        "createdTime": "1797985275274",
+        "language": "en_US",
+        "annUrl": "https://www.bitget.com/support/articles/12560603904069"
+      },
+      {
+        "annId": "12560603904068",
+        "annDesc": "latest_news",
+        "annTitle": "[Important] Bitget Announcement on Cash Dividend Settlement for BITOUSDT Stock Futures",
+        "annType": "latest_news",
+        "annSubType": "news",
+        "createdTime": "1797985215496",
+        "language": "en_US",
+        "annUrl": "https://www.bitget.com/support/articles/12560603904068"
+      }
+    ],
+    "cursor": "12560603904068"
+  }
 }
 ```
 
@@ -225,31 +240,46 @@ Operation ID: `classicCommonNoticeGetAllNotices`
 | msg | string |  |  |
 | requestTime | integer |  |  |
 | data | object |  |  |
-| data.annId | string |  | 公告ID |
-| data.annTitle | string |  | 公告标题 |
-| data.annDesc | string |  | 公告描述（该字段已废弃） |
-| data.language | string |  | 语言类型 |
-| data.annUrl | string |  | 公告链接 |
-| data.annType | string |  | 公告类型<br><br>`latest_news`: 最新动态<br><br>`coin_listings`: 新币上线<br><br>`product_updates`: 产品更新<br><br>`security`: 安全<br><br>`api_trading`: API交易<br><br>`maintenance_system_updates`: 维护/系统升级<br><br>`symbol_delisting`: 下架信息 |
-| data.annSubType | string |  | 公告子类型 |
-| data.cTime | string |  | 公告发布时间<br><br>Unix毫秒时间戳格式 |
+| data.list | object[] |  | 公告列表 |
+| data.list[].annId | string |  | 公告ID |
+| data.list[].annDesc | string |  | 公告描述（该字段已废弃） |
+| data.list[].annTitle | string |  | 公告标题 |
+| data.list[].annType | string |  | 公告类型<br/>`latest_news`: 最新动态<br/>`coin_listings`: 新币上线<br/>`product_updates`: 产品更新<br/>`security`: 安全<br/>`api_trading`: API交易<br/>`maintenance_system_updates`: 维护/系统升级<br/>`symbol_delisting`: 下架信息 |
+| data.list[].annSubType | string |  | 公告子类型 |
+| data.list[].createdTime | string |  | 公告发布时间，Unix 时间戳（毫秒） |
+| data.list[].language | string |  | 公告语言 |
+| data.list[].annUrl | string |  | 公告链接 |
+| data.cursor | string |  | 下一页游标。查询下一页时，将此值传入请求参数 `cursor`。 |
 
 ```json
 {
   "code": "00000",
   "msg": "success",
-  "requestTime": 1688008631614,
-  "data": [
-    {
-      "annId": "1",
-      "annTitle": "test0629",
-      "annDesc": "Latest announcement",
-      "annType": "maintenance_system_updates",
-      "annSubType": "asset_maintenance",
-      "cTime": "1688008040000",
-      "language": "zh_CN",
-      "annUrl": "https://www.bitget.com/zh_CN/support/articles/23685"
-    }
-  ]
+  "requestTime": 1797995603869,
+  "data": {
+    "list": [
+      {
+        "annId": "12560603904069",
+        "annDesc": "latest_news",
+        "annTitle": "【重要】Bitget 关于 QLDUSDT 股票合约现金派息结算的公告",
+        "annType": "latest_news",
+        "annSubType": "news",
+        "createdTime": "1797985275274",
+        "language": "zh_CN",
+        "annUrl": "https://www.bitget.com/zh-CN/support/articles/12560603904069"
+      },
+      {
+        "annId": "12560603904068",
+        "annDesc": "latest_news",
+        "annTitle": "【重要】Bitget 关于 BITOUSDT 股票合约现金派息结算的公告",
+        "annType": "latest_news",
+        "annSubType": "news",
+        "createdTime": "1797985215496",
+        "language": "zh_CN",
+        "annUrl": "https://www.bitget.com/zh-CN/support/articles/12560603904068"
+      }
+    ],
+    "cursor": "12560603904068"
+  }
 }
 ```

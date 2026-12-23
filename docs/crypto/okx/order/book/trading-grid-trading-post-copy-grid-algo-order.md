@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-grid-trading-post-copy-grid-algo-order
 anchor_id: order-book-trading-grid-trading-post-copy-grid-algo-order
 api_type: API
-updated_at: 2026-12-22 18:57:48.313149
+updated_at: 2026-12-23 19:03:31.242428
 ---
 
 # POST / Copy grid algo order

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/basics/offAppShow
 api_type: Guide
-updated_at: 2026-12-22 18:49:06.673333
+updated_at: 2026-12-23 18:50:01.210609
 ---
 
 # bn.offAppShow

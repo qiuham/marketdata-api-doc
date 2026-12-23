@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/cfd
 api_type: REST
-updated_at: 2026-12-22 18:55:39.661500
+updated_at: 2026-12-23 19:01:08.109260
 ---
 
 # CFD

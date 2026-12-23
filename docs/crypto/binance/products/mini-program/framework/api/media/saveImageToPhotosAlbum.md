@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/media/saveImageToPhotosAlbum
 api_type: Guide
-updated_at: 2026-12-22 18:46:23.106306
+updated_at: 2026-12-23 18:47:14.039494
 ---
 
 # bn.saveImageToPhotosAlbum

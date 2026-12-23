@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/webhook-payout-non-binance
 api_type: Guide
-updated_at: 2026-12-22 18:34:23.331616
+updated_at: 2026-12-23 18:35:11.907998
 ---
 
 # Payout Non-binance user Notification

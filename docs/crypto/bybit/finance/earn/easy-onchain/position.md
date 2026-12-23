@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/earn/easy-onchain/position
 api_type: REST
-updated_at: 2026-12-22 18:51:28.141114
+updated_at: 2026-12-23 18:56:39.582721
 ---
 
 # Get Staked Position

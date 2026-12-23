@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/fix-margin/order-entry'
-updated_at: 2026-12-22
+updated_at: 2026-12-23
 ---
 
 # Order Entry
@@ -29,8 +29,9 @@ updated_at: 2026-12-22
 | 50 | SenderSubID | String | N | Header field identifying the operator for this order; printable ASCII, max 16 characters. |
 | 54 | Side | Char | Y | Supported values: `1 = Buy (bid)`, `2 = Sell (ask)` |
 | 55 | Symbol | String | Y | Market ticker |
-| 59 | TimeInForce | Char | N | Supported values: `0 = Day`, `1 = Good Till Cancel`, `3 = Immediate Or Cancel`, `4 = Fill Or Kill`, `6 = Good Till Date`. **If omitted, the order is good-till-canceled:** it rests until it fills or you cancel it. This differs from FIX's Day default; send `59=0` if you want the order to expire at the end of the day. |
+| 59 | TimeInForce | Char | N | Supported values: `0 = Day`, `1 = Good Till Cancel`, `3 = Immediate Or Cancel`, `4 = Fill Or Kill`, `6 = Good Till Date`. **If omitted, the order is good-till-canceled.** This differs from FIX's Day default; send `59=0` if you want the order to expire at the end of the day. |
 | 126 | ExpireTime | UTCTimestamp | C | Required when `TimeInForce = GTD` |
+| 167 | SecurityType | String | N | Product of the market in `Symbol`. Supported values: `FUT = Perpetual Future` (default), `SWAP = Margin Event Contract`. Required for margin event contracts. |
 | 448 | PartyID | String | N | Only applicable for FCM entities. Customer-account or subaccount identifier. |
 | 452 | PartyRole | Integer | N | Only applicable for FCM entities. Supported value: `24 = Customer Account` |
 | 453 | NoPartyIDs | Integer | N | Only applicable for FCM entities. Currently only `1` is supported. |
@@ -82,6 +83,7 @@ are unchanged.
 | 55 | Symbol | String | Y | Must match the original margin market ticker |
 | 59 | TimeInForce | Char | N | `0`=Day sets expiry to 11:59:59.999pm ET and forbids ExpireTime; `1`=GTC clears expiry and forbids ExpireTime; `6`=GTD requires a future ExpireTime. Omit both tags to preserve expiry (Kalshi convention). Other values are not supported on replace. |
 | 126 | ExpireTime | UTCTimestamp | C | Future expiration timestamp. Requires TimeInForce=GTD (`59=6`); cannot be sent alone or with Day/GTC. Expired timestamps, including the Unix epoch, are rejected. |
+| 167 | SecurityType | String | N | Must match the original order. Supported values: `FUT = Perpetual Future` (default), `SWAP = Margin Event Contract` |
 | 448 | PartyID | String | N | FCM customer-account or subaccount identifier |
 | 452 | PartyRole | Integer | N | FCM party role |
 | 453 | NoPartyIDs | Integer | N | FCM party count |
@@ -99,6 +101,7 @@ Cancel all remaining quantity of an existing order.
 | 50 | SenderSubID | String | N | Header field identifying the operator performing this cancel; printable ASCII, max 16 characters. |
 | 54 | Side | Char | Y | Must match the original order side |
 | 55 | Symbol | String | Y | Must match the original margin market ticker |
+| 167 | SecurityType | String | N | Must match the original order. Supported values: `FUT = Perpetual Future` (default), `SWAP = Margin Event Contract` |
 | 448 | PartyID | String | N | FCM customer-account or subaccount identifier |
 | 452 | PartyRole | Integer | N | FCM party role |
 | 453 | NoPartyIDs | Integer | N | FCM party count |
@@ -124,7 +127,7 @@ the original Day value.
 | 31 | LastPx | Decimal | C | Price of the last fill in fixed-point dollars |
 | 32 | LastQty | Decimal | C | Quantity of the last fill |
 | 37 | OrderID | String | Y | Exchange order identifier |
-| 38 | OrderQty | Decimal | Y | Order quantity. By default this is `LeavesQty + CumQty`; if `21008=Y`, it remains the original order quantity. |
+| 38 | OrderQty | Decimal | Y | Defaults to `LeavesQty + CumQty`. `21008=Y` preserves the submitted quantity. See also [partial fills on replay](https://docs.kalshi.com/fix-margin/drop-copy.md) with `21007=Y`. |
 | 39 | OrdStatus | Char | Y | Current status of the order after this event |
 | 41 | OrigClOrdID | String | C | Previous ClOrdID for replaced/canceled orders |
 | 44 | Price | Decimal | C | Limit price in fixed-point dollars |
@@ -161,6 +164,10 @@ the original Day value.
 > [!NOTE]
 >
 > With default settings, expiry-style system cancellations are reported as `Canceled<4>`. If `21012 (UseExpiredOrdStatus)=Y`, expiry-style system cancellations emit `Expired<C>`.
+
+When the IOC instruction cancels the remainder of a partially filled non-spread order, live FIX reports the last trade as `Filled` by default. Use `CumQty` to see how much traded. Set `21007=Y` to receive `Partially Filled` followed by `Canceled`.
+
+If the [fair-value band](https://docs.kalshi.com/margin/price-banding.md) cancels the remainder of a Day, GTC or GTD order on a non-spread market, live FIX reports the last trade as `Partially Filled`, then sends `Canceled` with `LeavesQty=0` regardless of `21007`. On the cancel, `OrderQty` defaults to `CumQty`. Set `21008=Y` to keep the submitted size. [Historical replay](https://docs.kalshi.com/fix-margin/drop-copy.md) omits this cancel and reports the last trade as `Filled`.
 
 ### Order Rejection Reasons (103)
 
@@ -208,6 +215,7 @@ Common values include:
 * `TAKER_CANCEL_FOR_SELF_TRADE_PREVENTION`
 * `MAKER_CANCEL_FOR_SELF_TRADE_PREVENTION`
 * `IMMEDIATE_OR_CANCELLED` - an immediate-or-cancel order canceled with nothing filled, or the unfilled remainder of a partially filled one on a session with `EnableIocCancelReport` (21007)
+* `PRICE_BAND_CANCEL` - the fair-value band canceled the unfilled remainder of a Day, GTC or GTD order
 * `REDUCE_ONLY`
 * `CLOSE_CANCEL` - canceled when the market closed, or reopened after a halt
 * `EXPIRY_CANCEL` - canceled at the order's expiration time
@@ -310,6 +318,7 @@ With an API key restricted to one subaccount, `530=1` cancels only that subaccou
 | 11 | ClOrdID | Unique request ID |
 | 530 | MassCancelRequestType | Cancel for session\<6> or Cancel orders for a security\<1> |
 | 55 | Symbol | Market ticker. Required when `530=1`. |
+| 167 | SecurityType | Product of the market in `Symbol`: `FUT` (perpetual future, default) or `SWAP` (margin event contract). Not used with `530=6`. |
 | 448 | PartyID | Only applicable for FCM entities. Customer-account identifier. With `530=1`, cancels only that customer account's orders in the market. |
 | 452 | PartyRole | Only applicable for FCM entities. Supported value: `24 = Customer Account` |
 | 453 | NoPartyIDs | Only applicable for FCM entities. Currently only `1` is supported. |

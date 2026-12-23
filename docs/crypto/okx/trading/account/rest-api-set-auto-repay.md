@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-set-auto-repay
 anchor_id: trading-account-rest-api-set-auto-repay
 api_type: REST
-updated_at: 2026-12-22 18:57:46.363917
+updated_at: 2026-12-23 19:03:28.673869
 ---
 
 # Set auto repay

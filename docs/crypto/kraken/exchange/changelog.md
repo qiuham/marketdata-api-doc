@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/changelog'
-updated_at: 2026-12-22
+updated_at: 2026-12-23
 ---
 
 # Release notes
@@ -146,6 +146,7 @@ updated_at: 2026-12-22
 * Documented the `aclass` filter on `OpenOrders` and the `assetVersion` parameter on `Balance`. `assetVersion=1` keys balances by display names (`BTC`, `USD`)
 * **DEPRECATED** the `ledgers` parameter on `TradesHistory`
 * Corrected the `OrderAmends` `timestamp` field: it is a Unix timestamp in milliseconds
+* Added an optional `packaging` request parameter to [`RetrieveExport`](https://docs.kraken.com/api-reference/account-data/retrieve-data-export). `packaging=none` returns the CSV, TSV or PDF file itself. `packaging=zip` returns a zip archive. Without `packaging`, you get a zip archive as before, now with a `Content-Type` of `application/zip`
 
 ### 27 November 2026 — Spot REST v1
 

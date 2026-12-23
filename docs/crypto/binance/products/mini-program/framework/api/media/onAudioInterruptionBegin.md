@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/media/onAudioInterruptionBegin
 api_type: Guide
-updated_at: 2026-12-22 18:46:28.781207
+updated_at: 2026-12-23 18:47:19.857183
 ---
 
 # bn.onAudioInterruptionBegin

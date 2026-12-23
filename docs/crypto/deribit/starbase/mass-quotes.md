@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/mass-quotes
 api_type: Starbase
-updated_at: 2026-12-22 18:58:49.187884
+updated_at: 2026-12-23 19:04:35.936673
 ---
 
 # Mass Quotes

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/connect-prime/integration-guideline
 api_type: Guide
-updated_at: 2026-12-22 18:33:39.071514
+updated_at: 2026-12-23 18:34:29.452161
 ---
 
 # Binance Pay Prime — Integration Guideline

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#spread-trading-rest-api-place-order
 anchor_id: spread-trading-rest-api-place-order
 api_type: REST
-updated_at: 2026-12-22 18:57:50.101930
+updated_at: 2026-12-23 19:03:33.474405
 ---
 
 # Place order

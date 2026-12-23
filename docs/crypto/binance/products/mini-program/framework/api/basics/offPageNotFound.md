@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/basics/offPageNotFound
 api_type: Guide
-updated_at: 2026-12-22 18:49:02.501818
+updated_at: 2026-12-23 18:49:56.513352
 ---
 
 # bn.offPageNotFound

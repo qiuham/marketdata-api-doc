@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/notifications
 api_type: Guide
-updated_at: 2026-12-22 18:58:47.230304
+updated_at: 2026-12-23 19:04:34.182970
 ---
 
 # Notifications

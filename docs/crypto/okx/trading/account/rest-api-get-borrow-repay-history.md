@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-get-borrow-repay-history
 anchor_id: trading-account-rest-api-get-borrow-repay-history
 api_type: REST
-updated_at: 2026-12-22 18:57:46.370862
+updated_at: 2026-12-23 19:03:28.682070
 ---
 
 # Get borrow/repay history

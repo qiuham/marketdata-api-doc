@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/openservice/broadcast-message
 api_type: Guide
-updated_at: 2026-12-22 18:38:27.441697
+updated_at: 2026-12-23 18:39:22.498402
 ---
 
 # BroadcastMessage

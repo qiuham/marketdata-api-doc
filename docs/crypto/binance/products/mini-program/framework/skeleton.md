@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/skeleton
 api_type: Guide
-updated_at: 2026-12-22 18:38:46.863919
+updated_at: 2026-12-23 18:39:39.182265
 ---
 
 # Skeleton

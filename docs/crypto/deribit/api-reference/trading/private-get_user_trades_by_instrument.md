@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/trading/private-get_user_trades_by_instrument
 api_type: JSON-RPC
-updated_at: 2026-12-22 18:58:52.910063
+updated_at: 2026-12-23 19:04:39.334591
 ---
 
 # private/get_user_trades_by_instrument

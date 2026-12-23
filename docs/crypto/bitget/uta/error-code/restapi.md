@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/error-code/restapi
 api_type: Error Code
-updated_at: 2026-12-22 18:59:57.658507
+updated_at: 2026-12-23 19:05:44.306381
 ---
 
 # REST API Error Code
@@ -220,6 +220,14 @@ updated_at: 2026-12-22 18:59:57.658507
 | 60070      | The query period cannot exceed 30 days.                                                                                                                     |
 | 60071      | The maximum fiat amount cannot exceed {0}.                                                                                                                  |
 | 60072      | Ad display failed. The available trading amount must be greater than the minimum limit set for the advertisement.                                           |
+| 60073      | Order status does not allow this action. |
+| 60074      | Order not found or not owned by this account. |
+| 60075      | Message content length must be 1-1000 characters. |
+| 60076      | File type or size not allowed. |
+| 60077      | File not found or expired. |
+| 60078      | Message rejected by content risk control: `{rule}`. |
+| 60079      | Too many messages in this order, please try later. |
+| 60080      | Order is out of the queryable range. |
 
 ---
 
@@ -439,3 +447,11 @@ updated_at: 2026-12-22 18:59:57.658507
 | 60070 | 查询区间不能超过30天                                          |
 | 60071 | 法币最大值不能超过{0}                                         |
 | 60072 | 广告显示失败，可交易金额需大于广告的最小限额                               |
+| 60073 | 当前订单状态不允许此操作。 |
+| 60074 | 订单不存在或当前账户不是该订单的买卖双方之一。 |
+| 60075 | 消息内容长度须为 1–1000 个字符。 |
+| 60076 | 文件类型或大小不符合要求。 |
+| 60077 | 文件不存在或已过期。 |
+| 60078 | 消息未通过内容风控检查：`{rule}`。 |
+| 60079 | 该订单的消息发送过于频繁，请稍后再试。 |
+| 60080 | 订单超出可查询范围。 |

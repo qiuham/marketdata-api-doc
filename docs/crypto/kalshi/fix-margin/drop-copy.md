@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/fix-margin/drop-copy'
-updated_at: 2026-12-22
+updated_at: 2026-12-23
 ---
 
 # Drop Copy Session
@@ -32,6 +32,8 @@ The 24-hour period includes maintenance periods. Requests for unavailable histor
 > [!NOTE]
 >
 > Resent messages have new FIX sequence numbers, different from their original numbers on the trading session. Use ExecID to reconcile.
+
+For perpetual orders with `21007=Y`, replay omits the separate cancel report. Suppose two of three contracts fill in separate trades. Both fills show `OrderQty=3`. `LeavesQty` goes from 1 to 0 if the third contract is canceled immediately, or from 2 to 1 if it rests.
 
 ## EventResendRequest (35=U1)
 

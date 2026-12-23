@@ -2,12 +2,23 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/CHANGELOG
 api_type: Changelog
-updated_at: 2026-12-22 18:30:13.201387
+updated_at: 2026-12-23 18:30:46.813100
 ---
 
 # CHANGELOG for Binance's API
 
-**Last Updated: 2026-12-03**
+**Last Updated: 2026-12-23**
+
+### 2026-12-23
+
+REST and WebSocket API:
+
+- Reminder that SBE 3:4 schema will be retired on 2027-01-07,
+  [6 months after being deprecated](/products/spot/faqs/sbe_faq#sbe-schema).
+- The [SBE lifecycle for Production](/products/spot/sbe/schemas/sbe_schema_lifecycle_prod.json) has
+  been updated to reflect this change.
+
+---
 
 ### 2026-12-03
 
@@ -3512,7 +3523,18 @@ USER DATA STREAM
 
 # 更新日志
 
-**最近更新：2026-12-03**
+**最近更新：2026-12-23**
+
+### 2026-12-23
+
+REST 和 WebSocket API：
+
+- 注意：根据我们的 SBE 政策，[在被废止 6 个月后](/products/spot/faqs/sbe_faq#sbe-schema)，SBE
+  3：4 模式将于 2027 年 01 月 07 日被停用。
+- [面向生产的 SBE 生命周期](/products/spot/sbe/schemas/sbe_schema_lifecycle_prod.json)
+  已基于本次更改进行了更新。
+
+---
 
 ### 2026-12-03
 

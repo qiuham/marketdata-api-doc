@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#announcement-get-announcement-types
 anchor_id: announcement-get-announcement-types
 api_type: API
-updated_at: 2026-12-22 18:57:52.832273
+updated_at: 2026-12-23 19:03:36.859258
 ---
 
 # GET / Announcement types

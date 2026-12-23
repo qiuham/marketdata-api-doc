@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/account/repay-liability
 api_type: Account
-updated_at: 2026-12-22 18:50:32.931577
+updated_at: 2026-12-23 18:55:38.379071
 ---
 
 # Repay Liability

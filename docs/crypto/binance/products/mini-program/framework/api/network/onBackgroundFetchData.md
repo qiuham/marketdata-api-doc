@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/network/onBackgroundFetchData
 api_type: Guide
-updated_at: 2026-12-22 18:46:07.807444
+updated_at: 2026-12-23 18:46:59.372450
 ---
 
 # bn.onBackgroundFetchData

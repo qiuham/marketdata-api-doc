@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading
 anchor_id: order-book-trading
 api_type: API
-updated_at: 2026-12-22 18:57:47.325398
+updated_at: 2026-12-23 19:03:29.930773
 ---
 
 # Order Book Trading
@@ -21907,6 +21907,7 @@ category | String | 订单种类：
 `delivery`：期货/期权到期结算执行。  
 `ddh`：期权做市商系统触发的Delta动态对冲单。  
 `auto_conversion`：系统触发的资产自动转换单。  
+`rebase`：公司行动CA拆股/合股触发的平/开仓。  
 reduceOnly | String | 是否只减仓，`true` 或 `false`  
 cancelSource | String | 订单取消来源的原因枚举值代码  
 cancelSourceReason | String | 订单取消来源的对应具体原因  
@@ -22494,6 +22495,7 @@ category | String | 订单种类
 `delivery`：交割  
 `ddh`：对冲减仓类型订单  
 `auto_conversion`：抵押借币自动还币订单  
+`rebase`：公司行动CA拆股/合股触发的平/开仓  
 reduceOnly | String | 是否只减仓，`true` 或 `false`  
 cancelSource | String | 订单取消来源的原因枚举值代码  
 cancelSourceReason | String | 订单取消来源的对应具体原因  
@@ -22791,6 +22793,7 @@ category | String | 订单种类
 `delivery`：交割  
 `ddh`：对冲减仓类型订单  
 `auto_conversion`：抵押借币自动还币订单  
+`rebase`：公司行动CA拆股/合股触发的平/开仓  
 reduceOnly | String | 是否只减仓，`true` 或 `false`  
 cancelSource | String | 订单取消来源的原因枚举值代码  
 cancelSourceReason | String | 订单取消来源的对应具体原因  
@@ -24876,6 +24879,7 @@ data | Array of objects | 订阅的数据
 `delivery`：交割  
 `ddh`：对冲减仓类型订单  
 `auto_conversion`：抵押借币自动还币订单  
+`rebase`：公司行动CA拆股/合股触发的平/开仓  
 > isTpLimit | String | 是否为限价止盈，true 或 false.  
 > uTime | String | 订单更新时间，Unix时间戳的毫秒数格式，如 `1597026383085`  
 > cTime | String | 订单创建时间，Unix时间戳的毫秒数格式，如 `1597026383085`  

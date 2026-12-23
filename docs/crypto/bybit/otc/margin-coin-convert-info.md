@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/otc/margin-coin-convert-info
 api_type: REST
-updated_at: 2026-12-22 18:52:00.406722
+updated_at: 2026-12-23 18:57:15.378730
 ---
 
 # Get Margin Coin Info

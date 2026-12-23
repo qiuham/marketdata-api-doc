@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN/spot
 api_type: Trading
-updated_at: 2026-12-22 18:56:45.961256
+updated_at: 2026-12-23 19:02:26.445275
 ---
 
 # Spot

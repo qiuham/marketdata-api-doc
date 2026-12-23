@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/changelog/index'
-updated_at: 2026-12-22
+updated_at: 2026-12-23
 ---
 
 # API Changelog
@@ -40,7 +40,51 @@ reported separately. The matching `_centicents` fields change the same way.
 
 **December 24, 2026**
 
-Predictions and Margin each allow one Cancel All request per minute per account.
+Dedicated read endpoints are now available in production and Demo. Send
+**all REST GET requests** to the read host for your environment. This includes
+market data and private reads such as balances, orders, fills, and positions.
+
+* **Production** `https://external-api-read.kalshi.com/trade-api/v2`
+* **Demo** `https://external-api-read.demo.kalshi.co/trade-api/v2`
+
+Keep `POST`, `PUT`, and `DELETE` requests on your trading host. For example,
+look up an order on the read host and cancel it on the trading host.
+Request paths, query parameters, and API key signing stay the same.
+
+The trading hosts `external-api.kalshi.com` and `external-api.demo.kalshi.co`
+still accept GET requests during the transition. We'll deprecate GET requests
+on these hosts in the coming weeks.
+
+In the Python and TypeScript SDKs through version 3.41.0, use separate
+clients for reads and writes. Switch to one client only after upgrading
+to a release that supports automatic GET routing.
+See [REST endpoints and migration examples](https://docs.kalshi.com/getting_started/api_environments.md#rest-api).
+
+**December 31, 2026**
+
+GET endpoints omit new post-only orders that crossed on entry and were cancelled immediately.
+
+| Exchange | Affected endpoint | Result |
+| - | - | - |
+| Predictions | `GET /portfolio/orders/{order_id}` | `404` |
+| Margin | `GET /margin/orders/{order_id}` | `404` |
+| Predictions | `GET /portfolio/orders/{order_id}/queue_position` | `404` |
+| Predictions | `GET /portfolio/orders` | Order omitted |
+| Margin | `GET /margin/orders` | Order omitted |
+
+Cancellation notifications remain available.
+
+* **WS** reports `last_update_reason: PostOnlyCrossCancel` on `user_orders`.
+* **FIX** execution reports include `POST_ONLY_CROSS` in Text (58).
+* **Create Order** returns `400 invalid_order` with `details` set to `post only cross`.
+
+**December 24, 2026**
+
+Use Cancel All as an emergency ripcord. For routine cancellations, cancel orders by ID.
+
+The Cancel All endpoint enforces an internal limit of **50,000 cancels per second
+per account**, separately for Predictions and Margin. Concurrent calls do not
+increase throughput.
 
 **December 24, 2026**
 
@@ -56,6 +100,14 @@ Set bit 11 in both v2 maker Logon option masks to [subscribe to private maker ou
 Templates 310–312 and 315–317 have changed. If you use an earlier v2 schema for maker RFQs, **regenerate your codec from the [updated v2 XML](https://docs.kalshi.com/fix/kalshi-fix-sbe-v2.xml)** before connecting to the updated gateway.
 
 Opt in through the WebSocket subprotocol or FIX Logon. WebSocket JSON, text FIX and SBE v1 are unchanged.
+
+**December 24, 2026**
+
+A `409 DECREASE_POSITION_ONLY` response on Predictions and Margin order
+requests will carry a message that says which orders a closing-only account
+can place. Until now the message repeated the code. The `code` is unchanged;
+see [Order Errors](https://docs.kalshi.com/getting_started/order_errors.md) for Predictions and
+[Margin order rejections](https://docs.kalshi.com/margin.md#order-rejections) for Margin.
 
 **December 24, 2026**
 
@@ -525,15 +577,21 @@ Messages on the margin `market_lifecycle_v2` channel add `is_pre_open` and
 `pre_open`, which carries the session's `start_ts_ms` and `end_ts_ms` while
 `is_pre_open` is true. When a market outside its trading hours enters a
 pre-open session the channel sends `deactivated` with `is_pre_open` true,
-and `activated` at the open. When a session starts at the close, the close
+and `activated` at the open or at the session's end, whichever is later,
+if the market can trade then.
+When a session starts at the close, the close
 and the session can arrive as one `deactivated` message with `is_pre_open`
 true. A halted market can also be in a pre-open session: the channel sends
 `deactivated` with `is_pre_open` true. A resume or a reopening inside a
-session is refused, so the session runs to its end. When a session ends
+session is refused. A halt inside a session ends it. A session keeps the
+market deactivated until the session ends, also when its trading hours
+open before then. When a session ends
 while the market stays deactivated, the channel sends `deactivated` with
 `is_pre_open` false. A market waiting for its first open is deactivated:
 the channel sends nothing when it is created and `activated` at its first
-open. In a pre-open session before then the channel sends `deactivated`
+open or at the end of a session it is in then, whichever is later, if the
+market can trade then. In a
+pre-open session before then the channel sends `deactivated`
 with `is_pre_open` true. After its close time a market is deactivated and
 `is_pre_open` is false. At the close, the channel sends a message if
 either flag changes. Moving the close later sends `activated` only if the

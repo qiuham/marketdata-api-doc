@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/margin-rest/order-groups/get-order-group'
-updated_at: 2026-12-22
+updated_at: 2026-12-23
 ---
 
 # Get Order Group
@@ -151,6 +151,7 @@ components:
         exchange_index:
           allOf:
             - $ref: '#/components/schemas/ExchangeIndex'
+          deprecated: true
           description: >-
             Deprecated: has no effect on Perps order groups. This field will be
             removed.

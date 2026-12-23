@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/classic-contract-trade
 api_type: REST
-updated_at: 2026-12-22 19:00:33.588198
+updated_at: 2026-12-23 19:06:22.955571
 ---
 
 # Classic Contract Trade API
@@ -272,7 +272,7 @@ Modifying size and price, please pass in both, not just one of them
 
 Modify the order price, size and preset TPSL according to orderId or clientOId
 
-It is only allowed to modify the new status limit order. If the size, price and TPSL all is set in the request, then the TPSL will not work
+It is only allowed to modify the new status limit order. If the size, price and TPSL all is set in the request, then the TPSL will not work, and the newly created order will not inherit the TP/SL of the original order; after the modification succeeds, send another request that only modifies TP/SL to attach them
 
 Modify the limit order price and size, please be sure to provide newClientOid, because the orderId of the new order cannot be returned synchronously, so you need to use newClientOid to help you query order information
 
@@ -293,8 +293,8 @@ Operation ID: `classicContractTradeModifyOrder`
 | newClientOid | string | 是 | New customized order ID after order modification |
 | newSize | string |  | Amount of the modified transaction<br><br>The amount stays unchanged if the field if left blank. |
 | newPrice | string |  | Modified price for placing new orders.<br><br>1. When the existing order type is Limit, the original price will be maintained if the field is left empty.<br><br>2. When the existing order type is Limit market, the field should not be set. |
-| newPresetStopSurplusPrice | string |  | Modifying take-profit<br><br>1. If the original order has take-profit set and the field is empty, the original value will be kept.<br><br>2. If the original order has take-profit set and the field is filled in with a value, TP will be updated; if the original order has take-profit set and the field is not set, a new take-profit value will be added.<br><br>If there was a TP value and a 0 is filled in the filled, the existing TP will be deleted. |
-| newPresetStopLossPrice | string |  | Modifying stop-loss<br><br>1. If the original order has stop-loss set and the field is empty, the original value will be kept.<br><br>2. If the original order has stop-loss set and the field is filled in with a value, TP will be updated; if the original order has stop-loss set and the field is not set, a new stop-loss value will be added.<br><br>If there was a SL value and a 0 is filled in the filled, the existing SL will be deleted. |
+| newPresetStopSurplusPrice | string |  | Modifying take-profit<br><br>1. If left empty (not passed), the take-profit already set on the original order will be cleared (treated as 0).<br><br>2. If filled in, TP will be updated when the original order has TP set; a new take-profit will be added when the original order has no TP set.<br><br>3. If there was a TP value, passing 0 will delete the existing TP.<br><br>Note: If newPrice or newSize is passed in the same request, the original order will be cancelled and a new order placed. TP/SL will neither be inherited from the original order nor take effect in this request. After the modification succeeds, send another request that only modifies TP/SL to attach them. |
+| newPresetStopLossPrice | string |  | Modifying stop-loss<br><br>1. If left empty (not passed), the stop-loss already set on the original order will be cleared (treated as 0).<br><br>2. If filled in, SL will be updated when the original order has SL set; a new stop-loss will be added when the original order has no SL set.<br><br>3. If there was a SL value, passing 0 will delete the existing SL.<br><br>Note: If newPrice or newSize is passed in the same request, the original order will be cancelled and a new order placed. TP/SL will neither be inherited from the original order nor take effect in this request. After the modification succeeds, send another request that only modifies TP/SL to attach them. |
 
 ### 响应 200：Successful response
 
@@ -1324,7 +1324,7 @@ Operation ID: `classicContractTradeBatchOrder`
 
 根据 orderId 或者 clientOId 修改订单价格，数量和预设止盈止损
 
-只允许修改未成交的限价单(部分成交亦不可修改)，如果修改订单的价格和数量则会取消之前订单重新生成一笔订单，如果 size 和 price 和 预设止盈止损同时传入，则**预设止盈止损不生效**
+只允许修改未成交的限价单(部分成交亦不可修改)，如果修改订单的价格和数量则会取消之前订单重新生成一笔订单，如果 size 和 price 和 预设止盈止损同时传入，则**预设止盈止损不生效**，且新生成的订单不会继承原订单的止盈止损，改单成功后需再发起一次仅修改止盈止损的请求补挂
 
 修改限价单 price 和 size 请务必传入 newClientOid 因为新订单 orderId 无法同步返回, 因此需要根据 newClientOid 来帮助您查询订单信息
 
@@ -1345,8 +1345,8 @@ Operation ID: `classicContractTradeModifyOrder`
 | newClientOid | string | 是 | 改单后的新自定义订单id |
 | newSize | string |  | 修改的新交易数量<br><br>为空不改变。 |
 | newPrice | string |  | 修改的新下单价格。<br><br>1.已有订单类型为限价单(limit)时，若不传则保持原有价格。<br><br>2.订单类型为市价单（market)时，则不传。 |
-| newPresetStopSurplusPrice | string |  | 修改的新止盈值<br><br>1.若为空，原有订单已设止盈则保持原有值<br><br>2.若不为空，原有订单已设止盈则更新止盈值；原有订单未设止盈则新增止盈项。<br><br>若原先已有，传0则代表删除止盈。 |
-| newPresetStopLossPrice | string |  | 修改的新止损值<br><br>1.若为空，原有订单已设止损则保持原有值<br><br>2.若不为空，原有订单已设止损则更新止盈值；原有订单未设止损则新增止损项。<br><br>若原先已有，传0则代表删除止损。 |
+| newPresetStopSurplusPrice | string |  | 修改的新止盈值<br><br>1.若为空(不传)，原订单已设的止盈将被清除(按0处理)<br><br>2.若不为空，原有订单已设止盈则更新止盈值；原有订单未设止盈则新增止盈项。<br><br>3.若原先已有，传0则代表删除止盈。<br><br>注意：本次请求若同时传入 newPrice 或 newSize，接口会撤销原订单并重新下单，止盈止损既不继承原订单，也不会在本次请求中生效；请在改单成功后再发起一次仅修改止盈止损的请求补挂。 |
+| newPresetStopLossPrice | string |  | 修改的新止损值<br><br>1.若为空(不传)，原订单已设的止损将被清除(按0处理)<br><br>2.若不为空，原有订单已设止损则更新止损值；原有订单未设止损则新增止损项。<br><br>3.若原先已有，传0则代表删除止损。<br><br>注意：本次请求若同时传入 newPrice 或 newSize，接口会撤销原订单并重新下单，止盈止损既不继承原订单，也不会在本次请求中生效；请在改单成功后再发起一次仅修改止盈止损的请求补挂。 |
 
 ### 响应 200：Successful response
 

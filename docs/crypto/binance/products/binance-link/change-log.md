@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-link/change-log
 api_type: Changelog
-updated_at: 2026-12-22 18:34:12.717292
+updated_at: 2026-12-23 18:35:01.386849
 ---
 
 # Change Log

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-dca-trading
 anchor_id: order-book-trading-dca-trading
 api_type: API
-updated_at: 2026-12-22 18:57:48.404784
+updated_at: 2026-12-23 19:03:31.361041
 ---
 
 # DCA Trading

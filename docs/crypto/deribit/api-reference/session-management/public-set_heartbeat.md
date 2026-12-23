@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/session-management/public-set_heartbeat
 api_type: JSON-RPC
-updated_at: 2026-12-22 18:58:52.064984
+updated_at: 2026-12-23 19:04:38.633944
 ---
 
 # public/set_heartbeat

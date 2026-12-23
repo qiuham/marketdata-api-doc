@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-trade-get-order-history-last-3-months
 anchor_id: order-book-trading-trade-get-order-history-last-3-months
 api_type: API
-updated_at: 2026-12-22 18:57:47.652192
+updated_at: 2026-12-23 19:03:30.371053
 ---
 
 # GET / Order history (last 3 months)
@@ -593,6 +593,7 @@ category | String | 订单种类
 `delivery`：交割  
 `ddh`：对冲减仓类型订单  
 `auto_conversion`：抵押借币自动还币订单  
+`rebase`：公司行动CA拆股/合股触发的平/开仓  
 reduceOnly | String | 是否只减仓，`true` 或 `false`  
 cancelSource | String | 订单取消来源的原因枚举值代码  
 cancelSourceReason | String | 订单取消来源的对应具体原因  

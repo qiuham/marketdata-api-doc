@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-directdebit-terminate-contract
 api_type: Guide
-updated_at: 2026-12-22 18:35:34.506676
+updated_at: 2026-12-23 18:36:22.812624
 ---
 
 # Direct Debit/Pre Authorization Terminate Contract

@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/websocket/websocket-rate-limits
 api_type: WebSocket
-updated_at: 2026-12-22 18:54:59.523471
+updated_at: 2026-12-23 19:00:26.645666
 ---
 
 # Advanced Trade WebSocket Rate Limits

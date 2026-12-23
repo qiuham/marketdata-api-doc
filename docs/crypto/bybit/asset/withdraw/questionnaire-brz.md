@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/withdraw/questionnaire-brz
 api_type: REST
-updated_at: 2026-12-22 18:50:55.784475
+updated_at: 2026-12-23 18:56:04.314344
 ---
 
 # Questionnaire - Brazil

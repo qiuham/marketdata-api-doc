@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/perps_asyncapi.yaml'
-updated_at: 2026-12-22
+updated_at: 2026-12-23
 ---
 
 # perps_asyncapi.yaml
@@ -1536,10 +1536,10 @@ components:
               enum: ["activated", "deactivated"]
             is_deactivated:
               type: boolean
-              description: Whether trading on the market is paused, because it is halted, outside its trading hours, waiting for its first open or past its close time.
+              description: Whether trading on the market is paused, because it is halted, outside its trading hours, waiting for its first open, in a pre-open session, or past its close time.
             is_pre_open:
               type: boolean
-              description: Whether the market is in a pre-open session while it is halted, outside its trading hours, or waiting for its first open, when non-crossing limit orders that can rest, with or without an expiration, can be placed, amended, and canceled but nothing executes. `is_deactivated` is true throughout. False once the market's close time has passed.
+              description: Whether the market is in a pre-open session. During the session, non-crossing limit orders that can rest, with or without an expiration, can be placed, amended, and canceled but nothing executes. The session continues if trading hours open before it ends. `is_deactivated` is true throughout. False once the market's close time has passed.
             pre_open:
               $ref: '#/components/schemas/marginMarketPreOpen'
         sending_ts_ms:

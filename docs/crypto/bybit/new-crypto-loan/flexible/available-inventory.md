@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/new-crypto-loan/flexible/available-inventory
 api_type: REST
-updated_at: 2026-12-22 18:51:52.525074
+updated_at: 2026-12-23 18:57:07.077136
 ---
 
 # Get Available Inventory

@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/market
 api_type: REST
-updated_at: 2026-12-22 19:00:48.209230
+updated_at: 2026-12-23 19:06:42.064308
 ---
 
 # Market
@@ -815,31 +815,48 @@ Operation ID: `publicGetAnnouncements`
 | code | string |  |  |
 | msg | string |  |  |
 | requestTime | integer |  |  |
-| data | object[] |  |  |
-| data[].annId | string |  | Announcement ID |
-| data[].annTitle | string |  | Announcement title |
-| data[].language | string |  | Language type |
-| data[].annUrl | string |  | Announcement URL |
-| data[].annType | string |  | Announcement type<br><br>`latest_news`: Latest news<br><br>`coin_listings`: New listings<br><br>`product_updates`: Product updates<br><br>`trading_competitions_promotions`: Trading competitions and promotions<br><br>`symbol_delisting`: Delisting information<br><br>`security`: Security<br><br>`institutional_services`: Institutional services<br><br>`api_trading`: API trading<br><br>`fiat`: Fiat<br><br>`maintenance_system_updates`: Maintenance/system updates |
-| data[].annSubType | string |  | Announcement sub-type<br><br>See the announcement sub-type description of this endpoint for the values under each `annType` |
-| data[].createdTime | string |  | Announcement release time<br><br>A Unix millisecond timestamp. |
+| data | object |  |  |
+| data.list | object[] |  | List of announcements |
+| data.list[].annId | string |  | Announcement ID |
+| data.list[].annDesc | string |  | Announcement description |
+| data.list[].annTitle | string |  | Announcement title |
+| data.list[].annType | string |  | Announcement type<br/>`latest_news`: Latest news<br/>`coin_listings`: New listings<br/>`product_updates`: Product updates<br/>`trading_competitions_promotions`: Trading competitions and promotions<br/>`symbol_delisting`: Delisting information<br/>`security`: Security<br/>`institutional_services`: Institutional services<br/>`api_trading`: API trading<br/>`fiat`: Fiat<br/>`maintenance_system_updates`: Maintenance/system updates |
+| data.list[].annSubType | string |  | Announcement sub-type<br/>See the announcement sub-type description of this endpoint for the values under each `annType` |
+| data.list[].createdTime | string |  | Announcement publication time as a Unix timestamp in milliseconds. |
+| data.list[].language | string |  | Announcement language |
+| data.list[].annUrl | string |  | Announcement URL |
+| data.cursor | string |  | Pagination cursor. Pass this value as the `cursor` parameter to request the next page. |
 
 ```json
 {
   "code": "00000",
   "msg": "success",
-  "requestTime": 1688008631614,
-  "data": [
-    {
-      "annId": "12560604000001",
-      "annTitle": "Bitget will suspend trading of AAPLUSDT perpetual futures",
-      "language": "en_US",
-      "annUrl": "https://www.bitget.com/support/articles/12560604000001",
-      "annType": "product_updates",
-      "annSubType": "stock_futures",
-      "createdTime": "1765353600000"
-    }
-  ]
+  "requestTime": 1797995603869,
+  "data": {
+    "list": [
+      {
+        "annId": "12560603904069",
+        "annDesc": "latest_news",
+        "annTitle": "[Important] Bitget Announcement on Cash Dividend Settlement for QLDUSDT Stock Futures",
+        "annType": "latest_news",
+        "annSubType": "news",
+        "createdTime": "1797985275274",
+        "language": "en_US",
+        "annUrl": "https://www.bitget.com/support/articles/12560603904069"
+      },
+      {
+        "annId": "12560603904068",
+        "annDesc": "latest_news",
+        "annTitle": "[Important] Bitget Announcement on Cash Dividend Settlement for BITOUSDT Stock Futures",
+        "annType": "latest_news",
+        "annSubType": "news",
+        "createdTime": "1797985215496",
+        "language": "en_US",
+        "annUrl": "https://www.bitget.com/support/articles/12560603904068"
+      }
+    ],
+    "cursor": "12560603904068"
+  }
 }
 ```
 
@@ -3257,31 +3274,48 @@ Operation ID: `publicGetAnnouncements`
 | code | string |  |  |
 | msg | string |  |  |
 | requestTime | integer |  |  |
-| data | object[] |  |  |
-| data[].annId | string |  | 公告ID |
-| data[].annTitle | string |  | 公告标题 |
-| data[].language | string |  | 语言类型 |
-| data[].annUrl | string |  | 链接 |
-| data[].annType | string |  | 公告类型<br><br>`latest_news`最新动态<br><br>`coin_listings`新币上线<br><br>`product_updates`产品更新<br><br>`trading_competitions_promotions`交易比赛和活动<br><br>`symbol_delisting`下架资讯<br><br>`security`安全专栏<br><br>`institutional_services`机构服务<br><br>`api_trading`API交易<br><br>`fiat`法币<br><br>`maintenance_system_updates`维护/系统升级 |
-| data[].annSubType | string |  | 公告子类型<br><br>取值与 `annType` 的对应关系见接口描述中的公告子类型说明 |
-| data[].createdTime | string |  | 公告发布时间<br><br>Unix毫秒时间戳 |
+| data | object |  |  |
+| data.list | object[] |  | 公告列表 |
+| data.list[].annId | string |  | 公告ID |
+| data.list[].annDesc | string |  | 公告描述 |
+| data.list[].annTitle | string |  | 公告标题 |
+| data.list[].annType | string |  | 公告类型<br/>`latest_news`最新动态<br/>`coin_listings`新币上线<br/>`product_updates`产品更新<br/>`trading_competitions_promotions`交易比赛和活动<br/>`symbol_delisting`下架资讯<br/>`security`安全专栏<br/>`institutional_services`机构服务<br/>`api_trading`API交易<br/>`fiat`法币<br/>`maintenance_system_updates`维护/系统升级 |
+| data.list[].annSubType | string |  | 公告子类型<br/>取值与 `annType` 的对应关系见接口描述中的公告子类型说明 |
+| data.list[].createdTime | string |  | 公告发布时间，Unix 时间戳（毫秒） |
+| data.list[].language | string |  | 公告语言 |
+| data.list[].annUrl | string |  | 公告链接 |
+| data.cursor | string |  | 下一页游标。查询下一页时，将此值传入请求参数 `cursor`。 |
 
 ```json
 {
   "code": "00000",
   "msg": "success",
-  "requestTime": 1688008631614,
-  "data": [
-    {
-      "annId": "12560604000001",
-      "annTitle": "Bitget 将暂停 AAPLUSDT 永续合约交易",
-      "language": "zh_CN",
-      "annUrl": "https://www.bitget.com/zh-CN/support/articles/12560604000001",
-      "annType": "product_updates",
-      "annSubType": "stock_futures",
-      "createdTime": "1765353600000"
-    }
-  ]
+  "requestTime": 1797995603869,
+  "data": {
+    "list": [
+      {
+        "annId": "12560603904069",
+        "annDesc": "latest_news",
+        "annTitle": "【重要】Bitget 关于 QLDUSDT 股票合约现金派息结算的公告",
+        "annType": "latest_news",
+        "annSubType": "news",
+        "createdTime": "1797985275274",
+        "language": "zh_CN",
+        "annUrl": "https://www.bitget.com/zh-CN/support/articles/12560603904069"
+      },
+      {
+        "annId": "12560603904068",
+        "annDesc": "latest_news",
+        "annTitle": "【重要】Bitget 关于 BITOUSDT 股票合约现金派息结算的公告",
+        "annType": "latest_news",
+        "annSubType": "news",
+        "createdTime": "1797985215496",
+        "language": "zh_CN",
+        "annUrl": "https://www.bitget.com/zh-CN/support/articles/12560603904068"
+      }
+    ],
+    "cursor": "12560603904068"
+  }
 }
 ```
 

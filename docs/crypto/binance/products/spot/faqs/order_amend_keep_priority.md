@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/faqs/order_amend_keep_priority
 api_type: Guide
-updated_at: 2026-12-22 18:37:20.383664
+updated_at: 2026-12-23 18:38:07.762775
 ---
 
 # Order Amend Keep Priority

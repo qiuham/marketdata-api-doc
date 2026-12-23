@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/getting_started/rate_limits'
-updated_at: 2026-12-22
+updated_at: 2026-12-23
 ---
 
 # Rate Limits and Tiers
@@ -88,7 +88,9 @@ A rate-limited request returns `429 Too Many Requests` with the body:
 {"error": {"code": "too_many_requests", "message": "too many requests"}}
 ```
 
-429 responses carry the [rate limit headers](#rate-limit-headers) below, but not `Retry-After`. There is no penalty or cooldown. The bucket keeps refilling, and your next request succeeds once the balance covers its cost. At a 1,200 tokens-per-second refill, an empty bucket replenishes the 10 tokens for an order in about 8.3 ms. Apply exponential backoff on 429.
+When a token bucket rejects a request, the `429` response carries the [rate limit headers](#rate-limit-headers) below and omits `Retry-After`. There is no penalty or cooldown. The bucket keeps refilling, and your next request succeeds once the balance covers its cost. At a 1,200 tokens-per-second refill, an empty bucket replenishes the 10 tokens for an order in about 8.3 ms.
+
+The API can also return `429` before charging a bucket, for example when the read endpoint is at capacity. These responses may omit the rate limit headers. If you receive `Retry-After`, wait at least that long before retrying. Otherwise, use exponential backoff.
 
 ## Rate limit headers
 

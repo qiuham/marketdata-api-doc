@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/routing/switchTab
 api_type: Guide
-updated_at: 2026-12-22 18:45:13.609113
+updated_at: 2026-12-23 18:46:02.759887
 ---
 
 # bn.switchTab

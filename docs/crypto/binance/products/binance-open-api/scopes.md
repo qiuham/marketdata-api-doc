@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-open-api/scopes
 api_type: Guide
-updated_at: 2026-12-22 18:34:09.927212
+updated_at: 2026-12-23 18:34:58.591079
 ---
 
 # OAuth 2.0 Scopes (Permissions) for Binance APIs

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/faqs/price_range_execution_rules
 api_type: Guide
-updated_at: 2026-12-22 18:37:15.633426
+updated_at: 2026-12-23 18:38:02.865813
 ---
 
 # Price Range Execution Rule

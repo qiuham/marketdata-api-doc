@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/sub-account/Introduction
 api_type: Guide
-updated_at: 2026-12-22 18:29:05.379717
+updated_at: 2026-12-23 18:29:50.858490
 ---
 
 # Introduction

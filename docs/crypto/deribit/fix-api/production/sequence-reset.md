@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/sequence-reset
 api_type: FIX
-updated_at: 2026-12-22 18:58:48.297956
+updated_at: 2026-12-23 19:04:35.225256
 ---
 
 # Sequence Reset(4) (Production FIX API)

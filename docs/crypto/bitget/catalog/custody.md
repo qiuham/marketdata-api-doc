@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/custody
 api_type: REST
-updated_at: 2026-12-22 19:00:44.984825
+updated_at: 2026-12-23 19:06:36.623780
 ---
 
 # Custody

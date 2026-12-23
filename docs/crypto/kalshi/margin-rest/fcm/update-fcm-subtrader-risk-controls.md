@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/margin-rest/fcm/update-fcm-subtrader-risk-controls'
-updated_at: 2026-12-22
+updated_at: 2026-12-23
 ---
 
 # Update FCM Subtrader Risk Controls
@@ -122,6 +122,9 @@ components:
             - Crypto
             - Equities
             - Metals
+            - Indices
+            - Energy
+            - FX
         im_cap:
           allOf:
             - $ref: '#/components/schemas/FixedPointDollars'

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#overview-production-trading-services
 anchor_id: overview-production-trading-services
 api_type: API
-updated_at: 2026-12-22 18:57:45.434591
+updated_at: 2026-12-23 19:03:27.533279
 ---
 
 # Production Trading Services

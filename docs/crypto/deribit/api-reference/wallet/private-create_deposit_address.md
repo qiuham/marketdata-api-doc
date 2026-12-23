@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/wallet/private-create_deposit_address
 api_type: JSON-RPC
-updated_at: 2026-12-22 18:58:53.133453
+updated_at: 2026-12-23 19:04:39.573186
 ---
 
 # private/create_deposit_address

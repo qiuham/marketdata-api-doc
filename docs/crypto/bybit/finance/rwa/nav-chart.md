@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/rwa/nav-chart
 api_type: REST
-updated_at: 2026-12-22 18:51:36.737756
+updated_at: 2026-12-23 18:56:48.819245
 ---
 
 # Get NAV Chart

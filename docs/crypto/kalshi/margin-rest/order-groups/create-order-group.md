@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/margin-rest/order-groups/create-order-group'
-updated_at: 2026-12-22
+updated_at: 2026-12-23
 ---
 
 # Create Order Group
@@ -135,6 +135,7 @@ components:
           allOf:
             - $ref: '#/components/schemas/ExchangeIndex'
           default: 0
+          deprecated: true
           description: >-
             Deprecated: ignored. Perps order groups can hold orders on any
             market. This field will be removed.
@@ -158,6 +159,7 @@ components:
         exchange_index:
           allOf:
             - $ref: '#/components/schemas/ExchangeIndex'
+          deprecated: true
           description: >-
             Deprecated: has no effect on Perps order groups. This field will be
             removed.

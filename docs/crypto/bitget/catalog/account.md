@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/account
 api_type: REST
-updated_at: 2026-12-22 19:00:25.905153
+updated_at: 2026-12-23 19:06:11.619689
 ---
 
 # Account
@@ -128,7 +128,7 @@ Operation ID: `assetsBalanceGetAccountAssets`
 | data.assets[].usdValue | string |  | Coin equity (USD) |
 | data.assets[].balance | string |  | Coin balance (net of borrowed amount) |
 | data.assets[].balanceOriginal | string |  | Coin balance (excluding borrowed amount deduction) |
-| data.assets[].debt | string |  | Debt<br><br>Formula: `available - loan + upl`, where `upl` is the unrealized PnL<br><br>_Applicable when placing margin orders_ |
+| data.assets[].debt | string |  | Debt<br/>Formula: `debt = balanceOriginal - loan + upl`, where `balanceOriginal` is the coin balance before deducting the borrowed amount, `loan` is the total borrowed amount, and `upl` is the unrealized PnL.<br><br>_Applicable when placing margin orders_ |
 | data.assets[].loan | string |  | Total borrowed amount<br><br>Sum of the outstanding principal of all active borrowing orders of the coin, including floating-rate and fixed-rate borrowing |
 | data.assets[].available | string |  | Available |
 | data.assets[].locked | string |  | Locked<br><br>_Applicable when placing spot orders_ |
@@ -4087,7 +4087,7 @@ Operation ID: `assetsBalanceGetAccountAssets`
 | data.assets[].usdValue | string |  | 当前币种折USD价值<br><br>单位为USD |
 | data.assets[].balance | string |  | 币种余额（扣除借币） |
 | data.assets[].balanceOriginal | string |  | 币种余额（不扣除借币） |
-| data.assets[].debt | string |  | 资产币种负债<br><br>公式：`available - loan + upl`，其中 `upl` 即未实现盈亏 |
+| data.assets[].debt | string |  | 资产币种负债<br/>公式：`debt = balanceOriginal - loan + upl`，其中 `balanceOriginal` 为扣除借币前的币种余额，`loan` 为借币总额，`upl` 为未实现盈亏。 |
 | data.assets[].loan | string |  | 借币总额<br><br>该币种下所有生效中借币订单的待还本金合计，包含活期及定期借币 |
 | data.assets[].available | string |  | 资产币种可用 |
 | data.assets[].locked | string |  | 下单占用<br><br>仅现货下单场景有值 |

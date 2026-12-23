@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/device/stopDeviceMotionListening
 api_type: Guide
-updated_at: 2026-12-22 18:48:03.830248
+updated_at: 2026-12-23 18:48:56.274309
 ---
 
 # bn.stopDeviceMotionListening

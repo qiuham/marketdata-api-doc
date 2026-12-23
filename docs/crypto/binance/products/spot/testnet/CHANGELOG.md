@@ -2,15 +2,26 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/testnet/CHANGELOG
 api_type: Changelog
-updated_at: 2026-12-22 18:36:59.722905
+updated_at: 2026-12-23 18:37:51.144265
 ---
 
 # CHANGELOG for Binance SPOT Testnet
 
-**Last Updated: 2026-12-22**
+**Last Updated: 2026-12-23**
 
 **Note:** All features here will only apply to the [SPOT Testnet](https://testnet.binance.vision/).
 This is not always synced with the live exchange.
+
+### 2026-12-23
+
+REST and WebSocket API:
+
+- Reminder that SBE 3:4 schema will be retired on 2027-01-06,
+  [6 months after being deprecated](/products/spot/faqs/sbe_faq#regarding-legacy-support).
+- The [SBE lifecycle for Testnet](/products/spot/sbe/schemas/sbe_schema_lifecycle_testnet.json) has
+  been updated to reflect this change.
+
+---
 
 ### 2026-12-22
 
@@ -2052,10 +2063,21 @@ User Data Stream:
 
 # CHANGELOG for Binance SPOT Testnet
 
-**Last Updated: 2026-12-22**
+**Last Updated: 2026-12-23**
 
 **Note:** All features here will only apply to the [SPOT Testnet](https://testnet.binance.vision/).
 This is not always synced with the live exchange.
+
+### 2026-12-23
+
+REST and WebSocket API:
+
+- Reminder that SBE 3:4 schema will be retired on 2027-01-06,
+  [6 months after being deprecated](/products/spot/faqs/sbe_faq#regarding-legacy-support).
+- The [SBE lifecycle for Testnet](/products/spot/sbe/schemas/sbe_schema_lifecycle_testnet.json) has
+  been updated to reflect this change.
+
+---
 
 ### 2026-12-22
 

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data-websocket-instruments-channel
 anchor_id: public-data-websocket-instruments-channel
 api_type: WebSocket
-updated_at: 2026-12-22 18:57:50.996050
+updated_at: 2026-12-23 19:03:34.595848
 ---
 
 # Instruments channel

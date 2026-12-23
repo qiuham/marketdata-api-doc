@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/institutional-loan/error-code
 api_type: Guide
-updated_at: 2026-12-22 18:31:36.271969
+updated_at: 2026-12-23 18:32:24.689182
 ---
 
 # Error Codes

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/DualSlider
 api_type: Guide
-updated_at: 2026-12-22 18:44:21.810835
+updated_at: 2026-12-23 18:45:09.064549
 ---
 
 # DualSlider

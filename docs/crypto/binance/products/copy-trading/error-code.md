@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/copy-trading/error-code
 api_type: Guide
-updated_at: 2026-12-22 18:33:24.458079
+updated_at: 2026-12-23 18:34:12.826948
 ---
 
 # Error Codes

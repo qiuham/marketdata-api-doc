@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account
 anchor_id: trading-account
 api_type: API
-updated_at: 2026-12-22 18:57:45.907155
+updated_at: 2026-12-23 19:03:28.097908
 ---
 
 # Trading Account
@@ -9775,6 +9775,7 @@ subTypeDetails | Array of objects | 子类型详情列表
                 "acctLv": "2",
                 "acctStpMode": "cancel_maker",
                 "autoLoan": false,
+                "caOrdMode": "relist",
                 "ctIsoMode": "automatic",
                 "enableSpotBorrow": false,
                 "greeksType": "PA",
@@ -9824,6 +9825,11 @@ acctStpMode | String | 账户自成交保护模式
 `cancel_taker`：撤销吃单   
 `cancel_both`：撤销挂单和吃单   
 默认为`cancel_maker`，用户可通过母账户登录网页修改该配置  
+caOrdMode | String | 公司行动订单处理模式  
+`relist`：撤销未成交的限价单，待公司行动处理完成后，按调整后的价格和数量重新下单  
+`cancel_only`：仅撤销未成交的限价单，不重新下单  
+仅适用于交易系统处理的拆股和合股  
+默认为 `relist`  
 posMode | String | 持仓方式  
 `long_short_mode`：开平仓模式  
 `net_mode`：买卖模式  

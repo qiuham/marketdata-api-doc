@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/get-maintenance-margin-metadata'
-updated_at: 2026-12-22
+updated_at: 2026-12-23
 ---
 
 # Get Maintenance Margin Metadata
@@ -111,6 +111,7 @@ components:
         - Metals
         - Indices
         - Energy
+        - FX
       description: Asset class of the margin markets covered by this entry.
     GetMaintenanceMarginMetadataResponse:
       type: object

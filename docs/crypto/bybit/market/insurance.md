@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/market/insurance
 api_type: Market Data
-updated_at: 2026-12-22 18:51:43.961223
+updated_at: 2026-12-23 18:56:57.707077
 ---
 
 # Get Insurance Pool
