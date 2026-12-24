@@ -2,12 +2,12 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN
 api_type: REST
-updated_at: 2026-12-23 19:01:53.244312
+updated_at: 2026-12-24 19:03:50.948913
 ---
 
-# Gate API v4.106.194
+# Gate API v4.106.201
 
-v4.106.194 · Stable
+v4.106.201 · Stable
 
 
 欢迎使用 Gate API APIv4 接口提供了现货、杠杆、合约交易相关的操作，包括公共接口查询市场行情，以及需要认证的私有接口， 实现基于 API 的自动交易。
@@ -104,6 +104,49 @@ DANGER
 即使是提交问题，也切勿将API key信息提交给客服及他人，否则会有严重的资产风险。如果已经不小心泄漏，请将已有API删除并重新生成。
 
 #  Changelog
+
+**v4.106.201**
+
+2026-12-24
+
+  * `GET /stock/symbols`、`GET /stock/symbols/detail`、`GET /stock/orders` 和 `GET /stock/positions` 的响应字段 `data.list[].trade_status` 新增枚举值 `night_market`，表示夜盘。
+  * `POST /stock/orders` 明确可选请求字段 `client_order_id` 的长度上限为 30 个字符。
+
+**v4.106.199**
+
+2026-12-24
+
+  * 新增 `GET /otc/bank/requirements`。不传参数可查询绑卡额度，传入 `bank_account_name` 可查询所需材料和协议。补提时可传入原卡的 `bank_id` 查询已有资料。
+  * 新增 `GET /otc/bank/detail`，按 `bank_id` 查询银行卡详情和分类材料。银行卡信息直接返回在 `data` 中。
+  * 新增 `GET /otc/bank/supplement_summary`。当 `code=0` 时，`data.has_pending` 表示是否有银行卡待补提，`data.pending_count` 返回数量，`data.deadline_at` 返回截止时间。
+  * 新增 `POST /otc/bank/supplement`，使用 `original_bank_id` 和幂等键 `request_id` 为原卡补交材料和说明。此接口不能修改银行信息。
+  * 新增 `POST /otc/bank/resubmit`，使用被拒申请的 `bank_id`、最新 `review_version` 和幂等键 `request_id` 重新提交。账号未变时省略 `iban`。
+  * `GET /otc/bank/list` 新增可选筛选参数 `is_same_name_account`，取值 `1` 表示同名，`0` 表示非同名。响应新增 `data.quota` 和 `data.total_count`，列表项新增合规及渠道审核状态、补提状态、冷静期和可用操作 `allowed_actions`。
+  * `POST /otc/bank/create` 在保留 `multipart/form-data` 的同时支持 `application/json`。可通过 `bank_materials` 提交分类材料，按要求提供 `agreement_version` 和 `agreement_accepted`。成功响应可返回 `data.submission_version` 和 `data.quota`，业务失败时请检查 `data.error_key` 和 `data.errors`。
+  * `GET /otc/bank/bank_supplement_checklist` 新增可选参数 `supplement_type`，区分普通补件 `material_supplement` 和合规补提 `compliance_supplement`。清单项可返回材料类别、必填标记、文件限制和可复用文件，`description` 不再必填。
+  * `POST /otc/bank/personal/bank_supplement` 和 `POST /otc/bank/enterprise/bank_supplement` 支持通过 `supplement_type` 指定补件类型。合规补提可用 `application/json` 提交 `bank_materials` 对象，也可在 `multipart/form-data` 中传入同名的 JSON 字符串。
+
+**v4.106.198**
+
+2026-12-24
+
+  * 移除 Alpha 询价接口 `POST /alpha/quote` 和下单接口 `POST /alpha/orders`。仍可使用 `GET /alpha/orders` 查询订单列表，使用 `GET /alpha/order` 查询单个订单。
+
+**v4.106.197**
+
+2026-12-23
+
+  * `GET /crossex/prediction/rule/symbols` 现需签名认证，请在请求头中提供 `KEY`、`Timestamp` 和 `SIGN`。
+  * `POST /crossex/transfers` 支持现货账户（`SPOT`）与预测市场账户（`CROSSEX_FUND`）之间的 USDC 双向划转。`from` 和 `to` 分别指定转出和转入账户。
+  * `GET /crossex/transfers` 返回的预测市场划转记录中，`from_account_type` 或 `to_account_type` 可为 `CROSSEX_FUND`。
+
+**v4.106.196**
+
+2026-12-21
+
+  * `POST /otc/order/create` 和 `POST /otc/stable_coin/order/create` 新增可选参数 `merchant_order_id`，用于幂等重试。两个接口响应新增 `data.order_id` 和可选的 `data.merchant_order_id`；法币下单响应另说明 `data.status` 和 `data.client_order_id`。同一用户的商户订单号在法币、稳定币订单中分别唯一。
+  * `GET /otc/order/detail` 和 `GET /otc/stable_coin/order/detail` 支持 `order_id` 和 `merchant_order_id` 二选一。线上订单已绑定商户订单号时，两种查询方式均返回 `merchant_order_id`。法币订单详情另支持 `order_type`。仅线上订单支持按商户订单号查询。
+  * `GET /otc/bank/list` 新增可选参数 `iban` 和 `bank_name`，分别支持忽略空白字符后精确匹配和模糊匹配。两项均忽略大小写，同时传入时须满足两个条件。
 
 **v4.106.194**
 
@@ -587,7 +630,7 @@ DANGER
 
   * **`POST /otc/stable_coin/order/create`** （`createStableCoinOrder`）更新：除 **`promotion_code`** 外，请求体字段均改为必填，响应新增必填 **`timestamp`** 字段
   * **`POST /otc/quote`** （`createOtcQuote`）更新：明确 **`side`** 的兼容取值，响应 schema 新增 **`validity_period`** 、**`refresh_limit`** 、**`refresh_limit_msg`** ，并将响应 **`timestamp`** 设为必填
-  * OTC 订单响应更新：**`GET /otc/order/list`** （`listOtcOrders`）新增 **`DISBURSED`** 状态并移除订单列表及银行卡列表中的内部/废弃字段；**`GET /otc/stable_coin/order/list`** （`listStableCoinOrders`）新增 **`pay_icon`** / **`get_icon`** ；**`GET /otc/order/detail`** （`getOtcOrderDetail`）补充完整的用户及 Gate 银行转账信息
+  * **`GET /otc/order/list`** （`listOtcOrders`）新增 **`DISBURSED`** 状态。订单列表和银行卡列表响应移除废弃字段。**`GET /otc/stable_coin/order/list`** （`listStableCoinOrders`）新增 **`pay_icon`** 和 **`get_icon`** 。**`GET /otc/order/detail`** （`getOtcOrderDetail`）返回完整的用户及 Gate 银行转账信息。
   * **`GET /otc/bank/bank_supplement_checklist`** （`getOtcBankSupplementChecklist`）更新：补件清单项简化为必填 **`description`** 字段
   * OTC 订单已付款及银行卡绑定相关流程中，付款回执与开户证明文件的单文件大小上限由 4 MB 提升至 10 MB
 
@@ -613,7 +656,7 @@ DANGER
 
 2026-06-30
 
-  * P2P Merchant 文档增加前往 Spot API **`GET /spot/accounts`** 查询现货账户余额的引导说明；重复的 OpenAPI 引导定义已于 v4.106.128 移除
+  * P2P 商家文档补充了通过 **`GET /spot/accounts`** 查询现货账户余额的说明。
   * **`POST /p2p/merchant/books/ads_list`** （`p2pMerchantBooksAdsList`）响应更新：新增 **`surplus_amount`** （剩余可交易加密币数量）、**`trade_methods`** （支持的支付方式列表）；示例补充 **`fiat_min_amount`** / **`fiat_max_amount`** / **`limit_basis`** / **`limit_basis_text`**
   * **`ContractStat`** 模型更新 —— 将 **`long_users`** （多头持仓用户数量）、**`short_users`** （空头持仓用户数量）字段类型由 `string` 修正为 `integer`（`int64`）
 
@@ -658,7 +701,7 @@ DANGER
 
 2026-06-11
 
-  * **`GET /wallet/deposits`** （`listDeposits`）响应模型 `DepositRecord` 新增可选字段 **`refund_status`** （string，拦截充值退款状态）—— 仅当充值记录存在拦截充值退款记录且退款状态非空时返回，无退款记录或退款状态为空时不返回；枚举值：`REFUNDING`（退款中）、`REFUNDED`（退款完成）、`REFUND_FAILED`（退款失败）、`REJECTED`（退款被拒绝）
+  * **`GET /wallet/deposits`** （`listDeposits`）响应模型 `DepositRecord` 新增可选字段 **`refund_status`** （`string`，拦截充值退款状态）—— 仅当充值记录存在拦截充值退款记录且退款状态非空时返回，无退款记录或退款状态为空时不返回；枚举值：`REFUNDING`（退款中）、`REFUNDED`（退款完成）、`REFUND_FAILED`（退款失败）、`REJECTED`（退款被拒绝）
   * OTC：**`GET /otc/order/detail`** （`getOtcOrderDetail`）—— `OtcOrderDetail` 新增可选字段 **`reference_code`** （入金买单银行转账唯一参考码，SGB 入金场景，与 `transfer_remark` 互斥）
   * OTC：**`GET /otc/order/list`** （`listOtcOrders`）—— `OtcOrderListItem` 新增可选字段 **`reference_code`** ；说明入金买单有参考码时 `transfer_remark` 为空字符串
 
@@ -667,25 +710,25 @@ DANGER
 2026-06-08
 
   * **`GET /wallet/saved_address`** （`listSavedAddress`）更新 —— 接口含义调整为「查询提币地址簿地址」，`currency`（币种）查询参数由必填改为可选
-  * **`GET /wallet/saved_address`** 新增可选查询参数 **`verified`** （string）—— `1` 表示免验证地址，`0` 表示普通地址，空字符串表示不限制
-  * 新增 **`GET /tradfi/orders/log/{log_id}`** （`queryOrderLog`）—— 根据下单接口返回的 **`log_id`** 查询订单详情；响应体为 `OrderLog`（`definitions/tradfi/OrderLog.yaml`），包含 `order_id`、`log_id`、`symbol`、`price_type`（`market` / `trigger`）、`state`、`side`、`volume`、`price` 等字段；补充 **`400`** 错误响应
+  * **`GET /wallet/saved_address`** 新增可选查询参数 **`verified`** （`string`）—— `1` 表示免验证地址，`0` 表示普通地址，空字符串表示不限制
+  * 新增 **`GET /tradfi/orders/log/{log_id}`** （`queryOrderLog`），可通过下单时返回的 `log_id` 查询订单详情。`OrderLog` 响应包含 `order_id`、`log_id`、`symbol`、`price_type`（`market` 或 `trigger`）、`state`、`side`、`volume` 和 `price` 等字段。该接口同时补充了 **`400`** 错误响应说明。
 
 **v4.106.93**
 
 2026-06-03
 
-  * `FuturesOrder`（合约订单详情）新增可选字段 **`tpsl_tp_bbo_type`** 、**`tpsl_sl_bbo_type`** （string，止盈 / 止损 BBO 类型），与已有的 `tpsl_tp_trigger_price`、`tpsl_sl_trigger_price` 止盈止损触发价字段配合使用
+  * `FuturesOrder`（合约订单详情）新增可选字段 **`tpsl_tp_bbo_type`** 、**`tpsl_sl_bbo_type`** （`string`，止盈 / 止损 BBO 类型），与已有的 `tpsl_tp_trigger_price`、`tpsl_sl_trigger_price` 止盈止损触发价字段配合使用
 
 **v4.106.89**
 
 2026-05-28
 
   * OTC：移除已废弃接口 **`GET /otc/get_user_def_bank`** ，默认银行卡改为从 **`GET /otc/bank_list`** 返回项的 `is_default` 字段读取
-  * OTC：新增 **`GET /otc/bank/list`** （`getBankListInnerPath`），与 `GET /otc/bank_list` 语义一致，对应 Inner 路径
+  * 新增 **`GET /otc/bank/list`** （`getBankListInnerPath`），与 `GET /otc/bank_list` 返回相同的银行卡列表和默认卡标识 `is_default`。
   * OTC：新增银行卡管理接口 **`POST /otc/bank/create`** （`createOtcBank`）、**`POST /otc/bank/delete`** （`deleteOtcBank`）、**`POST /otc/bank/set_default`** （`setDefaultOtcBank`）
   * OTC：新增 **`GET /otc/bank/bank_supplement_checklist`** （`getOtcBankSupplementChecklist`），按用户已通过的专业认证类型（个人/企业）返回银行卡待补充资料清单
   * OTC：新增 **`POST /otc/bank/personal/bank_supplement`** （`submitOtcBankPersonalSupplement`）与 **`POST /otc/bank/enterprise/bank_supplement`** （`submitOtcBankEnterpriseSupplement`），以 `multipart/form-data` 形式上传个人/企业银行卡补充材料
-  * OTC：**`POST /otc/order/paid`** （`markOtcOrderPaid`）更新——付款回执由可选改为必填；`OtcMarkOrderPaidRequest` 新增必填字段 **`payment_receipt_file_key`** ，新增可选字段 **`client_order_id`** 、**`payment_receipt`** （网关兼容别名）
+  * **`POST /otc/order/paid`** （`markOtcOrderPaid`）的付款回执由可选改为必填。`OtcMarkOrderPaidRequest` 新增必填字段 **`payment_receipt_file_key`** 和可选字段 **`client_order_id`** 、**`payment_receipt`** （兼容别名）。
 
 **v4.106.88**
 
@@ -697,28 +740,28 @@ DANGER
 
 2026-05-21
 
-  * CrossEx API：交易所枚举 **`exchange_type`** 、划转路径账户类型等补充 **`KRAKEN`** 、**`CROSSEX_KRAKEN`** ；费率示例增加 Kraken 现货/合约档位；`**CrossexOrder.symbol`** 补充 **`KRAKEN_FUTURE_*`** 合约标识写法；产品与接口说明对齐 Kraken 侧暂不支持现货/杠杆单笔路径等限制
+  * CrossEx API：交易所枚举 **`exchange_type`** 、划转路径账户类型等补充 **`KRAKEN`** 、**`CROSSEX_KRAKEN`** ；费率示例增加 Kraken 现货/合约档位；**`CrossexOrder.symbol`** 补充 **`KRAKEN_FUTURE_*`** 合约标识写法；产品与接口说明对齐 Kraken 侧暂不支持现货/杠杆单笔路径等限制
 
 **v4.106.86**
 
 2026-05-19
 
-  * 合约新增可选字段 **`tpsl_tp_trigger_price`** 、**`tpsl_sl_trigger_price`** （string，止盈价 / 止损价），用于合约下单链路携带止盈止损触发价
+  * 合约新增可选字段 **`tpsl_tp_trigger_price`** 、**`tpsl_sl_trigger_price`** （`string`，止盈价 / 止损价），用于合约下单链路携带止盈止损触发价
 
 **v4.106.85**
 
 2026-05-19
 
-  * CFD API 新增可选查询参数 **`page`** 、**`page_size`** ，支持历史仓位分页查询
+  * CFD 接口 **`GET /tradfi/positions/history`** （`queryPositionHistoryList`）新增可选查询参数 **`page`** 、**`page_size`** ，支持历史仓位分页查询
   * CFD API 响应 `data` 增加 **`total`** （总数）、**`total_page`** （总页数）
-  * 合约下单请求体新增可选字段 **`action_mode`** （string，处理模式），用于控制下单响应返回的字段粒度；取值 **`ACK`** （异步，仅关键字段）、**`RESULT`** （无清算信息）、**`FULL`** （完整模式，默认）
+  * 合约下单请求体新增可选字段 **`action_mode`** （`string`，处理模式），用于控制下单响应返回的字段粒度；取值 **`ACK`** （异步，仅关键字段）、**`RESULT`** （无清算信息）、**`FULL`** （完整模式，默认）
   * 合约API在 **`DELETE /futures/{settle}/orders`** （`cancelFuturesOrders`）与 **`DELETE /futures/{settle}/orders/{order_id}`** （`cancelFuturesOrder`）上增加可选查询参数 **`action_mode`** ，使撤销接口的响应字段与下单时的 `action_mode` 语义对齐
 
 **v4.106.84**
 
 2026-05-18
 
-  * 双币投资计划模型新增 **`min_amount`** （string，最小投资金额）；计划在列表文档与示例载荷中同步体现该字段
+  * 双币投资计划模型新增 **`min_amount`** （`string`，最小投资金额）；计划在列表文档与示例载荷中同步体现该字段
 
 **v4.106.83**
 
@@ -751,7 +794,7 @@ DANGER
 2026-05-10
 
   * 在 **`GET /crossex/history_orders`** （`listCrossexHistoryOrders`）上新增可选查询参数 **`attributes`** ，支持按订单属性多选过滤（`COMMON`、`LIQ`、`REDUCE`、`ADL`、`SETTLEMENT`，多个以英文逗号分隔）
-  * 补充若干查询参数说明（如 `coin`、`symbol` 等）；`CrossexOrder.attribute` 的描述中增加 **下架清算（SETTLEMENT）** ；划转记录里 `to_account_type` 的文案风格与 `from_account_type` 对齐（字段说明统一用描述句式）；`exchange_type` 文案中的交易所枚举说明收窄为 **BINANCE / OKX / GATE / BYBIT** （若线上仍可能返回其他取值请与产品/后端核对）
+  * 补充查询参数 `coin`、`symbol` 的说明，明确 `CrossexTransferRecord` 中的 `from_account_type` 和 `to_account_type` 分别表示转出和转入账户类型。`CrossexOrder.attribute` 增加 **`SETTLEMENT`** （下架清算）说明。`exchange_type` 的说明列出 **BINANCE** 、**OKX** 、**GATE** 和 **BYBIT** 。
 
 **v4.106.78**
 
@@ -791,12 +834,11 @@ DANGER
   * **新增`POST /unified/quick_repayment`**（`createQuickRepayment`）— 执行快捷还款；请求体为 `debt_currencies`、`available_currencies` 字符串数组。上述接口仅适用于统一账户 **跨币种保证金模式** 或 **组合保证金模式** 。
   * 快捷还款文档的请求/响应体采用统一命名的结构段落：`QuickEstimatedRepayment`、`QuickRepaymentInfo`、`QuickRepaymentResp`；数组部分分别使用 `UnifiedDebtCurrencies`、`UnifiedAvailableCurrencies`、`RepaidInfo`、`UsedInfo` 作为容器，`UnifiedQuickRepayDebtItem`、`UnifiedQuickRepayAvailableItem`、`UnifiedQuickRepayRepaidInfo`、`UnifiedQuickRepayUsedInfo` 描述行项目；章节示例随之更新
   * 两个接口均补充典型 **`400`** / **`401`** / **`403`** 错误响应，遵循标准 Gate 错误包络（含 `label` / `message` 等语义）
-  * 文案修正：去掉重复「模式」，统一为「跨币种保证金模式与组合保证金模式」。
 
 ###  其他变更
 
   * 子账户余额列表接口查询参数 `page` 的英文说明更新
-  * 合约API从 `FuturesOrderAmendment` 移除内部字段 `contract`，并精简改单请求示例
+  * 精简合约改单请求模型 `FuturesOrderAmendment` 的示例。
   * 跨所API摘要与示例更新，示例字段对齐（`tif`、`fee_currency`、`avg_price` 等）；账户流水相关：去掉 `statement_type` 查询参数，响应字段更名为 `type`，及其他示例/文案调整
   * 量化/网格策略相关 schema 与字段说明调整
   * P2P 商家端接口路径与 schema 更新
@@ -815,7 +857,7 @@ DANGER
 
   * `SubAccountBalance` 模型，新增 `locking` 字段（币种锁定金额）
   * 为 `FuturesPriceTriggeredOrder`、`TriggerOrderResponse` 补充 `id_string` 字段说明：与数值 `id` 表示同一自动订单，为 `id` 的十进制字符串，避免 JavaScript 等环境下 int64 精度问题；展示或需要字符串唯一标识时建议使用；与 `futures.orders`、`futures.autoorders` 等推送中同名字段含义一致。覆盖合约价格触发相关 REST：`/futures/{settle}/price_orders`（创建、列表、批量撤销、查询、撤销、修改）。
-  * `PartnerCommissionHistory`、`AgencyCommissionHistory` 中合伙人/代理商返佣列表项：将 `commission_amount`、`commission_asset` 字段说明由「交易金额」调整为「返佣金额」，与字段语义一致
+  * `PartnerCommissionHistory`、`AgencyCommissionHistory` 中的合伙人和代理商返佣列表项 `PartnerCommission`、`AgencyCommission`：将 `commission_amount`、`commission_asset` 字段说明由「交易金额」调整为「返佣金额」，与字段语义一致
   * `Contract` 模型：补充 `interest_rate` 字段说明（字符串形式的小数比率），适用于 `GET /futures/{settle}/contracts` 与 `GET /futures/{settle}/contracts/{contract}` 返回
   * 开发者文档：将 Agent 相关文档品牌由 **Gate for AI** 更名为 **Gate for AI Agent** （页面标题、正文与侧栏文案）；产品主页与帮助中心链接更新为 `gate-for-ai-agent` 路径
 
@@ -842,15 +884,9 @@ DANGER
 
 2026-04-01
 
-  * `WithdrawalRecord` 模型：调整提现终态时间字段说明 — 当 `status = DONE` 时表示提现成功时间（不再与 `block_number > 0` 绑定）
+  * `WithdrawalRecord` 模型：调整提现终态时间字段说明 — 当 `status` 为 `DONE` 时表示提现成功时间（不再与 `block_number > 0` 绑定）
   * `WithdrawalRecord`、`WithdrawalsDel` 模型：精简 `DONE` 状态枚举说明（移除「`block_number > 0` 时表示已完成上链」的表述）
   * `GET /crossex/rule/risk_limits` 返回：`CrossexRiskLimitTier` 新增必填字符串字段 `quick_cal_amount`（速算额）
-
-**v4.106.56**
-
-2026-03-31
-
-  * 文档与翻译：修复英文 `messages.po` 重复条目与损坏的 `msgid`；对卡券中心两处超长 Markdown 说明清空不兼容的英文 `msgstr`（JSON 字面量中的 `%` 与 gettext 占位规则冲突，后续补全英文翻译）
 
 **v4.106.55**
 
@@ -903,7 +939,7 @@ DANGER
 2026-03-25
 
   * 新增 `FuturesOrderTimerange` 模型；`GET /futures/{settle}/orders_timerange` 返回列表项数据结构由 `FuturesOrder` 调整为 `FuturesOrderTimerange`
-  * `FuturesOrder` 模型的 `order_value`、`trade_value` 保持只读，并在轻量化 SDK 中默认隐藏以降低噪音
+  * 公开的 `FuturesOrder` 模型移除 `order_value` 和 `trade_value` 字段。
   * `GET /futures/{settle}/orders/{order_id}`：优化路径参数说明（按订单 ID / 自定义 `text` 查询的规则）
 
 **v4.106.48**
@@ -916,9 +952,9 @@ DANGER
 
 2026-03-20
 
-  * `BatchOrder` 模型：完善 `finish_as` 字段 `ioc` 和 `poc` 枚举值描述，准确反映基于 time_in_force 设置的订单撤销原因
-  * `Order` 模型：完善 `finish_as` 字段 `ioc` 和 `poc` 枚举值描述，准确反映基于 time_in_force 设置的订单撤销原因
-  * `UnifiedAccount` 模型：新增 `mode` 字段（统一账户模式：经典账户/跨币种保证金/组合保证金/单币种保证金）
+  * `BatchOrder` 模型：完善 `finish_as` 字段 `ioc` 和 `poc` 枚举值描述，准确反映基于 `time_in_force` 设置的订单撤销原因
+  * `Order` 模型：完善 `finish_as` 字段 `ioc` 和 `poc` 枚举值描述，准确反映基于 `time_in_force` 设置的订单撤销原因
+  * `UnifiedAccount` 模型：新增 `mode` 字段（统一账户模式：`classic` 经典账户、`multi_currency` 跨币种保证金、`portfolio` 组合保证金、`single_currency` 单币种保证金）
   * `UnifiedAccount` 模型：新增 `balance_version` 字段（余额版本号）
   * `UnifiedAccount` 模型：优化 `available`、`freeze`、`equity`、`iso_balance` 等多个保证金相关字段的描述
   * 更新 `UidPushWithdrawalResp` 模型：`id` 字段类型从 `integer` (int64) 变更为 `string`
@@ -944,7 +980,7 @@ DANGER
 
 2026-03-19
 
-  * `UnifiedAccount` 模型：新增 `mode` 字段（统一账户模式：经典账户/跨币种保证金/组合保证金/单币种保证金）
+  * `UnifiedAccount` 模型：新增 `mode` 字段（统一账户模式：`classic` 经典账户、`multi_currency` 跨币种保证金、`portfolio` 组合保证金、`single_currency` 单币种保证金）
   * `UnifiedAccount` 模型：新增 `balance_version` 字段（余额版本号）
   * `UnifiedAccount` 模型：优化 `available`、`freeze`、`equity`、`iso_balance` 等多个保证金相关字段的描述
 
@@ -1017,6 +1053,8 @@ DANGER
 2026-02-28
 
   * 更新翻译内容，优化 CFD 文档描述
+  * 新增 CFD 菜单和侧边栏，可查阅基于 MT5 的外汇和差价合约交易 REST API 文档，涵盖用户管理、资产查询、订单管理、仓位管理和市场数据查询。
+  * 新增 19 个 CFD 接口，包括 `POST /tradfi/users`、`GET /tradfi/users/assets`、`GET /tradfi/users/mt5-account`、`POST /tradfi/transactions` 和 `GET /tradfi/transactions`。
 
 **v4.106.27**
 
@@ -1072,11 +1110,11 @@ DANGER
   * 新增合约追踪委托接口：`POST /futures/{settle}/autoorder/v1/trail/create`、`POST /futures/{settle}/autoorder/v1/trail/stop`、`POST /futures/{settle}/autoorder/v1/trail/stop_all`、`GET /futures/{settle}/autoorder/v1/trail/list`、`GET /futures/{settle}/autoorder/v1/trail/detail`、`POST /futures/{settle}/autoorder/v1/trail/update`、`GET /futures/{settle}/autoorder/v1/trail/change_log`
   * 新增 `TrailOrder`、`TrailChangeLog` 模型（追踪委托及改单记录）
   * `SwapCoin` 模型：`side` 字段类型改为 integer（0-质押、1-赎回），移除 `pid` 的 int32 格式限制
-  * 新增 `BatchFundingRatesRequest`、`BatchFundingRatesResponse` 模型（批量查询资金费率的请求/响应结构）
-  * `FuturesAccount` 模型：删除 `cross_settle` 字段
+  * 新增 `POST /futures/{settle}/funding_rates` 接口，用于批量查询历史资金费率，请求和响应模型分别为 `BatchFundingRatesRequest` 和 `BatchFundingRatesResponse`。
+  * `GET /futures/{settle}/accounts` 的响应模型 `FuturesAccount` 在 `history` 下新增 `cross_settle`，表示统一账户模式下合约与现货账户之间的累计结算金额。
   * `TotalBalance` 模型：新增账户类型（`meme_box`、`options`、`payment`）
   * `UnifiedMarginTiers` 模型：修复描述格式
-  * `GET /futures/{settle}/funding_rate` 接口：时间间隔枚举新增 `10s` 选项
+  * `GET /futures/{settle}/premium_index` 的 `interval` 枚举移除 `10s`。`GET /futures/{settle}/candlesticks` 仍支持 `10s`。`GET /futures/{settle}/funding_rate` 没有 `interval` 参数。
 
 **v4.106.19**
 
@@ -1091,11 +1129,13 @@ DANGER
   * 更新 API 文档：添加现货限频规则说明章节，包括现有限频规则、新增限频规则和成交率计算公式
   * 新增 P2P Merchant API 接口：`POST /p2p/merchant/account/get_user_info`（获取账户信息）、`POST /p2p/merchant/account/get_counterparty_user_info`（获取对手方信息）、`POST /p2p/merchant/account/get_myself_payment`（获取支付方式列表）、`POST /p2p/merchant/transaction/get_pending_transaction_list`（获取进行中订单）、`POST /p2p/merchant/transaction/get_completed_transaction_list`（获取所有/历史订单）、`POST /p2p/merchant/transaction/get_transaction_details`（查询订单详情）、`POST /p2p/merchant/transaction/confirm-payment`（确认付款）、`POST /p2p/merchant/transaction/confirm-receipt`（确认收款）、`POST /p2p/merchant/transaction/cancel`（取消订单）、`POST /p2p/merchant/books/place_biz_push_order`（发布广告挂单）、`POST /p2p/merchant/books/ads_update_status`（广告单状态更新）、`POST /p2p/merchant/books/ads_detail`（查询广告详情）、`POST /p2p/merchant/books/my_ads_list`（获取我的广告列表）、`POST /p2p/merchant/chat/get_chats_list`（获取聊天记录）、`POST /p2p/merchant/chat/send_chat_message`（发送文本消息）、`POST /p2p/merchant/chat/upload_chat_file`（上传聊天文件）
 
+##  早期版本
+
 **v4.106.17**
 
 2026-01-22
 
-  * `GET /loan/multi_collateral/currency_quota` 接口，`CurrencyQuota` 模型新增两个返回字段：`left_quota_fixed`（定期币种剩余`可借/质押`限额）和 `left_quote_usdt_fixed`（定期币种换算成USDT的剩余币种限额）
+  * `GET /loan/multi_collateral/currency_quota` 接口，`CurrencyQuota` 模型新增两个返回字段：`left_quota_fixed`（定期币种剩余可借或可质押限额）和 `left_quote_usdt_fixed`（定期币种换算成USDT的剩余币种限额）
   * 下线：移除单币抵押借币 API 接口（`/loan/collateral/**`）。这些接口已不再可用。
   * `FuturesUpdatePriceTriggeredOrder` 模型：`order_id` 字段类型修改为字符串，新增 `close` 字段
   * `SpotPriceTrigger` 模型：`expiration` 字段从必填项中移除
@@ -1104,9 +1144,11 @@ DANGER
 
 2026-01-20
 
-  * 更新订单状态文案：标准化订单对象（涵盖 `BatchOrder`、`InternalOrder`、`Order`、`OrderCancel` 以及组合保证金场景的 `PortfolioSpotOrders`）中 `closed` 含义，由「全部成交」调整为更贴近语义的「已结束的订单」，避免误以为必须完全成交才算 closed
+  * 现货订单（`BatchOrder`、`Order`、`OrderCancel`）和组合保证金现货订单（`PortfolioSpotOrders`）的 `closed` 表示订单已结束，不能仅凭该状态判断订单是否全部成交。
 
 **v4.106.15**
+
+2026-01-19
 
   * 添加crossex菜单、其子菜单websocket和rest页
   * 新增完整的crossex API端点，支持跨交易所交易，包括订单管理、仓位管理、账户管理和历史数据查询
@@ -1114,15 +1156,21 @@ DANGER
 
 **v4.106.14**
 
+2026-01-16
+
   * `Order` 模型，`text` 字段描述更新，补充强平订单场景说明（`pm_liquidate`、`comb_margin_liquidate`、`scm_liquidate` 这三种场景代表全仓强平订单，`liquidate` 代表逐仓强平订单）
   * `Trade` 模型，`text` 字段描述更新，补充强平订单场景说明（`pm_liquidate`、`comb_margin_liquidate`、`scm_liquidate` 这三种场景代表全仓强平订单，`liquidate` 代表逐仓强平订单）
 
 **v4.106.13**
 
+2026-01-15
+
   * 新增 OTC API 接口：`POST /otc/quote`（法币和稳定币询价）、`POST /otc/order/create`（法币下单）、`POST /otc/stable_coin/order/create`（稳定币下单）、`GET /otc/get_user_def_bank`（获取用户默认银行卡信息）、`POST /otc/order/paid`（法币订单设置已付款）、`POST /otc/order/cancel`（法币订单取消）、`GET /otc/order/list`（法币订单列表）、`GET /otc/stable_coin/order/list`（稳定币订单列表）、`GET /otc/order/detail`（法币订单详情）、`GET /otc/stable_coin/order/detail`（稳定币订单详情）、`GET /otc/get_api_order_uid`（获取通过api/v4接口下单的用户）
   * OTC REST 文档：请求体一律使用 JSON（`application/json`，替代 `multipart/form-data`），补充常见成功/失败的说明段落，强调需在登录状态下调用并更新基础域名与签名指引，与新列出的 OTC 路由配套阅读
 
 **v4.106.12**
+
+2026-01-12
 
   * 新增 `GET /earn/dual/balance` 接口，查询双币理财资产
   * 新增 `GET /futures/{settle}/get_leverage/{contract}` 接口，获取指定模式的杠杆信息
@@ -1133,32 +1181,40 @@ DANGER
   * `FuturesAccount` 模型，`position_mode` 字段描述更新，明确持仓模式：single-单向持仓，dual-双向持仓，dual_plus-分仓
   * `FuturesOrder` 模型，新增 `pos_margin_mode` 字段，表示仓位保证金模式（isolated - 逐仓, cross - 全仓，只在简易分仓模式下传递）
   * `Position` 模型，新增 `pos_margin_mode` 字段，表示仓位保证金模式（isolated - 逐仓, cross - 全仓）
-  * `Position` 模型，新增 `lever` 字段，表示仓位当前杠杆，逐仓和全仓都可以该字段表示，逐步替换当前的leverage和cross_leverage_limit
+  * `Position` 模型，新增 `lever` 字段，表示仓位当前杠杆，适用于逐仓和全仓，逐步替代 `leverage` 和 `cross_leverage_limit`
   * 新增 `FuturesLeverage` 模型定义，用于杠杆查询响应
 
 **v4.106.11**
+
+2026-01-07
 
   * `BatchOrder`、`CurrencyPair`、`Order` 模型中 `slippage` 字段描述更新，明确为现货市价下单支持的最大滑点比率，以下单时的市场最新价格为基准计算（示例：0.03即3%）
   * `POST /spot/batch_orders` 接口，响应描述更新，说明响应包含多个订单对象，订单对象具体结构参考 `/spot/orders` 下单接口的结构
 
 **v4.106.10**
 
+2026-01-05
+
   * `GET /account/rate_limit` 接口，新增描述说明该接口暂未开放使用
   * `GET /wallet/order_status` 接口，更新接口说明和描述，明确为查询主子账户划转状态
 
 **v4.106.9**
+
+2025-12-30
 
   * `PUT /futures/{settle}/price_orders/{order_id}` 接口，修复请求体模型 `FuturesUpdatePriceTriggeredOrder` 字段名错误：`contact` 字段改为 `order_id`，并将 `order_id` 字段标记为必填
   * `POST /loan/collateral/orders` 接口标记为已废弃/下线
 
 **v4.106.8**
 
-  * `Contract` 模型，新增 `market_order_slip_ratio` 字段，表示合约市价下单支持的最大滑点比率，比率计算以市场最新价格为基准
-  * `Contract` 模型，新增 `market_order_size_max` 字段，表示合约市价下单支持的最大张数，默认值为0，为默认值时取`order_size_max`字段作为最大张数限制
-  * `FuturesOrder` 模型，新增 `market_order_slip_ratio` 字段，表示市价下单自定义最大滑点比率，不传和未返回表示使用合约默认配置
-  * `BatchFuturesOrder` 模型，新增 `market_order_slip_ratio` 字段，表示订单响应中返回的最大滑点比率
+2025-12-24
+
+  * 现货市价单请求模型 `Order` 和 `BatchOrder` 新增只写字段 `slippage`，用于指定可接受的价差。
+  * `CurrencyPair` 新增 `slippage`、`market_order_max_stock` 和 `market_order_max_money`，分别表示滑点、市价单最大下单数量和最大下单金额。
 
 **v4.106.7**
+
+2025-12-24
 
   * `Contract` 模型，新增 `market_order_slip_ratio` 字段，表示合约市价下单支持的最大滑点比率，比率计算以市场最新价格为基准
   * `Contract` 模型，新增 `market_order_size_max` 字段，表示合约市价下单支持的最大张数，默认值为0，为默认值时取`order_size_max`字段作为最大张数限制
@@ -1171,6 +1227,8 @@ DANGER
 
 **v4.106.6**
 
+2025-12-18
+
   * `GET /options/order_book` 接口响应模型从 `FuturesOrderBook` 更新为 `OptionsOrderBook`，实现期权与合约 API 的更好分离
   * `GET /options/trades` 接口响应模型从 `FuturesTrade` 更新为 `OptionsTrade`，实现期权与合约 API 的更好分离
   * `GET /options/candlesticks` 接口响应模型从 `FuturesCandlestick` 更新为 `OptionsCandlestick`，实现期权与合约 API 的更好分离
@@ -1178,14 +1236,20 @@ DANGER
 
 **v4.106.5**
 
+2025-12-16
+
   * 新增资产流水编码：`150102`（币种回购-扣款）、`150101`（币种回购-加款）、`143`（币种更名扣款）、`144`（币种更名加款）、`707`（现货同币种结算-转出）、`708`（现货同币种结算-转入）
 
 **v4.106.4**
+
+2025-12-11
 
   * `CurrencyPair` 模型，新增 `up_rate` 和 `down_rate` 字段，展示报价最大涨跌幅百分比
   * `Contract` 模型，新增 `funding_rate_limit` 字段，表示资金费率上限值
 
 **v4.106.3**
+
+2025-12-08
 
   * `GET /futures/{settle}/accounts` 接口说明更新，支持查询经典合约账户和统一账户
   * `PUT /futures/{settle}/accounts` 接口，`enable_evolved_classic` 字段标记为已废弃
@@ -1212,9 +1276,13 @@ DANGER
 
 **v4.106.2**
 
+2025-12-05
+
   * 新增 `GET /wallet/getLowCapExchangeList` 接口，获取低价值币种列表
 
 **v4.106.1**
+
+2025-12-03
 
   * `Position` 和 `FuturesAutoDeleverage` 模型中 `leverage` 和 `cross_leverage_limit` 字段描述更新，明确全仓/逐仓模式下的使用说明
   * `POST /futures/{settle}/positions/{contract}/leverage` 接口中 `leverage` 和 `cross_leverage_limit` 参数描述更新，明确使用要求
@@ -1222,40 +1290,58 @@ DANGER
 
 **v4.106.0**
 
-  * 为支持小数张数，Futures 相关字段在 OpenAPI 和 SDK 模型中使用 `string` 类型。REST 请求携带 `X-Gate-Size-Decimal: 1` 时，响应以 JSON 字符串返回这些字段。直接发送 HTTP 请求时，将请求头设为 `0` 或省略该头，响应返回截去小数部分的整数。受影响的模型包括：`FuturesOrder`（`size`、`iceberg`、`left`）、`BatchFuturesOrder`（`size`、`iceberg`、`left`）、`Position`（`size`、`trade_long_size`、`trade_short_size`）、`PositionTimerange`（`size`）、`MyFuturesTrade`（`size`、`close_size`）、`MyFuturesTradeTimeRange`（`size`、`close_size`）、`FuturesTrade`（`size`）、`FuturesOrderBook`（`asks` 和 `bids` 中的 `size`）、`FuturesCandlestick`（`v`）、`FuturesLiquidate`（`size`、`order_size`）、`FuturesLiqOrder`（`position_size`、`size`、`order_size`）、`FuturesAutoDeleverage`（`size`、`entry_size`）、`FuturesCollusionOrder`（`size`、`left`）、`FuturesBatchAmendOrderRequest`（`size`）、`Contract`（`order_size_min`、`order_size_max`、`trade_size`、`position_size`）、`ContractStat`（`long_liq_size`、`short_liq_size`、`open_interest`）
+2025-12-01
+
+  * 为支持小数张数，Futures 相关字段在 OpenAPI 和 SDK 模型中使用 `string` 类型。REST 请求携带 `X-Gate-Size-Decimal: 1` 时，响应以 JSON 字符串返回这些字段。直接发送 HTTP 请求时，将请求头设为 `0` 或省略该头，响应返回截去小数部分的整数。受影响的模型包括：`FuturesOrder`（`size`、`iceberg`、`left`）、`BatchFuturesOrder`（`size`、`iceberg`、`left`）、`Position`（`size`）、`PositionTimerange`（`size`）、`MyFuturesTrade`（`size`、`close_size`）、`MyFuturesTradeTimeRange`（`size`、`close_size`）、`FuturesTrade`（`size`）、`FuturesOrderBook`（`asks` 和 `bids` 中的 `size`）、`FuturesCandlestick`（`v`）、`FuturesLiquidate`（`size`、`order_size`）、`FuturesLiqOrder`（`position_size`、`size`、`order_size`）、`FuturesAutoDeleverage`（`size`、`entry_size`）、`BatchAmendOrderReq`（`size`）、`Contract`（`order_size_min`、`order_size_max`、`trade_size`、`position_size`）、`ContractStat`（`long_liq_size`、`short_liq_size`、`open_interest`）
   * `Position` 模型中新增 `pid` 字段，用于分仓仓位 ID
   * Go、C#、Java、Python、PHP 和 TypeScript SDK 默认发送 `X-Gate-Size-Decimal: 1` 请求头。
-  * 新建 12 个独立的 Delivery Schema 文件，用于分离 Delivery 和 Futures 对象：`DeliveryAccount`、`DeliveryAccountBook`、`DeliveryOrder`、`DeliveryOrderBook`、`DeliveryPosition`、`DeliveryPositionClose`、`DeliveryTrade`、`DeliveryMyTrade`、`DeliveryLiquidate`、`DeliveryInsuranceRecord`、`DeliveryLimitRiskTiers`、`DeliveryCloseAllPositionsResponse`
+  * 交割合约接口改用独立的模型，包括 `DeliveryAccount`、`DeliveryAccountBook`、`DeliveryOrder`、`DeliveryOrderBook`、`DeliveryPosition`、`DeliveryPositionClose`、`DeliveryTrade`、`DeliveryMyTrade`、`DeliveryLiquidate` 和 `DeliveryLimitRiskTiers`。
 
 **v4.105.32**
+
+2025-11-26
 
   * `POST /futures/{settle}/positions/{contract}/leverage` 接口描述更新，新增仓位模式切换规则详解、使用示例和风险警告，提升接口使用的安全性和清晰度
 
 **v4.105.31**
 
+2025-11-24
+
   * `TradeFee` 模型中 `taker_fee` 和 `maker_fee` 字段描述更新，明确为现货交易费率
 
 **v4.105.29**
 
+2025-11-21
+
   * `GET /spot/my_trades` 接口响应中新增 `deal` 字段，显示本次成交总额
-  * `GET /unified/accounts` 接口响应中新增 `options_order_loss` 字段，显示期权挂单损失（单位USDT），在组合保证金模式下有效，接口响应中 `spot_order_loss` 字段描述更新，明确表示现货挂单损失，在跨币种模式和组合保证金模式下有效， `cross_balance` 和 `iso_balance` 字段描述更新，现在在单币种保证金模式、跨币种保证金模式下均有效
+  * `GET /unified/accounts` 响应新增 `options_order_loss`，表示组合保证金模式下的期权挂单损失，单位为 USDT。
+  * `GET /unified/accounts` 明确 `spot_order_loss` 表示现货挂单损失，适用于跨币种保证金模式和组合保证金模式。
+  * `GET /unified/accounts` 更新 `cross_balance` 和 `iso_balance` 的说明，两者均适用于单币种保证金模式和跨币种保证金模式。
 
 **v4.105.28**
+
+2025-11-12
 
   * `DELETE /withdrawals/{withdrawal_id}` 接口响应中新增 `block_number` 字段，显示区块编号
   * `GET /unified/accounts` 接口响应中 `cross_balance` 和 `iso_balance` 字段描述更新，现在在单币种保证金模式、跨币种保证金模式下均有效
 
 **v4.105.27**
 
+2025-11-10
+
   * 更新 `DepositRecord`、`WithdrawalRecord` 和 `WithdrawalsDel` 模型中 `status` 字段的描述，使其更加清晰
   * 充值状态枚举中移除 `FINAL` 状态，优化 `DONE` 状态描述
 
 **v4.105.24**
 
+2025-11-06
+
   * `GET /wallet/currency_chains` 接口描述更新，流通性或者价值极低的币种不支持api操作，请通过Web或App页面进行查询以及处理
   * `GET /wallet/withdraw_status` 接口描述更新，流通性或者价值极低的币种不支持api操作，请通过Web或App页面进行查询以及处理
 
 **v4.105.20**
+
+2025-10-31
 
   * `DELETE /withdrawals/{withdrawal_id}` 接口响应模型更新为使用 `WithdrawalsDel` 结构
   * `GET /wallet/deposits` 接口响应中新增 `BLOCKED`、`DEP_CREDITED`、`FINAL` 状态值
@@ -1263,26 +1349,36 @@ DANGER
 
 **v4.105.19**
 
+2025-10-30
+
   * `GET /spot/currency_pairs` 和 `GET /spot/currency_pairs/{currency_pair}` 接口，`fee` 字段标记为已废弃
   * `POST /earn/staking/eth2/swap` 接口描述从"ETH2兑换"更新为"ETH兑换"，ETH2更名为GTETH
   * `GET /earn/staking/eth2/rate_records` 接口描述更新为查询GTETH历史收益率
 
 **v4.105.18**
 
+2025-10-28
+
   * 新增 `PUT /futures/{settle}/price_orders` 接口，用于修改单个价格触发订单
   * 修改价格触发订单请求中新增 `settle`、`order_id`、`size`、`price`、`trigger_price`、`price_type` 和 `auto_size` 参数
 
 **v4.105.11**
+
+2025-10-14
 
   * 新增 `GET /account/main_keys` 接口，查询主账户所有API Key信息
   * `GET /spot/currency_pairs` 和 `GET /spot/currency_pairs/{currency_pair}` 接口，`fee` 字段标记为已废弃
 
 **v4.105.10**
 
+2025-10-12
+
   * 新增 `POST /futures/{settle}/bbo_orders` 接口，档位BBO合约下单功能
   * `POST /futures/{settle}/price_orders` 接口，合约价格触发单中的 `price` 和 `rule` 字段更新为必填
 
 **v4.105.9**
+
+2025-09-24
 
   * `GET /futures/{settle}/positions` 接口，返回值增加 `settlement_currency` 字段，支持多结算币种
   * `POST /earn/uni/lends` 接口，请求参数新增 `auto_renew` 字段，支持自动续借功能
@@ -1290,10 +1386,14 @@ DANGER
 
 **v4.105.8**
 
+2025-09-12
+
   * `GET /unified/accounts` 接口，返回值增加 `margin_mode` 字段，标识账户保证金模式
   * `GET /spot/my_trades` 接口，返回值增加 `fee_currency` 字段，显示手续费币种
 
 **v4.105.7**
+
+2025-09-11
 
   * `GET /futures/{settle}/positions` 接口，返回值增加 `liquidation_price` 字段，用于风险管理
   * `POST /spot/orders` 接口，请求参数新增 `stop_loss` 和 `take_profit` 字段，支持高级订单类型
@@ -1301,11 +1401,15 @@ DANGER
 
 **v4.105.6**
 
+2025-08-21
+
   * 新增 `GET /wallet/saved_address` 接口，查询已保存的提现地址
   * `GET /wallet/withdrawals` 接口，返回值增加 `network_fee` 字段，显示网络手续费
   * `GET /spot/currency_pairs` 接口，返回值增加 `min_amount` 和 `max_amount` 字段，显示交易限额
 
 **v4.105.5**
+
+2025-08-20
 
   * `GET /futures/{settle}/orders` 接口，返回值增加 `order_type` 字段，区分订单类型
   * `GET /spot/candlesticks` 接口，`interval` 参数新增支持 `30s` 时间间隔
@@ -1313,10 +1417,14 @@ DANGER
 
 **v4.105.4**
 
+2025-08-12
+
   * `GET /futures/{settle}/tickers` 接口，返回值增加 `funding_rate_next` 字段，显示下期资金费率
   * `GET /unified/accounts` 接口，返回值增加 `cross_leverage` 字段，显示全仓杠杆倍数
 
 **v4.105.3**
+
+2025-08-08
 
   * `GET /futures/{settle}/positions` 接口，查询参数新增 `position_side` 字段，支持对冲模式
   * `GET /earn/dual/orders` 接口，查询参数新增 `investment_type` 字段，按投资类型过滤
@@ -1324,15 +1432,21 @@ DANGER
 
 **v4.105.2**
 
+2025-08-08
+
   * `GET /spot/fee` 接口，返回值增加 `maker_fee_rate` 和 `taker_fee_rate` 字段，显示手续费率
   * `GET /futures/{settle}/contracts` 接口，返回值增加 `settle_currency` 字段，显示结算币种
 
 **v4.105.1**
 
+2025-08-07
+
   * `POST /futures/{settle}/orders` 接口，请求参数新增 `time_in_force` 字段，设置订单有效期类型
   * `GET /wallet/deposits` 接口，查询参数新增 `network` 字段，按网络过滤充值记录
 
 **v4.105.0**
+
+2025-08-07
 
   * `GET /unified/accounts` 接口，返回值增加 `portfolio_margin` 字段，显示组合保证金信息
   * `POST /futures/{settle}/positions/mode` 接口，请求参数新增 `position_mode` 字段，设置持仓模式
@@ -1368,10 +1482,14 @@ DANGER
 
 **v4.104.4**
 
+2025-08-05
+
   * `GET /spot/price_orders` 接口，返回值增加 `trigger_price` 字段，显示触发价格
   * `GET /futures/{settle}/contracts` 接口，返回值增加 `maintenance_rate` 字段，显示维持保证金率
 
 **v4.104.3**
+
+2025-07-31
 
   * `GET /futures/{settle}/positions` 接口，查询参数新增 `hedge_mode` 字段，支持对冲模式查询
   * `GET /earn/dual/orders` 接口，查询参数新增 `status` 字段，按状态过滤订单
@@ -1379,11 +1497,15 @@ DANGER
 
 **v4.104.2**
 
+2025-07-31
+
   * `GET /futures/{settle}/my_trades` 接口，返回值增加 `settlement_size` 字段，显示结算数量
   * 新增 `GET /wallet/total_balance` 接口，查询账户总余额
   * `GET /margin/accounts` 接口，返回值增加 `available_margin` 字段，显示可用保证金
 
 **v4.104.1**
+
+2025-07-30
 
   * `POST /spot/orders` 接口，请求参数新增 `post_only` 字段，支持只做maker订单
   * `GET /futures/{settle}/orders` 接口，查询参数新增 `contract` 字段，按合约过滤订单
@@ -1391,35 +1513,47 @@ DANGER
 
 **v4.104.0**
 
+2025-07-28
+
   * 新增 `GET /unified/risk_units` 接口，统一账户风险单位计算
   * `GET /unified/accounts` 接口，返回值增加 `risk_level` 字段，显示风险等级
   * `POST /unified/orders` 接口，请求参数新增 `auto_borrow` 字段，支持自动借贷
 
 **v4.103.0**
 
+2025-07-24
+
   * `GET /spot/account_book` 接口新增 `code` 查询参数和响应字段，支持按特定编码过滤账户流水记录
-  * `closeAllPositions` 操作新增 `text` 参数，支持在一键平仓时添加订单备注
   * 新增资产流水编码详细文档，包含超过300个交易编码的详细说明
 
 **v4.102.6**
+
+2025-07-19
 
   * 优化赚币兑换响应结构 `SwapCoinStruct`，新增 `pid`、`subtype`、`exchange_amount`、`updateStamp`、`protocol_type`、`client_order_id`、`source` 字段
 
 **v4.102.0**
 
-  * `GET /unified/accounts`接口, 返回值增加`is_all_collateral`（是否所有币种均作为保证金）、balances下新增字段`enabled_collateral`（币种开启作为保证金）
+2025-07-15
+
+  * `GET /unified/accounts` 响应新增 `is_all_collateral`，表示是否将所有币种用作保证金。
+  * 统一账户的 balances 数组中新增 `enabled_collateral`，表示该币种是否已启用为保证金。
   * 新增 `POST /unified/collateral_currencies` 接口，跨币种下可设置抵押币种
 
 **v4.101.9**
+
+2025-07-15
 
   * 新增 `GET /futures/{settle}/risk_limit_table` 接口，根据table_id查询风险限额梯度表
   * 合约账户模型新增 `enable_tiered_mm` 字段，支持梯度式维持保证金计算
   * 持仓模型新增 `risk_limit_table`（风险限额表）和 `average_maintenance_rate`（平均维持保证金率）字段，增强风险管理
   * 合约风险限额梯度新增 `deduction` 字段，用于维持保证金速算扣减额
-  * 新增模型：`FuturesRiskLimitTier`（风险限额梯度档位）和 `FuturesRiskLimitTierList`（风险限额梯度表列表）
+  * 新增风险限额梯度档位模型 `FuturesRiskLimitTier`。
   * 优化 `POST /earn/staking/swap` 接口响应结构，增强兑换订单详情信息
 
 **v4.100.0**
+
+2025-07-01
 
   * 新增alpha账户查询和账户流水查询功能
   * 优化alpha API币种和ticker查询接口描述，参数使用说明
@@ -1429,15 +1563,21 @@ DANGER
 
 **v4.99.0**
 
+2025-06-17
+
   * `GET /spot/accounts` 接口, 返回值增加`refresh_time`字段
   * 移除 `PUT /earn/uni/interest_reinvest` 接口
 
 **v4.98.0**
 
+2025-06-03
+
   * 新增 `/earn/uni/rate` 接口, 币种预估年化利率
   * `GET /spot/currency_pairs`、`GET /spot/currency_pairs/{currency_pair}`接口, 返回值增加`delisting_time`、`trade_url` 字段
 
 **v4.97.0**
+
+2025-05-08
 
   * 新增 `GET /unified/batch_borrowable` 接口, 批量查询统一账户最多可借
   * `GET /spot/candlesticks` 接口, `interval`支持`1s`粒度
@@ -1446,9 +1586,13 @@ DANGER
 
 **v4.96.0**
 
+2025-04-14
+
   * `GET /futures/{settle}/accounts` 接口, 返回值新增`cross_margin_balance`,`cross_mmr`,`cross_imr`字段
 
 **v4.95.0**
+
+2025-03-31
 
   * `GET /spot/account_book` 接口, 查询参数新增 `code` 字段,返回值增加 `code` 字段
   * 新增 `GET /unified/transferables` 接口, 批量查询统一账户最多可转出
@@ -1459,10 +1603,14 @@ DANGER
 
 **v4.94.0**
 
+2025-03-17
+
   * 新增 `GET /unified/currencies` 接口, 统一账户支持的借贷币种列表
   * `GET /unified/accounts` 接口, 查询参数新增 `sub_uid` 字段
 
 **v4.93.0**
+
+2025-03-10
 
   * `GET /earn/dual/investment_plan` 接口, 查询参数新增 `plan_id` 字段
   * `GET /earn/dual/orders` 接口, 查询参数新增 `from`、`to`、`page`、`limit` 字段;
@@ -1476,8 +1624,8 @@ DANGER
 
   * `GET /spot/currencies` 接口，返回值增加 `chains` 字段
   * `GET /spot/currencies/{currency}` 接口，返回值增加 `chains` 字段
-  * `GET /spot/currencies` 接口，返回值废弃 `withdraw_disabled`、`withdraw_delayed`、`deposit_disabled` 字段
-  * `GET /spot/currencies/{currency}` 接口，返回值废弃 `withdraw_disabled`、`withdraw_delayed`、`deposit_disabled` 字段
+  * `GET /spot/currencies` 接口，响应中的以下顶层字段已弃用，分别为 `withdraw_disabled`、`withdraw_delayed`、`deposit_disabled`
+  * `GET /spot/currencies/{currency}` 接口，响应中的以下顶层字段已弃用，分别为 `withdraw_disabled`、`withdraw_delayed`、`deposit_disabled`
 
 **v4.92.0**
 
@@ -1492,7 +1640,7 @@ DANGER
 
 2025-02-10
 
-`2025-04-01` 之后我们将移除以下接口，请尽快迁移至新接口
+  * 全仓杠杆借贷相关接口已弃用，计划在 `2025-04-01` 后移除，请尽快迁移至新接口。
 
 **v4.90.0**
 
@@ -1512,6 +1660,8 @@ DANGER
   * `PUT /unified/unified_mode` 接口，新增单币种保证金模式
 
 **v4.87.0**
+
+2024-12-17
 
   * 新增 `GET /unified/history_loan_rate` 接口, 获取历史借币利率
 
@@ -1621,7 +1771,7 @@ DANGER
 2024-06-24
 
   * 新增 `GET /account/debit_fee` 接口，查询GT抵扣配置
-  * 新增 `POST /account/debit_fee` 接口，设定GT抵扣
+  * 新增 `POST /account/debit_fee` 接口，用于开启或关闭当前账户的 GT 抵扣。
 
 **v4.74.1**
 
@@ -1739,7 +1889,7 @@ DANGER
 
 2023-12-01
 
-  * 新的 Unified API 已经上线, 旧的 `/portfoli/*` 接口已被弃用 (2023-12-31 移除)
+  * **不兼容变更** Unified API 已上线，旧的 `/portfolio/*` 接口已弃用，计划于 2023-12-31 移除。
   * 新增理财产品 API (`/earn/**`)
   * `GET /futures/{settle}/account_book` 接口，返回值增加 `trade_id` 字段
 
@@ -1764,13 +1914,13 @@ DANGER
 2023-10-20
 
   * 新增进出网关时间记录，详情参考网关入出站时间
-  * `POST /spot/orders` 接口，新增支持保证金帐户类型
+  * `POST /spot/orders` 接口，新增对组合保证金账户的支持
+  * 新增 `PUT /earn/uni/interest_reinvest` 接口，用户可以设置利息复投开关
+  * 新增 `POST /spot/amend_batch_orders` 接口，用户可以批量修改订单
   * `GET /spot/trades` 接口，返回值新增 `sequence_id` 字段
   * `GET /spot/account_book` 接口，返回值新增 `text` 字段
   * `GET /spot/my_trades` 接口，返回值新增 `text` 字段
-  * 新增 `POST /spot/amend_batch_orders` 接口，用户可以批量修改订单
-  * 新增 `PUT /earn/uni/interest_reinvest` 接口，用户可以设置利息复投开关
-  * `GET /portfolio/spot/orders`、 `GET /portfolio/spot/orders`、`GET /portfolio/spot/orders/{order_id}`、`DELETE /portfolio/spot/orders/{order_id}` and `PATCH /portfolio/spot/orders/{order_id}` 这些接口将被弃用, 我们预计在十月底移除这些接口的支持, 用户可以转用 `/spot/orders` 相关接口来替代
+  * `GET /portfolio/spot/orders`、`GET /portfolio/spot/orders/{order_id}`、`DELETE /portfolio/spot/orders/{order_id}` 和 `PATCH /portfolio/spot/orders/{order_id}` 已弃用，计划在 2023 年 10 月底前移除。请改用 `/spot/orders` 相关接口。
 
 **v4.56.0**
 
@@ -1824,7 +1974,7 @@ DANGER
 
 2023-07-03
 
-  * 新增新版限频规则 ，新版预计于 2023-07-10 (utc+8) 开始生效
+  * 新增新版限频规则 ，新版预计于 2023-07-10 (UTC+8) 开始生效
   * `GET /futures/{settle}/orders`接口，调整请求字段 `contract` 改为非必填
 
 **v4.48.0**
@@ -1837,10 +1987,10 @@ DANGER
 
 2023-05-23
 
+  * 新增 STP Group 管理 API 接口
   * `GET /margin/uni/estimate_rate`，新增逐仓借贷利率查询接口
   * `GET /futures/{settle}/orders_timerange`，新增查询合约历史订单列表(时间区间)接口
   * `GET /options/positions/{contract}`接口，新增 `underlying`、`underlying_price`、`mark_iv`、`delta`、`gamma`、`vega`、`theta` 等字段
-  * 新增 STP Group 管理 API 接口
 
 **v4.46.0**
 
@@ -1853,8 +2003,8 @@ DANGER
 
 2023-04-21
 
-  * 逐仓借贷迁移到余币宝，详细资讯可参考逐仓迁移说明
-  * `POST /futures/{settle}/batch_orders` 接口，新增 STP 功能
+  * 逐仓借贷迁移到余币宝（`Lend & Earn`），详细资讯可参考逐仓迁移说明
+  * `POST /futures/{settle}/batch_orders` 接口，新增自成交预防（`Self-Trade Prevention`，STP）功能
 
 **v4.44.0**
 
@@ -1866,7 +2016,7 @@ DANGER
 
 2023-03-27
 
-  * 现货下单接口，新增 `Self-Trade Prevention` 功能，详细资讯可参考STP介绍
+  * 现货下单接口 `POST /spot/orders` 新增 `Self-Trade Prevention` 功能，详细资讯可参考STP介绍
   * `GET /account/detail`，新增查询 API Key 的 IP 白名单接口
   * `PATCH /spot/orders/{order_id}` 接口，新增 `amend_text` 字段
 
@@ -1874,16 +2024,16 @@ DANGER
 
 2023-03-13
 
-  * 新增余币宝接口
-  * 合约下单接口，新增 `Self-Trade Prevention` 功能，详细资讯可参考STP介绍
-  * `POST /wallet/sub_account_transfers` 接口，新增 `交割合约账户` 类型支持
+  * 新增余币宝（`Lend & Earn`）接口
+  * 合约下单接口 `POST /futures/{settle}/orders` 新增 `Self-Trade Prevention` 功能，详细资讯可参考STP介绍
+  * `POST /wallet/sub_account_transfers` 接口，新增 对交割合约账户（`delivery`）的支持
 
 **v4.40.0**
 
 2023-02-24
 
-  * `GET /futures/{settle}/candlesticks` 接口，新增 `sum` 字段
   * `GET /futures/{settle}/auto_deleverages` 接口，新增查询ADL自动减仓订单信息
+  * `GET /futures/{settle}/candlesticks` 接口，新增 `sum` 字段
 
 **v4.39.0**
 
@@ -1915,8 +2065,8 @@ DANGER
 
 2022-12-09
 
-  * `GET /spot/orders` 接口, 新增订单平均价格字段
-  * `PATCH /spot/orders/{order_id}` 接口, 新增订单修改单
+  * `PATCH /spot/orders/{order_id}` 接口, 新增修改订单功能
+  * `GET /spot/orders` 接口, 新增订单平均成交价字段 `avg_deal_price`
   * `POST /spot/batch_orders` 接口, 新增现货市价单类型
 
 **v4.34.0**
@@ -1942,7 +2092,7 @@ DANGER
 
 2022-10-14
 
-  * `POST /wallet/sub_account_to_sub_account` 子帐号划转接口，新增合约与全仓杠杆划转
+  * `POST /wallet/sub_account_to_sub_account` 子帐号划转接口，支持子账户之间划转合约和全仓杠杆（`cross_margin`）资金
 
 **v4.30.0**
 
@@ -1974,7 +2124,7 @@ DANGER
 
   * 新增 `X-Client-Request-Id` 请求 ID header，可以用来追踪请求
   * 新增合约批量下单接口，`POST /futures/{settle}/batch_orders`
-  * 新增合约交易下单FOK订单类型
+  * 合约下单的有效期策略新增 `FOK`（全部成交或立即取消）
 
 **v4.26.0**
 
@@ -1982,8 +2132,8 @@ DANGER
 
   * 现货自动单支持统一帐户
   * 新增 `GET /wallet/saved_address` 接口，获取提币白名单地址
-  * `POST /wallet/transfers` 接口，支援操作单号返回
-  * 新增 `GET /wallet/sub_account_cross_margin_balances` 接口，查询子账号全仓杠杆账户余额信息
+  * `POST /wallet/transfers` 接口，返回操作单号 `tx_id`
+  * 新增 `GET /wallet/sub_account_cross_margin_balances` 接口，查询子账号全仓杠杆账户（`cross_margin`）余额
   * `GET /margin/currency_pairs` 接口、新增 `status` 字段
 
 **v4.25.1**
@@ -1991,8 +2141,8 @@ DANGER
 2022-07-06
 
   * 新增 `GET /spot/time` 获取服务器当前时间接口
-  * 获取交易对 ticker 信息 `GET /spot/tickers`，新增 `change_utc0`, `change_utc8` 字段
   * 新增 `GET /options/my_settlements` 查询期权个人结算记录接口
+  * 获取交易对 ticker 信息 `GET /spot/tickers`，新增 `change_utc0`, `change_utc8` 字段
 
 **v4.25.0**
 
@@ -2001,16 +2151,16 @@ DANGER
   * 支持统一帐户 API
   * 全仓账户增加多个返回字段，详细请查看接口描述
   * 现货交易增加接口`POST /spot/cross_liquidate_orders`，处理全仓币种禁用时平仓买入下单
-  * 获取合约账号接口新增 `bonus` 理财金字段和 `history` 累计统计数据字段
-  * 合约个人成交记录新增 `text` 订单的自定义信息,`fee` 成交手续费,`point_fee`成交点卡手续费等字段
+  * 合约账户接口 `GET /futures/{settle}/accounts` 新增 `bonus` 体验金字段和 `history` 累计统计数据字段
+  * 合约个人成交记录 `GET /futures/{settle}/my_trades` 新增 `text` 订单的自定义信息,`fee` 成交手续费,`point_fee`成交点卡手续费等字段
   * 订正撤销单个自动单名称
-  * `POST /wallet/sub_account_transfers` 支持划转到全仓杠杆账户
+  * `POST /wallet/sub_account_transfers` 支持划转到全仓杠杆账户（`cross_margin`）
 
 **v4.24.0**
 
 2022-05-20
 
-  * 新增 `/flash_swap` 闪兑 API ，支持直接通过 API 方式进行闪兑操作，接口组关联现货权限
+  * 新增 `/flash_swap` 闪兑 API，可直接通过 API 进行闪兑，调用时需要现货操作权限。
   * 钱包新增 `GET /wallet/sub_account_margin_balances` , `GET /wallet/sub_account_futures_balances` 接口，方便主账号查询子账号的逐仓杠杆账户和永续合约账户的余额信息
   * 永续合约新增 API `GET /futures/{settle}/index_constituents/{index}` 查询指数来源信息
   * 修复合约自动订单 `FuturesPriceTriggeredOrder` 缺少 `order_type` 等字段的定义
@@ -2025,75 +2175,76 @@ DANGER
 
 2022-04-01
 
-  1. 现货 K 线增加基础货币成交量返回
-  2. 现货币种信息返回增加该币所在链的信息
-  3. 钱包接口 `GET /wallet/currency_chains` 增加币种的充提状态返回
-  4. 永续合约双仓模式下增加缺失的全仓杠杆 `cross_leverage_limit` 参数
-  5. 永续、交割合约查询 K 线新增多个时间粒度的支持
+  * 现货 K 线增加基础货币成交量返回
+  * 现货币种信息新增 `chain` 字段，表示该币所在的链
+  * 钱包接口 `GET /wallet/currency_chains` 增加币种的充提状态返回
+  * 永续合约双仓模式下增加缺失的全仓杠杆 `cross_leverage_limit` 参数
+  * 永续、交割合约查询 K 线新增多个时间粒度的支持
 
 **v4.23.2**
 
 2022-01-21
 
-  1. 提现充值历史增加 `fee` 字段返回
-  2. 现货 `Currency` 币种模型增加固定费率
+  * 提现充值历史增加 `fee` 字段返回
+  * 现货 `Currency` 币种模型增加固定费率
 
 **v4.23.1**
 
 2021-12-23
 
-  1. 现货下单 `time_in_force` 增加新类型 `FOK`
-  2. 新增错误代码 `FOK_NOT_FILL`
+  * 现货下单 `time_in_force` 增加新类型 `FOK`
+  * 新增错误代码 `FOK_NOT_FILL`
 
 **v4.23.0**
 
 2021-12-09
 
-  1. 新增期权 API
-  2. 新增详细的限速规则说明
-  3. 新增 `GET /wallet/currency_chains` 查询币种支持的链
-  4. 提现充值历史增加新的 status 可选值
+  * 新增期权 API
+  * 新增详细的限速规则说明
+  * 新增 `GET /wallet/currency_chains` 查询币种支持的链
+  * 提现充值历史增加新的 status 可选值
 
 **v4.22.4**
 
 2021-11-01
 
-  1. `SpotPriceTriggeredOrder` 字段 `ctime` 和 `ftime` 更正为 `int64`
+  * `SpotPriceTriggeredOrder` 字段 `ctime` 和 `ftime` 更正为 `int64`
 
 **v4.22.3**
 
 2021-10-27
 
-  1. `GET /spot/trades` 支持指定 `from` 和 `to` 按时间范围筛选的查询
+  * `GET /spot/trades` 支持指定 `from` 和 `to` 按时间范围筛选的查询
 
 **v4.22.2**
 
 2021-09-29
 
-  1. 提现充值记录新增 `status` 字段的可选值
-  2. 合约下单新增 `auto_size` 只写字段用于双向持仓模式的平仓操作
+  * 提现充值记录新增 `status` 字段的可选值
+  * 合约下单模型 `FuturesOrder` 新增 `auto_size` 只写字段用于双向持仓模式的平仓操作
 
 **v4.22.1**
 
 2021-09-07
 
-  1. 新增钱包接口 `GET /wallet/total_balance` 获取用户总资产
-  2. 逐仓杠杆账户返回增加`locked` 和 `risk` 字段
-  3. 逐仓和全仓杠杆借入支持输入自定义 text
+  * 新增钱包接口 `GET /wallet/total_balance` 获取用户总资产
+  * 逐仓杠杆账户返回增加`locked` 和 `risk` 字段
+  * 逐仓和全仓杠杆借入支持输入自定义 text
 
 **v4.22.0**
 
 2021-08-13
 
-  1. 交割合约支持 BTC 结算
-  2. 现货 API `GET /spot/orders` 和 `GET /spot/my_trades` 支持按时间范围筛选
-  3. 逐仓和全仓支持查询用户最大借入额度
+  * 交割合约支持 BTC 结算
+  * 现货 API `GET /spot/orders` 和 `GET /spot/my_trades` 支持按时间范围筛选
+  * 逐仓和全仓支持查询用户最大借入额度
+  * 完善多处文档说明。
 
 **v4.21.6**
 
 2021-08-12
 
-  1. 修复 `GET /wallet/deposit_address` 地址链字段错误名称
+  * 修复 `GET /wallet/deposit_address` 地址链字段错误名称
 
 **v4.21.5**
 
@@ -2171,7 +2322,7 @@ DANGER
 
   * 新增 `/wallet/fee` 接口用于查询交易费率，原有 `/spot/fee` 接口废弃
   * 提现操作增加 `chain` 字段
-  * 合约深度查询 `/futures/{settle}/order_book` 增加 `with_id` 字段的说明，返回内容增加深度 ID 的说明
+  * 合约深度查询 `/futures/{settle}/order_book` 增加 `with_id` 字段的说明，响应新增深度 ID 字段 `id`
   * 合约个人平仓历史查询 `/futures/{settle}/position_close` 增加 `offset` 参数，用于翻页获取历史平仓记录
   * 增加合约价值的计算方法说明，具体参考 `Contract` 模型的描述
   * 修复合约统计数据字段类型错误
@@ -2347,7 +2498,7 @@ _合约_
 2019-12-02
 
   * 新增 `/spot/batch_orders` 支持现货和杠杆的批量下单操作
-  * 杠杆还款产生的手续费率支持用户等级折扣
+  * 杠杆还款产生的手续费率支持 VIP 等级折扣
   * `Loan` 模型里增加了 `fee_rate` 字段标识杠杆借出单的手续费率，`orig_id` 标识续借单的原始借出单 ID
 
 **v4.8.1**
@@ -2362,7 +2513,8 @@ _合约_
 
   * 合约 API 支持以 USDT 结算
   * 原有的以 `/futures` 为前缀的所有接口前缀统一调整为 `/futures/{settle}` ，以支持基于多种结算货币的合约操作。
-  * `/futures/{settle}/accounts` 返回的账户信息里 `currency` 增加 `USDT` 的返回 `volume_24h_settle` 字段，取代原有 `volume_24h_btc` 和 `volume_24h_usd` 的使用。 后两个字段为了兼容依然保留，但是新的操作不推荐继续使用。
+  * `/futures/{settle}/accounts` 返回的账户信息里 `currency` 增加 `USDT` 的返回
+  * `/futures/{settle}/tickers` 响应新增 `volume_24h_base`、`volume_24h_quote` 和 `volume_24h_settle` 字段，取代原有 `volume_24h_btc` 和 `volume_24h_usd` 的使用。 后两个字段为了兼容依然保留，但是新的操作不推荐继续使用。
 
 将 `/futures` 替换成 `/futures/usdt` 就可以使用 USDT 结算的合约操作, 例如 `GET /futures/usdt/accounts` 能够获取 USDT 的合约账户，而 `GET /futures/btc/accounts` 则是用来获取 BTC 的合约账户。
 
@@ -2372,13 +2524,7 @@ _合约_
 
 2019-07-18
 
-  * 现货、合约下单增加 `text` ，支持用户自定义信息
-
-**v4.6.3**
-
-2019-06-11
-
-  * 合约账户和仓位信息里增加点卡相关信息
+  * 现货下单 `/spot/orders` 和合约下单 `/futures/orders` 增加 `text` ，支持用户自定义信息
 
 **v4.7.2**
 
@@ -2393,6 +2539,12 @@ _合约_
   * 新增 wallet v4 API ，目前仅支持现货与杠杆账户转账操作
   * `GET /margin/loans` 接口支持按 `rate` 排序，支持可选 `currency_pair` 输入
   * 修复各种文档问题
+
+**v4.6.3**
+
+2019-06-11
+
+  * 合约账户和仓位信息里增加点卡相关信息
 
 **v4.6.2**
 
@@ -2430,9 +2582,9 @@ _只影响 SDK_
 
 **v4.5.0**
 
-为了避免引起版本混乱，APIv4 此后的版本统一以 `4` 作为大版本号开头（包括文档和 SDK）
-
 2019-03-05
+
+为了避免引起版本混乱，APIv4 此后的版本统一以 `4` 作为大版本号开头（包括文档和 SDK）
 
   * 新增现货 v4 API，在原有 API 基础之上提供更多功能
   * 新增杠杆 v4 API，提供杠杆借贷功能；杠杆交易API 复用现货 v4 交易API
@@ -2451,7 +2603,7 @@ _重要更新_
 
 2019-02-13
 
-  * 合约 Ticker 接口返回增加 `volumn_24h_usd` 和 `volume_24h_btc`
+  * 合约 Ticker 接口 `GET /futures/tickers` 返回增加 `volumn_24h_usd` 和 `volume_24h_btc`
 
 **v1.2.0**
 
@@ -2471,7 +2623,7 @@ _重要更新_
   * 新增 API `GET /futures/position_close` 获取平仓记录
   * API `GET /futures/my_trades` 增加可选参数 `order_id` 支持
   * `DELETE /futures/orders` 和 `DELETE /futures/orders/{order_id}` 返回状态码从 204 改为 200, 并在请求成功后返回撤销的订单列表
-  * `DELETE /futures/orders/{order_id}` 对无效订单不忽略错误，改为返回 404
+  * `DELETE /futures/orders/{order_id}` 对无效的订单 ID 或已结束的订单返回 404，不再忽略此类错误。
   * `POST /futures/orders` 支持 POC 和冰山委托
 
 **v1.0.0**

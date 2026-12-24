@@ -2,17 +2,23 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/orders/list-fills
 api_type: Trading
-updated_at: 2026-12-23 19:00:24.793560
+updated_at: 2026-12-24 19:02:22.639891
 ---
 
 # List Fills
 
 **Endpoint:** `GET https://api.coinbase.com/api/v3/brokerage/orders/historical/fills`
 
-
-Get a list of fills filtered by optional query parameters (`product_ids`, `order_ids`, etc.).
-
-**Equities:** Pass `EQUITY` in `product_types` to return only equity fills. When filtering by product, use the canonical `product_id` rather than the display ticker.
+Orders
+    
+    # List Fills
+    
+    Get a list of fills filtered by optional query parameters (product_ids, order_ids, etc.).
+    
+    
+    
+    
+    **Equities:** Pass EQUITY in product_types to return only equity fills. When filtering by product, use the canonical product_id rather than the display ticker.
     
     
     curl --request GET \

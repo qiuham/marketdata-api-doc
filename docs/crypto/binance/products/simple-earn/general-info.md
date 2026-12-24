@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/simple-earn/general-info
 api_type: Guide
-updated_at: 2026-12-23 18:30:49.859493
+updated_at: 2026-12-24 18:29:44.929434
 ---
 
 # General Info

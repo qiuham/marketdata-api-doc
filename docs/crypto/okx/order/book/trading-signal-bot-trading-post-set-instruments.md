@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-signal-bot-trading-post-set-instruments
 anchor_id: order-book-trading-signal-bot-trading-post-set-instruments
 api_type: API
-updated_at: 2026-12-23 19:03:31.595464
+updated_at: 2026-12-24 19:05:31.794046
 ---
 
 # POST / Set instruments

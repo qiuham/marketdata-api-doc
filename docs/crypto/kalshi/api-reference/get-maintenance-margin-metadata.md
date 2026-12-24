@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/get-maintenance-margin-metadata'
-updated_at: 2026-12-23
+updated_at: 2026-12-24
 ---
 
 # Get Maintenance Margin Metadata
@@ -150,7 +150,8 @@ components:
           type: array
           description: >-
             Partition of the asset class's active markets; positions within a
-            subgroup are margined together.
+            subgroup are margined together. For Equities, calculate funding
+            separately per market and sum it, even within a subgroup.
           items:
             type: array
             items:

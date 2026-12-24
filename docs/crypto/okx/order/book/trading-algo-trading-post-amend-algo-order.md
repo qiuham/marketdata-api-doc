@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-algo-trading-post-amend-algo-order
 anchor_id: order-book-trading-algo-trading-post-amend-algo-order
 api_type: API
-updated_at: 2026-12-23 19:03:30.806648
+updated_at: 2026-12-24 19:05:30.611803
 ---
 
 # POST / Amend algo order

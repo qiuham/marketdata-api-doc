@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/flash-swap
 api_type: REST
-updated_at: 2026-12-23 19:01:18.152801
+updated_at: 2026-12-24 19:03:17.266186
 ---
 
 # Flash_swap
@@ -845,75 +845,6 @@ Code samples
 
 #  Schemas
 
-##  FlashSwapOrderRequest
-
-Parameters of flash swap order creation
-
-Type | Constraints  
----|---  
-object | required: ["preview_id","sell_currency","sell_amount","buy_currency","buy_amount"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-preview_id | string | Required |  | Preview result ID  
-sell_currency | string | Required |  | Name of the asset to be sold, obtained from the interface GET /flash_swap/currency_pairs: Query the list of all trading pairs supporting flash swap  
-sell_amount | string | Required |  | Amount to sell (based on the preview result)  
-buy_currency | string | Required |  | Name of the asset to be bought, obtained from the interface GET /flash_swap/currency_pairs: Query the list of all trading pairs supporting flash swap  
-buy_amount | string | Required |  | Amount to buy (based on the preview result)  
-      
-    
-    {
-      "preview_id": "string",
-      "sell_currency": "string",
-      "sell_amount": "string",
-      "buy_currency": "string",
-      "buy_amount": "string"
-    }
-    
-    
-
-##  FlashSwapOrder
-
-Flash swap order
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-id | integer(int64) | Optional | readOnly: true | Flash swap order ID  
-create_time | integer(int64) | Optional | readOnly: true | Creation time of order (in milliseconds)  
-user_id | integer(int64) | Optional | readOnly: true | User ID  
-sell_currency | string | Optional | readOnly: true | Currency to sell  
-sell_amount | string | Optional | readOnly: true | Amount to sell  
-buy_currency | string | Optional | readOnly: true | Currency to buy  
-buy_amount | string | Optional | readOnly: true | Amount to buy  
-price | string | Optional | readOnly: true | Price  
-status | integer | Optional | readOnly: true | Flash swap order status  
-  
-`1` \- success  
-`2` \- failure  
-      
-    
-    {
-      "id": 0,
-      "create_time": 0,
-      "user_id": 0,
-      "sell_currency": "string",
-      "sell_amount": "string",
-      "buy_currency": "string",
-      "buy_amount": "string",
-      "price": "string",
-      "status": 0
-    }
-    
-    
-
 ##  FlashSwapV1CurrencyPairListResp
 
 FlashSwapV1CurrencyPairListResp
@@ -965,6 +896,98 @@ FlashSwapV1CurrencyPair | required: ["market","sell_asset","sell_min_amount","se
     
     
 
+##  FlashSwapOrderRequest
+
+Parameters of flash swap order creation
+
+Type | Constraints  
+---|---  
+object | required: ["preview_id","sell_currency","sell_amount","buy_currency","buy_amount"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+preview_id | string | Required |  | Preview result ID  
+sell_currency | string | Required |  | Name of the asset to be sold, obtained from the interface GET /flash_swap/currency_pairs: Query the list of all trading pairs supporting flash swap  
+sell_amount | string | Required |  | Amount to sell (based on the preview result)  
+buy_currency | string | Required |  | Name of the asset to be bought, obtained from the interface GET /flash_swap/currency_pairs: Query the list of all trading pairs supporting flash swap  
+buy_amount | string | Required |  | Amount to buy (based on the preview result)  
+      
+    
+    {
+      "preview_id": "string",
+      "sell_currency": "string",
+      "sell_amount": "string",
+      "buy_currency": "string",
+      "buy_amount": "string"
+    }
+    
+    
+
+##  FlashSwapErrorResponse
+
+FlashSwapErrorResponse
+
+Type | Constraints  
+---|---  
+object | required: ["code","message"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+code | integer | Required |  | Error code  
+message | string | Required |  | Error message  
+      
+    
+    {
+      "code": 0,
+      "message": "string"
+    }
+    
+    
+
+##  FlashSwapOrder
+
+Flash swap order
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+id | integer(int64) | Optional | readOnly: true | Flash swap order ID  
+create_time | integer(int64) | Optional | readOnly: true | Creation time of order (in milliseconds)  
+user_id | integer(int64) | Optional | readOnly: true | User ID  
+sell_currency | string | Optional | readOnly: true | Currency to sell  
+sell_amount | string | Optional | readOnly: true | Amount to sell  
+buy_currency | string | Optional | readOnly: true | Currency to buy  
+buy_amount | string | Optional | readOnly: true | Amount to buy  
+price | string | Optional | readOnly: true | Price  
+status | integer | Optional | readOnly: true | Flash swap order status  
+  
+`1` \- success  
+`2` \- failure  
+      
+    
+    {
+      "id": 0,
+      "create_time": 0,
+      "user_id": 0,
+      "sell_currency": "string",
+      "sell_amount": "string",
+      "buy_currency": "string",
+      "buy_amount": "string",
+      "price": "string",
+      "status": 0
+    }
+    
+    
+
 ##  FlashSwapCurrencyPair
 
 List all supported currencies in flash swap
@@ -998,25 +1021,31 @@ buy_max_amount | string | Optional | readOnly: true | Maximum buy quantity
     
     
 
-##  FlashSwapErrorResponse
+##  FlashSwapPreviewRequest
 
-FlashSwapErrorResponse
+Parameters of flash swap order creation
 
 Type | Constraints  
 ---|---  
-object | required: ["code","message"]  
+object | required: ["sell_currency","buy_currency"]  
   
 **Properties**
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-code | integer | Required |  | Error code  
-message | string | Required |  | Error message  
+sell_currency | string | Required |  | The name of the asset being sold, as obtained from the "GET /flash_swap/currency_pairs" API, which retrieves a list of supported flash swap currency pairs  
+sell_amount | string | Optional |  | Amount to sell.  
+It is required to choose one parameter between `sell_amount` and `buy_amount`  
+buy_currency | string | Required |  | The name of the asset being purchased, as obtained from the "GET /flash_swap/currency_pairs" API, which provides a list of supported flash swap currency pairs  
+buy_amount | string | Optional |  | Amount to buy.  
+It is required to choose one parameter between `sell_amount` and `buy_amount`  
       
     
     {
-      "code": 0,
-      "message": "string"
+      "sell_currency": "string",
+      "sell_amount": "string",
+      "buy_currency": "string",
+      "buy_amount": "string"
     }
     
     
@@ -1085,33 +1114,4 @@ price | string | Optional |  | Price
       "buy_currency": "string",
       "buy_amount": "string",
       "price": "string"
-    }
-    
-    
-
-##  FlashSwapPreviewRequest
-
-Parameters of flash swap order creation
-
-Type | Constraints  
----|---  
-object | required: ["sell_currency","buy_currency"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-sell_currency | string | Required |  | The name of the asset being sold, as obtained from the "GET /flash_swap/currency_pairs" API, which retrieves a list of supported flash swap currency pairs  
-sell_amount | string | Optional |  | Amount to sell.  
-It is required to choose one parameter between `sell_amount` and `buy_amount`  
-buy_currency | string | Required |  | The name of the asset being purchased, as obtained from the "GET /flash_swap/currency_pairs" API, which provides a list of supported flash swap currency pairs  
-buy_amount | string | Optional |  | Amount to buy.  
-It is required to choose one parameter between `sell_amount` and `buy_amount`  
-      
-    
-    {
-      "sell_currency": "string",
-      "sell_amount": "string",
-      "buy_currency": "string",
-      "buy_amount": "string"
     }

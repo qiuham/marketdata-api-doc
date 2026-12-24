@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/earn/byusdt/product
 api_type: REST
-updated_at: 2026-12-23 18:56:36.941021
+updated_at: 2026-12-24 18:56:56.783563
 ---
 
 # Get Product Info

@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/classic/faq
 api_type: Guide
-updated_at: 2026-12-23 19:05:03.827187
+updated_at: 2026-12-24 19:07:35.956742
 ---
 
 # FAQ

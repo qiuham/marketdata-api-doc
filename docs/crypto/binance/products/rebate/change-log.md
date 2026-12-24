@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/rebate/change-log
 api_type: Changelog
-updated_at: 2026-12-23 18:30:59.967104
+updated_at: 2026-12-24 18:29:55.464505
 ---
 
 # Change Log

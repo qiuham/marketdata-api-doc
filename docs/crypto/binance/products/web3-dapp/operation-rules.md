@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/web3-dapp/operation-rules
 api_type: Guide
-updated_at: 2026-12-23 18:29:03.289040
+updated_at: 2026-12-24 18:27:55.360664
 ---
 
 # Web3 DApp Platform Operation Rules

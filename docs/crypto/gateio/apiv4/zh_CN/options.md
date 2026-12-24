@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN/options
 api_type: Trading
-updated_at: 2026-12-23 19:02:18.390158
+updated_at: 2026-12-24 19:04:16.552768
 ---
 
 # Options
@@ -1418,8 +1418,6 @@ GET`/options/accounts`
 GET `/options/accounts`
 
 _查询账户信息_
-
-此接口既可查询经典期权账户，也可以查询统一账户
 
 ### 返回
 
@@ -4095,7 +4093,433 @@ WARNING
 
 #  模型
 
-##  OptionsTrade
+##  OptionsAccountBook
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+time | number(double) | Optional |  | 时间  
+change | string | Optional |  | 变更数量 (USDT)  
+balance | string | Optional |  | 变更后账户总资产 (USDT)  
+type | string | Optional |  | 变更类型：  
+  
+\- dnw, 充提  
+\- prem, 交易权益金  
+\- fee, 交易手续费  
+\- set, 结算  
+\- refr, 推荐人返佣  
+\- point_dnw  
+\- point_fee  
+\- point_refr  
+text | string | Optional |  | 备注  
+      
+    
+    {
+      "time": 0,
+      "change": "string",
+      "balance": "string",
+      "type": "string",
+      "text": "string"
+    }
+    
+    
+
+##  OptionsMMP
+
+MMP设置
+
+类型 | 约束  
+---|---  
+object | required: ["underlying","window","frozen_period","qty_limit","delta_limit"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+underlying | string | Required |  | 标的物  
+window | integer(int32) | Required |  | 时间窗口（毫秒），1-5000之间，0表示停用MMP  
+frozen_period | integer(int32) | Required |  | 冻结时长（毫秒），0表示一直冻结，需要调用重置API解冻  
+qty_limit | string | Required |  | 成交量上限（正数，至多2位小数）  
+delta_limit | string | Required |  | 净delta值上限（正数，至多2位小数）  
+trigger_time_ms | integer(int64) | Optional | readOnly: true | 触发冻结时间（毫秒），0表示没有触发冻结  
+frozen_until_ms | integer(int64) | Optional | readOnly: true | 解冻时间（毫秒），如果未配置冻结时长，触发冻结后无解冻时间  
+      
+    
+    {
+      "underlying": "string",
+      "window": 0,
+      "frozen_period": 0,
+      "qty_limit": "string",
+      "delta_limit": "string",
+      "trigger_time_ms": 0,
+      "frozen_until_ms": 0
+    }
+    
+    
+
+##  TriggerTime
+
+triggerTime
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+triggerTime | integer(int64) | Optional |  | 倒计时结束时的时间戳，毫秒  
+      
+    
+    {
+      "triggerTime": "1660039145000"
+    }
+    
+    
+
+##  OptionsSettlement
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+time | number(double) | Optional |  | 配置最后更新时间  
+contract | string | Optional |  | 期权合约名  
+profit | string | Optional |  | 单张结算盈利 (计价货币)  
+fee | string | Optional |  | 单张结算手续费 (计价货币)  
+strike_price | string | Optional |  | 行权价格 (计价货币)  
+settle_price | string | Optional |  | 结算价格 (计价货币)  
+      
+    
+    {
+      "time": 0,
+      "contract": "string",
+      "profit": "string",
+      "fee": "string",
+      "strike_price": "string",
+      "settle_price": "string"
+    }
+    
+    
+
+##  OptionsTicker
+
+期权合约详情
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+name | string | Optional |  | 期权合约标识  
+last_price | string | Optional |  | 上一次成交价格 (计价货币)  
+mark_price | string | Optional |  | 当前标记价格 (计价货币)  
+index_price | string | Optional |  | 当前指数价格 (计价货币)  
+ask1_size | integer(int64) | Optional |  | 卖1深度大小  
+ask1_price | string | Optional |  | 卖1深度价格  
+bid1_size | integer(int64) | Optional |  | 买1深度大小  
+bid1_price | string | Optional |  | 买1深度价格  
+position_size | integer(int64) | Optional |  | 当前做多用户持有仓位总和  
+mark_iv | string | Optional |  | 隐含波动率  
+bid_iv | string | Optional |  | 买方隐含波动率  
+ask_iv | string | Optional |  | 卖方隐含波动率  
+leverage | string | Optional |  | 杠杆倍数 = underlying_price / (mark_price * delta)，该数值仅供参考  
+delta | string | Optional |  | 希腊字母delta  
+gamma | string | Optional |  | 希腊字母gamma  
+vega | string | Optional |  | 希腊字母vega  
+theta | string | Optional |  | 希腊字母theta  
+rho | string | Optional |  | 希腊字母rho  
+      
+    
+    {
+      "name": "string",
+      "last_price": "string",
+      "mark_price": "string",
+      "index_price": "string",
+      "ask1_size": 0,
+      "ask1_price": "string",
+      "bid1_size": 0,
+      "bid1_price": "string",
+      "position_size": 0,
+      "mark_iv": "string",
+      "bid_iv": "string",
+      "ask_iv": "string",
+      "leverage": "string",
+      "delta": "string",
+      "gamma": "string",
+      "vega": "string",
+      "theta": "string",
+      "rho": "string"
+    }
+    
+    
+
+##  AmendOptionsOrderRequest
+
+AmendOptionsOrderRequest
+
+改单请求体
+
+类型 | 约束  
+---|---  
+object | required: ["contract","price","size"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+contract | string | Required |  | 期权合约名称  
+price | string | Required |  | 委托价  
+size | integer(int64) | Required |  | 交易数量  
+      
+    
+    {
+      "contract": "string",
+      "price": "string",
+      "size": 0
+    }
+    
+    
+
+##  OptionsMySettlements
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+time | number(double) | Optional |  | 结算时间  
+underlying | string | Optional |  | 标的  
+contract | string | Optional |  | 期权合约标识  
+strike_price | string | Optional |  | 行权价格 (计价货币)  
+settle_price | string | Optional |  | 结算价格 (计价货币)  
+size | integer(int64) | Optional |  | 结算张数  
+settle_profit | string | Optional |  | 结算收益 (计价货币)  
+fee | string | Optional |  | 结算费用 (计价货币)  
+realised_pnl | string | Optional |  | 开仓累计盈亏，包括权益金，手续费，结算盈利等。(计价货币)  
+      
+    
+    {
+      "time": 0,
+      "underlying": "string",
+      "contract": "string",
+      "strike_price": "string",
+      "settle_price": "string",
+      "size": 0,
+      "settle_profit": "string",
+      "fee": "string",
+      "realised_pnl": "string"
+    }
+    
+    
+
+##  OptionsMMPReset
+
+MMP重置
+
+类型 | 约束  
+---|---  
+object | required: ["underlying"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+underlying | string | Required |  | 标的物  
+window | integer(int32) | Optional | readOnly: true | 时间窗口（毫秒），1-5000之间，0表示停用MMP  
+frozen_period | integer(int32) | Optional | readOnly: true | 冻结时长（毫秒），0表示一直冻结，需要调用重置API解冻  
+qty_limit | string | Optional | readOnly: true | 成交量上限（正数，至多2位小数）  
+delta_limit | string | Optional | readOnly: true | 净delta值上限（正数，至多2位小数）  
+trigger_time_ms | integer(int64) | Optional | readOnly: true | 触发冻结时间（毫秒），0表示没有触发冻结  
+frozen_until_ms | integer(int64) | Optional | readOnly: true | 解冻时间（毫秒），如果未配置冻结时长，触发冻结后无解冻时间  
+      
+    
+    {
+      "underlying": "string",
+      "window": 0,
+      "frozen_period": 0,
+      "qty_limit": "string",
+      "delta_limit": "string",
+      "trigger_time_ms": 0,
+      "frozen_until_ms": 0
+    }
+    
+    
+
+##  CountdownCancelAllOptionsTask
+
+CountdownCancelAllOptionsTask
+
+倒计时任务详情
+
+类型 | 约束  
+---|---  
+object | required: ["timeout"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+timeout | integer(int32) | Required |  | 倒计时时间，单位 秒  
+至少5秒，为0时表示取消倒计时  
+contract | string | Optional |  | 期权合约名称  
+underlying | string | Optional |  | 标的物  
+      
+    
+    {
+      "timeout": 0,
+      "contract": "string",
+      "underlying": "string"
+    }
+    
+    
+
+##  OptionsContract
+
+期权合约详情
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+name | string | Optional |  | 期权合约标识  
+tag | string | Optional |  | 到期周期，有day、week、month  
+create_time | number(double) | Optional |  | 创建时间  
+expiration_time | number(double) | Optional |  | 到期时间  
+is_call | boolean | Optional |  | true为Call看涨, false为Put看跌  
+multiplier | string | Optional |  | 期权合约乘数，表示一张合约的面值为多少个标的物币种  
+underlying | string | Optional |  | 标的物  
+underlying_price | string | Optional |  | 对应交割日期的远期期货价格  
+last_price | string | Optional |  | 上一次成交价格  
+mark_price | string | Optional |  | 当前标记价格 (计价货币)  
+index_price | string | Optional |  | 当前指数价格 (计价货币)  
+maker_fee_rate | string | Optional |  | 挂单成交的手续费率，负数代表返还后续费  
+taker_fee_rate | string | Optional |  | 吃单成交的手续费率  
+order_price_round | string | Optional |  | 委托价格最小单位  
+mark_price_round | string | Optional |  | 标记价格的最小单位  
+order_size_min | integer(int64) | Optional |  | 最小下单数量  
+order_size_max | integer(int64) | Optional |  | 最大下单数量  
+order_price_deviate | string | Optional |  | 已废弃  
+ref_discount_rate | string | Optional |  | 被推荐人享受交易费率折扣  
+ref_rebate_rate | string | Optional |  | 推荐人享受交易费率返佣比例  
+orderbook_id | integer(int64) | Optional |  | orderbook更新ID  
+trade_id | integer(int64) | Optional |  | 已废弃  
+trade_size | integer(int64) | Optional |  | 历史累计成交  
+position_size | integer(int64) | Optional |  | 当前做多用户持有仓位总和  
+orders_limit | integer | Optional |  | 每个用户在该盘口最多可挂的订单数量  
+      
+    
+    {
+      "name": "string",
+      "tag": "string",
+      "create_time": 0,
+      "expiration_time": 0,
+      "is_call": true,
+      "multiplier": "string",
+      "underlying": "string",
+      "underlying_price": "string",
+      "last_price": "string",
+      "mark_price": "string",
+      "index_price": "string",
+      "maker_fee_rate": "string",
+      "taker_fee_rate": "string",
+      "order_price_round": "string",
+      "mark_price_round": "string",
+      "order_size_min": 0,
+      "order_size_max": 0,
+      "order_price_deviate": "string",
+      "ref_discount_rate": "string",
+      "ref_rebate_rate": "string",
+      "orderbook_id": 0,
+      "trade_id": 0,
+      "trade_size": 0,
+      "position_size": 0,
+      "orders_limit": 0
+    }
+    
+    
+
+##  OptionsAccount
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+user | integer(int64) | Optional |  | 用户 ID  
+total | string | Optional |  | 账户余额（如果是统一账户，则此字段无效）  
+position_value | string | Optional |  | 仓位价值，做多仓位价值为正，做空仓位价值为负  
+equity | string | Optional |  | 账户权益，账户余额与仓位价值的和。（如果是统一账户，则此字段无效）  
+short_enabled | boolean | Optional |  | 是否允许做空  
+mmp_enabled | boolean | Optional |  | 是否启用MMP  
+liq_triggered | boolean | Optional |  | 账户是否处于强平状态  
+margin_mode | integer(int32) | Optional | enum: [0,1,2,3] | 此字段表示统一账户所使用的保证金模式：  
+  
+\- 0：经典现货保证金模式  
+\- 1：跨币种保证金模式  
+\- 2：组合保证金模式  
+\- 3: 表示为单币种保证金模式  
+unrealised_pnl | string | Optional |  | 未实现盈亏，仅供参考。仓位未实现盈亏 =（标记价格 - 开仓均价）× 仓位数量。仓位数量以币数计量，空头为负，多头为正。  
+init_margin | string | Optional |  | 仓位初始保证金  
+maint_margin | string | Optional |  | 仓位维持保证金  
+order_margin | string | Optional |  | 未完成订单的保证金  
+ask_order_margin | string | Optional |  | 未完成卖单的保证金  
+bid_order_margin | string | Optional |  | 未完成买单的保证金  
+available | string | Optional |  | 可用的转出或交易的额度  
+point | string | Optional |  | 点卡数额  
+currency | string | Optional |  | 结算币种  
+orders_limit | integer(int32) | Optional |  | 未完成订单数量上限  
+position_notional_limit | string | Optional |  | 名义价值上限，包含仓位以及未完成订单的名义价值  
+      
+    
+    {
+      "user": 0,
+      "total": "string",
+      "position_value": "string",
+      "equity": "string",
+      "short_enabled": true,
+      "mmp_enabled": true,
+      "liq_triggered": true,
+      "margin_mode": 0,
+      "unrealised_pnl": "string",
+      "init_margin": "string",
+      "maint_margin": "string",
+      "order_margin": "string",
+      "ask_order_margin": "string",
+      "bid_order_margin": "string",
+      "available": "string",
+      "point": "string",
+      "currency": "string",
+      "orders_limit": 0,
+      "position_notional_limit": "string"
+    }
+    
+    
+
+##  OptionsMyTrade
 
 类型 | 约束  
 ---|---  
@@ -4106,18 +4530,132 @@ object |
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
 id | integer(int64) | Optional |  | 成交记录 ID  
-create_time | integer(int64) | Optional |  | 成交时间  
+create_time | number(double) | Optional |  | 成交时间  
 contract | string | Optional |  | 期权合约标识  
+order_id | integer(int64) | Optional |  | 成交记录关联订单 ID  
 size | integer(int64) | Optional |  | 成交数量  
-price | string | Optional |  | 成交价格 (计价货币, 单位:标的对应的期权价格)  
+price | string | Optional |  | 成交价格 (计价货币)  
+underlying_price | string | Optional |  | 对应交割日期的远期期货价格  
+role | string | Optional | enum: ["taker","maker"] | 成交角色， taker - 吃单, maker - 做单  
       
     
     {
       "id": 0,
       "create_time": 0,
       "contract": "string",
+      "order_id": 0,
       "size": 0,
-      "price": "string"
+      "price": "string",
+      "underlying_price": "string",
+      "role": "taker"
+    }
+    
+    
+
+##  OptionsUnderlyingTicker
+
+期权标的详情
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+trade_put | integer(int64) | Optional |  | 所有看跌合约24小时总成交量  
+trade_call | integer(int64) | Optional |  | 所有看涨合约24小时总成交量  
+index_price | string | Optional |  | 指数价格 (计价货币)  
+      
+    
+    {
+      "trade_put": 0,
+      "trade_call": 0,
+      "index_price": "string"
+    }
+    
+    
+
+##  OptionsOrderBook
+
+类型 | 约束  
+---|---  
+object | required: ["asks","bids"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+id | integer(int64) | Optional |  | 深度更新 ID，深度每发生一次变化，该 ID 加 1，只有设置 `with_id=true` 时才返回  
+current | number(double) | Optional |  | 接口数据返回时间戳  
+update | number(double) | Optional |  | 深度变化时间戳  
+asks | array | Required |  | 卖方深度列表  
+bids | array | Required |  | 买方深度列表  
+  
+**asks**
+
+卖方深度列表
+
+类型 | 约束  
+---|---  
+array |   
+  
+**asks / items**
+
+options_order_book_item
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+p | string | Optional |  | 价格 (计价货币)  
+s | integer(int64) | Optional |  | 数量  
+  
+**bids**
+
+买方深度列表
+
+类型 | 约束  
+---|---  
+array |   
+  
+**bids / items**
+
+options_order_book_item
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+p | string | Optional |  | 价格 (计价货币)  
+s | integer(int64) | Optional |  | 数量  
+      
+    
+    {
+      "id": 0,
+      "current": 0,
+      "update": 0,
+      "asks": [
+        {
+          "p": "string",
+          "s": 0
+        }
+      ],
+      "bids": [
+        {
+          "p": "string",
+          "s": 0
+        }
+      ]
     }
     
     
@@ -4227,7 +4765,7 @@ refr | string | Optional | readOnly: true | 推荐人返佣
     
     
 
-##  OptionsSettlement
+##  OptionsTrade
 
 类型 | 约束  
 ---|---  
@@ -4237,26 +4775,26 @@ object |
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-time | number(double) | Optional |  | 配置最后更新时间  
-contract | string | Optional |  | 期权合约名  
-profit | string | Optional |  | 单张结算盈利 (计价货币)  
-fee | string | Optional |  | 单张结算手续费 (计价货币)  
-strike_price | string | Optional |  | 行权价格 (计价货币)  
-settle_price | string | Optional |  | 结算价格 (计价货币)  
+id | integer(int64) | Optional |  | 成交记录 ID  
+create_time | integer(int64) | Optional |  | 成交时间  
+contract | string | Optional |  | 期权合约标识  
+size | integer(int64) | Optional |  | 成交数量  
+price | string | Optional |  | 成交价格 (计价货币, 单位:标的对应的期权价格)  
       
     
     {
-      "time": 0,
+      "id": 0,
+      "create_time": 0,
       "contract": "string",
-      "profit": "string",
-      "fee": "string",
-      "strike_price": "string",
-      "settle_price": "string"
+      "size": 0,
+      "price": "string"
     }
     
     
 
-##  OptionsAccountBook
+##  OptionsCandlestick
+
+每个时间粒度的 K 线数据
 
 类型 | 约束  
 ---|---  
@@ -4266,28 +4804,21 @@ object |
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-time | number(double) | Optional |  | 时间  
-change | string | Optional |  | 变更数量 (USDT)  
-balance | string | Optional |  | 变更后账户总资产 (USDT)  
-type | string | Optional |  | 变更类型：  
-  
-\- dnw, 充提  
-\- prem, 交易权益金  
-\- fee, 交易手续费  
-\- set, 结算  
-\- refr, 推荐人返佣  
-\- point_dnw  
-\- point_fee  
-\- point_refr  
-text | string | Optional |  | 备注  
+t | number(double) | Optional |  | 秒 s 精度的 Unix 时间戳  
+v | integer(int64) | Optional |  | 交易量，只有市场行情的 K 线数据里有该值 (合约张数)  
+c | string | Optional |  | 收盘价 (计价货币, 单位:标的对应的期权价格)  
+h | string | Optional |  | 最高价 (计价货币, 单位:标的对应的期权价格)  
+l | string | Optional |  | 最低价 (计价货币, 单位:标的对应的期权价格)  
+o | string | Optional |  | 开盘价 (计价货币, 单位:标的对应的期权价格)  
       
     
     {
-      "time": 0,
-      "change": "string",
-      "balance": "string",
-      "type": "string",
-      "text": "string"
+      "t": 0,
+      "v": 0,
+      "c": "string",
+      "h": "string",
+      "l": "string",
+      "o": "string"
     }
     
     
@@ -4321,27 +4852,6 @@ settle_size | string | Optional | readOnly: true | 结算仓位大小
       "pnl": "string",
       "text": "string",
       "settle_size": "string"
-    }
-    
-    
-
-##  OptionsUnderlying
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-name | string | Optional |  | 标的名  
-index_price | string | Optional |  | 现货指数价格 (计价货币)  
-      
-    
-    {
-      "name": "string",
-      "index_price": "string"
     }
     
     
@@ -4419,9 +4929,7 @@ is_liq | boolean | Optional |  | 是否为强制平仓
     
     
 
-##  OptionsContract
-
-期权合约详情
+##  OptionsUnderlying
 
 类型 | 约束  
 ---|---  
@@ -4431,521 +4939,11 @@ object |
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-name | string | Optional |  | 期权合约标识  
-tag | string | Optional |  | 到期周期，有day、week、month  
-create_time | number(double) | Optional |  | 创建时间  
-expiration_time | number(double) | Optional |  | 到期时间  
-is_call | boolean | Optional |  | true为Call看涨, false为Put看跌  
-multiplier | string | Optional |  | 期权合约乘数，表示一张合约的面值为多少个标的物币种  
-underlying | string | Optional |  | 标的物  
-underlying_price | string | Optional |  | 对应交割日期的远期期货价格  
-last_price | string | Optional |  | 上一次成交价格  
-mark_price | string | Optional |  | 当前标记价格 (计价货币)  
-index_price | string | Optional |  | 当前指数价格 (计价货币)  
-maker_fee_rate | string | Optional |  | 挂单成交的手续费率，负数代表返还后续费  
-taker_fee_rate | string | Optional |  | 吃单成交的手续费率  
-order_price_round | string | Optional |  | 委托价格最小单位  
-mark_price_round | string | Optional |  | 标记价格的最小单位  
-order_size_min | integer(int64) | Optional |  | 最小下单数量  
-order_size_max | integer(int64) | Optional |  | 最大下单数量  
-order_price_deviate | string | Optional |  | 已废弃  
-ref_discount_rate | string | Optional |  | 被推荐人享受交易费率折扣  
-ref_rebate_rate | string | Optional |  | 推荐人享受交易费率返佣比例  
-orderbook_id | integer(int64) | Optional |  | orderbook更新ID  
-trade_id | integer(int64) | Optional |  | 已废弃  
-trade_size | integer(int64) | Optional |  | 历史累计成交  
-position_size | integer(int64) | Optional |  | 当前做多用户持有仓位总和  
-orders_limit | integer | Optional |  | 每个用户在该盘口最多可挂的订单数量  
+name | string | Optional |  | 标的名  
+index_price | string | Optional |  | 现货指数价格 (计价货币)  
       
     
     {
       "name": "string",
-      "tag": "string",
-      "create_time": 0,
-      "expiration_time": 0,
-      "is_call": true,
-      "multiplier": "string",
-      "underlying": "string",
-      "underlying_price": "string",
-      "last_price": "string",
-      "mark_price": "string",
-      "index_price": "string",
-      "maker_fee_rate": "string",
-      "taker_fee_rate": "string",
-      "order_price_round": "string",
-      "mark_price_round": "string",
-      "order_size_min": 0,
-      "order_size_max": 0,
-      "order_price_deviate": "string",
-      "ref_discount_rate": "string",
-      "ref_rebate_rate": "string",
-      "orderbook_id": 0,
-      "trade_id": 0,
-      "trade_size": 0,
-      "position_size": 0,
-      "orders_limit": 0
-    }
-    
-    
-
-##  OptionsMMP
-
-MMP设置
-
-类型 | 约束  
----|---  
-object | required: ["underlying","window","frozen_period","qty_limit","delta_limit"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-underlying | string | Required |  | 标的物  
-window | integer(int32) | Required |  | 时间窗口（毫秒），1-5000之间，0表示停用MMP  
-frozen_period | integer(int32) | Required |  | 冻结时长（毫秒），0表示一直冻结，需要调用重置API解冻  
-qty_limit | string | Required |  | 成交量上限（正数，至多2位小数）  
-delta_limit | string | Required |  | 净delta值上限（正数，至多2位小数）  
-trigger_time_ms | integer(int64) | Optional | readOnly: true | 触发冻结时间（毫秒），0表示没有触发冻结  
-frozen_until_ms | integer(int64) | Optional | readOnly: true | 解冻时间（毫秒），如果未配置冻结时长，触发冻结后无解冻时间  
-      
-    
-    {
-      "underlying": "string",
-      "window": 0,
-      "frozen_period": 0,
-      "qty_limit": "string",
-      "delta_limit": "string",
-      "trigger_time_ms": 0,
-      "frozen_until_ms": 0
-    }
-    
-    
-
-##  OptionsTicker
-
-期权合约详情
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-name | string | Optional |  | 期权合约标识  
-last_price | string | Optional |  | 上一次成交价格 (计价货币)  
-mark_price | string | Optional |  | 当前标记价格 (计价货币)  
-index_price | string | Optional |  | 当前指数价格 (计价货币)  
-ask1_size | integer(int64) | Optional |  | 卖1深度大小  
-ask1_price | string | Optional |  | 卖1深度价格  
-bid1_size | integer(int64) | Optional |  | 买1深度大小  
-bid1_price | string | Optional |  | 买1深度价格  
-position_size | integer(int64) | Optional |  | 当前做多用户持有仓位总和  
-mark_iv | string | Optional |  | 隐含波动率  
-bid_iv | string | Optional |  | 买方隐含波动率  
-ask_iv | string | Optional |  | 卖方隐含波动率  
-leverage | string | Optional |  | 杠杆倍数 = underlying_price / (mark_price * delta)，该数值仅供参考  
-delta | string | Optional |  | 希腊字母delta  
-gamma | string | Optional |  | 希腊字母gamma  
-vega | string | Optional |  | 希腊字母vega  
-theta | string | Optional |  | 希腊字母theta  
-rho | string | Optional |  | 希腊字母rho  
-      
-    
-    {
-      "name": "string",
-      "last_price": "string",
-      "mark_price": "string",
-      "index_price": "string",
-      "ask1_size": 0,
-      "ask1_price": "string",
-      "bid1_size": 0,
-      "bid1_price": "string",
-      "position_size": 0,
-      "mark_iv": "string",
-      "bid_iv": "string",
-      "ask_iv": "string",
-      "leverage": "string",
-      "delta": "string",
-      "gamma": "string",
-      "vega": "string",
-      "theta": "string",
-      "rho": "string"
-    }
-    
-    
-
-##  OptionsCandlestick
-
-每个时间粒度的 K 线数据
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-t | number(double) | Optional |  | 秒 s 精度的 Unix 时间戳  
-v | integer(int64) | Optional |  | 交易量，只有市场行情的 K 线数据里有该值 (合约张数)  
-c | string | Optional |  | 收盘价 (计价货币, 单位:标的对应的期权价格)  
-h | string | Optional |  | 最高价 (计价货币, 单位:标的对应的期权价格)  
-l | string | Optional |  | 最低价 (计价货币, 单位:标的对应的期权价格)  
-o | string | Optional |  | 开盘价 (计价货币, 单位:标的对应的期权价格)  
-      
-    
-    {
-      "t": 0,
-      "v": 0,
-      "c": "string",
-      "h": "string",
-      "l": "string",
-      "o": "string"
-    }
-    
-    
-
-##  CountdownCancelAllOptionsTask
-
-CountdownCancelAllOptionsTask
-
-倒计时任务详情
-
-类型 | 约束  
----|---  
-object | required: ["timeout"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-timeout | integer(int32) | Required |  | 倒计时时间，单位 秒  
-至少5秒，为0时表示取消倒计时  
-contract | string | Optional |  | 期权合约名称  
-underlying | string | Optional |  | 标的物  
-      
-    
-    {
-      "timeout": 0,
-      "contract": "string",
-      "underlying": "string"
-    }
-    
-    
-
-##  OptionsAccount
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-user | integer(int64) | Optional |  | 用户 ID  
-total | string | Optional |  | 账户余额（如果是统一账户，则此字段无效）  
-position_value | string | Optional |  | 仓位价值，做多仓位价值为正，做空仓位价值为负  
-equity | string | Optional |  | 账户权益，账户余额与仓位价值的和。（如果是统一账户，则此字段无效）  
-short_enabled | boolean | Optional |  | 是否允许做空  
-mmp_enabled | boolean | Optional |  | 是否启用MMP  
-liq_triggered | boolean | Optional |  | 账户是否处于强平状态  
-margin_mode | integer(int32) | Optional | enum: [0,1,2,3] | 此字段表示统一账户所使用的保证金模式：  
-  
-\- 0：经典现货保证金模式  
-\- 1：跨币种保证金模式  
-\- 2：组合保证金模式  
-\- 3: 表示为单币种保证金模式  
-unrealised_pnl | string | Optional |  | 未实现盈亏，仅供参考。仓位未实现盈亏 =（标记价格 - 开仓均价）× 仓位数量。仓位数量以币数计量，空头为负，多头为正。  
-init_margin | string | Optional |  | 仓位初始保证金  
-maint_margin | string | Optional |  | 仓位维持保证金  
-order_margin | string | Optional |  | 未完成订单的保证金  
-ask_order_margin | string | Optional |  | 未完成卖单的保证金  
-bid_order_margin | string | Optional |  | 未完成买单的保证金  
-available | string | Optional |  | 可用的转出或交易的额度  
-point | string | Optional |  | 点卡数额  
-currency | string | Optional |  | 结算币种  
-orders_limit | integer(int32) | Optional |  | 未完成订单数量上限  
-position_notional_limit | string | Optional |  | 名义价值上限，包含仓位以及未完成订单的名义价值  
-      
-    
-    {
-      "user": 0,
-      "total": "string",
-      "position_value": "string",
-      "equity": "string",
-      "short_enabled": true,
-      "mmp_enabled": true,
-      "liq_triggered": true,
-      "margin_mode": 0,
-      "unrealised_pnl": "string",
-      "init_margin": "string",
-      "maint_margin": "string",
-      "order_margin": "string",
-      "ask_order_margin": "string",
-      "bid_order_margin": "string",
-      "available": "string",
-      "point": "string",
-      "currency": "string",
-      "orders_limit": 0,
-      "position_notional_limit": "string"
-    }
-    
-    
-
-##  OptionsMyTrade
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-id | integer(int64) | Optional |  | 成交记录 ID  
-create_time | number(double) | Optional |  | 成交时间  
-contract | string | Optional |  | 期权合约标识  
-order_id | integer(int64) | Optional |  | 成交记录关联订单 ID  
-size | integer(int64) | Optional |  | 成交数量  
-price | string | Optional |  | 成交价格 (计价货币)  
-underlying_price | string | Optional |  | 对应交割日期的远期期货价格  
-role | string | Optional | enum: ["taker","maker"] | 成交角色， taker - 吃单, maker - 做单  
-      
-    
-    {
-      "id": 0,
-      "create_time": 0,
-      "contract": "string",
-      "order_id": 0,
-      "size": 0,
-      "price": "string",
-      "underlying_price": "string",
-      "role": "taker"
-    }
-    
-    
-
-##  TriggerTime
-
-triggerTime
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-triggerTime | integer(int64) | Optional |  | 倒计时结束时的时间戳，毫秒  
-      
-    
-    {
-      "triggerTime": "1660039145000"
-    }
-    
-    
-
-##  OptionsMySettlements
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-time | number(double) | Optional |  | 结算时间  
-underlying | string | Optional |  | 标的  
-contract | string | Optional |  | 期权合约标识  
-strike_price | string | Optional |  | 行权价格 (计价货币)  
-settle_price | string | Optional |  | 结算价格 (计价货币)  
-size | integer(int64) | Optional |  | 结算张数  
-settle_profit | string | Optional |  | 结算收益 (计价货币)  
-fee | string | Optional |  | 结算费用 (计价货币)  
-realised_pnl | string | Optional |  | 开仓累计盈亏，包括权益金，手续费，结算盈利等。(计价货币)  
-      
-    
-    {
-      "time": 0,
-      "underlying": "string",
-      "contract": "string",
-      "strike_price": "string",
-      "settle_price": "string",
-      "size": 0,
-      "settle_profit": "string",
-      "fee": "string",
-      "realised_pnl": "string"
-    }
-    
-    
-
-##  OptionsOrderBook
-
-类型 | 约束  
----|---  
-object | required: ["asks","bids"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-id | integer(int64) | Optional |  | 深度更新 ID，深度每发生一次变化，该 ID 加 1，只有设置 `with_id=true` 时才返回  
-current | number(double) | Optional |  | 接口数据返回时间戳  
-update | number(double) | Optional |  | 深度变化时间戳  
-asks | array | Required |  | 卖方深度列表  
-bids | array | Required |  | 买方深度列表  
-  
-**asks**
-
-卖方深度列表
-
-类型 | 约束  
----|---  
-array |   
-  
-**asks / items**
-
-options_order_book_item
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-p | string | Optional |  | 价格 (计价货币)  
-s | integer(int64) | Optional |  | 数量  
-  
-**bids**
-
-买方深度列表
-
-类型 | 约束  
----|---  
-array |   
-  
-**bids / items**
-
-options_order_book_item
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-p | string | Optional |  | 价格 (计价货币)  
-s | integer(int64) | Optional |  | 数量  
-      
-    
-    {
-      "id": 0,
-      "current": 0,
-      "update": 0,
-      "asks": [
-        {
-          "p": "string",
-          "s": 0
-        }
-      ],
-      "bids": [
-        {
-          "p": "string",
-          "s": 0
-        }
-      ]
-    }
-    
-    
-
-##  AmendOptionsOrderRequest
-
-AmendOptionsOrderRequest
-
-改单请求体
-
-类型 | 约束  
----|---  
-object | required: ["contract","price","size"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-contract | string | Required |  | 期权合约名称  
-price | string | Required |  | 委托价  
-size | integer(int64) | Required |  | 交易数量  
-      
-    
-    {
-      "contract": "string",
-      "price": "string",
-      "size": 0
-    }
-    
-    
-
-##  OptionsMMPReset
-
-MMP重置
-
-类型 | 约束  
----|---  
-object | required: ["underlying"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-underlying | string | Required |  | 标的物  
-window | integer(int32) | Optional | readOnly: true | 时间窗口（毫秒），1-5000之间，0表示停用MMP  
-frozen_period | integer(int32) | Optional | readOnly: true | 冻结时长（毫秒），0表示一直冻结，需要调用重置API解冻  
-qty_limit | string | Optional | readOnly: true | 成交量上限（正数，至多2位小数）  
-delta_limit | string | Optional | readOnly: true | 净delta值上限（正数，至多2位小数）  
-trigger_time_ms | integer(int64) | Optional | readOnly: true | 触发冻结时间（毫秒），0表示没有触发冻结  
-frozen_until_ms | integer(int64) | Optional | readOnly: true | 解冻时间（毫秒），如果未配置冻结时长，触发冻结后无解冻时间  
-      
-    
-    {
-      "underlying": "string",
-      "window": 0,
-      "frozen_period": 0,
-      "qty_limit": "string",
-      "delta_limit": "string",
-      "trigger_time_ms": 0,
-      "frozen_until_ms": 0
-    }
-    
-    
-
-##  OptionsUnderlyingTicker
-
-期权标的详情
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-trade_put | integer(int64) | Optional |  | 所有看跌合约24小时总成交量  
-trade_call | integer(int64) | Optional |  | 所有看涨合约24小时总成交量  
-index_price | string | Optional |  | 指数价格 (计价货币)  
-      
-    
-    {
-      "trade_put": 0,
-      "trade_call": 0,
       "index_price": "string"
     }

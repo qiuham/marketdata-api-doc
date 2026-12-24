@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#sub-account-rest-api
 anchor_id: sub-account-rest-api
 api_type: REST
-updated_at: 2026-12-23 19:03:35.774307
+updated_at: 2026-12-24 19:05:37.891030
 ---
 
 # REST API

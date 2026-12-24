@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/trading/private-get_order_margin_by_ids
 api_type: JSON-RPC
-updated_at: 2026-12-23 19:04:39.170611
+updated_at: 2026-12-24 19:07:11.077829
 ---
 
 # private/get_order_margin_by_ids

@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN/cfd
 api_type: REST
-updated_at: 2026-12-23 19:01:58.808662
+updated_at: 2026-12-24 19:03:57.455734
 ---
 
 # CFD
@@ -3714,116 +3714,6 @@ WARNING
 
 #  模型
 
-##  OrderHistoryList
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-timestamp | integer(int64) | Optional |  | 服务器时间戳（毫秒）  
-data | object | Optional |  | 返回数据  
-  
-**data**
-
-返回数据
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-list | array | Optional |  | 历史订单列表  
-  
-**data / list**
-
-历史订单列表
-
-类型 | 约束  
----|---  
-array |   
-  
-**data / list / items**
-
-订单信息
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-order_id | integer(int64) | Optional |  | 订单ID  
-symbol | string | Optional |  | 交易对  
-symbol_desc | string | Optional |  | 交易对描述  
-price_type | string | Optional | enum: ["market","trigger"] | 交易类型（market=市价，trigger=触发价）  
-order_opt_type | integer | Optional | enum: [1,2,3,4,5,6] | 订单操作类型（1=卖，2=买，3=平多，4=平空，5=强制平多，6=强制平空）  
-state | integer | Optional |  | 订单状态码  
-state_desc | string | Optional |  | 订单状态描述  
-side | integer | Optional | enum: [1,2] | 买卖方向（1=卖，2=买）  
-volume | string | Optional |  | 委托数量  
-fill_volume | string | Optional |  | 成交数量  
-close_pnl | string | Optional |  | 平仓盈亏  
-price | string | Optional |  | 成交均价  
-trigger_price | string | Optional |  | 触发价  
-price_tp | string | Optional |  | 止盈价  
-price_sl | string | Optional |  | 止损价  
-time_setup | integer(int64) | Optional |  | 下单时间（Unix时间戳，秒）  
-time_done | integer(int64) | Optional |  | 结束时间（Unix时间戳，秒）  
-      
-    
-    {
-      "timestamp": 0,
-      "data": {
-        "list": [
-          {}
-        ]
-      }
-    }
-    
-    
-
-##  TradFiOrderUpdateRequest
-
-修改订单价格及止盈止损参数
-
-类型 | 约束  
----|---  
-object | required: ["price"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-price | string | Required |  | 价格  
-说明：  
-\- 必传  
-price_tp | string|null | Optional | nullable: true | 止盈价  
-说明：  
-\- 不传 或 传 "0"：将清空原有止盈价  
-\- 如不希望清空，请传接口返回的原止盈价  
-price_sl | string|null | Optional | nullable: true | 止损价  
-说明：  
-\- 不传 或 传 "0"：将清空原有止损价  
-\- 如不希望清空，请传接口返回的原止损价  
-      
-    
-    {
-      "price": "2",
-      "price_tp": "1.5",
-      "price_sl": "0.8"
-    }
-    
-    
-
 ##  CreateOrder
 
 类型 | 约束  
@@ -3857,360 +3747,6 @@ id | string | Optional |  | 队列任务id(非订单id)
       "data": {
         "id": "117"
       }
-    }
-    
-    
-
-##  PositionList
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-label | string | Optional |  | 业务状态码，非空代表请求异常，请查看文档关于TradFi错误枚举  
-message | string | Optional |  | 返回信息，请求错误时会返回  
-timestamp | integer(int64) | Optional |  | 服务器时间戳（毫秒）  
-data | object | Optional |  | 返回数据  
-  
-**data**
-
-返回数据
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-list | array | Optional |  | 仓位信息  
-  
-**data / list**
-
-仓位信息
-
-类型 | 约束  
----|---  
-array |   
-  
-**data / list / items**
-
-仓位信息
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-position_id | integer(int64) | Optional |  | 仓位ID  
-symbol | string | Optional |  | 交易市场代码  
-symbol_desc | string | Optional |  | 市场描述  
-margin | string | Optional |  | 占用保证金  
-unrealized_pnl | string | Optional |  | 未实现盈亏  
-unrealized_pnl_rate | string | Optional |  | 未实现收益率  
-volume | string | Optional |  | 持仓数量  
-price_open | string | Optional |  | 开仓均价  
-position_dir | string | Optional |  | 仓位方向(Long=做多，Short=做空)，  
-      
-    
-    {
-      "label": "INVALID_ARGUMENT",
-      "message": "无效参数",
-      "timestamp": 0,
-      "data": {
-        "list": [
-          {}
-        ]
-      }
-    }
-    
-    
-
-##  DeletePosition
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-timestamp | integer(int64) | Optional |  | 服务器时间戳（毫秒）  
-data | object | Optional |  |   
-      
-    
-    {
-      "timestamp": 0,
-      "data": {}
-    }
-    
-    
-
-##  CreateTransaction
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-timestamp | integer(int64) | Optional |  | 服务器时间戳（毫秒）  
-data | object | Optional |  |   
-      
-    
-    {
-      "timestamp": 0,
-      "data": {}
-    }
-    
-    
-
-##  OrderLog
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-timestamp | integer(int64) | Optional |  | 服务器时间戳（毫秒）  
-data | object | Optional |  | 返回数据  
-  
-**data**
-
-返回数据
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-order_id | integer(int64) | Optional |  | 订单ID  
-log_id | integer(int64) | Optional |  | logID  
-symbol | string | Optional |  | 下单的交易对  
-price_type | string | Optional | enum: ["market","trigger"] | 交易类型（market=市价，trigger=触发价）  
-state | integer | Optional |  | 订单状态码(1=已下单,2=已取消,3=部分成交,4=已成交,5=已拒绝)  
-side | integer | Optional | enum: [1,2] | 买卖方向（1=卖，2=买）  
-volume | string | Optional |  | 委托数量  
-price | string | Optional |  | 成交均价  
-      
-    
-    {
-      "timestamp": 0,
-      "data": {
-        "order_id": 2648991,
-        "log_id": 87699,
-        "symbol": "USDCAD",
-        "price_type": "market",
-        "state": 4,
-        "side": 2,
-        "volume": "0.05",
-        "price": "1.3689"
-      }
-    }
-    
-    
-
-##  UpdateOrder
-
-订单修改结果
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-timestamp | integer(int64) | Optional |  | 服务器时间戳（毫秒）  
-data | object | Optional | required: ["order_id","symbol","state","volume","price","price_tp","price_sl"] | 返回数据  
-  
-**data**
-
-返回数据
-
-类型 | 约束  
----|---  
-object | required: ["order_id","symbol","state","volume","price","price_tp","price_sl"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-order_id | integer(int64) | Required |  | 订单ID  
-symbol | string | Required |  | 交易对  
-state | string | Required |  | 订单状态码  
-volume | string | Required |  | 委托数量  
-price | string | Required |  | 当前价格  
-price_tp | string | Required |  | 当前止盈价  
-price_sl | string | Required |  | 当前止损价  
-      
-    
-    {
-      "timestamp": 0,
-      "data": {
-        "order_id": 2630591,
-        "symbol": "USDCHF",
-        "state": 1,
-        "volume": "1.6",
-        "price": "5.000000",
-        "price_tp": "5.200000",
-        "price_sl": "4.800000"
-      }
-    }
-    
-    
-
-##  Klines
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-timestamp | integer(int64) | Optional |  | 服务器时间戳（毫秒）  
-data | object | Optional |  | 返回数据  
-  
-**data**
-
-返回数据
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-list | array | Optional |  | K线数据列表  
-  
-**data / list**
-
-K线数据列表
-
-类型 | 约束  
----|---  
-array |   
-  
-**data / list / items**
-
-单根K线数据
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-o | string | Optional |  | 开盘价（Open）  
-c | string | Optional |  | 收盘价（Close）  
-h | string | Optional |  | 最高价（High）  
-l | string | Optional |  | 最低价（Low）  
-t | integer(int64) | Optional |  | 时间戳（Unix 秒）  
-      
-    
-    {
-      "timestamp": 0,
-      "data": {
-        "list": [
-          {}
-        ]
-      }
-    }
-    
-    
-
-##  CreateUserResp
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-timestamp | integer(int64) | Optional |  | 服务器时间戳（毫秒）  
-data | object | Optional |  |   
-  
-**data**
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-status | integer | Optional |  | 状态(1=未开通，2=审核中，3=已开通 )  
-leverage | integer | Optional |  | 杠杆  
-      
-    
-    {
-      "timestamp": 0,
-      "data": {
-        "status": 0,
-        "leverage": 0
-      }
-    }
-    
-    
-
-##  TradFiOrderRequest
-
-下单请求参数
-
-类型 | 约束  
----|---  
-object | required: ["price","price_type","side","symbol","volume"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-price | string | Required |  | 下单价格  
-price_type | string | Required | enum: ["trigger","market"] | 价格类型（trigger=触发价，market=市价）  
-side | integer | Required | enum: [1,2] | 买卖方向（1=卖，2=买）  
-symbol | string | Required |  | 基础交易品种代码  
-volume | string | Required |  | 下单数量  
-price_tp | string | Optional |  | 止盈价格（Take Profit）,没有可以不传  
-price_sl | string | Optional |  | 止损价格（Stop Loss）,没有可以不传  
-leverage | integer | Optional |  | 杠杆倍数（需要传交易对详情接口中symbol允许的杠杆倍数）  
-      
-    
-    {
-      "price": "0.9",
-      "price_type": "trigger",
-      "side": 2,
-      "symbol": "EURUSD",
-      "volume": "10",
-      "price_tp": "1.5",
-      "price_sl": "0.8",
-      "leverage": 500
     }
     
     
@@ -4290,7 +3826,130 @@ category_name | string | Optional |  | 分类名称
     
     
 
-##  UpdatePosition
+##  TradFiClosePositionRequest
+
+平仓请求参数
+
+类型 | 约束  
+---|---  
+object | required: ["close_type"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+close_type | integer | Required | enum: [1,2] | 平仓类型  
+  
+说明：  
+\- 1：部分平仓（必须传 close_volume）  
+\- 2：全平（无需传 close_volume）  
+close_volume | string|null | Optional | nullable: true | 平仓数量  
+  
+说明：  
+\- 当 close_type = 1 时必传  
+\- 当 close_type = 2 时忽略该字段  
+      
+    
+    {
+      "close_type": 1,
+      "close_volume": "1"
+    }
+    
+    
+
+##  Mt5Account
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+code | integer | Optional |  | 业务状态码，非0代表业务异常，请查看message  
+message | string | Optional |  | 返回信息  
+timestamp | integer(int64) | Optional |  | 服务器时间戳（毫秒）  
+data | object | Optional |  | 返回数据  
+  
+**data**
+
+返回数据
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+leverage | integer | Optional |  | 杠杆倍数  
+stop_out_level | string | Optional |  | 强平保证金比例  
+status | integer | Optional |  | 账户状态（1=未开通，2=审核中，3=正常）  
+      
+    
+    {
+      "code": 0,
+      "message": "ok",
+      "timestamp": 0,
+      "data": {
+        "leverage": 100,
+        "stop_out_level": "50%",
+        "status": 1
+      }
+    }
+    
+    
+
+##  UserAssetResp
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+timestamp | integer(int64) | Optional |  | 服务器时间戳（毫秒）  
+data | object | Optional |  | 返回数据  
+  
+**data**
+
+返回数据
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+equity | string | Optional |  | 账户净值  
+margin_level | string | Optional |  | 保证金水平（百分比）  
+balance | string | Optional |  | 账户余额  
+margin | string | Optional |  | 已用保证金  
+margin_free | string | Optional |  | 可用保证金  
+unrealized_pnl | string | Optional |  | 未实现盈亏  
+      
+    
+    {
+      "timestamp": 0,
+      "data": {
+        "equity": "0.00",
+        "margin_level": "0.00",
+        "balance": "0.00",
+        "margin": "0.00",
+        "margin_free": "0.00",
+        "unrealized_pnl": "0.00"
+      }
+    }
+    
+    
+
+##  CreateTransaction
 
 类型 | 约束  
 ---|---  
@@ -4311,27 +3970,347 @@ data | object | Optional |  |
     
     
 
-##  TradFiTransactionRequest
-
-资金转入转出请求体
+##  Symbols
 
 类型 | 约束  
 ---|---  
-object | required: ["asset","change","type"]  
+object |   
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-asset | string | Required |  | 资产类型，例如 USDT,目前只能传入USDT  
-change | string | Required |  | 变动数量，支持最多两位小数  
-type | string | Required | enum: ["deposit","withdraw"] | 交易类型（deposit 转入，withdraw 转出）  
+timestamp | integer(int64) | Optional |  | 服务器时间戳（毫秒）  
+data | object | Optional |  | 返回数据  
+  
+**data**
+
+返回数据
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+list | array | Optional |  | 交易品种列表  
+  
+**data / list**
+
+交易品种列表
+
+类型 | 约束  
+---|---  
+array |   
+  
+**data / list / items**
+
+交易品种信息
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+symbol | string | Optional |  | 交易品种代码  
+symbol_desc | string | Optional |  | 交易品种描述  
+category_id | integer | Optional |  | 分类ID  
+status | string | Optional |  | 交易状态（open=可交易，closed=不可交易）  
+trade_mode | string | Optional |  | 交易模式代码（0=禁用交易, 1=仅允许买入持仓，2=仅允许卖出持仓 ,3=仅允许平仓, 4=完整交易访问）  
+icon_link | string | Optional |  | 品种图标URL  
+close_time | integer(int64) | Optional |  | 收盘时间（Unix时间戳，秒）  
+open_time | integer(int64) | Optional |  | 开盘时间（Unix时间戳，秒）  
+next_open_time | integer(int64) | Optional |  | 下次开盘时间（Unix时间戳，秒，0表示无）  
+settlement_currency | string | Optional |  | 结算币种  
+settlement_currency_symbol | string | Optional |  | 结算币种符号  
+price_precision | integer | Optional |  | 价格精度（小数位数）  
       
     
     {
-      "asset": "USDT",
-      "change": "10",
-      "type": "withdraw"
+      "timestamp": 0,
+      "data": {
+        "list": [
+          {}
+        ]
+      }
+    }
+    
+    
+
+##  OrderLog
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+timestamp | integer(int64) | Optional |  | 服务器时间戳（毫秒）  
+data | object | Optional |  | 返回数据  
+  
+**data**
+
+返回数据
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+order_id | integer(int64) | Optional |  | 订单ID  
+log_id | integer(int64) | Optional |  | logID  
+symbol | string | Optional |  | 下单的交易对  
+price_type | string | Optional | enum: ["market","trigger"] | 交易类型（market=市价，trigger=触发价）  
+state | integer | Optional |  | 订单状态码(1=已下单,2=已取消,3=部分成交,4=已成交,5=已拒绝)  
+side | integer | Optional | enum: [1,2] | 买卖方向（1=卖，2=买）  
+volume | string | Optional |  | 委托数量  
+price | string | Optional |  | 成交均价  
+      
+    
+    {
+      "timestamp": 0,
+      "data": {
+        "order_id": 2648991,
+        "log_id": 87699,
+        "symbol": "USDCAD",
+        "price_type": "market",
+        "state": 4,
+        "side": 2,
+        "volume": "0.05",
+        "price": "1.3689"
+      }
+    }
+    
+    
+
+##  PositionList
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+label | string | Optional |  | 业务状态码，非空代表请求异常，请查看文档关于TradFi错误枚举  
+message | string | Optional |  | 返回信息，请求错误时会返回  
+timestamp | integer(int64) | Optional |  | 服务器时间戳（毫秒）  
+data | object | Optional |  | 返回数据  
+  
+**data**
+
+返回数据
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+list | array | Optional |  | 仓位信息  
+  
+**data / list**
+
+仓位信息
+
+类型 | 约束  
+---|---  
+array |   
+  
+**data / list / items**
+
+仓位信息
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+position_id | integer(int64) | Optional |  | 仓位ID  
+symbol | string | Optional |  | 交易市场代码  
+symbol_desc | string | Optional |  | 市场描述  
+margin | string | Optional |  | 占用保证金  
+unrealized_pnl | string | Optional |  | 未实现盈亏  
+unrealized_pnl_rate | string | Optional |  | 未实现收益率  
+volume | string | Optional |  | 持仓数量  
+price_open | string | Optional |  | 开仓均价  
+position_dir | string | Optional |  | 仓位方向(Long=做多，Short=做空)，  
+      
+    
+    {
+      "label": "INVALID_ARGUMENT",
+      "message": "无效参数",
+      "timestamp": 0,
+      "data": {
+        "list": [
+          {}
+        ]
+      }
+    }
+    
+    
+
+##  TradFiOrderRequest
+
+下单请求参数
+
+类型 | 约束  
+---|---  
+object | required: ["price","price_type","side","symbol","volume"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+price | string | Required |  | 下单价格  
+price_type | string | Required | enum: ["trigger","market"] | 价格类型（trigger=触发价，market=市价）  
+side | integer | Required | enum: [1,2] | 买卖方向（1=卖，2=买）  
+symbol | string | Required |  | 基础交易品种代码  
+volume | string | Required |  | 下单数量  
+price_tp | string | Optional |  | 止盈价格（Take Profit）,没有可以不传  
+price_sl | string | Optional |  | 止损价格（Stop Loss）,没有可以不传  
+leverage | integer | Optional |  | 杠杆倍数（需要传交易对详情接口中symbol允许的杠杆倍数）  
+      
+    
+    {
+      "price": "0.9",
+      "price_type": "trigger",
+      "side": 2,
+      "symbol": "EURUSD",
+      "volume": "10",
+      "price_tp": "1.5",
+      "price_sl": "0.8",
+      "leverage": 500
+    }
+    
+    
+
+##  UpdateOrder
+
+订单修改结果
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+timestamp | integer(int64) | Optional |  | 服务器时间戳（毫秒）  
+data | object | Optional | required: ["order_id","symbol","state","volume","price","price_tp","price_sl"] | 返回数据  
+  
+**data**
+
+返回数据
+
+类型 | 约束  
+---|---  
+object | required: ["order_id","symbol","state","volume","price","price_tp","price_sl"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+order_id | integer(int64) | Required |  | 订单ID  
+symbol | string | Required |  | 交易对  
+state | string | Required |  | 订单状态码  
+volume | string | Required |  | 委托数量  
+price | string | Required |  | 当前价格  
+price_tp | string | Required |  | 当前止盈价  
+price_sl | string | Required |  | 当前止损价  
+      
+    
+    {
+      "timestamp": 0,
+      "data": {
+        "order_id": 2630591,
+        "symbol": "USDCHF",
+        "state": 1,
+        "volume": "1.6",
+        "price": "5.000000",
+        "price_tp": "5.200000",
+        "price_sl": "4.800000"
+      }
+    }
+    
+    
+
+##  SymbolCommissions
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+timestamp | integer(int64) | Optional |  | 服务器时间戳（毫秒）  
+data | object | Optional |  | 返回数据  
+  
+**data**
+
+返回数据
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+list | array | Optional |  | 交易品种手续费率列表  
+  
+**data / list**
+
+交易品种手续费率列表
+
+类型 | 约束  
+---|---  
+array |   
+  
+**data / list / items**
+
+交易品种手续费率
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+category_code | string | Optional |  | 分类代码  
+symbol | string | Optional |  | 交易品种代码  
+fee_per_lot | string | Optional |  | 每手手续费率  
+      
+    
+    {
+      "timestamp": 0,
+      "data": {
+        "list": [
+          {}
+        ]
+      }
     }
     
     
@@ -4402,7 +4381,75 @@ time | integer(int64) | Optional |  | 发生时间（秒级时间戳）
     
     
 
-##  OrderList
+##  TradFiPositionUpdateRequest
+
+修改仓位止盈止损参数
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+price_tp | string|null | Optional | nullable: true | 止盈价格  
+  
+说明：  
+\- 不传 或 传 "0"：将清空原有止盈价  
+\- 如不希望清空，请传接口返回的原止盈价  
+price_sl | string|null | Optional | nullable: true | 止损价格  
+  
+说明：  
+\- 不传 或 传 "0"：将清空原有止损价  
+\- 如不希望清空，请传接口返回的原止损价  
+      
+    
+    {
+      "price_tp": "1",
+      "price_sl": "1"
+    }
+    
+    
+
+##  CreateUserResp
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+timestamp | integer(int64) | Optional |  | 服务器时间戳（毫秒）  
+data | object | Optional |  |   
+  
+**data**
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+status | integer | Optional |  | 状态(1=未开通，2=审核中，3=已开通 )  
+leverage | integer | Optional |  | 杠杆  
+      
+    
+    {
+      "timestamp": 0,
+      "data": {
+        "status": 0,
+        "leverage": 0
+      }
+    }
+    
+    
+
+##  Klines
 
 类型 | 约束  
 ---|---  
@@ -4427,11 +4474,76 @@ object |
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-list | array | Optional |  | 订单列表  
+list | array | Optional |  | K线数据列表  
   
 **data / list**
 
-订单列表
+K线数据列表
+
+类型 | 约束  
+---|---  
+array |   
+  
+**data / list / items**
+
+单根K线数据
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+o | string | Optional |  | 开盘价（Open）  
+c | string | Optional |  | 收盘价（Close）  
+h | string | Optional |  | 最高价（High）  
+l | string | Optional |  | 最低价（Low）  
+t | integer(int64) | Optional |  | 时间戳（Unix 秒）  
+      
+    
+    {
+      "timestamp": 0,
+      "data": {
+        "list": [
+          {}
+        ]
+      }
+    }
+    
+    
+
+##  OrderHistoryList
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+timestamp | integer(int64) | Optional |  | 服务器时间戳（毫秒）  
+data | object | Optional |  | 返回数据  
+  
+**data**
+
+返回数据
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+list | array | Optional |  | 历史订单列表  
+  
+**data / list**
+
+历史订单列表
 
 类型 | 约束  
 ---|---  
@@ -4453,15 +4565,19 @@ order_id | integer(int64) | Optional |  | 订单ID
 symbol | string | Optional |  | 交易对  
 symbol_desc | string | Optional |  | 交易对描述  
 price_type | string | Optional | enum: ["market","trigger"] | 交易类型（market=市价，trigger=触发价）  
+order_opt_type | integer | Optional | enum: [1,2,3,4,5,6] | 订单操作类型（1=卖，2=买，3=平多，4=平空，5=强制平多，6=强制平空）  
 state | integer | Optional |  | 订单状态码  
 state_desc | string | Optional |  | 订单状态描述  
-finished | integer | Optional | enum: [0,1] | 是否完成（0=当前订单列表展示，1=当前列表不展示）  
 side | integer | Optional | enum: [1,2] | 买卖方向（1=卖，2=买）  
 volume | string | Optional |  | 委托数量  
-price | string | Optional |  | 触发价格  
+fill_volume | string | Optional |  | 成交数量  
+close_pnl | string | Optional |  | 平仓盈亏  
+price | string | Optional |  | 成交均价  
+trigger_price | string | Optional |  | 触发价  
 price_tp | string | Optional |  | 止盈价  
 price_sl | string | Optional |  | 止损价  
 time_setup | integer(int64) | Optional |  | 下单时间（Unix时间戳，秒）  
+time_done | integer(int64) | Optional |  | 结束时间（Unix时间戳，秒）  
       
     
     {
@@ -4475,33 +4591,48 @@ time_setup | integer(int64) | Optional |  | 下单时间（Unix时间戳，秒�
     
     
 
-##  TradFiClosePositionRequest
-
-平仓请求参数
+##  DeletePosition
 
 类型 | 约束  
 ---|---  
-object | required: ["close_type"]  
+object |   
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-close_type | integer | Required | enum: [1,2] | 平仓类型  
-  
-说明：  
-\- 1：部分平仓（必须传 close_volume）  
-\- 2：全平（无需传 close_volume）  
-close_volume | string|null | Optional | nullable: true | 平仓数量  
-  
-说明：  
-\- 当 close_type = 1 时必传  
-\- 当 close_type = 2 时忽略该字段  
+timestamp | integer(int64) | Optional |  | 服务器时间戳（毫秒）  
+data | object | Optional |  |   
       
     
     {
-      "close_type": 1,
-      "close_volume": "1"
+      "timestamp": 0,
+      "data": {}
+    }
+    
+    
+
+##  TradFiTransactionRequest
+
+资金转入转出请求体
+
+类型 | 约束  
+---|---  
+object | required: ["asset","change","type"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+asset | string | Required |  | 资产类型，例如 USDT,目前只能传入USDT  
+change | string | Required |  | 变动数量，支持最多两位小数  
+type | string | Required | enum: ["deposit","withdraw"] | 交易类型（deposit 转入，withdraw 转出）  
+      
+    
+    {
+      "asset": "USDT",
+      "change": "10",
+      "type": "withdraw"
     }
     
     
@@ -4624,69 +4755,6 @@ fee | string | Optional |  | 手续费
     
     
 
-##  SymbolCommissions
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-timestamp | integer(int64) | Optional |  | 服务器时间戳（毫秒）  
-data | object | Optional |  | 返回数据  
-  
-**data**
-
-返回数据
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-list | array | Optional |  | 交易品种手续费率列表  
-  
-**data / list**
-
-交易品种手续费率列表
-
-类型 | 约束  
----|---  
-array |   
-  
-**data / list / items**
-
-交易品种手续费率
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-category_code | string | Optional |  | 分类代码  
-symbol | string | Optional |  | 交易品种代码  
-fee_per_lot | string | Optional |  | 每手手续费率  
-      
-    
-    {
-      "timestamp": 0,
-      "data": {
-        "list": [
-          {}
-        ]
-      }
-    }
-    
-    
-
 ##  ContractDetail
 
 类型 | 约束  
@@ -4764,32 +4832,7 @@ icon_link | string | Optional |  | 品种图标URL
     
     
 
-##  TradFiError
-
-TradFiError
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-label | string | Optional |  | 业务状态码，非空代表请求异常，请查看文档关于TradFi错误枚举  
-message | string | Optional |  | 返回信息，请求错误时会返回  
-timestamp | integer(int64) | Optional |  | 服务器时间戳（毫秒）  
-      
-    
-    {
-      "label": "INVALID_ARGUMENT",
-      "message": "无效参数",
-      "timestamp": 0
-    }
-    
-    
-
-##  Symbols
+##  OrderList
 
 类型 | 约束  
 ---|---  
@@ -4814,11 +4857,11 @@ object |
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-list | array | Optional |  | 交易品种列表  
+list | array | Optional |  | 订单列表  
   
 **data / list**
 
-交易品种列表
+订单列表
 
 类型 | 约束  
 ---|---  
@@ -4826,7 +4869,7 @@ array |
   
 **data / list / items**
 
-交易品种信息
+订单信息
 
 类型 | 约束  
 ---|---  
@@ -4836,18 +4879,19 @@ object |
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-symbol | string | Optional |  | 交易品种代码  
-symbol_desc | string | Optional |  | 交易品种描述  
-category_id | integer | Optional |  | 分类ID  
-status | string | Optional |  | 交易状态（open=可交易，closed=不可交易）  
-trade_mode | string | Optional |  | 交易模式代码（0=禁用交易, 1=仅允许买入持仓，2=仅允许卖出持仓 ,3=仅允许平仓, 4=完整交易访问）  
-icon_link | string | Optional |  | 品种图标URL  
-close_time | integer(int64) | Optional |  | 收盘时间（Unix时间戳，秒）  
-open_time | integer(int64) | Optional |  | 开盘时间（Unix时间戳，秒）  
-next_open_time | integer(int64) | Optional |  | 下次开盘时间（Unix时间戳，秒，0表示无）  
-settlement_currency | string | Optional |  | 结算币种  
-settlement_currency_symbol | string | Optional |  | 结算币种符号  
-price_precision | integer | Optional |  | 价格精度（小数位数）  
+order_id | integer(int64) | Optional |  | 订单ID  
+symbol | string | Optional |  | 交易对  
+symbol_desc | string | Optional |  | 交易对描述  
+price_type | string | Optional | enum: ["market","trigger"] | 交易类型（market=市价，trigger=触发价）  
+state | integer | Optional |  | 订单状态码  
+state_desc | string | Optional |  | 订单状态描述  
+finished | integer | Optional | enum: [0,1] | 是否完成（0=当前订单列表展示，1=当前列表不展示）  
+side | integer | Optional | enum: [1,2] | 买卖方向（1=卖，2=买）  
+volume | string | Optional |  | 委托数量  
+price | string | Optional |  | 触发价格  
+price_tp | string | Optional |  | 止盈价  
+price_sl | string | Optional |  | 止损价  
+time_setup | integer(int64) | Optional |  | 下单时间（Unix时间戳，秒）  
       
     
     {
@@ -4857,129 +4901,6 @@ price_precision | integer | Optional |  | 价格精度（小数位数）
           {}
         ]
       }
-    }
-    
-    
-
-##  Mt5Account
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-code | integer | Optional |  | 业务状态码，非0代表业务异常，请查看message  
-message | string | Optional |  | 返回信息  
-timestamp | integer(int64) | Optional |  | 服务器时间戳（毫秒）  
-data | object | Optional |  | 返回数据  
-  
-**data**
-
-返回数据
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-leverage | integer | Optional |  | 杠杆倍数  
-stop_out_level | string | Optional |  | 强平保证金比例  
-status | integer | Optional |  | 账户状态（1=未开通，2=审核中，3=正常）  
-      
-    
-    {
-      "code": 0,
-      "message": "ok",
-      "timestamp": 0,
-      "data": {
-        "leverage": 100,
-        "stop_out_level": "50%",
-        "status": 1
-      }
-    }
-    
-    
-
-##  UserAssetResp
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-timestamp | integer(int64) | Optional |  | 服务器时间戳（毫秒）  
-data | object | Optional |  | 返回数据  
-  
-**data**
-
-返回数据
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-equity | string | Optional |  | 账户净值  
-margin_level | string | Optional |  | 保证金水平（百分比）  
-balance | string | Optional |  | 账户余额  
-margin | string | Optional |  | 已用保证金  
-margin_free | string | Optional |  | 可用保证金  
-unrealized_pnl | string | Optional |  | 未实现盈亏  
-      
-    
-    {
-      "timestamp": 0,
-      "data": {
-        "equity": "0.00",
-        "margin_level": "0.00",
-        "balance": "0.00",
-        "margin": "0.00",
-        "margin_free": "0.00",
-        "unrealized_pnl": "0.00"
-      }
-    }
-    
-    
-
-##  TradFiPositionUpdateRequest
-
-修改仓位止盈止损参数
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-price_tp | string|null | Optional | nullable: true | 止盈价格  
-  
-说明：  
-\- 不传 或 传 "0"：将清空原有止盈价  
-\- 如不希望清空，请传接口返回的原止盈价  
-price_sl | string|null | Optional | nullable: true | 止损价格  
-  
-说明：  
-\- 不传 或 传 "0"：将清空原有止损价  
-\- 如不希望清空，请传接口返回的原止损价  
-      
-    
-    {
-      "price_tp": "1",
-      "price_sl": "1"
     }
     
     
@@ -5041,4 +4962,83 @@ category_name | string | Optional |  | 分类名称
           {}
         ]
       }
+    }
+    
+    
+
+##  TradFiOrderUpdateRequest
+
+修改订单价格及止盈止损参数
+
+类型 | 约束  
+---|---  
+object | required: ["price"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+price | string | Required |  | 价格  
+说明：  
+\- 必传  
+price_tp | string|null | Optional | nullable: true | 止盈价  
+说明：  
+\- 不传 或 传 "0"：将清空原有止盈价  
+\- 如不希望清空，请传接口返回的原止盈价  
+price_sl | string|null | Optional | nullable: true | 止损价  
+说明：  
+\- 不传 或 传 "0"：将清空原有止损价  
+\- 如不希望清空，请传接口返回的原止损价  
+      
+    
+    {
+      "price": "2",
+      "price_tp": "1.5",
+      "price_sl": "0.8"
+    }
+    
+    
+
+##  UpdatePosition
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+timestamp | integer(int64) | Optional |  | 服务器时间戳（毫秒）  
+data | object | Optional |  |   
+      
+    
+    {
+      "timestamp": 0,
+      "data": {}
+    }
+    
+    
+
+##  TradFiError
+
+TradFiError
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+label | string | Optional |  | 业务状态码，非空代表请求异常，请查看文档关于TradFi错误枚举  
+message | string | Optional |  | 返回信息，请求错误时会返回  
+timestamp | integer(int64) | Optional |  | 服务器时间戳（毫秒）  
+      
+    
+    {
+      "label": "INVALID_ARGUMENT",
+      "message": "无效参数",
+      "timestamp": 0
     }

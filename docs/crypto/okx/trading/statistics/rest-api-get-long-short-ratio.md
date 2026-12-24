@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-statistics-rest-api-get-long-short-ratio
 anchor_id: trading-statistics-rest-api-get-long-short-ratio
 api_type: REST
-updated_at: 2026-12-23 19:03:34.914793
+updated_at: 2026-12-24 19:05:36.633545
 ---
 
 # Get long/short ratio

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/order/order-list
 api_type: Trading
-updated_at: 2026-12-23 18:57:12.659299
+updated_at: 2026-12-24 18:57:47.603455
 ---
 
 # Get Order History
@@ -77,6 +77,7 @@ list| array| Object
 > qty| string| Order qty  
 > side| string| Side. `Buy`,`Sell`  
 > isLeverage| string| Whether to borrow. `0`: false, `1`: true.  
+> isPLP| boolean| Whether Passive Liquidity Protection (PLP) is applied when the order is placed. The value is set at order creation and remains fixed through subsequent amendments.  
 > [positionIdx](/docs/v5/enum#positionidx)| integer| Position index. Used to identify positions in different position modes  
 > [orderStatus](/docs/v5/enum#orderstatus)| string| Order status  
 > [createType](/docs/v5/enum#createtype)| string| Order create type. Spot does not have this key  
@@ -351,6 +352,7 @@ list| array| Object
   * `1`: 是
 
   
+> isPLP| boolean| 下單時該訂單是否應用了PLP延遲. 該值在下單後就保持不變了，後續的改單不會更新此值  
 > [positionIdx](/docs/zh-TW/v5/enum#positionidx)| integer| 倉位標識。用戶不同倉位模式  
 > [orderStatus](/docs/zh-TW/v5/enum#orderstatus)| string| 訂單狀態  
 > [createType](/docs/zh-TW/v5/enum#createtype)| string| 訂單創建類型. 現貨不返回該字段  

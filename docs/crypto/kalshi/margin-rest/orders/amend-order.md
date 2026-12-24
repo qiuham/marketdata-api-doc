@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/margin-rest/orders/amend-order'
-updated_at: 2026-12-23
+updated_at: 2026-12-24
 ---
 
 # Amend Order
@@ -142,6 +142,10 @@ components:
           x-go-type-skip-optional-pointer: true
           x-oapi-codegen-extra-tags:
             validate: omitempty,uuid
+        instrument_type:
+          allOf:
+            - $ref: '#/components/schemas/InstrumentType'
+          x-go-type-skip-optional-pointer: true
         side:
           $ref: '#/components/schemas/BookSide'
           description: Side of the order
@@ -213,6 +217,18 @@ components:
           description: >-
             Volume-weighted average fee paid per contract for fills resulting
             from the amend. Only present when fills occurred.
+    InstrumentType:
+      type: string
+      enum:
+        - future
+        - swap
+      x-enum-varnames:
+        - InstrumentTypeFuture
+        - InstrumentTypeSwap
+      description: >-
+        Product of the market, `future` (default) for perpetual futures or
+        `swap` for margin event contracts. Requests for margin event contracts
+        must set it.
     BookSide:
       type: string
       enum:

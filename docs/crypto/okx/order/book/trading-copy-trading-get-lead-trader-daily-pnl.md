@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-copy-trading-get-lead-trader-daily-pnl
 anchor_id: order-book-trading-copy-trading-get-lead-trader-daily-pnl
 api_type: API
-updated_at: 2026-12-23 19:03:32.144872
+updated_at: 2026-12-24 19:05:32.599857
 ---
 
 # GET / Lead trader daily pnl

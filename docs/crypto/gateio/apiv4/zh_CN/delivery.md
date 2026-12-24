@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN/delivery
 api_type: Trading
-updated_at: 2026-12-23 19:02:06.082218
+updated_at: 2026-12-24 19:04:03.410971
 ---
 
 # Delivery
@@ -5497,6 +5497,369 @@ WARNING
 
 #  模型
 
+##  InsuranceRecord
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+t | integer(int64) | Optional |  | 秒 s 精度的 Unix 时间戳  
+b | string | Optional |  | 保险基金余额  
+      
+    
+    {
+      "t": 0,
+      "b": "string"
+    }
+    
+    
+
+##  DeliveryOrder
+
+合约订单详情
+
+类型 | 约束  
+---|---  
+object | required: ["contract","size"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+id | integer(int64) | Optional | readOnly: true | 合约订单 ID  
+user | integer | Optional | readOnly: true | 用户 ID  
+create_time | number(double) | Optional | readOnly: true | 订单创建时间  
+finish_time | number(double) | Optional | readOnly: true | 订单结束时间，未结束订单无此字段返回  
+finish_as | string | Optional | enum: ["filled","cancelled","liquidated","ioc","auto_deleveraged","reduce_only","position_closed","reduce_out","stp"]  
+readOnly: true | 结束方式，包括：  
+  
+\- filled: 完全成交  
+\- cancelled: 用户撤销  
+\- liquidated: 强制平仓撤销  
+\- ioc: 未立即完全成交，因为tif设置为ioc  
+\- auto_deleveraged: 自动减仓撤销  
+\- reduce_only: 增持仓位撤销，因为设置reduce_only或平仓  
+\- position_closed: 因为仓位平掉了，所以挂单被撤掉  
+\- reduce_out: 只减仓被排除的不容易成交的挂单  
+\- stp: 订单发生自成交限制而被撤销  
+status | string | Optional | enum: ["open","finished"]  
+readOnly: true | 订单状态。  
+  
+\- `open`: 等待处理  
+\- `finished`: 已结束的订单  
+contract | string | Required |  | 合约标识  
+size | integer(int64) | Required |  | 必选。交易数量，正数为买入，负数为卖出。平仓委托则设置为0。  
+iceberg | integer(int64) | Optional |  | 冰山委托显示数量。0为完全不隐藏。注意，隐藏部分成交按照taker收取手续费。  
+price | string | Optional |  | 委托价。价格为0并且`tif`为`ioc`，代表市价委托。  
+close | boolean | Optional | default: false  
+writeOnly: true | 设置为 true 的时候执行平仓操作，并且`size`应设置为0  
+is_close | boolean | Optional | readOnly: true | 是否为平仓委托。对应请求中的`close`。  
+reduce_only | boolean | Optional | default: false  
+writeOnly: true | 设置为 true 的时候，为只减仓委托  
+is_reduce_only | boolean | Optional | readOnly: true | 是否为只减仓委托。对应请求中的`reduce_only`。  
+is_liq | boolean | Optional | readOnly: true | 是否为强制平仓委托  
+tif | string | Optional | enum: ["gtc","ioc","poc","fok"]  
+default: "gtc" | Time in force 策略，市价单当前只支持 ioc 模式  
+  
+\- gtc: GoodTillCancelled  
+\- ioc: ImmediateOrCancelled，立即成交或者取消，只吃单不挂单  
+\- poc: PendingOrCancelled，被动委托，只挂单不吃单  
+\- fok: FillOrKill, 完全成交，或者完全取消  
+left | integer(int64) | Optional | readOnly: true | 未成交数量  
+fill_price | string | Optional | readOnly: true | 成交价  
+text | string | Optional |  | 订单自定义信息，用户可以用该字段设置自定义 ID，用户自定义字段必须满足以下条件：  
+  
+1\. 必须以 `t-` 开头  
+2\. 不计算 `t-` ，长度不能超过 28 字节  
+3\. 输入内容只能包含数字、字母、下划线(_)、中划线(-) 或者点(.)  
+  
+除用户自定义信息以外，以下为内部保留字段，标识订单来源:  
+  
+\- web: 网页  
+\- api: API 调用  
+\- app: 移动端  
+\- auto_deleveraging: 自动减仓  
+\- liquidation: ⽼经典模式仓位强制平仓  
+\- liq-xxx: a. 新经典模式仓位强制平仓，包含逐仓、单向全仓、双向全仓⾮对冲仓位强平。 b. 统⼀账户单币种保证金模式逐仓强制平仓  
+\- hedge-liq-xxx: 新经典模式双向全仓对冲部分强制平仓，即同时平多空仓位  
+\- pm_liquidate: 统⼀账户跨币种保证金模式强制平仓  
+\- comb_margin_liquidate: 统⼀账户组合保证金模式强制平仓  
+\- scm_liquidate: 统⼀账户单币种保证金模式仓位强制平仓  
+\- insurance: 保险  
+tkfr | string | Optional | readOnly: true | 吃单费率  
+mkfr | string | Optional | readOnly: true | 做单费率  
+refu | integer | Optional | readOnly: true | 推荐人用户 ID  
+auto_size | string | Optional | enum: ["close_long","close_short"]  
+writeOnly: true | 双仓模式下用于设置平仓的方向，`close_long` 平多头， `close_short` 平空头，需要同时设置 `size` 为 0  
+stp_id | integer | Optional | readOnly: true | 订单所属的`STP用户组`id，同一个`STP用户组`内用户之间的订单不允许发生自成交。  
+  
+1\. 如果撮合时两个订单的 `stp_id` 非 `0` 且相等，则不成交，而是根据 `taker` 的 `stp_act` 执行相应策略。  
+2\. 没有设置`STP用户组`成交的订单，`stp_id` 默认返回 `0`。  
+stp_act | string | Optional | enum: ["co","cn","cb","-"] | Self-Trading Prevention Action,用户可以用该字段设置自定义限制自成交策略。  
+  
+1\. 用户在设置加入`STP用户组`后，可以通过传递 `stp_act` 来限制用户发生自成交的策略，没有传递 `stp_act` 默认按照 `cn` 的策略。  
+2\. 用户在没有设置加入`STP用户组`时，传递 `stp_act` 参数会报错。  
+3\. 用户没有使用 `stp_act` 发生成交的订单，`stp_act` 返回 `-`。  
+  
+\- cn: Cancel newest,取消新订单，保留老订单  
+\- co: Cancel oldest,取消⽼订单，保留新订单  
+\- cb: Cancel both,新旧订单都取消  
+amend_text | string | Optional | readOnly: true | 用户修改订单时备注的信息  
+      
+    
+    {
+      "id": 0,
+      "user": 0,
+      "create_time": 0,
+      "finish_time": 0,
+      "finish_as": "filled",
+      "status": "open",
+      "contract": "string",
+      "size": 0,
+      "iceberg": 0,
+      "price": "string",
+      "close": false,
+      "is_close": true,
+      "reduce_only": false,
+      "is_reduce_only": true,
+      "is_liq": true,
+      "tif": "gtc",
+      "left": 0,
+      "fill_price": "string",
+      "text": "string",
+      "tkfr": "string",
+      "mkfr": "string",
+      "refu": 0,
+      "auto_size": "close_long",
+      "stp_id": 0,
+      "stp_act": "co",
+      "amend_text": "string"
+    }
+    
+    
+
+##  DeliveryAccountBook
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+time | number(double) | Optional |  | 时间  
+change | string | Optional |  | 变更金额  
+balance | string | Optional |  | 变更后账户余额  
+type | string | Optional | enum: ["dnw","pnl","fee","refr","fund","point_dnw","point_fee","point_refr","bonus_offset"] | 变更类型：  
+  
+\- dnw: 转入转出  
+\- pnl: 减仓盈亏  
+\- fee: 交易手续费  
+\- refr: 推荐人返佣  
+\- fund: 资金费用  
+\- point_dnw: 点卡转入转出  
+\- point_fee: 点卡交易手续费  
+\- point_refr: 点卡推荐人返佣  
+\- bonus_offset: 体验金抵扣  
+text | string | Optional |  | 注释  
+contract | string | Optional |  | 合约标识，只有2023-10-30后的数据才有该字段  
+trade_id | string | Optional |  | 成交 id  
+id | string | Optional |  | 账户变更记录 id  
+      
+    
+    {
+      "time": 0,
+      "change": "string",
+      "balance": "string",
+      "type": "dnw",
+      "text": "string",
+      "contract": "string",
+      "trade_id": "string",
+      "id": "string"
+    }
+    
+    
+
+##  DeliveryLimitRiskTiers
+
+返回某个指定合同下,不同档位的风险限额配置
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+tier | integer(int) | Optional |  | 档位  
+risk_limit | string | Optional |  | 风险限额  
+initial_rate | string | Optional |  | 初始保证金率  
+maintenance_rate | string | Optional |  | 风险限额的第一档维持保证金率要求  
+leverage_max | string | Optional |  | 最大杠杆  
+contract | string | Optional |  | 市场,仅当市场分页请求时可见  
+deduction | string | Optional |  | 维持保证金速算扣减额  
+      
+    
+    {
+      "tier": 0,
+      "risk_limit": "string",
+      "initial_rate": "string",
+      "maintenance_rate": "string",
+      "leverage_max": "string",
+      "contract": "string",
+      "deduction": "string"
+    }
+    
+    
+
+##  DeliveryPosition
+
+合约仓位详情
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+user | integer(int64) | Optional | readOnly: true | 用户ID  
+contract | string | Optional | readOnly: true | 合约标识  
+size | integer(int64) | Optional | readOnly: true | 头寸大小  
+leverage | string | Optional |  | 杠杆倍数，0代表全仓，正数代表逐仓  
+risk_limit | string | Optional |  | 风险限额  
+leverage_max | string | Optional | readOnly: true | 当前风险限额下，允许的最大杠杆倍数  
+maintenance_rate | string | Optional | readOnly: true | 风险限额的第一档维持保证金率要求  
+value | string | Optional | readOnly: true | 按结算币种标记价格计算的合约价值  
+margin | string | Optional |  | 保证金  
+entry_price | string | Optional | readOnly: true | 开仓价格  
+liq_price | string | Optional | readOnly: true | 爆仓价格  
+mark_price | string | Optional | readOnly: true | 合约当前标记价格  
+initial_margin | string | Optional | readOnly: true | 仓位占用的起始保证金，适用于统一账户  
+maintenance_margin | string | Optional | readOnly: true | 仓位所需的维持保证金，适用于统一账户  
+unrealised_pnl | string | Optional | readOnly: true | 未实现盈亏  
+realised_pnl | string | Optional | readOnly: true | 已实现盈亏  
+pnl_pnl | string | Optional | readOnly: true | 已实现盈亏-仓位盈亏  
+pnl_fund | string | Optional | readOnly: true | 已实现盈亏-资金费用  
+pnl_fee | string | Optional | readOnly: true | 已实现盈亏-手续费  
+history_pnl | string | Optional | readOnly: true | 已平仓的仓位总盈亏  
+last_close_pnl | string | Optional | readOnly: true | 最近一次平仓的盈亏  
+realised_point | string | Optional | readOnly: true | 点卡已实现盈亏  
+history_point | string | Optional | readOnly: true | 已平仓的点卡总盈亏  
+adl_ranking | integer | Optional | readOnly: true | 自动减仓排名，共1-5个等级，`1` 最高，`5` 最低，特殊情况 `6` 是没有持仓或在爆仓中  
+pending_orders | integer | Optional | readOnly: true | 当前未完成委托数量  
+close_order | object|null | Optional | nullable: true  
+readOnly: true | 当前平仓委托信息，如果没有平仓则为`null`  
+mode | string | Optional | enum: ["single","dual_long","dual_short"] | 持仓模式。包括：  
+  
+\- `single`: 单向持仓模式  
+\- `dual_long`: 双向持仓模式下的做多仓位  
+\- `dual_short`: 双向持仓模式下的做空仓位  
+cross_leverage_limit | string | Optional |  | 全仓模式下的杠杆倍数（即 `leverage` 为 0 时）  
+update_time | integer(int64) | Optional | readOnly: true | 最后更新时间  
+update_id | integer(int64) | Optional | readOnly: true | 更新id，仓位每更新一次，数值会+1  
+open_time | integer(int64) | Optional |  | 开仓时间  
+risk_limit_table | string | Optional | readOnly: true | 风险限额梯度表id  
+average_maintenance_rate | string | Optional | readOnly: true | 平均维持保证金率  
+  
+**close_order**
+
+当前平仓委托信息，如果没有平仓则为`null`
+
+类型 | 约束  
+---|---  
+object|null | nullable: true  
+readOnly: true  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+id | integer(int64) | Optional |  | 委托ID  
+price | string | Optional |  | 委托价格  
+is_liq | boolean | Optional |  | 是否为强制平仓  
+      
+    
+    {
+      "user": 0,
+      "contract": "string",
+      "size": 0,
+      "leverage": "string",
+      "risk_limit": "string",
+      "leverage_max": "string",
+      "maintenance_rate": "string",
+      "value": "string",
+      "margin": "string",
+      "entry_price": "string",
+      "liq_price": "string",
+      "mark_price": "string",
+      "initial_margin": "string",
+      "maintenance_margin": "string",
+      "unrealised_pnl": "string",
+      "realised_pnl": "string",
+      "pnl_pnl": "string",
+      "pnl_fund": "string",
+      "pnl_fee": "string",
+      "history_pnl": "string",
+      "last_close_pnl": "string",
+      "realised_point": "string",
+      "history_point": "string",
+      "adl_ranking": 0,
+      "pending_orders": 0,
+      "close_order": {
+        "id": 0,
+        "price": "string",
+        "is_liq": true
+      },
+      "mode": "single",
+      "cross_leverage_limit": "string",
+      "update_time": 0,
+      "update_id": 0,
+      "open_time": 0,
+      "risk_limit_table": "string",
+      "average_maintenance_rate": "string"
+    }
+    
+    
+
+##  DeliveryCandlestick
+
+每个时间粒度的 K 线数据
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+t | number(double) | Optional |  | 秒 s 精度的 Unix 时间戳  
+v | integer(int64) | Optional |  | 交易量，只有市场行情的 K 线数据里有该值 (合约张数)  
+c | string | Optional |  | 收盘价 (计价货币)  
+h | string | Optional |  | 最高价 (计价货币)  
+l | string | Optional |  | 最低价 (计价货币)  
+o | string | Optional |  | 开盘价 (计价货币)  
+      
+    
+    {
+      "t": 0,
+      "v": 0,
+      "c": "string",
+      "h": "string",
+      "l": "string",
+      "o": "string"
+    }
+    
+    
+
 ##  FuturesPriceTriggeredOrder
 
 合约价格单详情
@@ -5639,9 +6002,7 @@ expiration | integer | Optional |  | 最长等待触发时间，超时则取消�
     
     
 
-##  TriggerOrderResponse
-
-TriggerOrderResponse
+##  DeliverySettlement
 
 类型 | 约束  
 ---|---  
@@ -5651,14 +6012,110 @@ object |
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-id | integer(int64) | Optional |  | 自动订单 ID  
-id_string | string | Optional | readOnly: true | 自动订单 ID 的字符串形式，与数值字段 `id` 表示同一笔订单，为 `id` 的十进制字符串，便于在 JavaScript 等环境中避免 int64 精度丢失。  
-前端展示订单编号或需要字符串类型唯一标识时建议使用本字段；与 `id` 一一对应。合约价格触发单相关 REST 与 `futures.orders`、`futures.autoorders` 等 WebSocket 推送中的同名字段含义一致。  
+time | integer(int64) | Optional | readOnly: true | 强制平仓时间  
+contract | string | Optional | readOnly: true | 合约标识  
+leverage | string | Optional | readOnly: true | 杠杆倍数  
+size | integer(int64) | Optional | readOnly: true | 仓位大小  
+margin | string | Optional | readOnly: true | 保证金  
+entry_price | string | Optional | readOnly: true | 平均开仓价  
+settle_price | string | Optional | readOnly: true | 结算价  
+profit | string | Optional | readOnly: true | 盈利  
+fee | string | Optional | readOnly: true | 结算费  
+      
+    
+    {
+      "time": 0,
+      "contract": "string",
+      "leverage": "string",
+      "size": 0,
+      "margin": "string",
+      "entry_price": "string",
+      "settle_price": "string",
+      "profit": "string",
+      "fee": "string"
+    }
+    
+    
+
+##  DeliveryOrderBook
+
+类型 | 约束  
+---|---  
+object | required: ["asks","bids"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+id | integer(int64) | Optional |  | 深度更新 ID，深度每发生一次变化，该 ID 加 1，只有设置 `with_id=true` 时才返回  
+current | number(double) | Optional |  | 接口数据返回时间戳  
+update | number(double) | Optional |  | 深度变化时间戳  
+asks | array | Required |  | 卖方深度列表  
+bids | array | Required |  | 买方深度列表  
+  
+**asks**
+
+卖方深度列表
+
+类型 | 约束  
+---|---  
+array |   
+  
+**asks / items**
+
+DeliveryOrderBookItem
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+p | string | Optional |  | 价格 (计价货币)  
+s | integer(int64) | Optional |  | 数量  
+  
+**bids**
+
+买方深度列表
+
+类型 | 约束  
+---|---  
+array |   
+  
+**bids / items**
+
+DeliveryOrderBookItem
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+p | string | Optional |  | 价格 (计价货币)  
+s | integer(int64) | Optional |  | 数量  
       
     
     {
       "id": 0,
-      "id_string": "string"
+      "current": 0,
+      "update": 0,
+      "asks": [
+        {
+          "p": "string",
+          "s": 0
+        }
+      ],
+      "bids": [
+        {
+          "p": "string",
+          "s": 0
+        }
+      ]
     }
     
     
@@ -5766,7 +6223,7 @@ bonus_offset | string | Optional |  | 累计体验金抵扣
     
     
 
-##  DeliveryLiquidate
+##  DeliveryTicker
 
 类型 | 约束  
 ---|---  
@@ -5776,76 +6233,55 @@ object |
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-time | integer(int64) | Optional | readOnly: true | 强制平仓时间  
-contract | string | Optional | readOnly: true | 合约标识  
-leverage | string | Optional | readOnly: true | 杠杆倍数，公共接口无该字段返回  
-size | integer(int64) | Optional | readOnly: true | 仓位大小  
-margin | string | Optional | readOnly: true | 保证金，公共接口无该字段返回  
-entry_price | string | Optional | readOnly: true | 平均开仓价，公共接口无该字段返回  
-liq_price | string | Optional | readOnly: true | 强制平仓价，公共接口无该字段返回  
-mark_price | string | Optional | readOnly: true | 市场标记价，公共接口无该字段返回  
-order_id | integer(int64) | Optional | readOnly: true | 强平委托ID，公共接口无该字段返回  
-order_price | string | Optional | readOnly: true | 强平委托价  
-fill_price | string | Optional | readOnly: true | 强平委托吃单平均成交价  
-left | integer(int64) | Optional | readOnly: true | 强平委托挂单大小  
+contract | string | Optional |  | 合约标识  
+last | string | Optional |  | 最新成交价  
+change_percentage | string | Optional |  | 涨跌百分比，跌用负数标识，如 -7.45  
+total_size | string | Optional |  | 当前合约总持仓量  
+low_24h | string | Optional |  | 最近24小时最低价  
+high_24h | string | Optional |  | 最近24小时最高价  
+volume_24h | string | Optional |  | 最近24小时成交总量  
+volume_24h_btc | string | Optional |  | 最近24小时成交总量，BTC单位(即将废弃，建议使用 `volume_24h_base`, `volume_24h_quote`, `volume_24h_settle`)  
+volume_24h_usd | string | Optional |  | 最近24小时成交总量，USD单位(即将废弃，建议使用 `volume_24h_base`, `volume_24h_quote`, `volume_24h_settle`)  
+volume_24h_base | string | Optional |  | 最近24小时成交量，以基础货币为单位  
+volume_24h_quote | string | Optional |  | 最近24小时成交量，以计价货币为单位  
+volume_24h_settle | string | Optional |  | 最近24小时成交量，以结算货币为单位  
+mark_price | string | Optional |  | 最近标记价格  
+funding_rate | string | Optional |  | 资金费率  
+funding_rate_indicative | string | Optional |  | 下一周期预测资金费率（已弃用，改用funding_rate）  
+index_price | string | Optional |  | 指数价格  
+quanto_base_rate | string | Optional |  | 已废弃  
+basis_rate | string | Optional |  | 基差率  
+basis_value | string | Optional |  | 基差数值  
+lowest_ask | string | Optional |  | 最新卖方最低价  
+lowest_size | string | Optional |  | 最新卖方最低价的挂单量  
+highest_bid | string | Optional |  | 最新买方最高价  
+highest_size | string | Optional |  | 最新买方最高价的挂单量  
       
     
     {
-      "time": 0,
       "contract": "string",
-      "leverage": "string",
-      "size": 0,
-      "margin": "string",
-      "entry_price": "string",
-      "liq_price": "string",
+      "last": "string",
+      "change_percentage": "string",
+      "total_size": "string",
+      "low_24h": "string",
+      "high_24h": "string",
+      "volume_24h": "string",
+      "volume_24h_btc": "string",
+      "volume_24h_usd": "string",
+      "volume_24h_base": "string",
+      "volume_24h_quote": "string",
+      "volume_24h_settle": "string",
       "mark_price": "string",
-      "order_id": 0,
-      "order_price": "string",
-      "fill_price": "string",
-      "left": 0
-    }
-    
-    
-
-##  DeliveryAccountBook
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-time | number(double) | Optional |  | 时间  
-change | string | Optional |  | 变更金额  
-balance | string | Optional |  | 变更后账户余额  
-type | string | Optional | enum: ["dnw","pnl","fee","refr","fund","point_dnw","point_fee","point_refr","bonus_offset"] | 变更类型：  
-  
-\- dnw: 转入转出  
-\- pnl: 减仓盈亏  
-\- fee: 交易手续费  
-\- refr: 推荐人返佣  
-\- fund: 资金费用  
-\- point_dnw: 点卡转入转出  
-\- point_fee: 点卡交易手续费  
-\- point_refr: 点卡推荐人返佣  
-\- bonus_offset: 体验金抵扣  
-text | string | Optional |  | 注释  
-contract | string | Optional |  | 合约标识，只有2023-10-30后的数据才有该字段  
-trade_id | string | Optional |  | 成交 id  
-id | string | Optional |  | 账户变更记录 id  
-      
-    
-    {
-      "time": 0,
-      "change": "string",
-      "balance": "string",
-      "type": "dnw",
-      "text": "string",
-      "contract": "string",
-      "trade_id": "string",
-      "id": "string"
+      "funding_rate": "string",
+      "funding_rate_indicative": "string",
+      "index_price": "string",
+      "quanto_base_rate": "string",
+      "basis_rate": "string",
+      "basis_value": "string",
+      "lowest_ask": "string",
+      "lowest_size": "string",
+      "highest_bid": "string",
+      "highest_size": "string"
     }
     
     
@@ -5897,9 +6333,7 @@ short_price | string | Optional | readOnly: true | side为long时表示平仓均
     
     
 
-##  DeliveryPosition
-
-合约仓位详情
+##  DeliveryTrade
 
 类型 | 约束  
 ---|---  
@@ -5909,230 +6343,98 @@ object |
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-user | integer(int64) | Optional | readOnly: true | 用户ID  
-contract | string | Optional | readOnly: true | 合约标识  
-size | integer(int64) | Optional | readOnly: true | 头寸大小  
-leverage | string | Optional |  | 杠杆倍数，0代表全仓，正数代表逐仓  
-risk_limit | string | Optional |  | 风险限额  
-leverage_max | string | Optional | readOnly: true | 当前风险限额下，允许的最大杠杆倍数  
-maintenance_rate | string | Optional | readOnly: true | 风险限额的第一档维持保证金率要求  
-value | string | Optional | readOnly: true | 按结算币种标记价格计算的合约价值  
-margin | string | Optional |  | 保证金  
-entry_price | string | Optional | readOnly: true | 开仓价格  
-liq_price | string | Optional | readOnly: true | 爆仓价格  
-mark_price | string | Optional | readOnly: true | 合约当前标记价格  
-initial_margin | string | Optional | readOnly: true | 仓位占用的起始保证金，适用于统一账户  
-maintenance_margin | string | Optional | readOnly: true | 仓位所需的维持保证金，适用于统一账户  
-unrealised_pnl | string | Optional | readOnly: true | 未实现盈亏  
-realised_pnl | string | Optional | readOnly: true | 已实现盈亏  
-pnl_pnl | string | Optional | readOnly: true | 已实现盈亏-仓位盈亏  
-pnl_fund | string | Optional | readOnly: true | 已实现盈亏-资金费用  
-pnl_fee | string | Optional | readOnly: true | 已实现盈亏-手续费  
-history_pnl | string | Optional | readOnly: true | 已平仓的仓位总盈亏  
-last_close_pnl | string | Optional | readOnly: true | 最近一次平仓的盈亏  
-realised_point | string | Optional | readOnly: true | 点卡已实现盈亏  
-history_point | string | Optional | readOnly: true | 已平仓的点卡总盈亏  
-adl_ranking | integer | Optional | readOnly: true | 自动减仓排名，共1-5个等级，`1` 最高，`5` 最低，特殊情况 `6` 是没有持仓或在爆仓中  
-pending_orders | integer | Optional | readOnly: true | 当前未完成委托数量  
-close_order | object|null | Optional | nullable: true  
-readOnly: true | 当前平仓委托信息，如果没有平仓则为`null`  
-mode | string | Optional | enum: ["single","dual_long","dual_short"] | 持仓模式。包括：  
-  
-\- `single`: 单向持仓模式  
-\- `dual_long`: 双向持仓模式下的做多仓位  
-\- `dual_short`: 双向持仓模式下的做空仓位  
-cross_leverage_limit | string | Optional |  | 全仓模式下的杠杆倍数（即 `leverage` 为 0 时）  
-update_time | integer(int64) | Optional | readOnly: true | 最后更新时间  
-update_id | integer(int64) | Optional | readOnly: true | 更新id，仓位每更新一次，数值会+1  
-open_time | integer(int64) | Optional |  | 开仓时间  
-risk_limit_table | string | Optional | readOnly: true | 风险限额梯度表id  
-average_maintenance_rate | string | Optional | readOnly: true | 平均维持保证金率  
-  
-**close_order**
-
-当前平仓委托信息，如果没有平仓则为`null`
-
-类型 | 约束  
----|---  
-object|null | nullable: true  
-readOnly: true  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-id | integer(int64) | Optional |  | 委托ID  
-price | string | Optional |  | 委托价格  
-is_liq | boolean | Optional |  | 是否为强制平仓  
-      
-    
-    {
-      "user": 0,
-      "contract": "string",
-      "size": 0,
-      "leverage": "string",
-      "risk_limit": "string",
-      "leverage_max": "string",
-      "maintenance_rate": "string",
-      "value": "string",
-      "margin": "string",
-      "entry_price": "string",
-      "liq_price": "string",
-      "mark_price": "string",
-      "initial_margin": "string",
-      "maintenance_margin": "string",
-      "unrealised_pnl": "string",
-      "realised_pnl": "string",
-      "pnl_pnl": "string",
-      "pnl_fund": "string",
-      "pnl_fee": "string",
-      "history_pnl": "string",
-      "last_close_pnl": "string",
-      "realised_point": "string",
-      "history_point": "string",
-      "adl_ranking": 0,
-      "pending_orders": 0,
-      "close_order": {
-        "id": 0,
-        "price": "string",
-        "is_liq": true
-      },
-      "mode": "single",
-      "cross_leverage_limit": "string",
-      "update_time": 0,
-      "update_id": 0,
-      "open_time": 0,
-      "risk_limit_table": "string",
-      "average_maintenance_rate": "string"
-    }
-    
-    
-
-##  DeliveryOrder
-
-合约订单详情
-
-类型 | 约束  
----|---  
-object | required: ["contract","size"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-id | integer(int64) | Optional | readOnly: true | 合约订单 ID  
-user | integer | Optional | readOnly: true | 用户 ID  
-create_time | number(double) | Optional | readOnly: true | 订单创建时间  
-finish_time | number(double) | Optional | readOnly: true | 订单结束时间，未结束订单无此字段返回  
-finish_as | string | Optional | enum: ["filled","cancelled","liquidated","ioc","auto_deleveraged","reduce_only","position_closed","reduce_out","stp"]  
-readOnly: true | 结束方式，包括：  
-  
-\- filled: 完全成交  
-\- cancelled: 用户撤销  
-\- liquidated: 强制平仓撤销  
-\- ioc: 未立即完全成交，因为tif设置为ioc  
-\- auto_deleveraged: 自动减仓撤销  
-\- reduce_only: 增持仓位撤销，因为设置reduce_only或平仓  
-\- position_closed: 因为仓位平掉了，所以挂单被撤掉  
-\- reduce_out: 只减仓被排除的不容易成交的挂单  
-\- stp: 订单发生自成交限制而被撤销  
-status | string | Optional | enum: ["open","finished"]  
-readOnly: true | 订单状态。  
-  
-\- `open`: 等待处理  
-\- `finished`: 已结束的订单  
-contract | string | Required |  | 合约标识  
-size | integer(int64) | Required |  | 必选。交易数量，正数为买入，负数为卖出。平仓委托则设置为0。  
-iceberg | integer(int64) | Optional |  | 冰山委托显示数量。0为完全不隐藏。注意，隐藏部分成交按照taker收取手续费。  
-price | string | Optional |  | 委托价。价格为0并且`tif`为`ioc`，代表市价委托。  
-close | boolean | Optional | default: false  
-writeOnly: true | 设置为 true 的时候执行平仓操作，并且`size`应设置为0  
-is_close | boolean | Optional | readOnly: true | 是否为平仓委托。对应请求中的`close`。  
-reduce_only | boolean | Optional | default: false  
-writeOnly: true | 设置为 true 的时候，为只减仓委托  
-is_reduce_only | boolean | Optional | readOnly: true | 是否为只减仓委托。对应请求中的`reduce_only`。  
-is_liq | boolean | Optional | readOnly: true | 是否为强制平仓委托  
-tif | string | Optional | enum: ["gtc","ioc","poc","fok"]  
-default: "gtc" | Time in force 策略，市价单当前只支持 ioc 模式  
-  
-\- gtc: GoodTillCancelled  
-\- ioc: ImmediateOrCancelled，立即成交或者取消，只吃单不挂单  
-\- poc: PendingOrCancelled，被动委托，只挂单不吃单  
-\- fok: FillOrKill, 完全成交，或者完全取消  
-left | integer(int64) | Optional | readOnly: true | 未成交数量  
-fill_price | string | Optional | readOnly: true | 成交价  
-text | string | Optional |  | 订单自定义信息，用户可以用该字段设置自定义 ID，用户自定义字段必须满足以下条件：  
-  
-1\. 必须以 `t-` 开头  
-2\. 不计算 `t-` ，长度不能超过 28 字节  
-3\. 输入内容只能包含数字、字母、下划线(_)、中划线(-) 或者点(.)  
-  
-除用户自定义信息以外，以下为内部保留字段，标识订单来源:  
-  
-\- web: 网页  
-\- api: API 调用  
-\- app: 移动端  
-\- auto_deleveraging: 自动减仓  
-\- liquidation: ⽼经典模式仓位强制平仓  
-\- liq-xxx: a. 新经典模式仓位强制平仓，包含逐仓、单向全仓、双向全仓⾮对冲仓位强平。 b. 统⼀账户单币种保证金模式逐仓强制平仓  
-\- hedge-liq-xxx: 新经典模式双向全仓对冲部分强制平仓，即同时平多空仓位  
-\- pm_liquidate: 统⼀账户跨币种保证金模式强制平仓  
-\- comb_margin_liquidate: 统⼀账户组合保证金模式强制平仓  
-\- scm_liquidate: 统⼀账户单币种保证金模式仓位强制平仓  
-\- insurance: 保险  
-tkfr | string | Optional | readOnly: true | 吃单费率  
-mkfr | string | Optional | readOnly: true | 做单费率  
-refu | integer | Optional | readOnly: true | 推荐人用户 ID  
-auto_size | string | Optional | enum: ["close_long","close_short"]  
-writeOnly: true | 双仓模式下用于设置平仓的方向，`close_long` 平多头， `close_short` 平空头，需要同时设置 `size` 为 0  
-stp_id | integer | Optional | readOnly: true | 订单所属的`STP用户组`id，同一个`STP用户组`内用户之间的订单不允许发生自成交。  
-  
-1\. 如果撮合时两个订单的 `stp_id` 非 `0` 且相等，则不成交，而是根据 `taker` 的 `stp_act` 执行相应策略。  
-2\. 没有设置`STP用户组`成交的订单，`stp_id` 默认返回 `0`。  
-stp_act | string | Optional | enum: ["co","cn","cb","-"] | Self-Trading Prevention Action,用户可以用该字段设置自定义限制自成交策略。  
-  
-1\. 用户在设置加入`STP用户组`后，可以通过传递 `stp_act` 来限制用户发生自成交的策略，没有传递 `stp_act` 默认按照 `cn` 的策略。  
-2\. 用户在没有设置加入`STP用户组`时，传递 `stp_act` 参数会报错。  
-3\. 用户没有使用 `stp_act` 发生成交的订单，`stp_act` 返回 `-`。  
-  
-\- cn: Cancel newest,取消新订单，保留老订单  
-\- co: Cancel oldest,取消⽼订单，保留新订单  
-\- cb: Cancel both,新旧订单都取消  
-amend_text | string | Optional | readOnly: true | 用户修改订单时备注的信息  
+id | integer(int64) | Optional |  | 成交记录 ID  
+create_time | number(double) | Optional |  | 成交时间  
+create_time_ms | number(double) | Optional |  | 成交时间，保留 3 位小数的毫秒精度  
+contract | string | Optional |  | 合约标识  
+size | integer(int64) | Optional |  | 成交数量  
+price | string | Optional |  | 成交价格 (计价货币)  
+is_internal | boolean | Optional |  | 已废弃  
       
     
     {
       "id": 0,
-      "user": 0,
       "create_time": 0,
-      "finish_time": 0,
-      "finish_as": "filled",
-      "status": "open",
+      "create_time_ms": 0,
       "contract": "string",
       "size": 0,
-      "iceberg": 0,
       "price": "string",
-      "close": false,
-      "is_close": true,
-      "reduce_only": false,
-      "is_reduce_only": true,
-      "is_liq": true,
-      "tif": "gtc",
-      "left": 0,
-      "fill_price": "string",
-      "text": "string",
-      "tkfr": "string",
-      "mkfr": "string",
-      "refu": 0,
-      "auto_size": "close_long",
-      "stp_id": 0,
-      "stp_act": "co",
-      "amend_text": "string"
+      "is_internal": true
     }
     
     
 
-##  DeliverySettlement
+##  DeliveryMyTrade
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+id | integer(int64) | Optional |  | 成交记录 ID  
+create_time | number(double) | Optional |  | 成交时间  
+contract | string | Optional |  | 合约标识  
+order_id | string | Optional |  | 成交记录关联订单 ID  
+size | integer(int64) | Optional |  | 成交数量  
+close_size | integer(int64) | Optional |  | 平仓数量:  
+  
+close_size=0 && size＞0 开多  
+close_size=0 && size＜0 开空  
+close_size>0 && size>0 && size <= close_size 平空  
+close_size>0 && size>0 && size > close_size 平空且开多  
+close_size<0 && size<0 && size >= close_size 平多  
+close_size<0 && size<0 && size < close_size 平多且开空  
+price | string | Optional |  | 成交价格  
+role | string | Optional | enum: ["taker","maker"] | 成交角色， taker - 吃单, maker - 做单  
+text | string | Optional |  | 订单的自定义信息  
+fee | string | Optional |  | 成交手续费  
+point_fee | string | Optional |  | 成交点卡手续费  
+      
+    
+    {
+      "id": 0,
+      "create_time": 0,
+      "contract": "string",
+      "order_id": "string",
+      "size": 0,
+      "close_size": 0,
+      "price": "string",
+      "role": "taker",
+      "text": "string",
+      "fee": "string",
+      "point_fee": "string"
+    }
+    
+    
+
+##  TriggerOrderResponse
+
+TriggerOrderResponse
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+id | integer(int64) | Optional |  | 自动订单 ID  
+id_string | string | Optional | readOnly: true | 自动订单 ID 的字符串形式，与数值字段 `id` 表示同一笔订单，为 `id` 的十进制字符串，便于在 JavaScript 等环境中避免 int64 精度丢失。  
+前端展示订单编号或需要字符串类型唯一标识时建议使用本字段；与 `id` 一一对应。合约价格触发单相关 REST 与 `futures.orders`、`futures.autoorders` 等 WebSocket 推送中的同名字段含义一致。  
+      
+    
+    {
+      "id": 0,
+      "id_string": "string"
+    }
+    
+    
+
+##  DeliveryLiquidate
 
 类型 | 约束  
 ---|---  
@@ -6144,13 +6446,16 @@ object |
 ---|---|---|---|---  
 time | integer(int64) | Optional | readOnly: true | 强制平仓时间  
 contract | string | Optional | readOnly: true | 合约标识  
-leverage | string | Optional | readOnly: true | 杠杆倍数  
+leverage | string | Optional | readOnly: true | 杠杆倍数，公共接口无该字段返回  
 size | integer(int64) | Optional | readOnly: true | 仓位大小  
-margin | string | Optional | readOnly: true | 保证金  
-entry_price | string | Optional | readOnly: true | 平均开仓价  
-settle_price | string | Optional | readOnly: true | 结算价  
-profit | string | Optional | readOnly: true | 盈利  
-fee | string | Optional | readOnly: true | 结算费  
+margin | string | Optional | readOnly: true | 保证金，公共接口无该字段返回  
+entry_price | string | Optional | readOnly: true | 平均开仓价，公共接口无该字段返回  
+liq_price | string | Optional | readOnly: true | 强制平仓价，公共接口无该字段返回  
+mark_price | string | Optional | readOnly: true | 市场标记价，公共接口无该字段返回  
+order_id | integer(int64) | Optional | readOnly: true | 强平委托ID，公共接口无该字段返回  
+order_price | string | Optional | readOnly: true | 强平委托价  
+fill_price | string | Optional | readOnly: true | 强平委托吃单平均成交价  
+left | integer(int64) | Optional | readOnly: true | 强平委托挂单大小  
       
     
     {
@@ -6160,9 +6465,12 @@ fee | string | Optional | readOnly: true | 结算费
       "size": 0,
       "margin": "string",
       "entry_price": "string",
-      "settle_price": "string",
-      "profit": "string",
-      "fee": "string"
+      "liq_price": "string",
+      "mark_price": "string",
+      "order_id": 0,
+      "order_price": "string",
+      "fill_price": "string",
+      "left": 0
     }
     
     
@@ -6260,312 +6568,4 @@ orders_limit | integer | Optional |  | 最多挂单数量
       "config_change_time": 0,
       "in_delisting": true,
       "orders_limit": 0
-    }
-    
-    
-
-##  DeliveryLimitRiskTiers
-
-返回某个指定合同下,不同档位的风险限额配置
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-tier | integer(int) | Optional |  | 档位  
-risk_limit | string | Optional |  | 风险限额  
-initial_rate | string | Optional |  | 初始保证金率  
-maintenance_rate | string | Optional |  | 风险限额的第一档维持保证金率要求  
-leverage_max | string | Optional |  | 最大杠杆  
-contract | string | Optional |  | 市场,仅当市场分页请求时可见  
-deduction | string | Optional |  | 维持保证金速算扣减额  
-      
-    
-    {
-      "tier": 0,
-      "risk_limit": "string",
-      "initial_rate": "string",
-      "maintenance_rate": "string",
-      "leverage_max": "string",
-      "contract": "string",
-      "deduction": "string"
-    }
-    
-    
-
-##  DeliveryTicker
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-contract | string | Optional |  | 合约标识  
-last | string | Optional |  | 最新成交价  
-change_percentage | string | Optional |  | 涨跌百分比，跌用负数标识，如 -7.45  
-total_size | string | Optional |  | 当前合约总持仓量  
-low_24h | string | Optional |  | 最近24小时最低价  
-high_24h | string | Optional |  | 最近24小时最高价  
-volume_24h | string | Optional |  | 最近24小时成交总量  
-volume_24h_btc | string | Optional |  | 最近24小时成交总量，BTC单位(即将废弃，建议使用 `volume_24h_base`, `volume_24h_quote`, `volume_24h_settle`)  
-volume_24h_usd | string | Optional |  | 最近24小时成交总量，USD单位(即将废弃，建议使用 `volume_24h_base`, `volume_24h_quote`, `volume_24h_settle`)  
-volume_24h_base | string | Optional |  | 最近24小时成交量，以基础货币为单位  
-volume_24h_quote | string | Optional |  | 最近24小时成交量，以计价货币为单位  
-volume_24h_settle | string | Optional |  | 最近24小时成交量，以结算货币为单位  
-mark_price | string | Optional |  | 最近标记价格  
-funding_rate | string | Optional |  | 资金费率  
-funding_rate_indicative | string | Optional |  | 下一周期预测资金费率（已弃用，改用funding_rate）  
-index_price | string | Optional |  | 指数价格  
-quanto_base_rate | string | Optional |  | 已废弃  
-basis_rate | string | Optional |  | 基差率  
-basis_value | string | Optional |  | 基差数值  
-lowest_ask | string | Optional |  | 最新卖方最低价  
-lowest_size | string | Optional |  | 最新卖方最低价的挂单量  
-highest_bid | string | Optional |  | 最新买方最高价  
-highest_size | string | Optional |  | 最新买方最高价的挂单量  
-      
-    
-    {
-      "contract": "string",
-      "last": "string",
-      "change_percentage": "string",
-      "total_size": "string",
-      "low_24h": "string",
-      "high_24h": "string",
-      "volume_24h": "string",
-      "volume_24h_btc": "string",
-      "volume_24h_usd": "string",
-      "volume_24h_base": "string",
-      "volume_24h_quote": "string",
-      "volume_24h_settle": "string",
-      "mark_price": "string",
-      "funding_rate": "string",
-      "funding_rate_indicative": "string",
-      "index_price": "string",
-      "quanto_base_rate": "string",
-      "basis_rate": "string",
-      "basis_value": "string",
-      "lowest_ask": "string",
-      "lowest_size": "string",
-      "highest_bid": "string",
-      "highest_size": "string"
-    }
-    
-    
-
-##  DeliveryCandlestick
-
-每个时间粒度的 K 线数据
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-t | number(double) | Optional |  | 秒 s 精度的 Unix 时间戳  
-v | integer(int64) | Optional |  | 交易量，只有市场行情的 K 线数据里有该值 (合约张数)  
-c | string | Optional |  | 收盘价 (计价货币)  
-h | string | Optional |  | 最高价 (计价货币)  
-l | string | Optional |  | 最低价 (计价货币)  
-o | string | Optional |  | 开盘价 (计价货币)  
-      
-    
-    {
-      "t": 0,
-      "v": 0,
-      "c": "string",
-      "h": "string",
-      "l": "string",
-      "o": "string"
-    }
-    
-    
-
-##  InsuranceRecord
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-t | integer(int64) | Optional |  | 秒 s 精度的 Unix 时间戳  
-b | string | Optional |  | 保险基金余额  
-      
-    
-    {
-      "t": 0,
-      "b": "string"
-    }
-    
-    
-
-##  DeliveryTrade
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-id | integer(int64) | Optional |  | 成交记录 ID  
-create_time | number(double) | Optional |  | 成交时间  
-create_time_ms | number(double) | Optional |  | 成交时间，保留 3 位小数的毫秒精度  
-contract | string | Optional |  | 合约标识  
-size | integer(int64) | Optional |  | 成交数量  
-price | string | Optional |  | 成交价格 (计价货币)  
-is_internal | boolean | Optional |  | 已废弃  
-      
-    
-    {
-      "id": 0,
-      "create_time": 0,
-      "create_time_ms": 0,
-      "contract": "string",
-      "size": 0,
-      "price": "string",
-      "is_internal": true
-    }
-    
-    
-
-##  DeliveryMyTrade
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-id | integer(int64) | Optional |  | 成交记录 ID  
-create_time | number(double) | Optional |  | 成交时间  
-contract | string | Optional |  | 合约标识  
-order_id | string | Optional |  | 成交记录关联订单 ID  
-size | integer(int64) | Optional |  | 成交数量  
-close_size | integer(int64) | Optional |  | 平仓数量:  
-  
-close_size=0 && size＞0 开多  
-close_size=0 && size＜0 开空  
-close_size>0 && size>0 && size <= close_size 平空  
-close_size>0 && size>0 && size > close_size 平空且开多  
-close_size<0 && size<0 && size >= close_size 平多  
-close_size<0 && size<0 && size < close_size 平多且开空  
-price | string | Optional |  | 成交价格  
-role | string | Optional | enum: ["taker","maker"] | 成交角色， taker - 吃单, maker - 做单  
-text | string | Optional |  | 订单的自定义信息  
-fee | string | Optional |  | 成交手续费  
-point_fee | string | Optional |  | 成交点卡手续费  
-      
-    
-    {
-      "id": 0,
-      "create_time": 0,
-      "contract": "string",
-      "order_id": "string",
-      "size": 0,
-      "close_size": 0,
-      "price": "string",
-      "role": "taker",
-      "text": "string",
-      "fee": "string",
-      "point_fee": "string"
-    }
-    
-    
-
-##  DeliveryOrderBook
-
-类型 | 约束  
----|---  
-object | required: ["asks","bids"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-id | integer(int64) | Optional |  | 深度更新 ID，深度每发生一次变化，该 ID 加 1，只有设置 `with_id=true` 时才返回  
-current | number(double) | Optional |  | 接口数据返回时间戳  
-update | number(double) | Optional |  | 深度变化时间戳  
-asks | array | Required |  | 卖方深度列表  
-bids | array | Required |  | 买方深度列表  
-  
-**asks**
-
-卖方深度列表
-
-类型 | 约束  
----|---  
-array |   
-  
-**asks / items**
-
-DeliveryOrderBookItem
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-p | string | Optional |  | 价格 (计价货币)  
-s | integer(int64) | Optional |  | 数量  
-  
-**bids**
-
-买方深度列表
-
-类型 | 约束  
----|---  
-array |   
-  
-**bids / items**
-
-DeliveryOrderBookItem
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-p | string | Optional |  | 价格 (计价货币)  
-s | integer(int64) | Optional |  | 数量  
-      
-    
-    {
-      "id": 0,
-      "current": 0,
-      "update": 0,
-      "asks": [
-        {
-          "p": "string",
-          "s": 0
-        }
-      ],
-      "bids": [
-        {
-          "p": "string",
-          "s": 0
-        }
-      ]
     }

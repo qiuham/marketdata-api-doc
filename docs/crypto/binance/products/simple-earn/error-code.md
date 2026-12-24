@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/simple-earn/error-code
 api_type: Guide
-updated_at: 2026-12-23 18:30:51.698714
+updated_at: 2026-12-24 18:29:46.327759
 ---
 
 # Error Codes

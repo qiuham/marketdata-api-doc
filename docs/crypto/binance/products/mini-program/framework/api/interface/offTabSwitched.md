@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/interface/offTabSwitched
 api_type: Guide
-updated_at: 2026-12-23 18:48:32.232393
+updated_at: 2026-12-24 18:48:20.332408
 ---
 
 # bn.offTabSwitched

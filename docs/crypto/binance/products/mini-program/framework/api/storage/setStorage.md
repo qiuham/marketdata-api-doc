@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/storage/setStorage
 api_type: Guide
-updated_at: 2026-12-23 18:45:43.302086
+updated_at: 2026-12-24 18:45:28.845310
 ---
 
 # bn.setStorage

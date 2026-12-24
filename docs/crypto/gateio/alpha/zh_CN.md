@@ -2,15 +2,15 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/alpha/zh_CN
 api_type: Trading
-updated_at: 2026-12-23 19:00:56.483185
+updated_at: 2026-12-24 19:02:55.040861
 ---
 
-# Gate Alpha API v1.1.1
+# Gate Alpha API v1.1.2
 
 * Python 
   * Shell 
 
-v1.1.1 · Stable
+v1.1.2 · Stable
 
 
 APIv4 提供 Alpha 服务的API, 接口默认限流200r/10s
@@ -47,7 +47,7 @@ APIv4 提供 Alpha 服务的API, 接口默认限流200r/10s
 
 ##  关于Alpha账户
 
-Alpha账户是Gate.io推出的专业交易账户类型，提供专门的资产管理和交易功能。Alpha账户API提供了完整的账户查询、资产流水、询价下单等功能。
+Alpha 账户 API 仅支持查询。你可以查看账户资产和流水、订单列表与详情，以及币种、代币和行情信息。
 
 ##  技术支持
 
@@ -70,6 +70,12 @@ DANGER
 即使是提交问题，也切勿将API key信息提交给客服及他人，否则会有严重的资产风险。如果已经不小心泄漏，请将已有API删除并重新生成。
 
 #  变更日志
+
+**v1.1.2**
+
+2026-12-24
+
+  * 移除 Alpha 询价接口 `POST /alpha/quote` 和下单接口 `POST /alpha/orders`。仍可使用 `GET /alpha/orders` 查询订单列表，使用 `GET /alpha/order` 查询单个订单。
 
 **v1.1.1**
 
@@ -110,7 +116,7 @@ Gate 数据中心位于 AWS 日本东京 (ap-northeast-1) 地区。
 
 接口概览接口分类 | 分类链接 | 概述  
 ---|---|---  
-host + `/api/v4/alpha/*` | Alpha账户接口 | Alpha账户资产查询、流水、交易等功能  
+host + `/api/v4/alpha/*` | Alpha 账户接口 | 查询账户资产、流水、订单、币种和行情  
   
 ##  Alpha账户特点
 
@@ -118,27 +124,26 @@ Alpha账户是Gate.io推出的专业交易账户类型，具有以下特点：
 
   * 专业的资产管理功能
   * 独立的账户体系
-  * 专门的询价和交易机制
   * 完整的资产流水记录
 
 ##  使用说明
 
-使用Alpha账户API前，请确保：
+查询资产、流水或订单需要 Alpha 账户和具有相应权限的 API Key。请使用对应的 Secret Key 为每次请求签名。查询币种、行情和代币信息无需签名。
 
-  1. 您已开通Alpha账户
-  2. 已获得相应的API权限
-  3. 了解Alpha账户的交易规则和限制
+调用 `GET /alpha/order` 查询订单详情时，必须传入查询参数 `order_id`。如果不知道订单号，先调用 `GET /alpha/orders` 查询订单列表，再取目标订单的 `order_id` 字符串查询详情。
 
 ##  接口分类
 
-Alpha账户API主要包含以下功能模块：
-
-  * **账户查询** ：查询Alpha账户的资产状况
-  * **资产流水** ：查询账户资产变动记录
-  * **询价交易** ：获取报价并进行交易
-  * **订单管理** ：查询和管理交易订单
-  * **币种信息** ：查询支持的币种和价格信息
-
+接口分类接口 | 用途 | 需要签名  
+---|---|---  
+`GET /alpha/accounts` | 查询账户资产 | 是  
+`GET /alpha/account_book` | 查询账户流水，须传入起始时间 `from` | 是  
+`GET /alpha/orders` | 查询订单列表，可选填筛选和分页参数 | 是  
+`GET /alpha/order` | 按 `order_id` 查询单个订单的详情 | 是  
+`GET /alpha/currencies` | 查询支持的币种及其 Alpha 币种 ID | 否  
+`GET /alpha/tickers` | 查询币种行情 | 否  
+`GET /alpha/tokens` | 按链、发射平台或合约地址查询代币信息 | 否  
+  
 #  认证
 
 ##  生成 API key
@@ -648,8 +653,8 @@ WARNING
     import hashlib
     import hmac
     
-    host = "//"
-    prefix = "//"
+    host = "https://api.gateio.ws"
+    prefix = "/api/v4"
     headers = {'Accept': 'application/json', 'Content-Type': 'application/json'}
     
     url = '/alpha/accounts'
@@ -665,8 +670,8 @@ WARNING
     
     key="YOUR_API_KEY"
     secret="YOUR_API_SECRET"
-    host="//"
-    prefix="//"
+    host="https://api.gateio.ws"
+    prefix="/api/v4"
     method="GET"
     url="/alpha/accounts"
     query_param=""
@@ -762,8 +767,8 @@ WARNING
     import hashlib
     import hmac
     
-    host = "//"
-    prefix = "//"
+    host = "https://api.gateio.ws"
+    prefix = "/api/v4"
     headers = {'Accept': 'application/json', 'Content-Type': 'application/json'}
     
     url = '/alpha/account_book'
@@ -779,8 +784,8 @@ WARNING
     
     key="YOUR_API_KEY"
     secret="YOUR_API_SECRET"
-    host="//"
-    prefix="//"
+    host="https://api.gateio.ws"
+    prefix="/api/v4"
     method="GET"
     url="/alpha/account_book"
     query_param="from=0"
@@ -810,377 +815,6 @@ WARNING
         "balance": "4.59316525194"
       }
     ]
-    
-
-##  Alpha 询价接口🔒 需要认证
-
-POST`/alpha/quote`
-
-POST `/alpha/quote`
-
-_Alpha 询价接口_
-
-询价接口返回的quote_id存在一分钟有效期，需要在一分钟内进行下单，超时需要重新询价,限流单个用户10r/s.
-
-### 参数
-
-参数名称 | 位置 | 类型 | 必选 | 描述  
----|---|---|---|---  
-body | body | QuoteRequest | 是 |   
-currency | body | string | 是 | Alpha 币种 ID，例如 USDS02b5a8dd2f59a098，不是展示符号 USDS。先不传 currency 调用 GET /alpha/currencies，按 name、chain 和 address 确认币种，使用返回的 currency 字段；列表可通过 page 和 limit 分页。  
-side | body | string | 是 | 买单或者卖单  
-\- buy  
-\- sell  
-  
-amount | body | string | 是 | 交易数量   
-\- `side` : `buy` 指代计价货币，指`USDT`  
-\- `side` : `sell` 指代交易货币  
-  
-gas_mode | body | string | 是 | 交易模式 影响滑点选择  
-\- `speed` : 智能模式  
-\- `custom` : 自定义, 会使用 `slippage`  
-  
-slippage | body | string | 否 | 滑点 10是浮动10%  
-  
-####  详细描述
-
-** side**: 买单或者卖单  
-\- buy  
-\- sell  
-
-** amount**: 交易数量   
-\- `side` : `buy` 指代计价货币，指`USDT`  
-\- `side` : `sell` 指代交易货币  
-
-** gas_mode**: 交易模式 影响滑点选择  
-\- `speed` : 智能模式  
-\- `custom` : 自定义, 会使用 `slippage`  
-
-####  请求体结构
-
-询价请求
-
-请求体结构类型 | 约束  
----|---  
-QuoteRequest | required: ["currency","side","amount","gas_mode"]  
-  
-**属性**
-
-请求体结构名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-currency | string | Required |  | Alpha 币种 ID，例如 USDS02b5a8dd2f59a098，不是展示符号 USDS。先不传 currency 调用 GET /alpha/currencies，按 name、chain 和 address 确认币种，使用返回的 currency 字段；列表可通过 page 和 limit 分页。  
-side | string | Required |  | 买单或者卖单  
-\- buy  
-\- sell  
-amount | string | Required |  | 交易数量   
-\- `side` : `buy` 指代计价货币，指`USDT`  
-\- `side` : `sell` 指代交易货币  
-gas_mode | string | Required |  | 交易模式 影响滑点选择  
-\- `speed` : 智能模式  
-\- `custom` : 自定义, 会使用 `slippage`  
-slippage | string | Optional |  | 滑点 10是浮动10%  
-  
-### 返回
-
-返回状态码 | 含义 | 描述 | 格式  
----|---|---|---  
-200 | [OK ](https://tools.ietf.org/html/rfc7231#section-6.3.1) | 询价成功 | QuoteResponse  
-  
-### 返回格式
-
-状态码 **200**
-
-询价返回
-
-类型 | 约束  
----|---  
-QuoteResponse |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-quote_id | string | Optional |  | 询价id 用于下单使用1分钟内有效  
-min_amount | string | Optional |  | 最小下单量  
-max_amount | string | Optional |  | 最大下单量  
-price | string | Optional |  | 币价格，U本位  
-slippage | string | Optional |  | 滑点  
-estimate_gas_fee_amount_usdt | string | Optional |  | 预估网络费 U本位  
-order_fee | string | Optional |  | 交易手续费  
-target_token_min_amount | string | Optional |  | 最小获得数量  
-target_token_max_amount | string | Optional |  | 最大获得数量  
-error_type | integer(int32) | Optional |  | 失败类型  
-\- `0` : 成功  
-\- `1` : 超过最大值  
-\- `2` : 低于最小值  
-  
-WARNING
-
-该请求需要 API key 和 secret 认证
-
-示例代码
-    
-    
-    # coding: utf-8
-    import requests
-    import time
-    import hashlib
-    import hmac
-    
-    host = "//"
-    prefix = "//"
-    headers = {'Accept': 'application/json', 'Content-Type': 'application/json'}
-    
-    url = '/alpha/quote'
-    query_param = ''
-    body='{"currency":"memeboxELON","side":"buy","amount":"324","gas_mode":"custom","slippage":"10"}'
-    # `gen_sign` 的实现参考认证一章
-    sign_headers = gen_sign('POST', prefix + url, query_param, body)
-    headers.update(sign_headers)
-    r = requests.request('POST', host + prefix + url, headers=headers, data=body)
-    print(r.json())
-    
-    
-    
-    
-    key="YOUR_API_KEY"
-    secret="YOUR_API_SECRET"
-    host="//"
-    prefix="//"
-    method="POST"
-    url="/alpha/quote"
-    query_param=""
-    body_param='{"currency":"memeboxELON","side":"buy","amount":"324","gas_mode":"custom","slippage":"10"}'
-    timestamp=$(date +%s)
-    body_hash=$(printf "$body_param" | openssl sha512 | awk '{print $NF}')
-    sign_string="$method\n$prefix$url\n$query_param\n$body_hash\n$timestamp"
-    sign=$(printf "$sign_string" | openssl sha512 -hmac "$secret" | awk '{print $NF}')
-    
-    full_url="$host$prefix$url"
-    curl -X $method $full_url -d "$body_param" -H "Content-Type: application/json" \
-        -H "Timestamp: $timestamp" -H "KEY: $key" -H "SIGN: $sign"
-    
-    
-
-> 请求体示例
-    
-    
-    {
-      "currency": "memeboxELON",
-      "side": "buy",
-      "amount": "324",
-      "gas_mode": "custom",
-      "slippage": "10"
-    }
-    
-
-> 返回示例
-
-> 200 返回
-    
-    
-    {
-      "quote_id": "12345678",
-      "min_amount": "0.1",
-      "max_amount": "1000:0.0",
-      "price": "11.666",
-      "slippage": "11.666",
-      "estimate_gas_fee_amount_usdt": "$0.04",
-      "order_fee": "$0",
-      "target_token_min_amount": "500.6",
-      "target_token_max_amount": "666.6",
-      "error_type": 0
-    }
-    
-
-##  Alpha 下单接口🔒 需要认证
-
-POST`/alpha/orders`
-
-POST `/alpha/orders`
-
-_Alpha 下单接口_
-
-下单接口,限流单个用户5r/s.
-
-### 参数
-
-参数名称 | 位置 | 类型 | 必选 | 描述  
----|---|---|---|---  
-body | body | PlaceOrderRequest | 是 |   
-currency | body | string | 是 | Alpha 币种 ID，例如 USDS02b5a8dd2f59a098，不是展示符号 USDS。先不传 currency 调用 GET /alpha/currencies，按 name、chain 和 address 确认币种，使用返回的 currency 字段；列表可通过 page 和 limit 分页。  
-side | body | string | 是 | 买单或者卖单  
-\- buy  
-\- sell  
-  
-amount | body | string | 是 | 交易数量   
-\- `side` : `buy` 指代计价货币，指`USDT`  
-\- `side` : `sell` 指代交易货币  
-  
-gas_mode | body | string | 是 | 交易模式 影响滑点选择  
-\- `speed` : 智能模式  
-\- `custom` : 自定义, 会使用 `slippage`  
-  
-slippage | body | string | 否 | 滑点百分比，"10" 表示 10%。  
-quote_id | body | string | 是 | 询价返回的quote_id  
-  
-####  详细描述
-
-** side**: 买单或者卖单  
-\- buy  
-\- sell  
-
-** amount**: 交易数量   
-\- `side` : `buy` 指代计价货币，指`USDT`  
-\- `side` : `sell` 指代交易货币  
-
-** gas_mode**: 交易模式 影响滑点选择  
-\- `speed` : 智能模式  
-\- `custom` : 自定义, 会使用 `slippage`  
-
-####  请求体结构
-
-下单请求
-
-请求体结构类型 | 约束  
----|---  
-PlaceOrderRequest | required: ["currency","side","amount","gas_mode","quote_id"]  
-  
-**属性**
-
-请求体结构名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-currency | string | Required |  | Alpha 币种 ID，例如 USDS02b5a8dd2f59a098，不是展示符号 USDS。先不传 currency 调用 GET /alpha/currencies，按 name、chain 和 address 确认币种，使用返回的 currency 字段；列表可通过 page 和 limit 分页。  
-side | string | Required |  | 买单或者卖单  
-\- buy  
-\- sell  
-amount | string | Required |  | 交易数量   
-\- `side` : `buy` 指代计价货币，指`USDT`  
-\- `side` : `sell` 指代交易货币  
-gas_mode | string | Required |  | 交易模式 影响滑点选择  
-\- `speed` : 智能模式  
-\- `custom` : 自定义, 会使用 `slippage`  
-slippage | string | Optional |  | 滑点百分比，"10" 表示 10%。  
-quote_id | string | Required |  | 询价返回的quote_id  
-  
-### 返回
-
-返回状态码 | 含义 | 描述 | 格式  
----|---|---|---  
-200 | [OK ](https://tools.ietf.org/html/rfc7231#section-6.3.1) | 下单成功 | PlaceOrderResponse  
-  
-### 返回格式
-
-状态码 **200**
-
-下单返回
-
-类型 | 约束  
----|---  
-PlaceOrderResponse |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-order_id | string | Optional |  | 订单id  
-status | integer(int32) | Optional |  | 订单状态  
-\- `0` : 全部  
-\- `1` : 处理中  
-\- `2` : 成功  
-\- `3` : 失败  
-\- `4` : 已取消  
-\- `5` : 买入下单后还未转账完成  
-\- `6` : 取消订单未转账  
-side | string | Optional |  | 买单或者卖单  
-\- buy  
-\- sell  
-gas_mode | string | Optional |  | 交易模式 影响滑点选择  
-\- `speed` : 智能模式  
-\- `custom` : 自定义, 会使用 `slippage`  
-create_time | integer(int64) | Optional |  | 创建时间 (时间戳)  
-amount | string | Optional |  | 交易数量   
-\- `side` : `buy` 指代计价货币，指`USDT`  
-\- `side` : `sell` 指代交易货币  
-token_address | string | Optional |  | 币地址  
-chain | string | Optional |  | 链名  
-  
-WARNING
-
-该请求需要 API key 和 secret 认证
-
-示例代码
-    
-    
-    # coding: utf-8
-    import requests
-    import time
-    import hashlib
-    import hmac
-    
-    host = "//"
-    prefix = "//"
-    headers = {'Accept': 'application/json', 'Content-Type': 'application/json'}
-    
-    url = '/alpha/orders'
-    query_param = ''
-    body='{"currency":"memeboxELON","side":"buy","amount":"324","gas_mode":"custom","slippage":"10","quote_id":"12345678"}'
-    # `gen_sign` 的实现参考认证一章
-    sign_headers = gen_sign('POST', prefix + url, query_param, body)
-    headers.update(sign_headers)
-    r = requests.request('POST', host + prefix + url, headers=headers, data=body)
-    print(r.json())
-    
-    
-    
-    
-    key="YOUR_API_KEY"
-    secret="YOUR_API_SECRET"
-    host="//"
-    prefix="//"
-    method="POST"
-    url="/alpha/orders"
-    query_param=""
-    body_param='{"currency":"memeboxELON","side":"buy","amount":"324","gas_mode":"custom","slippage":"10","quote_id":"12345678"}'
-    timestamp=$(date +%s)
-    body_hash=$(printf "$body_param" | openssl sha512 | awk '{print $NF}')
-    sign_string="$method\n$prefix$url\n$query_param\n$body_hash\n$timestamp"
-    sign=$(printf "$sign_string" | openssl sha512 -hmac "$secret" | awk '{print $NF}')
-    
-    full_url="$host$prefix$url"
-    curl -X $method $full_url -d "$body_param" -H "Content-Type: application/json" \
-        -H "Timestamp: $timestamp" -H "KEY: $key" -H "SIGN: $sign"
-    
-    
-
-> 请求体示例
-    
-    
-    {
-      "currency": "memeboxELON",
-      "side": "buy",
-      "amount": "324",
-      "gas_mode": "custom",
-      "slippage": "10",
-      "quote_id": "12345678"
-    }
-    
-
-> 返回示例
-
-> 200 返回
-    
-    
-    {
-      "order_id": "12345678",
-      "status": 1,
-      "side": "buy",
-      "gas_mode": "custom",
-      "create_time": 1749468580,
-      "amount": "324",
-      "token_address": "string",
-      "chain": "ETH"
-    }
     
 
 ##  Alpha 查询订单列表接口🔒 需要认证
@@ -1245,7 +879,7 @@ array |
   
 **items**
 
-下单返回
+订单详情
 
 类型 | 约束  
 ---|---  
@@ -1293,8 +927,8 @@ WARNING
     import hashlib
     import hmac
     
-    host = "//"
-    prefix = "//"
+    host = "https://api.gateio.ws"
+    prefix = "/api/v4"
     headers = {'Accept': 'application/json', 'Content-Type': 'application/json'}
     
     url = '/alpha/orders'
@@ -1310,8 +944,8 @@ WARNING
     
     key="YOUR_API_KEY"
     secret="YOUR_API_SECRET"
-    host="//"
-    prefix="//"
+    host="https://api.gateio.ws"
+    prefix="/api/v4"
     method="GET"
     url="/alpha/orders"
     query_param=""
@@ -1375,7 +1009,7 @@ order_id | 请求参数 | string | 是 | 订单id
 
 状态码 **200**
 
-下单返回
+订单详情
 
 类型 | 约束  
 ---|---  
@@ -1423,8 +1057,8 @@ WARNING
     import hashlib
     import hmac
     
-    host = "//"
-    prefix = "//"
+    host = "https://api.gateio.ws"
+    prefix = "/api/v4"
     headers = {'Accept': 'application/json', 'Content-Type': 'application/json'}
     
     url = '/alpha/order'
@@ -1440,8 +1074,8 @@ WARNING
     
     key="YOUR_API_KEY"
     secret="YOUR_API_SECRET"
-    host="//"
-    prefix="//"
+    host="https://api.gateio.ws"
+    prefix="/api/v4"
     method="GET"
     url="/alpha/order"
     query_param="order_id=fdaf12321"
@@ -1542,8 +1176,8 @@ status | integer(int32) | Optional |  | 币种交易状态
     # coding: utf-8
     import requests
     
-    host = "//"
-    prefix = "//"
+    host = "https://api.gateio.ws"
+    prefix = "/api/v4"
     headers = {'Accept': 'application/json', 'Content-Type': 'application/json'}
     
     url = '/alpha/currencies'
@@ -1554,7 +1188,7 @@ status | integer(int32) | Optional |  | 币种交易状态
     
     
     
-    curl -X GET /alpha/currencies \
+    curl -X GET https://api.gateio.ws/api/v4/alpha/currencies \
       -H 'Accept: application/json'
     
     
@@ -1635,8 +1269,8 @@ market_cap | string | Optional |  | 币种当前市值
     # coding: utf-8
     import requests
     
-    host = "//"
-    prefix = "//"
+    host = "https://api.gateio.ws"
+    prefix = "/api/v4"
     headers = {'Accept': 'application/json', 'Content-Type': 'application/json'}
     
     url = '/alpha/tickers'
@@ -1647,7 +1281,7 @@ market_cap | string | Optional |  | 币种当前市值
     
     
     
-    curl -X GET /alpha/tickers \
+    curl -X GET https://api.gateio.ws/api/v4/alpha/tickers \
       -H 'Accept: application/json'
     
     
@@ -1784,8 +1418,8 @@ status | integer(int32) | Optional |  | 币种交易状态
     # coding: utf-8
     import requests
     
-    host = "//"
-    prefix = "//"
+    host = "https://api.gateio.ws"
+    prefix = "/api/v4"
     headers = {'Accept': 'application/json', 'Content-Type': 'application/json'}
     
     url = '/alpha/tokens'
@@ -1796,7 +1430,7 @@ status | integer(int32) | Optional |  | 币种交易状态
     
     
     
-    curl -X GET /alpha/tokens \
+    curl -X GET https://api.gateio.ws/api/v4/alpha/tokens \
       -H 'Accept: application/json'
     
     
@@ -1879,86 +1513,9 @@ balance | string(string) | Optional |  | 变更后余额
     
     
 
-##  QuoteRequest
-
-询价请求
-
-类型 | 约束  
----|---  
-object | required: ["currency","side","amount","gas_mode"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-currency | string | Required |  | Alpha 币种 ID，例如 USDS02b5a8dd2f59a098，不是展示符号 USDS。先不传 currency 调用 GET /alpha/currencies，按 name、chain 和 address 确认币种，使用返回的 currency 字段；列表可通过 page 和 limit 分页。  
-side | string | Required |  | 买单或者卖单  
-\- buy  
-\- sell  
-amount | string | Required |  | 交易数量   
-\- `side` : `buy` 指代计价货币，指`USDT`  
-\- `side` : `sell` 指代交易货币  
-gas_mode | string | Required |  | 交易模式 影响滑点选择  
-\- `speed` : 智能模式  
-\- `custom` : 自定义, 会使用 `slippage`  
-slippage | string | Optional |  | 滑点 10是浮动10%  
-      
-    
-    {
-      "currency": "string",
-      "side": "string",
-      "amount": "string",
-      "gas_mode": "string",
-      "slippage": "string"
-    }
-    
-    
-
-##  QuoteResponse
-
-询价返回
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-quote_id | string | Optional |  | 询价id 用于下单使用1分钟内有效  
-min_amount | string | Optional |  | 最小下单量  
-max_amount | string | Optional |  | 最大下单量  
-price | string | Optional |  | 币价格，U本位  
-slippage | string | Optional |  | 滑点  
-estimate_gas_fee_amount_usdt | string | Optional |  | 预估网络费 U本位  
-order_fee | string | Optional |  | 交易手续费  
-target_token_min_amount | string | Optional |  | 最小获得数量  
-target_token_max_amount | string | Optional |  | 最大获得数量  
-error_type | integer(int32) | Optional |  | 失败类型  
-\- `0` : 成功  
-\- `1` : 超过最大值  
-\- `2` : 低于最小值  
-      
-    
-    {
-      "quote_id": "string",
-      "min_amount": "string",
-      "max_amount": "string",
-      "price": "string",
-      "slippage": "string",
-      "estimate_gas_fee_amount_usdt": "string",
-      "order_fee": "string",
-      "target_token_min_amount": "string",
-      "target_token_max_amount": "string",
-      "error_type": 0
-    }
-    
-    
-
 ##  OrderResponse
 
-下单返回
+订单详情
 
 类型 | 约束  
 ---|---  
@@ -2008,91 +1565,6 @@ create_time | integer(int64) | Optional |  | 创建时间（时间戳）
       "transaction_fee": "string",
       "failed_reason": "string",
       "create_time": 0
-    }
-    
-    
-
-##  PlaceOrderRequest
-
-下单请求
-
-类型 | 约束  
----|---  
-object | required: ["currency","side","amount","gas_mode","quote_id"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-currency | string | Required |  | Alpha 币种 ID，例如 USDS02b5a8dd2f59a098，不是展示符号 USDS。先不传 currency 调用 GET /alpha/currencies，按 name、chain 和 address 确认币种，使用返回的 currency 字段；列表可通过 page 和 limit 分页。  
-side | string | Required |  | 买单或者卖单  
-\- buy  
-\- sell  
-amount | string | Required |  | 交易数量   
-\- `side` : `buy` 指代计价货币，指`USDT`  
-\- `side` : `sell` 指代交易货币  
-gas_mode | string | Required |  | 交易模式 影响滑点选择  
-\- `speed` : 智能模式  
-\- `custom` : 自定义, 会使用 `slippage`  
-slippage | string | Optional |  | 滑点百分比，"10" 表示 10%。  
-quote_id | string | Required |  | 询价返回的quote_id  
-      
-    
-    {
-      "currency": "string",
-      "side": "string",
-      "amount": "string",
-      "gas_mode": "string",
-      "slippage": "string",
-      "quote_id": "string"
-    }
-    
-    
-
-##  PlaceOrderResponse
-
-下单返回
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-order_id | string | Optional |  | 订单id  
-status | integer(int32) | Optional |  | 订单状态  
-\- `0` : 全部  
-\- `1` : 处理中  
-\- `2` : 成功  
-\- `3` : 失败  
-\- `4` : 已取消  
-\- `5` : 买入下单后还未转账完成  
-\- `6` : 取消订单未转账  
-side | string | Optional |  | 买单或者卖单  
-\- buy  
-\- sell  
-gas_mode | string | Optional |  | 交易模式 影响滑点选择  
-\- `speed` : 智能模式  
-\- `custom` : 自定义, 会使用 `slippage`  
-create_time | integer(int64) | Optional |  | 创建时间 (时间戳)  
-amount | string | Optional |  | 交易数量   
-\- `side` : `buy` 指代计价货币，指`USDT`  
-\- `side` : `sell` 指代交易货币  
-token_address | string | Optional |  | 币地址  
-chain | string | Optional |  | 链名  
-      
-    
-    {
-      "order_id": "string",
-      "status": 0,
-      "side": "string",
-      "gas_mode": "string",
-      "create_time": 0,
-      "amount": "string",
-      "token_address": "string",
-      "chain": "string"
     }
     
     

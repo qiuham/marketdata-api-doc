@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/get-self-clearing-subtrader-groups'
-updated_at: 2026-12-23
+updated_at: 2026-12-24
 ---
 
 # Get Self-Clearing Subtrader Groups

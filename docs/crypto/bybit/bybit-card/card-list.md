@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/bybit-card/card-list
 api_type: REST
-updated_at: 2026-12-23 18:56:15.700542
+updated_at: 2026-12-24 18:56:25.750753
 ---
 
 # Query Card List

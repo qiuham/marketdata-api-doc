@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN/flash-swap
 api_type: REST
-updated_at: 2026-12-23 19:02:09.627412
+updated_at: 2026-12-24 19:04:07.855232
 ---
 
 # Flash_swap
@@ -868,66 +868,31 @@ message | string | Required |  | 错误信息
 
 #  模型
 
-##  FlashSwapPreviewRequest
+##  FlashSwapOrderRequest
 
 创建闪兑订单参数
 
 类型 | 约束  
 ---|---  
-object | required: ["sell_currency","buy_currency"]  
+object | required: ["preview_id","sell_currency","sell_amount","buy_currency","buy_amount"]  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-sell_currency | string | Required |  | 卖出的资产名称，  
-根据接口`查询支持闪兑的所有交易对列表 GET /flash_swap/currency_pairs`获取  
-sell_amount | string | Optional |  | 卖出的资产数量，  
-`sell_amount`和`buy_amount`二选一必填  
-buy_currency | string | Required |  | 买入的资产名称，  
-根据接口`查询支持闪兑的所有交易对列表 GET /flash_swap/currency_pairs`获取  
-buy_amount | string | Optional |  | 买入的资产数量，  
-`sell_amount`和`buy_amount`二选一必填  
+preview_id | string | Required |  | 预览结果id  
+sell_currency | string | Required |  | 卖出的资产名称，根据接口`查询支持闪兑的所有交易对列表 GET /flash_swap/currency_pairs`获取  
+sell_amount | string | Required |  | 卖出的资产数量(根据预览结果)  
+buy_currency | string | Required |  | 买入的资产名称，根据接口`查询支持闪兑的所有交易对列表 GET /flash_swap/currency_pairs`获取  
+buy_amount | string | Required |  | 买入的资产数量(根据预览结果)  
       
     
     {
+      "preview_id": "string",
       "sell_currency": "string",
       "sell_amount": "string",
       "buy_currency": "string",
       "buy_amount": "string"
-    }
-    
-    
-
-##  FlashSwapCurrencyPair
-
-查询闪兑的交易对列表
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-currency_pair | string | Optional | readOnly: true | 交易对 ， `BTC_USDT` 表示卖`BTC`买`USDT`  
-sell_currency | string | Optional | readOnly: true | 卖出币种  
-buy_currency | string | Optional | readOnly: true | 买入币种  
-sell_min_amount | string | Optional | readOnly: true | 卖出最小数量  
-sell_max_amount | string | Optional | readOnly: true | 卖出最大数量  
-buy_min_amount | string | Optional | readOnly: true | 买入最小数量  
-buy_max_amount | string | Optional | readOnly: true | 买入最大数量  
-      
-    
-    {
-      "currency_pair": "string",
-      "sell_currency": "BTC",
-      "buy_currency": "USDT",
-      "sell_min_amount": "0.00001",
-      "sell_max_amount": "100",
-      "buy_min_amount": "10",
-      "buy_max_amount": "10000000"
     }
     
     
@@ -979,6 +944,105 @@ FlashSwapV1CurrencyPair | required: ["market","sell_asset","sell_min_amount","se
           "buy_max_amount": "string"
         }
       ]
+    }
+    
+    
+
+##  FlashSwapOrderPreview
+
+闪兑订单预览
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+preview_id | string | Optional |  | 预览结果id  
+sell_currency | string | Optional |  | 卖出的资产名称，  
+根据接口`查询支持闪兑的货币列表 GET /flash_swap/currencies`获取  
+sell_amount | string | Optional |  | 卖出的资产数量  
+buy_currency | string | Optional |  | 买入的资产名称，  
+根据接口`查询支持闪兑的货币列表 GET /flash_swap/currencies`获取  
+buy_amount | string | Optional |  | 买入的资产数量  
+price | string | Optional |  | 价格  
+      
+    
+    {
+      "preview_id": "string",
+      "sell_currency": "string",
+      "sell_amount": "string",
+      "buy_currency": "string",
+      "buy_amount": "string",
+      "price": "string"
+    }
+    
+    
+
+##  FlashSwapPreviewRequest
+
+创建闪兑订单参数
+
+类型 | 约束  
+---|---  
+object | required: ["sell_currency","buy_currency"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+sell_currency | string | Required |  | 卖出的资产名称，  
+根据接口`查询支持闪兑的所有交易对列表 GET /flash_swap/currency_pairs`获取  
+sell_amount | string | Optional |  | 卖出的资产数量，  
+`sell_amount`和`buy_amount`二选一必填  
+buy_currency | string | Required |  | 买入的资产名称，  
+根据接口`查询支持闪兑的所有交易对列表 GET /flash_swap/currency_pairs`获取  
+buy_amount | string | Optional |  | 买入的资产数量，  
+`sell_amount`和`buy_amount`二选一必填  
+      
+    
+    {
+      "sell_currency": "string",
+      "sell_amount": "string",
+      "buy_currency": "string",
+      "buy_amount": "string"
+    }
+    
+    
+
+##  FlashSwapV1CurrencyPair
+
+FlashSwapV1CurrencyPair
+
+闪兑 V1 币对信息
+
+类型 | 约束  
+---|---  
+object | required: ["market","sell_asset","sell_min_amount","sell_max_amount","buy_asset","buy_min_amount","buy_max_amount"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+market | string | Required | readOnly: true | 市场标识，如 `BTC_USDT` 表示卖出 BTC 买入 USDT  
+sell_asset | string | Required | readOnly: true | 卖出币种  
+sell_min_amount | string | Required | readOnly: true | 卖出最小数量  
+sell_max_amount | string | Required | readOnly: true | 卖出最大数量  
+buy_asset | string | Required | readOnly: true | 买入币种  
+buy_min_amount | string | Required | readOnly: true | 买入最小数量  
+buy_max_amount | string | Required | readOnly: true | 买入最大数量  
+      
+    
+    {
+      "market": "string",
+      "sell_asset": "string",
+      "sell_min_amount": "string",
+      "sell_max_amount": "string",
+      "buy_asset": "string",
+      "buy_min_amount": "string",
+      "buy_max_amount": "string"
     }
     
     
@@ -1046,44 +1110,9 @@ message | string | Required |  | 错误信息
     
     
 
-##  FlashSwapV1CurrencyPair
+##  FlashSwapCurrencyPair
 
-FlashSwapV1CurrencyPair
-
-闪兑 V1 币对信息
-
-类型 | 约束  
----|---  
-object | required: ["market","sell_asset","sell_min_amount","sell_max_amount","buy_asset","buy_min_amount","buy_max_amount"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-market | string | Required | readOnly: true | 市场标识，如 `BTC_USDT` 表示卖出 BTC 买入 USDT  
-sell_asset | string | Required | readOnly: true | 卖出币种  
-sell_min_amount | string | Required | readOnly: true | 卖出最小数量  
-sell_max_amount | string | Required | readOnly: true | 卖出最大数量  
-buy_asset | string | Required | readOnly: true | 买入币种  
-buy_min_amount | string | Required | readOnly: true | 买入最小数量  
-buy_max_amount | string | Required | readOnly: true | 买入最大数量  
-      
-    
-    {
-      "market": "string",
-      "sell_asset": "string",
-      "sell_min_amount": "string",
-      "sell_max_amount": "string",
-      "buy_asset": "string",
-      "buy_min_amount": "string",
-      "buy_max_amount": "string"
-    }
-    
-    
-
-##  FlashSwapOrderPreview
-
-闪兑订单预览
+查询闪兑的交易对列表
 
 类型 | 约束  
 ---|---  
@@ -1093,50 +1122,21 @@ object |
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-preview_id | string | Optional |  | 预览结果id  
-sell_currency | string | Optional |  | 卖出的资产名称，  
-根据接口`查询支持闪兑的货币列表 GET /flash_swap/currencies`获取  
-sell_amount | string | Optional |  | 卖出的资产数量  
-buy_currency | string | Optional |  | 买入的资产名称，  
-根据接口`查询支持闪兑的货币列表 GET /flash_swap/currencies`获取  
-buy_amount | string | Optional |  | 买入的资产数量  
-price | string | Optional |  | 价格  
+currency_pair | string | Optional | readOnly: true | 交易对 ， `BTC_USDT` 表示卖`BTC`买`USDT`  
+sell_currency | string | Optional | readOnly: true | 卖出币种  
+buy_currency | string | Optional | readOnly: true | 买入币种  
+sell_min_amount | string | Optional | readOnly: true | 卖出最小数量  
+sell_max_amount | string | Optional | readOnly: true | 卖出最大数量  
+buy_min_amount | string | Optional | readOnly: true | 买入最小数量  
+buy_max_amount | string | Optional | readOnly: true | 买入最大数量  
       
     
     {
-      "preview_id": "string",
-      "sell_currency": "string",
-      "sell_amount": "string",
-      "buy_currency": "string",
-      "buy_amount": "string",
-      "price": "string"
-    }
-    
-    
-
-##  FlashSwapOrderRequest
-
-创建闪兑订单参数
-
-类型 | 约束  
----|---  
-object | required: ["preview_id","sell_currency","sell_amount","buy_currency","buy_amount"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-preview_id | string | Required |  | 预览结果id  
-sell_currency | string | Required |  | 卖出的资产名称，根据接口`查询支持闪兑的所有交易对列表 GET /flash_swap/currency_pairs`获取  
-sell_amount | string | Required |  | 卖出的资产数量(根据预览结果)  
-buy_currency | string | Required |  | 买入的资产名称，根据接口`查询支持闪兑的所有交易对列表 GET /flash_swap/currency_pairs`获取  
-buy_amount | string | Required |  | 买入的资产数量(根据预览结果)  
-      
-    
-    {
-      "preview_id": "string",
-      "sell_currency": "string",
-      "sell_amount": "string",
-      "buy_currency": "string",
-      "buy_amount": "string"
+      "currency_pair": "string",
+      "sell_currency": "BTC",
+      "buy_currency": "USDT",
+      "sell_min_amount": "0.00001",
+      "sell_max_amount": "100",
+      "buy_min_amount": "10",
+      "buy_max_amount": "10000000"
     }

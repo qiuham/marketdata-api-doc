@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/media/openDocument
 api_type: Guide
-updated_at: 2026-12-23 18:47:16.796065
+updated_at: 2026-12-24 18:47:16.767855
 ---
 
 # bn.openDocument

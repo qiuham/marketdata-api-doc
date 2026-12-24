@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/multi-collateral-loan
 api_type: REST
-updated_at: 2026-12-23 19:01:24.120651
+updated_at: 2026-12-24 19:03:23.661894
 ---
 
 # Multi-collateral-loan
@@ -1927,92 +1927,6 @@ Code samples
 
 #  Schemas
 
-##  MultiRepayResp
-
-Multi-currency collateral repayment
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-order_id | integer(int64) | Optional |  | Order ID  
-repaid_currencies | array | Optional |  | Repay Currency List  
-  
-**repaid_currencies**
-
-Repay Currency List
-
-Type | Constraints  
----|---  
-array |   
-  
-**repaid_currencies / items**
-
-RepayCurrencyRes
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-succeeded | boolean | Optional |  | Whether the repayment was successful  
-label | string | Optional |  | Error identifier for failed operations; empty when successful  
-message | string | Optional |  | Error description for failed operations; empty when successful  
-currency | string | Optional |  | Repayment currency  
-repaid_principal | string | Optional |  | Principal  
-repaid_interest | string | Optional |  | Principal  
-      
-    
-    {
-      "order_id": 0,
-      "repaid_currencies": [
-        {
-          "succeeded": true,
-          "label": "string",
-          "message": "string",
-          "currency": "string",
-          "repaid_principal": "string",
-          "repaid_interest": "string"
-        }
-      ]
-    }
-    
-    
-
-##  CollateralFixRate
-
-Multi-collateral fixed interest rate
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-currency | string | Optional |  | Currency  
-rate_7d | string | Optional |  | Fixed interest rate for 7-day lending period  
-rate_30d | string | Optional |  | Fixed interest rate for 30-day lending period  
-update_time | integer(int64) | Optional |  | Update time, timestamp in seconds  
-      
-    
-    {
-      "currency": "string",
-      "rate_7d": "string",
-      "rate_30d": "string",
-      "update_time": 0
-    }
-    
-    
-
 ##  MultiCollateralCurrency
 
 Borrowing and collateral currencies supported for Multi-Collateral
@@ -2090,6 +2004,140 @@ discount | string | Optional |  | Discount
           "discount": "string"
         }
       ]
+    }
+    
+    
+
+##  CollateralAdjust
+
+Type | Constraints  
+---|---  
+object | required: ["order_id","type","collateral_currencies","currency","amount"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+order_id | integer(int64) | Required |  | Order ID  
+type | string | Required |  | Operation type: append - add collateral, redeem - withdraw collateral  
+collaterals | array | Optional |  | Collateral currency list  
+  
+**collaterals**
+
+Collateral currency list
+
+Type | Constraints  
+---|---  
+array |   
+  
+**collaterals / items**
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+currency | string | Optional |  | Currency  
+amount | string | Optional |  | Size  
+      
+    
+    {
+      "order_id": 0,
+      "type": "string",
+      "collaterals": [
+        {
+          "currency": "string",
+          "amount": "string"
+        }
+      ]
+    }
+    
+    
+
+##  CurrencyQuota
+
+Currency Quota
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+currency | string | Optional |  | Currency  
+index_price | string | Optional |  | Currency Index Price  
+min_quota | string | Optional |  | Minimum borrowing/collateral limit for the currency  
+left_quota | string | Optional |  | Remaining currency limit for `borrow/collateral` (when input parameter `type` is `borrow`, represents current currency)  
+left_quote_usdt | string | Optional |  | Remaining currency limit converted to USDT (when input parameter `type` is `borrow`, represents current currency)  
+left_quota_fixed | string | Optional |  | Remaining `borrow/collateral` limit for fixed-term currency  
+left_quote_usdt_fixed | string | Optional |  | Remaining currency limit for fixed-term currency converted to USDT  
+      
+    
+    {
+      "currency": "string",
+      "index_price": "string",
+      "min_quota": "string",
+      "left_quota": "string",
+      "left_quote_usdt": "string",
+      "left_quota_fixed": "string",
+      "left_quote_usdt_fixed": "string"
+    }
+    
+    
+
+##  CollateralFixRate
+
+Multi-collateral fixed interest rate
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+currency | string | Optional |  | Currency  
+rate_7d | string | Optional |  | Fixed interest rate for 7-day lending period  
+rate_30d | string | Optional |  | Fixed interest rate for 30-day lending period  
+update_time | integer(int64) | Optional |  | Update time, timestamp in seconds  
+      
+    
+    {
+      "currency": "string",
+      "rate_7d": "string",
+      "rate_30d": "string",
+      "update_time": 0
+    }
+    
+    
+
+##  CollateralLtv
+
+Multi-collateral ratio
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+init_ltv | string | Optional |  | Initial collateralization rate  
+alert_ltv | string | Optional |  | Warning collateralization rate  
+liquidate_ltv | string | Optional |  | Liquidation collateralization rate  
+      
+    
+    {
+      "init_ltv": "string",
+      "alert_ltv": "string",
+      "liquidate_ltv": "string"
     }
     
     
@@ -2184,9 +2232,37 @@ object |
     
     
 
-##  CurrencyQuota
+##  CreateMultiCollateralOrder
 
-Currency Quota
+Type | Constraints  
+---|---  
+object | required: ["borrow_currency","borrow_amount","currency","amount"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+order_id | string | Optional |  | Order ID  
+order_type | string | Optional |  | current - current rate, fixed - fixed rate, defaults to current if not specified  
+fixed_type | string | Optional |  | Fixed interest rate lending period: 7d - 7 days, 30d - 30 days. Required for fixed rate  
+fixed_rate | string | Optional |  | Fixed interest rate, required for fixed rate  
+auto_renew | boolean | Optional |  | Fixed interest rate, auto-renewal  
+auto_repay | boolean | Optional |  | Fixed interest rate, auto-repayment  
+borrow_currency | string | Required |  | Borrowed currency  
+borrow_amount | string | Required |  | Borrowed amount  
+collateral_currencies | array | Optional |  | Collateral currency and amount  
+  
+**collateral_currencies**
+
+Collateral currency and amount
+
+Type | Constraints  
+---|---  
+array |   
+  
+**collateral_currencies / items**
+
+CollateralCurrency
 
 Type | Constraints  
 ---|---  
@@ -2197,27 +2273,54 @@ object |
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
 currency | string | Optional |  | Currency  
-index_price | string | Optional |  | Currency Index Price  
-min_quota | string | Optional |  | Minimum borrowing/collateral limit for the currency  
-left_quota | string | Optional |  | Remaining currency limit for `borrow/collateral` (when input parameter `type` is `borrow`, represents current currency)  
-left_quote_usdt | string | Optional |  | Remaining currency limit converted to USDT (when input parameter `type` is `borrow`, represents current currency)  
-left_quota_fixed | string | Optional |  | Remaining `borrow/collateral` limit for fixed-term currency  
-left_quote_usdt_fixed | string | Optional |  | Remaining currency limit for fixed-term currency converted to USDT  
+amount | string | Optional |  | Size  
       
     
     {
-      "currency": "string",
-      "index_price": "string",
-      "min_quota": "string",
-      "left_quota": "string",
-      "left_quote_usdt": "string",
-      "left_quota_fixed": "string",
-      "left_quote_usdt_fixed": "string"
+      "order_id": "string",
+      "order_type": "string",
+      "fixed_type": "string",
+      "fixed_rate": "string",
+      "auto_renew": true,
+      "auto_repay": true,
+      "borrow_currency": "string",
+      "borrow_amount": "string",
+      "collateral_currencies": [
+        {
+          "currency": "string",
+          "amount": "string"
+        }
+      ]
     }
     
     
 
-##  OrderResp
+##  CollateralCurrentRate
+
+Multi-collateral current interest rate
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+currency | string | Optional |  | Currency  
+current_rate | string | Optional |  | Currency current interest rate  
+      
+    
+    {
+      "currency": "string",
+      "current_rate": "string"
+    }
+    
+    
+
+##  CollateralAdjustRes
+
+Multi-collateral adjustment result
 
 Type | Constraints  
 ---|---  
@@ -2228,17 +2331,19 @@ object |
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
 order_id | integer(int64) | Optional |  | Order ID  
-      
-    
-    {
-      "order_id": 0
-    }
-    
-    
+collateral_currencies | array | Optional |  | Collateral currency information  
+  
+**collateral_currencies**
 
-##  CollateralLtv
+Collateral currency information
 
-Multi-collateral ratio
+Type | Constraints  
+---|---  
+array |   
+  
+**collateral_currencies / items**
+
+CollateralCurrencyRes
 
 Type | Constraints  
 ---|---  
@@ -2248,15 +2353,24 @@ object |
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-init_ltv | string | Optional |  | Initial collateralization rate  
-alert_ltv | string | Optional |  | Warning collateralization rate  
-liquidate_ltv | string | Optional |  | Liquidation collateralization rate  
+succeeded | boolean | Optional |  | Update success status  
+label | string | Optional |  | Error identifier for failed operations; empty when successful  
+message | string | Optional |  | Error description for failed operations; empty when successful  
+currency | string | Optional |  | Currency  
+amount | string | Optional |  | Successfully operated collateral quantity; 0 if operation fails  
       
     
     {
-      "init_ltv": "string",
-      "alert_ltv": "string",
-      "liquidate_ltv": "string"
+      "order_id": 0,
+      "collateral_currencies": [
+        {
+          "succeeded": true,
+          "label": "string",
+          "message": "string",
+          "currency": "string",
+          "amount": "string"
+        }
+      ]
     }
     
     
@@ -2382,81 +2496,9 @@ left_collateral_usdt | string | Optional |  | Remaining collateral value convert
     
     
 
-##  CollateralCurrentRate
+##  MultiRepayResp
 
-Multi-collateral current interest rate
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-currency | string | Optional |  | Currency  
-current_rate | string | Optional |  | Currency current interest rate  
-      
-    
-    {
-      "currency": "string",
-      "current_rate": "string"
-    }
-    
-    
-
-##  CollateralAdjust
-
-Type | Constraints  
----|---  
-object | required: ["order_id","type","collateral_currencies","currency","amount"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-order_id | integer(int64) | Required |  | Order ID  
-type | string | Required |  | Operation type: append - add collateral, redeem - withdraw collateral  
-collaterals | array | Optional |  | Collateral currency list  
-  
-**collaterals**
-
-Collateral currency list
-
-Type | Constraints  
----|---  
-array |   
-  
-**collaterals / items**
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-currency | string | Optional |  | Currency  
-amount | string | Optional |  | Size  
-      
-    
-    {
-      "order_id": 0,
-      "type": "string",
-      "collaterals": [
-        {
-          "currency": "string",
-          "amount": "string"
-        }
-      ]
-    }
-    
-    
-
-##  CollateralAdjustRes
-
-Multi-collateral adjustment result
+Multi-currency collateral repayment
 
 Type | Constraints  
 ---|---  
@@ -2467,19 +2509,19 @@ object |
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
 order_id | integer(int64) | Optional |  | Order ID  
-collateral_currencies | array | Optional |  | Collateral currency information  
+repaid_currencies | array | Optional |  | Repay Currency List  
   
-**collateral_currencies**
+**repaid_currencies**
 
-Collateral currency information
+Repay Currency List
 
 Type | Constraints  
 ---|---  
 array |   
   
-**collateral_currencies / items**
+**repaid_currencies / items**
 
-CollateralCurrencyRes
+RepayCurrencyRes
 
 Type | Constraints  
 ---|---  
@@ -2489,85 +2531,24 @@ object |
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-succeeded | boolean | Optional |  | Update success status  
+succeeded | boolean | Optional |  | Whether the repayment was successful  
 label | string | Optional |  | Error identifier for failed operations; empty when successful  
 message | string | Optional |  | Error description for failed operations; empty when successful  
-currency | string | Optional |  | Currency  
-amount | string | Optional |  | Successfully operated collateral quantity; 0 if operation fails  
+currency | string | Optional |  | Repayment currency  
+repaid_principal | string | Optional |  | Principal  
+repaid_interest | string | Optional |  | Principal  
       
     
     {
       "order_id": 0,
-      "collateral_currencies": [
+      "repaid_currencies": [
         {
           "succeeded": true,
           "label": "string",
           "message": "string",
           "currency": "string",
-          "amount": "string"
-        }
-      ]
-    }
-    
-    
-
-##  CreateMultiCollateralOrder
-
-Type | Constraints  
----|---  
-object | required: ["borrow_currency","borrow_amount","currency","amount"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-order_id | string | Optional |  | Order ID  
-order_type | string | Optional |  | current - current rate, fixed - fixed rate, defaults to current if not specified  
-fixed_type | string | Optional |  | Fixed interest rate lending period: 7d - 7 days, 30d - 30 days. Required for fixed rate  
-fixed_rate | string | Optional |  | Fixed interest rate, required for fixed rate  
-auto_renew | boolean | Optional |  | Fixed interest rate, auto-renewal  
-auto_repay | boolean | Optional |  | Fixed interest rate, auto-repayment  
-borrow_currency | string | Required |  | Borrowed currency  
-borrow_amount | string | Required |  | Borrowed amount  
-collateral_currencies | array | Optional |  | Collateral currency and amount  
-  
-**collateral_currencies**
-
-Collateral currency and amount
-
-Type | Constraints  
----|---  
-array |   
-  
-**collateral_currencies / items**
-
-CollateralCurrency
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-currency | string | Optional |  | Currency  
-amount | string | Optional |  | Size  
-      
-    
-    {
-      "order_id": "string",
-      "order_type": "string",
-      "fixed_type": "string",
-      "fixed_rate": "string",
-      "auto_renew": true,
-      "auto_repay": true,
-      "borrow_currency": "string",
-      "borrow_amount": "string",
-      "collateral_currencies": [
-        {
-          "currency": "string",
-          "amount": "string"
+          "repaid_principal": "string",
+          "repaid_interest": "string"
         }
       ]
     }
@@ -2827,4 +2808,23 @@ repaid_all | boolean | Required |  | Repayment method, set to true for full repa
           "repaid_all": true
         }
       ]
+    }
+    
+    
+
+##  OrderResp
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+order_id | integer(int64) | Optional |  | Order ID  
+      
+    
+    {
+      "order_id": 0
     }

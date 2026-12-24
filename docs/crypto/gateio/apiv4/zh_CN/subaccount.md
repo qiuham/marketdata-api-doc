@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN/subaccount
 api_type: Account
-updated_at: 2026-12-23 19:02:30.063963
+updated_at: 2026-12-24 19:04:29.211869
 ---
 
 # SubAccount
@@ -1602,41 +1602,6 @@ WARNING
 
 #  模型
 
-##  SubAccount
-
-类型 | 约束  
----|---  
-object | required: ["login_name"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-remark | string | Optional |  | 备注  
-login_name | string | Required |  | 子账户登录名：仅支持字母、数字、下划线，不可包含其他非法字符。  
-password | string | Optional |  | 子账户密码  
-不传默认跟随主账户  
-email | string | Optional |  | 子账户邮箱  
-不传默认跟随主账户  
-state | integer(int32) | Optional | readOnly: true | 子账户状态 1正常,2冻结  
-type | integer(int32) | Optional | readOnly: true | 子账号类型 1-普通子账号 3-全仓杠杆子账户  
-user_id | integer(int64) | Optional | readOnly: true | 子账户 user_id  
-create_time | integer(int64) | Optional | readOnly: true | 创建时间戳  
-      
-    
-    {
-      "remark": "string",
-      "login_name": "string",
-      "password": "string",
-      "email": "string",
-      "state": 0,
-      "type": 0,
-      "user_id": 0,
-      "create_time": 0
-    }
-    
-    
-
 ##  SubAccountKey
 
 类型 | 约束  
@@ -1723,6 +1688,41 @@ string |
       "created_at": 0,
       "updated_at": 0,
       "last_access": 0
+    }
+    
+    
+
+##  SubAccount
+
+类型 | 约束  
+---|---  
+object | required: ["login_name"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+remark | string | Optional |  | 备注  
+login_name | string | Required |  | 子账户登录名：仅支持字母、数字、下划线，不可包含其他非法字符。  
+password | string | Optional |  | 子账户密码  
+不传默认跟随主账户  
+email | string | Optional |  | 子账户邮箱  
+不传默认跟随主账户  
+state | integer(int32) | Optional | readOnly: true | 子账户状态 1正常,2冻结  
+type | integer(int32) | Optional | readOnly: true | 子账号类型 1-普通子账号 3-全仓杠杆子账户  
+user_id | integer(int64) | Optional | readOnly: true | 子账户 user_id  
+create_time | integer(int64) | Optional | readOnly: true | 创建时间戳  
+      
+    
+    {
+      "remark": "string",
+      "login_name": "string",
+      "password": "string",
+      "email": "string",
+      "state": 0,
+      "type": 0,
+      "user_id": 0,
+      "create_time": 0
     }
     
     

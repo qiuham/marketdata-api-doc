@@ -10,12 +10,12 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/get-settlement-balance-history'
-updated_at: 2026-12-23
+updated_at: 2026-12-24
 ---
 
 # Get Settlement Balance History
 
-> Settlement balance changes for the authenticated clearing member, most recent first.
+> Settlement balance changes for the authenticated clearing member, most recent first. Each entry identifies the futures or swaps pool it changed.
 When tax is withheld, the gross settlement entry carries the settlement obligation ID and the tax debit carries the withholding obligation ID.
 
 
@@ -69,7 +69,8 @@ paths:
       summary: Get Settlement Balance History
       description: >
         Settlement balance changes for the authenticated clearing member, most
-        recent first.
+        recent first. Each entry identifies the futures or swaps pool it
+        changed.
 
         When tax is withheld, the gross settlement entry carries the settlement
         obligation ID and the tax debit carries the withholding obligation ID.
@@ -137,6 +138,7 @@ components:
     SettlementBalanceHistoryEntry:
       type: object
       required:
+        - instrument_type
         - balance_delta_centicents
         - balance_delta_fp
         - locked_balance_delta_centicents
@@ -145,6 +147,12 @@ components:
         - business_transaction_id
         - created_ts
       properties:
+        instrument_type:
+          type: string
+          enum:
+            - future
+            - swap
+          description: Settlement balance pool affected by this entry.
         balance_delta_centicents:
           type: integer
           format: int64

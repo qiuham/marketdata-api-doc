@@ -2,14 +2,14 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/crossexprediction
 api_type: Trading
-updated_at: 2026-12-23 19:01:11.108956
+updated_at: 2026-12-24 19:03:09.988852
 ---
 
 # CrossExPrediction
 
 Prediction markets are quoted in USDC. Check the trading rules first. Use symbol to select the market, outcome to select the outcome, and side to buy or sell. For example, buying NO purchases shares in no_outcome. Selling YES sells shares you already own in yes_outcome.
 
-##  List prediction market trading rules
+##  List prediction market trading rules🔒 Authenticated
 
 GET`/crossex/prediction/rule/symbols`
 
@@ -72,13 +72,18 @@ fee_type | string | Optional |  | Fee type
 start_time | integer(int64) | Optional |  | Market start time in milliseconds  
 end_time | integer(int64) | Optional |  | Market end time in milliseconds  
   
-This operation does not require authentication 
+WARNING
+
+To perform this operation, you must be authenticated by API key and secret
 
 Code samples
     
     
     # coding: utf-8
     import requests
+    import time
+    import hashlib
+    import hmac
     
     host = "https://api.gateio.ws"
     prefix = "/api/v4"
@@ -86,14 +91,31 @@ Code samples
     
     url = '/crossex/prediction/rule/symbols'
     query_param = ''
+    # for `gen_sign` implementation, refer to section `Authentication` above
+    sign_headers = gen_sign('GET', prefix + url, query_param)
+    headers.update(sign_headers)
     r = requests.request('GET', host + prefix + url, headers=headers)
     print(r.json())
     
     
     
     
-    curl -X GET https://api.gateio.ws/api/v4/crossex/prediction/rule/symbols \
-      -H 'Accept: application/json'
+    key="YOUR_API_KEY"
+    secret="YOUR_API_SECRET"
+    host="https://api.gateio.ws"
+    prefix="/api/v4"
+    method="GET"
+    url="/crossex/prediction/rule/symbols"
+    query_param=""
+    body_param=''
+    timestamp=$(date +%s)
+    body_hash=$(printf "$body_param" | openssl sha512 | awk '{print $NF}')
+    sign_string="$method\n$prefix$url\n$query_param\n$body_hash\n$timestamp"
+    sign=$(printf "$sign_string" | openssl sha512 -hmac "$secret" | awk '{print $NF}')
+    
+    full_url="$host$prefix$url"
+    curl -X $method $full_url \
+        -H "Timestamp: $timestamp" -H "KEY: $key" -H "SIGN: $sign"
     
     
 
@@ -470,7 +492,7 @@ reason | string | Optional |  | Reason for the order status
 last_executed_qty | string | Optional |  | Shares in the most recent fill  
 last_executed_price | string | Optional |  | Price of the most recent fill  
 last_executed_amount | string | Optional |  | Value of the most recent fill  
-fee | string | Optional |  | fee  
+fee | string | Optional |  | Fee  
 fee_coin | string | Optional |  | Fee currency  
 create_time | integer(int64) | Optional |  | Creation time in milliseconds  
 update_time | integer(int64) | Optional |  | Last update time in milliseconds  
@@ -715,7 +737,7 @@ reason | string | Optional |  | Reason for the order status
 last_executed_qty | string | Optional |  | Shares in the most recent fill  
 last_executed_price | string | Optional |  | Price of the most recent fill  
 last_executed_amount | string | Optional |  | Value of the most recent fill  
-fee | string | Optional |  | fee  
+fee | string | Optional |  | Fee  
 fee_coin | string | Optional |  | Fee currency  
 create_time | integer(int64) | Optional |  | Creation time in milliseconds  
 update_time | integer(int64) | Optional |  | Last update time in milliseconds  
@@ -856,7 +878,7 @@ upnl | string | Optional |  | Unrealized PNL
 upnl_rate | string | Optional |  | Unrealized PnL ratio  
 entry_price | string | Optional |  | Average Opening Price  
 last_price | string | Optional |  | Latest price  
-fee | string | Optional |  | fee  
+fee | string | Optional |  | Fee  
 closed_pnl | string | Optional |  | PnL on closed shares  
 closed_pnl_rate | string | Optional |  | PnL ratio on closed shares  
 closed_avg_price | string | Optional |  | Average Close Price  
@@ -1013,7 +1035,7 @@ reason | string | Optional |  | Reason for the order status
 last_executed_qty | string | Optional |  | Shares in the most recent fill  
 last_executed_price | string | Optional |  | Price of the most recent fill  
 last_executed_amount | string | Optional |  | Value of the most recent fill  
-fee | string | Optional |  | fee  
+fee | string | Optional |  | Fee  
 fee_coin | string | Optional |  | Fee currency  
 create_time | integer(int64) | Optional |  | Creation time in milliseconds  
 update_time | integer(int64) | Optional |  | Last update time in milliseconds  
@@ -1158,7 +1180,7 @@ side | string | Optional |  | Buy/Sell Direction
 qty | string | Optional |  | Number of shares filled  
 price | string | Optional |  | Fill Price  
 fee_coin | string | Optional |  | Fee currency  
-fee | string | Optional |  | fee  
+fee | string | Optional |  | Fee  
 fee_rate | string | Optional |  | Fee Rate  
 match_role | string | Optional |  | Liquidity role (MAKER or TAKER)  
 rpnl | string | Optional |  | Realized PnL  
@@ -1295,7 +1317,7 @@ open_avg_price | string | Optional |  | Average Opening Price
 closed_avg_price | string | Optional |  | Average Close Price  
 max_position_qty | string | Optional |  | Maximum number of shares held  
 closed_qty | string | Optional |  | Number of shares closed in this transaction  
-fee | string | Optional |  | fee  
+fee | string | Optional |  | Fee  
 create_time | integer(int64) | Optional |  | Creation time in milliseconds  
 update_time | integer(int64) | Optional |  | Last update time in milliseconds  
 closed_value | string | Optional |  | Value of shares closed in this transaction  
@@ -1501,32 +1523,9 @@ Code samples
 
 #  Schemas
 
-##  CrossexOrderActionResponse
+##  CrossexFundAccountBook
 
-CrossexOrderActionResponse
-
-Type | Constraints  
----|---  
-object | required: ["order_id","text"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-order_id | string | Required |  | Order ID  
-text | string | Required |  | User-defined Order ID  
-      
-    
-    {
-      "order_id": "string",
-      "text": "string"
-    }
-    
-    
-
-##  CrossexPredictionOrder
-
-CrossexPredictionOrder
+CrossexFundAccountBook
 
 Type | Constraints  
 ---|---  
@@ -1537,63 +1536,35 @@ object |
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
 user_id | integer(int64) | Optional |  | User ID  
-order_id | integer(int64) | Optional |  | Order ID  
-text | string | Optional |  | User-defined Order ID  
+id | string | Optional |  | Account entry ID  
+business_id | string | Optional |  | Related business ID  
+coin | string | Optional |  | Currency  
 symbol | string | Optional |  | Market symbol  
-outcome | string | Optional |  | Outcome (YES or NO)  
-side | string | Optional |  | Order side (BUY or SELL)  
-type | string | Optional |  | Order type (LIMIT or MARKET)  
-attribute | string | Optional |  | Order attribute (COMMON for a regular order or PREDICTION_SETTLEMENT for a settlement order)  
-qty | string | Optional |  | Number of shares ordered  
-quote_qty | string | Optional |  | Market buy amount  
-price | string | Optional |  | Order price  
-executed_qty | string | Optional |  | Total shares filled  
-executed_avg_price | string | Optional |  | Average fill price  
-executed_amount | string | Optional |  | Total value of fills  
-time_in_force | string | Optional |  | Time in force  
-state | string | Optional |  | Order status (NEW, OPEN, PARTIALLY_FILLED, FILLED, CANCELLED, REJECT, or FAIL)  
-reason | string | Optional |  | Reason for the order status  
-last_executed_qty | string | Optional |  | Shares in the most recent fill  
-last_executed_price | string | Optional |  | Price of the most recent fill  
-last_executed_amount | string | Optional |  | Value of the most recent fill  
-fee | string | Optional |  | fee  
-fee_coin | string | Optional |  | Fee currency  
+statement_type | string | Optional |  | Transaction type  
+exchange_type | string | Optional |  | Exchange  
+balance | string | Optional |  | Balance after change  
+change | string | Optional |  | Balance change  
 create_time | integer(int64) | Optional |  | Creation time in milliseconds  
-update_time | integer(int64) | Optional |  | Last update time in milliseconds  
       
     
     {
       "user_id": 0,
-      "order_id": 0,
-      "text": "string",
+      "id": "string",
+      "business_id": "string",
+      "coin": "string",
       "symbol": "string",
-      "outcome": "string",
-      "side": "string",
-      "type": "string",
-      "attribute": "string",
-      "qty": "string",
-      "quote_qty": "string",
-      "price": "string",
-      "executed_qty": "string",
-      "executed_avg_price": "string",
-      "executed_amount": "string",
-      "time_in_force": "string",
-      "state": "string",
-      "reason": "string",
-      "last_executed_qty": "string",
-      "last_executed_price": "string",
-      "last_executed_amount": "string",
-      "fee": "string",
-      "fee_coin": "string",
-      "create_time": 0,
-      "update_time": 0
+      "statement_type": "string",
+      "exchange_type": "string",
+      "balance": "string",
+      "change": "string",
+      "create_time": 0
     }
     
     
 
-##  CrossexPredictionSymbolInfo
+##  CrossexFundAccount
 
-CrossexPredictionSymbolInfo
+CrossexFundAccount
 
 Type | Constraints  
 ---|---  
@@ -1603,49 +1574,38 @@ object |
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-symbol | string | Optional |  | Market symbol  
-exchange_type | string | Optional |  | Exchange  
-market_id | string | Optional |  | Market ID  
-title | string | Optional |  | Event title  
-question | string | Optional |  | Market question  
-slug | string | Optional |  | Market slug  
-yes_outcome | string | Optional |  | Outcome name for YES  
-no_outcome | string | Optional |  | Outcome name for NO  
-yes_asset_id | string | Optional |  | Asset ID for YES  
-no_asset_id | string | Optional |  | Asset ID for NO  
-state | string | Optional |  | Market Status  
-min_size | string | Optional |  | Minimum order size in shares  
-min_notional | string | Optional |  | Minimum order value in USDC  
-lot_size | string | Optional |  | Quantity Step  
-tick_size | string | Optional |  | Price Step  
-taker_rate | string | Optional |  | Taker fee  
-maker_rate | string | Optional |  | Maker rebate rate  
-fee_type | string | Optional |  | Fee type  
-start_time | integer(int64) | Optional |  | Market start time in milliseconds  
-end_time | integer(int64) | Optional |  | Market end time in milliseconds  
+user_id | integer(int64) | Optional |  | User ID  
+assets | array | Optional |  |   
+create_time | integer(int64) | Optional |  | Creation time in milliseconds  
+update_time | integer(int64) | Optional |  | Last update time in milliseconds  
+  
+**assets**
+
+Type | Constraints  
+---|---  
+array |   
+  
+**assets / items**
+
+CrossexFundAsset
+
+Type | Constraints  
+---|---  
+CrossexFundAsset |   
       
     
     {
-      "symbol": "string",
-      "exchange_type": "string",
-      "market_id": "string",
-      "title": "string",
-      "question": "string",
-      "slug": "string",
-      "yes_outcome": "string",
-      "no_outcome": "string",
-      "yes_asset_id": "string",
-      "no_asset_id": "string",
-      "state": "string",
-      "min_size": "string",
-      "min_notional": "string",
-      "lot_size": "string",
-      "tick_size": "string",
-      "taker_rate": "string",
-      "maker_rate": "string",
-      "fee_type": "string",
-      "start_time": 0,
-      "end_time": 0
+      "user_id": 0,
+      "assets": [
+        {
+          "user_id": 0,
+          "coin": "string",
+          "available_balance": "string",
+          "balance": "string"
+        }
+      ],
+      "create_time": 0,
+      "update_time": 0
     }
     
     
@@ -1712,7 +1672,7 @@ upnl | string | Optional |  | Unrealized PNL
 upnl_rate | string | Optional |  | Unrealized PnL ratio  
 entry_price | string | Optional |  | Average Opening Price  
 last_price | string | Optional |  | Latest price  
-fee | string | Optional |  | fee  
+fee | string | Optional |  | Fee  
 closed_pnl | string | Optional |  | PnL on closed shares  
 closed_pnl_rate | string | Optional |  | PnL ratio on closed shares  
 closed_avg_price | string | Optional |  | Average Close Price  
@@ -1771,7 +1731,7 @@ open_avg_price | string | Optional |  | Average Opening Price
 closed_avg_price | string | Optional |  | Average Close Price  
 max_position_qty | string | Optional |  | Maximum number of shares held  
 closed_qty | string | Optional |  | Number of shares closed in this transaction  
-fee | string | Optional |  | fee  
+fee | string | Optional |  | Fee  
 create_time | integer(int64) | Optional |  | Creation time in milliseconds  
 update_time | integer(int64) | Optional |  | Last update time in milliseconds  
 closed_value | string | Optional |  | Value of shares closed in this transaction  
@@ -1797,57 +1757,9 @@ closed_value | string | Optional |  | Value of shares closed in this transaction
     
     
 
-##  CrossexFundAccount
+##  CrossexPredictionOrder
 
-CrossexFundAccount
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-user_id | integer(int64) | Optional |  | User ID  
-assets | array | Optional |  |   
-create_time | integer(int64) | Optional |  | Creation time in milliseconds  
-update_time | integer(int64) | Optional |  | Last update time in milliseconds  
-  
-**assets**
-
-Type | Constraints  
----|---  
-array |   
-  
-**assets / items**
-
-CrossexFundAsset
-
-Type | Constraints  
----|---  
-CrossexFundAsset |   
-      
-    
-    {
-      "user_id": 0,
-      "assets": [
-        {
-          "user_id": 0,
-          "coin": "string",
-          "available_balance": "string",
-          "balance": "string"
-        }
-      ],
-      "create_time": 0,
-      "update_time": 0
-    }
-    
-    
-
-##  CrossexFundAccountBook
-
-CrossexFundAccountBook
+CrossexPredictionOrder
 
 Type | Constraints  
 ---|---  
@@ -1858,79 +1770,56 @@ object |
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
 user_id | integer(int64) | Optional |  | User ID  
-id | string | Optional |  | Account entry ID  
-business_id | string | Optional |  | Related business ID  
-coin | string | Optional |  | Currency  
-symbol | string | Optional |  | Market symbol  
-statement_type | string | Optional |  | Transaction type  
-exchange_type | string | Optional |  | Exchange  
-balance | string | Optional |  | Balance after change  
-change | string | Optional |  | Balance change  
-create_time | integer(int64) | Optional |  | Creation time in milliseconds  
-      
-    
-    {
-      "user_id": 0,
-      "id": "string",
-      "business_id": "string",
-      "coin": "string",
-      "symbol": "string",
-      "statement_type": "string",
-      "exchange_type": "string",
-      "balance": "string",
-      "change": "string",
-      "create_time": 0
-    }
-    
-    
-
-##  CrossexPredictionTransaction
-
-CrossexPredictionTransaction
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-user_id | integer(int64) | Optional |  | User ID  
-transaction_id | integer(int64) | Optional |  | Trade ID  
 order_id | integer(int64) | Optional |  | Order ID  
 text | string | Optional |  | User-defined Order ID  
-exchange_type | string | Optional |  | Exchange  
 symbol | string | Optional |  | Market symbol  
-outcome | string | Optional |  | Outcome  
-side | string | Optional |  | Buy/Sell Direction  
-qty | string | Optional |  | Number of shares filled  
-price | string | Optional |  | Fill Price  
+outcome | string | Optional |  | Outcome (YES or NO)  
+side | string | Optional |  | Order side (BUY or SELL)  
+type | string | Optional |  | Order type (LIMIT or MARKET)  
+attribute | string | Optional |  | Order attribute (COMMON for a regular order or PREDICTION_SETTLEMENT for a settlement order)  
+qty | string | Optional |  | Number of shares ordered  
+quote_qty | string | Optional |  | Market buy amount  
+price | string | Optional |  | Order price  
+executed_qty | string | Optional |  | Total shares filled  
+executed_avg_price | string | Optional |  | Average fill price  
+executed_amount | string | Optional |  | Total value of fills  
+time_in_force | string | Optional |  | Time in force  
+state | string | Optional |  | Order status (NEW, OPEN, PARTIALLY_FILLED, FILLED, CANCELLED, REJECT, or FAIL)  
+reason | string | Optional |  | Reason for the order status  
+last_executed_qty | string | Optional |  | Shares in the most recent fill  
+last_executed_price | string | Optional |  | Price of the most recent fill  
+last_executed_amount | string | Optional |  | Value of the most recent fill  
+fee | string | Optional |  | Fee  
 fee_coin | string | Optional |  | Fee currency  
-fee | string | Optional |  | fee  
-fee_rate | string | Optional |  | Fee Rate  
-match_role | string | Optional |  | Liquidity role (MAKER or TAKER)  
-rpnl | string | Optional |  | Realized PnL  
-create_time | integer(int64) | Optional |  | Trade time in milliseconds  
+create_time | integer(int64) | Optional |  | Creation time in milliseconds  
+update_time | integer(int64) | Optional |  | Last update time in milliseconds  
       
     
     {
       "user_id": 0,
-      "transaction_id": 0,
       "order_id": 0,
       "text": "string",
-      "exchange_type": "string",
       "symbol": "string",
       "outcome": "string",
       "side": "string",
+      "type": "string",
+      "attribute": "string",
       "qty": "string",
+      "quote_qty": "string",
       "price": "string",
-      "fee_coin": "string",
+      "executed_qty": "string",
+      "executed_avg_price": "string",
+      "executed_amount": "string",
+      "time_in_force": "string",
+      "state": "string",
+      "reason": "string",
+      "last_executed_qty": "string",
+      "last_executed_price": "string",
+      "last_executed_amount": "string",
       "fee": "string",
-      "fee_rate": "string",
-      "match_role": "string",
-      "rpnl": "string",
-      "create_time": 0
+      "fee_coin": "string",
+      "create_time": 0,
+      "update_time": 0
     }
     
     
@@ -1958,4 +1847,137 @@ balance | string | Optional |  | Total balance
       "coin": "string",
       "available_balance": "string",
       "balance": "string"
+    }
+    
+    
+
+##  CrossexPredictionSymbolInfo
+
+CrossexPredictionSymbolInfo
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+symbol | string | Optional |  | Market symbol  
+exchange_type | string | Optional |  | Exchange  
+market_id | string | Optional |  | Market ID  
+title | string | Optional |  | Event title  
+question | string | Optional |  | Market question  
+slug | string | Optional |  | Market slug  
+yes_outcome | string | Optional |  | Outcome name for YES  
+no_outcome | string | Optional |  | Outcome name for NO  
+yes_asset_id | string | Optional |  | Asset ID for YES  
+no_asset_id | string | Optional |  | Asset ID for NO  
+state | string | Optional |  | Market Status  
+min_size | string | Optional |  | Minimum order size in shares  
+min_notional | string | Optional |  | Minimum order value in USDC  
+lot_size | string | Optional |  | Quantity Step  
+tick_size | string | Optional |  | Price Step  
+taker_rate | string | Optional |  | Taker fee  
+maker_rate | string | Optional |  | Maker rebate rate  
+fee_type | string | Optional |  | Fee type  
+start_time | integer(int64) | Optional |  | Market start time in milliseconds  
+end_time | integer(int64) | Optional |  | Market end time in milliseconds  
+      
+    
+    {
+      "symbol": "string",
+      "exchange_type": "string",
+      "market_id": "string",
+      "title": "string",
+      "question": "string",
+      "slug": "string",
+      "yes_outcome": "string",
+      "no_outcome": "string",
+      "yes_asset_id": "string",
+      "no_asset_id": "string",
+      "state": "string",
+      "min_size": "string",
+      "min_notional": "string",
+      "lot_size": "string",
+      "tick_size": "string",
+      "taker_rate": "string",
+      "maker_rate": "string",
+      "fee_type": "string",
+      "start_time": 0,
+      "end_time": 0
+    }
+    
+    
+
+##  CrossexOrderActionResponse
+
+CrossexOrderActionResponse
+
+Type | Constraints  
+---|---  
+object | required: ["order_id","text"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+order_id | string | Required |  | Order ID  
+text | string | Required |  | User-defined Order ID  
+      
+    
+    {
+      "order_id": "string",
+      "text": "string"
+    }
+    
+    
+
+##  CrossexPredictionTransaction
+
+CrossexPredictionTransaction
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+user_id | integer(int64) | Optional |  | User ID  
+transaction_id | integer(int64) | Optional |  | Trade ID  
+order_id | integer(int64) | Optional |  | Order ID  
+text | string | Optional |  | User-defined Order ID  
+exchange_type | string | Optional |  | Exchange  
+symbol | string | Optional |  | Market symbol  
+outcome | string | Optional |  | Outcome  
+side | string | Optional |  | Buy/Sell Direction  
+qty | string | Optional |  | Number of shares filled  
+price | string | Optional |  | Fill Price  
+fee_coin | string | Optional |  | Fee currency  
+fee | string | Optional |  | Fee  
+fee_rate | string | Optional |  | Fee Rate  
+match_role | string | Optional |  | Liquidity role (MAKER or TAKER)  
+rpnl | string | Optional |  | Realized PnL  
+create_time | integer(int64) | Optional |  | Trade time in milliseconds  
+      
+    
+    {
+      "user_id": 0,
+      "transaction_id": 0,
+      "order_id": 0,
+      "text": "string",
+      "exchange_type": "string",
+      "symbol": "string",
+      "outcome": "string",
+      "side": "string",
+      "qty": "string",
+      "price": "string",
+      "fee_coin": "string",
+      "fee": "string",
+      "fee_rate": "string",
+      "match_role": "string",
+      "rpnl": "string",
+      "create_time": 0
     }

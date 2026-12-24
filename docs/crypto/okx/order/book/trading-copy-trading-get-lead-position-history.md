@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-copy-trading-get-lead-position-history
 anchor_id: order-book-trading-copy-trading-get-lead-position-history
 api_type: API
-updated_at: 2026-12-23 19:03:31.994003
+updated_at: 2026-12-24 19:05:32.381065
 ---
 
 # GET / Lead position history

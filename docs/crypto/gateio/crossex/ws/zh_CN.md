@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/crossex/ws/zh_CN
 api_type: WebSocket
-updated_at: 2026-12-23 19:02:44.414162
+updated_at: 2026-12-24 19:04:44.057613
 ---
 
 # CrossEx WebSocket v1.0.0
@@ -25,6 +25,10 @@ CrossEx 提供简单而强大的 Websocket API，将交易状态集成到您的�
   * 公有连接限额按服务器配置执行。默认每 IP 最多 100 个连接、每 IP 每分钟最多 60 次操作、每个连接的每个频道最多订阅 1000 个交易对。
 
 ##  变更日志
+
+**Dec 23 2026**
+
+  1. 新增预测市场订单、成交、仓位和资产推送，支持通过 WebSocket 下单和取消订单。
 
 **Oct 12 2026**
 
@@ -97,6 +101,8 @@ CrossEx 提供简单而强大的 Websocket API，将交易状态集成到您的�
 
 ###  事件
 
+使用预测市场私有连接时，请先完成认证。订单、成交、仓位和资产分别使用 `prediction_order`、`prediction_trades`、`prediction_position` 和 `asset`。下单和撤单使用 `api` 事件。
+
 每个通用频道（例如订单、资产等）都支持 2 种不同的事件消息，它们是：
 
   1. **`subscribe`** (**推荐使用**)
@@ -118,7 +124,7 @@ CrossEx 提供简单而强大的 Websocket API，将交易状态集成到您的�
 `time` | Integer | 见各频道 | 请求时间戳（秒），私有连接必填  
 `channel` | String | 见各频道 | 请求频道，登录请求可以省略  
 `event` | String | 是 | 请求事件，取值参见相应频道  
-`payload` | Array/Object | 见各频道 | 订阅、鉴权或交易参数  
+`payload` | Array/Object/String | 见各频道 | 订阅、鉴权或交易参数  
 `request_id` | String | 否 | 私有连接的可选请求 ID，最长 128 字符。支持回传的请求见各频道说明  
   
 ###  推送参数
@@ -2274,6 +2280,606 @@ WARNING
     }
     
 
+#  预测市场订单订阅/取消订阅
+
+`prediction_order`
+
+通过预测市场私有连接接收当前用户的订单更新，包括已成交和已取消等终态订单。
+
+**推送类型** : `continuous`
+
+**更新频率** : `real-time`
+
+##  客户端订阅
+
+##  请求参数
+
+请求参数名称 | 位置 | 类型 | 必选 | 说明  
+---|---|---|---|---  
+» time | body | integer | 是 | 时间戳（秒）  
+» event | body | string | 是 | 订阅 `subscribe`，取消订阅 `unsubscribe`  
+» channel | body | string | 是 | `prediction_order`  
+» request_id | body | string | 否 | 请求 ID，服务端在回执中原样返回  
+» payload | body | [string] | 是 | 固定传 `["!all"]`  
+  
+###  详细说明
+
+仅支持全量订阅，不支持按市场筛选。取消订阅时将 `event` 改为 `unsubscribe`，其余参数格式不变。回执的 `payload` 为当前订阅列表，业务推送的 `payload` 为单个对象。
+
+WARNING
+
+需要认证
+
+请求示例
+    
+    
+    {
+      "time": 1797471544,
+      "event": "subscribe",
+      "channel": "prediction_order",
+      "request_id": "request-1",
+      "payload": [
+        "!all"
+      ]
+    }
+    
+
+##  服务端推送
+
+推送参数:
+
+名称 | 类型 | 必选 | 约束 | 释义 | 说明  
+---|---|---|---|---|---  
+» channel | string | true | none | 频道名 | `prediction_order`  
+» event | string | true | none | 事件 | subscribe  
+» payload | object | true | none | 业务数据 | 成功时返回  
+»» order_id | string | false | none | 订单号 |   
+»» text | string | false | none | 用户自定义订单号 |   
+»» user_id | string | false | none | 用户 ID |   
+»» symbol | string | false | none | 市场标识 |   
+»» outcome | string | false | none | 结果方向（YES、NO） |   
+»» side | string | false | none | 买卖方向（BUY、SELL） |   
+»» type | string | false | none | 订单类型（LIMIT、MARKET） |   
+»» attribute | string | false | none | 订单属性（COMMON为普通订单，PREDICTION_SETTLEMENT为结算订单） |   
+»» qty | string | false | none | 委托份额 |   
+»» quote_qty | string | false | none | 市价买入金额 |   
+»» price | string | false | none | 委托价格 |   
+»» executed_qty | string | false | none | 累计成交份额 |   
+»» executed_avg_price | string | false | none | 成交均价 |   
+»» executed_amount | string | false | none | 累计成交金额 |   
+»» time_in_force | string | false | none | 订单有效方式 |   
+»» state | string | false | none | 订单状态（NEW、OPEN、PARTIALLY_FILLED、FILLED、CANCELLED、REJECT、FAIL） |   
+»» reason | string | false | none | 订单状态原因 |   
+»» last_executed_qty | string | false | none | 最近一次成交份额 |   
+»» last_executed_price | string | false | none | 最近一次成交价格 |   
+»» last_executed_amount | string | false | none | 最近一次成交金额 |   
+»» fee | string | false | none | 手续费 |   
+»» fee_coin | string | false | none | 手续费币种 |   
+»» create_time | string | false | none | 创建时间（毫秒） |   
+»» update_time | string | false | none | 更新时间（毫秒） |   
+» result | object | true | none | 请求结果 |   
+»» code | string | true | none | 返回码 | `100000` 表示成功  
+»» message | string | true | none | 响应信息 |   
+»» label | string | false | none | 错误标识 | 失败时可能返回  
+» time | integer | true | none | 时间戳（秒） |   
+» time_ms | integer | true | none | 时间戳（毫秒） |   
+  
+推送示例
+    
+    
+    {
+      "time": 1797471544,
+      "event": "subscribe",
+      "channel": "prediction_order",
+      "payload": {
+        "order_id": "2300000000000001",
+        "text": "prediction_001",
+        "user_id": "20251115",
+        "symbol": "POLYMARKET_7852678",
+        "outcome": "YES",
+        "side": "BUY",
+        "type": "LIMIT",
+        "attribute": "COMMON",
+        "qty": "5",
+        "quote_qty": "0",
+        "price": "0.5",
+        "executed_qty": "5",
+        "executed_avg_price": "0.5",
+        "executed_amount": "2.5",
+        "time_in_force": "GTC",
+        "state": "FILLED",
+        "reason": "",
+        "last_executed_qty": "5",
+        "last_executed_price": "0.5",
+        "last_executed_amount": "2.5",
+        "fee": "0",
+        "fee_coin": "USDC",
+        "create_time": "1797471544892",
+        "update_time": "1797471544895"
+      },
+      "result": {
+        "code": "100000",
+        "message": "success"
+      },
+      "time_ms": 1797471544895
+    }
+    
+
+#  预测市场成交订阅/取消订阅
+
+`prediction_trades`
+
+通过预测市场私有连接接收当前用户的成交更新。
+
+**推送类型** : `continuous`
+
+**更新频率** : `real-time`
+
+##  客户端订阅
+
+##  请求参数
+
+请求参数名称 | 位置 | 类型 | 必选 | 说明  
+---|---|---|---|---  
+» time | body | integer | 是 | 时间戳（秒）  
+» event | body | string | 是 | 订阅 `subscribe`，取消订阅 `unsubscribe`  
+» channel | body | string | 是 | `prediction_trades`  
+» request_id | body | string | 否 | 请求 ID，服务端在回执中原样返回  
+» payload | body | [string] | 是 | 固定传 `["!all"]`  
+  
+###  详细说明
+
+仅支持全量订阅，不支持按市场筛选。取消订阅时将 `event` 改为 `unsubscribe`，其余参数格式不变。回执的 `payload` 为当前订阅列表，业务推送的 `payload` 为单个对象。
+
+WARNING
+
+需要认证
+
+请求示例
+    
+    
+    {
+      "time": 1797471544,
+      "event": "subscribe",
+      "channel": "prediction_trades",
+      "request_id": "request-1",
+      "payload": [
+        "!all"
+      ]
+    }
+    
+
+##  服务端推送
+
+推送参数:
+
+名称 | 类型 | 必选 | 约束 | 释义 | 说明  
+---|---|---|---|---|---  
+» channel | string | true | none | 频道名 | `prediction_trades`  
+» event | string | true | none | 事件 | subscribe  
+» payload | object | true | none | 业务数据 | 成功时返回  
+»» user_id | string | false | none | 用户 ID |   
+»» transaction_id | string | false | none | 成交ID |   
+»» order_id | string | false | none | 订单号 |   
+»» outcome | string | false | none | 结果方向 |   
+»» text | string | false | none | 用户自定义订单号 |   
+»» execution_id | string | false | none | 交易所成交 ID |   
+»» symbol | string | false | none | 市场标识 |   
+»» exchange_type | string | false | none | 交易所 |   
+»» side | string | false | none | 买卖方向 |   
+»» qty | string | false | none | 成交份额 |   
+»» price | string | false | none | 成交价格 |   
+»» fee_coin | string | false | none | 手续费币种 |   
+»» fee | string | false | none | 手续费 |   
+»» fee_rate | string | false | none | 手续费率 |   
+»» match_role | string | false | none | 成交角色（MAKER、TAKER） |   
+»» rpnl | string | false | none | 已实现盈亏 |   
+»» create_time | string | false | none | 成交时间（毫秒） |   
+» result | object | true | none | 请求结果 |   
+»» code | string | true | none | 返回码 | `100000` 表示成功  
+»» message | string | true | none | 响应信息 |   
+»» label | string | false | none | 错误标识 | 失败时可能返回  
+» time | integer | true | none | 时间戳（秒） |   
+» time_ms | integer | true | none | 时间戳（毫秒） |   
+  
+推送示例
+    
+    
+    {
+      "time": 1797471544,
+      "event": "subscribe",
+      "channel": "prediction_trades",
+      "payload": {
+        "user_id": "20251115",
+        "transaction_id": "2300000000000003",
+        "order_id": "2300000000000001",
+        "outcome": "YES",
+        "text": "prediction_001",
+        "execution_id": "0x1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd",
+        "symbol": "POLYMARKET_7852678",
+        "exchange_type": "POLYMARKET",
+        "side": "BUY",
+        "qty": "5",
+        "price": "0.5",
+        "fee_coin": "USDC",
+        "fee": "0",
+        "fee_rate": "0",
+        "match_role": "TAKER",
+        "rpnl": "0",
+        "create_time": "1797471544892"
+      },
+      "result": {
+        "code": "100000",
+        "message": "success"
+      },
+      "time_ms": 1797471544895
+    }
+    
+
+#  预测市场仓位订阅/取消订阅
+
+`prediction_position`
+
+通过预测市场私有连接接收当前用户的仓位更新。完全平仓时也会推送，`position_qty` 为 `0`。
+
+**推送类型** : `continuous`
+
+**更新频率** : `real-time`
+
+##  客户端订阅
+
+##  请求参数
+
+请求参数名称 | 位置 | 类型 | 必选 | 说明  
+---|---|---|---|---  
+» time | body | integer | 是 | 时间戳（秒）  
+» event | body | string | 是 | 订阅 `subscribe`，取消订阅 `unsubscribe`  
+» channel | body | string | 是 | `prediction_position`  
+» request_id | body | string | 否 | 请求 ID，服务端在回执中原样返回  
+» payload | body | [string] | 是 | 固定传 `["!all"]`  
+  
+###  详细说明
+
+仅支持全量订阅，不支持按市场筛选。取消订阅时将 `event` 改为 `unsubscribe`，其余参数格式不变。回执的 `payload` 为当前订阅列表，业务推送的 `payload` 为单个对象。
+
+WARNING
+
+需要认证
+
+请求示例
+    
+    
+    {
+      "time": 1797471544,
+      "event": "subscribe",
+      "channel": "prediction_position",
+      "request_id": "request-1",
+      "payload": [
+        "!all"
+      ]
+    }
+    
+
+##  服务端推送
+
+推送参数:
+
+名称 | 类型 | 必选 | 约束 | 释义 | 说明  
+---|---|---|---|---|---  
+» channel | string | true | none | 频道名 | `prediction_position`  
+» event | string | true | none | 事件 | subscribe  
+» payload | object | true | none | 业务数据 | 成功时返回  
+»» position_id | string | false | none | 仓位ID |   
+»» user_id | string | false | none | 用户 ID |   
+»» symbol | string | false | none | 市场标识 |   
+»» outcome | string | false | none | 结果方向 |   
+»» asset_id | string | false | none | 结果资产ID |   
+»» position_qty | string | false | none | 持仓份额 |   
+»» position_value | string | false | none | 持仓价值 |   
+»» upnl | string | false | none | 未实现盈亏 |   
+»» upnl_rate | string | false | none | 未实现盈亏率 |   
+»» entry_price | string | false | none | 开仓均价 |   
+»» fee | string | false | none | 手续费 |   
+»» closed_pnl | string | false | none | 已平仓盈亏 |   
+»» closed_pnl_rate | string | false | none | 已平仓盈亏率 |   
+»» closed_avg_price | string | false | none | 平仓均价 |   
+»» max_position_qty | string | false | none | 最大持仓份额 |   
+»» closed_qty | string | false | none | 已平仓份额 |   
+»» closed_value | string | false | none | 已平仓金额 |   
+»» create_time | string | false | none | 创建时间（毫秒） |   
+»» update_time | string | false | none | 更新时间（毫秒） |   
+» result | object | true | none | 请求结果 |   
+»» code | string | true | none | 返回码 | `100000` 表示成功  
+»» message | string | true | none | 响应信息 |   
+»» label | string | false | none | 错误标识 | 失败时可能返回  
+» time | integer | true | none | 时间戳（秒） |   
+» time_ms | integer | true | none | 时间戳（毫秒） |   
+  
+推送示例
+    
+    
+    {
+      "time": 1797471544,
+      "event": "subscribe",
+      "channel": "prediction_position",
+      "payload": {
+        "position_id": "2300000000000002",
+        "user_id": "20251115",
+        "symbol": "POLYMARKET_7852678",
+        "outcome": "YES",
+        "asset_id": "893318024821308318945328312350969126205102369917211043678133632982384115713",
+        "position_qty": "5",
+        "position_value": "2.5",
+        "upnl": "0",
+        "upnl_rate": "0",
+        "entry_price": "0.5",
+        "fee": "0",
+        "closed_pnl": "0",
+        "closed_pnl_rate": "0",
+        "closed_avg_price": "0",
+        "max_position_qty": "5",
+        "closed_qty": "0",
+        "closed_value": "0",
+        "create_time": "1797471544892",
+        "update_time": "1797471544895"
+      },
+      "result": {
+        "code": "100000",
+        "message": "success"
+      },
+      "time_ms": 1797471544895
+    }
+    
+
+#  预测市场资产订阅/取消订阅
+
+`asset`
+
+通过预测市场私有连接接收当前用户的资产更新。该频道与普通跨所资产频道同名，返回预测市场账户的币种和余额。
+
+**推送类型** : `continuous`
+
+**更新频率** : `real-time`
+
+##  客户端订阅
+
+##  请求参数
+
+请求参数名称 | 位置 | 类型 | 必选 | 说明  
+---|---|---|---|---  
+» time | body | integer | 是 | 时间戳（秒）  
+» event | body | string | 是 | 订阅 `subscribe`，取消订阅 `unsubscribe`  
+» channel | body | string | 是 | `asset`  
+» request_id | body | string | 否 | 请求 ID，服务端在回执中原样返回  
+» payload | body | [string] | 是 | 固定传 `["!all"]`  
+  
+###  详细说明
+
+仅支持全量订阅，不支持按币种筛选。取消订阅时将 `event` 改为 `unsubscribe`，其余参数格式不变。回执的 `payload` 为当前订阅列表，业务推送的 `payload` 为单个对象。
+
+WARNING
+
+需要认证
+
+请求示例
+    
+    
+    {
+      "time": 1797471544,
+      "event": "subscribe",
+      "channel": "asset",
+      "request_id": "request-1",
+      "payload": [
+        "!all"
+      ]
+    }
+    
+
+##  服务端推送
+
+推送参数:
+
+名称 | 类型 | 必选 | 约束 | 释义 | 说明  
+---|---|---|---|---|---  
+» channel | string | true | none | 频道名 | `asset`  
+» event | string | true | none | 事件 | subscribe  
+» payload | object | true | none | 业务数据 | 成功时返回  
+»» user_id | string | false | none | 用户 ID |   
+»» coin | string | false | none | 币种 |   
+»» balance | string | false | none | 预测市场账户余额 |   
+» result | object | true | none | 请求结果 |   
+»» code | string | true | none | 返回码 | `100000` 表示成功  
+»» message | string | true | none | 响应信息 |   
+»» label | string | false | none | 错误标识 | 失败时可能返回  
+» time | integer | true | none | 时间戳（秒） |   
+» time_ms | integer | true | none | 时间戳（毫秒） |   
+  
+推送示例
+    
+    
+    {
+      "time": 1797471544,
+      "event": "subscribe",
+      "channel": "asset",
+      "payload": {
+        "user_id": "20251115",
+        "coin": "USDC",
+        "balance": "97.5"
+      },
+      "result": {
+        "code": "100000",
+        "message": "success"
+      },
+      "time_ms": 1797471544895
+    }
+    
+
+#  预测市场下单
+
+`place_prediction_order`
+
+通过预测市场私有连接下单。
+
+##  请求参数
+
+请求参数名称 | 位置 | 类型 | 必选 | 说明  
+---|---|---|---|---  
+» time | body | integer | 是 | 时间戳（秒）  
+» event | body | string | 是 | `api`  
+» channel | body | string | 是 | `place_prediction_order`  
+» request_id | body | string | 否 | 请求 ID，服务端在回执中原样返回  
+» payload | body | object | 是 | 预测市场订单参数  
+»» symbol | body | string | 是 | 市场标识，通过预测市场交易规则接口获取  
+»» outcome | body | string | 是 | 结果方向，`YES`、`NO` 分别对应 `yes_outcome`、`no_outcome`  
+»» side | body | string | 是 | `BUY` 买入，`SELL` 卖出  
+»» type | body | string | 否 | `LIMIT` 限价单（默认），`MARKET` 市价单  
+»» time_in_force | body | string | 否 | 默认 `GTC`。限价单支持 `GTC`、`POC`，市价单须指定 `IOC` 或 `FOK`  
+»» qty | body | string | 条件必填 | 委托份额，限价单和市价卖单必填，须满足 `min_size` 和 `lot_size`  
+»» quote_qty | body | string | 条件必填 | 市价买单必填，单位为 USDC，向下截断至一位小数后须大于 0  
+»» price | body | string | 条件必填 | 限价单必填，大于 0 且小于 1，须为 `tick_size` 的整数倍  
+»» text | body | string | 否 | 用户自定义订单号，最多 64 个字符，支持英文字母、数字、下划线和短横线  
+»» header | body | object | 否 | 请求头  
+»»» X-Gate-Channel-Id | body | string | 否 | 渠道 ID  
+  
+###  详细说明
+
+限价单的委托金额须达到 `min_notional`。市价买单使用 `quote_qty` 指定金额，忽略 `qty`；市价卖单使用 `qty` 指定份额。市价单忽略 `price`。
+
+WARNING
+
+需要认证
+
+请求示例
+    
+    
+    {
+      "time": 1797471544,
+      "event": "api",
+      "channel": "place_prediction_order",
+      "request_id": "request-1",
+      "payload": {
+        "symbol": "POLYMARKET_7852678",
+        "outcome": "YES",
+        "side": "BUY",
+        "type": "LIMIT",
+        "time_in_force": "GTC",
+        "qty": "5",
+        "price": "0.5",
+        "text": "prediction_001"
+      }
+    }
+    
+
+##  返回结果
+
+下单成功后返回订单号。请通过 `prediction_order` 频道确认最终订单状态。
+
+名称 | 类型 | 必选 | 约束 | 释义 | 说明  
+---|---|---|---|---|---  
+» channel | string | true | none | 频道名 | `place_prediction_order`  
+» event | string | true | none | 事件 | api  
+» request_id | string | false | none | 请求 ID | 请求中传入时返回  
+» payload | object | true | none | 业务数据 | 成功时返回  
+»» order_id | string | false | none | 系统订单号 |   
+»» text | string | false | none | 用户自定义订单号 |   
+» result | object | true | none | 请求结果 |   
+»» code | string | true | none | 返回码 | `100000` 表示成功  
+»» message | string | true | none | 响应信息 |   
+»» label | string | false | none | 错误标识 | 失败时可能返回  
+» time | integer | true | none | 时间戳（秒） |   
+» time_ms | integer | true | none | 时间戳（毫秒） |   
+  
+返回示例
+    
+    
+    {
+      "time": 1797471544,
+      "event": "api",
+      "channel": "place_prediction_order",
+      "request_id": "request-1",
+      "payload": {
+        "order_id": "2300000000000001",
+        "text": "prediction_001"
+      },
+      "result": {
+        "code": "100000",
+        "message": "success"
+      },
+      "time_ms": 1797471544895
+    }
+    
+
+#  预测市场取消订单
+
+`cancel_prediction_order`
+
+通过预测市场私有连接取消订单。
+
+##  请求参数
+
+请求参数名称 | 位置 | 类型 | 必选 | 说明  
+---|---|---|---|---  
+» time | body | integer | 是 | 时间戳（秒）  
+» event | body | string | 是 | `api`  
+» channel | body | string | 是 | `cancel_prediction_order`  
+» request_id | body | string | 否 | 请求 ID，服务端在回执中原样返回  
+» payload | body | string | 是 | 系统订单号 `order_id` 或用户自定义订单号 `text`，直接传字符串  
+  
+WARNING
+
+需要认证
+
+请求示例
+    
+    
+    {
+      "time": 1797471544,
+      "event": "api",
+      "channel": "cancel_prediction_order",
+      "request_id": "request-1",
+      "payload": "2300000000000001"
+    }
+    
+
+##  返回结果
+
+撤单请求受理后，订单仍可能成交。请通过 `prediction_order` 频道确认最终订单状态。
+
+名称 | 类型 | 必选 | 约束 | 释义 | 说明  
+---|---|---|---|---|---  
+» channel | string | true | none | 频道名 | `cancel_prediction_order`  
+» event | string | true | none | 事件 | api  
+» request_id | string | false | none | 请求 ID | 请求中传入时返回  
+» payload | object | true | none | 业务数据 | 成功时返回  
+»» order_id | string | false | none | 系统订单号 |   
+»» text | string | false | none | 用户自定义订单号 |   
+» result | object | true | none | 请求结果 |   
+»» code | string | true | none | 返回码 | `100000` 表示成功  
+»» message | string | true | none | 响应信息 |   
+»» label | string | false | none | 错误标识 | 失败时可能返回  
+» time | integer | true | none | 时间戳（秒） |   
+» time_ms | integer | true | none | 时间戳（毫秒） |   
+  
+返回示例
+    
+    
+    {
+      "time": 1797471544,
+      "event": "api",
+      "channel": "cancel_prediction_order",
+      "request_id": "request-1",
+      "payload": {
+        "order_id": "2300000000000001",
+        "text": "prediction_001"
+      },
+      "result": {
+        "code": "100000",
+        "message": "success"
+      },
+      "time_ms": 1797471544895
+    }
+    
+
 #  下单
 
 `place_order`
@@ -3248,4 +3854,4 @@ code 说明返回码 | 说明
 `1000117` | 订阅未能完成，可稍后重试  
 `1000119` | 股票和 ETF 不支持 `order_book_update`  
   
-Last Updated: 11/26/2026, 4:46:36 PM
+Last Updated: 12/23/2026, 2:03:16 AM

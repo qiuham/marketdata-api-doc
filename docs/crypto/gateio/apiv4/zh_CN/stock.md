@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN/stock
 api_type: REST
-updated_at: 2026-12-23 19:02:26.876616
+updated_at: 2026-12-24 19:04:26.155606
 ---
 
 # 股票
@@ -464,10 +464,11 @@ category | string | Optional | enum: ["CS","ETF","ADRC","ADR","ETV","PFD","ETS",
 asset_type | string | Optional | enum: ["STOCK","ETF"] | 资产类型。  
 \- STOCK: 股票。  
 \- ETF: 交易所基金。  
-trade_status | string | Optional | enum: ["pre_market","open","post_market"] | 交易状态。  
+trade_status | string | Optional | enum: ["pre_market","open","post_market","night_market"] | 交易状态。  
 \- pre_market: 盘前。  
 \- open: 盘中。  
 \- post_market: 盘后。  
+\- night_market: 夜盘。  
 trade_mode | integer | Optional | enum: [0,1,2,4,5] | 当前时段交易模式。  
 \- 0: 禁止交易。  
 \- 1: 仅允许买入。  
@@ -751,10 +752,11 @@ sell_price_protection | string | Optional |  | 卖出价格保护比例
 buy_price_protection | string | Optional |  | 买入价格保护比例  
 slippage_rate | string | Optional |  | 滑点  
 commission_rate | string | Optional |  | 手续费率  
-trade_status | string | Optional | enum: ["pre_market","open","post_market"] | 交易状态。  
+trade_status | string | Optional | enum: ["pre_market","open","post_market","night_market"] | 交易状态。  
 \- pre_market: 盘前。  
 \- open: 盘中。  
 \- post_market: 盘后。  
+\- night_market: 夜盘。  
 trade_mode | integer | Optional | enum: [0,1,2,4,5] | 当前时段交易模式。  
 \- 0: 禁止交易。  
 \- 1: 仅允许买入。  
@@ -1159,10 +1161,11 @@ exchange | string | Optional | enum: ["us","hk","kr","jp"] | 交易所。
 quote_currency | string | Optional |  | 报价币种  
 fx_rate | string | Optional |  | 报价币种对美元的汇率  
 symbol_desc | string | Optional |  | 交易对描述  
-trade_status | string | Optional | enum: ["pre_market","open","post_market"] | 交易状态。  
+trade_status | string | Optional | enum: ["pre_market","open","post_market","night_market"] | 交易状态。  
 \- pre_market: 盘前。  
 \- open: 盘中。  
 \- post_market: 盘后。  
+\- night_market: 夜盘。  
 trade_mode | integer | Optional | enum: [0,1,2,4,5] | 当前时段交易模式。  
 \- 0: 禁止交易。  
 \- 1: 仅允许买入。  
@@ -1338,7 +1341,7 @@ time_in_force | body | string | 是 | 订单有效方式。
 \- day: 当日有效。  
   
 price | body | string | 否 | 委托价格，限价单使用  
-client_order_id | body | string | 否 | 客户端自定义订单 ID  
+client_order_id | body | string | 否 | 客户端自定义订单 ID，长度不能超过 30 个字符。  
   
 ####  详细描述
 
@@ -1381,7 +1384,7 @@ trading_session | string | Required | enum: ["regular","all"] | 交易时段。
 time_in_force | string | Required | enum: ["day"] | 订单有效方式。  
 \- day: 当日有效。  
 price | string | Optional |  | 委托价格，限价单使用  
-client_order_id | string | Optional |  | 客户端自定义订单 ID  
+client_order_id | string | Optional | maxLength: 30 | 客户端自定义订单 ID，长度不能超过 30 个字符。  
   
 ### 返回
 
@@ -2499,10 +2502,11 @@ exchange | string | Optional | enum: ["us","hk","kr","jp"] | 交易所。
 quote_currency | string | Optional |  | 报价币种  
 quote_currency_precision | integer | Optional |  | 报价币种精度  
 fx_rate | string | Optional |  | 报价币种对美元的汇率  
-trade_status | string | Optional | enum: ["pre_market","open","post_market"] | 交易状态。  
+trade_status | string | Optional | enum: ["pre_market","open","post_market","night_market"] | 交易状态。  
 \- pre_market: 盘前。  
 \- open: 盘中。  
 \- post_market: 盘后。  
+\- night_market: 夜盘。  
 symbol_desc | string | Optional |  | 交易对描述  
 position_pnl | string | Optional |  | 持仓盈亏  
 today_pnl | string | Optional |  | 今日盈亏  
@@ -3745,43 +3749,6 @@ timestamp | integer(int64) | Optional |  | 服务器时间戳（毫秒）
 
 #  模型
 
-##  TradFiSpotOrderRequest
-
-下单请求参数
-
-类型 | 约束  
----|---  
-object | required: ["volume","symbol","side","price_type","trading_session","time_in_force"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-volume | string | Required |  | 下单数量  
-symbol | string | Required |  | 交易对代码  
-side | integer | Required | enum: [1,2] | 买卖方向（1=卖，2=买）  
-price_type | string | Required | enum: ["market","limit"] | 价格类型（market=市价，limit=限价）  
-trading_session | string | Required | enum: ["regular","all"] | 交易时段。  
-限价单仅支持 all，市价单仅支持 regular。  
-time_in_force | string | Required | enum: ["day"] | 订单有效方式。  
-\- day: 当日有效。  
-price | string | Optional |  | 委托价格，限价单使用  
-client_order_id | string | Optional |  | 客户端自定义订单 ID  
-      
-    
-    {
-      "volume": "10",
-      "symbol": "AAPL",
-      "side": 2,
-      "price_type": "limit",
-      "trading_session": "all",
-      "time_in_force": "day",
-      "price": "200.12",
-      "client_order_id": "client-202607070001"
-    }
-    
-    
-
 ##  TradfiSpotUserAssetResp
 
 类型 | 约束  
@@ -3853,23 +3820,23 @@ long_borrowing_rate | string | Optional |  | 融资年利率。空字符串表�
     
     
 
-##  TradfiSpotCreateTransaction
+##  TradFiSpotSetMarginFeatureRequest
+
+设置融资功能开关请求参数
 
 类型 | 约束  
 ---|---  
-object |   
+object | required: ["margin_feature"]  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-data | object | Optional | additionalProperties: false | 成功时返回空对象  
-timestamp | integer(int64) | Optional |  |   
+margin_feature | boolean | Required |  | 是否开启融资功能。true 表示开启，false 表示关闭。  
       
     
     {
-      "data": {},
-      "timestamp": 0
+      "margin_feature": true
     }
     
     
@@ -3905,6 +3872,551 @@ order_id | integer(int64) | Optional |  | 订单 ID
         "order_id": 123456
       },
       "timestamp": 0
+    }
+    
+    
+
+##  TradfiSpotSymbols
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+data | object | Optional |  |   
+timestamp | integer(int64) | Optional |  |   
+  
+**data**
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+total | integer(int64) | Optional |  | 总数量  
+total_page | integer | Optional |  | 总页数  
+list | array | Optional |  | 交易对列表  
+  
+**data / list**
+
+交易对列表
+
+类型 | 约束  
+---|---  
+array |   
+  
+**data / list / items**
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+symbol | string | Optional |  | 交易对代码  
+exchange | string | Optional | enum: ["us","hk","kr","jp"] | 交易所。  
+\- us: 美股。  
+\- hk: 港股。  
+\- kr: 韩股。  
+\- jp: 日股。  
+exchange_desc | string | Optional |  | 交易所描述  
+quote_currency | string | Optional |  | 报价币种  
+quote_currency_precision | integer | Optional |  | 报价币种精度  
+fx_rate | string | Optional |  | 报价币种对美元的汇率  
+symbol_desc | string | Optional |  | 交易对描述  
+category | string | Optional | enum: ["CS","ETF","ADRC","ADR","ETV","PFD","ETS","ETN","FUND"] | Symbol 分类。  
+\- CS: 股票。  
+\- ETF: 交易所基金。  
+\- ADRC、ADR: 美股里的外国公司股票凭证。  
+\- ETV: 交易所交易产品。  
+\- PFD: 优先股。  
+\- ETS: 交易所交易证券。  
+\- ETN: 交易所票据。  
+\- FUND: 基金。  
+asset_type | string | Optional | enum: ["STOCK","ETF"] | 资产类型。  
+\- STOCK: 股票。  
+\- ETF: 交易所基金。  
+trade_status | string | Optional | enum: ["pre_market","open","post_market","night_market"] | 交易状态。  
+\- pre_market: 盘前。  
+\- open: 盘中。  
+\- post_market: 盘后。  
+\- night_market: 夜盘。  
+trade_mode | integer | Optional | enum: [0,1,2,4,5] | 当前时段交易模式。  
+\- 0: 禁止交易。  
+\- 1: 仅允许买入。  
+\- 2: 仅允许卖出。  
+\- 4: 支持买入和卖出。  
+\- 5: 交易暂停。  
+order_fill_timing | integer | Optional | enum: [1,2,3] | 下单可成交时机（1=立即成交，2=盘前开始后可成交，3=盘中开始后可成交）  
+icon_link | string | Optional |  | 图标链接  
+quote_currency_symbol | string | Optional |  | 报价币种符号  
+price_precision | integer | Optional |  | 价格精度  
+volume_precision | integer | Optional |  | 数量精度  
+is_ipo | boolean | Optional |  | 是否 IPO 交易对  
+ipo_price | string | Optional |  | IPO 价格  
+sell_price_protection | string | Optional |  | 卖出价格保护比例  
+buy_price_protection | string | Optional |  | 买入价格保护比例  
+symbol_descs | array | Optional |  | 多语言交易对描述  
+margin_mode | integer | Optional | enum: [0,1,2,3] | 融资融券模式。  
+\- 0: 不支持融资融券。  
+\- 1: 可融资。  
+\- 2: 可融券。  
+\- 3: 可融资和融券。  
+long_im | string | Optional |  | 多头初始保证金率  
+long_mm | string | Optional |  | 多头维持保证金率  
+short_im | string | Optional |  | 空头初始保证金率  
+short_mm | string | Optional |  | 空头维持保证金率  
+long_borrowing_rate | string | Optional |  | 融资年利率。空字符串表示暂无有效利率。  
+short_borrowing_rate | string | Optional |  | 融券年利率。空字符串表示暂无有效利率。  
+isin | string | Optional |  | ISIN 代码  
+  
+**data / list / items / symbol_descs**
+
+多语言交易对描述
+
+类型 | 约束  
+---|---  
+array |   
+  
+**data / list / items / symbol_descs / items**
+
+类型 | 约束  
+---|---  
+object |   
+      
+    
+    {
+      "data": {
+        "total": 0,
+        "total_page": 0,
+        "list": [
+          {}
+        ]
+      },
+      "timestamp": 0
+    }
+    
+    
+
+##  SetMarginFeature
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+data | object | Optional | additionalProperties: false | 成功时返回空对象  
+timestamp | integer(int64) | Optional |  |   
+      
+    
+    {
+      "data": {},
+      "timestamp": 0
+    }
+    
+    
+
+##  BalanceRecordList
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+data | object | Optional |  |   
+timestamp | integer(int64) | Optional |  |   
+  
+**data**
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+total | integer(int64) | Optional |  | 总数量  
+total_page | integer(int64) | Optional |  | 总页数  
+list | array | Optional |  | 资金流水明细列表  
+  
+**data / list**
+
+资金流水明细列表
+
+类型 | 约束  
+---|---  
+array |   
+  
+**data / list / items**
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+id | integer(int64) | Optional |  | 资金流水主键 ID  
+user_id | integer | Optional |  | 用户 ID  
+change | string | Optional |  | 资金变动数量。正数表示入账，负数表示出账。  
+balance | string | Optional |  | 变动后资金余额快照  
+stock_change | string | Optional |  | 股票数量变动；股票数量类流水从 detail.amount 解析，其他流水可能为空字符串  
+type | string | Optional |  | 流水类型原始值。常见值包括：  
+\- deposit: 资金转入。  
+\- withdraw: 资金转出。  
+\- fee: 交易手续费。  
+\- dividend: 分红派息。  
+\- sell: 卖出股票入账。  
+\- buy: 买入股票出账。  
+\- award: 空投奖励。  
+\- stock_transfer_in: 股票转入。  
+\- stock_transfer_out: 股票转出。  
+business | string | Optional |  | 业务标识  
+business_id | integer(int64) | Optional |  | 业务关联 ID  
+symbol | string | Optional |  | 交易对代码  
+detail | string | Optional |  | 原始业务详情 JSON 字符串；仅当请求 include_detail=true 时返回  
+version | integer | Optional |  | 记录版本号  
+time_create | integer(int64) | Optional |  | 业务时间（Unix 时间戳，秒）  
+create_time | integer(int64) | Optional |  | 记录创建时间（Unix 时间戳，秒）  
+      
+    
+    {
+      "data": {
+        "total": 0,
+        "total_page": 0,
+        "list": [
+          {}
+        ]
+      },
+      "timestamp": 0
+    }
+    
+    
+
+##  TradfiSpotOrderList
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+data | object | Optional |  |   
+timestamp | integer(int64) | Optional |  |   
+  
+**data**
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+list | array | Optional |  | 当前委托单列表  
+  
+**data / list**
+
+当前委托单列表
+
+类型 | 约束  
+---|---  
+array |   
+  
+**data / list / items**
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+order_id | string | Optional |  | 订单 ID  
+symbol | string | Optional |  | 交易对代码  
+exchange | string | Optional | enum: ["us","hk","kr","jp"] | 交易所。  
+\- us: 美股。  
+\- hk: 港股。  
+\- kr: 韩股。  
+\- jp: 日股。  
+quote_currency | string | Optional |  | 报价币种  
+fx_rate | string | Optional |  | 报价币种对美元的汇率  
+symbol_desc | string | Optional |  | 交易对描述  
+trade_status | string | Optional | enum: ["pre_market","open","post_market","night_market"] | 交易状态。  
+\- pre_market: 盘前。  
+\- open: 盘中。  
+\- post_market: 盘后。  
+\- night_market: 夜盘。  
+trade_mode | integer | Optional | enum: [0,1,2,4,5] | 当前时段交易模式。  
+\- 0: 禁止交易。  
+\- 1: 仅允许买入。  
+\- 2: 仅允许卖出。  
+\- 4: 支持买入和卖出。  
+\- 5: 交易暂停。  
+price_type | string | Optional | enum: ["market","limit"] | 价格类型（market=市价，limit=限价）  
+side | integer | Optional | enum: [1,2] | 买卖方向（1=卖，2=买）  
+status | integer | Optional | enum: [0,1,2,3,4,5,6,7,8] | 订单状态。  
+\- 0: 未知。  
+\- 1: 新订单，订单已验证，等待处理。  
+\- 2: 部分成交。  
+\- 3: 全部成交。  
+\- 4: 已撤销。  
+\- 5: 下单被拒绝。  
+\- 6: 撤单被拒绝。  
+\- 7: 改单成功。  
+\- 8: 改单拒绝。  
+volume | string | Optional |  | 委托数量  
+fill_volume | string | Optional |  | 成交数量  
+price | string | Optional |  | 委托价格  
+time_setup | integer(int64) | Optional |  | 下单时间（Unix 时间戳，秒）  
+time_update | integer(int64) | Optional |  | 订单更新时间（Unix 时间戳，秒）  
+max_order_volume | string | Optional |  | 最大下单数量  
+step_order_volume | string | Optional |  | 下单步长  
+min_order_volume | string | Optional |  | 最小下单数量  
+price_precision | integer | Optional |  | 价格精度  
+price_protection | string | Optional |  | 价格保护范围  
+sell_price_protection | string | Optional |  | 卖出价格保护比例  
+buy_price_protection | string | Optional |  | 买入价格保护比例  
+commission_rate | string | Optional |  | 手续费率  
+slippage_rate | string | Optional |  | 滑点  
+      
+    
+    {
+      "data": {
+        "list": [
+          {}
+        ]
+      },
+      "timestamp": 0
+    }
+    
+    
+
+##  TradfiSpotPositionList
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+data | object | Optional |  |   
+timestamp | integer(int64) | Optional |  |   
+  
+**data**
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+list | array | Optional |  | 当前仓位列表  
+  
+**data / list**
+
+当前仓位列表
+
+类型 | 约束  
+---|---  
+array |   
+  
+**data / list / items**
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+symbol | string | Optional |  | 交易对代码  
+exchange | string | Optional | enum: ["us","hk","kr","jp"] | 交易所。  
+\- us: 美股。  
+\- hk: 港股。  
+\- kr: 韩股。  
+\- jp: 日股。  
+quote_currency | string | Optional |  | 报价币种  
+quote_currency_precision | integer | Optional |  | 报价币种精度  
+fx_rate | string | Optional |  | 报价币种对美元的汇率  
+trade_status | string | Optional | enum: ["pre_market","open","post_market","night_market"] | 交易状态。  
+\- pre_market: 盘前。  
+\- open: 盘中。  
+\- post_market: 盘后。  
+\- night_market: 夜盘。  
+symbol_desc | string | Optional |  | 交易对描述  
+position_pnl | string | Optional |  | 持仓盈亏  
+today_pnl | string | Optional |  | 今日盈亏  
+pnl_rate | string | Optional |  | 收益率  
+today_sell_amount | string | Optional |  | 今日卖出额  
+today_buy_amount | string | Optional |  | 今日买入额  
+today_sell_volume | string | Optional |  | 今日卖出量  
+today_buy_volume | string | Optional |  | 今日买入量  
+yesterday_volume | string | Optional |  | 昨日收盘持仓量  
+volume | string | Optional |  | 持仓量  
+available | string | Optional |  | 可用持仓量  
+transfer_out_pending_qty | string | Optional |  | 股票转出处理中数量  
+avg_cost_price | string | Optional |  | 成本价  
+diluted_cost_price | string | Optional |  | 摊薄成本价  
+last_price | string | Optional |  | 最新价格  
+extended_last_price | string|null | Optional | nullable: true | 延长时段最新价格  
+max_order_volume | string | Optional |  | 最大下单数量  
+step_order_volume | string | Optional |  | 下单步长  
+min_order_volume | string | Optional |  | 最小下单数量  
+price_precision | integer | Optional |  | 价格精度  
+price_protection | string | Optional |  | 价格保护范围  
+sell_price_protection | string | Optional |  | 卖出价格保护比例  
+buy_price_protection | string | Optional |  | 买入价格保护比例  
+commission_rate | string | Optional |  | 手续费率  
+slippage_rate | string | Optional |  | 滑点  
+      
+    
+    {
+      "data": {
+        "list": [
+          {}
+        ]
+      },
+      "timestamp": 0
+    }
+    
+    
+
+##  Exchanges
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+data | object | Optional |  |   
+timestamp | integer(int64) | Optional |  |   
+  
+**data**
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+list | array | Optional |  |   
+  
+**data / list**
+
+类型 | 约束  
+---|---  
+array |   
+  
+**data / list / items**
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+exchange | string | Optional | enum: ["us","hk","kr","jp"] | 交易市场。  
+\- us: 美股。  
+\- hk: 港股。  
+\- kr: 韩股。  
+\- jp: 日股。  
+exchange_desc | string | Optional |  | 市场展示名称  
+icon_link | string | Optional |  | 市场图标  
+support_transfer | boolean | Optional |  | 是否支持股票转移  
+      
+    
+    {
+      "data": {
+        "list": [
+          {}
+        ]
+      },
+      "timestamp": 0
+    }
+    
+    
+
+##  TradFiSpotClosePositionRequest
+
+平仓请求参数
+
+类型 | 约束  
+---|---  
+object | required: ["symbol","close_type"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+symbol | string | Required |  | 交易对代码  
+close_volume | string | Optional |  | 平仓数量；部分平仓时必填  
+close_type | integer | Required | enum: [1,2] | 平仓类型（1=部分平仓，2=全平）  
+      
+    
+    {
+      "symbol": "AAPL",
+      "close_volume": "2",
+      "close_type": 1
+    }
+    
+    
+
+##  TradFiSpotTransactionRequest
+
+资金转入转出请求参数。转入表示从现货账户转入到股票账户，转出表示从股票账户转出到现货账户。
+
+类型 | 约束  
+---|---  
+object | required: ["asset","change","type","ref_id"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+asset | string | Required | enum: ["USDT"] | 资产，仅支持 USDT  
+change | string | Required |  | 变动数量，必须大于 0  
+type | string | Required | enum: ["deposit","withdraw"] | 交易类型。deposit 表示从现货账户转入到股票账户，withdraw 表示从股票账户转出到现货账户。  
+ref_id | string | Required |  | 业务幂等 ID  
+      
+    
+    {
+      "asset": "USDT",
+      "change": "100",
+      "type": "deposit",
+      "ref_id": "transfer-202607070001"
     }
     
     
@@ -3983,927 +4495,6 @@ object |
         ]
       },
       "timestamp": 0
-    }
-    
-    
-
-##  Exchanges
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-data | object | Optional |  |   
-timestamp | integer(int64) | Optional |  |   
-  
-**data**
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-list | array | Optional |  |   
-  
-**data / list**
-
-类型 | 约束  
----|---  
-array |   
-  
-**data / list / items**
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-exchange | string | Optional | enum: ["us","hk","kr","jp"] | 交易市场。  
-\- us: 美股。  
-\- hk: 港股。  
-\- kr: 韩股。  
-\- jp: 日股。  
-exchange_desc | string | Optional |  | 市场展示名称  
-icon_link | string | Optional |  | 市场图标  
-support_transfer | boolean | Optional |  | 是否支持股票转移  
-      
-    
-    {
-      "data": {
-        "list": [
-          {}
-        ]
-      },
-      "timestamp": 0
-    }
-    
-    
-
-##  TradfiSpotTransactionList
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-data | object | Optional |  |   
-timestamp | integer(int64) | Optional |  |   
-  
-**data**
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-total | integer(int64) | Optional |  |   
-total_page | integer(int64) | Optional |  |   
-list | array | Optional |  | 资金流水列表  
-  
-**data / list**
-
-资金流水列表
-
-类型 | 约束  
----|---  
-array |   
-  
-**data / list / items**
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-asset | string | Optional |  | 资产  
-symbol | string | Optional |  | 交易对代码  
-symbol_display | string | Optional |  | 交易对展示名  
-type | string | Optional | enum: ["deposit","withdraw","fee","dividend","sell","buy","award","stock_transfer_in","stock_transfer_out"] | 流水类型。  
-\- deposit: 资金转入。  
-\- withdraw: 资金转出。  
-\- fee: 交易手续费。  
-\- dividend: 分红派息。  
-\- sell: 卖出股票入账。  
-\- buy: 买入股票出账。  
-\- award: 空投奖励。  
-\- stock_transfer_in: 股票转入。  
-\- stock_transfer_out: 股票转出。  
-type_desc | string | Optional |  | 流水类型描述  
-change | string | Optional |  | 变动数量。正数表示入账，负数表示出账。  
-balance | string | Optional |  | 变动后余额  
-ref_id | string | Optional |  | 业务幂等 ID  
-time | integer(int64) | Optional |  | 时间戳（秒）  
-unit_text | string | Optional |  | 单位展示文案  
-detail | object | Optional | additionalProperties: true | 业务详情  
-      
-    
-    {
-      "data": {
-        "total": 0,
-        "total_page": 0,
-        "list": [
-          {}
-        ]
-      },
-      "timestamp": 0
-    }
-    
-    
-
-##  SetMarginFeature
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-data | object | Optional | additionalProperties: false | 成功时返回空对象  
-timestamp | integer(int64) | Optional |  |   
-      
-    
-    {
-      "data": {},
-      "timestamp": 0
-    }
-    
-    
-
-##  TradFiSpotTransactionRequest
-
-资金转入转出请求参数。转入表示从现货账户转入到股票账户，转出表示从股票账户转出到现货账户。
-
-类型 | 约束  
----|---  
-object | required: ["asset","change","type","ref_id"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-asset | string | Required | enum: ["USDT"] | 资产，仅支持 USDT  
-change | string | Required |  | 变动数量，必须大于 0  
-type | string | Required | enum: ["deposit","withdraw"] | 交易类型。deposit 表示从现货账户转入到股票账户，withdraw 表示从股票账户转出到现货账户。  
-ref_id | string | Required |  | 业务幂等 ID  
-      
-    
-    {
-      "asset": "USDT",
-      "change": "100",
-      "type": "deposit",
-      "ref_id": "transfer-202607070001"
-    }
-    
-    
-
-##  DeleteOrder
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-data | object | Optional | additionalProperties: false | 成功时返回空对象  
-timestamp | integer(int64) | Optional |  |   
-      
-    
-    {
-      "data": {},
-      "timestamp": 0
-    }
-    
-    
-
-##  SymbolDetail
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-data | object | Optional |  |   
-timestamp | integer(int64) | Optional |  |   
-  
-**data**
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-total | integer(int64) | Optional |  | 总数量  
-total_page | integer | Optional |  | 总页数  
-list | array | Optional |  |   
-  
-**data / list**
-
-类型 | 约束  
----|---  
-array |   
-  
-**data / list / items**
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-symbol | string | Optional |  | 交易对代码  
-exchange | string | Optional | enum: ["us","hk","kr","jp"] | 交易所。  
-\- us: 美股。  
-\- hk: 港股。  
-\- kr: 韩股。  
-\- jp: 日股。  
-exchange_desc | string | Optional |  | 交易所描述  
-quote_currency | string | Optional |  | 报价币种  
-quote_currency_precision | integer | Optional |  | 报价币种精度  
-fx_rate | string | Optional |  | 报价币种对美元的汇率  
-symbol_desc | string | Optional |  | 交易对描述  
-category | string | Optional | enum: ["CS","ETF","ADRC","ADR","ETV","PFD","ETS","ETN","FUND"] | Symbol 分类。  
-\- CS: 股票。  
-\- ETF: 交易所基金。  
-\- ADRC、ADR: 美股里的外国公司股票凭证。  
-\- ETV: 交易所交易产品。  
-\- PFD: 优先股。  
-\- ETS: 交易所交易证券。  
-\- ETN: 交易所票据。  
-\- FUND: 基金。  
-asset_type | string | Optional | enum: ["STOCK","ETF"] | 资产类型。  
-\- STOCK: 股票。  
-\- ETF: 交易所基金。  
-settlement_currency | string | Optional |  | 结算币种  
-max_order_volume | string | Optional |  | 最大下单数量  
-step_order_volume | string | Optional |  | 下单步长  
-min_order_volume | string | Optional |  | 最小下单数量  
-price_precision | integer | Optional |  | 价格精度  
-volume_precision | integer | Optional |  | 数量精度  
-is_ipo | boolean | Optional |  | 是否 IPO 交易对  
-ipo_price | string | Optional |  | IPO 价格  
-price_protection | string | Optional |  | 价格保护范围  
-sell_price_protection | string | Optional |  | 卖出价格保护比例  
-buy_price_protection | string | Optional |  | 买入价格保护比例  
-slippage_rate | string | Optional |  | 滑点  
-commission_rate | string | Optional |  | 手续费率  
-trade_status | string | Optional | enum: ["pre_market","open","post_market"] | 交易状态。  
-\- pre_market: 盘前。  
-\- open: 盘中。  
-\- post_market: 盘后。  
-trade_mode | integer | Optional | enum: [0,1,2,4,5] | 当前时段交易模式。  
-\- 0: 禁止交易。  
-\- 1: 仅允许买入。  
-\- 2: 仅允许卖出。  
-\- 4: 支持买入和卖出。  
-\- 5: 交易暂停。  
-order_fill_timing | integer | Optional | enum: [1,2,3] | 下单可成交时机（1=立即成交，2=盘前开始后可成交，3=盘中开始后可成交）  
-symbol_descs | array | Optional |  | 多语言交易对描述  
-icon_link | string | Optional |  | 图标链接  
-margin_mode | integer | Optional | enum: [0,1,2,3] | 融资融券模式。  
-\- 0: 不支持融资融券。  
-\- 1: 可融资。  
-\- 2: 可融券。  
-\- 3: 可融资和融券。  
-long_im | string | Optional |  | 多头初始保证金率  
-long_mm | string | Optional |  | 多头维持保证金率  
-short_im | string | Optional |  | 空头初始保证金率  
-short_mm | string | Optional |  | 空头维持保证金率  
-long_borrowing_rate | string | Optional |  | 融资年利率。空字符串表示暂无有效利率。  
-short_borrowing_rate | string | Optional |  | 融券年利率。空字符串表示暂无有效利率。  
-isin | string | Optional |  | ISIN 代码  
-  
-**data / list / items / symbol_descs**
-
-多语言交易对描述
-
-类型 | 约束  
----|---  
-array |   
-  
-**data / list / items / symbol_descs / items**
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-lang | string | Optional |  | 语言  
-value | string | Optional |  | 多语言描述  
-      
-    
-    {
-      "data": {
-        "total": 0,
-        "total_page": 0,
-        "list": [
-          {}
-        ]
-      },
-      "timestamp": 0
-    }
-    
-    
-
-##  TradfiSpotPositionList
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-data | object | Optional |  |   
-timestamp | integer(int64) | Optional |  |   
-  
-**data**
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-list | array | Optional |  | 当前仓位列表  
-  
-**data / list**
-
-当前仓位列表
-
-类型 | 约束  
----|---  
-array |   
-  
-**data / list / items**
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-symbol | string | Optional |  | 交易对代码  
-exchange | string | Optional | enum: ["us","hk","kr","jp"] | 交易所。  
-\- us: 美股。  
-\- hk: 港股。  
-\- kr: 韩股。  
-\- jp: 日股。  
-quote_currency | string | Optional |  | 报价币种  
-quote_currency_precision | integer | Optional |  | 报价币种精度  
-fx_rate | string | Optional |  | 报价币种对美元的汇率  
-trade_status | string | Optional | enum: ["pre_market","open","post_market"] | 交易状态。  
-\- pre_market: 盘前。  
-\- open: 盘中。  
-\- post_market: 盘后。  
-symbol_desc | string | Optional |  | 交易对描述  
-position_pnl | string | Optional |  | 持仓盈亏  
-today_pnl | string | Optional |  | 今日盈亏  
-pnl_rate | string | Optional |  | 收益率  
-today_sell_amount | string | Optional |  | 今日卖出额  
-today_buy_amount | string | Optional |  | 今日买入额  
-today_sell_volume | string | Optional |  | 今日卖出量  
-today_buy_volume | string | Optional |  | 今日买入量  
-yesterday_volume | string | Optional |  | 昨日收盘持仓量  
-volume | string | Optional |  | 持仓量  
-available | string | Optional |  | 可用持仓量  
-transfer_out_pending_qty | string | Optional |  | 股票转出处理中数量  
-avg_cost_price | string | Optional |  | 成本价  
-diluted_cost_price | string | Optional |  | 摊薄成本价  
-last_price | string | Optional |  | 最新价格  
-extended_last_price | string|null | Optional | nullable: true | 延长时段最新价格  
-max_order_volume | string | Optional |  | 最大下单数量  
-step_order_volume | string | Optional |  | 下单步长  
-min_order_volume | string | Optional |  | 最小下单数量  
-price_precision | integer | Optional |  | 价格精度  
-price_protection | string | Optional |  | 价格保护范围  
-sell_price_protection | string | Optional |  | 卖出价格保护比例  
-buy_price_protection | string | Optional |  | 买入价格保护比例  
-commission_rate | string | Optional |  | 手续费率  
-slippage_rate | string | Optional |  | 滑点  
-      
-    
-    {
-      "data": {
-        "list": [
-          {}
-        ]
-      },
-      "timestamp": 0
-    }
-    
-    
-
-##  ClosePosition
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-data | object | Optional |  |   
-timestamp | integer(int64) | Optional |  |   
-  
-**data**
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-order_id | integer(int64) | Optional |  | 平仓订单 ID  
-      
-    
-    {
-      "data": {
-        "order_id": 123456
-      },
-      "timestamp": 0
-    }
-    
-    
-
-##  FeeRate
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-data | object | Optional |  |   
-timestamp | integer(int64) | Optional |  |   
-  
-**data**
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-list | array | Optional |  |   
-  
-**data / list**
-
-类型 | 约束  
----|---  
-array |   
-  
-**data / list / items**
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-vip_level | integer | Optional |  | VIP 等级  
-maker_fee | string | Optional |  | 日股、韩股 Maker 手续费率  
-taker_fee | string | Optional |  | 日股、韩股 Taker 手续费率  
-      
-    
-    {
-      "data": {
-        "list": [
-          {}
-        ]
-      },
-      "timestamp": 0
-    }
-    
-    
-
-##  TradFiSpotOrderUpdateRequest
-
-修改委托单请求参数
-
-类型 | 约束  
----|---  
-object | required: ["volume","price"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-volume | string | Required |  | 修改后的委托数量  
-price | string | Required |  | 修改后的委托价格  
-      
-    
-    {
-      "volume": "8",
-      "price": "201.23"
-    }
-    
-    
-
-##  TradfiSpotOrderList
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-data | object | Optional |  |   
-timestamp | integer(int64) | Optional |  |   
-  
-**data**
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-list | array | Optional |  | 当前委托单列表  
-  
-**data / list**
-
-当前委托单列表
-
-类型 | 约束  
----|---  
-array |   
-  
-**data / list / items**
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-order_id | string | Optional |  | 订单 ID  
-symbol | string | Optional |  | 交易对代码  
-exchange | string | Optional | enum: ["us","hk","kr","jp"] | 交易所。  
-\- us: 美股。  
-\- hk: 港股。  
-\- kr: 韩股。  
-\- jp: 日股。  
-quote_currency | string | Optional |  | 报价币种  
-fx_rate | string | Optional |  | 报价币种对美元的汇率  
-symbol_desc | string | Optional |  | 交易对描述  
-trade_status | string | Optional | enum: ["pre_market","open","post_market"] | 交易状态。  
-\- pre_market: 盘前。  
-\- open: 盘中。  
-\- post_market: 盘后。  
-trade_mode | integer | Optional | enum: [0,1,2,4,5] | 当前时段交易模式。  
-\- 0: 禁止交易。  
-\- 1: 仅允许买入。  
-\- 2: 仅允许卖出。  
-\- 4: 支持买入和卖出。  
-\- 5: 交易暂停。  
-price_type | string | Optional | enum: ["market","limit"] | 价格类型（market=市价，limit=限价）  
-side | integer | Optional | enum: [1,2] | 买卖方向（1=卖，2=买）  
-status | integer | Optional | enum: [0,1,2,3,4,5,6,7,8] | 订单状态。  
-\- 0: 未知。  
-\- 1: 新订单，订单已验证，等待处理。  
-\- 2: 部分成交。  
-\- 3: 全部成交。  
-\- 4: 已撤销。  
-\- 5: 下单被拒绝。  
-\- 6: 撤单被拒绝。  
-\- 7: 改单成功。  
-\- 8: 改单拒绝。  
-volume | string | Optional |  | 委托数量  
-fill_volume | string | Optional |  | 成交数量  
-price | string | Optional |  | 委托价格  
-time_setup | integer(int64) | Optional |  | 下单时间（Unix 时间戳，秒）  
-time_update | integer(int64) | Optional |  | 订单更新时间（Unix 时间戳，秒）  
-max_order_volume | string | Optional |  | 最大下单数量  
-step_order_volume | string | Optional |  | 下单步长  
-min_order_volume | string | Optional |  | 最小下单数量  
-price_precision | integer | Optional |  | 价格精度  
-price_protection | string | Optional |  | 价格保护范围  
-sell_price_protection | string | Optional |  | 卖出价格保护比例  
-buy_price_protection | string | Optional |  | 买入价格保护比例  
-commission_rate | string | Optional |  | 手续费率  
-slippage_rate | string | Optional |  | 滑点  
-      
-    
-    {
-      "data": {
-        "list": [
-          {}
-        ]
-      },
-      "timestamp": 0
-    }
-    
-    
-
-##  TradFiSpotError
-
-TradFiSpotError
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-label | string | Optional |  | 业务错误标签  
-message | string | Optional |  | 错误信息  
-data | object|null | Optional | nullable: true | 错误附加数据  
-timestamp | integer(int64) | Optional |  | 服务器时间戳（毫秒）  
-      
-    
-    {
-      "label": "INVALID_ARGUMENT",
-      "message": "invalid argument",
-      "data": {},
-      "timestamp": 1783411200000
-    }
-    
-    
-
-##  OrderDealList
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-data | object | Optional |  |   
-timestamp | integer(int64) | Optional |  |   
-  
-**data**
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-total | integer(int64) | Optional |  | 总数量  
-total_page | integer(int64) | Optional |  | 总页数  
-list | array | Optional |  | 成交流水列表  
-  
-**data / list**
-
-成交流水列表
-
-类型 | 约束  
----|---  
-array |   
-  
-**data / list / items**
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-id | integer(int64) | Optional |  | 成交流水主键 ID  
-deal_id | integer(int64) | Optional |  | 成交 ID  
-order_id | integer(int64) | Optional |  | 订单 ID  
-client_order_id | string | Optional |  | 客户端自定义订单 ID  
-user_id | integer | Optional |  | 用户 ID  
-symbol | string | Optional |  | 交易对代码  
-exchange | string | Optional | enum: ["us","hk","kr","jp"] | 交易所。  
-\- us: 美股。  
-\- hk: 港股。  
-\- kr: 韩股。  
-\- jp: 日股。  
-side | integer | Optional | enum: [1,2] | 买卖方向（1=卖，2=买）  
-role | string | Optional | enum: ["maker","taker"] | 成交角色。  
-\- maker: 挂单方。  
-\- taker: 吃单方。  
-price | string | Optional |  | 成交价格，以标的交易币种计价  
-quantity | string | Optional |  | 成交数量  
-position_qty | string | Optional |  | 成交后持仓数量  
-avg_entry_price | string | Optional |  | 平均开仓价格  
-value | string | Optional |  | 成交金额，以标的交易币种计价  
-fx_rate | string | Optional |  | 报价币种对美元的汇率  
-fee | string | Optional |  | 手续费，以标的交易币种计价  
-      
-    
-    {
-      "data": {
-        "total": 0,
-        "total_page": 0,
-        "list": [
-          {}
-        ]
-      },
-      "timestamp": 0
-    }
-    
-    
-
-##  TradfiSpotSymbols
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-data | object | Optional |  |   
-timestamp | integer(int64) | Optional |  |   
-  
-**data**
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-total | integer(int64) | Optional |  | 总数量  
-total_page | integer | Optional |  | 总页数  
-list | array | Optional |  | 交易对列表  
-  
-**data / list**
-
-交易对列表
-
-类型 | 约束  
----|---  
-array |   
-  
-**data / list / items**
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-symbol | string | Optional |  | 交易对代码  
-exchange | string | Optional | enum: ["us","hk","kr","jp"] | 交易所。  
-\- us: 美股。  
-\- hk: 港股。  
-\- kr: 韩股。  
-\- jp: 日股。  
-exchange_desc | string | Optional |  | 交易所描述  
-quote_currency | string | Optional |  | 报价币种  
-quote_currency_precision | integer | Optional |  | 报价币种精度  
-fx_rate | string | Optional |  | 报价币种对美元的汇率  
-symbol_desc | string | Optional |  | 交易对描述  
-category | string | Optional | enum: ["CS","ETF","ADRC","ADR","ETV","PFD","ETS","ETN","FUND"] | Symbol 分类。  
-\- CS: 股票。  
-\- ETF: 交易所基金。  
-\- ADRC、ADR: 美股里的外国公司股票凭证。  
-\- ETV: 交易所交易产品。  
-\- PFD: 优先股。  
-\- ETS: 交易所交易证券。  
-\- ETN: 交易所票据。  
-\- FUND: 基金。  
-asset_type | string | Optional | enum: ["STOCK","ETF"] | 资产类型。  
-\- STOCK: 股票。  
-\- ETF: 交易所基金。  
-trade_status | string | Optional | enum: ["pre_market","open","post_market"] | 交易状态。  
-\- pre_market: 盘前。  
-\- open: 盘中。  
-\- post_market: 盘后。  
-trade_mode | integer | Optional | enum: [0,1,2,4,5] | 当前时段交易模式。  
-\- 0: 禁止交易。  
-\- 1: 仅允许买入。  
-\- 2: 仅允许卖出。  
-\- 4: 支持买入和卖出。  
-\- 5: 交易暂停。  
-order_fill_timing | integer | Optional | enum: [1,2,3] | 下单可成交时机（1=立即成交，2=盘前开始后可成交，3=盘中开始后可成交）  
-icon_link | string | Optional |  | 图标链接  
-quote_currency_symbol | string | Optional |  | 报价币种符号  
-price_precision | integer | Optional |  | 价格精度  
-volume_precision | integer | Optional |  | 数量精度  
-is_ipo | boolean | Optional |  | 是否 IPO 交易对  
-ipo_price | string | Optional |  | IPO 价格  
-sell_price_protection | string | Optional |  | 卖出价格保护比例  
-buy_price_protection | string | Optional |  | 买入价格保护比例  
-symbol_descs | array | Optional |  | 多语言交易对描述  
-margin_mode | integer | Optional | enum: [0,1,2,3] | 融资融券模式。  
-\- 0: 不支持融资融券。  
-\- 1: 可融资。  
-\- 2: 可融券。  
-\- 3: 可融资和融券。  
-long_im | string | Optional |  | 多头初始保证金率  
-long_mm | string | Optional |  | 多头维持保证金率  
-short_im | string | Optional |  | 空头初始保证金率  
-short_mm | string | Optional |  | 空头维持保证金率  
-long_borrowing_rate | string | Optional |  | 融资年利率。空字符串表示暂无有效利率。  
-short_borrowing_rate | string | Optional |  | 融券年利率。空字符串表示暂无有效利率。  
-isin | string | Optional |  | ISIN 代码  
-  
-**data / list / items / symbol_descs**
-
-多语言交易对描述
-
-类型 | 约束  
----|---  
-array |   
-  
-**data / list / items / symbol_descs / items**
-
-类型 | 约束  
----|---  
-object |   
-      
-    
-    {
-      "data": {
-        "total": 0,
-        "total_page": 0,
-        "list": [
-          {}
-        ]
-      },
-      "timestamp": 0
-    }
-    
-    
-
-##  TradFiSpotSetMarginFeatureRequest
-
-设置融资功能开关请求参数
-
-类型 | 约束  
----|---  
-object | required: ["margin_feature"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-margin_feature | boolean | Required |  | 是否开启融资功能。true 表示开启，false 表示关闭。  
-      
-    
-    {
-      "margin_feature": true
     }
     
     
@@ -5028,32 +4619,7 @@ message | string | Optional |  | 状态说明
     
     
 
-##  TradFiSpotClosePositionRequest
-
-平仓请求参数
-
-类型 | 约束  
----|---  
-object | required: ["symbol","close_type"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-symbol | string | Required |  | 交易对代码  
-close_volume | string | Optional |  | 平仓数量；部分平仓时必填  
-close_type | integer | Required | enum: [1,2] | 平仓类型（1=部分平仓，2=全平）  
-      
-    
-    {
-      "symbol": "AAPL",
-      "close_volume": "2",
-      "close_type": 1
-    }
-    
-    
-
-##  BalanceRecordList
+##  SymbolDetail
 
 类型 | 约束  
 ---|---  
@@ -5077,12 +4643,10 @@ object |
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
 total | integer(int64) | Optional |  | 总数量  
-total_page | integer(int64) | Optional |  | 总页数  
-list | array | Optional |  | 资金流水明细列表  
+total_page | integer | Optional |  | 总页数  
+list | array | Optional |  |   
   
 **data / list**
-
-资金流水明细列表
 
 类型 | 约束  
 ---|---  
@@ -5098,28 +4662,89 @@ object |
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-id | integer(int64) | Optional |  | 资金流水主键 ID  
-user_id | integer | Optional |  | 用户 ID  
-change | string | Optional |  | 资金变动数量。正数表示入账，负数表示出账。  
-balance | string | Optional |  | 变动后资金余额快照  
-stock_change | string | Optional |  | 股票数量变动；股票数量类流水从 detail.amount 解析，其他流水可能为空字符串  
-type | string | Optional |  | 流水类型原始值。常见值包括：  
-\- deposit: 资金转入。  
-\- withdraw: 资金转出。  
-\- fee: 交易手续费。  
-\- dividend: 分红派息。  
-\- sell: 卖出股票入账。  
-\- buy: 买入股票出账。  
-\- award: 空投奖励。  
-\- stock_transfer_in: 股票转入。  
-\- stock_transfer_out: 股票转出。  
-business | string | Optional |  | 业务标识  
-business_id | integer(int64) | Optional |  | 业务关联 ID  
 symbol | string | Optional |  | 交易对代码  
-detail | string | Optional |  | 原始业务详情 JSON 字符串；仅当请求 include_detail=true 时返回  
-version | integer | Optional |  | 记录版本号  
-time_create | integer(int64) | Optional |  | 业务时间（Unix 时间戳，秒）  
-create_time | integer(int64) | Optional |  | 记录创建时间（Unix 时间戳，秒）  
+exchange | string | Optional | enum: ["us","hk","kr","jp"] | 交易所。  
+\- us: 美股。  
+\- hk: 港股。  
+\- kr: 韩股。  
+\- jp: 日股。  
+exchange_desc | string | Optional |  | 交易所描述  
+quote_currency | string | Optional |  | 报价币种  
+quote_currency_precision | integer | Optional |  | 报价币种精度  
+fx_rate | string | Optional |  | 报价币种对美元的汇率  
+symbol_desc | string | Optional |  | 交易对描述  
+category | string | Optional | enum: ["CS","ETF","ADRC","ADR","ETV","PFD","ETS","ETN","FUND"] | Symbol 分类。  
+\- CS: 股票。  
+\- ETF: 交易所基金。  
+\- ADRC、ADR: 美股里的外国公司股票凭证。  
+\- ETV: 交易所交易产品。  
+\- PFD: 优先股。  
+\- ETS: 交易所交易证券。  
+\- ETN: 交易所票据。  
+\- FUND: 基金。  
+asset_type | string | Optional | enum: ["STOCK","ETF"] | 资产类型。  
+\- STOCK: 股票。  
+\- ETF: 交易所基金。  
+settlement_currency | string | Optional |  | 结算币种  
+max_order_volume | string | Optional |  | 最大下单数量  
+step_order_volume | string | Optional |  | 下单步长  
+min_order_volume | string | Optional |  | 最小下单数量  
+price_precision | integer | Optional |  | 价格精度  
+volume_precision | integer | Optional |  | 数量精度  
+is_ipo | boolean | Optional |  | 是否 IPO 交易对  
+ipo_price | string | Optional |  | IPO 价格  
+price_protection | string | Optional |  | 价格保护范围  
+sell_price_protection | string | Optional |  | 卖出价格保护比例  
+buy_price_protection | string | Optional |  | 买入价格保护比例  
+slippage_rate | string | Optional |  | 滑点  
+commission_rate | string | Optional |  | 手续费率  
+trade_status | string | Optional | enum: ["pre_market","open","post_market","night_market"] | 交易状态。  
+\- pre_market: 盘前。  
+\- open: 盘中。  
+\- post_market: 盘后。  
+\- night_market: 夜盘。  
+trade_mode | integer | Optional | enum: [0,1,2,4,5] | 当前时段交易模式。  
+\- 0: 禁止交易。  
+\- 1: 仅允许买入。  
+\- 2: 仅允许卖出。  
+\- 4: 支持买入和卖出。  
+\- 5: 交易暂停。  
+order_fill_timing | integer | Optional | enum: [1,2,3] | 下单可成交时机（1=立即成交，2=盘前开始后可成交，3=盘中开始后可成交）  
+symbol_descs | array | Optional |  | 多语言交易对描述  
+icon_link | string | Optional |  | 图标链接  
+margin_mode | integer | Optional | enum: [0,1,2,3] | 融资融券模式。  
+\- 0: 不支持融资融券。  
+\- 1: 可融资。  
+\- 2: 可融券。  
+\- 3: 可融资和融券。  
+long_im | string | Optional |  | 多头初始保证金率  
+long_mm | string | Optional |  | 多头维持保证金率  
+short_im | string | Optional |  | 空头初始保证金率  
+short_mm | string | Optional |  | 空头维持保证金率  
+long_borrowing_rate | string | Optional |  | 融资年利率。空字符串表示暂无有效利率。  
+short_borrowing_rate | string | Optional |  | 融券年利率。空字符串表示暂无有效利率。  
+isin | string | Optional |  | ISIN 代码  
+  
+**data / list / items / symbol_descs**
+
+多语言交易对描述
+
+类型 | 约束  
+---|---  
+array |   
+  
+**data / list / items / symbol_descs / items**
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+lang | string | Optional |  | 语言  
+value | string | Optional |  | 多语言描述  
       
     
     {
@@ -5130,6 +4755,27 @@ create_time | integer(int64) | Optional |  | 记录创建时间（Unix 时间戳
           {}
         ]
       },
+      "timestamp": 0
+    }
+    
+    
+
+##  TradfiSpotCreateTransaction
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+data | object | Optional | additionalProperties: false | 成功时返回空对象  
+timestamp | integer(int64) | Optional |  |   
+      
+    
+    {
+      "data": {},
       "timestamp": 0
     }
     
@@ -5166,4 +4812,366 @@ id | string | Optional |  | 订单 ID
         "id": "123456"
       },
       "timestamp": 0
+    }
+    
+    
+
+##  TradFiSpotOrderRequest
+
+下单请求参数
+
+类型 | 约束  
+---|---  
+object | required: ["volume","symbol","side","price_type","trading_session","time_in_force"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+volume | string | Required |  | 下单数量  
+symbol | string | Required |  | 交易对代码  
+side | integer | Required | enum: [1,2] | 买卖方向（1=卖，2=买）  
+price_type | string | Required | enum: ["market","limit"] | 价格类型（market=市价，limit=限价）  
+trading_session | string | Required | enum: ["regular","all"] | 交易时段。  
+限价单仅支持 all，市价单仅支持 regular。  
+time_in_force | string | Required | enum: ["day"] | 订单有效方式。  
+\- day: 当日有效。  
+price | string | Optional |  | 委托价格，限价单使用  
+client_order_id | string | Optional | maxLength: 30 | 客户端自定义订单 ID，长度不能超过 30 个字符。  
+      
+    
+    {
+      "volume": "10",
+      "symbol": "AAPL",
+      "side": 2,
+      "price_type": "limit",
+      "trading_session": "all",
+      "time_in_force": "day",
+      "price": "200.12",
+      "client_order_id": "client-202607070001"
+    }
+    
+    
+
+##  OrderDealList
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+data | object | Optional |  |   
+timestamp | integer(int64) | Optional |  |   
+  
+**data**
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+total | integer(int64) | Optional |  | 总数量  
+total_page | integer(int64) | Optional |  | 总页数  
+list | array | Optional |  | 成交流水列表  
+  
+**data / list**
+
+成交流水列表
+
+类型 | 约束  
+---|---  
+array |   
+  
+**data / list / items**
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+id | integer(int64) | Optional |  | 成交流水主键 ID  
+deal_id | integer(int64) | Optional |  | 成交 ID  
+order_id | integer(int64) | Optional |  | 订单 ID  
+client_order_id | string | Optional |  | 客户端自定义订单 ID  
+user_id | integer | Optional |  | 用户 ID  
+symbol | string | Optional |  | 交易对代码  
+exchange | string | Optional | enum: ["us","hk","kr","jp"] | 交易所。  
+\- us: 美股。  
+\- hk: 港股。  
+\- kr: 韩股。  
+\- jp: 日股。  
+side | integer | Optional | enum: [1,2] | 买卖方向（1=卖，2=买）  
+role | string | Optional | enum: ["maker","taker"] | 成交角色。  
+\- maker: 挂单方。  
+\- taker: 吃单方。  
+price | string | Optional |  | 成交价格，以标的交易币种计价  
+quantity | string | Optional |  | 成交数量  
+position_qty | string | Optional |  | 成交后持仓数量  
+avg_entry_price | string | Optional |  | 平均开仓价格  
+value | string | Optional |  | 成交金额，以标的交易币种计价  
+fx_rate | string | Optional |  | 报价币种对美元的汇率  
+fee | string | Optional |  | 手续费，以标的交易币种计价  
+      
+    
+    {
+      "data": {
+        "total": 0,
+        "total_page": 0,
+        "list": [
+          {}
+        ]
+      },
+      "timestamp": 0
+    }
+    
+    
+
+##  DeleteOrder
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+data | object | Optional | additionalProperties: false | 成功时返回空对象  
+timestamp | integer(int64) | Optional |  |   
+      
+    
+    {
+      "data": {},
+      "timestamp": 0
+    }
+    
+    
+
+##  TradfiSpotTransactionList
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+data | object | Optional |  |   
+timestamp | integer(int64) | Optional |  |   
+  
+**data**
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+total | integer(int64) | Optional |  |   
+total_page | integer(int64) | Optional |  |   
+list | array | Optional |  | 资金流水列表  
+  
+**data / list**
+
+资金流水列表
+
+类型 | 约束  
+---|---  
+array |   
+  
+**data / list / items**
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+asset | string | Optional |  | 资产  
+symbol | string | Optional |  | 交易对代码  
+symbol_display | string | Optional |  | 交易对展示名  
+type | string | Optional | enum: ["deposit","withdraw","fee","dividend","sell","buy","award","stock_transfer_in","stock_transfer_out"] | 流水类型。  
+\- deposit: 资金转入。  
+\- withdraw: 资金转出。  
+\- fee: 交易手续费。  
+\- dividend: 分红派息。  
+\- sell: 卖出股票入账。  
+\- buy: 买入股票出账。  
+\- award: 空投奖励。  
+\- stock_transfer_in: 股票转入。  
+\- stock_transfer_out: 股票转出。  
+type_desc | string | Optional |  | 流水类型描述  
+change | string | Optional |  | 变动数量。正数表示入账，负数表示出账。  
+balance | string | Optional |  | 变动后余额  
+ref_id | string | Optional |  | 业务幂等 ID  
+time | integer(int64) | Optional |  | 时间戳（秒）  
+unit_text | string | Optional |  | 单位展示文案  
+detail | object | Optional | additionalProperties: true | 业务详情  
+      
+    
+    {
+      "data": {
+        "total": 0,
+        "total_page": 0,
+        "list": [
+          {}
+        ]
+      },
+      "timestamp": 0
+    }
+    
+    
+
+##  FeeRate
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+data | object | Optional |  |   
+timestamp | integer(int64) | Optional |  |   
+  
+**data**
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+list | array | Optional |  |   
+  
+**data / list**
+
+类型 | 约束  
+---|---  
+array |   
+  
+**data / list / items**
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+vip_level | integer | Optional |  | VIP 等级  
+maker_fee | string | Optional |  | 日股、韩股 Maker 手续费率  
+taker_fee | string | Optional |  | 日股、韩股 Taker 手续费率  
+      
+    
+    {
+      "data": {
+        "list": [
+          {}
+        ]
+      },
+      "timestamp": 0
+    }
+    
+    
+
+##  TradFiSpotOrderUpdateRequest
+
+修改委托单请求参数
+
+类型 | 约束  
+---|---  
+object | required: ["volume","price"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+volume | string | Required |  | 修改后的委托数量  
+price | string | Required |  | 修改后的委托价格  
+      
+    
+    {
+      "volume": "8",
+      "price": "201.23"
+    }
+    
+    
+
+##  ClosePosition
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+data | object | Optional |  |   
+timestamp | integer(int64) | Optional |  |   
+  
+**data**
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+order_id | integer(int64) | Optional |  | 平仓订单 ID  
+      
+    
+    {
+      "data": {
+        "order_id": 123456
+      },
+      "timestamp": 0
+    }
+    
+    
+
+##  TradFiSpotError
+
+TradFiSpotError
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+label | string | Optional |  | 业务错误标签  
+message | string | Optional |  | 错误信息  
+data | object|null | Optional | nullable: true | 错误附加数据  
+timestamp | integer(int64) | Optional |  | 服务器时间戳（毫秒）  
+      
+    
+    {
+      "label": "INVALID_ARGUMENT",
+      "message": "invalid argument",
+      "data": {},
+      "timestamp": 1783411200000
     }

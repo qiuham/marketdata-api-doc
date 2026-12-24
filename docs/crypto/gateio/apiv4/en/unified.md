@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/unified
 api_type: Account
-updated_at: 2026-12-23 19:01:40.635991
+updated_at: 2026-12-24 19:03:41.413705
 ---
 
 # Unified
@@ -4130,20 +4130,20 @@ Code samples
 
 #  Schemas
 
-##  QuickRepaymentRequest
+##  QuickEstimatedRepayment
 
-QuickRepaymentInfo
+QuickEstimatedRepayment
 
 Type | Constraints  
 ---|---  
-object | required: ["debt_currencies","available_currencies"]  
+object |   
   
 **Properties**
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-debt_currencies | array | Required |  | Liability currencies  
-available_currencies | array | Required |  | Currencies to repay with  
+debt_currencies | array | Optional |  | Liability currencies  
+available_currencies | array | Optional |  | Currencies available for repayment  
   
 **debt_currencies**
 
@@ -4155,68 +4155,7 @@ array |
   
 **debt_currencies / items**
 
-Type | Constraints  
----|---  
-string |   
-  
-**available_currencies**
-
-Currencies to repay with
-
-Type | Constraints  
----|---  
-array |   
-  
-**available_currencies / items**
-
-Type | Constraints  
----|---  
-string |   
-      
-    
-    {
-      "debt_currencies": [
-        "string"
-      ],
-      "available_currencies": [
-        "string"
-      ]
-    }
-    
-    
-
-##  UniLoan
-
-Borrowing
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-currency | string | Optional | readOnly: true | Currency  
-currency_pair | string | Optional | readOnly: true | Currency pair  
-amount | string | Optional | readOnly: true | Amount to Repay  
-type | string | Optional | readOnly: true | Loan type: platform borrowing - platform, margin borrowing - margin  
-create_time | integer(int64) | Optional | readOnly: true | Created time  
-update_time | integer(int64) | Optional | readOnly: true | Last Update Time  
-      
-    
-    {
-      "currency": "string",
-      "currency_pair": "string",
-      "amount": "string",
-      "type": "string",
-      "create_time": 0,
-      "update_time": 0
-    }
-    
-    
-
-##  UnifiedHistoryLoanRate
+UnifiedDebtCurrencies
 
 Type | Constraints  
 ---|---  
@@ -4227,19 +4166,22 @@ object |
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
 currency | string | Optional |  | Currency name  
-tier | string | Optional |  | VIP level for the floating rate to be retrieved  
-tier_up_rate | string | Optional |  | Floating rate corresponding to VIP level  
-rates | array | Optional |  | Historical interest rate information, one data point per hour, array size determined by page and limit parameters from the API request, sorted by time from recent to distant  
+debt_amount | string | Optional |  | Debt Quantity  
+estimated_usd | string | Optional |  | Estimated USD value  
+borrowed | string | Optional |  | Borrowed amount  
+neg_balance | string | Optional |  | Negative balance  
   
-**rates**
+**available_currencies**
 
-Historical interest rate information, one data point per hour, array size determined by page and limit parameters from the API request, sorted by time from recent to distant
+Currencies available for repayment
 
 Type | Constraints  
 ---|---  
 array |   
   
-**rates / items**
+**available_currencies / items**
+
+UnifiedAvailableCurrencies
 
 Type | Constraints  
 ---|---  
@@ -4249,67 +4191,28 @@ object |
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-time | integer(int64) | Optional |  | Hourly timestamp corresponding to this interest rate, in milliseconds  
-rate | string | Optional |  | Historical interest rate for this hour  
+currency | string | Optional |  | Currency name  
+available | string | Optional |  | Available Balance  
+estimated_usd | string | Optional |  | Estimated USD value  
       
     
     {
-      "currency": "string",
-      "tier": "string",
-      "tier_up_rate": "string",
-      "rates": [
+      "debt_currencies": [
         {
-          "time": 0,
-          "rate": "string"
+          "currency": "string",
+          "debt_amount": "string",
+          "estimated_usd": "string",
+          "borrowed": "string",
+          "neg_balance": "string"
+        }
+      ],
+      "available_currencies": [
+        {
+          "currency": "string",
+          "available": "string",
+          "estimated_usd": "string"
         }
       ]
-    }
-    
-    
-
-##  UnifiedBorrowable
-
-UnifiedBorrowable
-
-Maximum borrowable amount for unified account
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-currency | string | Optional |  | Currency detail  
-amount | string | Optional |  | Max borrowable amount  
-      
-    
-    {
-      "currency": "string",
-      "amount": "string"
-    }
-    
-    
-
-##  EstimateRate
-
-Estimate current hourly lending rates, returned by currency
-
-Type | Constraints  
----|---  
-object |   
-  
-**additionalProperties**
-
-Type | Constraints  
----|---  
-string |   
-      
-    
-    {
-      "property1": "string",
-      "property2": "string"
     }
     
     
@@ -4525,9 +4428,9 @@ left | string | Required |  | Unfilled contract quantity, involved in actual cal
     
     
 
-##  UnifiedCollateralRes
+##  GateErrorResponse
 
-Unified account collateral mode settings response
+error response body format when status code is non-2xx
 
 Type | Constraints  
 ---|---  
@@ -4537,70 +4440,43 @@ object |
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-is_success | boolean | Optional |  | Whether the setting was successful  
+label | string | Optional |  | Error label  
+message | string | Optional |  | Detailed error message  
       
     
     {
-      "is_success": true
+      "label": "string",
+      "message": "string"
     }
     
     
 
-##  UnifiedLeverageConfig
+##  UnifiedLeverageSetting
+
+Leverage multiplier for borrowing currency
 
 Type | Constraints  
 ---|---  
-object |   
+object | required: ["currency","leverage"]  
   
 **Properties**
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-current_leverage | string | Optional |  | Current leverage ratio  
-min_leverage | string | Optional |  | Minimum adjustable leverage ratio  
-max_leverage | string | Optional |  | Maximum adjustable leverage ratio  
-debit | string | Optional |  | Current liabilities  
-available_margin | string | Optional |  | Available Margin  
-borrowable | string | Optional |  | Maximum borrowable amount at current leverage  
-except_leverage_borrowable | string | Optional |  | Maximum borrowable from margin and maximum borrowable from Earn, whichever is smaller  
+currency | string | Required |  | Currency name  
+leverage | string | Required |  | Multiplier  
       
     
     {
-      "current_leverage": "string",
-      "min_leverage": "string",
-      "max_leverage": "string",
-      "debit": "string",
-      "available_margin": "string",
-      "borrowable": "string",
-      "except_leverage_borrowable": "string"
+      "currency": "string",
+      "leverage": "string"
     }
     
     
 
-##  DeltaNeutralEnabled
+##  UniLoan
 
-DeltaNeutralEnabled
-
-Type | Constraints  
----|---  
-object | required: ["enabled"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-enabled | boolean | Required |  | Whether to enable the account Delta-neutral strategy mode  
-      
-    
-    {
-      "enabled": true
-    }
-    
-    
-
-##  QuickEstimatedRepayment
-
-QuickEstimatedRepayment
+Borrowing
 
 Type | Constraints  
 ---|---  
@@ -4610,212 +4486,52 @@ object |
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-debt_currencies | array | Optional |  | Liability currencies  
-available_currencies | array | Optional |  | Currencies available for repayment  
-  
-**debt_currencies**
-
-Liability currencies
-
-Type | Constraints  
----|---  
-array |   
-  
-**debt_currencies / items**
-
-UnifiedDebtCurrencies
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-currency | string | Optional |  | Currency name  
-debt_amount | string | Optional |  | Debt Quantity  
-estimated_usd | string | Optional |  | Estimated USD value  
-borrowed | string | Optional |  | Borrowed amount  
-neg_balance | string | Optional |  | Negative balance  
-  
-**available_currencies**
-
-Currencies available for repayment
-
-Type | Constraints  
----|---  
-array |   
-  
-**available_currencies / items**
-
-UnifiedAvailableCurrencies
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-currency | string | Optional |  | Currency name  
-available | string | Optional |  | Available Balance  
-estimated_usd | string | Optional |  | Estimated USD value  
-      
-    
-    {
-      "debt_currencies": [
-        {
-          "currency": "string",
-          "debt_amount": "string",
-          "estimated_usd": "string",
-          "borrowed": "string",
-          "neg_balance": "string"
-        }
-      ],
-      "available_currencies": [
-        {
-          "currency": "string",
-          "available": "string",
-          "estimated_usd": "string"
-        }
-      ]
-    }
-    
-    
-
-##  UnifiedModeSet
-
-Type | Constraints  
----|---  
-object | required: ["mode"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-mode | string | Required |  | Unified account mode:   
-\- `classic`: Classic account mode  
-\- `multi_currency`: Cross-currency margin mode  
-\- `portfolio`: Portfolio margin mode  
-\- `single_currency`: Single-currency margin mode  
-settings | object | Optional |  |   
-  
-**settings**
-
-UnifiedSettings
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-usdt_futures | boolean | Optional |  | USDT futures switch. In cross-currency margin mode, can only be enabled and cannot be disabled  
-spot_hedge | boolean | Optional |  | Spot hedging switch  
-use_funding | boolean | Optional |  | Earn switch, when mode is cross-currency margin mode, whether to use Earn funds as margin  
-options | boolean | Optional |  | Options switch. In cross-currency margin mode, can only be enabled and cannot be disabled  
-      
-    
-    {
-      "mode": "string",
-      "settings": {
-        "usdt_futures": true,
-        "spot_hedge": true,
-        "use_funding": true,
-        "options": true
-      }
-    }
-    
-    
-
-##  UnifiedCollateralReq
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-collateral_type | integer | Optional | enum: [0,1] | User-set collateral mode: 0(all)-All currencies as collateral, 1(custom)-Custom currencies as collateral. When collateral_type is 0(all), enable_list and disable_list parameters are invalid  
-enable_list | array | Optional |  | Currency list, where collateral_type=1(custom) indicates the addition logic  
-disable_list | array | Optional |  | Disable list, indicating the disable logic  
-  
-**enable_list**
-
-Currency list, where collateral_type=1(custom) indicates the addition logic
-
-Type | Constraints  
----|---  
-array |   
-  
-**enable_list / items**
-
-Type | Constraints  
----|---  
-string |   
-  
-**disable_list**
-
-Disable list, indicating the disable logic
-
-Type | Constraints  
----|---  
-array |   
-  
-**disable_list / items**
-
-Type | Constraints  
----|---  
-string |   
-      
-    
-    {
-      "collateral_type": 0,
-      "enable_list": [
-        "string"
-      ],
-      "disable_list": [
-        "string"
-      ]
-    }
-    
-    
-
-##  UniLoanInterestRecord
-
-Interest Deduction Record
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-currency | string | Optional | readOnly: true | Currency name  
+currency | string | Optional | readOnly: true | Currency  
 currency_pair | string | Optional | readOnly: true | Currency pair  
-actual_rate | string | Optional | readOnly: true | Actual Rate  
-interest | string | Optional | readOnly: true | Interest  
-status | integer | Optional | readOnly: true | Status: 0 - fail, 1 - success  
-type | string | Optional | readOnly: true | Loan Type margin: margin borrowing  
+amount | string | Optional | readOnly: true | Amount to Repay  
+type | string | Optional | readOnly: true | Loan type: platform borrowing - platform, margin borrowing - margin  
 create_time | integer(int64) | Optional | readOnly: true | Created time  
+update_time | integer(int64) | Optional | readOnly: true | Last Update Time  
       
     
     {
       "currency": "string",
       "currency_pair": "string",
-      "actual_rate": "string",
-      "interest": "string",
-      "status": 0,
+      "amount": "string",
       "type": "string",
-      "create_time": 0
+      "create_time": 0,
+      "update_time": 0
+    }
+    
+    
+
+##  UnifiedCurrency
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+name | string | Optional |  | Currency name  
+prec | string | Optional |  | Currency precision  
+min_borrow_amount | string | Optional |  | Minimum borrowable limit, in currency units  
+user_max_borrow_amount | string | Optional |  | User's maximum borrowable limit, in USDT  
+total_max_borrow_amount | string | Optional |  | Platform's maximum borrowable limit, in USDT  
+loan_status | string | Optional |  | Lending status  
+\- `disable` : Lending prohibited  
+\- `enable` : Lending supported  
+      
+    
+    {
+      "name": "string",
+      "prec": "string",
+      "min_borrow_amount": "string",
+      "user_max_borrow_amount": "string",
+      "total_max_borrow_amount": "string",
+      "loan_status": "string"
     }
     
     
@@ -4871,184 +4587,6 @@ leverage | string | Optional |  | Leverage multiplier
           "leverage": "string"
         }
       ]
-    }
-    
-    
-
-##  UnifiedLoanRecord
-
-Borrowing Records
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-id | integer(int64) | Optional | readOnly: true | id  
-type | string | Optional | readOnly: true | Type: `borrow` \- borrow, `repay` \- repay  
-repayment_type | string | Optional | readOnly: true | Repayment type: none - No repayment type, manual_repay - Manual repayment, auto_repay - Automatic repayment, cancel_auto_repay - Automatic repayment after order cancellation, different_currencies_repayment - Cross-currency repayment  
-borrow_type | string | Optional |  | Borrowing type, returned when querying loan records: manual_borrow - Manual borrowing, auto_borrow - Automatic borrowing  
-currency_pair | string | Optional | readOnly: true | Currency pair  
-currency | string | Optional | readOnly: true | Currency  
-amount | string | Optional | readOnly: true | Borrow or repayment amount  
-create_time | integer(int64) | Optional | readOnly: true | Created time  
-      
-    
-    {
-      "id": 0,
-      "type": "string",
-      "repayment_type": "string",
-      "borrow_type": "string",
-      "currency_pair": "string",
-      "currency": "string",
-      "amount": "string",
-      "create_time": 0
-    }
-    
-    
-
-##  UnifiedRiskUnits
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-user_id | integer(int64) | Optional |  | User ID  
-spot_hedge | boolean | Optional |  | Spot hedging status: true - enabled, false - disabled  
-risk_units | array | Optional |  | Risk unit  
-  
-**risk_units**
-
-Risk unit
-
-Type | Constraints  
----|---  
-array |   
-  
-**risk_units / items**
-
-RiskUnits
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-symbol | string | Optional |  | Risk unit flag  
-spot_in_use | string | Optional |  | Spot hedging occupied amount  
-maintain_margin | string | Optional |  | Maintenance margin for risk unit  
-initial_margin | string | Optional |  | Initial margin for risk unit  
-delta | string | Optional |  | Total Delta of risk unit  
-gamma | string | Optional |  | Total Gamma of risk unit  
-theta | string | Optional |  | Total Theta of risk unit  
-vega | string | Optional |  | Total Vega of risk unit  
-      
-    
-    {
-      "user_id": 0,
-      "spot_hedge": true,
-      "risk_units": [
-        {
-          "symbol": "BTC_USDT",
-          "spot_in_use": "string",
-          "maintain_margin": "string",
-          "initial_margin": "string",
-          "delta": "string",
-          "gamma": "string",
-          "theta": "string",
-          "vega": "string"
-        }
-      ]
-    }
-    
-    
-
-##  UnifiedMarginTiers
-
-Unified account borrowing margin tiers
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-currency | string | Optional |  | Currency name  
-margin_tiers | array | Optional |  | Tiered margin  
-  
-**margin_tiers**
-
-Tiered margin
-
-Type | Constraints  
----|---  
-array |   
-  
-**margin_tiers / items**
-
-MarginTiers
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-tier | string | Optional |  | Tier  
-margin_rate | string | Optional |  | Discount  
-lower_limit | string | Optional |  | Lower limit  
-upper_limit | string | Optional |  | Upper limit, `` indicates greater than (the last tier)  
-leverage | string | Optional |  | Leverage multiplier  
-      
-    
-    {
-      "currency": "string",
-      "margin_tiers": [
-        {
-          "tier": "string",
-          "margin_rate": "string",
-          "lower_limit": "string",
-          "upper_limit": "string",
-          "leverage": "string"
-        }
-      ]
-    }
-    
-    
-
-##  UnifiedTransferable
-
-UnifiedTransferable
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-currency | string | Optional |  | Currency detail  
-amount | string | Optional |  | Maximum transferable amount  
-      
-    
-    {
-      "currency": "string",
-      "amount": "string"
     }
     
     
@@ -5177,9 +4715,40 @@ profit_loss | string | Optional |  | PnL
     
     
 
-##  GateErrorResponse
+##  UnifiedLoan
 
-error response body format when status code is non-2xx
+Borrow or repay
+
+Type | Constraints  
+---|---  
+object | required: ["currency","amount","type"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+currency | string | Required |  | Currency  
+type | string | Required | enum: ["borrow","repay"] | Type: `borrow` \- borrow, `repay` \- repay  
+amount | string | Required |  | Borrow or repayment amount  
+repaid_all | boolean | Optional |  | Full repayment, only used for repayment operations. When set to `true`, overrides `amount` and directly repays the full amount  
+text | string | Optional |  | User defined custom ID  
+      
+    
+    {
+      "currency": "string",
+      "type": "borrow",
+      "amount": "string",
+      "repaid_all": true,
+      "text": "string"
+    }
+    
+    
+
+##  UnifiedBorrowable
+
+UnifiedBorrowable
+
+Maximum borrowable amount for unified account
 
 Type | Constraints  
 ---|---  
@@ -5189,13 +4758,46 @@ object |
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-label | string | Optional |  | Error label  
-message | string | Optional |  | Detailed error message  
+currency | string | Optional |  | Currency detail  
+amount | string | Optional |  | Max borrowable amount  
       
     
     {
-      "label": "string",
-      "message": "string"
+      "currency": "string",
+      "amount": "string"
+    }
+    
+    
+
+##  UniLoanInterestRecord
+
+Interest Deduction Record
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+currency | string | Optional | readOnly: true | Currency name  
+currency_pair | string | Optional | readOnly: true | Currency pair  
+actual_rate | string | Optional | readOnly: true | Actual Rate  
+interest | string | Optional | readOnly: true | Interest  
+status | integer | Optional | readOnly: true | Status: 0 - fail, 1 - success  
+type | string | Optional | readOnly: true | Loan Type margin: margin borrowing  
+create_time | integer(int64) | Optional | readOnly: true | Created time  
+      
+    
+    {
+      "currency": "string",
+      "currency_pair": "string",
+      "actual_rate": "string",
+      "interest": "string",
+      "status": 0,
+      "type": "string",
+      "create_time": 0
     }
     
     
@@ -5352,9 +4954,7 @@ balance_version | number(int64) | Optional |  | Balance version number
     
     
 
-##  UnifiedLoanResult
-
-Unified account borrowing and repayment response result
+##  UnifiedHistoryLoanRate
 
 Type | Constraints  
 ---|---  
@@ -5364,45 +4964,103 @@ object |
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-tran_id | integer(int64) | Optional |  | Transaction ID  
-      
-    
-    {
-      "tran_id": 0
-    }
-    
-    
+currency | string | Optional |  | Currency name  
+tier | string | Optional |  | VIP level for the floating rate to be retrieved  
+tier_up_rate | string | Optional |  | Floating rate corresponding to VIP level  
+rates | array | Optional |  | Historical interest rate information, one data point per hour, array size determined by page and limit parameters from the API request, sorted by time from recent to distant  
+  
+**rates**
 
-##  UnifiedLoan
-
-Borrow or repay
+Historical interest rate information, one data point per hour, array size determined by page and limit parameters from the API request, sorted by time from recent to distant
 
 Type | Constraints  
 ---|---  
-object | required: ["currency","amount","type"]  
+array |   
+  
+**rates / items**
+
+Type | Constraints  
+---|---  
+object |   
   
 **Properties**
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-currency | string | Required |  | Currency  
-type | string | Required | enum: ["borrow","repay"] | Type: `borrow` \- borrow, `repay` \- repay  
-amount | string | Required |  | Borrow or repayment amount  
-repaid_all | boolean | Optional |  | Full repayment, only used for repayment operations. When set to `true`, overrides `amount` and directly repays the full amount  
-text | string | Optional |  | User defined custom ID  
+time | integer(int64) | Optional |  | Hourly timestamp corresponding to this interest rate, in milliseconds  
+rate | string | Optional |  | Historical interest rate for this hour  
       
     
     {
       "currency": "string",
-      "type": "borrow",
-      "amount": "string",
-      "repaid_all": true,
-      "text": "string"
+      "tier": "string",
+      "tier_up_rate": "string",
+      "rates": [
+        {
+          "time": 0,
+          "rate": "string"
+        }
+      ]
     }
     
     
 
-##  UnifiedCurrency
+##  QuickRepaymentRequest
+
+QuickRepaymentInfo
+
+Type | Constraints  
+---|---  
+object | required: ["debt_currencies","available_currencies"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+debt_currencies | array | Required |  | Liability currencies  
+available_currencies | array | Required |  | Currencies to repay with  
+  
+**debt_currencies**
+
+Liability currencies
+
+Type | Constraints  
+---|---  
+array |   
+  
+**debt_currencies / items**
+
+Type | Constraints  
+---|---  
+string |   
+  
+**available_currencies**
+
+Currencies to repay with
+
+Type | Constraints  
+---|---  
+array |   
+  
+**available_currencies / items**
+
+Type | Constraints  
+---|---  
+string |   
+      
+    
+    {
+      "debt_currencies": [
+        "string"
+      ],
+      "available_currencies": [
+        "string"
+      ]
+    }
+    
+    
+
+##  UnifiedLeverageConfig
 
 Type | Constraints  
 ---|---  
@@ -5412,23 +5070,58 @@ object |
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-name | string | Optional |  | Currency name  
-prec | string | Optional |  | Currency precision  
-min_borrow_amount | string | Optional |  | Minimum borrowable limit, in currency units  
-user_max_borrow_amount | string | Optional |  | User's maximum borrowable limit, in USDT  
-total_max_borrow_amount | string | Optional |  | Platform's maximum borrowable limit, in USDT  
-loan_status | string | Optional |  | Lending status  
-\- `disable` : Lending prohibited  
-\- `enable` : Lending supported  
+current_leverage | string | Optional |  | Current leverage ratio  
+min_leverage | string | Optional |  | Minimum adjustable leverage ratio  
+max_leverage | string | Optional |  | Maximum adjustable leverage ratio  
+debit | string | Optional |  | Current liabilities  
+available_margin | string | Optional |  | Available Margin  
+borrowable | string | Optional |  | Maximum borrowable amount at current leverage  
+except_leverage_borrowable | string | Optional |  | Maximum borrowable from margin and maximum borrowable from Earn, whichever is smaller  
       
     
     {
-      "name": "string",
-      "prec": "string",
-      "min_borrow_amount": "string",
-      "user_max_borrow_amount": "string",
-      "total_max_borrow_amount": "string",
-      "loan_status": "string"
+      "current_leverage": "string",
+      "min_leverage": "string",
+      "max_leverage": "string",
+      "debit": "string",
+      "available_margin": "string",
+      "borrowable": "string",
+      "except_leverage_borrowable": "string"
+    }
+    
+    
+
+##  UnifiedLoanRecord
+
+Borrowing Records
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+id | integer(int64) | Optional | readOnly: true | id  
+type | string | Optional | readOnly: true | Type: `borrow` \- borrow, `repay` \- repay  
+repayment_type | string | Optional | readOnly: true | Repayment type: none - No repayment type, manual_repay - Manual repayment, auto_repay - Automatic repayment, cancel_auto_repay - Automatic repayment after order cancellation, different_currencies_repayment - Cross-currency repayment  
+borrow_type | string | Optional |  | Borrowing type, returned when querying loan records: manual_borrow - Manual borrowing, auto_borrow - Automatic borrowing  
+currency_pair | string | Optional | readOnly: true | Currency pair  
+currency | string | Optional | readOnly: true | Currency  
+amount | string | Optional | readOnly: true | Borrow or repayment amount  
+create_time | integer(int64) | Optional | readOnly: true | Created time  
+      
+    
+    {
+      "id": 0,
+      "type": "string",
+      "repayment_type": "string",
+      "borrow_type": "string",
+      "currency_pair": "string",
+      "currency": "string",
+      "amount": "string",
+      "create_time": 0
     }
     
     
@@ -5522,23 +5215,330 @@ used | string | Required |  | Amount converted
     
     
 
-##  UnifiedLeverageSetting
-
-Leverage multiplier for borrowing currency
+##  UnifiedModeSet
 
 Type | Constraints  
 ---|---  
-object | required: ["currency","leverage"]  
+object | required: ["mode"]  
   
 **Properties**
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-currency | string | Required |  | Currency name  
-leverage | string | Required |  | Multiplier  
+mode | string | Required |  | Unified account mode:   
+\- `classic`: Classic account mode  
+\- `multi_currency`: Cross-currency margin mode  
+\- `portfolio`: Portfolio margin mode  
+\- `single_currency`: Single-currency margin mode  
+settings | object | Optional |  |   
+  
+**settings**
+
+UnifiedSettings
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+usdt_futures | boolean | Optional |  | USDT futures switch. In cross-currency margin mode, can only be enabled and cannot be disabled  
+spot_hedge | boolean | Optional |  | Spot hedging switch  
+use_funding | boolean | Optional |  | Earn switch, when mode is cross-currency margin mode, whether to use Earn funds as margin  
+options | boolean | Optional |  | Options switch. In cross-currency margin mode, can only be enabled and cannot be disabled  
+      
+    
+    {
+      "mode": "string",
+      "settings": {
+        "usdt_futures": true,
+        "spot_hedge": true,
+        "use_funding": true,
+        "options": true
+      }
+    }
+    
+    
+
+##  UnifiedCollateralReq
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+collateral_type | integer | Optional | enum: [0,1] | User-set collateral mode: 0(all)-All currencies as collateral, 1(custom)-Custom currencies as collateral. When collateral_type is 0(all), enable_list and disable_list parameters are invalid  
+enable_list | array | Optional |  | Currency list, where collateral_type=1(custom) indicates the addition logic  
+disable_list | array | Optional |  | Disable list, indicating the disable logic  
+  
+**enable_list**
+
+Currency list, where collateral_type=1(custom) indicates the addition logic
+
+Type | Constraints  
+---|---  
+array |   
+  
+**enable_list / items**
+
+Type | Constraints  
+---|---  
+string |   
+  
+**disable_list**
+
+Disable list, indicating the disable logic
+
+Type | Constraints  
+---|---  
+array |   
+  
+**disable_list / items**
+
+Type | Constraints  
+---|---  
+string |   
+      
+    
+    {
+      "collateral_type": 0,
+      "enable_list": [
+        "string"
+      ],
+      "disable_list": [
+        "string"
+      ]
+    }
+    
+    
+
+##  EstimateRate
+
+Estimate current hourly lending rates, returned by currency
+
+Type | Constraints  
+---|---  
+object |   
+  
+**additionalProperties**
+
+Type | Constraints  
+---|---  
+string |   
+      
+    
+    {
+      "property1": "string",
+      "property2": "string"
+    }
+    
+    
+
+##  UnifiedLoanResult
+
+Unified account borrowing and repayment response result
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+tran_id | integer(int64) | Optional |  | Transaction ID  
+      
+    
+    {
+      "tran_id": 0
+    }
+    
+    
+
+##  UnifiedTransferable
+
+UnifiedTransferable
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+currency | string | Optional |  | Currency detail  
+amount | string | Optional |  | Maximum transferable amount  
       
     
     {
       "currency": "string",
-      "leverage": "string"
+      "amount": "string"
+    }
+    
+    
+
+##  DeltaNeutralEnabled
+
+DeltaNeutralEnabled
+
+Type | Constraints  
+---|---  
+object | required: ["enabled"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+enabled | boolean | Required |  | Whether to enable the account Delta-neutral strategy mode  
+      
+    
+    {
+      "enabled": true
+    }
+    
+    
+
+##  UnifiedMarginTiers
+
+Unified account borrowing margin tiers
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+currency | string | Optional |  | Currency name  
+margin_tiers | array | Optional |  | Tiered margin  
+  
+**margin_tiers**
+
+Tiered margin
+
+Type | Constraints  
+---|---  
+array |   
+  
+**margin_tiers / items**
+
+MarginTiers
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+tier | string | Optional |  | Tier  
+margin_rate | string | Optional |  | Discount  
+lower_limit | string | Optional |  | Lower limit  
+upper_limit | string | Optional |  | Upper limit, `` indicates greater than (the last tier)  
+leverage | string | Optional |  | Leverage multiplier  
+      
+    
+    {
+      "currency": "string",
+      "margin_tiers": [
+        {
+          "tier": "string",
+          "margin_rate": "string",
+          "lower_limit": "string",
+          "upper_limit": "string",
+          "leverage": "string"
+        }
+      ]
+    }
+    
+    
+
+##  UnifiedCollateralRes
+
+Unified account collateral mode settings response
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+is_success | boolean | Optional |  | Whether the setting was successful  
+      
+    
+    {
+      "is_success": true
+    }
+    
+    
+
+##  UnifiedRiskUnits
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+user_id | integer(int64) | Optional |  | User ID  
+spot_hedge | boolean | Optional |  | Spot hedging status: true - enabled, false - disabled  
+risk_units | array | Optional |  | Risk unit  
+  
+**risk_units**
+
+Risk unit
+
+Type | Constraints  
+---|---  
+array |   
+  
+**risk_units / items**
+
+RiskUnits
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+symbol | string | Optional |  | Risk unit flag  
+spot_in_use | string | Optional |  | Spot hedging occupied amount  
+maintain_margin | string | Optional |  | Maintenance margin for risk unit  
+initial_margin | string | Optional |  | Initial margin for risk unit  
+delta | string | Optional |  | Total Delta of risk unit  
+gamma | string | Optional |  | Total Gamma of risk unit  
+theta | string | Optional |  | Total Theta of risk unit  
+vega | string | Optional |  | Total Vega of risk unit  
+      
+    
+    {
+      "user_id": 0,
+      "spot_hedge": true,
+      "risk_units": [
+        {
+          "symbol": "BTC_USDT",
+          "spot_in_use": "string",
+          "maintain_margin": "string",
+          "initial_margin": "string",
+          "delta": "string",
+          "gamma": "string",
+          "theta": "string",
+          "vega": "string"
+        }
+      ]
     }

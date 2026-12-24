@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-recurring-buy-get-recurring-buy-order-history
 anchor_id: order-book-trading-recurring-buy-get-recurring-buy-order-history
 api_type: API
-updated_at: 2026-12-23 19:03:31.801291
+updated_at: 2026-12-24 19:05:32.097151
 ---
 
 # GET / Recurring buy order history

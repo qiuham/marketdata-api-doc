@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/common/derivatives-trading/futures-data/error-code
 api_type: Guide
-updated_at: 2026-12-23 18:45:25.941567
+updated_at: 2026-12-24 18:45:08.196214
 ---
 
 # Error Codes

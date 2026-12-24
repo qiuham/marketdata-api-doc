@@ -2,15 +2,18 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/convert/get-convert-trade
 api_type: Trading
-updated_at: 2026-12-23 19:00:24.004854
+updated_at: 2026-12-24 19:02:21.910949
 ---
 
 # Get Convert Trade
 
 **Endpoint:** `GET https://api.coinbase.com/api/v3/brokerage/convert/trade/{trade_id}`
 
-
-Gets a list of information about a convert trade with a specified trade id, source account, and target account
+Convert
+    
+    # Get Convert Trade
+    
+    Gets a list of information about a convert trade with a specified trade id, source account, and target account
     
     
     curl --request GET \

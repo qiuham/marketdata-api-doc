@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/PROD-TERMS-OF-USE
 api_type: Guide
-updated_at: 2026-12-23 18:30:43.955792
+updated_at: 2026-12-24 18:29:40.364780
 ---
 
 # SPOT Exchange Terms of Use

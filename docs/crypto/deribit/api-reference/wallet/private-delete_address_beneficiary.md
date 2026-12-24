@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/wallet/private-delete_address_beneficiary
 api_type: JSON-RPC
-updated_at: 2026-12-23 19:04:39.628212
+updated_at: 2026-12-24 19:07:11.378634
 ---
 
 # private/delete_address_beneficiary

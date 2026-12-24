@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/spot-x/launchpool/launchpool-project-list
 api_type: REST
-updated_at: 2026-12-23 18:56:50.328321
+updated_at: 2026-12-24 18:57:15.966731
 ---
 
 # Get Launchpool Project List

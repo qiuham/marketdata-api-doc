@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/wallet-skills/overview
 api_type: Guide
-updated_at: 2026-12-23 18:29:24.075895
+updated_at: 2026-12-24 18:28:17.491416
 ---
 
 # Binance Wallet Skills

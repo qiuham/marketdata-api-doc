@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/openservice/appendix
 api_type: Guide
-updated_at: 2026-12-23 18:39:23.957267
+updated_at: 2026-12-24 18:38:46.579318
 ---
 
 # Appendix

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/caas/apis
 api_type: Guide
-updated_at: 2026-12-23 18:34:48.349011
+updated_at: 2026-12-24 18:34:01.122141
 ---
 
 # APIs

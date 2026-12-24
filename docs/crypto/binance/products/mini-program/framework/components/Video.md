@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/Video
 api_type: Guide
-updated_at: 2026-12-23 18:43:59.435596
+updated_at: 2026-12-24 18:43:38.099469
 ---
 
 # Video

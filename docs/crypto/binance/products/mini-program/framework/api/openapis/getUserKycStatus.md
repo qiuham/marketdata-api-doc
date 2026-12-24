@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/openapis/getUserKycStatus
 api_type: Guide
-updated_at: 2026-12-23 18:46:41.773572
+updated_at: 2026-12-24 18:46:29.236827
 ---
 
 # bn.getUserKycStatus

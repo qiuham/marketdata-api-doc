@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN/stockoptions
 api_type: REST
-updated_at: 2026-12-23 19:02:29.980546
+updated_at: 2026-12-24 19:04:28.374845
 ---
 
 # StockOptions
@@ -3102,30 +3102,7 @@ WARNING
 
 #  模型
 
-##  StockOptionOptionType
-
-期权类型。
-
-  * call: 看涨期权。
-  * put: 看跌期权。
-
-类型 | 约束  
----|---  
-string |   
-  
-**枚举值列表**
-
-值  
----  
-"call"  
-"put"  
-      
-    
-    "call"
-    
-    
-
-##  StockOptionSymbolListResponse
+##  StockOptionOptionChainResponse
 
 类型 | 约束  
 ---|---  
@@ -3145,200 +3122,6 @@ label | string | Required |  | 业务错误标签。请求成功时为空字符�
 message | string | Optional |  | 错误信息。请求成功时不返回。  
 data | any|null | Required | nullable: true | 业务响应数据。  
 timestamp | integer(int64) | Required |  | 服务器时间戳（毫秒）。  
-  
-**allOf[1]**
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-data | object | Required |  |   
-  
-**allOf[1] / data**
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-list | array | Optional |  | 查询结果列表。  
-  
-**allOf[1] / data / list**
-
-查询结果列表。
-
-类型 | 约束  
----|---  
-array |   
-  
-**allOf[1] / data / list / items**
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-underlying | string | Optional |  | 期权标的代码。  
-description | string | Optional |  | 标的描述。  
-descs | array | Optional |  | 标的的多语言描述。  
-icon_link | string | Optional |  | 标的图标链接。  
-price_precision | integer | Optional |  | 价格小数位数。  
-min_order_volume | string | Optional |  | 最小委托数量。  
-max_order_volume | string | Optional |  | 最大委托数量。  
-step_order_volume | string | Optional |  | 委托数量步长。  
-  
-**allOf[1] / data / list / items / descs**
-
-标的的多语言描述。
-
-类型 | 约束  
----|---  
-array |   
-  
-**allOf[1] / data / list / items / descs / items**
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-lang | string | Optional |  | 语言代码。  
-value | string | Optional |  | 该语言的标的描述。  
-      
-    
-    {
-      "label": "",
-      "message": "invalid argument",
-      "data": {
-        "list": [
-          {}
-        ]
-      },
-      "timestamp": 1785919118845
-    }
-    
-    
-
-##  StockOptionCancelOrderResponse
-
-类型 | 约束  
----|---  
-allOf |   
-  
-**allOf[0]**
-
-类型 | 约束  
----|---  
-object | required: ["label","data","timestamp"]  
-  
-**allOf[1]**
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-data | object | Required |  |   
-  
-**allOf[1] / data**
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-id | string | Optional |  | 委托 ID。  
-      
-    
-    {
-      "label": "",
-      "message": "invalid argument",
-      "data": {
-        "id": "string"
-      },
-      "timestamp": 1785919118845
-    }
-    
-    
-
-##  StockOptionClosePositionResponse
-
-类型 | 约束  
----|---  
-allOf |   
-  
-**allOf[0]**
-
-类型 | 约束  
----|---  
-object | required: ["label","data","timestamp"]  
-  
-**allOf[1]**
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-data | object | Required |  |   
-  
-**allOf[1] / data**
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-order_id | string | Optional |  | 委托 ID。  
-      
-    
-    {
-      "label": "",
-      "message": "invalid argument",
-      "data": {
-        "order_id": "string"
-      },
-      "timestamp": 1785919118845
-    }
-    
-    
-
-##  StockOptionOptionChainResponse
-
-类型 | 约束  
----|---  
-allOf |   
-  
-**allOf[0]**
-
-类型 | 约束  
----|---  
-object | required: ["label","data","timestamp"]  
   
 **allOf[1]**
 
@@ -3421,7 +3204,7 @@ trade_mode | integer | Optional | enum: [0,4] | 当前交易模式。
       "message": "invalid argument",
       "data": {
         "underlying": "string",
-        "expiration_date": "2026-12-17",
+        "expiration_date": "2026-12-24",
         "expiration_date_ts": 0,
         "index_price": "string",
         "list": [
@@ -3430,6 +3213,191 @@ trade_mode | integer | Optional | enum: [0,4] | 当前交易模式。
       },
       "timestamp": 1785919118845
     }
+    
+    
+
+##  StockOptionApiResponse
+
+类型 | 约束  
+---|---  
+object | required: ["label","data","timestamp"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+label | string | Required |  | 业务错误标签。请求成功时为空字符串。  
+message | string | Optional |  | 错误信息。请求成功时不返回。  
+data | any|null | Required | nullable: true | 业务响应数据。  
+timestamp | integer(int64) | Required |  | 服务器时间戳（毫秒）。  
+      
+    
+    {
+      "label": "",
+      "message": "invalid argument",
+      "data": null,
+      "timestamp": 1785919118845
+    }
+    
+    
+
+##  StockOptionExpirationListResponse
+
+类型 | 约束  
+---|---  
+allOf |   
+  
+**allOf[0]**
+
+类型 | 约束  
+---|---  
+object | required: ["label","data","timestamp"]  
+  
+**allOf[1]**
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+data | object | Required |  |   
+  
+**allOf[1] / data**
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+underlying | string | Optional |  | 期权标的代码。  
+list | array | Optional |  | 查询结果列表。  
+  
+**allOf[1] / data / list**
+
+查询结果列表。
+
+类型 | 约束  
+---|---  
+array |   
+  
+**allOf[1] / data / list / items**
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+expiration_date | string(date) | Optional |  | 期权到期日，格式 YYYY-MM-DD。  
+expiration_date_ts | integer(int64) | Optional |  | 到期日对应的 Unix 时间戳。  
+      
+    
+    {
+      "label": "",
+      "message": "invalid argument",
+      "data": {
+        "underlying": "string",
+        "list": [
+          {}
+        ]
+      },
+      "timestamp": 1785919118845
+    }
+    
+    
+
+##  StockOptionConfigResponse
+
+类型 | 约束  
+---|---  
+allOf |   
+  
+**allOf[0]**
+
+类型 | 约束  
+---|---  
+object | required: ["label","data","timestamp"]  
+  
+**allOf[1]**
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+data | object | Required |  |   
+  
+**allOf[1] / data**
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+sec | string | Optional |  | SEC 费率。  
+min_sec | string | Optional |  | SEC 最低费用。  
+max_sec | string | Optional |  | SEC 最高费用；为空表示不限制。  
+taf | string | Optional |  | TAF 费率。  
+min_taf | string | Optional |  | TAF 最低费用。  
+max_taf | string | Optional |  | TAF 最高费用。  
+occ | string | Optional |  | OCC 费用。  
+orf | string | Optional |  | ORF 费用。  
+cat | string | Optional |  | CAT 费用。  
+      
+    
+    {
+      "label": "",
+      "message": "invalid argument",
+      "data": {
+        "sec": "0.0000206",
+        "min_sec": "0.01",
+        "max_sec": "",
+        "taf": "0.00279",
+        "min_taf": "0.01",
+        "max_taf": "9.79",
+        "occ": "0.025",
+        "orf": "0.012",
+        "cat": "0.0003"
+      },
+      "timestamp": 1785919118845
+    }
+    
+    
+
+##  StockOptionOptionType
+
+期权类型。
+
+  * call: 看涨期权。
+  * put: 看跌期权。
+
+类型 | 约束  
+---|---  
+string |   
+  
+**枚举值列表**
+
+值  
+---  
+"call"  
+"put"  
+      
+    
+    "call"
     
     
 
@@ -3519,102 +3487,6 @@ object |
         "asks": [
           {}
         ]
-      },
-      "timestamp": 1785919118845
-    }
-    
-    
-
-##  StockOptionCancelAllOrdersResponse
-
-类型 | 约束  
----|---  
-allOf |   
-  
-**allOf[0]**
-
-类型 | 约束  
----|---  
-object | required: ["label","data","timestamp"]  
-  
-**allOf[1]**
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-data | object | Required |  |   
-  
-**allOf[1] / data**
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-success | boolean | Optional |  | 撤单请求是否成功。  
-      
-    
-    {
-      "label": "",
-      "message": "invalid argument",
-      "data": {
-        "success": true
-      },
-      "timestamp": 1785919118845
-    }
-    
-    
-
-##  StockOptionPutOrderResponse
-
-类型 | 约束  
----|---  
-allOf |   
-  
-**allOf[0]**
-
-类型 | 约束  
----|---  
-object | required: ["label","data","timestamp"]  
-  
-**allOf[1]**
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-data | object | Required |  |   
-  
-**allOf[1] / data**
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-id | string | Optional |  | 委托 ID。  
-      
-    
-    {
-      "label": "",
-      "message": "invalid argument",
-      "data": {
-        "id": "string"
       },
       "timestamp": 1785919118845
     }
@@ -3811,329 +3683,6 @@ time_setup | integer(int64) | Optional |  | 委托创建时间。
     
     
 
-##  StockOptionPositionPnlPriceType
-
-仓位盈亏计价价格类型。
-
-  * latest: 最新成交价；不传或为空时使用此值。
-  * mark: 标记价格。
-
-类型 | 约束  
----|---  
-string | default: "latest"  
-  
-**枚举值列表**
-
-值  
----  
-"latest"  
-"mark"  
-      
-    
-    "latest"
-    
-    
-
-##  StockOptionExpirationListResponse
-
-类型 | 约束  
----|---  
-allOf |   
-  
-**allOf[0]**
-
-类型 | 约束  
----|---  
-object | required: ["label","data","timestamp"]  
-  
-**allOf[1]**
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-data | object | Required |  |   
-  
-**allOf[1] / data**
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-underlying | string | Optional |  | 期权标的代码。  
-list | array | Optional |  | 查询结果列表。  
-  
-**allOf[1] / data / list**
-
-查询结果列表。
-
-类型 | 约束  
----|---  
-array |   
-  
-**allOf[1] / data / list / items**
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-expiration_date | string(date) | Optional |  | 期权到期日，格式 YYYY-MM-DD。  
-expiration_date_ts | integer(int64) | Optional |  | 到期日对应的 Unix 时间戳。  
-      
-    
-    {
-      "label": "",
-      "message": "invalid argument",
-      "data": {
-        "underlying": "string",
-        "list": [
-          {}
-        ]
-      },
-      "timestamp": 1785919118845
-    }
-    
-    
-
-##  StockOptionUpdateOrderResponse
-
-类型 | 约束  
----|---  
-allOf |   
-  
-**allOf[0]**
-
-类型 | 约束  
----|---  
-object | required: ["label","data","timestamp"]  
-  
-**allOf[1]**
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-data | object | Required |  |   
-  
-**allOf[1] / data**
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-id | string | Optional |  | 委托 ID。  
-      
-    
-    {
-      "label": "",
-      "message": "invalid argument",
-      "data": {
-        "id": "string"
-      },
-      "timestamp": 1785919118845
-    }
-    
-    
-
-##  StockOptionConfigResponse
-
-类型 | 约束  
----|---  
-allOf |   
-  
-**allOf[0]**
-
-类型 | 约束  
----|---  
-object | required: ["label","data","timestamp"]  
-  
-**allOf[1]**
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-data | object | Required |  |   
-  
-**allOf[1] / data**
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-sec | string | Optional |  | SEC 费率。  
-min_sec | string | Optional |  | SEC 最低费用。  
-max_sec | string | Optional |  | SEC 最高费用；为空表示不限制。  
-taf | string | Optional |  | TAF 费率。  
-min_taf | string | Optional |  | TAF 最低费用。  
-max_taf | string | Optional |  | TAF 最高费用。  
-occ | string | Optional |  | OCC 费用。  
-orf | string | Optional |  | ORF 费用。  
-cat | string | Optional |  | CAT 费用。  
-      
-    
-    {
-      "label": "",
-      "message": "invalid argument",
-      "data": {
-        "sec": "0.0000206",
-        "min_sec": "0.01",
-        "max_sec": "",
-        "taf": "0.00279",
-        "min_taf": "0.01",
-        "max_taf": "9.79",
-        "occ": "0.025",
-        "orf": "0.012",
-        "cat": "0.0003"
-      },
-      "timestamp": 1785919118845
-    }
-    
-    
-
-##  StockOptionPutOrderRequest
-
-类型 | 约束  
----|---  
-object | required: ["symbol","side","order_type","time_in_force","quantity"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-symbol | string | Required |  | 要下单的完整期权合约代码，可从合约列表或期权链获取。  
-side | integer | Required | enum: [1,2] | 委托方向。  
-\- 1: 卖出。  
-\- 2: 买入。  
-order_type | string | Required | enum: ["market","limit"] | 委托类型。  
-\- market: 市价委托，按可成交的市场价格执行。  
-\- limit: 限价委托，须提供委托价格 price。  
-time_in_force | string | Required | enum: ["day","gtc"] | 委托有效期。限价单支持 day、gtc；市价单仅支持 day。  
-\- day: 当日有效，未成交部分在当日有效期结束后取消。  
-\- gtc: 撤销前有效。  
-平仓接口固定使用 day。  
-price | string | Optional |  | 限价单必填的委托价格，须为大于 0 的普通十进制字符串，最多 64 个字符，不支持科学计数法；市价单忽略。  
-quantity | string | Required |  | 委托数量，须为大于 0 的十进制字符串，并满足合约的最小、最大委托数量限制。  
-client_order_id | string | Optional | maxLength: 30 | 自定义委托标识，可选，按 UTF-8 编码最多 30 字节；不传或仅为空白时自动生成。  
-      
-    
-    {
-      "symbol": "AAPL260814P00130000",
-      "side": 1,
-      "order_type": "market",
-      "time_in_force": "day",
-      "price": "1.00",
-      "quantity": "1",
-      "client_order_id": "string"
-    }
-    
-    
-
-##  StockOptionUpdateOrderRequest
-
-类型 | 约束  
----|---  
-object | required: ["price","quantity"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-price | string | Required |  | 新的限价，必填，须为正数普通十进制字符串，最多 64 个字符，不支持科学计数法。  
-quantity | string | Required |  | 修改后的委托总数量，使用正数十进制字符串；不是剩余未成交数量，须大于等于已成交数量 filled_quantity。  
-      
-    
-    {
-      "price": "1.25",
-      "quantity": "2"
-    }
-    
-    
-
-##  StockOptionApiResponse
-
-类型 | 约束  
----|---  
-object | required: ["label","data","timestamp"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-label | string | Required |  | 业务错误标签。请求成功时为空字符串。  
-message | string | Optional |  | 错误信息。请求成功时不返回。  
-data | any|null | Required | nullable: true | 业务响应数据。  
-timestamp | integer(int64) | Required |  | 服务器时间戳（毫秒）。  
-      
-    
-    {
-      "label": "",
-      "message": "invalid argument",
-      "data": null,
-      "timestamp": 1785919118845
-    }
-    
-    
-
-##  StockOptionClosePositionRequest
-
-`order_type` 可选。缺省或为空时按市价平仓；仅支持 `market` 或 `limit`。
-
-类型 | 约束  
----|---  
-object | required: ["symbol","quantity"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-symbol | string | Required |  | 要平仓的期权合约代码，须有对应的可用持仓。  
-quantity | string | Required |  | 本次平仓数量，使用正数十进制字符串，不得超过可用持仓；须满足合约最小、最大数量和数量步长规则。  
-order_type | string | Optional | enum: ["market","limit"] | 委托类型。  
-\- market: 市价委托，按可成交的市场价格执行。  
-\- limit: 限价委托，须提供委托价格 price。  
-price | string | Optional |  | 限价平仓必填的正数价格，使用普通十进制字符串，最多 64 个字符，不支持科学计数法；市价平仓忽略。  
-client_order_id | string | Optional |  | 自定义平仓委托标识；不传或仅为空白时自动生成。  
-      
-    
-    {
-      "symbol": "string",
-      "quantity": "string",
-      "order_type": "market",
-      "price": "1.00",
-      "client_order_id": "string"
-    }
-    
-    
-
 ##  StockOptionOrderHistoryResponse
 
 类型 | 约束  
@@ -4235,6 +3784,147 @@ time_done | integer(int64) | Optional |  | 委托结束时间。
     
     
 
+##  StockOptionOrderDetailResponse
+
+类型 | 约束  
+---|---  
+allOf |   
+  
+**allOf[0]**
+
+类型 | 约束  
+---|---  
+object | required: ["label","data","timestamp"]  
+  
+**allOf[1]**
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+data | object | Required |  | 委托详情，可包含当前委托或已结束的委托。  
+  
+**allOf[1] / data**
+
+委托详情，可包含当前委托或已结束的委托。
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+order_id | string | Optional |  | 委托 ID。  
+symbol | string | Optional |  | 完整期权合约代码。  
+symbol_display | string | Optional |  | 用于展示的期权合约名称。  
+underlying | string | Optional |  | 期权标的代码。  
+side | integer | Optional | enum: [1,2] | 委托方向。  
+\- 1: 卖出。  
+\- 2: 买入。  
+order_type | string | Optional | enum: ["market","limit"] | 委托类型。  
+\- market: 市价委托，按可成交的市场价格执行。  
+\- limit: 限价委托，须提供委托价格 price。  
+status | integer | Optional |  | 订单详情中的委托状态，以下说明业务状态；详情接口不按状态过滤。  
+\- 1: 新订单，已验证并等待处理。  
+\- 2: 部分成交，仍有未成交数量。  
+\- 3: 全部成交，终态。  
+\- 4: 已撤销，终态；此前可能已有部分成交。  
+\- 5: 下单拒绝，终态。  
+当前委托列表仅返回 1、2；历史委托列表仅返回 3、4、5。  
+status_desc | string | Optional |  | 委托状态的可读说明，随请求语言返回。  
+time_in_force | string | Optional | enum: ["day","gtc"] | 委托有效期。限价单支持 day、gtc；市价单仅支持 day。  
+\- day: 当日有效，未成交部分在当日有效期结束后取消。  
+\- gtc: 撤销前有效。  
+平仓接口固定使用 day。  
+quantity | string | Optional |  | 委托数量。  
+filled_quantity | string | Optional |  | 已成交数量。  
+price | string | Optional |  | 委托价格。  
+time_setup | integer(int64) | Optional |  | 委托创建时间。  
+avg_fill_price | string | Optional |  | 成交均价。  
+fee | string | Optional |  | 手续费。  
+time_done | integer(int64) | Optional |  | 委托结束时间。  
+      
+    
+    {
+      "label": "",
+      "message": "invalid argument",
+      "data": {
+        "order_id": "string",
+        "symbol": "string",
+        "symbol_display": "string",
+        "underlying": "string",
+        "side": 1,
+        "order_type": "market",
+        "status": 0,
+        "status_desc": "string",
+        "time_in_force": "day",
+        "quantity": "string",
+        "filled_quantity": "string",
+        "price": "string",
+        "time_setup": 0,
+        "avg_fill_price": "string",
+        "fee": "string",
+        "time_done": 0
+      },
+      "timestamp": 1785919118845
+    }
+    
+    
+
+##  StockOptionUpdateOrderResponse
+
+类型 | 约束  
+---|---  
+allOf |   
+  
+**allOf[0]**
+
+类型 | 约束  
+---|---  
+object | required: ["label","data","timestamp"]  
+  
+**allOf[1]**
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+data | object | Required |  |   
+  
+**allOf[1] / data**
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+id | string | Optional |  | 委托 ID。  
+      
+    
+    {
+      "label": "",
+      "message": "invalid argument",
+      "data": {
+        "id": "string"
+      },
+      "timestamp": 1785919118845
+    }
+    
+    
+
 ##  StockOptionOrderListSide
 
 委托方向筛选。 不传表示查询全部方向。
@@ -4258,30 +3948,84 @@ integer |
     
     
 
-##  StockOptionCancelAllOrdersRequest
+##  StockOptionPositionPnlPriceType
 
-批量撤销限价委托的筛选条件；side 为 1（卖出）或 2（买入），不传时不区分方向。
+仓位盈亏计价价格类型。
+
+  * latest: 最新成交价；不传或为空时使用此值。
+  * mark: 标记价格。
 
 类型 | 约束  
 ---|---  
-object |   
+string | default: "latest"  
+  
+**枚举值列表**
+
+值  
+---  
+"latest"  
+"mark"  
+      
+    
+    "latest"
+    
+    
+
+##  StockOptionUpdateOrderRequest
+
+类型 | 约束  
+---|---  
+object | required: ["price","quantity"]  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-underlying | string | Optional |  | 期权标的代码；为空或不传时不指定标的筛选条件。  
-symbol | string | Optional |  | 期权合约代码；为空或不传时不指定合约筛选条件。  
-side | integer | Optional | enum: [1,2] | 委托方向筛选。  
-不传表示查询全部方向。  
-\- 1: 仅卖出委托。  
-\- 2: 仅买入委托。  
+price | string | Required |  | 新的限价，必填，须为正数普通十进制字符串，最多 64 个字符，不支持科学计数法。  
+quantity | string | Required |  | 修改后的委托总数量，使用正数十进制字符串；不是剩余未成交数量，须大于等于已成交数量 filled_quantity。  
       
     
     {
-      "underlying": "AAPL",
-      "symbol": "string",
-      "side": 1
+      "price": "1.25",
+      "quantity": "2"
+    }
+    
+    
+
+##  StockOptionPutOrderRequest
+
+类型 | 约束  
+---|---  
+object | required: ["symbol","side","order_type","time_in_force","quantity"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+symbol | string | Required |  | 要下单的完整期权合约代码，可从合约列表或期权链获取。  
+side | integer | Required | enum: [1,2] | 委托方向。  
+\- 1: 卖出。  
+\- 2: 买入。  
+order_type | string | Required | enum: ["market","limit"] | 委托类型。  
+\- market: 市价委托，按可成交的市场价格执行。  
+\- limit: 限价委托，须提供委托价格 price。  
+time_in_force | string | Required | enum: ["day","gtc"] | 委托有效期。限价单支持 day、gtc；市价单仅支持 day。  
+\- day: 当日有效，未成交部分在当日有效期结束后取消。  
+\- gtc: 撤销前有效。  
+平仓接口固定使用 day。  
+price | string | Optional |  | 限价单必填的委托价格，须为大于 0 的普通十进制字符串，最多 64 个字符，不支持科学计数法；市价单忽略。  
+quantity | string | Required |  | 委托数量，须为大于 0 的十进制字符串，并满足合约的最小、最大委托数量限制。  
+client_order_id | string | Optional | maxLength: 30 | 自定义委托标识，可选，按 UTF-8 编码最多 30 字节；不传或仅为空白时自动生成。  
+      
+    
+    {
+      "symbol": "AAPL260814P00130000",
+      "side": 1,
+      "order_type": "market",
+      "time_in_force": "day",
+      "price": "1.00",
+      "quantity": "1",
+      "client_order_id": "string"
     }
     
     
@@ -4394,7 +4138,7 @@ step_order_volume | string | Optional |  | 委托数量步长。
     
     
 
-##  StockOptionOrderDetailResponse
+##  StockOptionClosePositionResponse
 
 类型 | 约束  
 ---|---  
@@ -4416,11 +4160,9 @@ object |
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-data | object | Required |  | 委托详情，可包含当前委托或已结束的委托。  
+data | object | Required |  |   
   
 **allOf[1] / data**
-
-委托详情，可包含当前委托或已结束的委托。
 
 类型 | 约束  
 ---|---  
@@ -4431,56 +4173,314 @@ object |
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
 order_id | string | Optional |  | 委托 ID。  
-symbol | string | Optional |  | 完整期权合约代码。  
-symbol_display | string | Optional |  | 用于展示的期权合约名称。  
-underlying | string | Optional |  | 期权标的代码。  
-side | integer | Optional | enum: [1,2] | 委托方向。  
-\- 1: 卖出。  
-\- 2: 买入。  
-order_type | string | Optional | enum: ["market","limit"] | 委托类型。  
-\- market: 市价委托，按可成交的市场价格执行。  
-\- limit: 限价委托，须提供委托价格 price。  
-status | integer | Optional |  | 订单详情中的委托状态，以下说明业务状态；详情接口不按状态过滤。  
-\- 1: 新订单，已验证并等待处理。  
-\- 2: 部分成交，仍有未成交数量。  
-\- 3: 全部成交，终态。  
-\- 4: 已撤销，终态；此前可能已有部分成交。  
-\- 5: 下单拒绝，终态。  
-当前委托列表仅返回 1、2；历史委托列表仅返回 3、4、5。  
-status_desc | string | Optional |  | 委托状态的可读说明，随请求语言返回。  
-time_in_force | string | Optional | enum: ["day","gtc"] | 委托有效期。限价单支持 day、gtc；市价单仅支持 day。  
-\- day: 当日有效，未成交部分在当日有效期结束后取消。  
-\- gtc: 撤销前有效。  
-平仓接口固定使用 day。  
-quantity | string | Optional |  | 委托数量。  
-filled_quantity | string | Optional |  | 已成交数量。  
-price | string | Optional |  | 委托价格。  
-time_setup | integer(int64) | Optional |  | 委托创建时间。  
-avg_fill_price | string | Optional |  | 成交均价。  
-fee | string | Optional |  | 手续费。  
-time_done | integer(int64) | Optional |  | 委托结束时间。  
       
     
     {
       "label": "",
       "message": "invalid argument",
       "data": {
-        "order_id": "string",
-        "symbol": "string",
-        "symbol_display": "string",
-        "underlying": "string",
-        "side": 1,
-        "order_type": "market",
-        "status": 0,
-        "status_desc": "string",
-        "time_in_force": "day",
-        "quantity": "string",
-        "filled_quantity": "string",
-        "price": "string",
-        "time_setup": 0,
-        "avg_fill_price": "string",
-        "fee": "string",
-        "time_done": 0
+        "order_id": "string"
+      },
+      "timestamp": 1785919118845
+    }
+    
+    
+
+##  StockOptionClosePositionRequest
+
+`order_type` 可选。缺省或为空时按市价平仓；仅支持 `market` 或 `limit`。
+
+类型 | 约束  
+---|---  
+object | required: ["symbol","quantity"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+symbol | string | Required |  | 要平仓的期权合约代码，须有对应的可用持仓。  
+quantity | string | Required |  | 本次平仓数量，使用正数十进制字符串，不得超过可用持仓；须满足合约最小、最大数量和数量步长规则。  
+order_type | string | Optional | enum: ["market","limit"] | 委托类型。  
+\- market: 市价委托，按可成交的市场价格执行。  
+\- limit: 限价委托，须提供委托价格 price。  
+price | string | Optional |  | 限价平仓必填的正数价格，使用普通十进制字符串，最多 64 个字符，不支持科学计数法；市价平仓忽略。  
+client_order_id | string | Optional |  | 自定义平仓委托标识；不传或仅为空白时自动生成。  
+      
+    
+    {
+      "symbol": "string",
+      "quantity": "string",
+      "order_type": "market",
+      "price": "1.00",
+      "client_order_id": "string"
+    }
+    
+    
+
+##  StockOptionSymbolListResponse
+
+类型 | 约束  
+---|---  
+allOf |   
+  
+**allOf[0]**
+
+类型 | 约束  
+---|---  
+object | required: ["label","data","timestamp"]  
+  
+**allOf[1]**
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+data | object | Required |  |   
+  
+**allOf[1] / data**
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+list | array | Optional |  | 查询结果列表。  
+  
+**allOf[1] / data / list**
+
+查询结果列表。
+
+类型 | 约束  
+---|---  
+array |   
+  
+**allOf[1] / data / list / items**
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+underlying | string | Optional |  | 期权标的代码。  
+description | string | Optional |  | 标的描述。  
+descs | array | Optional |  | 标的的多语言描述。  
+icon_link | string | Optional |  | 标的图标链接。  
+price_precision | integer | Optional |  | 价格小数位数。  
+min_order_volume | string | Optional |  | 最小委托数量。  
+max_order_volume | string | Optional |  | 最大委托数量。  
+step_order_volume | string | Optional |  | 委托数量步长。  
+  
+**allOf[1] / data / list / items / descs**
+
+标的的多语言描述。
+
+类型 | 约束  
+---|---  
+array |   
+  
+**allOf[1] / data / list / items / descs / items**
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+lang | string | Optional |  | 语言代码。  
+value | string | Optional |  | 该语言的标的描述。  
+      
+    
+    {
+      "label": "",
+      "message": "invalid argument",
+      "data": {
+        "list": [
+          {}
+        ]
+      },
+      "timestamp": 1785919118845
+    }
+    
+    
+
+##  StockOptionPutOrderResponse
+
+类型 | 约束  
+---|---  
+allOf |   
+  
+**allOf[0]**
+
+类型 | 约束  
+---|---  
+object | required: ["label","data","timestamp"]  
+  
+**allOf[1]**
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+data | object | Required |  |   
+  
+**allOf[1] / data**
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+id | string | Optional |  | 委托 ID。  
+      
+    
+    {
+      "label": "",
+      "message": "invalid argument",
+      "data": {
+        "id": "string"
+      },
+      "timestamp": 1785919118845
+    }
+    
+    
+
+##  StockOptionCancelAllOrdersResponse
+
+类型 | 约束  
+---|---  
+allOf |   
+  
+**allOf[0]**
+
+类型 | 约束  
+---|---  
+object | required: ["label","data","timestamp"]  
+  
+**allOf[1]**
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+data | object | Required |  |   
+  
+**allOf[1] / data**
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+success | boolean | Optional |  | 撤单请求是否成功。  
+      
+    
+    {
+      "label": "",
+      "message": "invalid argument",
+      "data": {
+        "success": true
+      },
+      "timestamp": 1785919118845
+    }
+    
+    
+
+##  StockOptionCancelAllOrdersRequest
+
+批量撤销限价委托的筛选条件；side 为 1（卖出）或 2（买入），不传时不区分方向。
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+underlying | string | Optional |  | 期权标的代码；为空或不传时不指定标的筛选条件。  
+symbol | string | Optional |  | 期权合约代码；为空或不传时不指定合约筛选条件。  
+side | integer | Optional | enum: [1,2] | 委托方向筛选。  
+不传表示查询全部方向。  
+\- 1: 仅卖出委托。  
+\- 2: 仅买入委托。  
+      
+    
+    {
+      "underlying": "AAPL",
+      "symbol": "string",
+      "side": 1
+    }
+    
+    
+
+##  StockOptionCancelOrderResponse
+
+类型 | 约束  
+---|---  
+allOf |   
+  
+**allOf[0]**
+
+类型 | 约束  
+---|---  
+object | required: ["label","data","timestamp"]  
+  
+**allOf[1]**
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+data | object | Required |  |   
+  
+**allOf[1] / data**
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+id | string | Optional |  | 委托 ID。  
+      
+    
+    {
+      "label": "",
+      "message": "invalid argument",
+      "data": {
+        "id": "string"
       },
       "timestamp": 1785919118845
     }

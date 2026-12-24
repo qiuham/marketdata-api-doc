@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/network/revokeBufferURL
 api_type: Guide
-updated_at: 2026-12-23 18:46:56.575234
+updated_at: 2026-12-24 18:46:44.079097
 ---
 
 # bn.revokeBufferURL

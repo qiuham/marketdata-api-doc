@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/changelog/predictions'
-updated_at: 2026-12-23
+updated_at: 2026-12-24
 ---
 
 # 预测市场更新日志

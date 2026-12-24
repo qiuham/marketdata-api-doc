@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#block-trading-rest-api-reset-mmp-status
 anchor_id: block-trading-rest-api-reset-mmp-status
 api_type: REST
-updated_at: 2026-12-23 19:03:32.917548
+updated_at: 2026-12-24 19:05:33.736758
 ---
 
 # Reset MMP status

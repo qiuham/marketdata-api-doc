@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/margin-rest/order-groups/update-order-group-limit'
-updated_at: 2026-12-23
+updated_at: 2026-12-24
 ---
 
 # Update Order Group Limit
@@ -72,6 +72,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/OrderGroupIdPath'
         - $ref: '#/components/parameters/SubaccountQueryDefaultPrimary'
+        - $ref: '#/components/parameters/InstrumentTypeQuery'
       requestBody:
         required: true
         content:
@@ -121,6 +122,16 @@ components:
       schema:
         type: integer
         minimum: 0
+    InstrumentTypeQuery:
+      name: instrument_type
+      in: query
+      required: false
+      description: >-
+        Product of the order or of the order group's orders, `future` (default)
+        or `swap`. Send the same value on every request for that order or group.
+      schema:
+        $ref: '#/components/schemas/InstrumentType'
+      x-go-type-skip-optional-pointer: true
   schemas:
     UpdateOrderGroupLimitRequest:
       type: object
@@ -149,6 +160,18 @@ components:
     EmptyResponse:
       type: object
       description: An empty response body
+    InstrumentType:
+      type: string
+      enum:
+        - future
+        - swap
+      x-enum-varnames:
+        - InstrumentTypeFuture
+        - InstrumentTypeSwap
+      description: >-
+        Product of the market, `future` (default) for perpetual futures or
+        `swap` for margin event contracts. Requests for margin event contracts
+        must set it.
     FixedPointCount:
       type: string
       description: >-

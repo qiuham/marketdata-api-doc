@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/order/create-order
 api_type: Trading
-updated_at: 2026-12-23 18:57:12.460291
+updated_at: 2026-12-24 18:57:47.344017
 ---
 
 # Place Order
@@ -36,7 +36,7 @@ When submitting an order, if `triggerPrice` is set, the order will be automatica
 
   * **Open orders up limit:**  
 **Perps & Futures:**   
-a) Each account can hold a maximum of _500_ **active** orders simultaneously **per symbol.**  
+a) Each account can hold a maximum of _500_ **active** orders, including orders in the speedbump simultaneously **per symbol.**  
 b) **conditional** orders: each account can hold a maximum of **10 active orders** simultaneously **per symbol**.   
 **Spot:** 500 orders in total, including a maximum of 30 open TP/SL orders, a maximum of 30 open conditional orders for each symbol per account  
 **Option:** a maximum of 50 open orders in the coin dimension by default. 
@@ -453,7 +453,7 @@ The acknowledgement of an place order request indicates that the request was suc
   * **用戶自定義訂單Id** : 最大長度不超過36個字符且唯一。您可以自定義設置的订单ID(`orderLinkId`)，我们会为您关联到Bybit系统的唯一订单ID，并把唯一订单ID在活动委托创建成功后一并返回给您（包括Websocket），您可以使用 Bybit 的订单ID 和 orderLinkId 去獲取和取消訂單，如果在參數輸入中同時輸入 orderId 和 orderLinkId，Bybit 會優先以 orderId 為准來處理對應訂單.
 
   * **訂單持有上限:**  
-**期貨:** 單個账户针对合约可持有每个 symbol 最多可同时持有500个普通活动订单。針對**條件單** ，單個帳戶針對合約可持有每個 symbol 最多同時持有 **10** 個條件單  
+**期貨:** 單個账户针对合约可持有每个 symbol 最多可同时持有500个普通活动订单，包括speedbump在途訂單。針對**條件單** ，單個帳戶針對合約可持有每個 symbol 最多同時持有 **10** 個條件單  
 **現貨:** 單帳戶單交易對: 總計支持500個掛單，包括最多持有30個止盈止損委託單和30個條件單委託單  
 **期權:** 單帳戶單幣種維度默認最多可持有50個委託單
 

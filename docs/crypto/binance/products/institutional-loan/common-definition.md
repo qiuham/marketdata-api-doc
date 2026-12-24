@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/institutional-loan/common-definition
 api_type: Guide
-updated_at: 2026-12-23 18:32:26.216137
+updated_at: 2026-12-24 18:31:31.712031
 ---
 
 # Public API Definitions

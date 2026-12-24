@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/earnuni
 api_type: Earn
-updated_at: 2026-12-23 19:01:15.748707
+updated_at: 2026-12-24 19:03:15.954702
 ---
 
 # EarnUni
@@ -310,11 +310,6 @@ amount | body | string | Required | Amount to deposit into lending pool
 type | body | string | Required | Operation type: lend - Lend, redeem - Redeem  
 min_rate | body | string | Optional | Minimum interest rate. If set too high, lending may fail and no interest will be earned. Required for lending operations.  
   
-  
-####  Detailed descriptions
-
-** min_rate**: Minimum interest rate. If set too high, lending may fail and no interest will be earned. Required for lending operations.  
-
 ####  Enumerated Values
 
 Enumerated ValuesParameter | Value  
@@ -1013,7 +1008,7 @@ integer(int64) |
   
 **items / value**
 
-Percentage Annual Rate
+Annualized interest rate (%)
 
 Type | Constraints  
 ---|---  
@@ -1126,7 +1121,7 @@ string |
   
 **items / est_rate**
 
-Estimated Annual Rate
+Estimated annualized interest rate
 
 Estimated Annualized Rate, e.g., `est_rate`: `0.8014` represents an annualized rate of 80.14%
 
@@ -1196,9 +1191,9 @@ Code samples
 
 #  Schemas
 
-##  UniCurrencyInterest
+##  UniCurrency
 
-UniCurrencyInterest
+Currency detail
 
 Type | Constraints  
 ---|---  
@@ -1208,13 +1203,19 @@ object |
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-currency | string | Optional | readOnly: true | Currency  
-interest_status | string | Optional | readOnly: true | Interest status: interest_dividend - Normal dividend, interest_reinvest - Interest reinvestment  
+currency | string | Optional | readOnly: true | Currency name  
+min_lend_amount | string | Optional | readOnly: true | The minimum lending amount, in the unit of the currency  
+max_lend_amount | string | Optional | readOnly: true | The total maximum lending amount, in USDT  
+max_rate | string | Optional | readOnly: true | Maximum rate (Hourly)  
+min_rate | string | Optional | readOnly: true | Minimum rate (Hourly)  
       
     
     {
       "currency": "string",
-      "interest_status": "string"
+      "min_lend_amount": "string",
+      "max_lend_amount": "string",
+      "max_rate": "string",
+      "min_rate": "string"
     }
     
     
@@ -1258,81 +1259,6 @@ update_time | integer(int64) | Optional | readOnly: true | Lending Order Last Up
     
     
 
-##  UniCurrency
-
-Currency detail
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-currency | string | Optional | readOnly: true | Currency name  
-min_lend_amount | string | Optional | readOnly: true | The minimum lending amount, in the unit of the currency  
-max_lend_amount | string | Optional | readOnly: true | The total maximum lending amount, in USDT  
-max_rate | string | Optional | readOnly: true | Maximum rate (Hourly)  
-min_rate | string | Optional | readOnly: true | Minimum rate (Hourly)  
-      
-    
-    {
-      "currency": "string",
-      "min_lend_amount": "string",
-      "max_lend_amount": "string",
-      "max_rate": "string",
-      "min_rate": "string"
-    }
-    
-    
-
-##  UniLendInterest
-
-UniLendInterest
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-currency | string | Optional | readOnly: true | Currency  
-interest | string | Optional | readOnly: true | Interest income  
-      
-    
-    {
-      "currency": "string",
-      "interest": "string"
-    }
-    
-    
-
-##  PatchUniLend
-
-PatchUniLend
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-currency | string | Optional |  | Currency name  
-min_rate | string | Optional |  | Minimum hourly interest rate.  
-      
-    
-    {
-      "currency": "string",
-      "min_rate": "string"
-    }
-    
-    
-
 ##  UniInterestRecord
 
 Interest Record
@@ -1360,6 +1286,79 @@ create_time | integer(int64) | Optional | readOnly: true | Created time
       "interest": "string",
       "interest_status": "string",
       "create_time": 0
+    }
+    
+    
+
+##  PatchUniLend
+
+PatchUniLend
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+currency | string | Optional |  | Currency name  
+min_rate | string | Optional |  | Minimum hourly interest rate.  
+      
+    
+    {
+      "currency": "string",
+      "min_rate": "string"
+    }
+    
+    
+
+##  CreateUniLend
+
+Create lending or redemption
+
+Type | Constraints  
+---|---  
+object | required: ["currency","amount","type"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+currency | string | Required |  | Currency name  
+amount | string | Required |  | Amount to deposit into lending pool  
+type | string | Required | enum: ["lend","redeem"] | Operation type: lend - Lend, redeem - Redeem  
+min_rate | string | Optional |  | Minimum interest rate. If set too high, lending may fail and no interest will be earned. Required for lending operations.  
+      
+    
+    {
+      "currency": "string",
+      "amount": "string",
+      "type": "lend",
+      "min_rate": "string"
+    }
+    
+    
+
+##  UniCurrencyInterest
+
+UniCurrencyInterest
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+currency | string | Optional | readOnly: true | Currency  
+interest_status | string | Optional | readOnly: true | Interest status: interest_dividend - Normal dividend, interest_reinvest - Interest reinvestment  
+      
+    
+    {
+      "currency": "string",
+      "interest_status": "string"
     }
     
     
@@ -1397,27 +1396,23 @@ create_time | integer(int64) | Optional | readOnly: true | Created time
     
     
 
-##  CreateUniLend
+##  UniLendInterest
 
-Create lending or redemption
+UniLendInterest
 
 Type | Constraints  
 ---|---  
-object | required: ["currency","amount","type"]  
+object |   
   
 **Properties**
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-currency | string | Required |  | Currency name  
-amount | string | Required |  | Amount to deposit into lending pool  
-type | string | Required | enum: ["lend","redeem"] | Operation type: lend - Lend, redeem - Redeem  
-min_rate | string | Optional |  | Minimum interest rate. If set too high, lending may fail and no interest will be earned. Required for lending operations.  
+currency | string | Optional | readOnly: true | Currency  
+interest | string | Optional | readOnly: true | Interest income  
       
     
     {
       "currency": "string",
-      "amount": "string",
-      "type": "lend",
-      "min_rate": "string"
+      "interest": "string"
     }

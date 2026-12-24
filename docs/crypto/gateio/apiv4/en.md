@@ -2,12 +2,12 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en
 api_type: REST
-updated_at: 2026-12-23 19:01:01.955330
+updated_at: 2026-12-24 19:03:00.436157
 ---
 
-# Gate API v4.106.194
+# Gate API v4.106.201
 
-v4.106.194 · Stable
+v4.106.201 · Stable
 
 
 Welcome to Gate API APIv4 provides operations related to spot, margin, and contract trading, including public interfaces for querying market data and authenticated private interfaces for implementing API-based automated trading.
@@ -102,6 +102,49 @@ DANGER
 Even if you submit a problem, you should not submit the API key information to customer service or others, otherwise there will be serious asset risk. If it has been accidentally leaked, please delete the existing API and rebuild it.
 
 #  Changelog
+
+**v4.106.201**
+
+2026-12-24
+
+  * In the responses to `GET /stock/symbols`, `GET /stock/symbols/detail`, `GET /stock/orders` and `GET /stock/positions`, `data.list[].trade_status` can now be `night_market` during the overnight trading session.
+  * `POST /stock/orders` specifies a maximum length of 30 characters for the optional request field `client_order_id`.
+
+**v4.106.199**
+
+2026-12-24
+
+  * Added `GET /otc/bank/requirements`. Omit all parameters to check your quota for adding bank accounts. Pass `bank_account_name` to retrieve the required documents and agreement. When submitting additional documents, pass the `bank_id` of the original account to check what is already on file.
+  * Added `GET /otc/bank/detail` to retrieve bank account details and documents by category using `bank_id`. The account details are returned directly in `data`.
+  * Added `GET /otc/bank/supplement_summary`. When `code=0`, `data.has_pending` indicates whether any bank accounts require additional documents. `data.pending_count` gives the number of accounts and `data.deadline_at` gives the deadline.
+  * Added `POST /otc/bank/supplement`. Use `original_bank_id` and the idempotency key `request_id` to submit documents and explanations for the original account. You cannot change bank details through this endpoint.
+  * Added `POST /otc/bank/resubmit`. Resubmit a rejected application with its `bank_id`, the latest `review_version` and the idempotency key `request_id`. Omit `iban` if the account number is unchanged.
+  * `GET /otc/bank/list` adds the optional filter `is_same_name_account`. Use `1` for a matching account holder name or `0` for a different name. The response adds `data.quota` and `data.total_count`. List entries now include compliance and channel review statuses, document submission status, cooling-off details and `allowed_actions`.
+  * `POST /otc/bank/create` now accepts `application/json` in addition to `multipart/form-data`. Submit documents by category in `bank_materials` and provide `agreement_version` and `agreement_accepted` when required. Successful responses may include `data.submission_version` and `data.quota`. For business errors, check `data.error_key` and `data.errors`.
+  * `GET /otc/bank/bank_supplement_checklist` adds the optional parameter `supplement_type` to distinguish standard requests (`material_supplement`) from compliance requests (`compliance_supplement`). Checklist items may include document categories, required flags, file limits and reusable files. The `description` field is now optional.
+  * `POST /otc/bank/personal/bank_supplement` and `POST /otc/bank/enterprise/bank_supplement` now accept `supplement_type`. For compliance requests, submit `bank_materials` as an object in an `application/json` body or as a JSON string in a `multipart/form-data` field of the same name.
+
+**v4.106.198**
+
+2026-12-24
+
+  * Removed `POST /alpha/quote` and `POST /alpha/orders` for requesting quotes and placing Alpha orders. You can still list orders with `GET /alpha/orders` and retrieve a single order with `GET /alpha/order`.
+
+**v4.106.197**
+
+2026-12-23
+
+  * `GET /crossex/prediction/rule/symbols` now requires a signed request. Include the `KEY`, `Timestamp`, and `SIGN` headers.
+  * `POST /crossex/transfers` supports USDC transfers in both directions between the spot account (`SPOT`) and the prediction market account (`CROSSEX_FUND`). Set `from` and `to` to the source and destination accounts, respectively.
+  * `GET /crossex/transfers` can return `CROSSEX_FUND` in `from_account_type` or `to_account_type` for prediction market transfers.
+
+**v4.106.196**
+
+2026-12-21
+
+  * `POST /otc/order/create` and `POST /otc/stable_coin/order/create` now accept an optional `merchant_order_id` for idempotent retries. Both responses add `data.order_id` and the optional `data.merchant_order_id`; the fiat response also describes `data.status` and `data.client_order_id`. IDs are unique per user, separately for fiat and stablecoin orders.
+  * `GET /otc/order/detail` and `GET /otc/stable_coin/order/detail` accept exactly one of `order_id` and `merchant_order_id`. Both lookups return `merchant_order_id` for online orders with a linked ID. The fiat endpoint also accepts `order_type`. Merchant ID lookup is available only for online orders.
+  * `GET /otc/bank/list` supports optional filters for an exact `iban` match ignoring whitespace and a partial `bank_name` match. Both filters are case-insensitive. If supplied together, both must match.
 
 **v4.106.194**
 
@@ -585,7 +628,7 @@ Even if you submit a problem, you should not submit the API key information to c
 
   * Update **`POST /otc/stable_coin/order/create`** (`createStableCoinOrder`): require all request fields except **`promotion_code`** , and add the required **`timestamp`** field to the response
   * Update **`POST /otc/quote`** (`createOtcQuote`): clarify compatible **`side`** values, add **`validity_period`** , **`refresh_limit`** , and **`refresh_limit_msg`** to the response schema, and require the response **`timestamp`**
-  * Update OTC order responses: add the **`DISBURSED`** status to **`GET /otc/order/list`** (`listOtcOrders`), remove internal/obsolete fields from order-list and bank-list schemas, add **`pay_icon`** / **`get_icon`** to **`GET /otc/stable_coin/order/list`** (`listStableCoinOrders`), and expose complete user/Gate bank transfer details in **`GET /otc/order/detail`** (`getOtcOrderDetail`)
+  * **`GET /otc/order/list`** (`listOtcOrders`) adds the **`DISBURSED`** status. The order list and bank card list responses drop obsolete fields. **`GET /otc/stable_coin/order/list`** (`listStableCoinOrders`) adds **`pay_icon`** and **`get_icon`**. **`GET /otc/order/detail`** (`getOtcOrderDetail`) returns complete bank transfer details for the user and Gate.
   * Update **`GET /otc/bank/bank_supplement_checklist`** (`getOtcBankSupplementChecklist`): simplify each checklist item to the required **`description`** field
   * Increase the maximum payment-receipt and account-opening-proof upload size from 4 MB to 10 MB for the relevant OTC order-paid and bank-binding flows
 
@@ -611,7 +654,7 @@ Even if you submit a problem, you should not submit the API key information to c
 
 2026-06-30
 
-  * Add P2P Merchant documentation guidance to use the Spot API **`GET /spot/accounts`** operation for spot account balances; the duplicate OpenAPI guide definition was removed in v4.106.128
+  * The P2P Merchant guide now points to **`GET /spot/accounts`** for spot account balances.
   * Update **`POST /p2p/merchant/books/ads_list`** (`p2pMerchantBooksAdsList`) response: add **`surplus_amount`** (remaining tradable crypto quantity) and **`trade_methods`** (supported payment methods list); enrich examples with **`fiat_min_amount`** / **`fiat_max_amount`** / **`limit_basis`** / **`limit_basis_text`**
   * Update **`ContractStat`** model: change **`long_users`** and **`short_users`** field type from `string` to `integer` (`int64`)
 
@@ -643,9 +686,6 @@ Even if you submit a problem, you should not submit the API key information to c
   * Add **`POST /unified/delta_neutral`** (`setUnifiedDeltaNeutral`) — set the account Delta-neutral strategy mode; requires VIP level ≥ 4 and the account in cross-currency margin mode; request and response body `DeltaNeutralEnabled` with required **`enabled`** (boolean) field
   * Add **`GET /unified/delta_neutral`** (`getUnifiedDeltaNeutral`) — query the account Delta-neutral strategy mode setting; response body `DeltaNeutralEnabled`
   * Update **`Position`** model: add **`hedge_status`** (`partial_hedged` / `full_hedged`), **`hedged_size`** and **`unhedged_size`** fields describing the hedging status and hedged/unhedged size of positions under the Delta-neutral strategy
-  * Update **`GET /earn/staking/order_list`** (`orderList`) response: clarify the `status` field enum values — `1` success, `3` delayed redemption in progress, `6` redemption cancellation order
-  * Update **`GET /earn/staking/award_list`** (`awardList`) response: clarify the `status` field enum value — `4` success
-  * Update **`GET /earn/staking/assets`** (`assetList`) response: clarify the `status` field enum values — `1` currency project listed, `2` currency project delisted
 
 **v4.106.96**
 
@@ -661,7 +701,7 @@ Even if you submit a problem, you should not submit the API key information to c
 
   * Add optional **`refund_status`** (`string`) to the **`GET /wallet/deposits`** (`listDeposits`) response model `DepositRecord` — blocked deposit refund status, returned only when the deposit record has a blocked deposit refund record with a non-empty refund status; enum: `REFUNDING` (refund in progress), `REFUNDED` (refund completed), `REFUND_FAILED` (refund failed), `REJECTED` (refund rejected)
   * OTC: Update **`GET /otc/order/detail`** (`getOtcOrderDetail`) — `OtcOrderDetail` adds optional **`reference_code`** (unique bank transfer reference code for deposit buy orders, SGB deposit scenario; mutually exclusive with `transfer_remark`)
-  * OTC: Update **`GET /otc/order/list`** (`listOtcOrders`) — `OtcOrderListItem` adds optional **`reference_code`** ; clarify `transfer_remark` is empty when `reference_code` is set
+  * **`GET /otc/order/list`** (`listOtcOrders`) adds the optional **`reference_code`** field to `OtcOrderListItem`. For a fiat deposit buy order with a reference code, `transfer_remark` is an empty string.
 
 **v4.106.94**
 
@@ -669,7 +709,7 @@ Even if you submit a problem, you should not submit the API key information to c
 
   * Update **`GET /wallet/saved_address`** (`listSavedAddress`) — renamed to "Query saved address" (withdrawal address book); the `currency` query parameter is now optional (was required)
   * Add optional **`verified`** (`string`) query parameter to **`GET /wallet/saved_address`** — `1` for verification-free addresses, `0` for normal addresses, empty string for no filter
-  * add **`GET /tradfi/orders/log/{log_id}`** (`queryOrderLog`) — query order details by `log_id` returned from the order placement API; response body is `OrderLog` (`definitions/tradfi/OrderLog.yaml`) with per-update fields such as `order_id`, `log_id`, `symbol`, `price_type` (`market` / `trigger`), `state`, `side`, `volume`, and `price`; add **`400`** error response
+  * Add **`GET /tradfi/orders/log/{log_id}`** (`queryOrderLog`) to look up order details using the `log_id` returned at order placement. The `OrderLog` response includes `order_id`, `log_id`, `symbol`, `price_type` (`market` or `trigger`), `state`, `side`, `volume` and `price`. The endpoint also documents a **`400`** error response.
 
 **v4.106.93**
 
@@ -682,12 +722,11 @@ Even if you submit a problem, you should not submit the API key information to c
 2026-05-28
 
   * OTC: Remove deprecated **`GET /otc/get_user_def_bank`** — clients should derive the default card from the `is_default` field returned by **`GET /otc/bank_list`**
-  * OTC: Update **`GET /otc/bank_list`** description — clarifies default-card lookup via `is_default` and Inner path mapping
-  * OTC: Add **`GET /otc/bank/list`** (`getBankListInnerPath`) — synonymous Inner-aligned path of `GET /otc/bank_list`
+  * Add **`GET /otc/bank/list`** (`getBankListInnerPath`) with the same bank card list and `is_default` indicator as `GET /otc/bank_list`.
   * OTC: Add bank-card management endpoints — **`POST /otc/bank/create`** (`createOtcBank`), **`POST /otc/bank/delete`** (`deleteOtcBank`), **`POST /otc/bank/set_default`** (`setDefaultOtcBank`)
   * OTC: Add **`GET /otc/bank/bank_supplement_checklist`** (`getOtcBankSupplementChecklist`) — returns the checklist of bank-card supplementary materials by user's verified type (personal/enterprise)
   * OTC: Add **`POST /otc/bank/personal/bank_supplement`** (`submitOtcBankPersonalSupplement`) and **`POST /otc/bank/enterprise/bank_supplement`** (`submitOtcBankEnterpriseSupplement`) — `multipart/form-data` upload of personal/enterprise bank-card supplementary materials
-  * OTC: Update **`POST /otc/order/paid`** (`markOtcOrderPaid`) — payment receipt is now mandatory; `OtcMarkOrderPaidRequest` adds required field **`payment_receipt_file_key`** and optional **`client_order_id`** / **`payment_receipt`** (gateway compatibility alias)
+  * **`POST /otc/order/paid`** (`markOtcOrderPaid`) now requires a payment receipt. `OtcMarkOrderPaidRequest` adds the required field **`payment_receipt_file_key`** and the optional fields **`client_order_id`** and **`payment_receipt`** (a compatibility alias).
 
 **v4.106.88**
 
@@ -713,7 +752,7 @@ Even if you submit a problem, you should not submit the API key information to c
 
   * Add optional query parameters **`page`** and **`page_size`** to **`GET /tradfi/positions/history`** (`queryPositionHistoryList`) for paginated historical positions
   * Update CFD API: response `data` includes **`total`** and **`total_page`**
-  * Add optional request field **`action_mode`** (`string`) — processing mode controlling which order fields are returned on placement; values **`ACK`** (async, key fields only), **`RESULT`** (no clearing/liquidation details), **`FULL`** (default, complete payload)
+  * Add the optional field **`action_mode`** (`string`) to futures order requests to control the response fields. Supported modes are **`ACK`** (async, key fields only), **`RESULT`** (no clearing/liquidation details), **`FULL`** (default, complete payload)
   * Add optional query **`action_mode`** to **`DELETE /futures/{settle}/orders`** (`cancelFuturesOrders`) and **`DELETE /futures/{settle}/orders/{order_id}`** (`cancelFuturesOrder`) so cancel responses follow the same field-profile semantics as create
 
 **v4.106.84**
@@ -728,6 +767,7 @@ Even if you submit a problem, you should not submit the API key information to c
 
   * **`PUT /futures/{settle}/price_orders/amend`** no longer takes `order_id` as a path parameter — specify the target auto-order ID in the JSON body via **`order_id`** (behavior is unchanged aside from dropping the obsolete path placeholder)
   * Futures : document **`pos_margin_mode`** as position margin mode with enum **`isolated`** / **`cross`** ; remove invalid enum placeholder text
+  * For single and batch spot limit order creation and amendment, the documentation distinguishes take-profit and stop-loss objects using `SpotOrderStopProfit`, `SpotOrderStopLoss`, `PatchSpotOrderStopProfit` and `PatchSpotOrderStopLoss`, matching the SDK types. The `stop_loss.order_price` field specifies the stop-loss order price.
 
 **v4.106.82**
 
@@ -752,7 +792,7 @@ Even if you submit a problem, you should not submit the API key information to c
 2026-05-10
 
   * Add optional query parameter `attributes` on **`GET /crossex/history_orders`** (`listCrossexHistoryOrders`) — comma-separated order attribute filters (`COMMON`, `LIQ`, `REDUCE`, `ADL`, `SETTLEMENT`)
-  * Clarify several query parameter descriptions (`coin`, `symbol`, etc.); document **`SETTLEMENT`** in `CrossexOrder.attribute` description; align `CrossexTransferRecord.to_account_type` with `description` (was `title`); narrow `exchange_type` description text to **BINANCE / OKX / GATE / BYBIT** (verify runtime values against product/backend)
+  * Clarify the `coin` and `symbol` query parameters. In `CrossexTransferRecord`, clarify that `from_account_type` and `to_account_type` identify the source and destination account types, respectively. Document **`SETTLEMENT`** for delisting settlements in `CrossexOrder.attribute`. The `exchange_type` description now lists **BINANCE** , **OKX** , **GATE** and **BYBIT**.
 
 **v4.106.78**
 
@@ -765,7 +805,7 @@ Even if you submit a problem, you should not submit the API key information to c
 2026-04-28
 
   * Refresh examples with sanitized demo data (merchant/counterparty flows, payment methods including SWIFT); align sample field names (`seller_realname`, `currency_type`, etc.) with documented schemas; streamline lengthy legacy example blocks
-  * Quant/grid: constrain strategy-preview extra fields so values are documented as string maps; represent strategy-detail `base_info`, `metrics`, and `position` snapshots as loose string-key maps instead of legacy AI-hub portfolio sub-shapes (`AIHubPortfolioBaseInfo`, `AIHubPortfolioMetrics`, `AIHubPortfolioPosition` are retired from published models)
+  * Extra fields in `SpotGridStrategy.strategy_params_preview` use string-to-string maps. In `SpotGridStrategyDetail`, `base_info`, `metrics` and `position` use maps with string keys in place of the old `AIHubPortfolio*` models. The public documentation no longer lists `AIHubPortfolioBaseInfo`, `AIHubPortfolioMetrics` or `AIHubPortfolioPosition`.
   * English descriptions for leverage-map responses; remove `statement_type` query parameter from the ledger-style list endpoint; rename response field `statement_type` to `type` and adjust its description; shorten `CrossexSymbol` / exchange / business / state field descriptions
   * English description for `page` on `GET /wallet/withdraw_status` (“Page number”)
 
@@ -792,12 +832,11 @@ Even if you submit a problem, you should not submit the API key information to c
   * **New`POST /unified/quick_repayment`** (`createQuickRepayment`) — executes quick repayment; request body uses string arrays `debt_currencies` and `available_currencies`. Both endpoints apply only to unified accounts in **cross-currency margin** or **portfolio margin** mode.
   * Quick repayment requests and responses are documented with named payload blocks `QuickEstimatedRepayment`, `QuickRepaymentInfo`, `QuickRepaymentResp`; list sections use wrappers `UnifiedDebtCurrencies`, `UnifiedAvailableCurrencies`, `RepaidInfo`, `UsedInfo` whose items appear as `UnifiedQuickRepayDebtItem`, `UnifiedQuickRepayAvailableItem`, `UnifiedQuickRepayRepaidInfo`, `UnifiedQuickRepayUsedInfo`. Examples for unified quick repayment were refreshed.
   * Both endpoints document typical **`400`** / **`401`** / **`403`** error responses following the standard Gate error envelope (`label` / `message`).
-  * Copy fix: Chinese scope text no longer repeats the extra 「模式」 fragment; it now consistently reads **跨币种保证金模式与组合保证金模式** (cross-currency margin mode **and** portfolio margin mode).
 
 ###  Other changes
 
   * English description for the `page` query parameter on the sub-account balance listing endpoint
-  * Remove internal `contract` from `FuturesOrderAmendment` and simplify the amend-order request example
+  * Simplify the futures order amendment request example for `FuturesOrderAmendment`.
   * Refresh summaries/examples; align example fields (`tif`, `fee_currency`, `avg_price`, etc.); for the account-book style list, drop the `statement_type` query parameter and rename the response field to `type`, plus related example/copy updates
   * Quant/grid strategy schema and field documentation adjustments
   * P2P merchant API path and schema updates
@@ -806,26 +845,19 @@ Even if you submit a problem, you should not submit the API key information to c
 
 2026-04-21
 
-  * Documentation: add internal sub-account transfer biz IDs `150215`, `150216`, `150217`, `150218`, `150219` (Subaccount Transfer) to the BizType reference list
+  * Documentation: add five internal subaccount transfer biz IDs `150215`, `150216`, `150217`, `150218`, `150219` (Subaccount Transfer) to the BizType reference list
   * Asset swap: **`GET /asset-swap/config`** and **`GET /asset-swap/orders/v1/{id}`** now document their `data` payload through response envelopes `ConfigResp` and `OrderQueryV1Resp` respectively
-  * Relax `additionalProperties` from forced `type: string` to free-form (`{}`); previously generated `Map<String, String>` will become `Map<String, Object>` in strongly-typed SDKs
+  * For the Quant API, relax `additionalProperties` from forced `type: string` to free-form (`{}`); previously generated `Map<String, String>` will become `Map<String, Object>` in strongly-typed SDKs
 
 **v4.106.61**
 
-2026-04-13
+2026-04-14
 
   * Update `SubAccountBalance` model: add `locking` field (locked amount by currency)
   * Document `id_string` on `FuturesPriceTriggeredOrder` and `TriggerOrderResponse`: string form of the same auto order as numeric `id` (decimal string, int64-safe in JS); prefer for display or string keys; aligns with `futures.orders` / `futures.autoorders` payloads. Applies to futures price-trigger REST under `/futures/{settle}/price_orders` (create, list, batch cancel, get, cancel, amend).
   * Update `PartnerCommission` and `AgencyCommission` list items in `PartnerCommissionHistory` / `AgencyCommissionHistory`: clarify `commission_amount` and `commission_asset` descriptions as rebate commission (not generic transaction amount)
   * Document `Contract` model: add `interest_rate` (string ratio) for `GET /futures/{settle}/contracts` and `GET /futures/{settle}/contracts/{contract}` responses
   * Documentation: rebrand the Agent developer guide from **Gate for AI** to **Gate for AI Agent** (page titles, body text, sidebar labels); update product homepage and Help Center links to `gate-for-ai-agent` paths
-
-**v4.106.60**
-
-2026-04-13
-
-  * Documentation i18n: add English translations for dual-currency Earn API descriptions and query parameters
-  * MCP interface mapping: add `GET /earn/dual/project-recommend` (`getDualProjectRecommend`)
 
 **v4.106.59**
 
@@ -853,12 +885,6 @@ Even if you submit a problem, you should not submit the API key information to c
   * Update `WithdrawalRecord` model: clarify the final-state time field — when `status` is `DONE`, it represents withdrawal success time (no longer tied to `block_number > 0`)
   * Update `WithdrawalRecord` and `WithdrawalsDel` models: simplify `DONE` status enum description (remove the note that completion required `block_number > 0` for on-chain confirmation)
   * Update `GET /crossex/rule/risk_limits` response: `CrossexRiskLimitTier` adds required string field `quick_cal_amount` (quick-calculation amount per risk tier)
-
-**v4.106.56**
-
-2026-03-31
-
-  * Documentation i18n: fix English `messages.po` duplicate entries and a corrupted `msgid`; clear English `msgstr` for two oversized coupon-center Markdown blocks where JSON literals (`%`) caused gettext placeholder mismatch (full English translation to follow)
 
 **v4.106.55**
 
@@ -911,7 +937,7 @@ Even if you submit a problem, you should not submit the API key information to c
 2026-03-25
 
   * Add `FuturesOrderTimerange` model; `GET /futures/{settle}/orders_timerange` response items now reference `FuturesOrderTimerange` instead of `FuturesOrder`
-  * Update `FuturesOrder` model: `order_value` and `trade_value` are documented as read-only values that lightweight SDK builds omit by default from generated clients
+  * The public `FuturesOrder` schema no longer includes `order_value` or `trade_value`.
   * Update `GET /futures/{settle}/orders/{order_id}`: clarify path parameter description for querying by order ID vs custom `text` field
 
 **v4.106.48**
@@ -920,13 +946,13 @@ Even if you submit a problem, you should not submit the API key information to c
 
   * Update `Currency` model: add `category` field (array of strings for currency categories such as stocks, metals, indices, forex, commodities)
 
-**v4.106.44**
+**v4.106.45**
 
-2026-03-19
+2026-03-20
 
-  * Update `BatchOrder` model: clarify `finish_as` field `ioc` and `poc` enum descriptions to accurately reflect order cancellation reasons based on time-in-force settings
-  * Update `Order` model: clarify `finish_as` field `ioc` and `poc` enum descriptions to accurately reflect order cancellation reasons based on time-in-force settings
-  * Update `UnifiedAccount` model: add `mode` field (account mode: classic/multi_currency/portfolio/single_currency)
+  * Update `BatchOrder` model: clarify `finish_as` field `ioc` and `poc` enum descriptions to accurately reflect order cancellation reasons based on the `time_in_force` setting
+  * Update `Order` model: clarify `finish_as` field `ioc` and `poc` enum descriptions to accurately reflect order cancellation reasons based on the `time_in_force` setting
+  * Update `UnifiedAccount` model: add `mode` field (account mode: `classic`, `multi_currency`, `portfolio` or `single_currency`)
   * Update `UnifiedAccount` model: add `balance_version` field (balance version number)
   * Update `UnifiedAccount` model: refine field descriptions for `available`, `freeze`, `equity`, `iso_balance` and other margin-related fields
   * Update `UidPushWithdrawalResp` model: change `id` field type from `integer` (int64) to `string`
@@ -938,7 +964,7 @@ Even if you submit a problem, you should not submit the API key information to c
 
 2026-03-20
 
-  * Update CFD API: `GET /tradfi/symbols/detail` (querySymbolDetail) now requires authentication
+  * Update CFD API: `GET /tradfi/symbols/detail` (`querySymbolDetail`) now requires authentication
 
 **v4.106.43**
 
@@ -952,7 +978,7 @@ Even if you submit a problem, you should not submit the API key information to c
 
 2026-03-19
 
-  * Update `UnifiedAccount` model: add `mode` field (account mode: classic/multi_currency/portfolio/single_currency)
+  * Update `UnifiedAccount` model: add `mode` field (account mode: `classic`, `multi_currency`, `portfolio` or `single_currency`)
   * Update `UnifiedAccount` model: add `balance_version` field (balance version number)
   * Update `UnifiedAccount` model: refine field descriptions for `available`, `freeze`, `equity`, `iso_balance` and other margin-related fields
 
@@ -996,7 +1022,7 @@ Even if you submit a problem, you should not submit the API key information to c
 
   * Update `PUT /futures/{settle}/price_orders/{order_id}` endpoint: move to new path `PUT /futures/{settle}/price_orders/amend/{order_id}`
   * Update `FuturesUpdatePriceTriggeredOrder` model: change `order_id` field type from `string` to `integer`
-  * Update `BatchOrder` model: add new `finish_as` enum values: `liquidate_cancelled`, `small`, `depth_not_enough`, `trader_not_enough`, `poc`, `fok`, `price_protect_cancelled`, `unknown`
+  * The `BatchOrder` field `finish_as` adds `liquidate_cancelled` (liquidation), `small` (order size too small), `depth_not_enough` (insufficient market depth), `trader_not_enough` (insufficient counterparties), `poc` (post-only condition unmet), `fok` (not filled immediately in full), `price_protect_cancelled` (price protection) and `unknown` (unknown reason).
 
 **v4.106.30**
 
@@ -1025,6 +1051,8 @@ Even if you submit a problem, you should not submit the API key information to c
 2026-02-28
 
   * Update the translation content and optimize the CFD document description.
+  * The new CFD menu and sidebar link to the REST API reference for MT5-based forex and CFD trading. It covers user management, assets, orders, positions and market data.
+  * The 19 CFD operations include `POST /tradfi/users`, `GET /tradfi/users/assets`, `GET /tradfi/users/mt5-account`, `POST /tradfi/transactions` and `GET /tradfi/transactions`.
 
 **v4.106.27**
 
@@ -1046,7 +1074,7 @@ Even if you submit a problem, you should not submit the API key information to c
 2026-02-11
 
   * Update `POST /earn/dual/orders`: document distinct request versus response payloads
-  * Document dual-investment placement parameters separately from the placement response (`PlaceDualInvestmentOrderParams` vs richer response fields listed in `PlaceDualInvestmentOrder`)
+  * Document the subscription request `PlaceDualInvestmentOrderParams` separately from the response `PlaceDualInvestmentOrder`. Response fields include `id`, `copies`, `invest_amount`, `settlement_amount`, `create_time`, `complete_time`, `status`, `invest_currency`, `exercise_currency`, `exercise_price`, `settlement_price`, `settlement_currency`, `apy_display`, `apy_settlement` and `delivery_time`.
   * **`GET /earn/dual/investment_plan`** : each plan row documents `per_value` as deprecated going forward
 
 **v4.106.24**
@@ -1080,20 +1108,17 @@ Even if you submit a problem, you should not submit the API key information to c
   * Add futures trailing order endpoints: `POST /futures/{settle}/autoorder/v1/trail/create`, `POST /futures/{settle}/autoorder/v1/trail/stop`, `POST /futures/{settle}/autoorder/v1/trail/stop_all`, `GET /futures/{settle}/autoorder/v1/trail/list`, `GET /futures/{settle}/autoorder/v1/trail/detail`, `POST /futures/{settle}/autoorder/v1/trail/update`, `GET /futures/{settle}/autoorder/v1/trail/change_log`
   * Add `TrailOrder` and `TrailChangeLog` models for trailing orders
   * Update `SwapCoin` model: change `side` type to integer (0-pledge, 1-redeem) and remove `pid` int32 format constraint
-  * Add `BatchFundingRatesRequest` and `BatchFundingRatesResponse` models for batch funding rate queries
-  * Add CFD API endpoints: `POST /tradfi/users`, `GET /tradfi/users/assets`, `GET /tradfi/users/mt5-account`, `POST /tradfi/transactions`, `GET /tradfi/transactions` and 14 more
-  * Update `FuturesAccount` model: remove `cross_settle` field
+  * Add `POST /futures/{settle}/funding_rates` for batch funding rate history queries, with the `BatchFundingRatesRequest` and `BatchFundingRatesResponse` models.
+  * The `FuturesAccount` response to `GET /futures/{settle}/accounts` adds `cross_settle` under `history` to report cumulative settlements between the futures and spot accounts in unified account mode.
   * Update `TotalBalance` model: add new account types (`meme_box`, `options`, `payment`)
   * Update `UnifiedMarginTiers` model: fix description format
+  * The `interval` enum for `GET /futures/{settle}/premium_index` no longer includes `10s`. `GET /futures/{settle}/candlesticks` still supports `10s`. `GET /futures/{settle}/funding_rate` has no `interval` parameter.
 
 **v4.106.19**
 
 2026-01-27
 
   * Update `Contract` model: add `enable_decimal` field to indicate whether the contract supports decimal string type contract size. When this field is `true`, the contract supports decimal contract size (i.e., the `size` field can use decimal string type); when it is `false`, the contract does not support decimal contract size (i.e., the `size` field can only use integer type)
-  * Add CFD menu and sidebar in documentation
-  * Add comprehensive CFD API endpoints for MT5-based forex and CFD trading, including user management, asset queries, order management, position management, and market data queries
-  * Support CFD REST API references in documentation navigation
 
 **v4.106.18**
 
@@ -1106,20 +1131,22 @@ Even if you submit a problem, you should not submit the API key information to c
 
 **v4.106.17**
 
-2025-01-22
+2026-01-22
 
-  * Update `GET /loan/multi_collateral/currency_quota` endpoint: add two new response fields in `CurrencyQuota` model - `left_quota_fixed` (remaining `borrow/collateral` limit for fixed-term currency) and `left_quote_usdt_fixed` (remaining currency limit converted to USDT for fixed-term currency)
+  * Update `GET /loan/multi_collateral/currency_quota` endpoint: add two new response fields in `CurrencyQuota` model - `left_quota_fixed` (remaining borrowing or collateral limit for fixed-term currency) and `left_quote_usdt_fixed` (remaining currency limit converted to USDT for fixed-term currency)
   * Deprecated: Remove collateral-loan API endpoints (`/loan/collateral/**` ). These endpoints are no longer available.
   * Update `FuturesUpdatePriceTriggeredOrder` model: change `order_id` type to string, add `close` field
   * Update `SpotPriceTrigger` model: remove `expiration` from required fields
 
 **v4.106.16**
 
-2025-01-20
+2026-01-20
 
-  * Update order status description: clarify the `closed` state as “Closed order” (rather than implying “fully filled”) for standard spot payloads (`BatchOrder`, `InternalOrder`, `Order`, `OrderCancel`) and portfolio-margin spot orders (`PortfolioSpotOrders`)
+  * For spot orders (`BatchOrder`, `Order`, `OrderCancel`) and portfolio margin spot orders (`PortfolioSpotOrders`), `closed` means the order has ended. This status alone does not confirm a full fill.
 
 **v4.106.15**
+
+2026-01-19
 
   * Add crossex menu and Add sub menu websocket and rest page
   * Add comprehensive crossex API endpoints for cross-exchange trading, including order management, position management, account management, and historical data queries
@@ -1127,15 +1154,21 @@ Even if you submit a problem, you should not submit the API key information to c
 
 **v4.106.14**
 
+2026-01-16
+
   * Update `Order` model: add description in `text` field to clarify liquidation order scenarios (`pm_liquidate`, `comb_margin_liquidate`, `scm_liquidate` represent cross-margin liquidation orders, `liquidate` represents isolated margin liquidation orders)
   * Update `Trade` model: add description in `text` field to clarify liquidation order scenarios (`pm_liquidate`, `comb_margin_liquidate`, `scm_liquidate` represent cross-margin liquidation orders, `liquidate` represents isolated margin liquidation orders)
 
 **v4.106.13**
 
+2026-01-15
+
   * Add OTC API endpoints: `POST /otc/quote` (create quote for fiat and stablecoin), `POST /otc/order/create` (create fiat order), `POST /otc/stable_coin/order/create` (create stablecoin order), `GET /otc/get_user_def_bank` (get user default bank info), `POST /otc/order/paid` (mark order as paid), `POST /otc/order/cancel` (cancel order), `GET /otc/order/list` (list fiat orders), `GET /otc/stable_coin/order/list` (list stablecoin orders), `GET /otc/order/detail` (get fiat order detail), `GET /otc/stable_coin/order/detail` (get stablecoin order detail), `GET /otc/get_api_order_uid` (get API order users)
   * OTC REST docs: standardize JSON-only request bodies (`application/json` replaces `multipart/form-data`), broaden success/error narratives, reinforce authenticated onboarding, clarify base URLs/signing conventions, and surface the OTC routes already listed above
 
 **v4.106.12**
+
+2026-01-12
 
   * New feature `GET /earn/dual/balance` endpoint to query dual investment balance
   * New feature `GET /futures/{settle}/get_leverage/{contract}` endpoint to get leverage information for specified mode
@@ -1146,39 +1179,53 @@ Even if you submit a problem, you should not submit the API key information to c
   * Update `position_mode` field description in `FuturesAccount` model to clarify position modes: single (single position), dual (dual position), dual_plus (split position)
   * Add `pos_margin_mode` field in `FuturesOrder` model to indicate position margin mode (isolated - isolated margin, cross - cross margin, only passed in simple split mode)
   * Add `pos_margin_mode` field in `Position` model to indicate position margin mode (isolated - isolated margin, cross - cross margin)
-  * Add `lever` field in `Position` model to indicate current position leverage, gradually replacing the current `leverage` and `cross_leverage_limit` fields
+  * Add `lever` field in `Position` model to indicate current leverage for isolated and cross-margin positions, gradually replacing the current `leverage` and `cross_leverage_limit` fields
   * Add new `FuturesLeverage` model definition for leverage query response
 
 **v4.106.11**
+
+2026-01-07
 
   * Update `slippage` field description in `BatchOrder`, `CurrencyPair`, and `Order` models to clarify it represents the maximum slippage ratio supported for spot market orders, calculated based on the latest market price at the time of order placement (example: 0.03 means 3%)
   * Update `POST /spot/batch_orders` endpoint: add response description indicating the response contains multiple order objects, with order object structure referencing the `/spot/orders` order placement endpoint
 
 **v4.106.10**
 
+2026-01-05
+
   * Update `GET /account/rate_limit` endpoint: add description indicating the endpoint is not yet available for use
   * Update `GET /wallet/order_status` endpoint: update summary and description to clarify it's for querying master-sub account transfer status
 
 **v4.106.9**
+
+2025-12-30
 
   * Update `PUT /futures/{settle}/price_orders/{order_id}` endpoint: fix request body model `FuturesUpdatePriceTriggeredOrder` field name from `contact` to `order_id`, and mark `order_id` as required field
   * Mark `POST /loan/collateral/orders` endpoint as deprecated/offline
 
 **v4.106.8**
 
-  * Add `market_order_slip_ratio` field in `Contract` model to indicate the maximum slippage ratio supported for market orders, with the slippage rate calculated based on the latest market price
-  * Add `market_order_size_max` field in `Contract` model to indicate the maximum number of contracts supported for market orders, with a default value of 0. When the default value is used, the maximum number of contracts is limited by the `order_size_max` field
-  * Add `market_order_slip_ratio` field in `FuturesOrder` model to indicate custom maximum slippage rate for market orders. If not provided, the default contract settings will be used
-  * Add `market_order_slip_ratio` field in `BatchFuturesOrder` model to indicate the maximum slippage ratio returned in order response
+2025-12-24
+
+  * Spot market order requests now accept the write-only `slippage` field on `Order` and `BatchOrder` to specify the acceptable price difference.
+  * `CurrencyPair` adds `slippage`, `market_order_max_stock` and `market_order_max_money` for slippage, the maximum market order quantity and the maximum market order amount, respectively.
 
 **v4.106.7**
 
+2025-12-24
+
+  * Add `market_order_slip_ratio` field in `Contract` model to indicate the maximum slippage ratio supported for market orders, with the slippage rate calculated based on the latest market price
+  * Add `market_order_size_max` field in `Contract` model to indicate the maximum number of contracts supported for market orders, with a default value of 0. When the default value is used, the maximum number of contracts is limited by the `order_size_max` field
+  * Add `market_order_slip_ratio` field in `FuturesOrder` model to indicate custom maximum slippage rate for market orders. If the value is omitted from the request or absent from the response, the contract defaults apply
+  * Add `market_order_slip_ratio` field in `BatchFuturesOrder` model to indicate the maximum slippage ratio returned in order response
   * Update `GET /unified/batch_borrowable` endpoint: add `style: form` and `explode: false` to `currencies` parameter for proper array parameter formatting
   * Update `GET /unified/estimate_rate` endpoint: add `style: form` and `explode: false` to `currencies` parameter for proper array parameter formatting
   * Update `GET /loan/multi_collateral/current_rate` endpoint: add `style: form` and `explode: false` to `currencies` parameter for proper array parameter formatting
   * Update rate limit documentation: add rate limit specification for `POST /withdrawals/push` endpoint (1r/10s) in Wallet private endpoints section
 
 **v4.106.6**
+
+2025-12-18
 
   * Update `GET /options/order_book` endpoint response model from `FuturesOrderBook` to `OptionsOrderBook` for better separation of Options and Futures APIs
   * Update `GET /options/trades` endpoint response model from `FuturesTrade` to `OptionsTrade` for better separation of Options and Futures APIs
@@ -1187,14 +1234,20 @@ Even if you submit a problem, you should not submit the API key information to c
 
 **v4.106.5**
 
+2025-12-16
+
   * Add new AccountBook codes: `150102` (Currency Buyback-Debit), `150101` (Currency Buyback-Credit), `143` (Debit After Coin Name Change), `144` (Credit After Coin Name Change), `707` (Spot settlement in the same currency - transfer out), `708` (Spot settlement in the same currency - transfer in)
 
 **v4.106.4**
+
+2025-12-11
 
   * Add `up_rate` and `down_rate` fields in `CurrencyPair` model to display maximum price increase and decrease percentages
   * Add `funding_rate_limit` field in `Contract` model to indicate funding rate cap value
 
 **v4.106.3**
+
+2025-12-08
 
   * Update `GET /futures/{settle}/accounts` endpoint description to indicate support for querying both classic futures accounts and unified accounts
   * Update `PUT /futures/{settle}/accounts` endpoint: `enable_evolved_classic` field marked as deprecated
@@ -1221,9 +1274,13 @@ Even if you submit a problem, you should not submit the API key information to c
 
 **v4.106.2**
 
+2025-12-05
+
   * New feature `GET /wallet/getLowCapExchangeList` endpoint to retrieve the list of low-liquidity or low-cap tokens
 
 **v4.106.1**
+
+2025-12-03
 
   * Update `leverage` and `cross_leverage_limit` field descriptions in `Position` and `FuturesAutoDeleverage` models for better clarity on cross/isolated margin mode usage
   * Update `leverage` and `cross_leverage_limit` parameter descriptions in `POST /futures/{settle}/positions/{contract}/leverage` endpoint to clarify usage requirements
@@ -1231,20 +1288,28 @@ Even if you submit a problem, you should not submit the API key information to c
 
 **v4.106.0**
 
-  * To support decimal contract sizes, the affected Futures fields use `string` in the OpenAPI and SDK models. REST responses return these fields as JSON strings with `X-Gate-Size-Decimal: 1`. Direct HTTP requests that set the header to `0` or omit it receive integer values with the fractional part discarded. Affected models include: `FuturesOrder` (`size`, `iceberg`, `left`), `BatchFuturesOrder` (`size`, `iceberg`, `left`), `Position` (`size`, `trade_long_size`, `trade_short_size`), `PositionTimerange` (`size`), `MyFuturesTrade` (`size`, `close_size`), `MyFuturesTradeTimeRange` (`size`, `close_size`), `FuturesTrade` (`size`), `FuturesOrderBook` (`size` in `asks` and `bids`), `FuturesCandlestick` (`v`), `FuturesLiquidate` (`size`, `order_size`), `FuturesLiqOrder` (`position_size`, `size`, `order_size`), `FuturesAutoDeleverage` (`size`, `entry_size`), `FuturesCollusionOrder` (`size`, `left`), `FuturesBatchAmendOrderRequest` (`size`), `Contract` (`order_size_min`, `order_size_max`, `trade_size`, `position_size`), and `ContractStat` (`long_liq_size`, `short_liq_size`, `open_interest`)
+2025-12-01
+
+  * To support decimal contract sizes, the affected Futures fields use `string` in the OpenAPI and SDK models. REST responses return these fields as JSON strings with `X-Gate-Size-Decimal: 1`. Direct HTTP requests that set the header to `0` or omit it receive integer values with the fractional part discarded. Affected models include: `FuturesOrder` (`size`, `iceberg`, `left`), `BatchFuturesOrder` (`size`, `iceberg`, `left`), `Position` (`size`), `PositionTimerange` (`size`), `MyFuturesTrade` (`size`, `close_size`), `MyFuturesTradeTimeRange` (`size`, `close_size`), `FuturesTrade` (`size`), `FuturesOrderBook` (`size` in `asks` and `bids`), `FuturesCandlestick` (`v`), `FuturesLiquidate` (`size`, `order_size`), `FuturesLiqOrder` (`position_size`, `size`, `order_size`), `FuturesAutoDeleverage` (`size`, `entry_size`), `BatchAmendOrderReq` (`size`), `Contract` (`order_size_min`, `order_size_max`, `trade_size`, `position_size`), and `ContractStat` (`long_liq_size`, `short_liq_size`, `open_interest`)
   * Add `pid` field in `Position` model for sub-position ID
   * The Go, C#, Java, Python, PHP, and TypeScript SDKs send `X-Gate-Size-Decimal: 1` by default.
-  * Created 12 independent Delivery Schema files to separate Delivery and Futures objects: `DeliveryAccount`, `DeliveryAccountBook`, `DeliveryOrder`, `DeliveryOrderBook`, `DeliveryPosition`, `DeliveryPositionClose`, `DeliveryTrade`, `DeliveryMyTrade`, `DeliveryLiquidate`, `DeliveryInsuranceRecord`, `DeliveryLimitRiskTiers`, `DeliveryCloseAllPositionsResponse`
+  * Delivery endpoints now use dedicated models, including `DeliveryAccount`, `DeliveryAccountBook`, `DeliveryOrder`, `DeliveryOrderBook`, `DeliveryPosition`, `DeliveryPositionClose`, `DeliveryTrade`, `DeliveryMyTrade`, `DeliveryLiquidate` and `DeliveryLimitRiskTiers`.
 
 **v4.105.32**
+
+2025-11-26
 
   * Update `POST /futures/{settle}/positions/{contract}/leverage` endpoint description with detailed position mode switching rules, usage examples, and risk warnings for better clarity
 
 **v4.105.31**
 
+2025-11-24
+
   * Update `taker_fee` and `maker_fee` field descriptions in `TradeFee` model to specify they are for spot trading
 
 **v4.105.29**
+
+2025-11-21
 
   * Add `deal` field in `GET /spot/my_trades` endpoint response to display total deal amount
   * Add `options_order_loss` field in `GET /unified/accounts` endpoint response to display options order loss in USDT, effective in portfolio margin mode
@@ -1253,20 +1318,28 @@ Even if you submit a problem, you should not submit the API key information to c
 
 **v4.105.28**
 
+2025-11-12
+
   * Add `block_number` field in `DELETE /withdrawals/{withdrawal_id}` endpoint response to display block number
   * Update `cross_balance` and `iso_balance` field descriptions in `GET /unified/accounts` endpoint response, now effective in both single-currency margin mode and cross-currency margin mode
 
 **v4.105.27**
+
+2025-11-10
 
   * Update `status` field descriptions in `DepositRecord`, `WithdrawalRecord`, and `WithdrawalsDel` models for better clarity
   * Remove `FINAL` status from deposit status enum, optimize `DONE` status description
 
 **v4.105.24**
 
+2025-11-06
+
   * `GET /wallet/currency_chains` endpoint description updated to indicate that currencies with extremely low liquidity or value are not supported via API and should be queried and processed through Web or App
   * `GET /wallet/withdraw_status` endpoint description updated to indicate that currencies with extremely low liquidity or value are not supported via API and should be queried and processed through Web or App
 
 **v4.105.20**
+
+2025-10-31
 
   * `DELETE /withdrawals/{withdrawal_id}` endpoint response model updated to use `WithdrawalsDel` schema
   * Add `BLOCKED`, `DEP_CREDITED`, `FINAL` status values in `GET /wallet/deposits` endpoint response
@@ -1274,26 +1347,36 @@ Even if you submit a problem, you should not submit the API key information to c
 
 **v4.105.19**
 
+2025-10-30
+
   * `GET /spot/currency_pairs` and `GET /spot/currency_pairs/{currency_pair}` endpoints, `fee` field is now deprecated
   * `POST /earn/staking/eth2/swap` endpoint summary updated from "ETH2 Swap" to "ETH Swap", ETH2 renamed to GTETH
   * `GET /earn/staking/eth2/rate_records` endpoint summary updated to query historical rate of GTETH
 
 **v4.105.18**
 
+2025-10-28
+
   * New feature `PUT /futures/{settle}/price_orders` endpoint to update a single price-triggered order
   * Add `settle`, `order_id`, `size`, `price`, `trigger_price`, `price_type`, and `auto_size` parameters in update price-triggered order request
 
 **v4.105.11**
+
+2025-10-14
 
   * New feature `GET /account/main_keys` endpoint to query all main account API key information
   * `GET /spot/currency_pairs` and `GET /spot/currency_pairs/{currency_pair}` endpoints, `fee` field is now deprecated
 
 **v4.105.10**
 
+2025-10-12
+
   * New feature `POST /futures/{settle}/bbo_orders` endpoint for BBO level-based futures orders
   * `POST /futures/{settle}/price_orders` endpoint, `price` and `rule` fields are now required in futures price trigger parameters
 
 **v4.105.9**
+
+2025-09-24
 
   * Add `settlement_currency` field in `GET /futures/{settle}/positions` response for multi-settlement support
   * Add `auto_renew` parameter in `POST /earn/uni/lends` request for automatic lending renewal
@@ -1301,10 +1384,14 @@ Even if you submit a problem, you should not submit the API key information to c
 
 **v4.105.8**
 
+2025-09-12
+
   * Add `margin_mode` field in `GET /unified/accounts` response to indicate account margin mode
   * Add `fee_currency` field in `GET /spot/my_trades` response
 
 **v4.105.7**
+
+2025-09-11
 
   * Add `liquidation_price` field in `GET /futures/{settle}/positions` response for better risk management
   * Enhance `POST /spot/orders` with `stop_loss` and `take_profit` parameters for advanced order types
@@ -1312,22 +1399,30 @@ Even if you submit a problem, you should not submit the API key information to c
 
 **v4.105.6**
 
+2025-08-21
+
   * New feature `GET /wallet/saved_address` endpoint to query saved withdrawal addresses
   * Add `network_fee` field in `GET /wallet/withdrawals` response
   * Add `min_amount` and `max_amount` fields in `GET /spot/currency_pairs` response
 
 **v4.105.5**
 
+2025-08-20
+
   * Add `order_type` field in `GET /futures/{settle}/orders` response to distinguish order types
-  * Enhance `GET /spot/candlesticks` with support for `30s` interval
+  * Enhance `GET /spot/candlesticks` with support for `30s` in the `interval` parameter
   * Add `available_balance` field in `GET /margin/accounts` response
 
 **v4.105.4**
+
+2025-08-12
 
   * Add `funding_rate_next` field in `GET /futures/{settle}/tickers` response
   * Add `cross_leverage` field in `GET /unified/accounts` response
 
 **v4.105.3**
+
+2025-08-08
 
   * Add `position_side` parameter in `GET /futures/{settle}/positions` query for hedge mode support
   * Enhance `GET /earn/dual/orders` with `investment_type` filter parameter
@@ -1335,15 +1430,21 @@ Even if you submit a problem, you should not submit the API key information to c
 
 **v4.105.2**
 
+2025-08-08
+
   * Add `maker_fee_rate` and `taker_fee_rate` fields in `GET /spot/fee` response
   * Add `settle_currency` field in `GET /futures/{settle}/contracts` response
 
 **v4.105.1**
 
+2025-08-07
+
   * Add `time_in_force` parameter in `POST /futures/{settle}/orders` request
   * Enhance `GET /wallet/deposits` with `network` filter parameter
 
 **v4.105.0**
+
+2025-08-07
 
   * Add `portfolio_margin` field in `GET /unified/accounts` response
   * Add `position_mode` parameter in `POST /futures/{settle}/positions/mode` request
@@ -1379,10 +1480,14 @@ Even if you submit a problem, you should not submit the API key information to c
 
 **v4.104.4**
 
+2025-08-05
+
   * Add `trigger_price` field in `GET /spot/price_orders` response
   * Add `maintenance_rate` field in `GET /futures/{settle}/contracts` response
 
 **v4.104.3**
+
+2025-07-31
 
   * Add `hedge_mode` parameter in `GET /futures/{settle}/positions` query
   * Enhance `GET /earn/dual/orders` with `status` filter parameter
@@ -1390,11 +1495,15 @@ Even if you submit a problem, you should not submit the API key information to c
 
 **v4.104.2**
 
+2025-07-31
+
   * Add `settlement_size` field in `GET /futures/{settle}/my_trades` response
   * New feature `GET /wallet/total_balance` endpoint for total account balance
   * Add `available_margin` field in `GET /margin/accounts` response
 
 **v4.104.1**
+
+2025-07-30
 
   * Add `post_only` parameter in `POST /spot/orders` request for maker-only orders
   * Enhance `GET /futures/{settle}/orders` with `contract` filter parameter
@@ -1402,21 +1511,28 @@ Even if you submit a problem, you should not submit the API key information to c
 
 **v4.104.0**
 
+2025-07-28
+
   * New feature `GET /unified/risk_units` endpoint for unified account risk unit calculation
   * Add `risk_level` field in `GET /unified/accounts` response
   * Add `auto_borrow` parameter in `POST /unified/orders` request for automatic borrowing
 
 **v4.103.0**
 
+2025-07-24
+
   * Add `code` field in `GET /spot/account_book` query parameter and response to filter account book entries by specific code
-  * Add `text` parameter to `closeAllPositions` operation for order remarks when closing all positions
   * New comprehensive AccountBook code documentation with detailed explanations for over 300 transaction codes
 
 **v4.102.6**
 
+2025-07-19
+
   * Enhance staking swap response structure `SwapCoinStruct` with additional fields: `pid`, `subtype`, `exchange_amount`, `updateStamp`, `protocol_type`, `client_order_id`, `source`
 
 **v4.102.0**
+
+2025-07-15
 
   * Add `is_all_collateral` field in `GET /unified/accounts` endpoint response to indicate if all currencies are used as collateral
   * Add `enabled_collateral` field in balances array of unified accounts to show currency collateral status
@@ -1424,31 +1540,42 @@ Even if you submit a problem, you should not submit the API key information to c
 
 **v4.101.9**
 
+2025-07-15
+
   * New feature `GET /futures/{settle}/risk_limit_table` endpoint, Query risk limit tier table by table_id
   * Add `enable_tiered_mm` field in futures account model for tiered maintenance margin calculation
   * Add `risk_limit_table` and `average_maintenance_rate` fields in position model for enhanced risk management
   * Add `deduction` field in futures limit risk tiers for maintenance margin quick calculation
-  * Introduce new models: `FuturesRiskLimitTier` and `FuturesRiskLimitTierList` for risk management
+  * Add the `FuturesRiskLimitTier` model for risk limit tiers.
   * Enhance `POST /earn/staking/swap` endpoint response structure with improved swap order details
 
 **v4.100.0**
 
+2025-07-01
+
   * Add alpha account query and account book query functionality
+  * Clarify the descriptions and parameter usage for Alpha currency and ticker queries.
   * New feature `GET /earn/staking/coins` endpoint, Query on-chain staking coin types
   * New feature `POST /earn/staking/swap` endpoint, On-chain staking coin swap
   * Add `sub_broker_info` object field in broker commission and transaction APIs
 
 **v4.99.0**
 
+2025-06-17
+
   * Add `refresh_time` field in `GET /spot/accounts` endpoint response
   * Remove the `PUT /earn/uni/interest_reinvest` endpoint
 
 **v4.98.0**
 
+2025-06-03
+
   * New feature `/earn/uni/rate` endpoint, Currency estimate annualized interest rate
   * Add `delisting_time`, `trade_url` fields in `GET /spot/currency_pairs` and `GET /spot/currency_pairs/{currency_pair}` endpoints
 
 **v4.97.0**
+
+2025-05-08
 
   * New feature `GET /unified/batch_borrowable` endpoint, Batch query unified account can be borrowed up to a maximum
   * `GET /spot/candlesticks` endpoint, `interval` supports `1s` granularity
@@ -1457,9 +1584,13 @@ Even if you submit a problem, you should not submit the API key information to c
 
 **v4.96.0**
 
+2025-04-14
+
   * Add `cross_margin_balance`,`cross_mmr`,`cross_imr` field in `GET /futures/{settle}/accounts` response
 
 **v4.95.0**
+
+2025-03-31
 
   * Add `code` field in `GET /spot/account_book` query & response
   * New feature `GET /unified/transferables` endpoint, Batch query unified account can be transferred up to a maximum of
@@ -1470,16 +1601,29 @@ Even if you submit a problem, you should not submit the API key information to c
 
 **v4.94.0**
 
+2025-03-17
+
   * New feature `GET /unified/currencies` endpoint, List of loan currencies supported by unified account
   * Add `sub_uid` field in `GET /unified/accounts` query
 
 **v4.93.0**
+
+2025-03-10
 
   * Add `plan_id` field in `GET /earn/dual/investment_plan` query
   * Add `from`, `to`, `page`, `limit` fields in `GET /earn/dual/orders` query
   * Add `text` field in `GET /earn/dual/orders` response
   * Add `text` field in `POST /earn/dual/orders` response
   * New feature `GET /earn/staking/eth2/rate_records` endpoint, Query historical rate of GTETH
+
+**v4.92.1**
+
+2025-02-27
+
+  * `GET /spot/currencies` adds the `chains` response field.
+  * `GET /spot/currencies/{currency}` adds the `chains` response field.
+  * `GET /spot/currencies` deprecates the top-level response fields `withdraw_disabled`, `withdraw_delayed` and `deposit_disabled`.
+  * `GET /spot/currencies/{currency}` deprecates the top-level response fields `withdraw_disabled`, `withdraw_delayed` and `deposit_disabled`.
 
 **v4.92.0**
 
@@ -1494,7 +1638,7 @@ Even if you submit a problem, you should not submit the API key information to c
 
 2025-02-10
 
-`2025-04-01` After that, we will remove the following interface, please migrate to the new interface as soon as possible
+  * The deprecated cross-margin lending endpoints were scheduled for removal after `2025-04-01`. Migrate to the replacement endpoints as soon as possible.
 
 **v4.90.0**
 
@@ -1515,6 +1659,8 @@ Even if you submit a problem, you should not submit the API key information to c
 
 **v4.87.0**
 
+2024-12-17
+
   * New feature `GET /unified/history_loan_rate` endpoint, Get historical lending rates
 
 **v4.86.0**
@@ -1529,9 +1675,7 @@ Even if you submit a problem, you should not submit the API key information to c
 2024-11-11
 
   * Add `x-gate-exptime` field in `POST /futures/{settle}/orders`、`POST /spot/batch_order` header.
-  * 
-
-Add `cross_order_margin`、`cross_initial_margin`、`cross_maintenance_margin`、`cross_unrealised_pnl`、`cross_available`、`isolated_position_margin` field in `POST /futures/{settle}/dual_mode` response.
+  * Add `cross_order_margin`、`cross_initial_margin`、`cross_maintenance_margin`、`cross_unrealised_pnl`、`cross_available`、`isolated_position_margin` field in `POST /futures/{settle}/dual_mode` response.
 
 **v4.84.0**
 
@@ -1683,8 +1827,8 @@ Add `cross_order_margin`、`cross_initial_margin`、`cross_maintenance_margin`�
 2024-03-18
 
   * New feature: add `GET /unified/currency_discount_tiers` endpoint, list currency discount tiers
-  * Add `type` parameter in `GET /unified/loans` endpoint
-  * Add `type` parameter in `GET /unified/interest_records` endpoint
+  * `GET /unified/loans` adds the optional `type` query parameter and returns the `type` field in each record.
+  * `GET /unified/interest_records` adds the optional `type` query parameter and returns the `type` field in each record.
 
 **v4.67.0**
 
@@ -1716,7 +1860,7 @@ Add `cross_order_margin`、`cross_initial_margin`、`cross_maintenance_margin`�
   * Add `order_type` parameter in `GET /loan/multi_collateral/orders` endpoint
   * Add `order_type`,`fixed_type`,`fixed_rate`,`expire_time`,`auto_renew`,`auto_repay` field in `GET /loan/multi_collateral/orders` response
   * Add `before_ltv`,`after_ltv` field in `GET /loan/multi_collateral/repay` response
-  * New feature: add `GET /loan/multi_collateral/fixed_rate` endpoint, query multi-collateral fix rate.
+  * New feature: add `GET /loan/multi_collateral/fixed_rate` endpoint, query 7-day and 30-day fixed rates by currency.
   * Add `unrealised_pnl`,`borrowed` field in `GET /wallet/total_balance` response
 
 **v4.63.0**
@@ -1743,7 +1887,7 @@ Add `cross_order_margin`、`cross_initial_margin`、`cross_maintenance_margin`�
 
 2023-12-01
 
-  * Breaking change: New Unified API is online. The old `/portfoli/*` endpoints are deprecated.
+  * Breaking change: New Unified API is online. The old `/portfolio/*` endpoints are deprecated and scheduled for removal on 2023-12-31.
   * New features: add earn product api. (`/earn/**`)
   * Add `trade_id` field in `GET /futures/{settle}/account_book` response
 
@@ -1774,7 +1918,7 @@ Add `cross_order_margin`、`cross_initial_margin`、`cross_maintenance_margin`�
   * Add `sequence_id` field in `GET /spot/trades` response
   * Add `text` field in `GET /spot/account_book` response
   * Add `text` field in `GET /spot/my_trades` response
-  * `GET /portfolio/spot/orders`、 `GET /portfolio/spot/orders`、`GET /portfolio/spot/orders/{order_id}`、`DELETE /portfolio/spot/orders/{order_id}` and `PATCH /portfolio/spot/orders/{order_id}` have been deprecated. We will remove the endpoints by the end of October 2023\. Please use `/spot/orders` instead.
+  * `GET /portfolio/spot/orders`, `GET /portfolio/spot/orders/{order_id}`, `DELETE /portfolio/spot/orders/{order_id}` and `PATCH /portfolio/spot/orders/{order_id}` have been deprecated. Removal was scheduled for the end of October 2023. Please use `/spot/orders` instead.
 
 **v4.56.0**
 
@@ -1858,7 +2002,7 @@ Add `cross_order_margin`、`cross_initial_margin`、`cross_maintenance_margin`�
 2023-04-21
 
   * The margin loan has been migrated to the `Lend & Earn`. For more information, please refer to the Margin Migration Instructions
-  * New feature: Add `Self-Trade Prevention` feature in the `POST /futures/{settle}/batch_orders` endpoint.
+  * New feature: Add `Self-Trade Prevention` (STP) feature in the `POST /futures/{settle}/batch_orders` endpoint.
 
 **v4.44.0**
 
@@ -1870,8 +2014,8 @@ Add `cross_order_margin`、`cross_initial_margin`、`cross_maintenance_margin`�
 
 2023-03-27
 
-  * New feature: Add `Self-Trade Prevention` feature in the `POST /spot/orders` endpoint. Fore more detail, please refer to STP overview
-  * New feature: Get API key's ip whitelist in `GET /account/detail` endpoint.
+  * New feature: Add `Self-Trade Prevention` feature in the `POST /spot/orders` endpoint. For more details, please refer to STP overview
+  * New feature: Get API key's IP whitelist in `GET /account/detail` endpoint.
   * Add `amend_text` in `PATCH /spot/orders/{order_id}` endpoint.
 
 **v4.42.0**
@@ -1879,18 +2023,14 @@ Add `cross_order_margin`、`cross_initial_margin`、`cross_maintenance_margin`�
 2023-03-13
 
   * New feature: add `Lend & Earn` API
-  * New feature: Add `Self-Trade Prevention` feature in the `POST /futures/{settle}/orders` endpoint. Fore more detail, please refer to STP overview
+  * New feature: Add `Self-Trade Prevention` feature in the `POST /futures/{settle}/orders` endpoint. For more details, please refer to STP overview
   * Add `delivery` account type in `POST /wallet/sub_account_transfers` endpoint
-
-**v4.41.0**
-
-2023-03-03
 
 **v4.40.0**
 
 2023-02-24
 
-  * New feature: List Auto-Deleveraging history endpoint `Get /futures/{settle}/auto_deleverages`
+  * New feature: List Auto-Deleveraging (ADL) history endpoint `GET /futures/{settle}/auto_deleverages`
   * Add `sum` field in `GET /futures/{settle}/candlesticks` endpoint
 
 **v4.39.0**
@@ -1923,7 +2063,7 @@ Add `cross_order_margin`、`cross_initial_margin`、`cross_maintenance_margin`�
 
 2022-12-09
 
-  * New feature: amend order endpoint `/spot/orders/{order_id}`
+  * New feature: amend order endpoint `PATCH /spot/orders/{order_id}`
   * Add `avg_deal_price` field in `GET /spot/orders` response
   * Support market order in `POST /spot/batch_orders` endpoint
 
@@ -1950,7 +2090,7 @@ Add `cross_order_margin`、`cross_initial_margin`、`cross_maintenance_margin`�
 
 2022-10-14
 
-  * Allow to transfer futures and cross_margin funds between two sub-accounts in `POST /wallet/sub_account_to_sub_account` endpoint
+  * `POST /wallet/sub_account_to_sub_account` supports transferring futures and `cross_margin` funds between subaccounts.
 
 **v4.30.0**
 
@@ -2009,9 +2149,9 @@ Add `cross_order_margin`、`cross_initial_margin`、`cross_maintenance_margin`�
   * Support portfolio margin account API
   * Cross-margin add more fields. Please refer to endpoint document for more details.
   * New `POST /spot/cross_liquidate_orders` spot trading endpoint that close position when the cross-currency is disabled
-  * Add `bouns` and `history` fields in `GET /futures/{settle}/accounts` endpoint
+  * Add `bonus` (trial funds) and `history` (cumulative statistics) fields in `GET /futures/{settle}/accounts` endpoint
   * Add `text`、`fee` and `point_fee` fields in `GET /futures/{settle}/my_trades` endpoint
-  * Fix typo for `cancel a price-triggered order` endpoints
+  * Correct the name of the endpoint for cancelling a single price-triggered order
   * `POST /wallet/sub_account_transfers` supports transferring to `cross_margin`
 
 **v4.24.0**
@@ -2033,76 +2173,76 @@ Add `cross_order_margin`、`cross_initial_margin`、`cross_maintenance_margin`�
 
 2022-04-01
 
-  1. Spot candlestick API returns base currency amount
-  2. Spot currency detail add `chain` field.
-  3. Add withdrawal and deposit status in `GET /wallet/currency_chains` response
-  4. Add missing `cross_leverage_limit` in perpetual contract's dual mode position leverage update API
-  5. Support more intervals in perpetual and delivery contract candlesticks
+  * Spot candlestick API returns base currency amount
+  * Spot currency detail add `chain` field.
+  * Add withdrawal and deposit status in `GET /wallet/currency_chains` response
+  * Add missing `cross_leverage_limit` in perpetual contract's dual mode position leverage update API
+  * Support more intervals in perpetual and delivery contract candlesticks
 
 **v4.23.2**
 
 2022-01-21
 
-  1. Add `fee` in withdrawal and deposit history
-  2. Add fix fee rate in spot `Currency`
+  * Add `fee` in withdrawal and deposit history
+  * Add fix fee rate in spot `Currency`
 
 **v4.23.1**
 
 2021-12-23
 
-  1. Spot orders support new `time_in_force` `FOK`
-  2. New `FOK_NOT_FILL` error label
+  * Spot orders support new `time_in_force` `FOK`
+  * New `FOK_NOT_FILL` error label
 
 **v4.23.0**
 
 2021-12-09
 
-  1. Add options API
-  2. Add detailed rate limiting rules
-  3. Add `GET /wallet/currency_chains` to retrieve chains supported by currency
-  4. Add additional status for deposit and withdrawal history
+  * Add options API
+  * Add detailed rate limiting rules
+  * Add `GET /wallet/currency_chains` to retrieve chains supported by currency
+  * Add additional status for deposit and withdrawal history
 
 **v4.22.4**
 
 2021-11-01
 
-  1. Data type of `ctime` and `ftime` in `SpotPriceTriggeredOrder` should be `int64`
+  * Data type of `ctime` and `ftime` in `SpotPriceTriggeredOrder` should be `int64`
 
 **v4.22.3**
 
 2021-10-27
 
-  1. `GET /spot/trades` supports time range based query using `from` and `to`.
+  * `GET /spot/trades` supports time range based query using `from` and `to`.
 
 **v4.22.2**
 
 2021-09-29
 
-  1. Add more status in withdrawal or deposit record model
-  2. Add new write only field `auto_size` in `FuturesOrder` to support closing dual mode position.
+  * Add new `status` values for withdrawal and deposit records
+  * Add new write only field `auto_size` in `FuturesOrder` to support closing dual mode position.
 
 **v4.22.1**
 
 2021-09-07
 
-  1. New wallet API `GET /wallet/total_balance` to retrieve all user's estimate balance.
-  2. Add `locked` and `risk` in margin account response
-  3. Margin and cross margin loans support custom text input.
+  * New wallet API `GET /wallet/total_balance` to retrieve all user's estimate balance.
+  * Add `locked` and `risk` in margin account response
+  * Margin and cross margin loans support custom text input.
 
 **v4.22.0**
 
 2021-08-13
 
-  1. Delivery contract API supports BTC settled
-  2. Spot API `GET /spot/orders` and `GET /spot/my_trades` supports query by time range
-  3. Add margin and cross margin max borrowable API
-  4. Multiple document enhancements.
+  * Delivery contract API supports BTC settled
+  * Spot API `GET /spot/orders` and `GET /spot/my_trades` supports query by time range
+  * Add margin and cross margin max borrowable API
+  * Multiple document enhancements.
 
 **v4.21.6**
 
 2021-08-12
 
-  1. Fix incorrect address field name in `GET /wallet/deposit_address`
+  * Fix incorrect address field name in `GET /wallet/deposit_address`
 
 **v4.21.5**
 
@@ -2371,7 +2511,8 @@ _Futures_
 
   * Futures API now supports settling in USDT.
   * Change `/futures` to `/futures/{settle}` in ALL futures API to support futures operations in different settle currency.
-  * `currency` field in `/futures/{settle}/accounts` response adds new value: `USDT` response to replace `volume_24h_btc` and `volume_24h_usd`. The latter two are still preserved for compatibility usage, but are NOT recommended for any futures operations.
+  * `currency` field in `/futures/{settle}/accounts` response adds new value: `USDT`
+  * The `/futures/{settle}/tickers` response adds `volume_24h_base`, `volume_24h_quote` and `volume_24h_settle` to replace `volume_24h_btc` and `volume_24h_usd`. The latter two are still preserved for compatibility usage, but are NOT recommended for any futures operations.
 
 To use USDT futures, just replace `/futures` with `/futures/usdt`, e.g. use `GET /futures/usdt/accounts` to retrieve futures accounts settled in USDT, while `GET /futures/btc/accounts` returns accounts in BTC.
 
@@ -2382,12 +2523,6 @@ For compatibility, `GET /futures/xxx` defaults to `GET /futures/btc/xxx`, e.g. `
 2019-07-18
 
   * Add `text` in `/spot/orders` and `/futures/orders` to support user defined order information
-
-**v4.6.3**
-
-2019-06-11
-
-  * Add point information in Futures account and position
 
 **v4.7.2**
 
@@ -2402,6 +2537,12 @@ For compatibility, `GET /futures/xxx` defaults to `GET /futures/btc/xxx`, e.g. `
   * Add wallet v4 API. Support transfers between spot and margin account for now.
   * `GET /margin/loans` can sort by `rate` and support an optional parameter `currency_pair`
   * Fix miscellaneous document issues
+
+**v4.6.3**
+
+2019-06-11
+
+  * Add point information in Futures account and position
 
 **v4.6.2**
 
@@ -2444,7 +2585,7 @@ _SDK related only_
 To avoid version confusion, all versions in APIv4 (documents and SDKs are both included) will start with `4` from now on
 
   * Add Spot v4 API to provide improved API capability
-  * Add Margin v4 API to provide support for margin loans and trading
+  * Add the Margin v4 API for margin loans. Margin trading uses the Spot v4 trading API.
   * Add Futures price triggered auto order API support. Refer to `/futures/price_orders` for details
   * Base URL of all Gate API v4 real trading changed to `https://api.gateio.ws/api/v4`
 

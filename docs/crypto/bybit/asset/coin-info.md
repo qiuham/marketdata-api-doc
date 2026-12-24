@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/coin-info
 api_type: REST
-updated_at: 2026-12-23 18:55:53.347712
+updated_at: 2026-12-24 18:55:54.675099
 ---
 
 # Get Coin Info

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/lsp/private-get_lsp_usage
 api_type: JSON-RPC
-updated_at: 2026-12-23 19:04:37.951198
+updated_at: 2026-12-24 19:07:10.075180
 ---
 
 # private/get_lsp_usage

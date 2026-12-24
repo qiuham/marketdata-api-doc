@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/basics/openWidget
 api_type: Guide
-updated_at: 2026-12-23 18:49:37.813528
+updated_at: 2026-12-24 18:49:25.668861
 ---
 
 # bn.openWidget

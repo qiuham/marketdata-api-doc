@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/derivatives-trading-portfolio-margin-pro/quick-start
 api_type: Guide
-updated_at: 2026-12-23 18:33:15.235078
+updated_at: 2026-12-24 18:32:08.645009
 ---
 
 # Quick Start

@@ -2,15 +2,15 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/crossex/en
 api_type: Trading
-updated_at: 2026-12-23 19:02:41.068038
+updated_at: 2026-12-24 19:04:40.128885
 ---
 
-# Gate CrossEx API v1.0.10
+# Gate CrossEx API v1.0.11
 
 * Python 
   * Shell 
 
-v1.0.10 · Stable
+v1.0.11 · Stable
 
 
 The API fully supports core capabilities of cross-exchange accounts, covering full-process operations such as fund transfers, queries, trading, account information modifications, subscriptions, and push notifications.
@@ -72,6 +72,14 @@ DANGER
 Even if you submit a problem, you should not submit the API key information to customer service or others, otherwise there will be serious asset risk. If it has been accidentally leaked, please delete the existing API and rebuild it.
 
 #  Changelog
+
+**v1.0.11**
+
+2026-12-23
+
+  * `GET /crossex/prediction/rule/symbols` now requires a signed request. Include the `KEY`, `Timestamp`, and `SIGN` headers.
+  * `POST /crossex/transfers` supports USDC transfers in both directions between the spot account (`SPOT`) and the prediction market account (`CROSSEX_FUND`). Set `from` and `to` to the source and destination accounts, respectively.
+  * `GET /crossex/transfers` can return `CROSSEX_FUND` in `from_account_type` or `to_account_type` for prediction market transfers.
 
 **v1.0.10**
 
@@ -518,6 +526,7 @@ General, routing, and permission errors`label` | `message` | `tips`
 ---|---|---  
 `COMMON_PARAM_BIND_ERROR` | Invalid Parameter, please check api doc | Verify field names, field types, and JSON syntax against the API documentation, then correct the request.  
 `COMMON_MISSING_PARAM_ERROR` | Missing Parameter, please check api doc | Supply all required fields. Check the request body, path parameters, and query parameters for omissions.  
+`COMMON_START_END_TIME_ERROR` | The startTime must be less than the endTime | The start time is later than the end time. Make sure `from` does not exceed `to`.  
 `TRADE_UNSUPPORTED_OPERATION` | This operation is not currently supported | The exchange, business type, or endpoint combination does not support this operation. Verify that all three are compatible.  
 `NOT_BEST_ACCOUNT_ROUTER` | Your order was not executed. All trading channels are currently busy. Consider reducing the order amount, selecting a different exchange symbol, or trying again later. | Trading channels are busy. Reduce the order size, select a symbol on another exchange, or retry later.  
 `TRADE_ASSET_NOT_EXISTS_ERROR` | Asset is not exists | The asset is not available in the account. Initialize the asset or transfer it into the account first.  
@@ -578,6 +587,7 @@ Order parameters and symbols`label` | `message` | `tips`
 `TRADE_INVALID_SIDE` | Invalid side | Use a side supported by the endpoint.  
 `TRADE_INVALID_ORDER_TYPE` | Invalid order_type | Use an order type supported by the selected exchange and business type.  
 `TRADE_INVALID_TIME_IN_FORCE` | Invalid time_in_force | Use a `time_in_force` compatible with the order type; for example, do not use POC for a market order.  
+`TRADE_INVALID_PREDICTION_TIME_IN_FORCE` | time_in_force is required; LIMIT supports GTC/POC, MARKET supports IOC/FOK | Specify `time_in_force` for prediction market orders. Use `GTC` or `POC` for limit orders (`LIMIT`) and `IOC` or `FOK` for market orders (`MARKET`).  
 `TRADE_INVALID_POC` | Market order timeInForce can't be POC | A market order cannot use POC. Select a supported `time_in_force`.  
 `TRADE_INVALID_ORDER_QTY` | Invalid qty | `qty` must be a valid number greater than zero and must satisfy the symbol's quantity precision.  
 `TRADE_INVALID_QUOTE_ORDER_QTY` | Invalid quote_qty | `quote_qty` must be a valid number greater than zero.  
@@ -746,7 +756,7 @@ min_size | string | Required |  | Minimum order quantity
 min_notional | string | Required |  | Minimum Order Value  
 lot_size | string | Required |  | Quantity Step  
 tick_size | string | Required |  | Price Step  
-max_num_orders | string | Required |  | maximumopen orderamount  
+max_num_orders | string | Required |  | Maximum number of open orders  
 max_market_size | string | Required |  | Maximum Market Order Quantity  
 max_limit_size | string | Required |  | Maximum order quantity for limit orders.  
 contract_size | string | Required |  | Contract multiplier (deprecated; quantity is used uniformly)  
@@ -788,7 +798,7 @@ string |
   
 **items / state**
 
-availablestatus
+Availability status
 
 Trading status (`live`: active, `suspend`: suspended, `rebase`: contract position adjustment has started)
 
@@ -838,9 +848,9 @@ string |
   
 **items / max_num_orders**
 
-maximumopen orderamount
+Maximum number of open orders
 
-maximumopen orderamount
+Maximum number of open orders
 
 Type | Constraints  
 ---|---  
@@ -1340,6 +1350,29 @@ Rate limit: 10 requests per 10 seconds.
   * If either account is `CROSSEX_DERIBIT`, only USDC is supported.
   * For `CROSSEX_HYPERLIQUID` or `CROSSEX_LIGHTER`, only USDC transfers to or from `SPOT` are supported.
   * For `CROSSEX_ASTER`, only USDT transfers to or from `SPOT` are supported.
+  * The prediction market account (`CROSSEX_FUND`) supports only USDC transfers to and from the spot account (`SPOT`). To fund the prediction market account, set `from` to `SPOT` and `to` to `CROSSEX_FUND`. To transfer USDC back, reverse these values.
+
+**Transfer USDC from the spot account to the prediction market account**
+    
+    
+    {
+      "coin": "USDC",
+      "amount": "20",
+      "from": "SPOT",
+      "to": "CROSSEX_FUND"
+    }
+    
+
+**Transfer USDC from the prediction market account back to the spot account**
+    
+    
+    {
+      "coin": "USDC",
+      "amount": "20",
+      "from": "CROSSEX_FUND",
+      "to": "SPOT"
+    }
+    
 
 ### Parameters
 
@@ -1348,8 +1381,8 @@ ParametersName | In | Type | Required | Description
 body | body | CrossexTransferRequest | Optional | none  
 coin | body | string | Required | Currency  
 amount | body | string | Required | Transfer amount  
-from | body | string | Required | Source account: CROSSEX_BINANCE, CROSSEX_OKX, CROSSEX_GATE, CROSSEX_BYBIT, CROSSEX_KRAKEN, CROSSEX_HYPERLIQUID, CROSSEX_DERIBIT, CROSSEX_LIGHTER, CROSSEX_ASTER, CROSSEX, SPOT  
-to | body | string | Required | Destination account: CROSSEX_BINANCE, CROSSEX_OKX, CROSSEX_GATE, CROSSEX_BYBIT, CROSSEX_KRAKEN, CROSSEX_HYPERLIQUID, CROSSEX_DERIBIT, CROSSEX_LIGHTER, CROSSEX_ASTER, CROSSEX, SPOT  
+from | body | string | Required | Source account: CROSSEX_BINANCE, CROSSEX_OKX, CROSSEX_GATE, CROSSEX_BYBIT, CROSSEX_KRAKEN, CROSSEX_HYPERLIQUID, CROSSEX_DERIBIT, CROSSEX_LIGHTER, CROSSEX_ASTER, CROSSEX_FUND, CROSSEX, SPOT  
+to | body | string | Required | Destination account: CROSSEX_BINANCE, CROSSEX_OKX, CROSSEX_GATE, CROSSEX_BYBIT, CROSSEX_KRAKEN, CROSSEX_HYPERLIQUID, CROSSEX_DERIBIT, CROSSEX_LIGHTER, CROSSEX_ASTER, CROSSEX_FUND, CROSSEX, SPOT  
 text | body | string | Optional | User-defined ID  
   
 ####  Request Body Schema
@@ -1366,8 +1399,8 @@ Request Body SchemaName | Type | Required | Constraints | Description
 ---|---|---|---|---  
 coin | string | Required |  | Currency  
 amount | string | Required |  | Transfer amount  
-from | string | Required |  | Source account: CROSSEX_BINANCE, CROSSEX_OKX, CROSSEX_GATE, CROSSEX_BYBIT, CROSSEX_KRAKEN, CROSSEX_HYPERLIQUID, CROSSEX_DERIBIT, CROSSEX_LIGHTER, CROSSEX_ASTER, CROSSEX, SPOT  
-to | string | Required |  | Destination account: CROSSEX_BINANCE, CROSSEX_OKX, CROSSEX_GATE, CROSSEX_BYBIT, CROSSEX_KRAKEN, CROSSEX_HYPERLIQUID, CROSSEX_DERIBIT, CROSSEX_LIGHTER, CROSSEX_ASTER, CROSSEX, SPOT  
+from | string | Required |  | Source account: CROSSEX_BINANCE, CROSSEX_OKX, CROSSEX_GATE, CROSSEX_BYBIT, CROSSEX_KRAKEN, CROSSEX_HYPERLIQUID, CROSSEX_DERIBIT, CROSSEX_LIGHTER, CROSSEX_ASTER, CROSSEX_FUND, CROSSEX, SPOT  
+to | string | Required |  | Destination account: CROSSEX_BINANCE, CROSSEX_OKX, CROSSEX_GATE, CROSSEX_BYBIT, CROSSEX_KRAKEN, CROSSEX_HYPERLIQUID, CROSSEX_DERIBIT, CROSSEX_LIGHTER, CROSSEX_ASTER, CROSSEX_FUND, CROSSEX, SPOT  
 text | string | Optional |  | User-defined ID  
   
 ### Responses
@@ -1521,8 +1554,8 @@ Name | Type | Required | Constraints | Description
 ---|---|---|---|---  
 id | string | Required |  | Order ID  
 text | string | Required |  | Client Custom ID  
-from_account_type | string | Required |  | Source account (CROSSEX_BINANCE, CROSSEX_OKX, CROSSEX_GATE, CROSSEX_BYBIT, CROSSEX_KRAKEN, CROSSEX_HYPERLIQUID, CROSSEX_DERIBIT, CROSSEX_LIGHTER, CROSSEX_ASTER, CROSSEX, SPOT)  
-to_account_type | string | Required |  | Destination account (CROSSEX_BINANCE, CROSSEX_OKX, CROSSEX_GATE, CROSSEX_BYBIT, CROSSEX_KRAKEN, CROSSEX_HYPERLIQUID, CROSSEX_DERIBIT, CROSSEX_LIGHTER, CROSSEX_ASTER, CROSSEX, SPOT)  
+from_account_type | string | Required |  | Source account (CROSSEX_BINANCE, CROSSEX_OKX, CROSSEX_GATE, CROSSEX_BYBIT, CROSSEX_KRAKEN, CROSSEX_HYPERLIQUID, CROSSEX_DERIBIT, CROSSEX_LIGHTER, CROSSEX_ASTER, CROSSEX_FUND, CROSSEX, SPOT)  
+to_account_type | string | Required |  | Destination account (CROSSEX_BINANCE, CROSSEX_OKX, CROSSEX_GATE, CROSSEX_BYBIT, CROSSEX_KRAKEN, CROSSEX_HYPERLIQUID, CROSSEX_DERIBIT, CROSSEX_LIGHTER, CROSSEX_ASTER, CROSSEX_FUND, CROSSEX, SPOT)  
 coin | string | Required |  | Currency  
 amount | string | Required |  | Transfer amount, the amount requested for the transfer  
 actual_receive | string | Optional |  | Actual credited amount (has a value when status = SUCCESS; empty for other statuses)  
@@ -2393,7 +2426,7 @@ string |
   
 **side**
 
-direction
+Direction
 
 Side (`BUY` buy / `SELL` sell).
 
@@ -2477,7 +2510,7 @@ string |
   
 **time_in_force**
 
-Time in Force Strategy
+Time in force
 
 Time-in-force policy (default: GTC; allowed values: GTC, IOC, FOK, POC, and RPI)
 
@@ -2527,7 +2560,7 @@ string |
   
 **fee**
 
-fee
+Fee
 
 Fee amount.
 
@@ -2537,7 +2570,7 @@ string |
   
 **reduce_only**
 
-Reduce Position Only
+Reduce only
 
 Reduce-only order (`"true"` or `"false"`).
 
@@ -5318,7 +5351,7 @@ string |
   
 **items / side**
 
-direction
+Direction
 
 Side (`BUY` buy / `SELL` sell).
 
@@ -5402,7 +5435,7 @@ string |
   
 **items / time_in_force**
 
-Time in Force Strategy
+Time in force
 
 Time-in-force policy (default: GTC; allowed values: GTC, IOC, FOK, POC, and RPI)
 
@@ -5452,7 +5485,7 @@ string |
   
 **items / fee**
 
-fee
+Fee
 
 Fee amount.
 
@@ -5462,7 +5495,7 @@ string |
   
 **items / reduce_only**
 
-Reduce Position Only
+Reduce only
 
 Reduce-only order (`"true"` or `"false"`).
 
@@ -5778,7 +5811,7 @@ string |
   
 **items / side**
 
-direction
+Direction
 
 Side (`BUY` buy / `SELL` sell).
 
@@ -5862,7 +5895,7 @@ string |
   
 **items / time_in_force**
 
-Time in Force Strategy
+Time in force
 
 Time-in-force policy (default: GTC; allowed values: GTC, IOC, FOK, POC, and RPI)
 
@@ -5912,7 +5945,7 @@ string |
   
 **items / fee**
 
-fee
+Fee
 
 Fee amount.
 
@@ -5922,7 +5955,7 @@ string |
   
 **items / reduce_only**
 
-Reduce Position Only
+Reduce only
 
 Reduce-only order (`"true"` or `"false"`).
 
@@ -6590,7 +6623,7 @@ side | string | Optional |  | Buy/Sell Direction
 qty | string | Optional |  | Trading size  
 price | string | Optional |  | Fill price. Stocks and ETFs use the listing market currency (USD/HKD/KRW/JPY)  
 fx_rate | string | Optional |  | Settlement exchange rate used for this stock or ETF fill, as a decimal string. The value is the amount of USDT per unit of the listing market's quote currency. This field may be absent from older fills.  
-fee | string | Optional |  | fee  
+fee | string | Optional |  | Fee  
 fee_coin | string | Optional |  | Fee currency  
 fee_rate | string | Optional |  | Fee Rate  
 match_role | string | Optional |  | Filled Role  
@@ -7247,7 +7280,7 @@ Code samples
 
 Prediction markets are quoted in USDC. Check the trading rules first. Use symbol to select the market, outcome to select the outcome, and side to buy or sell. For example, buying NO purchases shares in no_outcome. Selling YES sells shares you already own in yes_outcome.
 
-##  List prediction market trading rules
+##  List prediction market trading rules🔒 Authenticated
 
 GET`/crossex/prediction/rule/symbols`
 
@@ -7310,13 +7343,18 @@ fee_type | string | Optional |  | Fee type
 start_time | integer(int64) | Optional |  | Market start time in milliseconds  
 end_time | integer(int64) | Optional |  | Market end time in milliseconds  
   
-This operation does not require authentication 
+WARNING
+
+To perform this operation, you must be authenticated by API key and secret
 
 Code samples
     
     
     # coding: utf-8
     import requests
+    import time
+    import hashlib
+    import hmac
     
     host = "https://api.gateio.ws"
     prefix = "/api/v4"
@@ -7324,14 +7362,31 @@ Code samples
     
     url = '/crossex/prediction/rule/symbols'
     query_param = ''
+    # for `gen_sign` implementation, refer to section `Authentication` above
+    sign_headers = gen_sign('GET', prefix + url, query_param)
+    headers.update(sign_headers)
     r = requests.request('GET', host + prefix + url, headers=headers)
     print(r.json())
     
     
     
     
-    curl -X GET https://api.gateio.ws/api/v4/crossex/prediction/rule/symbols \
-      -H 'Accept: application/json'
+    key="YOUR_API_KEY"
+    secret="YOUR_API_SECRET"
+    host="https://api.gateio.ws"
+    prefix="/api/v4"
+    method="GET"
+    url="/crossex/prediction/rule/symbols"
+    query_param=""
+    body_param=''
+    timestamp=$(date +%s)
+    body_hash=$(printf "$body_param" | openssl sha512 | awk '{print $NF}')
+    sign_string="$method\n$prefix$url\n$query_param\n$body_hash\n$timestamp"
+    sign=$(printf "$sign_string" | openssl sha512 -hmac "$secret" | awk '{print $NF}')
+    
+    full_url="$host$prefix$url"
+    curl -X $method $full_url \
+        -H "Timestamp: $timestamp" -H "KEY: $key" -H "SIGN: $sign"
     
     
 
@@ -7805,7 +7860,7 @@ reason | string | Optional |  | Reason for the order status
 last_executed_qty | string | Optional |  | Shares in the most recent fill  
 last_executed_price | string | Optional |  | Price of the most recent fill  
 last_executed_amount | string | Optional |  | Value of the most recent fill  
-fee | string | Optional |  | fee  
+fee | string | Optional |  | Fee  
 fee_coin | string | Optional |  | Fee currency  
 create_time | integer(int64) | Optional |  | Creation time in milliseconds  
 update_time | integer(int64) | Optional |  | Last update time in milliseconds  
@@ -7953,7 +8008,7 @@ reason | string | Optional |  | Reason for the order status
 last_executed_qty | string | Optional |  | Shares in the most recent fill  
 last_executed_price | string | Optional |  | Price of the most recent fill  
 last_executed_amount | string | Optional |  | Value of the most recent fill  
-fee | string | Optional |  | fee  
+fee | string | Optional |  | Fee  
 fee_coin | string | Optional |  | Fee currency  
 create_time | integer(int64) | Optional |  | Creation time in milliseconds  
 update_time | integer(int64) | Optional |  | Last update time in milliseconds  
@@ -8094,7 +8149,7 @@ upnl | string | Optional |  | Unrealized PNL
 upnl_rate | string | Optional |  | Unrealized PnL ratio  
 entry_price | string | Optional |  | Average Opening Price  
 last_price | string | Optional |  | Latest price  
-fee | string | Optional |  | fee  
+fee | string | Optional |  | Fee  
 closed_pnl | string | Optional |  | PnL on closed shares  
 closed_pnl_rate | string | Optional |  | PnL ratio on closed shares  
 closed_avg_price | string | Optional |  | Average Close Price  
@@ -8251,7 +8306,7 @@ reason | string | Optional |  | Reason for the order status
 last_executed_qty | string | Optional |  | Shares in the most recent fill  
 last_executed_price | string | Optional |  | Price of the most recent fill  
 last_executed_amount | string | Optional |  | Value of the most recent fill  
-fee | string | Optional |  | fee  
+fee | string | Optional |  | Fee  
 fee_coin | string | Optional |  | Fee currency  
 create_time | integer(int64) | Optional |  | Creation time in milliseconds  
 update_time | integer(int64) | Optional |  | Last update time in milliseconds  
@@ -8396,7 +8451,7 @@ side | string | Optional |  | Buy/Sell Direction
 qty | string | Optional |  | Number of shares filled  
 price | string | Optional |  | Fill Price  
 fee_coin | string | Optional |  | Fee currency  
-fee | string | Optional |  | fee  
+fee | string | Optional |  | Fee  
 fee_rate | string | Optional |  | Fee Rate  
 match_role | string | Optional |  | Liquidity role (MAKER or TAKER)  
 rpnl | string | Optional |  | Realized PnL  
@@ -8533,7 +8588,7 @@ open_avg_price | string | Optional |  | Average Opening Price
 closed_avg_price | string | Optional |  | Average Close Price  
 max_position_qty | string | Optional |  | Maximum number of shares held  
 closed_qty | string | Optional |  | Number of shares closed in this transaction  
-fee | string | Optional |  | fee  
+fee | string | Optional |  | Fee  
 create_time | integer(int64) | Optional |  | Creation time in milliseconds  
 update_time | integer(int64) | Optional |  | Last update time in milliseconds  
 closed_value | string | Optional |  | Value of shares closed in this transaction  
@@ -8758,7 +8813,7 @@ min_size | string | Required |  | Minimum order quantity
 min_notional | string | Required |  | Minimum Order Value  
 lot_size | string | Required |  | Quantity Step  
 tick_size | string | Required |  | Price Step  
-max_num_orders | string | Required |  | maximumopen orderamount  
+max_num_orders | string | Required |  | Maximum number of open orders  
 max_market_size | string | Required |  | Maximum Market Order Quantity  
 max_limit_size | string | Required |  | Maximum order quantity for limit orders.  
 contract_size | string | Required |  | Contract multiplier (deprecated; quantity is used uniformly)  
@@ -8800,7 +8855,7 @@ string |
   
 **state**
 
-availablestatus
+Availability status
 
 Trading status (`live`: active, `suspend`: suspended, `rebase`: contract position adjustment has started)
 
@@ -8850,9 +8905,9 @@ string |
   
 **max_num_orders**
 
-maximumopen orderamount
+Maximum number of open orders
 
-maximumopen orderamount
+Maximum number of open orders
 
 Type | Constraints  
 ---|---  
@@ -9110,7 +9165,7 @@ string |
   
 **side**
 
-direction
+Direction
 
 Side (`BUY` buy / `SELL` sell).
 
@@ -9194,7 +9249,7 @@ string |
   
 **time_in_force**
 
-Time in Force Strategy
+Time in force
 
 Time-in-force policy (default: GTC; allowed values: GTC, IOC, FOK, POC, and RPI)
 
@@ -9244,7 +9299,7 @@ string |
   
 **fee**
 
-fee
+Fee
 
 Fee amount.
 
@@ -9254,7 +9309,7 @@ string |
   
 **reduce_only**
 
-Reduce Position Only
+Reduce only
 
 Reduce-only order (`"true"` or `"false"`).
 
@@ -9549,8 +9604,8 @@ Name | Type | Required | Constraints | Description
 ---|---|---|---|---  
 coin | string | Required |  | Currency  
 amount | string | Required |  | Transfer amount  
-from | string | Required |  | Source account: CROSSEX_BINANCE, CROSSEX_OKX, CROSSEX_GATE, CROSSEX_BYBIT, CROSSEX_KRAKEN, CROSSEX_HYPERLIQUID, CROSSEX_DERIBIT, CROSSEX_LIGHTER, CROSSEX_ASTER, CROSSEX, SPOT  
-to | string | Required |  | Destination account: CROSSEX_BINANCE, CROSSEX_OKX, CROSSEX_GATE, CROSSEX_BYBIT, CROSSEX_KRAKEN, CROSSEX_HYPERLIQUID, CROSSEX_DERIBIT, CROSSEX_LIGHTER, CROSSEX_ASTER, CROSSEX, SPOT  
+from | string | Required |  | Source account: CROSSEX_BINANCE, CROSSEX_OKX, CROSSEX_GATE, CROSSEX_BYBIT, CROSSEX_KRAKEN, CROSSEX_HYPERLIQUID, CROSSEX_DERIBIT, CROSSEX_LIGHTER, CROSSEX_ASTER, CROSSEX_FUND, CROSSEX, SPOT  
+to | string | Required |  | Destination account: CROSSEX_BINANCE, CROSSEX_OKX, CROSSEX_GATE, CROSSEX_BYBIT, CROSSEX_KRAKEN, CROSSEX_HYPERLIQUID, CROSSEX_DERIBIT, CROSSEX_LIGHTER, CROSSEX_ASTER, CROSSEX_FUND, CROSSEX, SPOT  
 text | string | Optional |  | User-defined ID  
       
     
@@ -10158,7 +10213,7 @@ reason | string | Optional |  | Reason for the order status
 last_executed_qty | string | Optional |  | Shares in the most recent fill  
 last_executed_price | string | Optional |  | Price of the most recent fill  
 last_executed_amount | string | Optional |  | Value of the most recent fill  
-fee | string | Optional |  | fee  
+fee | string | Optional |  | Fee  
 fee_coin | string | Optional |  | Fee currency  
 create_time | integer(int64) | Optional |  | Creation time in milliseconds  
 update_time | integer(int64) | Optional |  | Last update time in milliseconds  
@@ -10216,7 +10271,7 @@ side | string | Optional |  | Buy/Sell Direction
 qty | string | Optional |  | Number of shares filled  
 price | string | Optional |  | Fill Price  
 fee_coin | string | Optional |  | Fee currency  
-fee | string | Optional |  | fee  
+fee | string | Optional |  | Fee  
 fee_rate | string | Optional |  | Fee Rate  
 match_role | string | Optional |  | Liquidity role (MAKER or TAKER)  
 rpnl | string | Optional |  | Realized PnL  
@@ -10267,7 +10322,7 @@ upnl | string | Optional |  | Unrealized PNL
 upnl_rate | string | Optional |  | Unrealized PnL ratio  
 entry_price | string | Optional |  | Average Opening Price  
 last_price | string | Optional |  | Latest price  
-fee | string | Optional |  | fee  
+fee | string | Optional |  | Fee  
 closed_pnl | string | Optional |  | PnL on closed shares  
 closed_pnl_rate | string | Optional |  | PnL ratio on closed shares  
 closed_avg_price | string | Optional |  | Average Close Price  
@@ -10326,7 +10381,7 @@ open_avg_price | string | Optional |  | Average Opening Price
 closed_avg_price | string | Optional |  | Average Close Price  
 max_position_qty | string | Optional |  | Maximum number of shares held  
 closed_qty | string | Optional |  | Number of shares closed in this transaction  
-fee | string | Optional |  | fee  
+fee | string | Optional |  | Fee  
 create_time | integer(int64) | Optional |  | Creation time in milliseconds  
 update_time | integer(int64) | Optional |  | Last update time in milliseconds  
 closed_value | string | Optional |  | Value of shares closed in this transaction  

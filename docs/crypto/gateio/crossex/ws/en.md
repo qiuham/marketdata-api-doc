@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/crossex/ws/en
 api_type: WebSocket
-updated_at: 2026-12-23 19:02:42.743862
+updated_at: 2026-12-24 19:04:41.554557
 ---
 
 # CrossEx WebSocket v1.0.0
@@ -25,6 +25,10 @@ CrossEx provides a simple and powerful Websocket API to integrate trading status
   * Public connection limits are configured on the server. By default, each IP can open up to 100 connections and perform up to 60 operations per minute. Each connection can subscribe to up to 1,000 trading pairs per channel.
 
 ##  Changelog
+
+**Dec 23 2026**
+
+  1. Added WebSocket updates for prediction market orders, trades, positions, and assets, as well as support for placing and canceling orders.
 
 **Oct 12 2026**
 
@@ -97,6 +101,8 @@ CrossEx provides a simple and powerful Websocket API to integrate trading status
 
 ###  Events
 
+Authenticate before using the private prediction market connection. Subscribe to `prediction_order` for orders, `prediction_trades` for trades, `prediction_position` for positions, and `asset` for balances. Use the `api` event to place or cancel orders.
+
 Each common channel (e.g., order, asset, etc.) supports 2 different event messages:
 
   1. **`subscribe`** (**Recommended**)
@@ -118,7 +124,7 @@ Request ParametersName | Type | Required | Description
 `time` | Integer | See each channel | Request timestamp in seconds. Required on private connections.  
 `channel` | String | See each channel | Request channel. May be omitted for login.  
 `event` | String | Required | Request event. See each channel for supported values.  
-`payload` | Array/Object | See each channel | Subscription, authentication, or trading parameters.  
+`payload` | Array/Object/String | See each channel | Subscription, authentication, or trading parameters.  
 `request_id` | String | Optional | Optional request ID for private connections, up to 128 characters. See each channel for requests that echo it.  
   
 ###  Push Parameters
@@ -2389,6 +2395,606 @@ Push example
     }
     
 
+#  Prediction Market Order Subscription/Unsubscription
+
+`prediction_order`
+
+Receive updates for your orders over the private prediction market connection, including final updates for filled and canceled orders.
+
+**Push type** : `continuous`
+
+**Update frequency** : `real-time`
+
+##  Client Subscription
+
+##  Request Parameters
+
+Request ParametersName | Location | Type | Required | Description  
+---|---|---|---|---  
+» time | body | integer | Required | Timestamp (seconds)  
+» event | body | string | Required | Use `subscribe` to subscribe or `unsubscribe` to unsubscribe  
+» channel | body | string | Required | `prediction_order`  
+» request_id | body | string | Optional | Request ID, echoed in the acknowledgment  
+» payload | body | [string] | Required | Always pass `["!all"]`  
+  
+###  Details
+
+Subscriptions cover all markets. You cannot filter by market. To unsubscribe, set `event` to `unsubscribe` and keep the other parameters in the same format. The acknowledgment contains the current subscription list in `payload`. Each update contains a single object in `payload`.
+
+WARNING
+
+Authentication required
+
+Request example
+    
+    
+    {
+      "time": 1797471544,
+      "event": "subscribe",
+      "channel": "prediction_order",
+      "request_id": "request-1",
+      "payload": [
+        "!all"
+      ]
+    }
+    
+
+##  Server Updates
+
+Update fields
+
+Name | Type | Required | Constraints | Meaning | Description  
+---|---|---|---|---|---  
+» channel | string | Required | none | Channel name | `prediction_order`  
+» event | string | Required | none | Event | subscribe  
+» payload | object | Required | none | Data | Returned on success  
+»» order_id | string | Optional | none | Order ID |   
+»» text | string | Optional | none | Client order ID |   
+»» user_id | string | Optional | none | User ID |   
+»» symbol | string | Optional | none | Market symbol |   
+»» outcome | string | Optional | none | Outcome (`YES` or `NO`) |   
+»» side | string | Optional | none | Order side (`BUY` or `SELL`) |   
+»» type | string | Optional | none | Order type (`LIMIT` or `MARKET`) |   
+»» attribute | string | Optional | none | Order attribute (`COMMON` for a regular order or `PREDICTION_SETTLEMENT` for a settlement order) |   
+»» qty | string | Optional | none | Order quantity in shares |   
+»» quote_qty | string | Optional | none | Amount for a market buy |   
+»» price | string | Optional | none | Order price |   
+»» executed_qty | string | Optional | none | Cumulative filled quantity in shares |   
+»» executed_avg_price | string | Optional | none | Average fill price |   
+»» executed_amount | string | Optional | none | Cumulative filled amount |   
+»» time_in_force | string | Optional | none | Time in force |   
+»» state | string | Optional | none | Order status (`NEW`, `OPEN`, `PARTIALLY_FILLED`, `FILLED`, `CANCELLED`, `REJECT`, or `FAIL`) |   
+»» reason | string | Optional | none | Reason for the order status |   
+»» last_executed_qty | string | Optional | none | Shares in the last fill |   
+»» last_executed_price | string | Optional | none | Last fill price |   
+»» last_executed_amount | string | Optional | none | Last fill amount |   
+»» fee | string | Optional | none | Fee |   
+»» fee_coin | string | Optional | none | Fee currency |   
+»» create_time | string | Optional | none | Creation time (milliseconds) |   
+»» update_time | string | Optional | none | Update time (milliseconds) |   
+» result | object | Required | none | Request result |   
+»» code | string | Required | none | Response code | `100000` indicates success  
+»» message | string | Required | none | Response message |   
+»» label | string | Optional | none | Error label | May be returned on failure  
+» time | integer | Required | none | Timestamp (seconds) |   
+» time_ms | integer | Required | none | Timestamp (milliseconds) |   
+  
+Example update
+    
+    
+    {
+      "time": 1797471544,
+      "event": "subscribe",
+      "channel": "prediction_order",
+      "payload": {
+        "order_id": "2300000000000001",
+        "text": "prediction_001",
+        "user_id": "20251115",
+        "symbol": "POLYMARKET_7852678",
+        "outcome": "YES",
+        "side": "BUY",
+        "type": "LIMIT",
+        "attribute": "COMMON",
+        "qty": "5",
+        "quote_qty": "0",
+        "price": "0.5",
+        "executed_qty": "5",
+        "executed_avg_price": "0.5",
+        "executed_amount": "2.5",
+        "time_in_force": "GTC",
+        "state": "FILLED",
+        "reason": "",
+        "last_executed_qty": "5",
+        "last_executed_price": "0.5",
+        "last_executed_amount": "2.5",
+        "fee": "0",
+        "fee_coin": "USDC",
+        "create_time": "1797471544892",
+        "update_time": "1797471544895"
+      },
+      "result": {
+        "code": "100000",
+        "message": "success"
+      },
+      "time_ms": 1797471544895
+    }
+    
+
+#  Prediction Market Trade Subscription/Unsubscription
+
+`prediction_trades`
+
+Receive updates for your trades over the private prediction market connection.
+
+**Push type** : `continuous`
+
+**Update frequency** : `real-time`
+
+##  Client Subscription
+
+##  Request Parameters
+
+Request ParametersName | Location | Type | Required | Description  
+---|---|---|---|---  
+» time | body | integer | Required | Timestamp (seconds)  
+» event | body | string | Required | Use `subscribe` to subscribe or `unsubscribe` to unsubscribe  
+» channel | body | string | Required | `prediction_trades`  
+» request_id | body | string | Optional | Request ID, echoed in the acknowledgment  
+» payload | body | [string] | Required | Always pass `["!all"]`  
+  
+###  Details
+
+Subscriptions cover all markets. You cannot filter by market. To unsubscribe, set `event` to `unsubscribe` and keep the other parameters in the same format. The acknowledgment contains the current subscription list in `payload`. Each update contains a single object in `payload`.
+
+WARNING
+
+Authentication required
+
+Request example
+    
+    
+    {
+      "time": 1797471544,
+      "event": "subscribe",
+      "channel": "prediction_trades",
+      "request_id": "request-1",
+      "payload": [
+        "!all"
+      ]
+    }
+    
+
+##  Server Updates
+
+Update fields
+
+Name | Type | Required | Constraints | Meaning | Description  
+---|---|---|---|---|---  
+» channel | string | Required | none | Channel name | `prediction_trades`  
+» event | string | Required | none | Event | subscribe  
+» payload | object | Required | none | Data | Returned on success  
+»» user_id | string | Optional | none | User ID |   
+»» transaction_id | string | Optional | none | Trade ID |   
+»» order_id | string | Optional | none | Order ID |   
+»» outcome | string | Optional | none | Outcome |   
+»» text | string | Optional | none | Client order ID |   
+»» execution_id | string | Optional | none | Exchange trade ID |   
+»» symbol | string | Optional | none | Market symbol |   
+»» exchange_type | string | Optional | none | Exchange |   
+»» side | string | Optional | none | Order side |   
+»» qty | string | Optional | none | Filled quantity in shares |   
+»» price | string | Optional | none | Fill price |   
+»» fee_coin | string | Optional | none | Fee currency |   
+»» fee | string | Optional | none | Fee |   
+»» fee_rate | string | Optional | none | Fee rate |   
+»» match_role | string | Optional | none | Liquidity role (`MAKER` or `TAKER`) |   
+»» rpnl | string | Optional | none | Realized PnL |   
+»» create_time | string | Optional | none | Trade time (milliseconds) |   
+» result | object | Required | none | Request result |   
+»» code | string | Required | none | Response code | `100000` indicates success  
+»» message | string | Required | none | Response message |   
+»» label | string | Optional | none | Error label | May be returned on failure  
+» time | integer | Required | none | Timestamp (seconds) |   
+» time_ms | integer | Required | none | Timestamp (milliseconds) |   
+  
+Example update
+    
+    
+    {
+      "time": 1797471544,
+      "event": "subscribe",
+      "channel": "prediction_trades",
+      "payload": {
+        "user_id": "20251115",
+        "transaction_id": "2300000000000003",
+        "order_id": "2300000000000001",
+        "outcome": "YES",
+        "text": "prediction_001",
+        "execution_id": "0x1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd",
+        "symbol": "POLYMARKET_7852678",
+        "exchange_type": "POLYMARKET",
+        "side": "BUY",
+        "qty": "5",
+        "price": "0.5",
+        "fee_coin": "USDC",
+        "fee": "0",
+        "fee_rate": "0",
+        "match_role": "TAKER",
+        "rpnl": "0",
+        "create_time": "1797471544892"
+      },
+      "result": {
+        "code": "100000",
+        "message": "success"
+      },
+      "time_ms": 1797471544895
+    }
+    
+
+#  Prediction Market Position Subscription/Unsubscription
+
+`prediction_position`
+
+Receive updates for your positions over the private prediction market connection. When a position closes in full, you receive an update with `position_qty` set to `0`.
+
+**Push type** : `continuous`
+
+**Update frequency** : `real-time`
+
+##  Client Subscription
+
+##  Request Parameters
+
+Request ParametersName | Location | Type | Required | Description  
+---|---|---|---|---  
+» time | body | integer | Required | Timestamp (seconds)  
+» event | body | string | Required | Use `subscribe` to subscribe or `unsubscribe` to unsubscribe  
+» channel | body | string | Required | `prediction_position`  
+» request_id | body | string | Optional | Request ID, echoed in the acknowledgment  
+» payload | body | [string] | Required | Always pass `["!all"]`  
+  
+###  Details
+
+Subscriptions cover all markets. You cannot filter by market. To unsubscribe, set `event` to `unsubscribe` and keep the other parameters in the same format. The acknowledgment contains the current subscription list in `payload`. Each update contains a single object in `payload`.
+
+WARNING
+
+Authentication required
+
+Request example
+    
+    
+    {
+      "time": 1797471544,
+      "event": "subscribe",
+      "channel": "prediction_position",
+      "request_id": "request-1",
+      "payload": [
+        "!all"
+      ]
+    }
+    
+
+##  Server Updates
+
+Update fields
+
+Name | Type | Required | Constraints | Meaning | Description  
+---|---|---|---|---|---  
+» channel | string | Required | none | Channel name | `prediction_position`  
+» event | string | Required | none | Event | subscribe  
+» payload | object | Required | none | Data | Returned on success  
+»» position_id | string | Optional | none | Position ID |   
+»» user_id | string | Optional | none | User ID |   
+»» symbol | string | Optional | none | Market symbol |   
+»» outcome | string | Optional | none | Outcome |   
+»» asset_id | string | Optional | none | Outcome asset ID |   
+»» position_qty | string | Optional | none | Position size in shares |   
+»» position_value | string | Optional | none | Position value |   
+»» upnl | string | Optional | none | Unrealized PnL |   
+»» upnl_rate | string | Optional | none | Unrealized PnL ratio |   
+»» entry_price | string | Optional | none | Average entry price |   
+»» fee | string | Optional | none | Fee |   
+»» closed_pnl | string | Optional | none | PnL on the closed portion |   
+»» closed_pnl_rate | string | Optional | none | PnL ratio on the closed portion |   
+»» closed_avg_price | string | Optional | none | Average exit price |   
+»» max_position_qty | string | Optional | none | Maximum position size in shares |   
+»» closed_qty | string | Optional | none | Number of shares closed |   
+»» closed_value | string | Optional | none | Value of the closed portion |   
+»» create_time | string | Optional | none | Creation time (milliseconds) |   
+»» update_time | string | Optional | none | Update time (milliseconds) |   
+» result | object | Required | none | Request result |   
+»» code | string | Required | none | Response code | `100000` indicates success  
+»» message | string | Required | none | Response message |   
+»» label | string | Optional | none | Error label | May be returned on failure  
+» time | integer | Required | none | Timestamp (seconds) |   
+» time_ms | integer | Required | none | Timestamp (milliseconds) |   
+  
+Example update
+    
+    
+    {
+      "time": 1797471544,
+      "event": "subscribe",
+      "channel": "prediction_position",
+      "payload": {
+        "position_id": "2300000000000002",
+        "user_id": "20251115",
+        "symbol": "POLYMARKET_7852678",
+        "outcome": "YES",
+        "asset_id": "893318024821308318945328312350969126205102369917211043678133632982384115713",
+        "position_qty": "5",
+        "position_value": "2.5",
+        "upnl": "0",
+        "upnl_rate": "0",
+        "entry_price": "0.5",
+        "fee": "0",
+        "closed_pnl": "0",
+        "closed_pnl_rate": "0",
+        "closed_avg_price": "0",
+        "max_position_qty": "5",
+        "closed_qty": "0",
+        "closed_value": "0",
+        "create_time": "1797471544892",
+        "update_time": "1797471544895"
+      },
+      "result": {
+        "code": "100000",
+        "message": "success"
+      },
+      "time_ms": 1797471544895
+    }
+    
+
+#  Prediction Market Asset Subscription/Unsubscription
+
+`asset`
+
+Receive balance updates over the private prediction market connection. This channel has the same name as the standard CrossEx asset channel. On this connection, it reports the currency and balance of your prediction market account.
+
+**Push type** : `continuous`
+
+**Update frequency** : `real-time`
+
+##  Client Subscription
+
+##  Request Parameters
+
+Request ParametersName | Location | Type | Required | Description  
+---|---|---|---|---  
+» time | body | integer | Required | Timestamp (seconds)  
+» event | body | string | Required | Use `subscribe` to subscribe or `unsubscribe` to unsubscribe  
+» channel | body | string | Required | `asset`  
+» request_id | body | string | Optional | Request ID, echoed in the acknowledgment  
+» payload | body | [string] | Required | Always pass `["!all"]`  
+  
+###  Details
+
+Subscriptions cover all currencies. You cannot filter by currency. To unsubscribe, set `event` to `unsubscribe` and keep the other parameters in the same format. The acknowledgment contains the current subscription list in `payload`. Each update contains a single object in `payload`.
+
+WARNING
+
+Authentication required
+
+Request example
+    
+    
+    {
+      "time": 1797471544,
+      "event": "subscribe",
+      "channel": "asset",
+      "request_id": "request-1",
+      "payload": [
+        "!all"
+      ]
+    }
+    
+
+##  Server Updates
+
+Update fields
+
+Name | Type | Required | Constraints | Meaning | Description  
+---|---|---|---|---|---  
+» channel | string | Required | none | Channel name | `asset`  
+» event | string | Required | none | Event | subscribe  
+» payload | object | Required | none | Data | Returned on success  
+»» user_id | string | Optional | none | User ID |   
+»» coin | string | Optional | none | Currency |   
+»» balance | string | Optional | none | Prediction market account balance |   
+» result | object | Required | none | Request result |   
+»» code | string | Required | none | Response code | `100000` indicates success  
+»» message | string | Required | none | Response message |   
+»» label | string | Optional | none | Error label | May be returned on failure  
+» time | integer | Required | none | Timestamp (seconds) |   
+» time_ms | integer | Required | none | Timestamp (milliseconds) |   
+  
+Example update
+    
+    
+    {
+      "time": 1797471544,
+      "event": "subscribe",
+      "channel": "asset",
+      "payload": {
+        "user_id": "20251115",
+        "coin": "USDC",
+        "balance": "97.5"
+      },
+      "result": {
+        "code": "100000",
+        "message": "success"
+      },
+      "time_ms": 1797471544895
+    }
+    
+
+#  Place a Prediction Market Order
+
+`place_prediction_order`
+
+Place an order over the private prediction market connection.
+
+##  Request Parameters
+
+Request ParametersName | Location | Type | Required | Description  
+---|---|---|---|---  
+» time | body | integer | Required | Timestamp (seconds)  
+» event | body | string | Required | `api`  
+» channel | body | string | Required | `place_prediction_order`  
+» request_id | body | string | Optional | Request ID, echoed in the acknowledgment  
+» payload | body | object | Required | Prediction market order parameters  
+»» symbol | body | string | Required | Market symbol returned by the prediction market trading rules endpoint  
+»» outcome | body | string | Required | Outcome. `YES` corresponds to `yes_outcome` and `NO` to `no_outcome`  
+»» side | body | string | Required | `BUY` to buy or `SELL` to sell  
+»» type | body | string | Optional | `LIMIT` for a limit order (default) or `MARKET` for a market order  
+»» time_in_force | body | string | Optional | Defaults to `GTC`. Limit orders support `GTC` and `POC`. For market orders, specify `IOC` or `FOK`  
+»» qty | body | string | Conditional | Quantity in shares. Required for limit orders and market sells. Must meet the `min_size` and `lot_size` requirements  
+»» quote_qty | body | string | Conditional | Amount in USDC. Required for market buys. Must be greater than zero after truncation to one decimal place  
+»» price | body | string | Conditional | Required for limit orders. Must be greater than 0, less than 1, and an integer multiple of `tick_size`  
+»» text | body | string | Optional | Client order ID. Up to 64 characters. Only English letters, digits, underscores, and hyphens are allowed  
+»» header | body | object | Optional | Request headers  
+»»» X-Gate-Channel-Id | body | string | Optional | Channel ID  
+  
+###  Details
+
+The notional value of a limit order must be at least `min_notional`. For market buys, specify the amount in `quote_qty`. The server ignores `qty` for these orders. For market sells, specify the number of shares in `qty`. The server ignores `price` for all market orders.
+
+WARNING
+
+Authentication required
+
+Request example
+    
+    
+    {
+      "time": 1797471544,
+      "event": "api",
+      "channel": "place_prediction_order",
+      "request_id": "request-1",
+      "payload": {
+        "symbol": "POLYMARKET_7852678",
+        "outcome": "YES",
+        "side": "BUY",
+        "type": "LIMIT",
+        "time_in_force": "GTC",
+        "qty": "5",
+        "price": "0.5",
+        "text": "prediction_001"
+      }
+    }
+    
+
+##  Response
+
+A successful response contains the order ID. Check the `prediction_order` channel for the final order status.
+
+Name | Type | Required | Constraints | Meaning | Description  
+---|---|---|---|---|---  
+» channel | string | Required | none | Channel name | `place_prediction_order`  
+» event | string | Required | none | Event | api  
+» request_id | string | Optional | none | Request ID | Returned if provided in the request  
+» payload | object | Required | none | Data | Returned on success  
+»» order_id | string | Optional | none | System order ID |   
+»» text | string | Optional | none | Client order ID |   
+» result | object | Required | none | Request result |   
+»» code | string | Required | none | Response code | `100000` indicates success  
+»» message | string | Required | none | Response message |   
+»» label | string | Optional | none | Error label | May be returned on failure  
+» time | integer | Required | none | Timestamp (seconds) |   
+» time_ms | integer | Required | none | Timestamp (milliseconds) |   
+  
+Response example
+    
+    
+    {
+      "time": 1797471544,
+      "event": "api",
+      "channel": "place_prediction_order",
+      "request_id": "request-1",
+      "payload": {
+        "order_id": "2300000000000001",
+        "text": "prediction_001"
+      },
+      "result": {
+        "code": "100000",
+        "message": "success"
+      },
+      "time_ms": 1797471544895
+    }
+    
+
+#  Cancel a Prediction Market Order
+
+`cancel_prediction_order`
+
+Cancel an order over the private prediction market connection.
+
+##  Request Parameters
+
+Request ParametersName | Location | Type | Required | Description  
+---|---|---|---|---  
+» time | body | integer | Required | Timestamp (seconds)  
+» event | body | string | Required | `api`  
+» channel | body | string | Required | `cancel_prediction_order`  
+» request_id | body | string | Optional | Request ID, echoed in the acknowledgment  
+» payload | body | string | Required | Pass the system order ID (`order_id`) or client order ID (`text`) directly as a string  
+  
+WARNING
+
+Authentication required
+
+Request example
+    
+    
+    {
+      "time": 1797471544,
+      "event": "api",
+      "channel": "cancel_prediction_order",
+      "request_id": "request-1",
+      "payload": "2300000000000001"
+    }
+    
+
+##  Response
+
+An order can still fill after the cancellation request is accepted. Check the `prediction_order` channel for the final order status.
+
+Name | Type | Required | Constraints | Meaning | Description  
+---|---|---|---|---|---  
+» channel | string | Required | none | Channel name | `cancel_prediction_order`  
+» event | string | Required | none | Event | api  
+» request_id | string | Optional | none | Request ID | Returned if provided in the request  
+» payload | object | Required | none | Data | Returned on success  
+»» order_id | string | Optional | none | System order ID |   
+»» text | string | Optional | none | Client order ID |   
+» result | object | Required | none | Request result |   
+»» code | string | Required | none | Response code | `100000` indicates success  
+»» message | string | Required | none | Response message |   
+»» label | string | Optional | none | Error label | May be returned on failure  
+» time | integer | Required | none | Timestamp (seconds) |   
+» time_ms | integer | Required | none | Timestamp (milliseconds) |   
+  
+Response example
+    
+    
+    {
+      "time": 1797471544,
+      "event": "api",
+      "channel": "cancel_prediction_order",
+      "request_id": "request-1",
+      "payload": {
+        "order_id": "2300000000000001",
+        "text": "prediction_001"
+      },
+      "result": {
+        "code": "100000",
+        "message": "success"
+      },
+      "time_ms": 1797471544895
+    }
+    
+
 #  Place Order
 
 `place_order`
@@ -3367,4 +3973,4 @@ When a public subscription or unsubscription fails, `result.status` is `failed`.
 `1000117` | The subscription did not complete. Retry later.  
 `1000119` | Stocks and ETFs do not support `order_book_update`.  
   
-Last Updated: 11/26/2026, 4:46:36 PM
+Last Updated: 12/23/2026, 2:25:26 AM

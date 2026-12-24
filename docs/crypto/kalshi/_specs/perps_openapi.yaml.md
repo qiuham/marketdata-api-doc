@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/perps_openapi.yaml'
-updated_at: 2026-12-23
+updated_at: 2026-12-24
 ---
 
 # perps_openapi.yaml
@@ -821,6 +821,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/OrderIdPath'
         - $ref: '#/components/parameters/SubaccountQueryDefaultPrimary'
+        - $ref: '#/components/parameters/InstrumentTypeQuery'
       responses:
         '200':
           description: Order cancelled successfully
@@ -1855,6 +1856,8 @@ paths:
         - kalshiAccessKey: []
           kalshiAccessSignature: []
           kalshiAccessTimestamp: []
+      parameters:
+        - $ref: '#/components/parameters/InstrumentTypeQuery'
       requestBody:
         required: true
         content:
@@ -1925,6 +1928,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/OrderGroupIdPath'
         - $ref: '#/components/parameters/SubaccountQueryDefaultPrimary'
+        - $ref: '#/components/parameters/InstrumentTypeQuery'
       responses:
         '200':
           description: Order group deleted successfully
@@ -1959,6 +1963,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/OrderGroupIdPath'
         - $ref: '#/components/parameters/SubaccountQueryDefaultPrimary'
+        - $ref: '#/components/parameters/InstrumentTypeQuery'
       requestBody:
         required: false
         content:
@@ -1999,6 +2004,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/OrderGroupIdPath'
         - $ref: '#/components/parameters/SubaccountQueryDefaultPrimary'
+        - $ref: '#/components/parameters/InstrumentTypeQuery'
       requestBody:
         required: false
         content:
@@ -2337,6 +2343,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/OrderGroupIdPath'
         - $ref: '#/components/parameters/SubaccountQueryDefaultPrimary'
+        - $ref: '#/components/parameters/InstrumentTypeQuery'
       requestBody:
         required: true
         content:
@@ -2517,7 +2524,7 @@ components:
             - $ref: '#/components/schemas/ExchangeIndex'
           default: 0
           deprecated: true
-          description: "Deprecated: ignored. Perps order groups can hold orders on any market. This field will be removed."
+          description: "Deprecated. This field will be removed."
           x-go-type-skip-optional-pointer: true
     CreateOrderGroupResponse:
       type: object
@@ -2575,6 +2582,10 @@ components:
         market_id:
           type: string
           description: Stable exchange market UUID. May be supplied instead of ticker.
+          x-go-type-skip-optional-pointer: true
+        instrument_type:
+          allOf:
+            - $ref: '#/components/schemas/InstrumentType'
           x-go-type-skip-optional-pointer: true
         side:
           type: string
@@ -3275,6 +3286,11 @@ components:
       items:
         type: string
       description: Price level in dollars represented as [dollars_string, fp] where dollars_string is like "0.1500" and fp is a FixedPointCount string (fixed-point contract count). The second element is the contract quantity (not price).
+    InstrumentType:
+      type: string
+      enum: ['future', 'swap']
+      x-enum-varnames: [InstrumentTypeFuture, InstrumentTypeSwap]
+      description: Product of the market, `future` (default) for perpetual futures or `swap` for margin event contracts. Requests for margin event contracts must set it.
     SelfTradePreventionType:
       type: string
       enum: ['taker_at_cross', 'maker']
@@ -3388,6 +3404,10 @@ components:
           x-go-type-skip-optional-pointer: true
           x-oapi-codegen-extra-tags:
             validate: omitempty,uuid
+        instrument_type:
+          allOf:
+            - $ref: '#/components/schemas/InstrumentType'
+          x-go-type-skip-optional-pointer: true
         client_order_id:
           type: string
           x-go-type-skip-optional-pointer: true
@@ -3575,6 +3595,10 @@ components:
     DecreaseMarginOrderRequest:
       type: object
       properties:
+        instrument_type:
+          allOf:
+            - $ref: '#/components/schemas/InstrumentType'
+          x-go-type-skip-optional-pointer: true
         reduce_by:
           $ref: '#/components/schemas/FixedPointCount'
           nullable: true
@@ -3617,6 +3641,10 @@ components:
           x-go-type-skip-optional-pointer: true
           x-oapi-codegen-extra-tags:
             validate: omitempty,uuid
+        instrument_type:
+          allOf:
+            - $ref: '#/components/schemas/InstrumentType'
+          x-go-type-skip-optional-pointer: true
         side:
           $ref: '#/components/schemas/BookSide'
           description: Side of the order
@@ -5132,6 +5160,14 @@ components:
       description: Identifier of a specific exit trigger, as returned by the list endpoint.
       schema:
         type: string
+    InstrumentTypeQuery:
+      name: instrument_type
+      in: query
+      required: false
+      description: Product of the order or of the order group's orders, `future` (default) or `swap`. Send the same value on every request for that order or group.
+      schema:
+        $ref: '#/components/schemas/InstrumentType'
+      x-go-type-skip-optional-pointer: true
     ExitTriggerKindQuery:
       name: kind
       in: query

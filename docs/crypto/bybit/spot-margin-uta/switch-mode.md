@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/spot-margin-uta/switch-mode
 api_type: REST
-updated_at: 2026-12-23 18:57:39.093405
+updated_at: 2026-12-24 18:58:25.806633
 ---
 
 # Toggle Margin Trade

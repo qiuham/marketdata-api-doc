@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/NestedScrollBody
 api_type: Guide
-updated_at: 2026-12-23 18:44:32.858108
+updated_at: 2026-12-24 18:44:11.002493
 ---
 
 # nested-scroll-body

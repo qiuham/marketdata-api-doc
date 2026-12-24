@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/account/instrument
 api_type: Account
-updated_at: 2026-12-23 18:55:37.158480
+updated_at: 2026-12-24 18:55:31.871311
 ---
 
 # Get Account Instruments Info
@@ -84,6 +84,8 @@ list| array| Object
 > unifiedMarginTrade| boolean| Whether to support unified margin trade   
 > fundingInterval| integer| Funding interval (minute)   
 > settleCoin| string| Settle coin   
+> isPLP| boolean| Whether Passive Liquidity Protection (PLP) is enabled for the symbol  
+> speedBumpMs| string| The configured PLP delay in milliseconds when `isPLP` is `true`  
 > [copyTrading](/docs/v5/enum#copytrading)| string| Copy trade symbol or not   
 > upperFundingRate| string| Upper limit of funding date  
 > lowerFundingRate| string| Lower limit of funding date  
@@ -424,6 +426,8 @@ list| array| Object
 > unifiedMarginTrade| boolean| 是否支持統一保證金交易   
 > fundingInterval| integer| 資金費率結算週期 (分鐘)   
 > settleCoin| string| 結算幣種   
+> isPLP| boolean| 是否開啟了 Passive Liquidity Protection (PLP)  
+> speedBumpMs| string| The configured PLP delay in milliseconds when `isPLP` is `true`  
 > [copyTrading](/docs/zh-TW/v5/enum#copytrading)| string| 當前交易對是否支持帶單交易   
 > upperFundingRate| string| 資金費率上限   
 > lowerFundingRate| string| 資金費率下限   

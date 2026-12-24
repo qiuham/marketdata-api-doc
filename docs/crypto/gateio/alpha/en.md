@@ -2,15 +2,15 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/alpha/en
 api_type: Trading
-updated_at: 2026-12-23 19:00:55.866813
+updated_at: 2026-12-24 19:02:54.166710
 ---
 
-# Gate Alpha API v1.1.1
+# Gate Alpha API v1.1.2
 
 * Python 
   * Shell 
 
-v1.1.1 · Stable
+v1.1.2 · Stable
 
 
 APIv4 provides Alpha service APIs with default rate limit of 200 requests per 10 seconds
@@ -47,7 +47,7 @@ Besides API examples, some SDK provides an additional demo application. The demo
 
 ##  About Alpha Account
 
-Alpha Account is a professional trading account type launched by Gate.io, providing specialized asset management and trading functions. The Alpha Account API provides complete account query, asset transaction history, quotation and order placement functions.
+The Alpha Account API is read-only. Use it to check balances and account history, list orders, view individual orders, and retrieve currency, token, and market data.
 
 ##  Technical Support
 
@@ -70,6 +70,12 @@ DANGER
 Even if you submit a problem, you should not submit the API key information to customer service or others, otherwise there will be serious asset risk. If it has been accidentally leaked, please delete the existing API and rebuild it.
 
 #  Changelog
+
+**v1.1.2**
+
+2026-12-24
+
+  * Removed `POST /alpha/quote` and `POST /alpha/orders` for requesting quotes and placing Alpha orders. You can still list orders with `GET /alpha/orders` and retrieve a single order with `GET /alpha/order`.
 
 **v4.105.13**
 
@@ -110,7 +116,7 @@ Gate data center is located in AWS Japan's ap-northeast-1 region.
 
 API OverviewAPI Classification | Category Links | Overview  
 ---|---|---  
-host + `/api/v4/alpha/*` | Alpha Account API | Alpha account asset query, transaction and trading  
+host + `/api/v4/alpha/*` | Alpha Account API | Look up balances, account history, orders, currencies, and market data  
   
 ##  Alpha Account Features
 
@@ -118,27 +124,26 @@ Alpha Account is a professional trading account type launched by Gate.io with th
 
   * Professional asset management functionality
   * Independent account system
-  * Specialized quotation and trading mechanism
   * Complete asset transaction records
 
 ##  Usage Instructions
 
-Before using the Alpha Account API, please ensure:
+Balance, account history, and order queries require an Alpha account and an API key with the appropriate permissions. Sign each request using the corresponding secret key. Currency, ticker, and token queries do not require a signature.
 
-  1. You have opened an Alpha account
-  2. You have obtained the corresponding API permissions
-  3. You understand the trading rules and restrictions of Alpha accounts
+To look up an order, call `GET /alpha/order` with the required `order_id` query parameter. If you don't know the ID, call `GET /alpha/orders` first and use the `order_id` string from the matching order.
 
 ##  API Categories
 
-Alpha Account API mainly includes the following functional modules:
-
-  * **Account Query** : Query the asset status of Alpha accounts
-  * **Asset Transactions** : Query account asset change records
-  * **Quotation Trading** : Get quotes and conduct transactions
-  * **Order Management** : Query and manage trading orders
-  * **Currency Information** : Query supported currencies and price information
-
+API CategoriesEndpoint | Purpose | Signature required  
+---|---|---  
+`GET /alpha/accounts` | Check balances | Yes  
+`GET /alpha/account_book` | List account history from the required start time (`from`) | Yes  
+`GET /alpha/orders` | List orders with optional filters and pagination | Yes  
+`GET /alpha/order` | Retrieve one order by `order_id` | Yes  
+`GET /alpha/currencies` | Look up supported currencies and their Alpha IDs | No  
+`GET /alpha/tickers` | Get market tickers | No  
+`GET /alpha/tokens` | Look up tokens by chain, launch platform, or contract address | No  
+  
 #  Authentication
 
 ##  Generate API key
@@ -636,8 +641,8 @@ Code samples
     import hashlib
     import hmac
     
-    host = "//"
-    prefix = "//"
+    host = "https://api.gateio.ws"
+    prefix = "/api/v4"
     headers = {'Accept': 'application/json', 'Content-Type': 'application/json'}
     
     url = '/alpha/accounts'
@@ -653,8 +658,8 @@ Code samples
     
     key="YOUR_API_KEY"
     secret="YOUR_API_SECRET"
-    host="//"
-    prefix="//"
+    host="https://api.gateio.ws"
+    prefix="/api/v4"
     method="GET"
     url="/alpha/accounts"
     query_param=""
@@ -750,8 +755,8 @@ Code samples
     import hashlib
     import hmac
     
-    host = "//"
-    prefix = "//"
+    host = "https://api.gateio.ws"
+    prefix = "/api/v4"
     headers = {'Accept': 'application/json', 'Content-Type': 'application/json'}
     
     url = '/alpha/account_book'
@@ -767,8 +772,8 @@ Code samples
     
     key="YOUR_API_KEY"
     secret="YOUR_API_SECRET"
-    host="//"
-    prefix="//"
+    host="https://api.gateio.ws"
+    prefix="/api/v4"
     method="GET"
     url="/alpha/account_book"
     query_param="from=0"
@@ -798,371 +803,6 @@ Code samples
         "balance": "4.59316525194"
       }
     ]
-    
-
-##  Alpha Quote API🔒 Authenticated
-
-POST`/alpha/quote`
-
-POST `/alpha/quote`
-
-_Alpha Quote API_
-
-The quote_id returned by the price inquiry interface is valid for one minute; an order must be placed within this minute. If it times out, a new price inquiry is required. Rate-limited at 10 requests per second per user.
-
-### Parameters
-
-ParametersName | In | Type | Required | Description  
----|---|---|---|---  
-body | body | QuoteRequest | Required | none  
-currency | body | string | Required | Alpha currency ID, for example USDS02b5a8dd2f59a098, not the display symbol USDS. First call GET /alpha/currencies without currency, match the token by name, chain and address, and use the returned currency field. Paginate with page and limit.  
-side | body | string | Required | Buy or sell orders  
-\- buy  
-\- sell  
-amount | body | string | Required | Trade Quantity  
-\- `side` : `buy` refers to the quote currency, i.e., `USDT`  
-\- `side` : `sell` refers to the base currency  
-gas_mode | body | string | Required | Trading mode affects slippage selection  
-\- `speed` : Smart mode  
-\- `custom` : Custom mode, uses `slippage` parameter  
-slippage | body | string | Optional | Slippage tolerance (10 means 10% tolerance)  
-  
-####  Detailed descriptions
-
-** side**: Buy or sell orders  
-\- buy  
-\- sell
-
-** amount**: Trade Quantity  
-\- `side` : `buy` refers to the quote currency, i.e., `USDT`  
-\- `side` : `sell` refers to the base currency
-
-** gas_mode**: Trading mode affects slippage selection  
-\- `speed` : Smart mode  
-\- `custom` : Custom mode, uses `slippage` parameter
-
-####  Request Body Schema
-
-Quote Request
-
-Request Body SchemaType | Constraints  
----|---  
-QuoteRequest | required: ["currency","side","amount","gas_mode"]  
-  
-**Properties**
-
-Request Body SchemaName | Type | Required | Constraints | Description  
----|---|---|---|---  
-currency | string | Required |  | Alpha currency ID, for example USDS02b5a8dd2f59a098, not the display symbol USDS. First call GET /alpha/currencies without currency, match the token by name, chain and address, and use the returned currency field. Paginate with page and limit.  
-side | string | Required |  | Buy or sell orders  
-\- buy  
-\- sell  
-amount | string | Required |  | Trade Quantity  
-\- `side` : `buy` refers to the quote currency, i.e., `USDT`  
-\- `side` : `sell` refers to the base currency  
-gas_mode | string | Required |  | Trading mode affects slippage selection  
-\- `speed` : Smart mode  
-\- `custom` : Custom mode, uses `slippage` parameter  
-slippage | string | Optional |  | Slippage tolerance (10 means 10% tolerance)  
-  
-### Responses
-
-ResponsesStatus | Meaning | Description | Schema  
----|---|---|---  
-200 | [OK ](https://tools.ietf.org/html/rfc7231#section-6.3.1) | Quote retrieved successfully | QuoteResponse  
-  
-### Response Schema
-
-Status Code **200**
-
-Quote Response
-
-Type | Constraints  
----|---  
-QuoteResponse |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-quote_id | string | Optional |  | Quote ID for order placement, valid for 1 minute  
-min_amount | string | Optional |  | Minimum order size  
-max_amount | string | Optional |  | Maximum order size  
-price | string | Optional |  | Token Price (USDT-based)  
-slippage | string | Optional |  | Slippage  
-estimate_gas_fee_amount_usdt | string | Optional |  | Estimated Gas Fee (USDT-based)  
-order_fee | string | Optional |  | Trading fee  
-target_token_min_amount | string | Optional |  | Minimum received amount  
-target_token_max_amount | string | Optional |  | Maximum received amount  
-error_type | integer(int32) | Optional |  | Failure Type  
-\- `0` : Success  
-\- `1` : Exceeds maximum value  
-\- `2` : Below minimum value  
-  
-WARNING
-
-To perform this operation, you must be authenticated by API key and secret
-
-Code samples
-    
-    
-    # coding: utf-8
-    import requests
-    import time
-    import hashlib
-    import hmac
-    
-    host = "//"
-    prefix = "//"
-    headers = {'Accept': 'application/json', 'Content-Type': 'application/json'}
-    
-    url = '/alpha/quote'
-    query_param = ''
-    body='{"currency":"memeboxELON","side":"buy","amount":"324","gas_mode":"custom","slippage":"10"}'
-    # for `gen_sign` implementation, refer to section `Authentication` above
-    sign_headers = gen_sign('POST', prefix + url, query_param, body)
-    headers.update(sign_headers)
-    r = requests.request('POST', host + prefix + url, headers=headers, data=body)
-    print(r.json())
-    
-    
-    
-    
-    key="YOUR_API_KEY"
-    secret="YOUR_API_SECRET"
-    host="//"
-    prefix="//"
-    method="POST"
-    url="/alpha/quote"
-    query_param=""
-    body_param='{"currency":"memeboxELON","side":"buy","amount":"324","gas_mode":"custom","slippage":"10"}'
-    timestamp=$(date +%s)
-    body_hash=$(printf "$body_param" | openssl sha512 | awk '{print $NF}')
-    sign_string="$method\n$prefix$url\n$query_param\n$body_hash\n$timestamp"
-    sign=$(printf "$sign_string" | openssl sha512 -hmac "$secret" | awk '{print $NF}')
-    
-    full_url="$host$prefix$url"
-    curl -X $method $full_url -d "$body_param" -H "Content-Type: application/json" \
-        -H "Timestamp: $timestamp" -H "KEY: $key" -H "SIGN: $sign"
-    
-    
-
-> Body parameter
-    
-    
-    {
-      "currency": "memeboxELON",
-      "side": "buy",
-      "amount": "324",
-      "gas_mode": "custom",
-      "slippage": "10"
-    }
-    
-
-> Example responses
-
-> 200 Response
-    
-    
-    {
-      "quote_id": "12345678",
-      "min_amount": "0.1",
-      "max_amount": "1000:0.0",
-      "price": "11.666",
-      "slippage": "11.666",
-      "estimate_gas_fee_amount_usdt": "$0.04",
-      "order_fee": "$0",
-      "target_token_min_amount": "500.6",
-      "target_token_max_amount": "666.6",
-      "error_type": 0
-    }
-    
-
-##  Alpha Order API🔒 Authenticated
-
-POST`/alpha/orders`
-
-POST `/alpha/orders`
-
-_Alpha Order API_
-
-Order placement interface, rate-limited at 5 requests per second per user.
-
-### Parameters
-
-ParametersName | In | Type | Required | Description  
----|---|---|---|---  
-body | body | PlaceOrderRequest | Required | none  
-currency | body | string | Required | Alpha currency ID, for example USDS02b5a8dd2f59a098, not the display symbol USDS. First call GET /alpha/currencies without currency, match the token by name, chain and address, and use the returned currency field. Paginate with page and limit.  
-side | body | string | Required | Buy or sell orders  
-\- buy  
-\- sell  
-amount | body | string | Required | Trade Quantity  
-\- `side` : `buy` refers to the quote currency, i.e., `USDT`  
-\- `side` : `sell` refers to the base currency  
-gas_mode | body | string | Required | Trading mode affects slippage selection  
-\- `speed` : Smart mode  
-\- `custom` : Custom mode, uses `slippage` parameter  
-slippage | body | string | Optional | Slippage percentage: "10" means 10%.  
-quote_id | body | string | Required | Quote ID returned from quotation API  
-  
-####  Detailed descriptions
-
-** side**: Buy or sell orders  
-\- buy  
-\- sell
-
-** amount**: Trade Quantity  
-\- `side` : `buy` refers to the quote currency, i.e., `USDT`  
-\- `side` : `sell` refers to the base currency
-
-** gas_mode**: Trading mode affects slippage selection  
-\- `speed` : Smart mode  
-\- `custom` : Custom mode, uses `slippage` parameter
-
-####  Request Body Schema
-
-Order request
-
-Request Body SchemaType | Constraints  
----|---  
-PlaceOrderRequest | required: ["currency","side","amount","gas_mode","quote_id"]  
-  
-**Properties**
-
-Request Body SchemaName | Type | Required | Constraints | Description  
----|---|---|---|---  
-currency | string | Required |  | Alpha currency ID, for example USDS02b5a8dd2f59a098, not the display symbol USDS. First call GET /alpha/currencies without currency, match the token by name, chain and address, and use the returned currency field. Paginate with page and limit.  
-side | string | Required |  | Buy or sell orders  
-\- buy  
-\- sell  
-amount | string | Required |  | Trade Quantity  
-\- `side` : `buy` refers to the quote currency, i.e., `USDT`  
-\- `side` : `sell` refers to the base currency  
-gas_mode | string | Required |  | Trading mode affects slippage selection  
-\- `speed` : Smart mode  
-\- `custom` : Custom mode, uses `slippage` parameter  
-slippage | string | Optional |  | Slippage percentage: "10" means 10%.  
-quote_id | string | Required |  | Quote ID returned from quotation API  
-  
-### Responses
-
-ResponsesStatus | Meaning | Description | Schema  
----|---|---|---  
-200 | [OK ](https://tools.ietf.org/html/rfc7231#section-6.3.1) | Order placed successfully | PlaceOrderResponse  
-  
-### Response Schema
-
-Status Code **200**
-
-Order response
-
-Type | Constraints  
----|---  
-PlaceOrderResponse |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-order_id | string | Optional |  | Order ID  
-status | integer(int32) | Optional |  | Order Status  
-\- `0` : All  
-\- `1` : Processing  
-\- `2` : Successful  
-\- `3` : Failed  
-\- `4` : Cancelled  
-\- `5` : Buy order placed but transfer not completed  
-\- `6` : Order cancelled but transfer not completed  
-side | string | Optional |  | Buy or sell orders  
-\- buy  
-\- sell  
-gas_mode | string | Optional |  | Trading mode affects slippage selection  
-\- `speed` : Smart mode  
-\- `custom` : Custom mode, uses `slippage` parameter  
-create_time | integer(int64) | Optional |  | Creation timestamp  
-amount | string | Optional |  | Trade Quantity  
-\- `side` : `buy` refers to the quote currency, i.e., `USDT`  
-\- `side` : `sell` refers to the base currency  
-token_address | string | Optional |  | Token contract address  
-chain | string | Optional |  | Blockchain name  
-  
-WARNING
-
-To perform this operation, you must be authenticated by API key and secret
-
-Code samples
-    
-    
-    # coding: utf-8
-    import requests
-    import time
-    import hashlib
-    import hmac
-    
-    host = "//"
-    prefix = "//"
-    headers = {'Accept': 'application/json', 'Content-Type': 'application/json'}
-    
-    url = '/alpha/orders'
-    query_param = ''
-    body='{"currency":"memeboxELON","side":"buy","amount":"324","gas_mode":"custom","slippage":"10","quote_id":"12345678"}'
-    # for `gen_sign` implementation, refer to section `Authentication` above
-    sign_headers = gen_sign('POST', prefix + url, query_param, body)
-    headers.update(sign_headers)
-    r = requests.request('POST', host + prefix + url, headers=headers, data=body)
-    print(r.json())
-    
-    
-    
-    
-    key="YOUR_API_KEY"
-    secret="YOUR_API_SECRET"
-    host="//"
-    prefix="//"
-    method="POST"
-    url="/alpha/orders"
-    query_param=""
-    body_param='{"currency":"memeboxELON","side":"buy","amount":"324","gas_mode":"custom","slippage":"10","quote_id":"12345678"}'
-    timestamp=$(date +%s)
-    body_hash=$(printf "$body_param" | openssl sha512 | awk '{print $NF}')
-    sign_string="$method\n$prefix$url\n$query_param\n$body_hash\n$timestamp"
-    sign=$(printf "$sign_string" | openssl sha512 -hmac "$secret" | awk '{print $NF}')
-    
-    full_url="$host$prefix$url"
-    curl -X $method $full_url -d "$body_param" -H "Content-Type: application/json" \
-        -H "Timestamp: $timestamp" -H "KEY: $key" -H "SIGN: $sign"
-    
-    
-
-> Body parameter
-    
-    
-    {
-      "currency": "memeboxELON",
-      "side": "buy",
-      "amount": "324",
-      "gas_mode": "custom",
-      "slippage": "10",
-      "quote_id": "12345678"
-    }
-    
-
-> Example responses
-
-> 200 Response
-    
-    
-    {
-      "order_id": "12345678",
-      "status": 1,
-      "side": "buy",
-      "gas_mode": "custom",
-      "create_time": 1749468580,
-      "amount": "324",
-      "token_address": "string",
-      "chain": "ETH"
-    }
     
 
 ##  Alpha Order List API🔒 Authenticated
@@ -1225,7 +865,7 @@ array |
   
 **items**
 
-Order response
+Order details
 
 Type | Constraints  
 ---|---  
@@ -1273,8 +913,8 @@ Code samples
     import hashlib
     import hmac
     
-    host = "//"
-    prefix = "//"
+    host = "https://api.gateio.ws"
+    prefix = "/api/v4"
     headers = {'Accept': 'application/json', 'Content-Type': 'application/json'}
     
     url = '/alpha/orders'
@@ -1290,8 +930,8 @@ Code samples
     
     key="YOUR_API_KEY"
     secret="YOUR_API_SECRET"
-    host="//"
-    prefix="//"
+    host="https://api.gateio.ws"
+    prefix="/api/v4"
     method="GET"
     url="/alpha/orders"
     query_param=""
@@ -1355,7 +995,7 @@ ResponsesStatus | Meaning | Description | Schema
 
 Status Code **200**
 
-Order response
+Order details
 
 Type | Constraints  
 ---|---  
@@ -1403,8 +1043,8 @@ Code samples
     import hashlib
     import hmac
     
-    host = "//"
-    prefix = "//"
+    host = "https://api.gateio.ws"
+    prefix = "/api/v4"
     headers = {'Accept': 'application/json', 'Content-Type': 'application/json'}
     
     url = '/alpha/order'
@@ -1420,8 +1060,8 @@ Code samples
     
     key="YOUR_API_KEY"
     secret="YOUR_API_SECRET"
-    host="//"
-    prefix="//"
+    host="https://api.gateio.ws"
+    prefix="/api/v4"
     method="GET"
     url="/alpha/order"
     query_param="order_id=fdaf12321"
@@ -1522,8 +1162,8 @@ Code samples
     # coding: utf-8
     import requests
     
-    host = "//"
-    prefix = "//"
+    host = "https://api.gateio.ws"
+    prefix = "/api/v4"
     headers = {'Accept': 'application/json', 'Content-Type': 'application/json'}
     
     url = '/alpha/currencies'
@@ -1534,7 +1174,7 @@ Code samples
     
     
     
-    curl -X GET /alpha/currencies \
+    curl -X GET https://api.gateio.ws/api/v4/alpha/currencies \
       -H 'Accept: application/json'
     
     
@@ -1615,8 +1255,8 @@ Code samples
     # coding: utf-8
     import requests
     
-    host = "//"
-    prefix = "//"
+    host = "https://api.gateio.ws"
+    prefix = "/api/v4"
     headers = {'Accept': 'application/json', 'Content-Type': 'application/json'}
     
     url = '/alpha/tickers'
@@ -1627,7 +1267,7 @@ Code samples
     
     
     
-    curl -X GET /alpha/tickers \
+    curl -X GET https://api.gateio.ws/api/v4/alpha/tickers \
       -H 'Accept: application/json'
     
     
@@ -1762,8 +1402,8 @@ Code samples
     # coding: utf-8
     import requests
     
-    host = "//"
-    prefix = "//"
+    host = "https://api.gateio.ws"
+    prefix = "/api/v4"
     headers = {'Accept': 'application/json', 'Content-Type': 'application/json'}
     
     url = '/alpha/tokens'
@@ -1774,7 +1414,7 @@ Code samples
     
     
     
-    curl -X GET /alpha/tokens \
+    curl -X GET https://api.gateio.ws/api/v4/alpha/tokens \
       -H 'Accept: application/json'
     
     
@@ -1857,86 +1497,9 @@ balance | string(string) | Optional |  | Balance after change
     
     
 
-##  QuoteRequest
-
-Quote Request
-
-Type | Constraints  
----|---  
-object | required: ["currency","side","amount","gas_mode"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-currency | string | Required |  | Alpha currency ID, for example USDS02b5a8dd2f59a098, not the display symbol USDS. First call GET /alpha/currencies without currency, match the token by name, chain and address, and use the returned currency field. Paginate with page and limit.  
-side | string | Required |  | Buy or sell orders  
-\- buy  
-\- sell  
-amount | string | Required |  | Trade Quantity  
-\- `side` : `buy` refers to the quote currency, i.e., `USDT`  
-\- `side` : `sell` refers to the base currency  
-gas_mode | string | Required |  | Trading mode affects slippage selection  
-\- `speed` : Smart mode  
-\- `custom` : Custom mode, uses `slippage` parameter  
-slippage | string | Optional |  | Slippage tolerance (10 means 10% tolerance)  
-      
-    
-    {
-      "currency": "string",
-      "side": "string",
-      "amount": "string",
-      "gas_mode": "string",
-      "slippage": "string"
-    }
-    
-    
-
-##  QuoteResponse
-
-Quote Response
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-quote_id | string | Optional |  | Quote ID for order placement, valid for 1 minute  
-min_amount | string | Optional |  | Minimum order size  
-max_amount | string | Optional |  | Maximum order size  
-price | string | Optional |  | Token Price (USDT-based)  
-slippage | string | Optional |  | Slippage  
-estimate_gas_fee_amount_usdt | string | Optional |  | Estimated Gas Fee (USDT-based)  
-order_fee | string | Optional |  | Trading fee  
-target_token_min_amount | string | Optional |  | Minimum received amount  
-target_token_max_amount | string | Optional |  | Maximum received amount  
-error_type | integer(int32) | Optional |  | Failure Type  
-\- `0` : Success  
-\- `1` : Exceeds maximum value  
-\- `2` : Below minimum value  
-      
-    
-    {
-      "quote_id": "string",
-      "min_amount": "string",
-      "max_amount": "string",
-      "price": "string",
-      "slippage": "string",
-      "estimate_gas_fee_amount_usdt": "string",
-      "order_fee": "string",
-      "target_token_min_amount": "string",
-      "target_token_max_amount": "string",
-      "error_type": 0
-    }
-    
-    
-
 ##  OrderResponse
 
-Order response
+Order details
 
 Type | Constraints  
 ---|---  
@@ -1986,91 +1549,6 @@ create_time | integer(int64) | Optional |  | Creation timestamp
       "transaction_fee": "string",
       "failed_reason": "string",
       "create_time": 0
-    }
-    
-    
-
-##  PlaceOrderRequest
-
-Order request
-
-Type | Constraints  
----|---  
-object | required: ["currency","side","amount","gas_mode","quote_id"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-currency | string | Required |  | Alpha currency ID, for example USDS02b5a8dd2f59a098, not the display symbol USDS. First call GET /alpha/currencies without currency, match the token by name, chain and address, and use the returned currency field. Paginate with page and limit.  
-side | string | Required |  | Buy or sell orders  
-\- buy  
-\- sell  
-amount | string | Required |  | Trade Quantity  
-\- `side` : `buy` refers to the quote currency, i.e., `USDT`  
-\- `side` : `sell` refers to the base currency  
-gas_mode | string | Required |  | Trading mode affects slippage selection  
-\- `speed` : Smart mode  
-\- `custom` : Custom mode, uses `slippage` parameter  
-slippage | string | Optional |  | Slippage percentage: "10" means 10%.  
-quote_id | string | Required |  | Quote ID returned from quotation API  
-      
-    
-    {
-      "currency": "string",
-      "side": "string",
-      "amount": "string",
-      "gas_mode": "string",
-      "slippage": "string",
-      "quote_id": "string"
-    }
-    
-    
-
-##  PlaceOrderResponse
-
-Order response
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-order_id | string | Optional |  | Order ID  
-status | integer(int32) | Optional |  | Order Status  
-\- `0` : All  
-\- `1` : Processing  
-\- `2` : Successful  
-\- `3` : Failed  
-\- `4` : Cancelled  
-\- `5` : Buy order placed but transfer not completed  
-\- `6` : Order cancelled but transfer not completed  
-side | string | Optional |  | Buy or sell orders  
-\- buy  
-\- sell  
-gas_mode | string | Optional |  | Trading mode affects slippage selection  
-\- `speed` : Smart mode  
-\- `custom` : Custom mode, uses `slippage` parameter  
-create_time | integer(int64) | Optional |  | Creation timestamp  
-amount | string | Optional |  | Trade Quantity  
-\- `side` : `buy` refers to the quote currency, i.e., `USDT`  
-\- `side` : `sell` refers to the base currency  
-token_address | string | Optional |  | Token contract address  
-chain | string | Optional |  | Blockchain name  
-      
-    
-    {
-      "order_id": "string",
-      "status": 0,
-      "side": "string",
-      "gas_mode": "string",
-      "create_time": 0,
-      "amount": "string",
-      "token_address": "string",
-      "chain": "string"
     }
     
     

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/interface/showTabBar
 api_type: Guide
-updated_at: 2026-12-23 18:48:04.650908
+updated_at: 2026-12-24 18:47:53.687967
 ---
 
 # bn.showTabBar

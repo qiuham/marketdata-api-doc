@@ -2,14 +2,14 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN/crossexprediction
 api_type: Trading
-updated_at: 2026-12-23 19:02:01.836123
+updated_at: 2026-12-24 19:04:00.607770
 ---
 
 # CrossExPrediction
 
 预测市场以 USDC 计价。先查询交易规则，使用 symbol 选择市场，使用 outcome 选择结果，再用 side 指定买入或卖出。 例如，买入 NO 表示买入 no_outcome 对应的份额，卖出 YES 表示卖出已持有的 yes_outcome 份额。
 
-##  查询预测市场交易规则
+##  查询预测市场交易规则🔒 需要认证
 
 GET`/crossex/prediction/rule/symbols`
 
@@ -72,13 +72,18 @@ fee_type | string | Optional |  | 费用类型
 start_time | integer(int64) | Optional |  | 市场开始时间（毫秒）  
 end_time | integer(int64) | Optional |  | 市场结束时间（毫秒）  
   
-该请求不需要认证 
+WARNING
+
+该请求需要 API key 和 secret 认证
 
 示例代码
     
     
     # coding: utf-8
     import requests
+    import time
+    import hashlib
+    import hmac
     
     host = "https://api.gateio.ws"
     prefix = "/api/v4"
@@ -86,14 +91,31 @@ end_time | integer(int64) | Optional |  | 市场结束时间（毫秒）
     
     url = '/crossex/prediction/rule/symbols'
     query_param = ''
+    # `gen_sign` 的实现参考认证一章
+    sign_headers = gen_sign('GET', prefix + url, query_param)
+    headers.update(sign_headers)
     r = requests.request('GET', host + prefix + url, headers=headers)
     print(r.json())
     
     
     
     
-    curl -X GET https://api.gateio.ws/api/v4/crossex/prediction/rule/symbols \
-      -H 'Accept: application/json'
+    key="YOUR_API_KEY"
+    secret="YOUR_API_SECRET"
+    host="https://api.gateio.ws"
+    prefix="/api/v4"
+    method="GET"
+    url="/crossex/prediction/rule/symbols"
+    query_param=""
+    body_param=''
+    timestamp=$(date +%s)
+    body_hash=$(printf "$body_param" | openssl sha512 | awk '{print $NF}')
+    sign_string="$method\n$prefix$url\n$query_param\n$body_hash\n$timestamp"
+    sign=$(printf "$sign_string" | openssl sha512 -hmac "$secret" | awk '{print $NF}')
+    
+    full_url="$host$prefix$url"
+    curl -X $method $full_url \
+        -H "Timestamp: $timestamp" -H "KEY: $key" -H "SIGN: $sign"
     
     
 
@@ -1501,88 +1523,6 @@ WARNING
 
 #  模型
 
-##  CrossexPredictionPosition
-
-CrossexPredictionPosition
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-position_id | integer(int64) | Optional |  | 仓位ID  
-user_id | integer(int64) | Optional |  | 用户ID  
-symbol | string | Optional |  | 市场标识  
-outcome | string | Optional |  | 结果方向  
-asset_id | string | Optional |  | 结果资产ID  
-position_qty | string | Optional |  | 持仓份额  
-position_value | string | Optional |  | 持仓价值  
-upnl | string | Optional |  | 未实现盈亏  
-upnl_rate | string | Optional |  | 未实现盈亏率  
-entry_price | string | Optional |  | 开仓均价  
-last_price | string | Optional |  | 最新价格  
-fee | string | Optional |  | 手续费  
-closed_pnl | string | Optional |  | 已平仓盈亏  
-closed_pnl_rate | string | Optional |  | 已平仓盈亏率  
-closed_avg_price | string | Optional |  | 平仓均价  
-max_position_qty | string | Optional |  | 最大持仓份额  
-closed_qty | string | Optional |  | 已平仓份额  
-closed_value | string | Optional |  | 已平仓金额  
-create_time | integer(int64) | Optional |  | 创建时间（毫秒）  
-update_time | integer(int64) | Optional |  | 更新时间（毫秒）  
-      
-    
-    {
-      "position_id": 0,
-      "user_id": 0,
-      "symbol": "string",
-      "outcome": "string",
-      "asset_id": "string",
-      "position_qty": "string",
-      "position_value": "string",
-      "upnl": "string",
-      "upnl_rate": "string",
-      "entry_price": "string",
-      "last_price": "string",
-      "fee": "string",
-      "closed_pnl": "string",
-      "closed_pnl_rate": "string",
-      "closed_avg_price": "string",
-      "max_position_qty": "string",
-      "closed_qty": "string",
-      "closed_value": "string",
-      "create_time": 0,
-      "update_time": 0
-    }
-    
-    
-
-##  CrossexOrderActionResponse
-
-CrossexOrderActionResponse
-
-类型 | 约束  
----|---  
-object | required: ["order_id","text"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-order_id | string | Required |  | 订单号  
-text | string | Required |  | 用户自定义订单号  
-      
-    
-    {
-      "order_id": "string",
-      "text": "string"
-    }
-    
-    
-
 ##  CrossexPredictionSymbolInfo
 
 CrossexPredictionSymbolInfo
@@ -1642,9 +1582,9 @@ end_time | integer(int64) | Optional |  | 市场结束时间（毫秒）
     
     
 
-##  CrossexFundAccountBook
+##  CrossexPredictionOrder
 
-CrossexFundAccountBook
+CrossexPredictionOrder
 
 类型 | 约束  
 ---|---  
@@ -1655,28 +1595,95 @@ object |
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
 user_id | integer(int64) | Optional |  | 用户ID  
-id | string | Optional |  | 流水ID  
-business_id | string | Optional |  | 关联业务ID  
-coin | string | Optional |  | 币种  
+order_id | integer(int64) | Optional |  | 订单号  
+text | string | Optional |  | 用户自定义订单号  
 symbol | string | Optional |  | 市场标识  
-statement_type | string | Optional |  | 流水类型  
-exchange_type | string | Optional |  | 交易所  
-balance | string | Optional |  | 变动后余额  
-change | string | Optional |  | 变动金额  
+outcome | string | Optional |  | 结果方向（YES、NO）  
+side | string | Optional |  | 买卖方向（BUY、SELL）  
+type | string | Optional |  | 订单类型（LIMIT、MARKET）  
+attribute | string | Optional |  | 订单属性（COMMON为普通订单，PREDICTION_SETTLEMENT为结算订单）  
+qty | string | Optional |  | 委托份额  
+quote_qty | string | Optional |  | 市价买入金额  
+price | string | Optional |  | 委托价格  
+executed_qty | string | Optional |  | 累计成交份额  
+executed_avg_price | string | Optional |  | 成交均价  
+executed_amount | string | Optional |  | 累计成交金额  
+time_in_force | string | Optional |  | 订单有效方式  
+state | string | Optional |  | 订单状态（NEW、OPEN、PARTIALLY_FILLED、FILLED、CANCELLED、REJECT、FAIL）  
+reason | string | Optional |  | 订单状态原因  
+last_executed_qty | string | Optional |  | 最近一次成交份额  
+last_executed_price | string | Optional |  | 最近一次成交价格  
+last_executed_amount | string | Optional |  | 最近一次成交金额  
+fee | string | Optional |  | 手续费  
+fee_coin | string | Optional |  | 手续费币种  
 create_time | integer(int64) | Optional |  | 创建时间（毫秒）  
+update_time | integer(int64) | Optional |  | 更新时间（毫秒）  
       
     
     {
       "user_id": 0,
-      "id": "string",
-      "business_id": "string",
-      "coin": "string",
+      "order_id": 0,
+      "text": "string",
       "symbol": "string",
-      "statement_type": "string",
-      "exchange_type": "string",
-      "balance": "string",
-      "change": "string",
-      "create_time": 0
+      "outcome": "string",
+      "side": "string",
+      "type": "string",
+      "attribute": "string",
+      "qty": "string",
+      "quote_qty": "string",
+      "price": "string",
+      "executed_qty": "string",
+      "executed_avg_price": "string",
+      "executed_amount": "string",
+      "time_in_force": "string",
+      "state": "string",
+      "reason": "string",
+      "last_executed_qty": "string",
+      "last_executed_price": "string",
+      "last_executed_amount": "string",
+      "fee": "string",
+      "fee_coin": "string",
+      "create_time": 0,
+      "update_time": 0
+    }
+    
+    
+
+##  CrossexPredictionOrderRequest
+
+CrossexPredictionOrderRequest
+
+类型 | 约束  
+---|---  
+object | required: ["symbol","outcome","side","time_in_force"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+symbol | string | Required |  | 预测市场标识，通过查询预测市场交易规则获取。  
+outcome | string | Required | enum: ["YES","NO"] | 结果方向。YES 和 NO 分别对应交易规则中的 yes_outcome 和 no_outcome。  
+side | string | Required | enum: ["BUY","SELL"] | 买卖方向。BUY 买入，SELL 卖出。  
+type | string | Optional | enum: ["LIMIT","MARKET"]  
+default: "LIMIT" | 订单类型。LIMIT 限价单，MARKET 市价单。  
+time_in_force | string | Required | enum: ["GTC","POC","IOC","FOK"] | 限价单支持 GTC（持续有效）和 POC（只做挂单）。市价单支持 IOC（立即成交并取消剩余部分）和 FOK（全部成交或取消）。  
+qty | string | Optional |  | 委托份额。限价单和市价卖单必填，须大于 0 且不超过 1000000，满足 min_size 和 lot_size。市价买单忽略此字段。  
+quote_qty | string | Optional |  | 市价买单必填，单位为 USDC。金额不超过 1000000，向下截断至一位小数后须大于 0。  
+price | string | Optional |  | 每份限价，限价单必填。须大于 0、小于 1，且为 tick_size 的整数倍。市价单忽略此字段。  
+text | string | Optional | maxLength: 64  
+pattern: "^[a-zA-Z0-9_-]*$" | 用户自定义订单号。仅支持英文字母、数字、下划线和短横线。留空时使用系统订单号。  
+      
+    
+    {
+      "symbol": "string",
+      "outcome": "YES",
+      "side": "BUY",
+      "type": "LIMIT",
+      "time_in_force": "GTC",
+      "qty": "string",
+      "quote_qty": "string",
+      "price": "string",
+      "text": "string"
     }
     
     
@@ -1730,40 +1737,24 @@ closed_value | string | Optional |  | 平仓金额
     
     
 
-##  CrossexPredictionOrderRequest
+##  CrossexOrderActionResponse
 
-CrossexPredictionOrderRequest
+CrossexOrderActionResponse
 
 类型 | 约束  
 ---|---  
-object | required: ["symbol","outcome","side","time_in_force"]  
+object | required: ["order_id","text"]  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-symbol | string | Required |  | 预测市场标识，通过查询预测市场交易规则获取。  
-outcome | string | Required | enum: ["YES","NO"] | 结果方向。YES 和 NO 分别对应交易规则中的 yes_outcome 和 no_outcome。  
-side | string | Required | enum: ["BUY","SELL"] | 买卖方向。BUY 买入，SELL 卖出。  
-type | string | Optional | enum: ["LIMIT","MARKET"]  
-default: "LIMIT" | 订单类型。LIMIT 限价单，MARKET 市价单。  
-time_in_force | string | Required | enum: ["GTC","POC","IOC","FOK"] | 限价单支持 GTC（持续有效）和 POC（只做挂单）。市价单支持 IOC（立即成交并取消剩余部分）和 FOK（全部成交或取消）。  
-qty | string | Optional |  | 委托份额。限价单和市价卖单必填，须大于 0 且不超过 1000000，满足 min_size 和 lot_size。市价买单忽略此字段。  
-quote_qty | string | Optional |  | 市价买单必填，单位为 USDC。金额不超过 1000000，向下截断至一位小数后须大于 0。  
-price | string | Optional |  | 每份限价，限价单必填。须大于 0、小于 1，且为 tick_size 的整数倍。市价单忽略此字段。  
-text | string | Optional | maxLength: 64  
-pattern: "^[a-zA-Z0-9_-]*$" | 用户自定义订单号。仅支持英文字母、数字、下划线和短横线。留空时使用系统订单号。  
+order_id | string | Required |  | 订单号  
+text | string | Required |  | 用户自定义订单号  
       
     
     {
-      "symbol": "string",
-      "outcome": "YES",
-      "side": "BUY",
-      "type": "LIMIT",
-      "time_in_force": "GTC",
-      "qty": "string",
-      "quote_qty": "string",
-      "price": "string",
+      "order_id": "string",
       "text": "string"
     }
     
@@ -1868,9 +1859,9 @@ CrossexFundAsset |
     
     
 
-##  CrossexPredictionOrder
+##  CrossexFundAccountBook
 
-CrossexPredictionOrder
+CrossexFundAccountBook
 
 类型 | 约束  
 ---|---  
@@ -1881,56 +1872,28 @@ object |
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
 user_id | integer(int64) | Optional |  | 用户ID  
-order_id | integer(int64) | Optional |  | 订单号  
-text | string | Optional |  | 用户自定义订单号  
+id | string | Optional |  | 流水ID  
+business_id | string | Optional |  | 关联业务ID  
+coin | string | Optional |  | 币种  
 symbol | string | Optional |  | 市场标识  
-outcome | string | Optional |  | 结果方向（YES、NO）  
-side | string | Optional |  | 买卖方向（BUY、SELL）  
-type | string | Optional |  | 订单类型（LIMIT、MARKET）  
-attribute | string | Optional |  | 订单属性（COMMON为普通订单，PREDICTION_SETTLEMENT为结算订单）  
-qty | string | Optional |  | 委托份额  
-quote_qty | string | Optional |  | 市价买入金额  
-price | string | Optional |  | 委托价格  
-executed_qty | string | Optional |  | 累计成交份额  
-executed_avg_price | string | Optional |  | 成交均价  
-executed_amount | string | Optional |  | 累计成交金额  
-time_in_force | string | Optional |  | 订单有效方式  
-state | string | Optional |  | 订单状态（NEW、OPEN、PARTIALLY_FILLED、FILLED、CANCELLED、REJECT、FAIL）  
-reason | string | Optional |  | 订单状态原因  
-last_executed_qty | string | Optional |  | 最近一次成交份额  
-last_executed_price | string | Optional |  | 最近一次成交价格  
-last_executed_amount | string | Optional |  | 最近一次成交金额  
-fee | string | Optional |  | 手续费  
-fee_coin | string | Optional |  | 手续费币种  
+statement_type | string | Optional |  | 流水类型  
+exchange_type | string | Optional |  | 交易所  
+balance | string | Optional |  | 变动后余额  
+change | string | Optional |  | 变动金额  
 create_time | integer(int64) | Optional |  | 创建时间（毫秒）  
-update_time | integer(int64) | Optional |  | 更新时间（毫秒）  
       
     
     {
       "user_id": 0,
-      "order_id": 0,
-      "text": "string",
+      "id": "string",
+      "business_id": "string",
+      "coin": "string",
       "symbol": "string",
-      "outcome": "string",
-      "side": "string",
-      "type": "string",
-      "attribute": "string",
-      "qty": "string",
-      "quote_qty": "string",
-      "price": "string",
-      "executed_qty": "string",
-      "executed_avg_price": "string",
-      "executed_amount": "string",
-      "time_in_force": "string",
-      "state": "string",
-      "reason": "string",
-      "last_executed_qty": "string",
-      "last_executed_price": "string",
-      "last_executed_amount": "string",
-      "fee": "string",
-      "fee_coin": "string",
-      "create_time": 0,
-      "update_time": 0
+      "statement_type": "string",
+      "exchange_type": "string",
+      "balance": "string",
+      "change": "string",
+      "create_time": 0
     }
     
     
@@ -1958,4 +1921,63 @@ balance | string | Optional |  | 总余额
       "coin": "string",
       "available_balance": "string",
       "balance": "string"
+    }
+    
+    
+
+##  CrossexPredictionPosition
+
+CrossexPredictionPosition
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+position_id | integer(int64) | Optional |  | 仓位ID  
+user_id | integer(int64) | Optional |  | 用户ID  
+symbol | string | Optional |  | 市场标识  
+outcome | string | Optional |  | 结果方向  
+asset_id | string | Optional |  | 结果资产ID  
+position_qty | string | Optional |  | 持仓份额  
+position_value | string | Optional |  | 持仓价值  
+upnl | string | Optional |  | 未实现盈亏  
+upnl_rate | string | Optional |  | 未实现盈亏率  
+entry_price | string | Optional |  | 开仓均价  
+last_price | string | Optional |  | 最新价格  
+fee | string | Optional |  | 手续费  
+closed_pnl | string | Optional |  | 已平仓盈亏  
+closed_pnl_rate | string | Optional |  | 已平仓盈亏率  
+closed_avg_price | string | Optional |  | 平仓均价  
+max_position_qty | string | Optional |  | 最大持仓份额  
+closed_qty | string | Optional |  | 已平仓份额  
+closed_value | string | Optional |  | 已平仓金额  
+create_time | integer(int64) | Optional |  | 创建时间（毫秒）  
+update_time | integer(int64) | Optional |  | 更新时间（毫秒）  
+      
+    
+    {
+      "position_id": 0,
+      "user_id": 0,
+      "symbol": "string",
+      "outcome": "string",
+      "asset_id": "string",
+      "position_qty": "string",
+      "position_value": "string",
+      "upnl": "string",
+      "upnl_rate": "string",
+      "entry_price": "string",
+      "last_price": "string",
+      "fee": "string",
+      "closed_pnl": "string",
+      "closed_pnl_rate": "string",
+      "closed_avg_price": "string",
+      "max_position_qty": "string",
+      "closed_qty": "string",
+      "closed_value": "string",
+      "create_time": 0,
+      "update_time": 0
     }

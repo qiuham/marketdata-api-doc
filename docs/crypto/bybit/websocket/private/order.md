@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/websocket/private/order
 api_type: WebSocket
-updated_at: 2026-12-23 18:57:48.557650
+updated_at: 2026-12-24 18:58:39.531263
 ---
 
 # Order
@@ -44,6 +44,7 @@ data| array| Object
 
   
 > isLeverage| string| Whether to borrow. `0`: false, `1`: true  
+> isPlp| boolean| Whether Passive Liquidity Protection (PLP) is applied when the order is placed. The value is set at order creation and remains fixed through subsequent amendments.  
 > blockTradeId| string| Block trade ID  
 > symbol| string| Symbol name  
 > price| string| Order price  
@@ -238,6 +239,7 @@ data| array| Object
   * `1`: 是, 槓桿交易
 
   
+> isPlp| boolean| 下單時該訂單是否應用了PLP延遲. 該值在下單後就保持不變了，後續的改單不會更新此值  
 > blockTradeId| string| 大宗交易訂單Id  
 > symbol| string| 合約名稱  
 > price| string| 訂單價格  

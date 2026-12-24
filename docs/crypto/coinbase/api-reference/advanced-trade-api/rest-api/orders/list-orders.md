@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/orders/list-orders
 api_type: Trading
-updated_at: 2026-12-23 19:00:24.808085
+updated_at: 2026-12-24 19:02:22.611919
 ---
 
 # List Orders
@@ -557,178 +557,465 @@ Available options:
 
 `LIQUIDATION`,
 
-`SCALED`
+`SCALED`Orders
 
-order_side
+# List Orders
 
-enum<string>
+Get a list of orders filtered by optional query parameters (`product_ids`, `order_status`, etc.).
 
-default:""
+**Equities:** Set `product_type` to `EQUITY` to return only equity orders. Each equity order includes its time in force in `displayed_order_config` and execution session in `equity_trading_session`.
 
-Only returns the orders matching the specified side (e.g. 'BUY', 'SELL'). By default, returns all sides.
+GET
 
-Available options:
+/
 
-`BUY`,
+api
 
-`SELL`
+/
 
-start_date
+v3
 
-string<RFC3339 Timestamp>
+/
 
-The start date to fetch orders from (inclusive). If provided, only orders created after this date will be returned.
+brokerage
 
-end_date
-
-string<RFC3339 Timestamp>
-
-The end date to fetch orders from (exclusive). If provided, only orders with creation time before this date will be returned.
-
-order_placement_source
-
-enum<string>
-
-default:RETAIL_ADVANCED
-
-Only returns the orders matching this placement source. By default, returns RETAIL_ADVANCED placement source.
-
-Available options:
-
-`UNKNOWN_PLACEMENT_SOURCE`,
-
-`RETAIL_SIMPLE`,
-
-`RETAIL_ADVANCED`,
-
-`RETAIL_ADMIN`,
-
-`RETAIL_RAISE`
-
-contract_expiry_type
-
-enum<string>
-
-default:UNKNOWN_CONTRACT_EXPIRY_TYPE
-
-Only returns the orders matching the contract expiry type. Only applicable if product_type is set to FUTURE.
-
-Available options:
-
-`UNKNOWN_CONTRACT_EXPIRY_TYPE`,
-
-`EXPIRING`,
-
-`PERPETUAL`
-
-asset_filters
-
-string[]
-
-Only returns the orders where the quote, base or underlying asset matches the provided asset filter(s) (e.g. 'BTC').
-
-retail_portfolio_id
-
-string
-
-(Deprecated) Only orders matching this retail portfolio id are returned. Only applicable for legacy keys. CDP keys will default to the key's permissioned portfolio.
-
-limit
-
-integer<int32>
-
-The number of orders to display per page (no default amount). If `has_next` is true, additional pages of orders are available to be fetched. Use the `cursor` parameter to start on a specified page.
-
-cursor
-
-string
-
-For paginated responses, returns all responses that come after this value.
-
-sort_by
-
-enum<string>
-
-default:UNKNOWN_SORT_BY
-
-Sort results by a field, results use unstable pagination. Default is to sort by creation time.
-
-Available options:
-
-`UNKNOWN_SORT_BY`,
-
-`LIMIT_PRICE`,
-
-`LAST_FILL_TIME`,
-
-`LAST_UPDATE_TIME`
-
-user_native_currency
-
-string
-
-(Deprecated) Native currency to fetch order with. Default is `USD`.
-
-use_simplified_total_value_calculation
-
-boolean
-
-default:true
-
-Optional boolean to use simplified total value calculation. Default is true.
-
-proof_token
-
-string
-
-Optional proof token for 2FA validation when accessing transaction history (EU SCA compliance).
-
-#### Response
-
-A successful response.
+/
 
 orders
 
-object[]
+/
 
-required
+historical
 
-A list of orders matching the query.
+/
 
-has_next
+batch
 
-boolean
+List Orders
+    
+    
+    curl --request GET \
+      --url https://api.coinbase.com/api/v3/brokerage/orders/historical/batch \
+      --header 'Authorization: Bearer <token>'
+    
+    
+    import requests
+    
+    url = "https://api.coinbase.com/api/v3/brokerage/orders/historical/batch"
+    
+    headers = {"Authorization": "Bearer <token>"}
+    
+    response = requests.get(url, headers=headers)
+    
+    print(response.text)
+    
+    
+    const options = {method: 'GET', headers: {Authorization: 'Bearer <token>'}};
+    
+    fetch('https://api.coinbase.com/api/v3/brokerage/orders/historical/batch', options)
+      .then(res => res.json())
+      .then(res => console.log(res))
+      .catch(err => console.error(err));
+    
+    
+    <?php
+    
+    $curl = curl_init();
+    
+    curl_setopt_array($curl, [
+      CURLOPT_URL => "https://api.coinbase.com/api/v3/brokerage/orders/historical/batch",
+      CURLOPT_RETURNTRANSFER => true,
+      CURLOPT_ENCODING => "",
+      CURLOPT_MAXREDIRS => 10,
+      CURLOPT_TIMEOUT => 30,
+      CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+      CURLOPT_CUSTOMREQUEST => "GET",
+      CURLOPT_HTTPHEADER => [
+        "Authorization: Bearer <token>"
+      ],
+    ]);
+    
+    $response = curl_exec($curl);
+    $err = curl_error($curl);
+    
+    curl_close($curl);
+    
+    if ($err) {
+      echo "cURL Error #:" . $err;
+    } else {
+      echo $response;
+    }
+    
+    
+    package main
+    
+    import (
+    	"fmt"
+    	"net/http"
+    	"io"
+    )
+    
+    func main() {
+    
+    	url := "https://api.coinbase.com/api/v3/brokerage/orders/historical/batch"
+    
+    	req, _ := http.NewRequest("GET", url, nil)
+    
+    	req.Header.Add("Authorization", "Bearer <token>")
+    
+    	res, _ := http.DefaultClient.Do(req)
+    
+    	defer res.Body.Close()
+    	body, _ := io.ReadAll(res.Body)
+    
+    	fmt.Println(string(body))
+    
+    }
+    
+    
+    HttpResponse<String> response = Unirest.get("https://api.coinbase.com/api/v3/brokerage/orders/historical/batch")
+      .header("Authorization", "Bearer <token>")
+      .asString();
+    
+    
+    require 'uri'
+    require 'net/http'
+    
+    url = URI("https://api.coinbase.com/api/v3/brokerage/orders/historical/batch")
+    
+    http = Net::HTTP.new(url.host, url.port)
+    http.use_ssl = true
+    
+    request = Net::HTTP::Get.new(url)
+    request["Authorization"] = 'Bearer <token>'
+    
+    response = http.request(request)
+    puts response.read_body
+    
+    
+    {
+      "orders": [
+        {
+          "order_id": "0000-000000-000000",
+          "product_id": "BTC-USD",
+          "user_id": "2222-000000-000000",
+          "order_configuration": {
+            "market_market_ioc": {
+              "quote_size": "10.00",
+              "base_size": "0.001",
+              "currency_size": {
+                "value": "1.23",
+                "currency": "BTC"
+              }
+            },
+            "market_market_fok": {
+              "quote_size": "10.00",
+              "base_size": "0.001"
+            },
+            "sor_limit_ioc": {
+              "quote_size": "10.00",
+              "base_size": "0.001",
+              "limit_price": "10000.00"
+            },
+            "limit_limit_gtc": {
+              "quote_size": "10.00",
+              "base_size": "0.001",
+              "limit_price": "10000.00",
+              "post_only": false,
+              "currency_size": {
+                "value": "1.23",
+                "currency": "BTC"
+              }
+            },
+            "limit_limit_gtd": {
+              "quote_size": "10.00",
+              "base_size": "0.001",
+              "limit_price": "10000.00",
+              "end_time": "2021-05-31T09:59:59Z",
+              "post_only": false,
+              "currency_size": {
+                "value": "1.23",
+                "currency": "BTC"
+              }
+            },
+            "limit_limit_fok": {
+              "quote_size": "10.00",
+              "base_size": "0.001",
+              "limit_price": "10000.00"
+            },
+            "twap_limit_gtd": {
+              "quote_size": "10.00",
+              "base_size": "0.001",
+              "start_time": "2021-05-31T07:59:59Z",
+              "end_time": "2021-05-31T09:59:59Z",
+              "limit_price": "10000.00",
+              "number_buckets": "5",
+              "bucket_size": "2.00",
+              "bucket_duration": "300s"
+            },
+            "stop_limit_stop_limit_gtc": {
+              "base_size": "0.001",
+              "limit_price": "10000.00",
+              "stop_price": "20000.00",
+              "stop_direction": "20000.00"
+            },
+            "stop_limit_stop_limit_gtd": {
+              "base_size": 0.001,
+              "limit_price": "10000.00",
+              "stop_price": "20000.00",
+              "end_time": "2021-05-31T09:59:59Z",
+              "stop_direction": "20000.00"
+            },
+            "trigger_bracket_gtc": {
+              "base_size": 0.001,
+    order_side
+    
+    enum<string>
+    
+    default:""
+    
+    Only returns the orders matching the specified side (e.g. 'BUY', 'SELL'). By default, returns all sides.
+    
+    Available options: 
+    
+    BUY, 
+    
+    SELL 
+    
+    start_date
+    
+    string<RFC3339 Timestamp>
+    
+    The start date to fetch orders from (inclusive). If provided, only orders created after this date will be returned.
+    
+    end_date
+    
+    string<RFC3339 Timestamp>
+    
+    The end date to fetch orders from (exclusive). If provided, only orders with creation time before this date will be returned.
+    
+    order_placement_source
+    
+    enum<string>
+    
+    default:RETAIL_ADVANCED
+    
+    Only returns the orders matching this placement source. By default, returns RETAIL_ADVANCED placement source.
+    
+    Available options: 
+    
+    UNKNOWN_PLACEMENT_SOURCE, 
+    
+    RETAIL_SIMPLE, 
+    
+    RETAIL_ADVANCED, 
+    
+    RETAIL_ADMIN, 
+    
+    RETAIL_RAISE 
+    
+    contract_expiry_type
+    
+    enum<string>
+    
+    default:UNKNOWN_CONTRACT_EXPIRY_TYPE
+    
+    Only returns the orders matching the contract expiry type. Only applicable if product_type is set to FUTURE.
+    
+    Available options: 
+    
+    UNKNOWN_CONTRACT_EXPIRY_TYPE, 
+    
+    EXPIRING, 
+    
+    PERPETUAL 
+    
+    asset_filters
+    
+    string[]
+    
+    Only returns the orders where the quote, base or underlying asset matches the provided asset filter(s) (e.g. 'BTC').
+    
+    retail_portfolio_id
+    
+    string
+    
+    (Deprecated) Only orders matching this retail portfolio id are returned. Only applicable for legacy keys. CDP keys will default to the key's permissioned portfolio.
+    
+    limit
+    
+    integer<int32>
+    
+    The number of orders to display per page (no default amount). If has_next is true, additional pages of orders are available to be fetched. Use the cursor parameter to start on a specified page.
+    
+    cursor
+    
+    string
+    
+    For paginated responses, returns all responses that come after this value.
+    
+    sort_by
+    
+    enum<string>
+    
+    default:UNKNOWN_SORT_BY
+    
+    Sort results by a field, results use unstable pagination. Default is to sort by creation time.
+    
+    Available options: 
+    
+    UNKNOWN_SORT_BY, 
+    
+    LIMIT_PRICE, 
+    
+    LAST_FILL_TIME, 
+    
+    LAST_UPDATE_TIME 
+    
+    user_native_currency
+    
+    string
+    
+    (Deprecated)  Native currency to fetch order with. Default is USD.
+    
+    use_simplified_total_value_calculation
+    
+    boolean
+    
+    default:true
+    
+    Optional boolean to use simplified total value calculation. Default is true.
+    
+    proof_token
+    
+    string
+    
+    Optional proof token for 2FA validation when accessing transaction history (EU SCA compliance).
+    
+    #### Response
+    
+    A successful response.
+    
+    orders
+    
+    object[]
+    
+    required
+    
+    A list of orders matching the query.
 
-required
-
-Whether there are additional pages for this query.
-
-Example:
-
-`true`
-
-sequence
-
-string<int64>
-
-(Deprecated) The sequence of the db at which this state was read.
-
-cursor
-
-string
-
-For paginated responses, returns all responses that come after this value.
-
-Example:
-
-`"789100"`
-
-proof_token_required
-
-boolean
-
-Indicates that a valid proof token is required to access this data (EU SCA compliance).
-
-Example:
-
-`true`
+    has_next
+    
+    boolean
+    
+    required
+    
+    Whether there are additional pages for this query.
+    
+    Example:
+    
+    true
+    
+    sequence
+    
+    string<int64>
+    
+              "limit_price": "10000.00",
+              "stop_trigger_price": "20000.00"
+            },
+            "trigger_bracket_gtd": {
+              "base_size": 0.001,
+              "limit_price": "10000.00",
+              "stop_trigger_price": "20000.00",
+              "end_time": "2021-05-31T09:59:59Z"
+            },
+            "scaled_limit_gtc": {
+              "orders": [
+                {
+                  "quote_size": "10.00",
+                  "base_size": "0.001",
+                  "limit_price": "10000.00",
+                  "post_only": false,
+                  "currency_size": {
+                    "value": "1.23",
+                    "currency": "BTC"
+                  }
+                }
+              ],
+              "quote_size": "<string>",
+              "base_size": "<string>",
+              "num_orders": 123,
+              "min_price": "<string>",
+              "max_price": "<string>",
+              "price_distribution": "FLAT",
+              "size_distribution": "UNKNOWN_DISTRIBUTION",
+              "size_diff": "<string>",
+              "size_ratio": "<string>"
+            }
+          },
+          "side": "",
+          "client_order_id": "11111-000000-000000",
+          "status": "PENDING",
+          "created_time": "2021-05-31T09:59:59Z",
+          "completion_percentage": "50",
+          "average_filled_price": "50",
+          "number_of_fills": "2",
+          "pending_cancel": true,
+          "size_in_quote": false,
+          "total_fees": "5.00",
+          "size_inclusive_of_fees": false,
+          "total_value_after_fees": "<string>",
+          "time_in_force": "UNKNOWN_TIME_IN_FORCE",
+          "filled_size": "0.001",
+          "fee": "<string>",
+          "filled_value": "10000",
+          "trigger_status": "UNKNOWN_TRIGGER_STATUS",
+          "order_type": "UNKNOWN_ORDER_TYPE",
+          "reject_reason": "REJECT_REASON_UNSPECIFIED",
+          "settled": true,
+          "product_type": "UNKNOWN_PRODUCT_TYPE",
+          "reject_message": "<string>",
+          "cancel_message": "<string>",
+          "order_placement_source": "UNKNOWN_PLACEMENT_SOURCE",
+          "outstanding_hold_amount": "<string>",
+          "is_liquidation": true,
+          "last_fill_time": "<string>",
+          "edit_history": [
+            {
+              "price": "19000.00",
+              "size": "0.001",
+              "replace_accept_timestamp": "<string>"
+            }
+          ],
+          "leverage": "<string>",
+          "margin_type": "",
+          "retail_portfolio_id": "b87a2d3f-8a1e-49b3-a4ea-402d8c389aca",
+          "originating_order_id": "b87a2d3f-8a1e-49b3-a4ea-402d8c389aca",
+          "attached_order_id": "b87a2d3f-8a1e-49b3-a4ea-402d8c389aca",
+          "attached_order_configuration": {
+            "market_market_ioc": {
+              "quote_size": "10.00",
+              "base_size": "0.001",
+              "currency_size": {
+    
+    (Deprecated) The sequence of the db at which this state was read.
+    
+    cursor
+    
+    string
+    
+    For paginated responses, returns all responses that come after this value.
+    
+    Example:
+    
+    "789100"
+    
+    proof_token_required
+    
+    boolean
+    
+    Indicates that a valid proof token is required to access this data (EU SCA compliance).
+    
+    Example:
+    
+    true

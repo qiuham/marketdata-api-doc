@@ -2,15 +2,15 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/crossex/zh_CN
 api_type: Trading
-updated_at: 2026-12-23 19:02:46.572657
+updated_at: 2026-12-24 19:04:45.766552
 ---
 
-# Gate CrossEx API v1.0.10
+# Gate CrossEx API v1.0.11
 
 * Python 
   * Shell 
 
-v1.0.10 · Stable
+v1.0.11 · Stable
 
 
 API 全面支持跨所账户核心能力，覆盖资金划转、查询、交易、账户信息更改、订阅及推送等全流程操作。
@@ -72,6 +72,14 @@ DANGER
 即使您提交问题，也不应向客服或他人提交 API key 信息，否则将存在严重的资产风险。如果已经意外泄露，请删除现有 API 并重新创建。
 
 #  更新日志
+
+**v1.0.11**
+
+2026-12-23
+
+  * `GET /crossex/prediction/rule/symbols` 现需签名认证，请在请求头中提供 `KEY`、`Timestamp` 和 `SIGN`。
+  * `POST /crossex/transfers` 支持现货账户（`SPOT`）与预测市场账户（`CROSSEX_FUND`）之间的 USDC 双向划转。`from` 和 `to` 分别指定转出和转入账户。
+  * `GET /crossex/transfers` 返回的预测市场划转记录中，`from_account_type` 或 `to_account_type` 可为 `CROSSEX_FUND`。
 
 **v1.0.10**
 
@@ -522,6 +530,7 @@ CrossEx无法在交易所维护期间为你执行挂单，针对此类异常，�
 ---|---|---  
 `COMMON_PARAM_BIND_ERROR` | Invalid Parameter, please check api doc | 检查请求字段名、字段类型和 JSON 格式；对照接口文档修正参数后再试  
 `COMMON_MISSING_PARAM_ERROR` | Missing Parameter, please check api doc | 对照接口文档补齐必填参数；特别检查请求体、路径参数和查询参数是否遗漏  
+`COMMON_START_END_TIME_ERROR` | The startTime must be less than the endTime | 查询开始时间晚于结束时间。请确保 `from` 不大于 `to`  
 `TRADE_UNSUPPORTED_OPERATION` | This operation is not currently supported | 当前交易所、业务类型或接口组合不支持该操作；确认三者匹配后再请求  
 `NOT_BEST_ACCOUNT_ROUTER` | Your order was not executed. All trading channels are currently busy. Consider reducing the order amount, selecting a different exchange symbol, or trying again later. | 交易通道繁忙；减小订单、切换交易所 symbol，或稍后重试  
 `TRADE_ASSET_NOT_EXISTS_ERROR` | Asset is not exists | 账户中没有对应资产；先初始化资产或转入该币种  
@@ -580,6 +589,7 @@ CrossEx无法在交易所维护期间为你执行挂单，针对此类异常，�
 `TRADE_INVALID_SIDE` | Invalid side | side 只能使用接口支持的买卖方向  
 `TRADE_INVALID_ORDER_TYPE` | Invalid order_type | 改用当前业务和交易所支持的订单类型  
 `TRADE_INVALID_TIME_IN_FORCE` | Invalid time_in_force | time_in_force 必须与订单类型匹配；例如市价单不要使用 POC  
+`TRADE_INVALID_PREDICTION_TIME_IN_FORCE` | time_in_force is required; LIMIT supports GTC/POC, MARKET supports IOC/FOK | 预测市场下单必须指定 `time_in_force`。限价单（`LIMIT`）支持 `GTC` 或 `POC`，市价单（`MARKET`）支持 `IOC` 或 `FOK`  
 `TRADE_INVALID_POC` | Market order timeInForce can't be POC | 市价单不能使用 POC，请改用支持的 time_in_force  
 `TRADE_INVALID_ORDER_QTY` | Invalid qty | qty 必须是大于 0 的合法数字，并符合币对精度要求  
 `TRADE_INVALID_QUOTE_ORDER_QTY` | Invalid quote_qty | quote_qty 必须是大于 0 的合法数字  
@@ -1340,6 +1350,29 @@ _资金划转_
   * 划转任意一侧为 `CROSSEX_HYPERLIQUID`时, 另一侧只能为`SPOT`, coin只支持USDC
   * 划转任意一侧为 `CROSSEX_LIGHTER`时, 另一侧只能为`SPOT`, coin只支持USDC
   * 划转任意一侧为 `CROSSEX_ASTER` 时，另一侧必须为 `SPOT`，币种只支持 USDT
+  * 预测市场账户（`CROSSEX_FUND`）仅支持与现货账户（`SPOT`）双向划转 USDC。转入预测市场账户时，`from` 填 `SPOT`，`to` 填 `CROSSEX_FUND`。转出时对调两者。
+
+**从现货账户转入预测市场账户**
+    
+    
+    {
+      "coin": "USDC",
+      "amount": "20",
+      "from": "SPOT",
+      "to": "CROSSEX_FUND"
+    }
+    
+
+**从预测市场账户转回现货账户**
+    
+    
+    {
+      "coin": "USDC",
+      "amount": "20",
+      "from": "CROSSEX_FUND",
+      "to": "SPOT"
+    }
+    
 
 ### 参数
 
@@ -1348,18 +1381,10 @@ _资金划转_
 body | body | CrossexTransferRequest | 否 |   
 coin | body | string | 是 | 币种  
 amount | body | string | 是 | 转账数量  
-from | body | string | 是 | 转出账户: CROSSEX_BINANCE, CROSSEX_OKX, CROSSEX_GATE, CROSSEX_BYBIT, CROSSEX_KRAKEN, CROSSEX_HYPERLIQUID, CROSSEX_DERIBIT, CROSSEX_LIGHTER, CROSSEX_ASTER, CROSSEX, SPOT  
-  
-to | body | string | 是 | 转入账户: CROSSEX_BINANCE, CROSSEX_OKX, CROSSEX_GATE, CROSSEX_BYBIT, CROSSEX_KRAKEN, CROSSEX_HYPERLIQUID, CROSSEX_DERIBIT, CROSSEX_LIGHTER, CROSSEX_ASTER, CROSSEX, SPOT  
-  
+from | body | string | 是 | 转出账户: CROSSEX_BINANCE, CROSSEX_OKX, CROSSEX_GATE, CROSSEX_BYBIT, CROSSEX_KRAKEN, CROSSEX_HYPERLIQUID, CROSSEX_DERIBIT, CROSSEX_LIGHTER, CROSSEX_ASTER, CROSSEX_FUND, CROSSEX, SPOT  
+to | body | string | 是 | 转入账户: CROSSEX_BINANCE, CROSSEX_OKX, CROSSEX_GATE, CROSSEX_BYBIT, CROSSEX_KRAKEN, CROSSEX_HYPERLIQUID, CROSSEX_DERIBIT, CROSSEX_LIGHTER, CROSSEX_ASTER, CROSSEX_FUND, CROSSEX, SPOT  
 text | body | string | 否 | 用户自定义id  
   
-####  详细描述
-
-** from**: 转出账户: CROSSEX_BINANCE, CROSSEX_OKX, CROSSEX_GATE, CROSSEX_BYBIT, CROSSEX_KRAKEN, CROSSEX_HYPERLIQUID, CROSSEX_DERIBIT, CROSSEX_LIGHTER, CROSSEX_ASTER, CROSSEX, SPOT  
-
-** to**: 转入账户: CROSSEX_BINANCE, CROSSEX_OKX, CROSSEX_GATE, CROSSEX_BYBIT, CROSSEX_KRAKEN, CROSSEX_HYPERLIQUID, CROSSEX_DERIBIT, CROSSEX_LIGHTER, CROSSEX_ASTER, CROSSEX, SPOT  
-
 ####  请求体结构
 
 资金划转请求体
@@ -1374,8 +1399,8 @@ CrossexTransferRequest | required: ["amount","from","coin","to"]
 ---|---|---|---|---  
 coin | string | Required |  | 币种  
 amount | string | Required |  | 转账数量  
-from | string | Required |  | 转出账户: CROSSEX_BINANCE, CROSSEX_OKX, CROSSEX_GATE, CROSSEX_BYBIT, CROSSEX_KRAKEN, CROSSEX_HYPERLIQUID, CROSSEX_DERIBIT, CROSSEX_LIGHTER, CROSSEX_ASTER, CROSSEX, SPOT  
-to | string | Required |  | 转入账户: CROSSEX_BINANCE, CROSSEX_OKX, CROSSEX_GATE, CROSSEX_BYBIT, CROSSEX_KRAKEN, CROSSEX_HYPERLIQUID, CROSSEX_DERIBIT, CROSSEX_LIGHTER, CROSSEX_ASTER, CROSSEX, SPOT  
+from | string | Required |  | 转出账户: CROSSEX_BINANCE, CROSSEX_OKX, CROSSEX_GATE, CROSSEX_BYBIT, CROSSEX_KRAKEN, CROSSEX_HYPERLIQUID, CROSSEX_DERIBIT, CROSSEX_LIGHTER, CROSSEX_ASTER, CROSSEX_FUND, CROSSEX, SPOT  
+to | string | Required |  | 转入账户: CROSSEX_BINANCE, CROSSEX_OKX, CROSSEX_GATE, CROSSEX_BYBIT, CROSSEX_KRAKEN, CROSSEX_HYPERLIQUID, CROSSEX_DERIBIT, CROSSEX_LIGHTER, CROSSEX_ASTER, CROSSEX_FUND, CROSSEX, SPOT  
 text | string | Optional |  | 用户自定义id  
   
 ### 返回
@@ -1534,8 +1559,8 @@ object | required: ["id","text","create_time","update_time","status","from_accou
 ---|---|---|---|---  
 id | string | Required |  | 订单 ID  
 text | string | Required |  | 客户自定义Id  
-from_account_type | string | Required |  | 转出账户（CROSSEX_BINANCE, CROSSEX_OKX, CROSSEX_GATE, CROSSEX_BYBIT, CROSSEX_KRAKEN, CROSSEX_HYPERLIQUID, CROSSEX_DERIBIT, CROSSEX_LIGHTER, CROSSEX_ASTER, CROSSEX, SPOT）  
-to_account_type | string | Required |  | 转入账户（CROSSEX_BINANCE, CROSSEX_OKX, CROSSEX_GATE, CROSSEX_BYBIT, CROSSEX_KRAKEN, CROSSEX_HYPERLIQUID, CROSSEX_DERIBIT, CROSSEX_LIGHTER, CROSSEX_ASTER, CROSSEX, SPOT）  
+from_account_type | string | Required |  | 转出账户（CROSSEX_BINANCE, CROSSEX_OKX, CROSSEX_GATE, CROSSEX_BYBIT, CROSSEX_KRAKEN, CROSSEX_HYPERLIQUID, CROSSEX_DERIBIT, CROSSEX_LIGHTER, CROSSEX_ASTER, CROSSEX_FUND, CROSSEX, SPOT）  
+to_account_type | string | Required |  | 转入账户（CROSSEX_BINANCE, CROSSEX_OKX, CROSSEX_GATE, CROSSEX_BYBIT, CROSSEX_KRAKEN, CROSSEX_HYPERLIQUID, CROSSEX_DERIBIT, CROSSEX_LIGHTER, CROSSEX_ASTER, CROSSEX_FUND, CROSSEX, SPOT）  
 coin | string | Required |  | 币种  
 amount | string | Required |  | 转账数量，发起请求转账的数量  
 actual_receive | string | Optional |  | 真实到帐金额（当 status = SUCCESS 时有值，其余状态时为空）  
@@ -7223,7 +7248,7 @@ WARNING
 
 预测市场以 USDC 计价。先查询交易规则，使用 symbol 选择市场，使用 outcome 选择结果，再用 side 指定买入或卖出。 例如，买入 NO 表示买入 no_outcome 对应的份额，卖出 YES 表示卖出已持有的 yes_outcome 份额。
 
-##  查询预测市场交易规则
+##  查询预测市场交易规则🔒 需要认证
 
 GET`/crossex/prediction/rule/symbols`
 
@@ -7286,13 +7311,18 @@ fee_type | string | Optional |  | 费用类型
 start_time | integer(int64) | Optional |  | 市场开始时间（毫秒）  
 end_time | integer(int64) | Optional |  | 市场结束时间（毫秒）  
   
-该请求不需要认证 
+WARNING
+
+该请求需要 API key 和 secret 认证
 
 示例代码
     
     
     # coding: utf-8
     import requests
+    import time
+    import hashlib
+    import hmac
     
     host = "https://api.gateio.ws"
     prefix = "/api/v4"
@@ -7300,14 +7330,31 @@ end_time | integer(int64) | Optional |  | 市场结束时间（毫秒）
     
     url = '/crossex/prediction/rule/symbols'
     query_param = ''
+    # `gen_sign` 的实现参考认证一章
+    sign_headers = gen_sign('GET', prefix + url, query_param)
+    headers.update(sign_headers)
     r = requests.request('GET', host + prefix + url, headers=headers)
     print(r.json())
     
     
     
     
-    curl -X GET https://api.gateio.ws/api/v4/crossex/prediction/rule/symbols \
-      -H 'Accept: application/json'
+    key="YOUR_API_KEY"
+    secret="YOUR_API_SECRET"
+    host="https://api.gateio.ws"
+    prefix="/api/v4"
+    method="GET"
+    url="/crossex/prediction/rule/symbols"
+    query_param=""
+    body_param=''
+    timestamp=$(date +%s)
+    body_hash=$(printf "$body_param" | openssl sha512 | awk '{print $NF}')
+    sign_string="$method\n$prefix$url\n$query_param\n$body_hash\n$timestamp"
+    sign=$(printf "$sign_string" | openssl sha512 -hmac "$secret" | awk '{print $NF}')
+    
+    full_url="$host$prefix$url"
+    curl -X $method $full_url \
+        -H "Timestamp: $timestamp" -H "KEY: $key" -H "SIGN: $sign"
     
     
 
@@ -9548,8 +9595,8 @@ object | required: ["amount","from","coin","to"]
 ---|---|---|---|---  
 coin | string | Required |  | 币种  
 amount | string | Required |  | 转账数量  
-from | string | Required |  | 转出账户: CROSSEX_BINANCE, CROSSEX_OKX, CROSSEX_GATE, CROSSEX_BYBIT, CROSSEX_KRAKEN, CROSSEX_HYPERLIQUID, CROSSEX_DERIBIT, CROSSEX_LIGHTER, CROSSEX_ASTER, CROSSEX, SPOT  
-to | string | Required |  | 转入账户: CROSSEX_BINANCE, CROSSEX_OKX, CROSSEX_GATE, CROSSEX_BYBIT, CROSSEX_KRAKEN, CROSSEX_HYPERLIQUID, CROSSEX_DERIBIT, CROSSEX_LIGHTER, CROSSEX_ASTER, CROSSEX, SPOT  
+from | string | Required |  | 转出账户: CROSSEX_BINANCE, CROSSEX_OKX, CROSSEX_GATE, CROSSEX_BYBIT, CROSSEX_KRAKEN, CROSSEX_HYPERLIQUID, CROSSEX_DERIBIT, CROSSEX_LIGHTER, CROSSEX_ASTER, CROSSEX_FUND, CROSSEX, SPOT  
+to | string | Required |  | 转入账户: CROSSEX_BINANCE, CROSSEX_OKX, CROSSEX_GATE, CROSSEX_BYBIT, CROSSEX_KRAKEN, CROSSEX_HYPERLIQUID, CROSSEX_DERIBIT, CROSSEX_LIGHTER, CROSSEX_ASTER, CROSSEX_FUND, CROSSEX, SPOT  
 text | string | Optional |  | 用户自定义id  
       
     

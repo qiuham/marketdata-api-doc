@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/device/vibrateLong
 api_type: Guide
-updated_at: 2026-12-23 18:48:52.932036
+updated_at: 2026-12-24 18:48:41.170657
 ---
 
 # bn.vibrateLong

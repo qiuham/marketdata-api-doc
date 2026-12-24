@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#affiliate-request-validation-and-incentive-model-check
 anchor_id: affiliate-request-validation-and-incentive-model-check
 api_type: API
-updated_at: 2026-12-23 19:03:36.692100
+updated_at: 2026-12-24 19:05:39.270431
 ---
 
 # Request validation and incentive model check

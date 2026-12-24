@@ -2,10 +2,22 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/common/binance-link/change-log
 api_type: Changelog
-updated_at: 2026-12-23 18:43:27.485621
+updated_at: 2026-12-24 18:43:02.465650
 ---
 
 # Change Log
+
+## 2026-12-24
+
+- **KYC SaaS** — Request signing requirements are upgraded for greater security.
+  - All KYC SaaS endpoints, POST `/bapi/ekyc/v2/public/ekyc/customer/*`, now require the request
+    headers `X-Timestamp` (milliseconds since epoch) and `X-Nonce` (unique per request).
+  - `X-SHA2-Signature` is now the HMAC-SHA256 of `X-Timestamp` + `.` + `X-Nonce` + `.` + the request
+    body.
+  - Webhook signing is unchanged.
+  - See [API request signing](/products/kyc-saas/basics/2.request-signing).
+
+---
 
 ## 2026-12-17
 
@@ -575,6 +587,18 @@ updated_at: 2026-12-23 18:43:27.485621
 ---
 
 # Change Log
+
+## 2026-12-24
+
+- **KYC SaaS** — Request signing requirements are upgraded for greater security.
+  - All KYC SaaS endpoints, POST `/bapi/ekyc/v2/public/ekyc/customer/*`, now require the request
+    headers `X-Timestamp` (milliseconds since epoch) and `X-Nonce` (unique per request).
+  - `X-SHA2-Signature` is now the HMAC-SHA256 of `X-Timestamp` + `.` + `X-Nonce` + `.` + the request
+    body.
+  - Webhook signing is unchanged.
+  - See [API request signing](/products/kyc-saas/basics/2.request-signing).
+
+---
 
 ## 2026-12-17
 

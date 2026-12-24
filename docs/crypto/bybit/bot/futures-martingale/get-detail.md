@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/bot/futures-martingale/get-detail
 api_type: REST
-updated_at: 2026-12-23 18:56:09.705655
+updated_at: 2026-12-24 18:56:17.899578
 ---
 
 # Get Martingale Bot Detail

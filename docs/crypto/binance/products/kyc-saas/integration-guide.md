@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/kyc-saas/integration-guide
 api_type: Guide
-updated_at: 2026-12-23 18:32:19.946292
+updated_at: 2026-12-24 18:31:25.219270
 ---
 
 # Binance Link KYC SaaS — Integration Guideline
@@ -135,7 +135,8 @@ There is no separate KYC SaaS test environment — see [section 13](#13-readines
 - All request parameters are passed **in the request body**, as a JSON object or array.
 - All endpoints are `POST`.
 - All endpoints return either a JSON object or array.
-- All endpoints require a valid `X-SHA2-Signature` header.
+- All endpoints require a valid `X-SHA2-Signature` header, together with `X-Timestamp` and `X-Nonce`
+  (see [section 5](#5-authentication--request-signing)).
 - All endpoints must be called from **allowlisted IP addresses**, otherwise you receive HTTP `403`.
 
 :::warning
@@ -143,7 +144,9 @@ There is no separate KYC SaaS test environment — see [section 13](#13-readines
 **KYC SaaS does not use the main Binance signing scheme.** It is a different base endpoint, a
 different signature algorithm, and a different header. Nothing from
 [CAAS API basics](/products/caas/basics/1.base-urls) applies here — no `X-MBX-APIKEY`, no
-`signature` query parameter, no `timestamp` or `recvWindow`.
+`signature` query parameter, no `recvWindow`. The timestamp and nonce go in the `X-Timestamp` and
+`X-Nonce` headers and are part of the signed string (see
+[section 5](#5-authentication--request-signing)).
 
 :::
 
@@ -153,9 +156,14 @@ different signature algorithm, and a different header. Nothing from
 
 1. Send the KYC data in the request body as JSON.
 2. Convert the request body to a **JSON string**.
-3. Sign that string with **HmacSHA256** using your secret key.
-4. Put the result in the `X-SHA2-Signature` request header.
-5. Send the **same JSON string** you signed as the request body.
+3. Generate `X-Timestamp` (milliseconds since epoch) and a new `X-Nonce` for this request.
+4. Sign `X-Timestamp + "." + X-Nonce + "." + body` with **HmacSHA256** using your secret key.
+5. Put the result in the `X-SHA2-Signature` request header, and send `X-Timestamp` and `X-Nonce` as
+   headers too.
+6. Send the **same JSON string** you signed as the request body.
+
+`X-Timestamp` must be within 300 seconds of the server time, and each request needs a new `X-Nonce`.
+See [API request signing](/products/kyc-saas/basics/2.request-signing).
 
 :::warning
 
@@ -317,6 +325,7 @@ with a small number of real customers before onboarding at volume.
 - [ ] A signed `Check KYC Status` call succeeds.
 - [ ] Calling from a non-allowlisted IP returns `403`, confirming the allowlist is active.
 - [ ] A deliberately reformatted body is rejected, confirming you sign what you send.
+- [ ] Calls carry `X-Timestamp` and `X-Nonce`, and the signature covers `timestamp.nonce.body`.
 
 #### Verification flow
 
@@ -473,7 +482,8 @@ There is no separate KYC SaaS test environment — see [section 13](#13-readines
 - All request parameters are passed **in the request body**, as a JSON object or array.
 - All endpoints are `POST`.
 - All endpoints return either a JSON object or array.
-- All endpoints require a valid `X-SHA2-Signature` header.
+- All endpoints require a valid `X-SHA2-Signature` header, together with `X-Timestamp` and `X-Nonce`
+  (see [section 5](#5-authentication--request-signing)).
 - All endpoints must be called from **allowlisted IP addresses**, otherwise you receive HTTP `403`.
 
 :::warning
@@ -481,7 +491,9 @@ There is no separate KYC SaaS test environment — see [section 13](#13-readines
 **KYC SaaS does not use the main Binance signing scheme.** It is a different base endpoint, a
 different signature algorithm, and a different header. Nothing from
 [CAAS API basics](/products/caas/basics/1.base-urls) applies here — no `X-MBX-APIKEY`, no
-`signature` query parameter, no `timestamp` or `recvWindow`.
+`signature` query parameter, no `recvWindow`. The timestamp and nonce go in the `X-Timestamp` and
+`X-Nonce` headers and are part of the signed string (see
+[section 5](#5-authentication--request-signing)).
 
 :::
 
@@ -491,9 +503,14 @@ different signature algorithm, and a different header. Nothing from
 
 1. Send the KYC data in the request body as JSON.
 2. Convert the request body to a **JSON string**.
-3. Sign that string with **HmacSHA256** using your secret key.
-4. Put the result in the `X-SHA2-Signature` request header.
-5. Send the **same JSON string** you signed as the request body.
+3. Generate `X-Timestamp` (milliseconds since epoch) and a new `X-Nonce` for this request.
+4. Sign `X-Timestamp + "." + X-Nonce + "." + body` with **HmacSHA256** using your secret key.
+5. Put the result in the `X-SHA2-Signature` request header, and send `X-Timestamp` and `X-Nonce` as
+   headers too.
+6. Send the **same JSON string** you signed as the request body.
+
+`X-Timestamp` must be within 300 seconds of the server time, and each request needs a new `X-Nonce`.
+See [API request signing](/products/kyc-saas/basics/2.request-signing).
 
 :::warning
 
@@ -655,6 +672,7 @@ with a small number of real customers before onboarding at volume.
 - [ ] A signed `Check KYC Status` call succeeds.
 - [ ] Calling from a non-allowlisted IP returns `403`, confirming the allowlist is active.
 - [ ] A deliberately reformatted body is rejected, confirming you sign what you send.
+- [ ] Calls carry `X-Timestamp` and `X-Nonce`, and the signature covers `timestamp.nonce.body`.
 
 #### Verification flow
 

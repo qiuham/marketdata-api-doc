@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/margin-rest/order-groups/create-order-group'
-updated_at: 2026-12-23
+updated_at: 2026-12-24
 ---
 
 # Create Order Group
@@ -71,6 +71,8 @@ paths:
         group are cancelled and no new orders can be placed in it until it is
         reset.
       operationId: CreateMarginOrderGroup
+      parameters:
+        - $ref: '#/components/parameters/InstrumentTypeQuery'
       requestBody:
         required: true
         content:
@@ -99,6 +101,17 @@ paths:
           kalshiAccessSignature: []
           kalshiAccessTimestamp: []
 components:
+  parameters:
+    InstrumentTypeQuery:
+      name: instrument_type
+      in: query
+      required: false
+      description: >-
+        Product of the order or of the order group's orders, `future` (default)
+        or `swap`. Send the same value on every request for that order or group.
+      schema:
+        $ref: '#/components/schemas/InstrumentType'
+      x-go-type-skip-optional-pointer: true
   schemas:
     CreateOrderGroupRequest:
       type: object
@@ -136,9 +149,7 @@ components:
             - $ref: '#/components/schemas/ExchangeIndex'
           default: 0
           deprecated: true
-          description: >-
-            Deprecated: ignored. Perps order groups can hold orders on any
-            market. This field will be removed.
+          description: Deprecated. This field will be removed.
           x-go-type-skip-optional-pointer: true
     CreateOrderGroupResponse:
       type: object
@@ -165,6 +176,18 @@ components:
             removed.
           x-go-type-skip-optional-pointer: true
           x-omitempty: false
+    InstrumentType:
+      type: string
+      enum:
+        - future
+        - swap
+      x-enum-varnames:
+        - InstrumentTypeFuture
+        - InstrumentTypeSwap
+      description: >-
+        Product of the market, `future` (default) for perpetual futures or
+        `swap` for margin event contracts. Requests for margin event contracts
+        must set it.
     FixedPointCount:
       type: string
       description: >-
