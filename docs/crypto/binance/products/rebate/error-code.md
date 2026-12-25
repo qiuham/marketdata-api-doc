@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/rebate/error-code
 api_type: Guide
-updated_at: 2026-12-24 18:29:53.598426
+updated_at: 2026-12-25 18:29:47.909815
 ---
 
 # Error Codes

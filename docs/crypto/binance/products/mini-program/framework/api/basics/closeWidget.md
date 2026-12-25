@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/basics/closeWidget
 api_type: Guide
-updated_at: 2026-12-24 18:50:18.267099
+updated_at: 2026-12-25 18:49:39.330540
 ---
 
 # bn.closeWidget

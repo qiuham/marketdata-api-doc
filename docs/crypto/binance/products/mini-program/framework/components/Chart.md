@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/Chart
 api_type: Guide
-updated_at: 2026-12-24 18:45:00.882549
+updated_at: 2026-12-25 18:44:26.985102
 ---
 
 # Chart

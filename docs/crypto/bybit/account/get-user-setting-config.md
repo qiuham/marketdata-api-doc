@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/account/get-user-setting-config
 api_type: Account
-updated_at: 2026-12-24 18:55:31.785356
+updated_at: 2026-12-25 18:54:48.638231
 ---
 
 # Get Trade Behaviour Config

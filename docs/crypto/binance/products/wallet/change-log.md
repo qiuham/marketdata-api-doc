@@ -2,10 +2,22 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/wallet/change-log
 api_type: Changelog
-updated_at: 2026-12-24 18:28:25.239023
+updated_at: 2026-12-25 18:28:20.867150
 ---
 
 # Change Log
+
+## 2026-12-25
+
+The following will occur on **2026-12-31**.
+
+- New endpoint: `GET /sapi/v1/asset/get-p2p-asset` (P2P Funds Wallet) - query P2P Funds wallet
+  assets. These balances are not included in `POST /sapi/v1/asset/get-funding-asset`.
+- Updated `POST /sapi/v1/asset/transfer` (User Universal Transfer): new `type` values `MAIN_P2P`
+  (Spot to P2P Funds), `P2P_MAIN` (P2P Funds to Spot), `FUNDING_P2P` (Funding to P2P Funds) and
+  `P2P_FUNDING` (P2P Funds to Funding).
+
+---
 
 ## 2026-12-17
 
@@ -766,6 +778,17 @@ startTime and endTime, the data of the last 7 days will be returned by default.
 ---
 
 # 更新日志
+
+## 2026-12-25
+
+以下变更将于 **2026-12-31** 生效。
+
+- 新增接口：`GET /sapi/v1/asset/get-p2p-asset`（查询 P2P 资金账户），用于查询 P2P 资金账户资产。这些余额不包含在
+  `POST /sapi/v1/asset/get-funding-asset` 的返回中。
+- 更新 `POST /sapi/v1/asset/transfer`（用户万向划转）：`type` 新增 `MAIN_P2P`（现货 → P2P 资金账户）、`P2P_MAIN`（P2P
+  资金账户 → 现货）、`FUNDING_P2P`（资金账户 → P2P 资金账户）和 `P2P_FUNDING`（P2P 资金账户 → 资金账户）。
+
+---
 
 ## 2026-12-17
 

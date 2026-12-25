@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-copy-trading-post-place-lead-stop-order
 anchor_id: order-book-trading-copy-trading-post-place-lead-stop-order
 api_type: API
-updated_at: 2026-12-24 19:05:32.392166
+updated_at: 2026-12-25 19:04:16.567561
 ---
 
 # POST / Place lead stop order

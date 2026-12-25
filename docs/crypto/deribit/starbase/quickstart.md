@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/quickstart
 api_type: Starbase
-updated_at: 2026-12-24 19:07:08.329079
+updated_at: 2026-12-25 19:05:39.671541
 ---
 
 # Starbase Connectivity Quickstart
@@ -34,7 +34,7 @@ A server in Tokyo or another remote region cannot match the round-trip latency o
 
 > [!NOTE]
 >
-> **Scope**: Starbase is for derivatives only. Spot trading is not available on Starbase and will migrate to a brokered solution via Coinbase Exchange (existing spot APIs remain unchanged). Neither Starbase nor the standard WebSocket API is affected by the planned [legacy Thunder multicast and FIX sunset](https://docs.deribit.com/changelogs/fix.md#legacy-thunder-multicast-and-fix-sunset). See [Scope and migration](https://docs.deribit.com/starbase/overview.md#scope-and-migration).
+> **Scope**: Starbase is for derivatives only. Spot trading is not available on Starbase and will migrate to a brokered solution via Coinbase Exchange (existing spot APIs remain unchanged). Neither Starbase nor the standard WebSocket API is affected by the planned [legacy multicast and FIX sunset](https://docs.deribit.com/changelogs/fix.md#legacy-multicast-and-fix-sunset). See [Scope and migration](https://docs.deribit.com/starbase/overview.md#scope-and-migration).
 
 For detailed trade-offs and cost categories, see [Infrastructure, Connectivity & Best Practices](https://docs.deribit.com/starbase/connectivity-best-practices.md#deployment-options).
 

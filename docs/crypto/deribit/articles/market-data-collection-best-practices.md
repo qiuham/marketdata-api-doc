@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/market-data-collection-best-practices
 api_type: Guide
-updated_at: 2026-12-24 19:07:06.729650
+updated_at: 2026-12-25 19:05:25.844170
 ---
 
 # Market Data Collection
@@ -40,7 +40,7 @@ Deribit's trading platform distributes market data through a multi-node, paralle
 >
 > > [!WARNING]
 > >
-> > Deribit plans to retire the legacy FIX API on **2 February 2027**. See the [Legacy Thunder API Migration Guide](https://docs.deribit.com/articles/thunder-api-migration.md).
+> > Deribit plans to retire the legacy FIX API on **2 February 2027**. See the [Legacy FIX and Multicast Migration Guide](https://docs.deribit.com/articles/legacy-fix-multicast-migration.md).
 >
 > > [card] [FIX API](https://docs.deribit.com/fix-api/production/overview.md)
 > >
@@ -52,7 +52,7 @@ Deribit's trading platform distributes market data through a multi-node, paralle
 >
 > > [!WARNING]
 > >
-> > Deribit plans to retire this legacy Thunder multicast feed (`239.111.111.*`) on **2 February 2027**. See the [Legacy Thunder API Migration Guide](https://docs.deribit.com/articles/thunder-api-migration.md). Starbase multicast is not affected.
+> > Deribit plans to retire this legacy multicast feed (`239.111.111.*`) on **2 February 2027**. See the [Legacy FIX and Multicast Migration Guide](https://docs.deribit.com/articles/legacy-fix-multicast-migration.md). Starbase multicast is not affected.
 
 > [tab] AWS Multicast
 >

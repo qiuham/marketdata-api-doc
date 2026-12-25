@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/interface/showActionSheet
 api_type: Guide
-updated_at: 2026-12-24 18:48:08.090224
+updated_at: 2026-12-25 18:47:27.336070
 ---
 
 # bn.showActionSheet

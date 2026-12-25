@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/portfolio-account/getting-started
 api_type: Guide
-updated_at: 2026-12-24 18:30:14.952035
+updated_at: 2026-12-25 18:29:58.890627
 ---
 
 # Getting Started

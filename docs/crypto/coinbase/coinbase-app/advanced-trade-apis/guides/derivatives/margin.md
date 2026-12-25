@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/derivatives/margin
 api_type: Guide
-updated_at: 2026-12-24 19:02:23.621991
+updated_at: 2026-12-25 19:01:27.075971
 ---
 
 # Spot Margin API Guide
@@ -196,104 +196,7 @@ You do not set a limit on the amount borrowed. A `margin_allowed: true` order ca
       "params": {
         "instrument_name": "BTC_USDC",
         "amount": 0.1,
-        "type": "limit",Global Derivatives & Margin
-    
-    # Spot Margin API Guide
-    
-    Borrow against your collateral to trade spot on Advanced Trade with the Global Derivatives JSON-RPC API.
-    
-    Spot margin lets you buy or sell a spot pair for more than your balance covers. The gateway opens a loan for the shortfall in the same call that places the order.
-    This guide walks through the flow: check what you can borrow, check your buying power, preview and place an order, then track your loans. The calls are JSON-RPC 2.0 requests, as described in the [Technical Guide](/coinbase-app/advanced-trade-apis/guides/derivatives/technical).
-    
-    
-    ## How it works
-    
-    
-    
-    
-    
-    
-        * Loans are available only on the cross-collateral margin model (cross_sm) and only for USDC spot pairs whose base currency can be borrowed, for example BTC_USDC.
-    
-    
-        * Your account must be a Coinbase retail account with a lending entity. If it is not eligible, loan calls fail with margin_loan_ineligible (13044).
-    
-    
-        * Each currency has an hourly interest_rate. Interest accrues every hour as balance × rate.
-    
-    
-        * Each currency has a maximum borrow cap (max_borrow_amount): the most you can owe in that currency at any time.
-    
-    
-        * Lending can be switched off for a currency or for your lending entity. The lending_disabled flag shows this.
-    
-    
-    
-    
-    
-    ## Check what you can borrow
-    
-    
-    Call [private/get_currencies](/api-reference/account-management/private-get_currencies) or [private/get_margin_loan_terms](/api-reference/margin/private-get_margin_loan_terms) to see the interest rate and cap for each currency you can borrow.
-    
-    
-    
-    {
-      "jsonrpc": "2.0",
-      "id": 1,
-      "method": "private/get_margin_loan_terms",
-      "params": {}
-    }
-    
-
-Omit `currency` to get every currency you can borrow, or pass one (for example `"currency": "BTC"`) to get a single object.
-    
-    
-    [
-      {
-        "currency": "ADA",
-        "interest_rate": 0.00002,
-        "lending_disabled": false,
-        "max_borrow_amount": 1.0
-      },
-      {
-        "currency": "BTC",
-        "interest_rate": 0.00002,
-        "lending_disabled": false,
-        "max_borrow_amount": 1.0
-      },
-      {
-        "currency": "DOGE",
-        "interest_rate": 0.00002,
-        "lending_disabled": false,
-        "max_borrow_amount": 1.0
-      },
-      {
-        "currency": "ETH",
-        "interest_rate": 0.00002,
-        "lending_disabled": false,
-        "max_borrow_amount": 1.0
-      },
-      {
-        "currency": "HBAR",
-        "interest_rate": 0.00002,
-        "lending_disabled": false,
-        "max_borrow_amount": 1.0
-      },
-      {
-        "currency": "HYPE",
-        "interest_rate": 0.00002,
-        "lending_disabled": false,
-        "max_borrow_amount": 1.0
-      },
-      {
-        "currency": "LINK",
-        "interest_rate": 0.00002,
-        "lending_disabled": false,
-        "max_borrow_amount": 1.0
-      },
-      {
-        "currency": "SOL"
+        "type": "limit",
         "price": 65000,
         "margin_allowed": true
       }

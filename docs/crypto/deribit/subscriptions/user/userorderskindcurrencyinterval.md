@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/user/userorderskindcurrencyinterval
 api_type: WebSocket
-updated_at: 2026-12-24 19:07:07.566062
+updated_at: 2026-12-25 19:05:34.226320
 ---
 
 # user.orders.(kind).(currency).(interval)

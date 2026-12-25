@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/websocket-market-streams/Connect
 api_type: WebSocket
-updated_at: 2026-12-24 18:40:55.451768
+updated_at: 2026-12-25 18:40:29.778323
 ---
 
 # Websocket Market Streams

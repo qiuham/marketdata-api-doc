@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-get_position
 api_type: JSON-RPC
-updated_at: 2026-12-24 19:07:09.257483
+updated_at: 2026-12-25 19:05:44.649081
 ---
 
 # private/get_position
@@ -361,6 +361,6 @@ components:
 
 - [private/get_positions](https://docs.deribit.com/api-reference/account-management/private-get_positions.md)
 - [JSON-RPC API Changelog](https://docs.deribit.com/changelogs/jsonrpc.md)
-- [Legacy Thunder API Migration Guide](https://docs.deribit.com/articles/thunder-api-migration.md)
+- [Legacy FIX and Multicast Migration Guide](https://docs.deribit.com/articles/legacy-fix-multicast-migration.md)
 - [Moving Positions](https://docs.deribit.com/articles/moving-positions-api.md)
 - [Using the currency Parameter](https://docs.deribit.com/articles/currency-parameter.md)

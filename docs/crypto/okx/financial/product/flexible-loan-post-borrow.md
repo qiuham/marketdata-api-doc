@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#financial-product-flexible-loan-post-borrow
 anchor_id: financial-product-flexible-loan-post-borrow
 api_type: API
-updated_at: 2026-12-24 19:05:39.026820
+updated_at: 2026-12-25 19:04:20.053686
 ---
 
 # POST / Borrow

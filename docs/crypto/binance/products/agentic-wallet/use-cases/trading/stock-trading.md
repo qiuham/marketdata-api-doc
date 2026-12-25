@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/agentic-wallet/use-cases/trading/stock-trading
 api_type: Guide
-updated_at: 2026-12-24 18:45:09.960983
+updated_at: 2026-12-25 18:44:35.021746
 ---
 
 # Stock Trading (Tokenized Securities)

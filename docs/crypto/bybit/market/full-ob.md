@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/market/full-ob
 api_type: Market Data
-updated_at: 2026-12-24 18:57:21.917342
+updated_at: 2026-12-25 18:56:33.802347
 ---
 
 # Get Full Depth Orderbook

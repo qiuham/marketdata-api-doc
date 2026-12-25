@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/changelog
 api_type: Changelog
-updated_at: 2026-12-24 18:34:45.616542
+updated_at: 2026-12-25 18:34:30.241543
 ---
 
 # Binance Pay API: Changelog

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/oauth-api-collection-create
 api_type: Guide
-updated_at: 2026-12-24 18:34:38.435207
+updated_at: 2026-12-25 18:34:22.504185
 ---
 
 # OAuth API : Create Collection

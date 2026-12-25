@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/authentication/public-auth
 api_type: JSON-RPC
-updated_at: 2026-12-24 19:07:08.910322
+updated_at: 2026-12-25 19:05:42.944932
 ---
 
 # public/auth

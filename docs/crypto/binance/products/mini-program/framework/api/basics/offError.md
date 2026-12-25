@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/basics/offError
 api_type: Guide
-updated_at: 2026-12-24 18:49:45.512464
+updated_at: 2026-12-25 18:49:06.551379
 ---
 
 # bn.offError

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/dual-asset/create-order
 api_type: REST
-updated_at: 2026-12-24 18:56:45.131220
+updated_at: 2026-12-25 18:55:58.182551
 ---
 
 # Place Order

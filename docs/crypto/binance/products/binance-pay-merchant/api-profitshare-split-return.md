@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-profitshare-split-return
 api_type: Guide
-updated_at: 2026-12-24 18:35:12.274087
+updated_at: 2026-12-25 18:34:53.888895
 ---
 
 # Split Return

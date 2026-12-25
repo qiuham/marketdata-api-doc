@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/broker/reward/voucher
 api_type: REST
-updated_at: 2026-12-24 18:56:25.581190
+updated_at: 2026-12-25 18:55:39.717946
 ---
 
 # Get Voucher Spec

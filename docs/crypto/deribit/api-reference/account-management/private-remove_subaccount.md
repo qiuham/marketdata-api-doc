@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-remove_subaccount
 api_type: JSON-RPC
-updated_at: 2026-12-24 19:07:09.383666
+updated_at: 2026-12-25 19:05:45.532521
 ---
 
 # private/remove_subaccount

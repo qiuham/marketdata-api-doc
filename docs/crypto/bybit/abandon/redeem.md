@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/abandon/redeem
 api_type: REST
-updated_at: 2026-12-24 18:55:26.173224
+updated_at: 2026-12-25 18:54:43.245882
 ---
 
 # Redeem Funds

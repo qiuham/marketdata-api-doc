@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/overview
 api_type: FIX
-updated_at: 2026-12-24 19:07:07.754349
+updated_at: 2026-12-25 19:05:36.585572
 ---
 
 # Deribit Production FIX API Overview
@@ -16,7 +16,7 @@ updated_at: 2026-12-24 19:07:07.754349
 
 > [!WARNING]
 >
-> Deribit plans to retire this legacy FIX API on **2 February 2027**. [Starbase FIX Drop Copy](https://docs.deribit.com/starbase/fix-drop-copy-api.md) is not affected. See the [Legacy Thunder API Migration Guide](https://docs.deribit.com/articles/thunder-api-migration.md).
+> Deribit plans to retire this legacy FIX API on **2 February 2027**. [Starbase FIX Drop Copy](https://docs.deribit.com/starbase/fix-drop-copy-api.md) is not affected. See the [Legacy FIX and Multicast Migration Guide](https://docs.deribit.com/articles/legacy-fix-multicast-migration.md).
 
 Deribit FIX API is a subset of FIX version 4.4. It also includes some tags from FIX 5.0 and several Deribit custom tags. Deribit uses the standard FIX header and trailer structure for all messages.
 

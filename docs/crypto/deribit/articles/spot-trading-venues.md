@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/spot-trading-venues
 api_type: Guide
-updated_at: 2026-12-24 19:07:07.010234
+updated_at: 2026-12-25 19:05:27.003959
 ---
 
 # Spot Trading: Deribit and Coinbase-Routed Instruments

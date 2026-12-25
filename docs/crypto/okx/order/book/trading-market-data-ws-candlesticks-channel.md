@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-market-data-ws-candlesticks-channel
 anchor_id: order-book-trading-market-data-ws-candlesticks-channel
 api_type: WebSocket
-updated_at: 2026-12-24 19:05:33.025312
+updated_at: 2026-12-25 19:04:16.921493
 ---
 
 # WS / Candlesticks channel

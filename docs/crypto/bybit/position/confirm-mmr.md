@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/position/confirm-mmr
 api_type: Position
-updated_at: 2026-12-24 18:57:55.529070
+updated_at: 2026-12-25 18:57:05.327249
 ---
 
 # Confirm New Risk Limit

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/broker/api-broker/whitelist-ip
 api_type: REST
-updated_at: 2026-12-24 18:56:21.731280
+updated_at: 2026-12-25 18:55:36.037448
 ---
 
 # Get Broker Whitelist IP

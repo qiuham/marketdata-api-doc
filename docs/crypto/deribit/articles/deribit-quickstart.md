@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/deribit-quickstart
 api_type: Guide
-updated_at: 2026-12-24 19:07:06.631858
+updated_at: 2026-12-25 19:05:25.499478
 ---
 
 # Quickstart Guide
@@ -219,5 +219,5 @@ For private methods, you need to authenticate. Deribit supports multiple authent
 - [Welcome to Deribit API](https://docs.deribit.com/index.md)
 - [Multicast Subscription Guide](https://docs.deribit.com/starbase/multicast-subscription-guide.md)
 - [Starbase Connectivity Quickstart](https://docs.deribit.com/starbase/quickstart.md)
-- [Legacy Thunder API Migration Guide](https://docs.deribit.com/articles/thunder-api-migration.md)
+- [Legacy FIX and Multicast Migration Guide](https://docs.deribit.com/articles/legacy-fix-multicast-migration.md)
 - [Liquidity Support Program (LSP) API Guide](https://docs.deribit.com/articles/lsp-api-guide.md)

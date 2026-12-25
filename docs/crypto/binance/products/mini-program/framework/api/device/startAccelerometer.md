@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/device/startAccelerometer
 api_type: Guide
-updated_at: 2026-12-24 18:48:52.415740
+updated_at: 2026-12-25 18:48:14.563568
 ---
 
 # bn.startAccelerometer

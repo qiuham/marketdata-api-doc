@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/account/set-mmp
 api_type: Account
-updated_at: 2026-12-24 18:55:35.627688
+updated_at: 2026-12-25 18:54:52.230304
 ---
 
 # Set MMP

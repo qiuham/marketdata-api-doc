@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/openapis/ensureLoggedIn
 api_type: Guide
-updated_at: 2026-12-24 18:46:34.542836
+updated_at: 2026-12-25 18:45:54.871630
 ---
 
 # bn.ensureLoggedIn

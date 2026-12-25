@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/derivatives/isolated-positions
 api_type: Guide
-updated_at: 2026-12-24 19:02:23.580589
+updated_at: 2026-12-25 19:01:26.961956
 ---
 
 # Isolated Positions API Guide

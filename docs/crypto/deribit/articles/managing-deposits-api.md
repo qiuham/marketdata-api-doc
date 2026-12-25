@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/managing-deposits-api
 api_type: Guide
-updated_at: 2026-12-24 19:07:06.769099
+updated_at: 2026-12-25 19:05:26.356446
 ---
 
 # Managing Deposits
@@ -19,6 +19,12 @@ This section explains how to generate deposit addresses, check deposit history a
 > [!NOTE]
 >
 > Please refer to the [API Authentication Guide](https://docs.deribit.com/articles/authentication.md) for more information regarding authentication.
+
+> [!WARNING]
+>
+> **Sanctions restrictions.** Do not send deposits from addresses associated with HTX, KuCoin, or other sanctioned entities. Deribit will freeze deposits from these sources and may restrict your account.
+>
+> Submitting Travel Rule originator information does not remove sanctions restrictions. See [Deposits](https://support.deribit.com/hc/en-us/articles/25944616988957-Deposits) for more information.
 
 ## Creating a deposit address
 
@@ -84,11 +90,11 @@ The result has the fields `count` and `data`. Each entry in `data` includes:
 * `updated_timestamp` - When the deposit was last updated
 * `transaction_id` - The on-chain transaction ID (transaction hash)
 
-If you receive an empty list, the deposit may not have enough confirmations. Deposits on Deribit are credited a few minutes after the required number of confirmations. Ensure that you are using the correct network and that the transaction has sufficient confirmations.
+If you receive an empty list, the deposit may not have enough confirmations. Eligible deposits are credited a few minutes after the required number of confirmations. Ensure that you are using the correct network and that the transaction has sufficient confirmations.
 
 ## Submitting originator information
 
-For deposits exceeding AED 3,500 (about USD 953), Deribit must collect and exchange originator data with the sending VASP. If the required information is not received, the deposit will still be credited but may be subject to withdrawal restrictions until the information is provided.
+For deposits exceeding AED 3,500 (about USD 953), Deribit must collect and exchange originator data with the sending VASP. If the required information is not received, an otherwise eligible deposit will still be credited but may be subject to withdrawal restrictions until the information is provided.
 
 The methods and request fields below apply to standard Deribit wallets. Coinbase wallet type accounts use a different flow; see [Coinbase Wallet API](https://docs.deribit.com/articles/coinbase-wallet-api.md).
 

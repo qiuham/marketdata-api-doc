@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/openapis/requestSubscribeMessage
 api_type: Guide
-updated_at: 2026-12-24 18:46:07.968691
+updated_at: 2026-12-25 18:45:28.600574
 ---
 
 # bn.requestSubscribeMessage

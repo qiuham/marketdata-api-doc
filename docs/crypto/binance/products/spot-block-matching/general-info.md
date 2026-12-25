@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot-block-matching/general-info
 api_type: Guide
-updated_at: 2026-12-24 18:29:16.843177
+updated_at: 2026-12-25 18:29:13.424431
 ---
 
 # General Info

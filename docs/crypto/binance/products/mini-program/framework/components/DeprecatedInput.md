@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/DeprecatedInput
 api_type: Guide
-updated_at: 2026-12-24 18:44:54.458852
+updated_at: 2026-12-25 18:44:21.266793
 ---
 
 # Input

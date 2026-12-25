@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/gift-card/quick-start
 api_type: Guide
-updated_at: 2026-12-24 18:31:50.653580
+updated_at: 2026-12-25 18:31:37.979872
 ---
 
 # Quick Start

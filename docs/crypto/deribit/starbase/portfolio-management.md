@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/portfolio-management
 api_type: Starbase
-updated_at: 2026-12-24 19:07:08.772994
+updated_at: 2026-12-25 19:05:42.250641
 ---
 
 # Portfolio Management

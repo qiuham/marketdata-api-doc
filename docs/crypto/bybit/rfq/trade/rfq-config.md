@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/rfq/trade/rfq-config
 api_type: Trading
-updated_at: 2026-12-24 18:58:09.236854
+updated_at: 2026-12-25 18:57:18.607577
 ---
 
 # Get RFQ Configuration

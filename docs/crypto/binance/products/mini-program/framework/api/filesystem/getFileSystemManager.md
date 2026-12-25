@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/filesystem/getFileSystemManager
 api_type: Guide
-updated_at: 2026-12-24 18:48:36.968671
+updated_at: 2026-12-25 18:47:57.183925
 ---
 
 # bn.getFileSystemManager

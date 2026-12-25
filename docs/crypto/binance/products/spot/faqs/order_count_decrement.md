@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/faqs/order_count_decrement
 api_type: Guide
-updated_at: 2026-12-24 18:37:31.098757
+updated_at: 2026-12-25 18:37:09.089336
 ---
 
 # Spot Unfilled Order Count Rules

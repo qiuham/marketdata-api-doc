@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/management/gray-release
 api_type: Guide
-updated_at: 2026-12-24 18:38:58.453064
+updated_at: 2026-12-25 18:38:32.747249
 ---
 
 # Mini Progrram Gray Release

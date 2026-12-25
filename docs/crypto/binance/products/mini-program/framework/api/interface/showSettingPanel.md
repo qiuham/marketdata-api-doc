@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/interface/showSettingPanel
 api_type: Guide
-updated_at: 2026-12-24 18:47:59.652460
+updated_at: 2026-12-25 18:47:18.403610
 ---
 
 # bn.showSettingPanel

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/changelogs/fix
 api_type: Changelog
-updated_at: 2026-12-24 19:07:07.117622
+updated_at: 2026-12-25 19:05:27.376600
 ---
 
 # FIX API Changelog
@@ -16,17 +16,17 @@ updated_at: 2026-12-24 19:07:07.117622
 
 **Planned 02.02.2027**
 
-## Legacy Thunder multicast and FIX sunset
+## Legacy multicast and FIX sunset
 
-Deribit plans to retire the legacy Thunder multicast feed and legacy FIX API on **2 February 2027**. Migrate before that date if you use either service, including through a provider or as a backup.
+Deribit plans to retire the legacy multicast feed and legacy FIX API on **2 February 2027**. Migrate before that date if you use either service, including through a provider or as a backup.
 
-* **Legacy multicast:** The [Thunder multicast feed](https://support.deribit.com/hc/en-us/articles/28388653259165-Multicast-Channels) on `239.111.111.*` is affected. For market data, use [JSON-RPC WebSocket subscriptions](https://docs.deribit.com/articles/json-rpc-overview.md#websocket-preferred) or, if you have Starbase access, [Starbase SBE multicast](https://docs.deribit.com/starbase/multicast-channels.md).
+* **Legacy multicast:** The [legacy multicast feed](https://support.deribit.com/hc/en-us/articles/28388653259165-Multicast-Channels) on `239.111.111.*` is affected. For market data, use [JSON-RPC WebSocket subscriptions](https://docs.deribit.com/articles/json-rpc-overview.md#websocket-preferred) or, if you have Starbase access, [Starbase SBE multicast](https://docs.deribit.com/starbase/multicast-channels.md).
 * **Legacy FIX:** The [Deribit FIX 4.4 API](https://docs.deribit.com/fix-api/production/overview.md) is affected. For trading, use [JSON-RPC](https://docs.deribit.com/articles/json-rpc-overview.md) or, if you have Starbase access, [Starbase SBE order entry](https://docs.deribit.com/starbase/binary-api-reference.md). For order and trade reporting, see [Starbase FIX Drop Copy](https://docs.deribit.com/starbase/fix-drop-copy-api.md) if you trade through a Starbase order-entry gateway. FIX Drop Copy does not accept orders.
 * **Legacy FIX reference, position, and account queries:** Legacy FIX also serves [Security List Request (x)](https://docs.deribit.com/fix-api/production/security-list-request.md) / [Security List (y)](https://docs.deribit.com/fix-api/production/security-list.md) for instrument discovery, [Security Status (f)](https://docs.deribit.com/fix-api/production/security-status.md) for trading status and 24-hour statistics, [Security Definition Request (c)](https://docs.deribit.com/fix-api/production/security-definition-request.md) for combo instruments, [Request For Positions (AN)](https://docs.deribit.com/fix-api/production/request-for-positions.md) / [Position Report (AP)](https://docs.deribit.com/fix-api/production/position-report.md) for positions, and [User Request (BE)](https://docs.deribit.com/fix-api/production/user-request.md) / [User Response (BF)](https://docs.deribit.com/fix-api/production/user-response.md) for equity, balance, and margin. Use [public/get\_instruments](https://docs.deribit.com/api-reference/market-data/public-get_instruments.md), [public/ticker](https://docs.deribit.com/api-reference/market-data/public-ticker.md), [public/get\_combo\_details](https://docs.deribit.com/api-reference/combo-books/public-get_combo_details.md), [private/get\_positions](https://docs.deribit.com/api-reference/account-management/private-get_positions.md), and [private/get\_account\_summary](https://docs.deribit.com/api-reference/account-management/private-get_account_summary.md) instead.
 
 **Starbase APIs are not affected**, including Starbase multicast and Starbase FIX Drop Copy. The JSON-RPC API is also unaffected.
 
-Follow the [Legacy Thunder API Migration Guide](https://docs.deribit.com/articles/thunder-api-migration.md) to choose a replacement, test primary and backup integrations, and switch before the retirement date.
+Follow the [Legacy FIX and Multicast Migration Guide](https://docs.deribit.com/articles/legacy-fix-multicast-migration.md) to choose a replacement, test primary and backup integrations, and switch before the retirement date.
 
 **Release 24.11.2026**
 

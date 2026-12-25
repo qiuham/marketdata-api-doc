@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/institutional-buy-sell/webhook/webhook
 api_type: Guide
-updated_at: 2026-12-24 18:40:00.127493
+updated_at: 2026-12-25 18:39:36.793045
 ---
 
 # Webhook

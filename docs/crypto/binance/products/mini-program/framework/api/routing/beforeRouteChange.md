@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/routing/beforeRouteChange
 api_type: Guide
-updated_at: 2026-12-24 18:46:02.746745
+updated_at: 2026-12-25 18:45:24.262002
 ---
 
 # bn.beforeRouteChange

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/rfq/trade/trade-list
 api_type: Trading
-updated_at: 2026-12-24 18:58:11.122346
+updated_at: 2026-12-25 18:57:20.208353
 ---
 
 # Get Trade History

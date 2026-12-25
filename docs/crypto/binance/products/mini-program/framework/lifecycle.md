@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/lifecycle
 api_type: Guide
-updated_at: 2026-12-24 18:39:11.811198
+updated_at: 2026-12-25 18:38:45.911399
 ---
 
 # Lifecycle

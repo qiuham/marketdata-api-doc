@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/managing-withdrawals-api
 api_type: Guide
-updated_at: 2026-12-24 19:07:06.832766
+updated_at: 2026-12-25 19:05:26.416437
 ---
 
 # Managing Withdrawals
@@ -196,6 +196,12 @@ To retrieve beneficiary information for an address, use the [`private/get_addres
 ## Creating a withdrawal
 
 To create a withdrawal, use the [`private/withdraw`](https://docs.deribit.com/api-reference/wallet/private-withdraw) method. The withdrawal address must be previously added to your address book and available (past the delay period).
+
+> [!WARNING]
+>
+> **Sanctions restrictions.** Do not withdraw to addresses associated with HTX or KuCoin. Deribit will reject withdrawals to these addresses and may restrict your account.
+>
+> Submitting Travel Rule beneficiary information does not remove sanctions restrictions. See [Withdrawals](https://support.deribit.com/hc/en-us/articles/25944635205021-Withdrawals) for more information.
 
 ### Example Request
 

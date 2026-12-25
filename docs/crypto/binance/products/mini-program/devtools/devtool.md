@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/devtools/devtool
 api_type: Guide
-updated_at: 2026-12-24 18:39:51.054560
+updated_at: 2026-12-25 18:39:28.097163
 ---
 
 # How to Use Devtools

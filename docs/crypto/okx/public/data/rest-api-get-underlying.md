@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data-rest-api-get-underlying
 anchor_id: public-data-rest-api-get-underlying
 api_type: REST
-updated_at: 2026-12-24 19:05:35.810006
+updated_at: 2026-12-25 19:04:18.354824
 ---
 
 # Get underlying

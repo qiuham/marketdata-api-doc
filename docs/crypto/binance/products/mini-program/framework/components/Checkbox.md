@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/Checkbox
 api_type: Guide
-updated_at: 2026-12-24 18:44:59.124645
+updated_at: 2026-12-25 18:44:25.560242
 ---
 
 # Checkbox

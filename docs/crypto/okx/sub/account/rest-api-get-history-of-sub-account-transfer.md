@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#sub-account-rest-api-get-history-of-sub-account-transfer
 anchor_id: sub-account-rest-api-get-history-of-sub-account-transfer
 api_type: REST
-updated_at: 2026-12-24 19:05:38.023092
+updated_at: 2026-12-25 19:04:19.515363
 ---
 
 # Get history of sub-account transfer
