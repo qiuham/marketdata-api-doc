@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/webhook-directdebit-contract
 api_type: Guide
-updated_at: 2026-12-25 18:34:14.833687
+updated_at: 2026-12-26 18:32:02.232945
 ---
 
 # Direct Debit/Pre Authorization Notification

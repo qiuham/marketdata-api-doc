@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-sbe
 anchor_id: order-book-trading-sbe
 api_type: API
-updated_at: 2026-12-25 19:04:16.985974
+updated_at: 2026-12-26 19:02:45.736690
 ---
 
 # SBE

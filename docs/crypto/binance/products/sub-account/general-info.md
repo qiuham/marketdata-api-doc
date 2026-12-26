@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/sub-account/general-info
 api_type: Guide
-updated_at: 2026-12-25 18:28:35.538833
+updated_at: 2026-12-26 18:27:03.917670
 ---
 
 # General Info

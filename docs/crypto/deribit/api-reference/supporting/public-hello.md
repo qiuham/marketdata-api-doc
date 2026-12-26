@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/supporting/public-hello
 api_type: JSON-RPC
-updated_at: 2026-12-25 19:05:51.872338
+updated_at: 2026-12-26 19:04:13.152100
 ---
 
 # public/hello

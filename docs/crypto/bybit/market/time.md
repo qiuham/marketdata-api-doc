@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/market/time
 api_type: Market Data
-updated_at: 2026-12-25 18:56:42.838115
+updated_at: 2026-12-26 18:53:21.516980
 ---
 
 # Get Bybit Server Time

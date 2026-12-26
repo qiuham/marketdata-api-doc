@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/classic/sdk/python
 api_type: Guide
-updated_at: 2026-12-25 19:06:54.808512
+updated_at: 2026-12-26 19:04:42.184513
 ---
 
 # Python

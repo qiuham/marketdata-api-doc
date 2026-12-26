@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-trade-ws-place-multiple-orders
 anchor_id: order-book-trading-trade-ws-place-multiple-orders
 api_type: WebSocket
-updated_at: 2026-12-25 19:04:15.460193
+updated_at: 2026-12-26 19:02:42.919054
 ---
 
 # WS / Place multiple orders

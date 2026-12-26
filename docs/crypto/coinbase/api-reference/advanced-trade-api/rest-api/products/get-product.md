@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/products/get-product
 api_type: Market Data
-updated_at: 2026-12-25 19:01:26.143266
+updated_at: 2026-12-26 18:59:32.017069
 ---
 
 # Get Product
@@ -817,70 +817,233 @@ The market capitalization of the product's base asset.
 
 Example:
 
-`"1500000000000"`
+`"1500000000000"`Products
 
-icon_color
+# Get Product
 
-string
+Get information on a single product by product ID.
 
-color for icon display
+**Equities:** Use the canonical `product_id` returned by the Products API, not the display ticker. Equity responses include `equity_product_details`, which describes the security, current trading session, order-size permissions, and halt or liquidate-only state.
 
-Example:
+GET
 
-`"red"`
+/
 
-icon_url
+api
 
-string
+/
 
-A URL to the icon image.
+v3
 
-Example:
+/
 
-`"https://example.com"`
+brokerage
 
-display_name_overwrite
+/
 
-string
+products
 
-An alternative name to display for the product.
+/
 
-Example:
+{product_id}
 
-`"Bitcoin Perpetual"`
+Get Product
+    
+    
+    curl --request GET \
+      --url https://api.coinbase.com/api/v3/brokerage/products/{product_id} \
+      --header 'Authorization: Bearer <token>'
+    
+    
+    import requests
+    
+    url = "https://api.coinbase.com/api/v3/brokerage/products/{product_id}"
+    
+    headers = {"Authorization": "Bearer <token>"}
+    
+    response = requests.get(url, headers=headers)
+    
+    print(response.text)
+    
+    
+    const options = {method: 'GET', headers: {Authorization: 'Bearer <token>'}};
+    
+    fetch('https://api.coinbase.com/api/v3/brokerage/products/{product_id}', options)
+      .then(res => res.json())
+      .then(res => console.log(res))
+      .catch(err => console.error(err));
+    
+    
+    <?php
+    
+    $curl = curl_init();
+    
+    curl_setopt_array($curl, [
+      CURLOPT_URL => "https://api.coinbase.com/api/v3/brokerage/products/{product_id}",
+      CURLOPT_RETURNTRANSFER => true,
+      CURLOPT_ENCODING => "",
+      CURLOPT_MAXREDIRS => 10,
+      CURLOPT_TIMEOUT => 30,
+      CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+      CURLOPT_CUSTOMREQUEST => "GET",
+      CURLOPT_HTTPHEADER => [
+        "Authorization: Bearer <token>"
+      ],
+    ]);
+    
+    $response = curl_exec($curl);
+    $err = curl_error($curl);
+    
+    curl_close($curl);
+    
+    if ($err) {
+      echo "cURL Error #:" . $err;
+    } else {
+      echo $response;
+    }
+    
+    
+    package main
+    
+    import (
+    	"fmt"
+    	"net/http"
+    	"io"
+    )
+    
+    func main() {
+    
+    	url := "https://api.coinbase.com/api/v3/brokerage/products/{product_id}"
+    
+    	req, _ := http.NewRequest("GET", url, nil)
+    
+    	req.Header.Add("Authorization", "Bearer <token>")
+    
+    	res, _ := http.DefaultClient.Do(req)
+    
+    	defer res.Body.Close()
+    	body, _ := io.ReadAll(res.Body)
+    
+    	fmt.Println(string(body))
+    
+    }
+    
+    
+    HttpResponse<String> response = Unirest.get("https://api.coinbase.com/api/v3/brokerage/products/{product_id}")
+      .header("Authorization", "Bearer <token>")
+      .asString();
+    
+    
+    require 'uri'
+    require 'net/http'
+    
+    url = URI("https://api.coinbase.com/api/v3/brokerage/products/{product_id}")
+    
+    http = Net::HTTP.new(url.host, url.port)
+    http.use_ssl = true
+    
+    request = Net::HTTP::Get.new(url)
+    request["Authorization"] = 'Bearer <token>'
+    
+    response = http.request(request)
+    puts response.read_body
+    
+    
+    {
+      "product_id": "BTC-USD",
+      "price": "140.21",
+      "price_percentage_change_24h": "9.43%",
+      "volume_24h": "1908432",
+      "volume_percentage_change_24h": "9.43%",
+      "base_increment": "0.00000001",
+      "quote_increment": "0.00000001",
+      "quote_min_size": "0.00000001",
+      "quote_max_size": "1000",
+      "base_min_size": "0.00000001",
+      "base_max_size": "1000",
+      "base_name": "Bitcoin",
+      "quote_name": "US Dollar",
+      "watched": true,
+      "is_disabled": false,
+      "new": true,
+      "status": "<string>",
+      "cancel_only": true,
+      "limit_only": true,
+      "post_only": true,
+      "trading_disabled": false,
+      "auction_mode": true,
+      "base_display_symbol": "BTC",
+      "quote_display_symbol": "USD",
+      "product_type": "UNKNOWN_PRODUCT_TYPE",
+      "quote_currency_id": "USD",
+      "base_currency_id": "BTC",
+      "fcm_trading_session_details": {
+        "is_session_open": true,
+        "open_time": "<string>",
+    
+    
+    icon_color
+    
+    string
+    
+    color for icon display
+    
+    Example:
+    
+    "red"
+    
+    icon_url
+    
+    string
+    
+    A URL to the icon image.
+    
+    Example:
+    
+    "https://example.com"
+    
+    display_name_overwrite
+    
+    string
+    
+    An alternative name to display for the product.
+    
+    Example:
+    
+    "Bitcoin Perpetual"
+    
+    about_description
+    
+    string
+    
+    description used in about section for an asset
+    
+    Example:
+    
+    "nano Crude Oil Futures is a monthly cash-settled contract that allows participants to manage risk, trade on margin, or speculate on the price of oil."
+    
+    best_bid_price
+    
+    string
+    
+    best_ask_price
+    
+    string
+    
+    high_24h
+    
+    string
+    
+    low_24h
+    
+    string
+    
+    future_product_details
+    
+    object
 
-about_description
-
-string
-
-description used in about section for an asset
-
-Example:
-
-`"nano Crude Oil Futures is a monthly cash-settled contract that allows participants to manage risk, trade on margin, or speculate on the price of oil."`
-
-best_bid_price
-
-string
-
-best_ask_price
-
-string
-
-high_24h
-
-string
-
-low_24h
-
-string
-
-future_product_details
-
-object
-
-equity_product_details
-
-object
-
-Equity-specific identity, trading availability, session, and sizing details. Populated when product_type is EQUITY.
+    equity_product_details
+    
+    object
+    
+    Equity-specific identity, trading availability, session, and sizing details. Populated when product_type is EQUITY.

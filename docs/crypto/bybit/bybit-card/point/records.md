@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/bybit-card/point/records
 api_type: REST
-updated_at: 2026-12-25 18:55:41.734335
+updated_at: 2026-12-26 18:51:57.712282
 ---
 
 # Query Point Records

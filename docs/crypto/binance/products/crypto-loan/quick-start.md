@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/crypto-loan/quick-start
 api_type: Guide
-updated_at: 2026-12-25 18:32:55.132452
+updated_at: 2026-12-26 18:30:53.106664
 ---
 
 # Quick Start

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/fiat-convert/balance-query
 api_type: REST
-updated_at: 2026-12-25 18:55:17.893758
+updated_at: 2026-12-26 18:51:24.110945
 ---
 
 # Get Balance

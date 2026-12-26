@@ -10,7 +10,7 @@ provider_name: Bitfinex
 product: api
 product_id: bitfinex
 source_url: 'https://docs.bitfinex.com/reference/deposit-address-all'
-updated_at: 2026-12-25
+updated_at: 2026-12-26
 ---
 
 # Deposit Address List

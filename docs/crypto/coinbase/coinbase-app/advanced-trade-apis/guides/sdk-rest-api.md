@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/sdk-rest-api
 api_type: Guide
-updated_at: 2026-12-25 19:01:27.557060
+updated_at: 2026-12-26 18:59:33.004104
 ---
 
 # Make Your First Trade with the REST SDK

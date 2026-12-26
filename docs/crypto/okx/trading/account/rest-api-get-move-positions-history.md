@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-get-move-positions-history
 anchor_id: trading-account-rest-api-get-move-positions-history
 api_type: REST
-updated_at: 2026-12-25 19:04:14.077509
+updated_at: 2026-12-26 19:02:40.211894
 ---
 
 # Get move positions history

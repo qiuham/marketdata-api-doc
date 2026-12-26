@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/trading/private-get_user_trades_by_order
 api_type: JSON-RPC
-updated_at: 2026-12-25 19:05:54.524703
+updated_at: 2026-12-26 19:04:14.237199
 ---
 
 # private/get_user_trades_by_order

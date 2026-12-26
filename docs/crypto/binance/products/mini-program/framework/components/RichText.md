@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/RichText
 api_type: Guide
-updated_at: 2026-12-25 18:43:31.344202
+updated_at: 2026-12-26 18:40:08.284133
 ---
 
 # rich-text

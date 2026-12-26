@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/abandon/cross-isolate
 api_type: REST
-updated_at: 2026-12-25 18:54:41.378655
+updated_at: 2026-12-26 18:50:34.156693
 ---
 
 # Switch Cross/Isolated Margin

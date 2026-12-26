@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/earn
 api_type: REST
-updated_at: 2026-12-25 19:08:21.091200
+updated_at: 2026-12-26 19:06:01.740294
 ---
 
 # Earn

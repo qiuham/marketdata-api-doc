@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN/bot
 api_type: REST
-updated_at: 2026-12-25 19:02:49.258478
+updated_at: 2026-12-26 19:01:03.593099
 ---
 
 # Bot

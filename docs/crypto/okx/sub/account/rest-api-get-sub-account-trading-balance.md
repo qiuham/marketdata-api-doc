@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#sub-account-rest-api-get-sub-account-trading-balance
 anchor_id: sub-account-rest-api-get-sub-account-trading-balance
 api_type: REST
-updated_at: 2026-12-25 19:04:19.494754
+updated_at: 2026-12-26 19:02:50.561267
 ---
 
 # Get sub-account trading balance

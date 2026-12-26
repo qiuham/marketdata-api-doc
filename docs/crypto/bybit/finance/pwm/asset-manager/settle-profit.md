@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/pwm/asset-manager/settle-profit
 api_type: REST
-updated_at: 2026-12-25 18:56:20.549294
+updated_at: 2026-12-26 18:52:51.300473
 ---
 
 # Settle Fund Profit

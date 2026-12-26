@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/derivatives/technical
 api_type: Guide
-updated_at: 2026-12-25 19:01:27.211330
+updated_at: 2026-12-26 18:59:32.837026
 ---
 
 # Technical Migration Guide

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#funding-account-rest-api-get-convert-history
 anchor_id: funding-account-rest-api-get-convert-history
 api_type: REST
-updated_at: 2026-12-25 19:04:19.228207
+updated_at: 2026-12-26 19:02:50.072267
 ---
 
 # Get convert history

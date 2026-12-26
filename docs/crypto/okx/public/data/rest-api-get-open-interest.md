@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data-rest-api-get-open-interest
 anchor_id: public-data-rest-api-get-open-interest
 api_type: REST
-updated_at: 2026-12-25 19:04:18.295428
+updated_at: 2026-12-26 19:02:48.301552
 ---
 
 # Get open interest

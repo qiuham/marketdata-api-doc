@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/new-crypto-loan/loan-coin
 api_type: REST
-updated_at: 2026-12-25 18:56:53.009538
+updated_at: 2026-12-26 18:53:34.557530
 ---
 
 # Get Borrowable Coins

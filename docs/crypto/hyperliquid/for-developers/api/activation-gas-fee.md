@@ -10,7 +10,7 @@ provider_name: Hyperliquid
 product: api
 product_id: hyperliquid
 source_url: 'https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/activation-gas-fee'
-updated_at: 2026-12-25
+updated_at: 2026-12-26
 ---
 
 # Activation gas fee

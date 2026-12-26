@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/delete-self-clearing-subtrader-group'
-updated_at: 2026-12-25
+updated_at: 2026-12-26
 ---
 
 # Delete Self-Clearing Subtrader Group

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/request-for-positions
 api_type: FIX
-updated_at: 2026-12-25 19:05:38.673795
+updated_at: 2026-12-26 19:04:06.620888
 ---
 
 # Request For Positions(AN) (Production FIX API)

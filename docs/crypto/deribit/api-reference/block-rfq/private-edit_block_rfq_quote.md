@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/block-rfq/private-edit_block_rfq_quote
 api_type: JSON-RPC
-updated_at: 2026-12-25 19:05:47.090264
+updated_at: 2026-12-26 19:04:10.652580
 ---
 
 # private/edit_block_rfq_quote

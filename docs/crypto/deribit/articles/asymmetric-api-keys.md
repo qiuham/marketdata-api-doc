@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/asymmetric-api-keys
 api_type: Guide
-updated_at: 2026-12-25 19:05:26.759218
+updated_at: 2026-12-26 19:04:03.520531
 ---
 
 # Asymmetric API Keys

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/basics/callAll
 api_type: Guide
-updated_at: 2026-12-25 18:49:49.042664
+updated_at: 2026-12-26 18:45:43.760164
 ---
 
 # bn.callAll

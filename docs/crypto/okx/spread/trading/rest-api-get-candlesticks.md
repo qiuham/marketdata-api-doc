@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#spread-trading-rest-api-get-candlesticks
 anchor_id: spread-trading-rest-api-get-candlesticks
 api_type: REST
-updated_at: 2026-12-25 19:04:17.786841
+updated_at: 2026-12-26 19:02:47.294922
 ---
 
 # Get candlesticks

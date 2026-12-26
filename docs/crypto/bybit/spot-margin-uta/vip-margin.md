@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/spot-margin-uta/vip-margin
 api_type: REST
-updated_at: 2026-12-25 18:57:33.912493
+updated_at: 2026-12-26 18:54:30.547045
 ---
 
 # Get VIP Margin Data

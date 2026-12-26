@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/sdks-tools/sample-apps/sbe-java
 api_type: SBE
-updated_at: 2026-12-25 18:27:22.190632
+updated_at: 2026-12-26 18:25:57.983295
 ---
 
 # SBE Sample App (Java)

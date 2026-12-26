@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/sdk/golang
 api_type: Guide
-updated_at: 2026-12-25 19:07:35.860217
+updated_at: 2026-12-26 19:05:20.116130
 ---
 
 # Golang

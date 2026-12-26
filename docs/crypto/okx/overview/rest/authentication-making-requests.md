@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#overview-rest-authentication-making-requests
 anchor_id: overview-rest-authentication-making-requests
 api_type: REST
-updated_at: 2026-12-25 19:04:12.960530
+updated_at: 2026-12-26 19:02:38.214170
 ---
 
 # Making Requests

@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/elite-trading-api-guide
 api_type: Guide
-updated_at: 2026-12-25 19:07:29.212502
+updated_at: 2026-12-26 19:05:13.742647
 ---
 
 # Elite Trading API Guide

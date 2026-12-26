@@ -10,7 +10,7 @@ provider_name: Bitfinex
 product: api
 product_id: bitfinex
 source_url: 'https://docs.bitfinex.com/reference/rest-auth-submit-funding-offer'
-updated_at: 2026-12-25
+updated_at: 2026-12-26
 ---
 
 # Submit Funding Offer

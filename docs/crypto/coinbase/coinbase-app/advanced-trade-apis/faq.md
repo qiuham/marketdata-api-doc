@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/faq
 api_type: Guide
-updated_at: 2026-12-25 19:01:26.795730
+updated_at: 2026-12-26 18:59:32.521307
 ---
 
 # Advanced Trade API FAQ

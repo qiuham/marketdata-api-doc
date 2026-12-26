@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/errors
 api_type: Guide
-updated_at: 2026-12-25 19:05:42.819340
+updated_at: 2026-12-26 19:04:08.564892
 ---
 
 # Error Codes

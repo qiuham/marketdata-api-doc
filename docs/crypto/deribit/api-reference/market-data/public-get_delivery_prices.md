@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-get_delivery_prices
 api_type: JSON-RPC
-updated_at: 2026-12-25 19:05:49.370718
+updated_at: 2026-12-26 19:04:11.863009
 ---
 
 # public/get_delivery_prices

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/wallet/travel-rule/withdraw-questionnaire
 api_type: Guide
-updated_at: 2026-12-25 18:36:24.746938
+updated_at: 2026-12-26 18:33:54.317896
 ---
 
 # Withdraw Questionnaire Contents (for existing local entities)

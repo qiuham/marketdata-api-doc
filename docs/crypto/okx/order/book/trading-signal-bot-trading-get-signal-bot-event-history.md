@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-signal-bot-trading-get-signal-bot-event-history
 anchor_id: order-book-trading-signal-bot-trading-get-signal-bot-event-history
 api_type: API
-updated_at: 2026-12-25 19:04:16.330546
+updated_at: 2026-12-26 19:02:44.539586
 ---
 
 # GET / Signal bot event history

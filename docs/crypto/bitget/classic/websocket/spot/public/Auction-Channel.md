@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/classic/websocket/spot/public/Auction-Channel
 api_type: WebSocket
-updated_at: 2026-12-25 19:07:10.442576
+updated_at: 2026-12-26 19:04:56.492752
 ---
 
 # Auction Channel

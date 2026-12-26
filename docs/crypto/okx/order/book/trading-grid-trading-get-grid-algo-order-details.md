@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-grid-trading-get-grid-algo-order-details
 anchor_id: order-book-trading-grid-trading-get-grid-algo-order-details
 api_type: API
-updated_at: 2026-12-25 19:04:15.885647
+updated_at: 2026-12-26 19:02:43.759584
 ---
 
 # GET / Grid algo order details

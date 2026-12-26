@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/classic/websocket/contract/public/Tickers-Channel
 api_type: WebSocket
-updated_at: 2026-12-25 19:07:03.769396
+updated_at: 2026-12-26 19:04:50.142963
 ---
 
 # Market Channel

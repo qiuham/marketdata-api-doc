@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/user/userlock
 api_type: WebSocket
-updated_at: 2026-12-25 19:05:35.359135
+updated_at: 2026-12-26 19:04:05.313252
 ---
 
 # user.lock

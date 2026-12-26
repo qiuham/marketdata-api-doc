@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-set-account-mode
 anchor_id: trading-account-rest-api-set-account-mode
 api_type: REST
-updated_at: 2026-12-25 19:04:14.026573
+updated_at: 2026-12-26 19:02:40.125972
 ---
 
 # Set account mode
