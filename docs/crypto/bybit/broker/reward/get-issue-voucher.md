@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/broker/reward/get-issue-voucher
 api_type: REST
-updated_at: 2026-12-26 18:51:52.540550
+updated_at: 2026-12-27 18:52:22.520221
 ---
 
 # Get Issued Voucher

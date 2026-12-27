@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data-websocket-mark-price-candlesticks-channel
 anchor_id: public-data-websocket-mark-price-candlesticks-channel
 api_type: WebSocket
-updated_at: 2026-12-26 19:02:48.913930
+updated_at: 2026-12-27 19:02:16.769946
 ---
 
 # Mark price candlesticks channel

@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN/crossexprediction
 api_type: Trading
-updated_at: 2026-12-26 19:01:08.280648
+updated_at: 2026-12-27 19:00:49.166789
 ---
 
 # CrossExPrediction

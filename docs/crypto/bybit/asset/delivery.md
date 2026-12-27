@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/delivery
 api_type: REST
-updated_at: 2026-12-26 18:51:19.262321
+updated_at: 2026-12-27 18:51:52.054989
 ---
 
 # Get Delivery Record

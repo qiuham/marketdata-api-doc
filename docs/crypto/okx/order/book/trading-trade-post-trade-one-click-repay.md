@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-trade-post-trade-one-click-repay
 anchor_id: order-book-trading-trade-post-trade-one-click-repay
 api_type: API
-updated_at: 2026-12-26 19:02:42.703952
+updated_at: 2026-12-27 19:02:12.639333
 ---
 
 # POST / Trade one-click repay

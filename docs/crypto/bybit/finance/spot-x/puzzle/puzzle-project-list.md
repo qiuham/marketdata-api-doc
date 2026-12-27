@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/spot-x/puzzle/puzzle-project-list
 api_type: REST
-updated_at: 2026-12-26 18:53:01.702113
+updated_at: 2026-12-27 18:53:26.733097
 ---
 
 # Get Puzzle Project List

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-get-maximum-withdrawals
 anchor_id: trading-account-rest-api-get-maximum-withdrawals
 api_type: REST
-updated_at: 2026-12-26 19:02:39.912032
+updated_at: 2026-12-27 19:02:10.856116
 ---
 
 # Get maximum withdrawals

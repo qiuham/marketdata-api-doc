@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/location/stopLocationUpdate
 api_type: Guide
-updated_at: 2026-12-26 18:42:39.943116
+updated_at: 2026-12-27 18:43:16.056012
 ---
 
 # bn.stopLocationUpdate

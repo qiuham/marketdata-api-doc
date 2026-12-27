@@ -10,7 +10,7 @@ provider_name: Bitfinex
 product: api
 product_id: bitfinex
 source_url: 'https://docs.bitfinex.com/reference/rest-auth-order-multi'
-updated_at: 2026-12-26
+updated_at: 2026-12-27
 ---
 
 # Order Multi-OP

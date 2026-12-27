@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/tm-onchain/ws-appeal
 api_type: REST
-updated_at: 2026-12-26 18:54:35.567202
+updated_at: 2026-12-27 18:54:50.434683
 ---
 
 # WebSocket Appeal Status Push

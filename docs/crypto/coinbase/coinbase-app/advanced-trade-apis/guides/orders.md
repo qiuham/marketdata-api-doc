@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/orders
 api_type: Guide
-updated_at: 2026-12-26 18:59:32.921050
+updated_at: 2026-12-27 18:59:20.768731
 ---
 
 # Advanced API Order Management

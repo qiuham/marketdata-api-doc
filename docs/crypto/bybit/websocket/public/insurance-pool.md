@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/websocket/public/insurance-pool
 api_type: WebSocket
-updated_at: 2026-12-26 18:54:50.804723
+updated_at: 2026-12-27 18:55:04.028988
 ---
 
 # Insurance Pool

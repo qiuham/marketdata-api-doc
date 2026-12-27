@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-ticker
 api_type: JSON-RPC
-updated_at: 2026-12-26 19:04:12.553261
+updated_at: 2026-12-27 19:03:22.689527
 ---
 
 # public/ticker

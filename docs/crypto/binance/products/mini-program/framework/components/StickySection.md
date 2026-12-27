@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/StickySection
 api_type: Guide
-updated_at: 2026-12-26 18:39:55.883024
+updated_at: 2026-12-27 18:40:29.735378
 ---
 
 # StickySectionr

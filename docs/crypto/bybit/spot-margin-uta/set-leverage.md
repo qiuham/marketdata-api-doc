@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/spot-margin-uta/set-leverage
 api_type: REST
-updated_at: 2026-12-26 18:54:28.284874
+updated_at: 2026-12-27 18:54:43.902470
 ---
 
 # Set Leverage

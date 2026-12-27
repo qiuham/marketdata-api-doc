@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/portfolios/list-portfolios
 api_type: Account
-updated_at: 2026-12-25 19:01:25.879326
+updated_at: 2026-12-27 18:59:19.946802
 ---
 
 # List Portfolios

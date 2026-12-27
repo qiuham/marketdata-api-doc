@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN/unified
 api_type: Account
-updated_at: 2026-12-26 19:01:38.921216
+updated_at: 2026-12-27 19:01:17.301925
 ---
 
 # Unified

@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/classic-contract-plan
 api_type: REST
-updated_at: 2026-12-26 19:05:48.464294
+updated_at: 2026-12-27 19:04:55.127871
 ---
 
 # Classic Contract Trigger API

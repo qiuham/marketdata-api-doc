@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/pwm/asset-manager/manage-investment-plan
 api_type: REST
-updated_at: 2026-12-26 18:52:48.867331
+updated_at: 2026-12-27 18:53:14.898350
 ---
 
 # Manage Investment Plan

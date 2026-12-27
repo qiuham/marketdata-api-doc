@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data
 anchor_id: public-data
 api_type: API
-updated_at: 2026-12-26 19:02:47.946107
+updated_at: 2026-12-27 19:02:16.080280
 ---
 
 # Public Data

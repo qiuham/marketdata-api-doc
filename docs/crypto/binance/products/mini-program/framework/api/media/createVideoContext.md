@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/media/createVideoContext
 api_type: Guide
-updated_at: 2026-12-26 18:43:01.364474
+updated_at: 2026-12-27 18:43:37.428531
 ---
 
 # bn.createVideoContext

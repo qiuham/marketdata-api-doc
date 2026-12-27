@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/classic/error-code/websocket
 api_type: WebSocket
-updated_at: 2026-12-26 19:04:37.004053
+updated_at: 2026-12-27 19:03:45.926873
 ---
 
 # WebSocket Error Code

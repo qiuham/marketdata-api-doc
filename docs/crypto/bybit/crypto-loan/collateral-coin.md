@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/crypto-loan/collateral-coin
 api_type: REST
-updated_at: 2026-12-26 18:52:00.198797
+updated_at: 2026-12-27 18:52:29.641608
 ---
 
 # Get Collateral Coins

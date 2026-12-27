@@ -2,18 +2,15 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/portfolios/move-portfolios-funds
 api_type: Account
-updated_at: 2026-12-26 18:59:32.051757
+updated_at: 2026-12-27 18:59:19.992698
 ---
 
 # Move Portfolio Funds
 
 **Endpoint:** `POST https://api.coinbase.com/api/v3/brokerage/portfolios/move_funds`
 
-Portfolios
-    
-    # Move Portfolio Funds
-    
-    Move funds between portfolios.
+
+Move funds between portfolios.
     
     
     curl --request POST \

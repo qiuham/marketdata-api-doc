@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/user/fund-subuid-list
 api_type: REST
-updated_at: 2026-12-26 18:54:40.413343
+updated_at: 2026-12-27 18:54:54.769253
 ---
 
 # Get Fund Custodial Sub Acct

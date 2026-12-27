@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/websocket/private/Strategy-Order-Channel
 api_type: WebSocket
-updated_at: 2026-12-26 19:05:30.202736
+updated_at: 2026-12-27 19:04:38.867847
 ---
 
 # Strategy Order Channel

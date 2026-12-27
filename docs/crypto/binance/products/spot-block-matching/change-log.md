@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot-block-matching/change-log
 api_type: Changelog
-updated_at: 2026-12-26 18:27:40.130194
+updated_at: 2026-12-27 18:28:05.843661
 ---
 
 # Change Log

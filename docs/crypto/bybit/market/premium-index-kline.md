@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/market/premium-index-kline
 api_type: Market Data
-updated_at: 2026-12-26 18:53:18.838715
+updated_at: 2026-12-27 18:53:42.150902
 ---
 
 # Get Premium Index Price Kline

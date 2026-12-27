@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/new-crypto-loan/ltv-adjust-history
 api_type: REST
-updated_at: 2026-12-26 18:53:36.934535
+updated_at: 2026-12-27 18:53:58.413045
 ---
 
 # Get Collateral Adjustment History

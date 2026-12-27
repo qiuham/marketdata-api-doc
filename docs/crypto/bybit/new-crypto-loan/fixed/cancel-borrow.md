@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/new-crypto-loan/fixed/cancel-borrow
 api_type: REST
-updated_at: 2026-12-26 18:53:24.326619
+updated_at: 2026-12-27 18:53:46.948827
 ---
 
 # Cancel Borrow Order

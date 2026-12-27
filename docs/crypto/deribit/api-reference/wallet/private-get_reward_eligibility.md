@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/wallet/private-get_reward_eligibility
 api_type: JSON-RPC
-updated_at: 2026-12-26 19:04:14.977514
+updated_at: 2026-12-27 19:03:24.094990
 ---
 
 # private/get_reward_eligibility

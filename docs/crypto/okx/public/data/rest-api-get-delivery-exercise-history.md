@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data-rest-api-get-delivery-exercise-history
 anchor_id: public-data-rest-api-get-delivery-exercise-history
 api_type: REST
-updated_at: 2026-12-26 19:02:48.244539
+updated_at: 2026-12-27 19:02:16.276541
 ---
 
 # Get delivery/exercise history

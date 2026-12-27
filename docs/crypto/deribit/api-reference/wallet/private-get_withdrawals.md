@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/wallet/private-get_withdrawals
 api_type: JSON-RPC
-updated_at: 2026-12-26 19:04:15.109999
+updated_at: 2026-12-27 19:03:24.101291
 ---
 
 # private/get_withdrawals

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/user/usertradesinstrument_nameinterval
 api_type: WebSocket
-updated_at: 2026-12-26 19:04:04.855418
+updated_at: 2026-12-27 19:03:18.182377
 ---
 
 # user.trades.(instrument_name).(interval)

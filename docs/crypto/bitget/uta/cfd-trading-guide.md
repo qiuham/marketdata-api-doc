@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/cfd-trading-guide
 api_type: Guide
-updated_at: 2026-12-26 19:05:01.591950
+updated_at: 2026-12-27 19:04:10.080569
 ---
 
 # CFD Trading Guide

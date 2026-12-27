@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#spread-trading-websocket-public-channel-candlesticks-channel
 anchor_id: spread-trading-websocket-public-channel-candlesticks-channel
 api_type: WebSocket
-updated_at: 2026-12-26 19:02:47.598440
+updated_at: 2026-12-27 19:02:15.874361
 ---
 
 # Candlesticks channel

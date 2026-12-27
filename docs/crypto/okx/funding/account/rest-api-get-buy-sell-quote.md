@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#funding-account-rest-api-get-buy-sell-quote
 anchor_id: funding-account-rest-api-get-buy-sell-quote
 api_type: REST
-updated_at: 2026-12-26 19:02:50.202746
+updated_at: 2026-12-27 19:02:17.640538
 ---
 
 # Get buy/sell quote

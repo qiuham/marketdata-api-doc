@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/balance/account-coin-balance
 api_type: REST
-updated_at: 2026-12-26 18:51:11.689519
+updated_at: 2026-12-27 18:51:44.904414
 ---
 
 # Get Single Coin Balance

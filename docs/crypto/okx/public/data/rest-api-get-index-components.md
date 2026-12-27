@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data-rest-api-get-index-components
 anchor_id: public-data-rest-api-get-index-components
 api_type: REST
-updated_at: 2026-12-26 19:02:48.527027
+updated_at: 2026-12-27 19:02:16.481914
 ---
 
 # Get index components

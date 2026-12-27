@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/crypto-loan/adjust-collateral
 api_type: REST
-updated_at: 2026-12-26 18:52:00.148296
+updated_at: 2026-12-27 18:52:29.598097
 ---
 
 # Adjust Collateral Amount

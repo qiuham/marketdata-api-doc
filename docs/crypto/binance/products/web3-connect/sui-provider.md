@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/web3-connect/sui-provider
 api_type: Guide
-updated_at: 2026-12-26 18:26:29.233306
+updated_at: 2026-12-27 18:26:54.564274
 ---
 
 # Sui Provider

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-copy-trading-get-lead-trader-ranks
 anchor_id: order-book-trading-copy-trading-get-lead-trader-ranks
 api_type: API
-updated_at: 2026-12-26 19:02:45.165151
+updated_at: 2026-12-27 19:02:14.263899
 ---
 
 # GET / Lead trader ranks

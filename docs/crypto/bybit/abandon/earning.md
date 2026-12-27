@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/abandon/earning
 api_type: REST
-updated_at: 2026-12-26 18:50:34.243850
+updated_at: 2026-12-27 18:51:10.803647
 ---
 
 # Get Broker Earning
