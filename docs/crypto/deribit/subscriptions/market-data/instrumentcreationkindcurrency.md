@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/market-data/instrumentcreationkindcurrency
 api_type: WebSocket
-updated_at: 2026-12-27 19:03:17.999274
+updated_at: 2026-12-28 19:04:44.436705
 ---
 
 # instrument.creation.(kind).(currency)
@@ -235,7 +235,7 @@ operations:
                       of decimal places for instrument prices.
                     required: true
                   - name: tick_size_steps
-                    type: object
+                    type: array
                     required: false
                     properties:
                       - name: above_price
@@ -659,18 +659,23 @@ operations:
                         number of decimal places for instrument prices.
                       x-parser-schema-id: <anonymous-schema-820>
                     tick_size_steps:
-                      type: object
-                      properties:
-                        above_price:
-                          description: The price from which the increased tick size applies
-                          type: number
-                          x-parser-schema-id: <anonymous-schema-822>
-                        tick_size:
-                          description: >-
-                            Tick size to be used above the price. It must be
-                            multiple of the minimum tick size.
-                          type: number
-                          x-parser-schema-id: <anonymous-schema-823>
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          above_price:
+                            description: >-
+                              The price from which the increased tick size
+                              applies
+                            type: number
+                            x-parser-schema-id: <anonymous-schema-823>
+                          tick_size:
+                            description: >-
+                              Tick size to be used above the price. It must be
+                              multiple of the minimum tick size.
+                            type: number
+                            x-parser-schema-id: <anonymous-schema-824>
+                        x-parser-schema-id: <anonymous-schema-822>
                       x-parser-schema-id: <anonymous-schema-821>
                     expiration_timestamp:
                       type: integer
@@ -679,18 +684,18 @@ operations:
                         since the UNIX epoch). Present for perpetuals as well (a
                         far-future timestamp); do not treat a non-zero value as
                         proof the instrument is dated.
-                      x-parser-schema-id: <anonymous-schema-824>
+                      x-parser-schema-id: <anonymous-schema-825>
                     strike:
                       type: number
                       description: The strike value (only for options).
-                      x-parser-schema-id: <anonymous-schema-825>
+                      x-parser-schema-id: <anonymous-schema-826>
                     option_type:
                       type: string
                       description: The option type (only for options).
                       enum:
                         - call
                         - put
-                      x-parser-schema-id: <anonymous-schema-826>
+                      x-parser-schema-id: <anonymous-schema-827>
                     future_type:
                       type: string
                       description: >-
@@ -700,14 +705,14 @@ operations:
                       enum:
                         - linear
                         - reversed
-                      x-parser-schema-id: <anonymous-schema-827>
+                      x-parser-schema-id: <anonymous-schema-828>
                     instrument_type:
                       type: string
                       description: >-
                         Type of the instrument. `linear` or `reversed`. Present
                         for options and spots as well as futures; do not assume
                         it is futures-only.
-                      x-parser-schema-id: <anonymous-schema-828>
+                      x-parser-schema-id: <anonymous-schema-829>
                     contract_size:
                       type: number
                       description: >
@@ -729,7 +734,7 @@ operations:
                         `qty_tick_size`). The two values may currently coincide
                         on some instruments, but that is not a guarantee.
                       example: 1
-                      x-parser-schema-id: <anonymous-schema-829>
+                      x-parser-schema-id: <anonymous-schema-830>
                     lot_size:
                       type: number
                       description: >-
@@ -737,36 +742,36 @@ operations:
                         counting. Omitted when the instrument has no configured
                         lot size.
                       example: 1
-                      x-parser-schema-id: <anonymous-schema-830>
+                      x-parser-schema-id: <anonymous-schema-831>
                     maker_commission:
                       type: number
                       description: Maker commission for instrument.
                       example: 0.0001
-                      x-parser-schema-id: <anonymous-schema-831>
+                      x-parser-schema-id: <anonymous-schema-832>
                     taker_commission:
                       type: number
                       description: Taker commission for instrument.
                       example: 0.0005
-                      x-parser-schema-id: <anonymous-schema-832>
+                      x-parser-schema-id: <anonymous-schema-833>
                     max_liquidation_commission:
                       type: number
                       description: >-
                         Maximal liquidation trade commission for instrument
                         (only for futures).
                       example: 0.001
-                      x-parser-schema-id: <anonymous-schema-833>
+                      x-parser-schema-id: <anonymous-schema-834>
                     maker_max_commission:
                       type: number
                       description: >-
                         Optional. Maximum maker commission. Returned only when
                         `extended=true` on `public/get_instruments`.
-                      x-parser-schema-id: <anonymous-schema-834>
+                      x-parser-schema-id: <anonymous-schema-835>
                     taker_max_commission:
                       type: number
                       description: >-
                         Optional. Maximum taker commission. Returned only when
                         `extended=true` on `public/get_instruments`.
-                      x-parser-schema-id: <anonymous-schema-835>
+                      x-parser-schema-id: <anonymous-schema-836>
                     liquidation_max_commission:
                       type: number
                       description: >-
@@ -774,20 +779,20 @@ operations:
                         when `extended=true` on `public/get_instruments`.
                         Distinct from `max_liquidation_commission`, which is
                         present on futures without `extended`.
-                      x-parser-schema-id: <anonymous-schema-836>
+                      x-parser-schema-id: <anonymous-schema-837>
                     settlement_max_commission:
                       type: number
                       description: >-
                         Optional. Maximum settlement commission. Returned only
                         when `extended=true` on `public/get_instruments`.
-                      x-parser-schema-id: <anonymous-schema-837>
+                      x-parser-schema-id: <anonymous-schema-838>
                     trading_bandwidth_fraction:
                       type: number
                       description: >-
                         Optional (futures only). Trading bandwidth fraction used
                         in mark-price logic. Returned only when `extended=true`
                         on `public/get_instruments`.
-                      x-parser-schema-id: <anonymous-schema-838>
+                      x-parser-schema-id: <anonymous-schema-839>
                     perpetual_dempener:
                       type: number
                       description: >-
@@ -795,14 +800,14 @@ operations:
                         dampener. Returned only when `extended=true` on
                         `public/get_instruments`. The JSON field name is spelled
                         `dempener`.
-                      x-parser-schema-id: <anonymous-schema-839>
+                      x-parser-schema-id: <anonymous-schema-840>
                     perpetual_max_funding:
                       type: number
                       description: >-
                         Optional (perpetual futures only). Maximum funding rate.
                         Returned only when `extended=true` on
                         `public/get_instruments`.
-                      x-parser-schema-id: <anonymous-schema-840>
+                      x-parser-schema-id: <anonymous-schema-841>
                     block_trade_commission:
                       type: number
                       description: >-
@@ -810,17 +815,17 @@ operations:
                         routed to Coinbase Exchange (CSR), which does not
                         support block trades.
                       example: 0.0005
-                      x-parser-schema-id: <anonymous-schema-841>
+                      x-parser-schema-id: <anonymous-schema-842>
                     block_trade_tick_size:
                       type: number
                       description: Specifies minimal price change for block trading.
                       example: 0.01
-                      x-parser-schema-id: <anonymous-schema-842>
+                      x-parser-schema-id: <anonymous-schema-843>
                     block_trade_min_trade_amount:
                       type: number
                       description: Minimum amount for block trading.
                       example: 25
-                      x-parser-schema-id: <anonymous-schema-843>
+                      x-parser-schema-id: <anonymous-schema-844>
                     max_leverage:
                       type: integer
                       description: >
@@ -830,18 +835,18 @@ operations:
                         rate for borrowable USDC-quoted pairs, otherwise 1.
                         Omitted on other spots and options.
                       example: 100
-                      x-parser-schema-id: <anonymous-schema-844>
+                      x-parser-schema-id: <anonymous-schema-845>
                     max_non_default_leverage:
                       type: integer
                       description: >-
                         Maximal leverage for the non-default risk profile
                         (futures only). Omitted on options and spots.
-                      x-parser-schema-id: <anonymous-schema-845>
+                      x-parser-schema-id: <anonymous-schema-846>
                     price_index:
                       type: string
                       example: btc_usdc
                       description: Name of price index that is used for this instrument
-                      x-parser-schema-id: <anonymous-schema-846>
+                      x-parser-schema-id: <anonymous-schema-847>
                     underlying_type:
                       type: string
                       description: The type of the underlying asset.
@@ -858,7 +863,7 @@ operations:
                         - commodity_index
                         - commodity_etf
                         - otc
-                      x-parser-schema-id: <anonymous-schema-847>
+                      x-parser-schema-id: <anonymous-schema-848>
                     state:
                       description: >
                         The state of the order book. Represents the current
@@ -912,21 +917,21 @@ operations:
                         - locked
                         - halted
                         - archivized
-                      x-parser-schema-id: <anonymous-schema-848>
+                      x-parser-schema-id: <anonymous-schema-849>
                     base_currency_uuid:
                       type: string
                       description: >-
                         Internal identifier for the base currency. Absent if the
                         base currency does not have an assigned identifier.
                       example: 5b71fc48-3dd3-540c-809b-f8c94d0e68b5
-                      x-parser-schema-id: <anonymous-schema-849>
+                      x-parser-schema-id: <anonymous-schema-850>
                     quote_currency_uuid:
                       type: string
                       description: >-
                         Internal identifier for the quote currency. Absent if
                         the quote currency does not have an assigned identifier.
                       example: 2b92315d-eab7-5bef-84fa-089a131333f5
-                      x-parser-schema-id: <anonymous-schema-850>
+                      x-parser-schema-id: <anonymous-schema-851>
                     index_id:
                       type: integer
                       description: >-
@@ -935,7 +940,7 @@ operations:
                         instruments sharing the same `price_index` also share
                         the same `index_id`.
                       example: 1000004
-                      x-parser-schema-id: <anonymous-schema-851>
+                      x-parser-schema-id: <anonymous-schema-852>
                     product_group:
                       type: string
                       description: >-
@@ -950,7 +955,7 @@ operations:
                         - TIER_3
                         - RWA
                       example: BTC
-                      x-parser-schema-id: <anonymous-schema-852>
+                      x-parser-schema-id: <anonymous-schema-853>
                     is_csr:
                       type: boolean
                       description: >-
@@ -960,7 +965,7 @@ operations:
                         matching instead of the native Deribit matching engine.
                         The field is omitted for every other instrument, so test
                         for its presence rather than for a `false` value.
-                      x-parser-schema-id: <anonymous-schema-853>
+                      x-parser-schema-id: <anonymous-schema-854>
                     is_cbe_routed:
                       type: boolean
                       description: >-
@@ -972,7 +977,7 @@ operations:
                         carry `is_csr` only. When present it is always `true`
                         and is omitted for every other instrument, so test for
                         its presence rather than for a `false` value.
-                      x-parser-schema-id: <anonymous-schema-854>
+                      x-parser-schema-id: <anonymous-schema-855>
                   required:
                     - kind
                     - base_currency
@@ -996,10 +1001,10 @@ operations:
                       description: >-
                         The time when the instrument was created (milliseconds
                         since the UNIX epoch).
-                      x-parser-schema-id: <anonymous-schema-856>
+                      x-parser-schema-id: <anonymous-schema-857>
                   required:
                     - timestamp
-                  x-parser-schema-id: <anonymous-schema-855>
+                  x-parser-schema-id: <anonymous-schema-856>
               x-parser-schema-id: <anonymous-schema-807>
           required:
             - data
@@ -1042,7 +1047,8 @@ operations:
               "block_trade_min_trade_amount": 25,
               "block_trade_commission": 0.00015,
               "base_currency": "BTC",
-              "state": "open"
+              "state": "open",
+              "underlying_type": "crypto"
             }
           }
         bindings: []

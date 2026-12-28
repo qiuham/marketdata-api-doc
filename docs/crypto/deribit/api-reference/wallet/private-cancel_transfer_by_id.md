@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/wallet/private-cancel_transfer_by_id
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:23.876844
+updated_at: 2026-12-28 19:04:53.034346
 ---
 
 # private/cancel_transfer_by_id
@@ -12,7 +12,11 @@ updated_at: 2026-12-27 19:03:23.876844
 > Use this file to discover all available pages before exploring further.
 
 
-> Cancel a pending transfer by its ID. This method allows you to cancel a transfer that has not yet been processed. Once a transfer is processed, it cannot be cancelled.
+> Cancel a pending transfer by its ID. Only a transfer in state `prepared` (waiting for email confirmation) that was created by the calling account can be cancelled. A transfer in any other state, including one that is already `cancelled` or `confirmed`, cannot be cancelled: the request fails with `13009` (`unauthorized`).
+
+If no transfer with the given `id` exists for the account, the request fails with `13020` (`not_found`).
+
+When a wallet security key is enabled on the account, the method validates it: without `authorization_data` the call returns a security key challenge to be signed and repeated.
 
 **📖 Related Article:** [Managing Transfers](https://docs.deribit.com/articles/managing-transfers-api)
 
@@ -73,9 +77,20 @@ paths:
         - Wallet
         - Private
       description: >+
-        Cancel a pending transfer by its ID. This method allows you to cancel a
-        transfer that has not yet been processed. Once a transfer is processed,
-        it cannot be cancelled.
+        Cancel a pending transfer by its ID. Only a transfer in state `prepared`
+        (waiting for email confirmation) that was created by the calling account
+        can be cancelled. A transfer in any other state, including one that is
+        already `cancelled` or `confirmed`, cannot be cancelled: the request
+        fails with `13009` (`unauthorized`).
+
+
+        If no transfer with the given `id` exists for the account, the request
+        fails with `13020` (`not_found`).
+
+
+        When a wallet security key is enabled on the account, the method
+        validates it: without `authorization_data` the call returns a security
+        key challenge to be signed and repeated.
 
 
         **📖 Related Article:** [Managing
@@ -138,7 +153,8 @@ paths:
                       currency: BTC
                       direction: payment
                       id: 2
-                      other_side: 2MzyQc5Tkik61kJbEpJV5D5H9VfWHZK9Sgy
+                      other_side: <WALLET_ADDRESS_2>
+                      note: ''
                       state: cancelled
                       type: user
                       updated_timestamp: 1550579457727
@@ -270,8 +286,8 @@ components:
 
 ## Related topics
 
+- [private/submit_transfer_to_user](https://docs.deribit.com/api-reference/wallet/private-submit_transfer_to_user.md)
 - [private/cancel_withdrawal](https://docs.deribit.com/api-reference/wallet/private-cancel_withdrawal.md)
 - [private/cancel](https://docs.deribit.com/api-reference/trading/private-cancel.md)
 - [private/cancel_quotes](https://docs.deribit.com/api-reference/trading/private-cancel_quotes.md)
 - [private/get_transfers](https://docs.deribit.com/api-reference/wallet/private-get_transfers.md)
-- [private/cancel_block_rfq_quote](https://docs.deribit.com/api-reference/block-rfq/private-cancel_block_rfq_quote.md)

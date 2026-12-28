@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-get_transaction_log
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:20.934510
+updated_at: 2026-12-28 19:04:48.560297
 ---
 
 # private/get_transaction_log
@@ -825,8 +825,8 @@ components:
         starbase_match_id:
           type: integer
           description: >-
-            Starbase match id for `trade` entries executed in Starbase. Omitted
-            on spot trades and on Thunder-only trades.
+            Starbase match ID. In the JSON-RPC API, included on non-spot
+            transaction log entries processed in Starbase when available.
         starbase_order_id:
           type: integer
           example: 103148386170
@@ -837,8 +837,8 @@ components:
         starbase_timestamp:
           $ref: '#/components/schemas/starbase_timestamp'
           description: >-
-            Starbase causal timestamp for `trade` entries executed in Starbase.
-            Omitted on spot trades and on Thunder-only trades.
+            Starbase causal timestamp. In the JSON-RPC API, included on non-spot
+            transaction log entries executed in Starbase when available.
         session_rpl:
           $ref: '#/components/schemas/rpl'
         session_upl:

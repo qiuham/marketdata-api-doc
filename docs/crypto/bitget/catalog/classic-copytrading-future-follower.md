@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/classic-copytrading-future-follower
 api_type: REST
-updated_at: 2026-12-27 19:04:56.235263
+updated_at: 2026-12-28 19:06:25.628293
 ---
 
 # Classic Futures Copy Trading Follower API

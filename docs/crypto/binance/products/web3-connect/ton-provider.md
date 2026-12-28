@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/web3-connect/ton-provider
 api_type: Guide
-updated_at: 2026-12-27 18:26:53.259111
+updated_at: 2026-12-28 18:28:37.338119
 ---
 
 # Ton Provider

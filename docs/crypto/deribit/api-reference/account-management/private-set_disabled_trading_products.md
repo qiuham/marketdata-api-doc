@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-set_disabled_trading_products
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:21.132245
+updated_at: 2026-12-28 19:04:48.955157
 ---
 
 # private/set_disabled_trading_products

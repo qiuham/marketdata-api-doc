@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/tradfi-integration
 api_type: REST
-updated_at: 2026-12-27 18:54:50.477377
+updated_at: 2026-12-28 18:55:31.539035
 ---
 
 # TradFi Integration

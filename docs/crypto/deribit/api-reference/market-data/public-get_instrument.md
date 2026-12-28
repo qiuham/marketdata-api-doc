@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-get_instrument
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:22.372717
+updated_at: 2026-12-28 19:04:50.871941
 ---
 
 # public/get_instrument
@@ -18,7 +18,7 @@ Looks up by `instrument_name`, including combo IDs and expired or archivized ins
 
 `is_active` is true while the order book is visible (`open`, `settlement`, `locked`, or `halted`). It is not the same as tradable: only `state` `open` accepts new orders. After delivery the book becomes `delivered` (`is_active` false) and is later archivized.
 
-Spot instruments omit `settlement_currency` and `settlement_period`. Spot routed to Coinbase Exchange also omit block-trade fields and include `is_cbe_routed` / `is_csr` (present only when `true`). Futures include `max_leverage` and `max_non_default_leverage`. Some USDC spot pairs that support margin loans also include `max_leverage`. Perpetuals still have `expiration_timestamp`.
+Spot instruments omit `settlement_currency` and `settlement_period`. Spot routed to Coinbase Exchange also omit block-trade fields and include `is_cbe_routed` / `is_csr` (present only when `true`). Futures include `max_leverage` and `max_non_default_leverage`. Spot instruments include `max_leverage` only on margin-loan (cross) pairs: for USDC-quoted pairs with a borrowable base currency it is derived from the loan margin rate, and for other such pairs it is `1`. On all other spot instruments the field is omitted. Perpetuals still have `expiration_timestamp`.
 
 **📖 Related Article:** [Spot Trading: Deribit and Coinbase-Routed Instruments](https://docs.deribit.com/articles/spot-trading-venues)
 
@@ -99,9 +99,12 @@ paths:
         Spot instruments omit `settlement_currency` and `settlement_period`.
         Spot routed to Coinbase Exchange also omit block-trade fields and
         include `is_cbe_routed` / `is_csr` (present only when `true`). Futures
-        include `max_leverage` and `max_non_default_leverage`. Some USDC spot
-        pairs that support margin loans also include `max_leverage`. Perpetuals
-        still have `expiration_timestamp`.
+        include `max_leverage` and `max_non_default_leverage`. Spot instruments
+        include `max_leverage` only on margin-loan (cross) pairs: for
+        USDC-quoted pairs with a borrowable base currency it is derived from the
+        loan margin rate, and for other such pairs it is `1`. On all other spot
+        instruments the field is omitted. Perpetuals still have
+        `expiration_timestamp`.
 
 
         **📖 Related Article:** [Spot Trading: Deribit and Coinbase-Routed
@@ -297,7 +300,9 @@ components:
             Specifies minimal price change and, as follows, the number of
             decimal places for instrument prices.
         tick_size_steps:
-          $ref: '#/components/schemas/tick_size_step'
+          type: array
+          items:
+            $ref: '#/components/schemas/tick_size_step'
         expiration_timestamp:
           type: integer
           description: >-

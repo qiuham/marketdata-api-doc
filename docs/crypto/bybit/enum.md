@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/enum
 api_type: REST
-updated_at: 2026-12-27 18:52:34.320135
+updated_at: 2026-12-28 18:53:03.128752
 ---
 
 # Enums Definitions
@@ -1176,7 +1176,6 @@ with the example of BTCUSDT:
 ### tm-onchain-appealType
 
   * `TM_Onchain` On-chain transaction monitoring appeal
-  * `TM_Onchain_KYB` On-chain transaction monitoring KYB appeal
 
 
 
@@ -2466,7 +2465,6 @@ Bybit提供的USDC交割合約類型包括: 週報、雙週報、三週報、月
 ### tm-onchain-appealType
 
   * `TM_Onchain` 鏈上交易監控工單
-  * `TM_Onchain_KYB` 鏈上交易監控 KYB 工單
 
 
 

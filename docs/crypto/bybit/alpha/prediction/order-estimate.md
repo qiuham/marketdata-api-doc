@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/alpha/prediction/order-estimate
 api_type: REST
-updated_at: 2026-12-27 18:51:35.398418
+updated_at: 2026-12-28 18:52:00.213040
 ---
 
 # Get Order Estimate

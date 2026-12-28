@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/combo-books/public-get_combo_details
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:21.949792
+updated_at: 2026-12-28 19:04:50.249274
 ---
 
 # public/get_combo_details

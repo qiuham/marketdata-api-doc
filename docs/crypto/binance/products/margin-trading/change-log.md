@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/margin-trading/change-log
 api_type: Changelog
-updated_at: 2026-12-27 18:29:36.364064
+updated_at: 2026-12-28 18:31:10.908751
 ---
 
 # Change Log

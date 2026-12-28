@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/trading/private-buy
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:23.038166
+updated_at: 2026-12-28 19:04:51.830621
 ---
 
 # private/buy
@@ -160,7 +160,13 @@ paths:
 
             `stop_limit`, `stop_market`, `take_limit`, `take_market`, and
             `trailing_stop` (trigger/algo order types) are not supported for
-            `option` and `option_combo` instruments.
+            `option_combo` instruments. For `option` instruments, these
+            trigger/algo order types are currently disabled on some
+            environments; where they are, they are rejected for options and any
+            open ones are cancelled (other option order types are not affected).
+            When enabled for `option` instruments, they cannot be combined with
+            the `advanced` parameter or with linked orders
+            (`linked_order_type`).
 
 
             For spot trading routed to Coinbase Exchange, only `"market"`,
@@ -286,7 +292,8 @@ paths:
             <p>Defines the trigger type. Required for `"Stop-Loss"`,
             `"Take-Profit"` and `"Trailing"` trigger orders</p> <p>For
             stop-limit orders routed to Coinbase Exchange, only `"last_price"`
-            is allowed.</p>
+            is allowed.</p> <p>For options, `"index_price"` is not allowed, and
+            `"last_price"` is only allowed once the instrument has traded.</p>
         - name: advanced
           in: query
           schema:
@@ -1191,7 +1198,7 @@ components:
       description: Whether the trigger order has been triggered
     trigger_price:
       type: number
-      description: Trigger price (Only for future trigger orders)
+      description: Trigger price (Only for trigger orders)
     trigger_offset:
       type: number
       description: >-

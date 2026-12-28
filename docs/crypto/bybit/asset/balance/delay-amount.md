@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/balance/delay-amount
 api_type: REST
-updated_at: 2026-12-27 18:51:47.239575
+updated_at: 2026-12-28 18:52:13.069221
 ---
 
 # Get Withdrawable Amount

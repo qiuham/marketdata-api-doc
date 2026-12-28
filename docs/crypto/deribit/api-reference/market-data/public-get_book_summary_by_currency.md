@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-get_book_summary_by_currency
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:22.094838
+updated_at: 2026-12-28 19:04:50.454576
 ---
 
 # public/get_book_summary_by_currency
@@ -17,6 +17,12 @@ updated_at: 2026-12-27 19:03:22.094838
 **Note:** `open_interest` is always reported with an 8-hour delay, regardless of trade type (on-screen, Block Trade or Block RFQ). `volume` equals `volume_realtime` plus `volume_delayed`; `volume_delayed` covers Block RFQ trades with delayed publication and is reported 8 hours late.
 
 Results can be filtered by instrument kind (future, option, etc.). This method provides a quick overview of market activity across all instruments for a currency.
+
+**Selection:**
+- Without `kind`, the selection is not limited to instruments with a visible order book, and spot instruments whose base or quote currency matches `currency` are included as well.
+- With an explicit `kind`, only instruments with a visible order book (`open`, `settlement`, `locked`, `halted`) are returned.
+- The result is always an array. Instruments without order book information are skipped, so it can be empty.
+- Fields depend on the instrument kind: `open_interest` is returned for derivatives only, `current_funding` / `funding_8h` for perpetuals only, and `mark_iv`, `underlying_index`, `underlying_price`, `interest_rate` for options only. Price fields (`bid_price`, `ask_price`, `mid_price`, `last`, `low`, `high`) and `estimated_delivery_price` (for example on spot instruments) can be `null`.
 
 **Note:** For real-time updates, we recommend using the WebSocket subscription to `ticker.{instrument_name}.{interval}` instead of polling this endpoint.
 
@@ -95,6 +101,26 @@ paths:
         instruments for a currency.
 
 
+        **Selection:**
+
+        - Without `kind`, the selection is not limited to instruments with a
+        visible order book, and spot instruments whose base or quote currency
+        matches `currency` are included as well.
+
+        - With an explicit `kind`, only instruments with a visible order book
+        (`open`, `settlement`, `locked`, `halted`) are returned.
+
+        - The result is always an array. Instruments without order book
+        information are skipped, so it can be empty.
+
+        - Fields depend on the instrument kind: `open_interest` is returned for
+        derivatives only, `current_funding` / `funding_8h` for perpetuals only,
+        and `mark_iv`, `underlying_index`, `underlying_price`, `interest_rate`
+        for options only. Price fields (`bid_price`, `ask_price`, `mid_price`,
+        `last`, `low`, `high`) and `estimated_delivery_price` (for example on
+        spot instruments) can be `null`.
+
+
         **Note:** For real-time updates, we recommend using the WebSocket
         subscription to `ticker.{instrument_name}.{interval}` instead of polling
         this endpoint.
@@ -166,7 +192,6 @@ paths:
                         open_interest: 0
                         mid_price: null
                         mark_price: 3579.73
-                        mark_iv: 80
                         low: null
                         last: null
                         instrument_name: BTC-22FEB19
@@ -176,6 +201,7 @@ paths:
                         bid_price: null
                         base_currency: BTC
                         ask_price: null
+                        volume_notional: 0
                       - volume_usd: 22440
                         volume_realtime_usd: 15240
                         volume_delayed_usd: 7200
@@ -190,7 +216,6 @@ paths:
                         open_interest: 183180
                         mid_price: null
                         mark_price: 3579.73
-                        mark_iv: 80
                         low: 3591
                         last: 3595
                         instrument_name: BTC-PERPETUAL
@@ -332,9 +357,10 @@ components:
         estimated_delivery_price:
           example: 11628.81
           type: number
+          nullable: true
           description: >-
-            Optional (only for derivatives). Estimated delivery price for the
-            market.
+            Estimated delivery price for the market, or `null` when not
+            applicable (for example on spot instruments).
         volume_usd:
           type: number
           description: Volume in USD
@@ -450,8 +476,8 @@ components:
 
 ## Related topics
 
+- [public/get_book_summary_by_instrument](https://docs.deribit.com/api-reference/market-data/public-get_book_summary_by_instrument.md)
 - [Using the currency Parameter](https://docs.deribit.com/articles/currency-parameter.md)
 - [JSON-RPC API Changelog](https://docs.deribit.com/changelogs/jsonrpc.md)
 - [Options Data Collection](https://docs.deribit.com/articles/options-data-collection-best-practices.md)
-- [public/get_book_summary_by_instrument](https://docs.deribit.com/api-reference/market-data/public-get_book_summary_by_instrument.md)
 - [public/get_combos](https://docs.deribit.com/api-reference/combo-books/public-get_combos.md)

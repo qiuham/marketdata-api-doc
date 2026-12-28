@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/management/trial-version
 api_type: Guide
-updated_at: 2026-12-27 18:36:11.081440
+updated_at: 2026-12-28 18:37:15.694567
 ---
 
 # How To Set A Trial Version

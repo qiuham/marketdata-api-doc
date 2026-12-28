@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/block-rfq/block_rfqtakercurrency
 api_type: WebSocket
-updated_at: 2026-12-27 19:03:18.568629
+updated_at: 2026-12-28 19:04:45.202075
 ---
 
 # block_rfq.taker.(currency)
@@ -529,25 +529,25 @@ operations:
                     the Unix epoch)
                   type: integer
                   example: 1536569522277
-                  x-parser-schema-id: <anonymous-schema-1614>
+                  x-parser-schema-id: <anonymous-schema-1615>
                 expiration_timestamp:
                   type: integer
                   example: 1536569522277
                   description: >-
                     The timestamp when the Block RFQ will expire (milliseconds
                     since the UNIX epoch)
-                  x-parser-schema-id: <anonymous-schema-1615>
+                  x-parser-schema-id: <anonymous-schema-1616>
                 block_rfq_id:
                   type: integer
                   description: ID of the Block RFQ
-                  x-parser-schema-id: <anonymous-schema-1616>
+                  x-parser-schema-id: <anonymous-schema-1617>
                 role:
                   description: Role of the user in Block RFQ
                   type: string
                   enum:
                     - taker
                     - maker
-                  x-parser-schema-id: <anonymous-schema-1617>
+                  x-parser-schema-id: <anonymous-schema-1618>
                 state:
                   description: State of the Block RFQ
                   type: string
@@ -556,28 +556,28 @@ operations:
                     - filled
                     - cancelled
                     - expired
-                  x-parser-schema-id: <anonymous-schema-1618>
+                  x-parser-schema-id: <anonymous-schema-1619>
                 taker_rating:
                   description: Rating of the taker
                   type: string
-                  x-parser-schema-id: <anonymous-schema-1619>
+                  x-parser-schema-id: <anonymous-schema-1620>
                 makers:
                   type: array
                   items:
                     type: string
                     description: List of targeted Block RFQ makers
-                    x-parser-schema-id: <anonymous-schema-1621>
-                  x-parser-schema-id: <anonymous-schema-1620>
+                    x-parser-schema-id: <anonymous-schema-1622>
+                  x-parser-schema-id: <anonymous-schema-1621>
                 amount:
                   description: >-
                     This value multiplied by the ratio of a leg gives trade size
                     on that leg.
                   type: number
-                  x-parser-schema-id: <anonymous-schema-1622>
+                  x-parser-schema-id: <anonymous-schema-1623>
                 min_trade_amount:
                   description: Minimum amount for trading
                   type: number
-                  x-parser-schema-id: <anonymous-schema-1623>
+                  x-parser-schema-id: <anonymous-schema-1624>
                 asks:
                   type: array
                   description: >
@@ -612,19 +612,19 @@ operations:
                             Aliases of the makers whose quotes form this level.
                             Shown as anonymous unless the Block RFQ is
                             disclosed.
-                          x-parser-schema-id: <anonymous-schema-1627>
-                        x-parser-schema-id: <anonymous-schema-1626>
+                          x-parser-schema-id: <anonymous-schema-1628>
+                        x-parser-schema-id: <anonymous-schema-1627>
                       price:
                         description: Price of the level
                         type: number
-                        x-parser-schema-id: <anonymous-schema-1628>
+                        x-parser-schema-id: <anonymous-schema-1629>
                       last_update_timestamp:
                         type: integer
                         example: 1536569522277
                         description: >-
                           Timestamp of the last update of the quote
                           (milliseconds since the UNIX epoch)
-                        x-parser-schema-id: <anonymous-schema-1629>
+                        x-parser-schema-id: <anonymous-schema-1630>
                       execution_instruction:
                         type: string
                         description: >-
@@ -644,14 +644,14 @@ operations:
                         enum:
                           - any_part_of
                           - all_or_none
-                        x-parser-schema-id: <anonymous-schema-1630>
+                        x-parser-schema-id: <anonymous-schema-1631>
                       amount:
                         description: >-
                           Amount available at this level, capped at the Block
                           RFQ amount. This value multiplied by the ratio of a
                           leg gives trade size on that leg.
                         type: number
-                        x-parser-schema-id: <anonymous-schema-1631>
+                        x-parser-schema-id: <anonymous-schema-1632>
                       expires_at:
                         type: integer
                         example: 1745312540321
@@ -660,9 +660,9 @@ operations:
                           since the Unix epoch), equal to the earliest expiry of
                           the quotes that form it. Omitted when none of them has
                           an explicit expiry.
-                        x-parser-schema-id: <anonymous-schema-1632>
-                    x-parser-schema-id: <anonymous-schema-1625>
-                  x-parser-schema-id: <anonymous-schema-1624>
+                        x-parser-schema-id: <anonymous-schema-1633>
+                    x-parser-schema-id: <anonymous-schema-1626>
+                  x-parser-schema-id: <anonymous-schema-1625>
                 bids:
                   type: array
                   description: >
@@ -697,19 +697,19 @@ operations:
                             Aliases of the makers whose quotes form this level.
                             Shown as anonymous unless the Block RFQ is
                             disclosed.
-                          x-parser-schema-id: <anonymous-schema-1636>
-                        x-parser-schema-id: <anonymous-schema-1635>
+                          x-parser-schema-id: <anonymous-schema-1637>
+                        x-parser-schema-id: <anonymous-schema-1636>
                       price:
                         description: Price of the level
                         type: number
-                        x-parser-schema-id: <anonymous-schema-1637>
+                        x-parser-schema-id: <anonymous-schema-1638>
                       last_update_timestamp:
                         type: integer
                         example: 1536569522277
                         description: >-
                           Timestamp of the last update of the quote
                           (milliseconds since the UNIX epoch)
-                        x-parser-schema-id: <anonymous-schema-1638>
+                        x-parser-schema-id: <anonymous-schema-1639>
                       execution_instruction:
                         type: string
                         description: >-
@@ -729,14 +729,14 @@ operations:
                         enum:
                           - any_part_of
                           - all_or_none
-                        x-parser-schema-id: <anonymous-schema-1639>
+                        x-parser-schema-id: <anonymous-schema-1640>
                       amount:
                         description: >-
                           Amount available at this level, capped at the Block
                           RFQ amount. This value multiplied by the ratio of a
                           leg gives trade size on that leg.
                         type: number
-                        x-parser-schema-id: <anonymous-schema-1640>
+                        x-parser-schema-id: <anonymous-schema-1641>
                       expires_at:
                         type: integer
                         example: 1745312540321
@@ -745,9 +745,9 @@ operations:
                           since the Unix epoch), equal to the earliest expiry of
                           the quotes that form it. Omitted when none of them has
                           an explicit expiry.
-                        x-parser-schema-id: <anonymous-schema-1641>
-                    x-parser-schema-id: <anonymous-schema-1634>
-                  x-parser-schema-id: <anonymous-schema-1633>
+                        x-parser-schema-id: <anonymous-schema-1642>
+                    x-parser-schema-id: <anonymous-schema-1635>
+                  x-parser-schema-id: <anonymous-schema-1634>
                 legs:
                   type: array
                   items:
@@ -756,21 +756,21 @@ operations:
                       ratio:
                         description: Ratio of amount between legs
                         type: integer
-                        x-parser-schema-id: <anonymous-schema-1644>
+                        x-parser-schema-id: <anonymous-schema-1645>
                       instrument_name:
                         type: string
                         description: Unique instrument identifier
                         example: BTC-PERPETUAL
-                        x-parser-schema-id: <anonymous-schema-1645>
+                        x-parser-schema-id: <anonymous-schema-1646>
                       direction:
                         type: string
                         description: 'Direction: `buy`, or `sell`'
                         enum:
                           - buy
                           - sell
-                        x-parser-schema-id: <anonymous-schema-1646>
-                    x-parser-schema-id: <anonymous-schema-1643>
-                  x-parser-schema-id: <anonymous-schema-1642>
+                        x-parser-schema-id: <anonymous-schema-1647>
+                    x-parser-schema-id: <anonymous-schema-1644>
+                  x-parser-schema-id: <anonymous-schema-1643>
                 hedge:
                   type: object
                   properties:
@@ -781,56 +781,56 @@ operations:
                         units. For options and linear futures it is the
                         underlying base currency coin.
                       type: integer
-                      x-parser-schema-id: <anonymous-schema-1648>
+                      x-parser-schema-id: <anonymous-schema-1649>
                     instrument_name:
                       type: string
                       description: Unique instrument identifier
                       example: BTC-PERPETUAL
-                      x-parser-schema-id: <anonymous-schema-1649>
+                      x-parser-schema-id: <anonymous-schema-1650>
                     direction:
                       type: string
                       description: 'Direction: `buy`, or `sell`'
                       enum:
                         - buy
                         - sell
-                      x-parser-schema-id: <anonymous-schema-1650>
+                      x-parser-schema-id: <anonymous-schema-1651>
                     price:
                       description: Price for a hedge leg
                       type: number
-                      x-parser-schema-id: <anonymous-schema-1651>
-                  x-parser-schema-id: <anonymous-schema-1647>
+                      x-parser-schema-id: <anonymous-schema-1652>
+                  x-parser-schema-id: <anonymous-schema-1648>
                 combo_id:
                   type: string
                   description: Unique combo identifier
                   example: BTC-FS-31DEC21-PERP
-                  x-parser-schema-id: <anonymous-schema-1652>
+                  x-parser-schema-id: <anonymous-schema-1653>
                 label:
                   type: string
                   description: User defined label for the Block RFQ (maximum 64 characters)
-                  x-parser-schema-id: <anonymous-schema-1653>
+                  x-parser-schema-id: <anonymous-schema-1654>
                 app_name:
                   description: >-
                     The name of the application that created the Block RFQ on
                     behalf of the user (optional, visible only to taker).
                   type: string
                   example: Example Application
-                  x-parser-schema-id: <anonymous-schema-1654>
+                  x-parser-schema-id: <anonymous-schema-1655>
                 mark_price:
                   description: The mark price for the instrument
                   type: number
-                  x-parser-schema-id: <anonymous-schema-1655>
+                  x-parser-schema-id: <anonymous-schema-1656>
                 disclosed:
                   description: >-
                     Indicates whether the RFQ was created as non-anonymous,
                     meaning taker and maker aliases are visible to
                     counterparties.
                   type: boolean
-                  x-parser-schema-id: <anonymous-schema-1656>
+                  x-parser-schema-id: <anonymous-schema-1657>
                 taker:
                   description: Taker alias. Present only when `disclosed` is `true`.
                   type: string
                   example: TAKER1
-                  x-parser-schema-id: <anonymous-schema-1657>
+                  x-parser-schema-id: <anonymous-schema-1658>
                 index_prices:
                   type: array
                   items:
@@ -838,15 +838,15 @@ operations:
                     description: >-
                       A list of index prices for the underlying instrument(s) at
                       the time of trade execution.
-                    x-parser-schema-id: <anonymous-schema-1659>
-                  x-parser-schema-id: <anonymous-schema-1658>
+                    x-parser-schema-id: <anonymous-schema-1660>
+                  x-parser-schema-id: <anonymous-schema-1659>
                 included_in_taker_rating:
                   description: >-
                     Indicates whether the RFQ is included in the taker's rating
                     calculation. Present only for closed RFQs created by the
                     requesting taker.
                   type: boolean
-                  x-parser-schema-id: <anonymous-schema-1660>
+                  x-parser-schema-id: <anonymous-schema-1661>
                 trades:
                   type: array
                   items:
@@ -858,13 +858,13 @@ operations:
                         enum:
                           - buy
                           - sell
-                        x-parser-schema-id: <anonymous-schema-1663>
+                        x-parser-schema-id: <anonymous-schema-1664>
                       price:
                         description: >-
                           Price in the instrument's price units (quote currency
                           for futures and spot).
                         type: number
-                        x-parser-schema-id: <anonymous-schema-1664>
+                        x-parser-schema-id: <anonymous-schema-1665>
                       amount:
                         description: >-
                           Trade amount. For options, linear futures, linear
@@ -872,11 +872,11 @@ operations:
                           underlying base currency coin. The inverse perpetuals
                           and inverse futures are denominated in USD units.
                         type: number
-                        x-parser-schema-id: <anonymous-schema-1665>
+                        x-parser-schema-id: <anonymous-schema-1666>
                       maker:
                         type: string
                         description: Alias of the maker (optional)
-                        x-parser-schema-id: <anonymous-schema-1666>
+                        x-parser-schema-id: <anonymous-schema-1667>
                       hedge_amount:
                         type: number
                         description: >-
@@ -884,9 +884,9 @@ operations:
                           perpetuals and spots the amount is denominated in the
                           underlying base currency coin. The inverse perpetuals
                           and inverse futures are denominated in USD units.
-                        x-parser-schema-id: <anonymous-schema-1667>
-                    x-parser-schema-id: <anonymous-schema-1662>
-                  x-parser-schema-id: <anonymous-schema-1661>
+                        x-parser-schema-id: <anonymous-schema-1668>
+                    x-parser-schema-id: <anonymous-schema-1663>
+                  x-parser-schema-id: <anonymous-schema-1662>
                 trade_trigger:
                   type: object
                   description: >-
@@ -902,29 +902,29 @@ operations:
                         - triggered
                         - untriggered
                         - cancelled
-                      x-parser-schema-id: <anonymous-schema-1669>
+                      x-parser-schema-id: <anonymous-schema-1670>
                     price:
                       description: Price of the trade trigger
                       type: number
-                      x-parser-schema-id: <anonymous-schema-1670>
+                      x-parser-schema-id: <anonymous-schema-1671>
                     direction:
                       description: Direction of the trade trigger
                       type: string
                       enum:
                         - buy
                         - sell
-                      x-parser-schema-id: <anonymous-schema-1671>
+                      x-parser-schema-id: <anonymous-schema-1672>
                     cancel_reason:
                       description: >-
                         Reason for cancellation, present only when state is
                         cancelled
                       type: string
-                      x-parser-schema-id: <anonymous-schema-1672>
+                      x-parser-schema-id: <anonymous-schema-1673>
                   required:
                     - state
                     - price
                     - direction
-                  x-parser-schema-id: <anonymous-schema-1668>
+                  x-parser-schema-id: <anonymous-schema-1669>
                 trade_allocations:
                   type: array
                   description: >-
@@ -939,7 +939,7 @@ operations:
                           User ID to allocate part of the RFQ amount. For
                           brokers the User ID is obstructed.
                         type: integer
-                        x-parser-schema-id: <anonymous-schema-1675>
+                        x-parser-schema-id: <anonymous-schema-1676>
                       client_info:
                         description: Client allocation info for brokers.
                         type: object
@@ -949,31 +949,31 @@ operations:
                               ID of a client; available to broker. Represents a
                               group of users under a common name.
                             type: integer
-                            x-parser-schema-id: <anonymous-schema-1677>
+                            x-parser-schema-id: <anonymous-schema-1678>
                           client_link_id:
                             description: >-
                               ID assigned to a single user in a client;
                               available to broker.
                             type: integer
-                            x-parser-schema-id: <anonymous-schema-1678>
+                            x-parser-schema-id: <anonymous-schema-1679>
                           name:
                             description: >-
                               Name of the linked user within the client;
                               available to broker.
                             type: string
-                            x-parser-schema-id: <anonymous-schema-1679>
-                        x-parser-schema-id: <anonymous-schema-1676>
+                            x-parser-schema-id: <anonymous-schema-1680>
+                        x-parser-schema-id: <anonymous-schema-1677>
                       amount:
                         description: Amount allocated to this user or client.
                         type: number
-                        x-parser-schema-id: <anonymous-schema-1680>
-                    x-parser-schema-id: <anonymous-schema-1674>
-                  x-parser-schema-id: <anonymous-schema-1673>
-              x-parser-schema-id: <anonymous-schema-1613>
+                        x-parser-schema-id: <anonymous-schema-1681>
+                    x-parser-schema-id: <anonymous-schema-1675>
+                  x-parser-schema-id: <anonymous-schema-1674>
+              x-parser-schema-id: <anonymous-schema-1614>
           required:
             - data
           additionalProperties: false
-          x-parser-schema-id: <anonymous-schema-1612>
+          x-parser-schema-id: <anonymous-schema-1613>
         title: Subscription Notification Data
         description: Server sends subscription notification data
         example: |-
@@ -1083,16 +1083,16 @@ operations:
             jsonrpc:
               type: string
               const: '2.0'
-              x-parser-schema-id: <anonymous-schema-1606>
+              x-parser-schema-id: <anonymous-schema-1607>
             id:
               type: integer
-              x-parser-schema-id: <anonymous-schema-1607>
+              x-parser-schema-id: <anonymous-schema-1608>
             method:
               type: string
               enum:
                 - public/subscribe
                 - private/subscribe
-              x-parser-schema-id: <anonymous-schema-1608>
+              x-parser-schema-id: <anonymous-schema-1609>
             params:
               type: object
               properties:
@@ -1100,18 +1100,18 @@ operations:
                   type: array
                   items:
                     type: string
-                    x-parser-schema-id: <anonymous-schema-1611>
-                  x-parser-schema-id: <anonymous-schema-1610>
+                    x-parser-schema-id: <anonymous-schema-1612>
+                  x-parser-schema-id: <anonymous-schema-1611>
               required:
                 - channels
-              x-parser-schema-id: <anonymous-schema-1609>
+              x-parser-schema-id: <anonymous-schema-1610>
           required:
             - jsonrpc
             - id
             - method
             - params
           additionalProperties: false
-          x-parser-schema-id: <anonymous-schema-1605>
+          x-parser-schema-id: <anonymous-schema-1606>
         title: Subscription Request
         description: >-
           Client sends subscription request to subscribe to notification

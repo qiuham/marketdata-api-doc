@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/wallet/private-update_in_address_book
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:24.324711
+updated_at: 2026-12-28 19:04:53.782550
 ---
 
 # private/update_in_address_book
@@ -14,13 +14,20 @@ updated_at: 2026-12-27 19:03:24.324711
 
 > Updates beneficiary information for an address in the address book. This method allows you to add or modify beneficiary details required for compliance purposes when making withdrawals to certain addresses.
 
+**Legacy wallet type**
+
+- `address` and `label` are required in addition to `currency` and `type`; `label` is replaced by the supplied value.
+- Only the main account can update `withdrawal` and `transfer` addresses; a subaccount can update only `deposit_source` entries. Otherwise the request fails with `12100` (`transfer_not_allowed`).
+- Errors: `-32602` (`Address not found`, or invalid beneficiary information) and `13021` (`forbidden`) when the platform requires consent to share the data with 3rd parties and `agreed` is not `true`, or when account verification is required and the account is not verified.
+
 **Coinbase wallet type**
 
 For Coinbase wallet type accounts the method behaves differently:
 
 - Required parameters are `currency` (portfolio currencies or `"all"`) and `type`, plus one of `address` or `id` (the entry identifier returned by `private/get_address_book`). Use `network` and `tag` together with `address` to disambiguate entries sharing the same address.
 - `type` accepts only `withdrawal` and `transfer`.
-- `label` is optional.
+- `label` is optional and is limited to 50 bytes (longer values are rejected with `-32602`, `too long`). Beneficiary data is changed only when at least one travel rule field is supplied.
+- If both `id` and `address` are supplied, `id` takes precedence. `network` and `tag` select among entries that share the same address, as in `private/withdraw`; `network` is required when the address exists on several networks. No match fails with `13020` (`not_found`).
 - Travel rule data is provided with the fields `name`, `country`, `address`, `financial_institution`, `account`, `account_location`, `entity_type` (`organization` or `individual`), `wallet_type` (`exchange` or `self_hosted`) and `is_self` instead of the legacy `beneficiary_*`, `agreed` and `personal` fields.
 - The response contains the updated Coinbase address book entry object instead of `"ok"`.
 
@@ -88,6 +95,23 @@ paths:
         compliance purposes when making withdrawals to certain addresses.
 
 
+        **Legacy wallet type**
+
+
+        - `address` and `label` are required in addition to `currency` and
+        `type`; `label` is replaced by the supplied value.
+
+        - Only the main account can update `withdrawal` and `transfer`
+        addresses; a subaccount can update only `deposit_source` entries.
+        Otherwise the request fails with `12100` (`transfer_not_allowed`).
+
+        - Errors: `-32602` (`Address not found`, or invalid beneficiary
+        information) and `13021` (`forbidden`) when the platform requires
+        consent to share the data with 3rd parties and `agreed` is not `true`,
+        or when account verification is required and the account is not
+        verified.
+
+
         **Coinbase wallet type**
 
 
@@ -101,7 +125,14 @@ paths:
 
         - `type` accepts only `withdrawal` and `transfer`.
 
-        - `label` is optional.
+        - `label` is optional and is limited to 50 bytes (longer values are
+        rejected with `-32602`, `too long`). Beneficiary data is changed only
+        when at least one travel rule field is supplied.
+
+        - If both `id` and `address` are supplied, `id` takes precedence.
+        `network` and `tag` select among entries that share the same address, as
+        in `private/withdraw`; `network` is required when the address exists on
+        several networks. No match fails with `13020` (`not_found`).
 
         - Travel rule data is provided with the fields `name`, `country`,
         `address`, `financial_institution`, `account`, `account_location`,
@@ -128,7 +159,14 @@ paths:
           in: query
           required: true
           schema:
-            $ref: '#/components/schemas/currency'
+            anyOf:
+              - $ref: '#/components/schemas/currency'
+              - type: string
+                enum:
+                  - all
+                description: >-
+                  Coinbase wallet type only: all currencies (CTN counterparty
+                  entries)
             example: BTC
           description: >-
             The currency symbol. Legacy wallet type: wallet currencies only.
@@ -361,6 +399,17 @@ paths:
                     beneficiary_address: NL, Amsterdam, Street, 1
                     agreed: true
                     personal: false
+              coinbaseRequest:
+                summary: Coinbase Request
+                value:
+                  jsonrpc: '2.0'
+                  id: 42
+                  method: private/update_in_address_book
+                  params:
+                    currency: ETH
+                    type: withdrawal
+                    id: <ADDRESS_BOOK_ENTRY_ID_1>
+                    label: Updated label
         description: JSON-RPC request body
       responses:
         '200':
@@ -381,9 +430,9 @@ paths:
                     jsonrpc: '2.0'
                     id: 42
                     result:
-                      id: 0190a1b2-7c3d-7e5f-8a9b-0c1d2e3f4a5b
+                      id: <ADDRESS_BOOK_ENTRY_ID_1>
                       currency: ETH
-                      address: '0x742d35Cc6634C0532925a3b844Bc454e4438f44e'
+                      address: <WALLET_ADDRESS_1>
                       type: withdrawal
                       kind: onchain
                       label: Updated label
@@ -396,7 +445,7 @@ paths:
                       info_required: false
                       network: networks/ethereum-mainnet
                       network_display_name: Ethereum
-                      name: Alice Smith
+                      name: <BENEFICIARY_NAME>
                       country: NL
                       beneficiary_created: 1719993033041
                       beneficiary_updated: 1720252232860
@@ -425,6 +474,24 @@ paths:
                 "beneficiary_address": "NL, Amsterdam, Street, 1",
                 "agreed": true,
                 "personal": false
+              }
+            }'
+        - lang: bash
+          label: cURL (Coinbase)
+          source: |-
+            curl --request POST \
+              --url https://test.deribit.com/api/v2/private/update_in_address_book \
+              --header 'Authorization: Bearer <ACCESS_TOKEN>' \
+              --header 'Content-Type: application/json' \
+              --data '{
+              "jsonrpc": "2.0",
+              "id": 42,
+              "method": "private/update_in_address_book",
+              "params": {
+                "currency": "ETH",
+                "type": "withdrawal",
+                "id": "<ADDRESS_BOOK_ENTRY_ID_1>",
+                "label": "Updated label"
               }
             }'
 components:

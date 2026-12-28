@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/managing-transfers-api
 api_type: Guide
-updated_at: 2026-12-27 19:03:17.149573
+updated_at: 2026-12-28 19:04:43.529727
 ---
 
 # Managing Transfers
@@ -207,6 +207,6 @@ If you encounter issues with transfers:
 
 - [Managing Subaccounts](https://docs.deribit.com/articles/managing-subaccounts-api.md)
 - [private/get_transfers](https://docs.deribit.com/api-reference/wallet/private-get_transfers.md)
-- [private/submit_transfer_to_subaccount](https://docs.deribit.com/api-reference/wallet/private-submit_transfer_to_subaccount.md)
-- [private/submit_transfer_between_subaccounts](https://docs.deribit.com/api-reference/wallet/private-submit_transfer_between_subaccounts.md)
 - [private/cancel_transfer_by_id](https://docs.deribit.com/api-reference/wallet/private-cancel_transfer_by_id.md)
+- [private/submit_transfer_between_subaccounts](https://docs.deribit.com/api-reference/wallet/private-submit_transfer_between_subaccounts.md)
+- [private/submit_transfer_to_user](https://docs.deribit.com/api-reference/wallet/private-submit_transfer_to_user.md)

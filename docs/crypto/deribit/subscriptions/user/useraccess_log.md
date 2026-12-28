@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/user/useraccess_log
 api_type: WebSocket
-updated_at: 2026-12-27 19:03:18.418152
+updated_at: 2026-12-28 19:04:45.019802
 ---
 
 # user.access_log
@@ -146,24 +146,24 @@ operations:
                   description: Unique identifier
                   type: integer
                   example: 5967413
-                  x-parser-schema-id: <anonymous-schema-1471>
+                  x-parser-schema-id: <anonymous-schema-1472>
                 ip:
                   description: IP address of source that generated action
                   type: string
-                  x-parser-schema-id: <anonymous-schema-1472>
+                  x-parser-schema-id: <anonymous-schema-1473>
                 timestamp:
                   type: integer
                   example: 1536569522277
                   description: The timestamp (milliseconds since the Unix epoch)
-                  x-parser-schema-id: <anonymous-schema-1473>
+                  x-parser-schema-id: <anonymous-schema-1474>
                 country:
                   description: Country where the IP address is registered (estimated)
                   type: string
-                  x-parser-schema-id: <anonymous-schema-1474>
+                  x-parser-schema-id: <anonymous-schema-1475>
                 city:
                   description: City where the IP address is registered (estimated)
                   type: string
-                  x-parser-schema-id: <anonymous-schema-1475>
+                  x-parser-schema-id: <anonymous-schema-1476>
                 log:
                   description: >
                     Action description. Possible values:
@@ -208,13 +208,13 @@ operations:
                     - ``reset_api_key`` - API key was reset (in `data` key
                     client id)
                   type: string
-                  x-parser-schema-id: <anonymous-schema-1476>
+                  x-parser-schema-id: <anonymous-schema-1477>
                 data:
                   description: >-
                     Optional, additional information about action, type depends
                     on `log` value
                   type: *ref_0
-                  x-parser-schema-id: <anonymous-schema-1477>
+                  x-parser-schema-id: <anonymous-schema-1478>
               required:
                 - id
                 - ip
@@ -222,11 +222,11 @@ operations:
                 - country
                 - city
                 - log
-              x-parser-schema-id: <anonymous-schema-1470>
+              x-parser-schema-id: <anonymous-schema-1471>
           required:
             - data
           additionalProperties: false
-          x-parser-schema-id: <anonymous-schema-1469>
+          x-parser-schema-id: <anonymous-schema-1470>
         title: Subscription Notification Data
         description: Server sends subscription notification data
         example: |-
@@ -297,16 +297,16 @@ operations:
             jsonrpc:
               type: string
               const: '2.0'
-              x-parser-schema-id: <anonymous-schema-1463>
+              x-parser-schema-id: <anonymous-schema-1464>
             id:
               type: integer
-              x-parser-schema-id: <anonymous-schema-1464>
+              x-parser-schema-id: <anonymous-schema-1465>
             method:
               type: string
               enum:
                 - public/subscribe
                 - private/subscribe
-              x-parser-schema-id: <anonymous-schema-1465>
+              x-parser-schema-id: <anonymous-schema-1466>
             params:
               type: object
               properties:
@@ -314,18 +314,18 @@ operations:
                   type: array
                   items:
                     type: string
-                    x-parser-schema-id: <anonymous-schema-1468>
-                  x-parser-schema-id: <anonymous-schema-1467>
+                    x-parser-schema-id: <anonymous-schema-1469>
+                  x-parser-schema-id: <anonymous-schema-1468>
               required:
                 - channels
-              x-parser-schema-id: <anonymous-schema-1466>
+              x-parser-schema-id: <anonymous-schema-1467>
           required:
             - jsonrpc
             - id
             - method
             - params
           additionalProperties: false
-          x-parser-schema-id: <anonymous-schema-1462>
+          x-parser-schema-id: <anonymous-schema-1463>
         title: Subscription Request
         description: >-
           Client sends subscription request to subscribe to notification

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-grid-trading-post-add-investment
 anchor_id: order-book-trading-grid-trading-post-add-investment
 api_type: API
-updated_at: 2026-12-27 19:02:13.355876
+updated_at: 2026-12-28 19:03:29.842400
 ---
 
 # POST / Add investment

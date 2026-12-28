@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/margin-rest/portfolio/transfer-between-subaccounts'
-updated_at: 2026-12-27
+updated_at: 2026-12-28
 ---
 
 # Transfer Between Subaccounts
@@ -31,9 +31,17 @@ info:
     approach
 servers:
   - url: https://external-api.kalshi.com/trade-api/v2
-    description: Production perps REST API server
+    description: >-
+      Production trading (POST, PUT, DELETE). For GET, use
+      https://external-api-read.kalshi.com/trade-api/v2
   - url: https://external-api.demo.kalshi.co/trade-api/v2
-    description: Demo perps REST API server
+    description: >-
+      Demo trading (POST, PUT, DELETE). For GET, use
+      https://external-api-read.demo.kalshi.co/trade-api/v2
+  - url: https://api.elections.kalshi.com/trade-api/v2
+    description: Production reads and writes
+  - url: https://demo-api.kalshi.co/trade-api/v2
+    description: Demo reads and writes
 security: []
 tags:
   - name: account

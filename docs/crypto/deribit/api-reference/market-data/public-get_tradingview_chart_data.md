@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-get_tradingview_chart_data
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:22.651797
+updated_at: 2026-12-28 19:04:51.192752
 ---
 
 # public/get_tradingview_chart_data
@@ -14,11 +14,18 @@ updated_at: 2026-12-27 19:03:22.651797
 
 > Retrieves publicly available market data formatted for generating TradingView-compatible candle charts. The data includes open, high, low, close (OHLC) prices and volume for specified time intervals.
 
-Use the `chart_resolution` parameter to specify the candle interval (e.g., 1m, 5m, 1h, 1d). This method provides the standard format used by TradingView and other charting platforms.
+Use the `resolution` parameter to specify the candle interval: a number of minutes (`1`, `3`, `5`, `10`, `15`, `30`, `60`, `120`, `180`, `360`, `720`) or `1D` for daily candles. This method provides the standard format used by TradingView and other charting platforms.
+
+**Behavior:**
+- `instrument_name`, `start_timestamp`, `end_timestamp` and `resolution` are all required. Timestamps must be integers (milliseconds since the UNIX epoch).
+- A positive number of minutes that is not in the supported list fails with `-32602` (`unsupported resolution`). A value that does not start with a positive number (for example `abc` or `0`) falls back to `30` minutes. Only the leading number is read, so `1h` or `5m` are treated as `1` and `5` minutes and `1d` as `1` minute; use exactly `1D` (or `D`) for daily candles.
+- If the requested range spans more than 5000 candles (the default limit) of the chosen resolution, the start of the range is moved forward so that the latest candles ending at `end_timestamp` are returned. Start and end are also rounded to candle boundaries, so the number of returned candles is not guaranteed to be exactly 5000.
+- When there are no candles for the range, the call succeeds with `status` set to `no_data` and empty `ticks`, `volume`, `cost`, `open`, `close`, `high` and `low` arrays.
+- Results are cached on the server for about 15 seconds. If the chart search times out, the call fails with `13028` (`temporarily_unavailable`); retry later.
 
 **Note:** Block Trades and Block RFQ trades are not included in chart prices or volume.
 
-**Note:** For spot instruments routed to Coinbase Exchange, this call is not supported. Use [Get product candles](https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-candles) instead.
+**Note:** For spot instruments routed to Coinbase Exchange, this call is not supported. The call fails with `11060` (`not_supported_for_coinbase_routed_spot`). Use [Get product candles](https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-candles) instead.
 
 **📖 Related Article:** [Spot Trading: Deribit and Coinbase-Routed Instruments](https://docs.deribit.com/articles/spot-trading-venues)
 
@@ -82,9 +89,38 @@ paths:
         close (OHLC) prices and volume for specified time intervals.
 
 
-        Use the `chart_resolution` parameter to specify the candle interval
-        (e.g., 1m, 5m, 1h, 1d). This method provides the standard format used by
-        TradingView and other charting platforms.
+        Use the `resolution` parameter to specify the candle interval: a number
+        of minutes (`1`, `3`, `5`, `10`, `15`, `30`, `60`, `120`, `180`, `360`,
+        `720`) or `1D` for daily candles. This method provides the standard
+        format used by TradingView and other charting platforms.
+
+
+        **Behavior:**
+
+        - `instrument_name`, `start_timestamp`, `end_timestamp` and `resolution`
+        are all required. Timestamps must be integers (milliseconds since the
+        UNIX epoch).
+
+        - A positive number of minutes that is not in the supported list fails
+        with `-32602` (`unsupported resolution`). A value that does not start
+        with a positive number (for example `abc` or `0`) falls back to `30`
+        minutes. Only the leading number is read, so `1h` or `5m` are treated as
+        `1` and `5` minutes and `1d` as `1` minute; use exactly `1D` (or `D`)
+        for daily candles.
+
+        - If the requested range spans more than 5000 candles (the default
+        limit) of the chosen resolution, the start of the range is moved forward
+        so that the latest candles ending at `end_timestamp` are returned. Start
+        and end are also rounded to candle boundaries, so the number of returned
+        candles is not guaranteed to be exactly 5000.
+
+        - When there are no candles for the range, the call succeeds with
+        `status` set to `no_data` and empty `ticks`, `volume`, `cost`, `open`,
+        `close`, `high` and `low` arrays.
+
+        - Results are cached on the server for about 15 seconds. If the chart
+        search times out, the call fails with `13028`
+        (`temporarily_unavailable`); retry later.
 
 
         **Note:** Block Trades and Block RFQ trades are not included in chart
@@ -92,7 +128,8 @@ paths:
 
 
         **Note:** For spot instruments routed to Coinbase Exchange, this call is
-        not supported. Use [Get product
+        not supported. The call fails with `11060`
+        (`not_supported_for_coinbase_routed_spot`). Use [Get product
         candles](https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-candles)
         instead.
 
@@ -129,24 +166,43 @@ paths:
             the UNIX epoch)
         - name: resolution
           in: query
-          schema:
-            type: string
-            enum:
-              - '1'
-              - '3'
-              - '5'
-              - '10'
-              - '15'
-              - '30'
-              - '60'
-              - '120'
-              - '180'
-              - '360'
-              - '720'
-              - 1D
-              - D
           required: true
-          description: Chart bars resolution in minutes, or `1D` / `D` for daily bars.
+          schema:
+            oneOf:
+              - type: string
+                enum:
+                  - '1'
+                  - '3'
+                  - '5'
+                  - '10'
+                  - '15'
+                  - '30'
+                  - '60'
+                  - '120'
+                  - '180'
+                  - '360'
+                  - '720'
+                  - 1D
+                  - D
+              - type: integer
+                enum:
+                  - 1
+                  - 3
+                  - 5
+                  - 10
+                  - 15
+                  - 30
+                  - 60
+                  - 120
+                  - 180
+                  - 360
+                  - 720
+            example: '30'
+          description: >-
+            Chart bars resolution: a number of full minutes (`1`, `3`, `5`,
+            `10`, `15`, `30`, `60`, `120`, `180`, `360`, `720`) or `1D` (also
+            accepted as `D`) for daily candles. Required. A number is accepted
+            as a JSON string or integer.
       requestBody:
         content:
           application/json:
@@ -198,6 +254,20 @@ paths:
                       close:
                         - 5052.95
                         - 5013.59
+                no_dataResponse:
+                  summary: No_data response example
+                  value:
+                    jsonrpc: '2.0'
+                    id: 833
+                    result:
+                      status: no_data
+                      ticks: []
+                      volume: []
+                      cost: []
+                      open: []
+                      close: []
+                      high: []
+                      low: []
           description: Success response
       x-codeSamples:
         - lang: bash

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-get_order_book
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:22.542914
+updated_at: 2026-12-28 19:04:51.059345
 ---
 
 # public/get_order_book
@@ -14,9 +14,15 @@ updated_at: 2026-12-27 19:03:22.542914
 
 > Retrieves the order book (bids and asks) for a given instrument, along with other market values such as best bid/ask prices, last trade price, mark price, and index price.
 
-The order book depth can be controlled using the `depth` parameter, which accepts values from 1 to 10000. The response includes price levels sorted by price (bids descending, asks ascending).
+The order book depth can be controlled using the `depth` parameter (default `20`). Any positive integer up to `10000` is accepted and rounded **up** to the nearest supported level (`1`, `5`, `10`, `20`, `50`, `100`, `1000`, `10000`): `depth=2` returns up to `5` levels per side and `depth=101` up to `1000`. The response includes price levels sorted by price (bids descending, asks ascending).
+
+If one side of the book is empty, its `bids` / `asks` array is empty and the matching `best_*_price` and `best_*_amount` fields are `0` (not `null`).
+
+**Server Caching:** Order book snapshots requested via JSON-RPC/REST are cached server-side for up to 1000ms. For real-time updates without caching delay, subscribe to the WebSocket book channel (`book.{instrument_name}.100ms` / `book.{instrument_name}.agg2` / `book.{instrument_name}.raw`, or grouped `book.{instrument_name}.{group}.{depth}.{interval}`, where WebSocket grouped `depth` accepts only `1`, `10`, or `20` — separate from REST `depth`).
 
 **Rate limit:** `public/ticker`, `public/get_order_book` and `public/get_order_book_by_instrument_id` share one rate limit of 1 request per second, with a burst of 5 requests, across all three methods combined. Authenticated requests are counted per sub-account, and non-authenticated requests per IP address. This limit applies in addition to the default non-matching engine limit. Requests over the limit fail with `too_many_requests` (code `10028`). For real-time data, subscribe to `ticker.{instrument_name}.{interval}` or `book.{instrument_name}.{interval}` instead of polling. See [Rate Limits](https://docs.deribit.com/articles/rate-limits).
+
+**Errors:** `-32602` (`Invalid params`) when `instrument_name` has a wrong format or the instrument does not exist (`instrument not found`), when `depth` is not a positive integer, or when `depth` is above `10000` (`value is too high`).
 
 [Try in API console](https://test.deribit.com/api_console?method=%2Fpublic%2Fget_order_book)
 
@@ -78,9 +84,27 @@ paths:
         mark price, and index price.
 
 
-        The order book depth can be controlled using the `depth` parameter,
-        which accepts values from 1 to 10000. The response includes price levels
+        The order book depth can be controlled using the `depth` parameter
+        (default `20`). Any positive integer up to `10000` is accepted and
+        rounded **up** to the nearest supported level (`1`, `5`, `10`, `20`,
+        `50`, `100`, `1000`, `10000`): `depth=2` returns up to `5` levels per
+        side and `depth=101` up to `1000`. The response includes price levels
         sorted by price (bids descending, asks ascending).
+
+
+        If one side of the book is empty, its `bids` / `asks` array is empty and
+        the matching `best_*_price` and `best_*_amount` fields are `0` (not
+        `null`).
+
+
+        **Server Caching:** Order book snapshots requested via JSON-RPC/REST are
+        cached server-side for up to 1000ms. For real-time updates without
+        caching delay, subscribe to the WebSocket book channel
+        (`book.{instrument_name}.100ms` / `book.{instrument_name}.agg2` /
+        `book.{instrument_name}.raw`, or grouped
+        `book.{instrument_name}.{group}.{depth}.{interval}`, where WebSocket
+        grouped `depth` accepts only `1`, `10`, or `20` — separate from REST
+        `depth`).
 
 
         **Rate limit:** `public/ticker`, `public/get_order_book` and
@@ -93,6 +117,12 @@ paths:
         subscribe to `ticker.{instrument_name}.{interval}` or
         `book.{instrument_name}.{interval}` instead of polling. See [Rate
         Limits](https://docs.deribit.com/articles/rate-limits).
+
+
+        **Errors:** `-32602` (`Invalid params`) when `instrument_name` has a
+        wrong format or the instrument does not exist (`instrument not found`),
+        when `depth` is not a positive integer, or when `depth` is above `10000`
+        (`value is too high`).
 
 
         [Try in API
@@ -114,19 +144,16 @@ paths:
           required: false
           schema:
             type: integer
-            enum:
-              - 1
-              - 5
-              - 10
-              - 20
-              - 50
-              - 100
-              - 1000
-              - 10000
+            minimum: 1
+            maximum: 10000
+            default: 20
             example: 5
           description: >-
-            The number of entries to return for bids and asks, maximum -
-            `10000`.
+            The number of price levels to return for bids and asks. Default -
+            `20`, maximum - `10000`. Any positive integer up to the maximum is
+            accepted and rounded **up** to the nearest supported level (`1`,
+            `5`, `10`, `20`, `50`, `100`, `1000`, `10000`), for example `2`
+            returns up to `5` levels per side.
       requestBody:
         content:
           application/json:
@@ -223,6 +250,9 @@ components:
       properties:
         instrument_name:
           $ref: '#/components/schemas/instrument_name'
+        change_id:
+          type: integer
+          description: Order-book change identifier.
         timestamp:
           $ref: '#/components/schemas/timestamp'
         state:
@@ -271,16 +301,18 @@ components:
           $ref: '#/components/schemas/delivery_price'
         settlement_price:
           $ref: '#/components/schemas/settlement_price'
+        estimated_delivery_price:
+          $ref: '#/components/schemas/estimated_delivery_price'
         bids:
           $ref: '#/components/schemas/bids'
         asks:
           $ref: '#/components/schemas/asks'
       required:
+        - change_id
         - instrument_name
         - timestamp
         - state
         - stats
-        - open_interest
         - index_price
         - best_bid_price
         - best_bid_amount
@@ -620,6 +652,12 @@ components:
       description: >-
         Optional (not added for spot). The settlement price for the instrument.
         Only when `state = open`
+    estimated_delivery_price:
+      example: 11628.81
+      type: number
+      description: >-
+        Estimated delivery price for the market. For more details, see Contract
+        Specification > General Documentation > Expiration Price
     bids:
       items:
         items:
@@ -682,5 +720,5 @@ components:
 - [public/get_order_book_by_instrument_id](https://docs.deribit.com/api-reference/market-data/public-get_order_book_by_instrument_id.md)
 - [JSON-RPC API Changelog](https://docs.deribit.com/changelogs/jsonrpc.md)
 - [Market Data Collection](https://docs.deribit.com/articles/market-data-collection-best-practices.md)
-- [public/ticker](https://docs.deribit.com/api-reference/market-data/public-ticker.md)
 - [Rate Limits](https://docs.deribit.com/articles/rate-limits.md)
+- [public/ticker](https://docs.deribit.com/api-reference/market-data/public-ticker.md)

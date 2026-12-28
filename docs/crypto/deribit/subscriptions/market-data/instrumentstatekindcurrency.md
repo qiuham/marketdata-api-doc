@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/market-data/instrumentstatekindcurrency
 api_type: WebSocket
-updated_at: 2026-12-27 19:03:18.006184
+updated_at: 2026-12-28 19:04:44.431240
 ---
 
 # instrument.state.(kind).(currency)
@@ -189,7 +189,7 @@ operations:
                   type: integer
                   example: 1536569522277
                   description: The timestamp (milliseconds since the Unix epoch)
-                  x-parser-schema-id: <anonymous-schema-868>
+                  x-parser-schema-id: <anonymous-schema-869>
                 state:
                   description: >
                     The state of the order book. Represents the current
@@ -243,18 +243,18 @@ operations:
                     - locked
                     - halted
                     - archivized
-                  x-parser-schema-id: <anonymous-schema-869>
+                  x-parser-schema-id: <anonymous-schema-870>
                 instrument_name:
                   type: string
                   description: Unique instrument identifier
                   example: BTC-PERPETUAL
-                  x-parser-schema-id: <anonymous-schema-870>
+                  x-parser-schema-id: <anonymous-schema-871>
               type: object
-              x-parser-schema-id: <anonymous-schema-867>
+              x-parser-schema-id: <anonymous-schema-868>
           required:
             - data
           additionalProperties: false
-          x-parser-schema-id: <anonymous-schema-866>
+          x-parser-schema-id: <anonymous-schema-867>
         title: Subscription Notification Data
         description: Server sends subscription notification data
         example: |-
@@ -322,16 +322,16 @@ operations:
             jsonrpc:
               type: string
               const: '2.0'
-              x-parser-schema-id: <anonymous-schema-860>
+              x-parser-schema-id: <anonymous-schema-861>
             id:
               type: integer
-              x-parser-schema-id: <anonymous-schema-861>
+              x-parser-schema-id: <anonymous-schema-862>
             method:
               type: string
               enum:
                 - public/subscribe
                 - private/subscribe
-              x-parser-schema-id: <anonymous-schema-862>
+              x-parser-schema-id: <anonymous-schema-863>
             params:
               type: object
               properties:
@@ -339,18 +339,18 @@ operations:
                   type: array
                   items:
                     type: string
-                    x-parser-schema-id: <anonymous-schema-865>
-                  x-parser-schema-id: <anonymous-schema-864>
+                    x-parser-schema-id: <anonymous-schema-866>
+                  x-parser-schema-id: <anonymous-schema-865>
               required:
                 - channels
-              x-parser-schema-id: <anonymous-schema-863>
+              x-parser-schema-id: <anonymous-schema-864>
           required:
             - jsonrpc
             - id
             - method
             - params
           additionalProperties: false
-          x-parser-schema-id: <anonymous-schema-859>
+          x-parser-schema-id: <anonymous-schema-860>
         title: Subscription Request
         description: >-
           Client sends subscription request to subscribe to notification

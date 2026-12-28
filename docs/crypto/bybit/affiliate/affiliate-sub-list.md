@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/affiliate/affiliate-sub-list
 api_type: REST
-updated_at: 2026-12-27 18:51:28.445858
+updated_at: 2026-12-28 18:51:52.642862
 ---
 
 # Get Affiliate Sub-Affiliate List

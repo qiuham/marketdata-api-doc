@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#financial-product-sol-staking-get-product-info
 anchor_id: financial-product-sol-staking-get-product-info
 api_type: API
-updated_at: 2026-12-27 19:02:18.247512
+updated_at: 2026-12-28 19:03:37.510355
 ---
 
 # GET / Product info

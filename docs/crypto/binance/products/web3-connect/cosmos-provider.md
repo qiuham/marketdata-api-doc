@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/web3-connect/cosmos-provider
 api_type: Guide
-updated_at: 2026-12-27 18:27:01.365263
+updated_at: 2026-12-28 18:28:45.137480
 ---
 
 # Cosmos Provider

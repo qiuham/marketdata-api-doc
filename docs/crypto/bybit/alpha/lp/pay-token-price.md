@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/alpha/lp/pay-token-price
 api_type: REST
-updated_at: 2026-12-27 18:51:30.746589
+updated_at: 2026-12-28 18:51:55.232228
 ---
 
 # Get LP Pay Token Price

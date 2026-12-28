@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/classic-margin-common
 api_type: REST
-updated_at: 2026-12-27 19:04:58.901645
+updated_at: 2026-12-28 19:06:28.475901
 ---
 
 # Classic Margin Common API

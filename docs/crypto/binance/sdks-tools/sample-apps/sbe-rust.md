@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/sdks-tools/sample-apps/sbe-rust
 api_type: SBE
-updated_at: 2026-12-27 18:26:22.495177
+updated_at: 2026-12-28 18:28:07.655300
 ---
 
 # SBE Sample App (Rust)

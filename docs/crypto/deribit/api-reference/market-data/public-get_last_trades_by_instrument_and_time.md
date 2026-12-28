@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-get_last_trades_by_instrument_and_time
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:22.525978
+updated_at: 2026-12-28 19:04:50.931067
 ---
 
 # public/get_last_trades_by_instrument_and_time
@@ -14,11 +14,17 @@ updated_at: 2026-12-27 19:03:22.525978
 
 > Retrieves the latest trades that have occurred for a specific instrument within a specified time range. Returns trade details including price, amount, direction, timestamp, and trade ID.
 
-Use the `count` parameter to limit the number of trades returned, and `sorting` to control the order (ascending or descending by trade ID). This method is useful for analyzing trading activity over specific time periods.
+At least one of `start_timestamp` and `end_timestamp` is required; both can be sent together. Use the `count` parameter to limit the number of trades returned (default `10`, maximum `1000`), and `sorting` to control the order. This method is useful for analyzing trading activity over specific time periods.
+
+**Constraints:**
+- Timestamps must be non-negative integers. `start_timestamp` cannot be in the future or later than `end_timestamp` (`-32602`, with the reason in `data.reason`).
+- `count` above `1000` returns `-32602` (`value is too high`).
+- If `end_timestamp` is older than the recent trade history kept by the server, the call succeeds with `trades: []` and `has_more: false`. An empty result therefore does not prove that no trades ever existed in that period.
+- When `sorting` is omitted, results are ascending if a start bound is supplied and descending otherwise.
 
 **Note:** Block RFQ trades with delayed publication are returned only after their publication time (`block_delayed`). They keep their original `timestamp` and `trade_seq`, so results for a past time or sequence range can gain trades after publication.
 
-**Note:** For spot instruments routed to Coinbase Exchange, this call is not supported. Use [Get product trades](https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-trades) directly for full trade history.
+**Note:** For spot instruments routed to Coinbase Exchange, this call is not supported and fails with error `11060` (`not_supported_for_coinbase_routed_spot`). Use [Get product trades](https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-trades) directly for full trade history.
 
 **📖 Related Article:** [Spot Trading: Deribit and Coinbase-Routed Instruments](https://docs.deribit.com/articles/spot-trading-venues)
 
@@ -82,10 +88,28 @@ paths:
         amount, direction, timestamp, and trade ID.
 
 
-        Use the `count` parameter to limit the number of trades returned, and
-        `sorting` to control the order (ascending or descending by trade ID).
-        This method is useful for analyzing trading activity over specific time
-        periods.
+        At least one of `start_timestamp` and `end_timestamp` is required; both
+        can be sent together. Use the `count` parameter to limit the number of
+        trades returned (default `10`, maximum `1000`), and `sorting` to control
+        the order. This method is useful for analyzing trading activity over
+        specific time periods.
+
+
+        **Constraints:**
+
+        - Timestamps must be non-negative integers. `start_timestamp` cannot be
+        in the future or later than `end_timestamp` (`-32602`, with the reason
+        in `data.reason`).
+
+        - `count` above `1000` returns `-32602` (`value is too high`).
+
+        - If `end_timestamp` is older than the recent trade history kept by the
+        server, the call succeeds with `trades: []` and `has_more: false`. An
+        empty result therefore does not prove that no trades ever existed in
+        that period.
+
+        - When `sorting` is omitted, results are ascending if a start bound is
+        supplied and descending otherwise.
 
 
         **Note:** Block RFQ trades with delayed publication are returned only
@@ -95,7 +119,8 @@ paths:
 
 
         **Note:** For spot instruments routed to Coinbase Exchange, this call is
-        not supported. Use [Get product
+        not supported and fails with error `11060`
+        (`not_supported_for_coinbase_routed_spot`). Use [Get product
         trades](https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-trades)
         directly for full trade history.
 
@@ -115,23 +140,27 @@ paths:
             $ref: '#/components/schemas/instrument_name'
           description: Instrument name
         - name: start_timestamp
-          required: false
           in: query
+          required: false
           schema:
             $ref: '#/components/schemas/timestamp'
           description: >-
-            Inclusive earliest timestamp (milliseconds since the Unix epoch).
-            Time-based methods require at least one of start_timestamp or
-            end_timestamp.
+            The earliest timestamp to return result from (milliseconds since the
+            UNIX epoch). Non-negative integer. Cannot be in the future or later
+            than `end_timestamp`. At least one of `start_timestamp` and
+            `end_timestamp` must be provided.
         - name: end_timestamp
-          required: false
           in: query
+          required: false
           schema:
             $ref: '#/components/schemas/timestamp'
+            example: 1590480022768
           description: >-
-            Inclusive latest timestamp (milliseconds since the Unix epoch).
-            Time-based methods require at least one of start_timestamp or
-            end_timestamp.
+            The most recent timestamp to return result from (milliseconds since
+            the UNIX epoch). Non-negative integer. If it is older than the
+            recent trade history kept by the server, an empty result is returned
+            (see the method description). At least one of `start_timestamp` and
+            `end_timestamp` must be provided.
         - name: count
           required: false
           in: query
@@ -141,11 +170,16 @@ paths:
             minimum: 1
           description: Number of requested items, default - `10`, maximum - `1000`
         - name: sorting
-          required: false
           in: query
+          required: false
           schema:
             $ref: '#/components/schemas/sorting'
-          description: 'Result ordering: asc, desc, or the method-specific default.'
+          description: >-
+            Direction of results sorting: `asc` (oldest first) or `desc` (newest
+            first). When omitted or `default`, results are ascending if a start
+            bound (`start_timestamp`) is supplied and descending otherwise, so
+            the default is a deterministic order. An explicit `asc` / `desc` is
+            always honoured.
       requestBody:
         content:
           application/json:

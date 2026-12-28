@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/guides/general/ratelimits'
-updated_at: 2026-12-27
+updated_at: 2026-12-28
 ---
 
 # Spot Trading Limits

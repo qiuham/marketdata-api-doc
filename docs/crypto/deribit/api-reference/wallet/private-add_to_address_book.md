@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/wallet/private-add_to_address_book
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:23.855949
+updated_at: 2026-12-28 19:04:52.985353
 ---
 
 # private/add_to_address_book
@@ -14,6 +14,14 @@ updated_at: 2026-12-27 19:03:23.855949
 
 > Adds a new address to the address book. The address book allows you to store addresses for withdrawals, along with beneficiary information for compliance purposes.
 
+A newly added `withdrawal` or `transfer` address is not usable immediately: it has `status` `waiting` until `waiting_timestamp`, and `private/withdraw` and `private/submit_transfer_to_user` reject it with `-32602` (`address is not usable yet`) in the meantime.
+
+**Legacy wallet type**
+
+- `currency`, `type`, `address` and `label` are required. Only the main account can add `withdrawal` and `transfer` addresses; a subaccount can add only `deposit_source` entries. Otherwise the request fails with `12100` (`transfer_not_allowed`).
+- For XRP, an X-address that does not include a destination tag is rejected with `-32602` (`tag required`).
+- Errors: `-32602` (`Address already exists`, or invalid beneficiary information) and `13021` (`forbidden`) when the platform requires consent to share the data with 3rd parties and `agreed` is not `true`, when account verification is required and the account is not verified, or — for `transfer` addresses — when transfers to other users are not enabled for the account.
+
 **Coinbase wallet type**
 
 For Coinbase wallet type accounts the method supports network selection and CTN (Coinbase Transfer Network) counterparties, and behaves differently:
@@ -22,6 +30,8 @@ For Coinbase wallet type accounts the method supports network selection and CTN 
   - `address` together with `currency` and `network` (optional `tag`) — an on-chain address on the selected network, or
   - `counterparty_id` — a CTN counterparty; `currency` is then omitted and the entry applies to all currencies.
 - `type` accepts only `withdrawal` and `transfer`.
+- If `counterparty_id` is supplied, it takes precedence and `address`, `currency`, `network` and `tag` are ignored. An empty `tag` is treated as no tag.
+- An entry that already exists is rejected with `-32602` (`Address already exists`). An on-chain address that fails validation is rejected with `-32602` (`invalid_address`); when validation is temporarily not possible the request fails with `13028` (`temporarily_unavailable`, `reason` `address_validation_unavailable`).
 - Travel rule data is provided with the fields `name`, `country`, `address`, `financial_institution`, `account`, `account_location`, `entity_type` (`organization` or `individual`), `wallet_type` (`exchange` or `self_hosted`) and `is_self` instead of the legacy `beneficiary_*`, `agreed` and `personal` fields.
 - `extra_currencies` is not supported.
 - The response contains a Coinbase address book entry object, including the entry `id` which can be used instead of `address` in the other address book methods.
@@ -90,6 +100,31 @@ paths:
         compliance purposes.
 
 
+        A newly added `withdrawal` or `transfer` address is not usable
+        immediately: it has `status` `waiting` until `waiting_timestamp`, and
+        `private/withdraw` and `private/submit_transfer_to_user` reject it with
+        `-32602` (`address is not usable yet`) in the meantime.
+
+
+        **Legacy wallet type**
+
+
+        - `currency`, `type`, `address` and `label` are required. Only the main
+        account can add `withdrawal` and `transfer` addresses; a subaccount can
+        add only `deposit_source` entries. Otherwise the request fails with
+        `12100` (`transfer_not_allowed`).
+
+        - For XRP, an X-address that does not include a destination tag is
+        rejected with `-32602` (`tag required`).
+
+        - Errors: `-32602` (`Address already exists`, or invalid beneficiary
+        information) and `13021` (`forbidden`) when the platform requires
+        consent to share the data with 3rd parties and `agreed` is not `true`,
+        when account verification is required and the account is not verified,
+        or — for `transfer` addresses — when transfers to other users are not
+        enabled for the account.
+
+
         **Coinbase wallet type**
 
 
@@ -102,6 +137,16 @@ paths:
           - `address` together with `currency` and `network` (optional `tag`) — an on-chain address on the selected network, or
           - `counterparty_id` — a CTN counterparty; `currency` is then omitted and the entry applies to all currencies.
         - `type` accepts only `withdrawal` and `transfer`.
+
+        - If `counterparty_id` is supplied, it takes precedence and `address`,
+        `currency`, `network` and `tag` are ignored. An empty `tag` is treated
+        as no tag.
+
+        - An entry that already exists is rejected with `-32602` (`Address
+        already exists`). An on-chain address that fails validation is rejected
+        with `-32602` (`invalid_address`); when validation is temporarily not
+        possible the request fails with `13028` (`temporarily_unavailable`,
+        `reason` `address_validation_unavailable`).
 
         - Travel rule data is provided with the fields `name`, `country`,
         `address`, `financial_institution`, `account`, `account_location`,
@@ -198,10 +243,13 @@ paths:
             currencies, so `currency` is omitted.
         - name: label
           in: query
+          required: true
           schema:
             $ref: '#/components/schemas/address_label'
-          required: true
-          description: Label of the address book entry
+            example: Main address
+          description: >-
+            Label of the address book entry, maximum 50 bytes (longer values are
+            rejected with `-32602`, `too long`)
         - name: beneficiary_vasp_name
           in: query
           required: false
@@ -375,6 +423,30 @@ paths:
                     beneficiary_address: NL, Amsterdam, Street, 1
                     agreed: true
                     personal: false
+              coinbaseRequest:
+                summary: Coinbase Request
+                value:
+                  jsonrpc: '2.0'
+                  id: 42
+                  method: private/add_to_address_book
+                  params:
+                    currency: ETH
+                    type: withdrawal
+                    address: <WALLET_ADDRESS_1>
+                    network: networks/ethereum-mainnet
+                    label: Main address
+                    name: <BENEFICIARY_NAME>
+                    country: NL
+              coinbase_ctnRequest:
+                summary: Coinbase ctn Request
+                value:
+                  jsonrpc: '2.0'
+                  id: 44
+                  method: private/add_to_address_book
+                  params:
+                    type: withdrawal
+                    counterparty_id: <CTN_COUNTERPARTY_ID>
+                    label: CTN Partner
         description: JSON-RPC request body
       responses:
         '200':
@@ -408,9 +480,9 @@ paths:
                     jsonrpc: '2.0'
                     id: 42
                     result:
-                      id: 0190a1b2-7c3d-7e5f-8a9b-0c1d2e3f4a5b
+                      id: <ADDRESS_BOOK_ENTRY_ID_1>
                       currency: ETH
-                      address: '0x742d35Cc6634C0532925a3b844Bc454e4438f44e'
+                      address: <WALLET_ADDRESS_1>
                       type: withdrawal
                       kind: onchain
                       label: Main address
@@ -424,10 +496,30 @@ paths:
                       info_required: false
                       network: networks/ethereum-mainnet
                       network_display_name: Ethereum
-                      name: Alice Smith
+                      name: <BENEFICIARY_NAME>
                       country: NL
                       beneficiary_created: 1719993033041
                       beneficiary_updated: 1719993033041
+                coinbase_ctnResponse:
+                  summary: Coinbase_ctn response example
+                  value:
+                    jsonrpc: '2.0'
+                    id: 44
+                    result:
+                      id: <ADDRESS_BOOK_ENTRY_ID_2>
+                      currency: all
+                      address: <CTN_COUNTERPARTY_ID>
+                      type: withdrawal
+                      kind: ctn
+                      label: CTN Partner
+                      creation_timestamp: 1719993032041
+                      updated_timestamp: 1719993032041
+                      status: waiting
+                      waiting_timestamp: 1720252232041
+                      requires_confirmation: false
+                      requires_confirmation_change: false
+                      requires_security_key: true
+                      info_required: true
           description: Success response
       x-codeSamples:
         - lang: bash
@@ -453,6 +545,44 @@ paths:
                 "beneficiary_address": "NL, Amsterdam, Street, 1",
                 "agreed": true,
                 "personal": false
+              }
+            }'
+        - lang: bash
+          label: cURL (Coinbase)
+          source: |-
+            curl --request POST \
+              --url https://test.deribit.com/api/v2/private/add_to_address_book \
+              --header 'Authorization: Bearer <ACCESS_TOKEN>' \
+              --header 'Content-Type: application/json' \
+              --data '{
+              "jsonrpc": "2.0",
+              "id": 42,
+              "method": "private/add_to_address_book",
+              "params": {
+                "currency": "ETH",
+                "type": "withdrawal",
+                "address": "<WALLET_ADDRESS_1>",
+                "network": "networks/ethereum-mainnet",
+                "label": "Main address",
+                "name": "<BENEFICIARY_NAME>",
+                "country": "NL"
+              }
+            }'
+        - lang: bash
+          label: cURL (Coinbase ctn)
+          source: |-
+            curl --request POST \
+              --url https://test.deribit.com/api/v2/private/add_to_address_book \
+              --header 'Authorization: Bearer <ACCESS_TOKEN>' \
+              --header 'Content-Type: application/json' \
+              --data '{
+              "jsonrpc": "2.0",
+              "id": 44,
+              "method": "private/add_to_address_book",
+              "params": {
+                "type": "withdrawal",
+                "counterparty_id": "<CTN_COUNTERPARTY_ID>",
+                "label": "CTN Partner"
               }
             }'
 components:
@@ -543,7 +673,7 @@ components:
           type: integer
           description: The id that was sent in the request
         result:
-          oneOf:
+          anyOf:
             - $ref: '#/components/schemas/address_book_item'
             - $ref: '#/components/schemas/coinbase_address_book_item'
       required:
@@ -794,5 +924,5 @@ components:
 - [Managing Withdrawals](https://docs.deribit.com/articles/managing-withdrawals-api.md)
 - [JSON-RPC API Changelog](https://docs.deribit.com/changelogs/jsonrpc.md)
 - [Coinbase Wallet API](https://docs.deribit.com/articles/coinbase-wallet-api.md)
+- [private/withdraw](https://docs.deribit.com/api-reference/wallet/private-withdraw.md)
 - [Managing Deposits](https://docs.deribit.com/articles/managing-deposits-api.md)
-- [Coinbase International Exchange API Migration](https://docs.deribit.com/articles/intx-api-migration.md)

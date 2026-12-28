@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/new-crypto-loan/flexible/repay-orders
 api_type: REST
-updated_at: 2026-12-27 18:53:56.191442
+updated_at: 2026-12-28 18:54:30.603873
 ---
 
 # Get Repayment History

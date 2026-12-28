@@ -2,12 +2,53 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/CHANGELOG
 api_type: Changelog
-updated_at: 2026-12-27 18:28:29.818188
+updated_at: 2026-12-28 18:30:00.827173
 ---
 
 # CHANGELOG for Binance's API
 
-**Last Updated: 2026-12-23**
+**Last Updated: 2026-12-28**
+
+### 2026-12-28
+
+The following will occur on **2027-01-12 at approximately 07:00 UTC**.
+
+- The supported TLS versions and cipher suites will change for the following APIs:
+  - [REST API](/products/spot/rest-api#general-api-information)
+  - [WebSocket API](/products/spot/web-socket-api#general-api-information)
+  - [WebSocket Streams](/products/spot/web-socket-streams#general-wss-information)
+  - [SBE WebSocket Streams](/products/spot/sbe-market-data-streams#general-information)
+  - FIX API: [Order Entry](/products/spot/fix-api#fix-api-order-entry-sessions),
+    [Drop Copy](/products/spot/fix-api#fix-api-drop-copy-sessions),
+    [Market Data](/products/spot/fix-api#fix-api-market-data-sessions)
+- Supported TLS versions:
+  - TLS 1.2
+  - TLS 1.3
+- Supported key exchange groups:
+  - `X25519MLKEM768`
+  - `SecP256r1MLKEM768`
+  - `SecP384r1MLKEM1024`
+  - `x25519`
+  - `secp256r1`
+  - `secp384r1`
+  - `secp521r1`
+- Supported cipher suites:
+  - TLS 1.2
+    - `ECDHE-ECDSA-AES128-GCM-SHA256`
+    - `ECDHE-RSA-AES128-GCM-SHA256`
+    - `ECDHE-ECDSA-AES256-GCM-SHA384`
+    - `ECDHE-RSA-AES256-GCM-SHA384`
+  - TLS 1.3
+    - `TLS_AES_128_GCM_SHA256`
+    - `TLS_AES_256_GCM_SHA384`
+    - `TLS_CHACHA20_POLY1305_SHA256`
+- **TLS 1.0 and TLS 1.1 will no longer be supported**, nor will TLS 1.2 cipher suites not listed
+  above. Old clients may need to upgrade to a more modern TLS library to continue accessing APIs.
+- Existing connections may be disconnected during the change. Please reconnect.
+- SPOT Testnet has already been updated with these changes. See the
+  [Testnet CHANGELOG](/products/spot/testnet/CHANGELOG#2026-12-22) for more information.
+
+---
 
 ### 2026-12-23
 
@@ -3523,7 +3564,46 @@ USER DATA STREAM
 
 # 更新日志
 
-**最近更新：2026-12-23**
+**最近更新：2026-12-28**
+
+### 2026-12-28
+
+以下事项将于 **2027年1月12日 大约07:00 UTC** 发生。
+
+- 以下 API 支持的 TLS 版本和密码套件将发生变更：
+  - [REST API](/products/spot/rest-api#general-api-information)
+  - [WebSocket API](/products/spot/web-socket-api#general-api-information)
+  - [WebSocket 行情接口](/products/spot/web-socket-streams#基本信息)
+  - [SBE 市场数据流](/products/spot/sbe-market-data-streams#wss-基本信息)
+  - FIX API：[订单接入](/products/spot/fix-api#fix-api-订单接入会话)、
+    [Drop Copy](/products/spot/fix-api#fix-api-drop-copy-sessions)、
+    [Market Data](/products/spot/fix-api#fix-api-market-data-会话)
+- 支持的 TLS 版本：
+  - TLS 1.2
+  - TLS 1.3
+- 支持的密钥交换组：
+  - `X25519MLKEM768`
+  - `SecP256r1MLKEM768`
+  - `SecP384r1MLKEM1024`
+  - `x25519`
+  - `secp256r1`
+  - `secp384r1`
+  - `secp521r1`
+- 支持的密码套件：
+  - TLS 1.2
+    - `ECDHE-ECDSA-AES128-GCM-SHA256`
+    - `ECDHE-RSA-AES128-GCM-SHA256`
+    - `ECDHE-ECDSA-AES256-GCM-SHA384`
+    - `ECDHE-RSA-AES256-GCM-SHA384`
+  - TLS 1.3
+    - `TLS_AES_128_GCM_SHA256`
+    - `TLS_AES_256_GCM_SHA384`
+    - `TLS_CHACHA20_POLY1305_SHA256`
+- **将不再支持 TLS 1.0 和 TLS 1.1**，也不再支持上面未列出的 TLS 1.2 密码套件。旧版客户端可能需要升级到较新的 TLS 库，才能继续访问 API。
+- 变更期间，现有连接可能会断开，请重新连接。
+- SPOT 测试网已完成上述变更。详情请参阅[测试网更新日志](/products/spot/testnet/CHANGELOG#2026-12-22)。
+
+---
 
 ### 2026-12-23
 

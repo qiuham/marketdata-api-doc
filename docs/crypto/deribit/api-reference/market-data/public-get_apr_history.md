@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-get_apr_history
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:22.061895
+updated_at: 2026-12-28 19:04:50.490928
 ---
 
 # public/get_apr_history
@@ -220,4 +220,4 @@ components:
 - [public/get_mark_price_history](https://docs.deribit.com/api-reference/market-data/public-get_mark_price_history.md)
 - [public/get_funding_rate_history](https://docs.deribit.com/api-reference/market-data/public-get_funding_rate_history.md)
 - [public/get_currencies](https://docs.deribit.com/api-reference/market-data/public-get_currencies.md)
-- [public/get_last_settlements_by_instrument](https://docs.deribit.com/api-reference/market-data/public-get_last_settlements_by_instrument.md)
+- [public/get_last_trades_by_instrument](https://docs.deribit.com/api-reference/market-data/public-get_last_trades_by_instrument.md)

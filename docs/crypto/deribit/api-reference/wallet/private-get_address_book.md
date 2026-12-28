@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/wallet/private-get_address_book
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:23.999021
+updated_at: 2026-12-28 19:04:53.275195
 ---
 
 # private/get_address_book
@@ -12,7 +12,9 @@ updated_at: 2026-12-27 19:03:23.999021
 > Use this file to discover all available pages before exploring further.
 
 
-> Retrieves the address book entries of the given type. Returns all saved addresses that can be used for withdrawals, along with their labels and beneficiary information if available.
+> Retrieves the address book entries of the given type. Returns all saved addresses of that type (for example addresses that can be used for withdrawals), along with their labels and beneficiary information if available.
+
+`status` is `waiting` while a newly added address is still in its security delay and cannot be used yet. `waiting_timestamp` is the time it becomes usable, in milliseconds since the Unix epoch. The field is `null` for Coinbase deposit addresses and omitted for other entries that are not waiting.
 
 **Coinbase wallet type**
 
@@ -78,8 +80,16 @@ paths:
         - Private
       description: >+
         Retrieves the address book entries of the given type. Returns all saved
-        addresses that can be used for withdrawals, along with their labels and
-        beneficiary information if available.
+        addresses of that type (for example addresses that can be used for
+        withdrawals), along with their labels and beneficiary information if
+        available.
+
+
+        `status` is `waiting` while a newly added address is still in its
+        security delay and cannot be used yet. `waiting_timestamp` is the time
+        it becomes usable, in milliseconds since the Unix epoch. The field is
+        `null` for Coinbase deposit addresses and omitted for other entries that
+        are not waiting.
 
 
         **Coinbase wallet type**
@@ -111,7 +121,14 @@ paths:
           in: query
           required: true
           schema:
-            $ref: '#/components/schemas/currency'
+            anyOf:
+              - $ref: '#/components/schemas/currency'
+              - type: string
+                enum:
+                  - all
+                description: >-
+                  Coinbase wallet type only: all currencies (CTN counterparty
+                  entries)
             example: BTC
           description: >-
             The currency symbol. Legacy wallet type: wallet currencies only.
@@ -138,6 +155,15 @@ paths:
                   method: private/get_address_book
                   params:
                     currency: BTC
+                    type: withdrawal
+              coinbaseRequest:
+                summary: Coinbase Request
+                value:
+                  jsonrpc: '2.0'
+                  id: 31
+                  method: private/get_address_book
+                  params:
+                    currency: all
                     type: withdrawal
         description: JSON-RPC request body
       responses:
@@ -188,29 +214,9 @@ paths:
                     jsonrpc: '2.0'
                     id: 31
                     result:
-                      - id: 0190a1b2-7c3d-7e5f-8a9b-0c1d2e3f4a5b
-                        currency: ETH
-                        address: '0x742d35Cc6634C0532925a3b844Bc454e4438f44e'
-                        type: withdrawal
-                        kind: onchain
-                        label: Main address
-                        creation_timestamp: 1719993033041
-                        updated_timestamp: 1719993033041
-                        status: waiting
-                        waiting_timestamp: 1720252232860
-                        requires_confirmation: false
-                        requires_confirmation_change: false
-                        requires_security_key: true
-                        info_required: false
-                        network: networks/ethereum-mainnet
-                        network_display_name: Ethereum
-                        name: Alice Smith
-                        country: NL
-                        beneficiary_created: 1719993033041
-                        beneficiary_updated: 1719993033041
-                      - id: 0190a1b2-7c3d-7e5f-8a9b-0c1d2e3f4a5c
+                      - id: <ADDRESS_BOOK_ENTRY_ID_2>
                         currency: all
-                        address: cp-8f3e2a1b9c4d
+                        address: <CTN_COUNTERPARTY_ID>
                         type: withdrawal
                         kind: ctn
                         label: CTN Partner
@@ -236,6 +242,22 @@ paths:
               "method": "private/get_address_book",
               "params": {
                 "currency": "BTC",
+                "type": "withdrawal"
+              }
+            }'
+        - lang: bash
+          label: cURL (Coinbase)
+          source: |-
+            curl --request POST \
+              --url https://test.deribit.com/api/v2/private/get_address_book \
+              --header 'Authorization: Bearer <ACCESS_TOKEN>' \
+              --header 'Content-Type: application/json' \
+              --data '{
+              "jsonrpc": "2.0",
+              "id": 31,
+              "method": "private/get_address_book",
+              "params": {
+                "currency": "all",
                 "type": "withdrawal"
               }
             }'
@@ -273,7 +295,7 @@ components:
         result:
           type: array
           items:
-            oneOf:
+            anyOf:
               - $ref: '#/components/schemas/address_book_item'
               - $ref: '#/components/schemas/coinbase_address_book_item'
       required:

@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/reality-trading-guide
 api_type: Guide
-updated_at: 2026-12-27 19:04:27.665483
+updated_at: 2026-12-28 19:05:55.234538
 ---
 
 # rToken Trading Guide

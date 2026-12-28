@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-profitshare-query-split
 api_type: Guide
-updated_at: 2026-12-27 18:33:04.405067
+updated_at: 2026-12-28 18:34:16.478429
 ---
 
 # Query Split

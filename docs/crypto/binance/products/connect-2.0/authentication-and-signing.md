@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/connect-2.0/authentication-and-signing
 api_type: Guide
-updated_at: 2026-12-27 18:31:50.961490
+updated_at: 2026-12-28 18:33:03.718001
 ---
 
 # Authentication and Signing

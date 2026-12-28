@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/alpha/prediction/sports-group-stage-detail
 api_type: REST
-updated_at: 2026-12-27 18:51:37.884235
+updated_at: 2026-12-28 18:52:03.128287
 ---
 
 # Get Sports Group Stage Detail

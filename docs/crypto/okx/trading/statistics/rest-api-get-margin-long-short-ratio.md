@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-statistics-rest-api-get-margin-long-short-ratio
 anchor_id: trading-statistics-rest-api-get-margin-long-short-ratio
 api_type: REST
-updated_at: 2026-12-27 19:02:16.942282
+updated_at: 2026-12-28 19:03:35.462150
 ---
 
 # Get margin long/short ratio

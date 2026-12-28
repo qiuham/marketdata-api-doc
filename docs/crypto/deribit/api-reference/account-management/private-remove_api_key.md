@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-remove_api_key
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:21.041537
+updated_at: 2026-12-28 19:04:48.820103
 ---
 
 # private/remove_api_key
@@ -176,4 +176,4 @@ components:
 - [private/enable_api_key](https://docs.deribit.com/api-reference/account-management/private-enable_api_key.md)
 - [private/disable_api_key](https://docs.deribit.com/api-reference/account-management/private-disable_api_key.md)
 - [private/list_api_keys](https://docs.deribit.com/api-reference/account-management/private-list_api_keys.md)
-- [private/edit_api_key](https://docs.deribit.com/api-reference/account-management/private-edit_api_key.md)
+- [private/reset_api_key](https://docs.deribit.com/api-reference/account-management/private-reset_api_key.md)

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/security-keys
 api_type: Guide
-updated_at: 2026-12-27 19:03:16.994210
+updated_at: 2026-12-28 19:04:43.366402
 ---
 
 # Security Keys
@@ -460,7 +460,7 @@ When there is an error related to **Security Key authorization**, the server ret
 ## Related topics
 
 - [private/set_address_requires_security_key](https://docs.deribit.com/api-reference/wallet/private-set_address_requires_security_key.md)
-- [private/list_api_keys](https://docs.deribit.com/api-reference/account-management/private-list_api_keys.md)
 - [Creating a Starbase API Key](https://docs.deribit.com/starbase/creating-api-key.md)
+- [private/list_api_keys](https://docs.deribit.com/api-reference/account-management/private-list_api_keys.md)
 - [private/disable_api_key](https://docs.deribit.com/api-reference/account-management/private-disable_api_key.md)
 - [private/edit_api_key](https://docs.deribit.com/api-reference/account-management/private-edit_api_key.md)

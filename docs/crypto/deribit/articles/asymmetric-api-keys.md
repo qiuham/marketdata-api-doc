@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/asymmetric-api-keys
 api_type: Guide
-updated_at: 2026-12-27 19:03:17.308073
+updated_at: 2026-12-28 19:04:43.627013
 ---
 
 # Asymmetric API Keys
@@ -666,4 +666,4 @@ asyncio.get_event_loop().run_until_complete(call_api(msg))
 - [private/create_api_key](https://docs.deribit.com/api-reference/account-management/private-create_api_key.md)
 - [API Authentication with OAuth 2.0 and Signatures](https://docs.deribit.com/articles/authentication.md)
 - [Quickstart Guide](https://docs.deribit.com/articles/deribit-quickstart.md)
-- [private/enable_api_key](https://docs.deribit.com/api-reference/account-management/private-enable_api_key.md)
+- [private/list_api_keys](https://docs.deribit.com/api-reference/account-management/private-list_api_keys.md)

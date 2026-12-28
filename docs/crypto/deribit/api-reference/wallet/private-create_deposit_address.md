@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/wallet/private-create_deposit_address
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:23.942687
+updated_at: 2026-12-28 19:04:53.141786
 ---
 
 # private/create_deposit_address
@@ -17,6 +17,11 @@ updated_at: 2026-12-27 19:03:23.942687
 **Coinbase wallet type**
 
 For Coinbase wallet type accounts the `network` parameter is required and selects the blockchain network of the deposit address. The networks available for each currency are returned by `public/get_currencies` in the `coinbase_networks` field; a network that is not configured for the currency is rejected. An optional `label` can be provided, defaulting to `"deposit address"`. This method is available to institutional Coinbase accounts only.
+
+**Errors**
+
+- Legacy wallet type: `11093` (`max_addr_count_exceeded`) when no further address can be generated for the currency; `11095` (`disabled_deposit_address_creation`) when address creation is disabled, with `reason` `unverified` when the account is not yet verified; `13904` (`security_key_setup_required`) when mandatory TFA applies to the account and no security key is configured for it.
+- Coinbase wallet type: `11050` (`bad_request`, `not_coinbase_insto_user`) for accounts that are not institutional; `-32602` (`network not supported for this currency`) for an unknown `network`; `13028` (`temporarily_unavailable`, `reason` `coinbase_deposit_address_creation_failed`) when the address could not be created.
 
 **Note:**
 
@@ -104,6 +109,24 @@ paths:
         accounts only.
 
 
+        **Errors**
+
+
+        - Legacy wallet type: `11093` (`max_addr_count_exceeded`) when no
+        further address can be generated for the currency; `11095`
+        (`disabled_deposit_address_creation`) when address creation is disabled,
+        with `reason` `unverified` when the account is not yet verified; `13904`
+        (`security_key_setup_required`) when mandatory TFA applies to the
+        account and no security key is configured for it.
+
+        - Coinbase wallet type: `11050` (`bad_request`,
+        `not_coinbase_insto_user`) for accounts that are not institutional;
+        `-32602` (`network not supported for this currency`) for an unknown
+        `network`; `13028` (`temporarily_unavailable`, `reason`
+        `coinbase_deposit_address_creation_failed`) when the address could not
+        be created.
+
+
         **Note:**
 
 
@@ -160,7 +183,10 @@ paths:
           required: false
           schema:
             $ref: '#/components/schemas/address_label'
-          description: Label of the deposit address. **Coinbase wallet type only.**
+          description: >-
+            Label of the deposit address, default `"deposit address"`, maximum
+            50 bytes (longer values are rejected with `-32602`, `too long`).
+            **Coinbase wallet type only.**
       requestBody:
         content:
           application/json:
@@ -173,6 +199,16 @@ paths:
                   method: private/create_deposit_address
                   params:
                     currency: BTC
+              coinbaseRequest:
+                summary: Coinbase Request
+                value:
+                  jsonrpc: '2.0'
+                  id: 7538
+                  method: private/create_deposit_address
+                  params:
+                    currency: ETH
+                    network: networks/ethereum-mainnet
+                    label: deposit address
         description: JSON-RPC request body
       responses:
         '200':
@@ -197,9 +233,9 @@ paths:
                     jsonrpc: '2.0'
                     id: 7538
                     result:
-                      id: 0190a1b2-7c3d-7e5f-8a9b-0c1d2e3f4a5b
+                      id: <DEPOSIT_ADDRESS_ID_1>
                       currency: ETH
-                      address: '0x742d35Cc6634C0532925a3b844Bc454e4438f44e'
+                      address: <WALLET_ADDRESS_1>
                       type: deposit
                       kind: onchain
                       label: deposit address
@@ -230,6 +266,23 @@ paths:
                 "currency": "BTC"
               }
             }'
+        - lang: bash
+          label: cURL (Coinbase)
+          source: |-
+            curl --request POST \
+              --url https://test.deribit.com/api/v2/private/create_deposit_address \
+              --header 'Authorization: Bearer <ACCESS_TOKEN>' \
+              --header 'Content-Type: application/json' \
+              --data '{
+              "jsonrpc": "2.0",
+              "id": 7538,
+              "method": "private/create_deposit_address",
+              "params": {
+                "currency": "ETH",
+                "network": "networks/ethereum-mainnet",
+                "label": "deposit address"
+              }
+            }'
 components:
   schemas:
     currency:
@@ -256,7 +309,8 @@ components:
           type: integer
           description: The id that was sent in the request
         result:
-          oneOf:
+          nullable: true
+          anyOf:
             - type: object
               properties:
                 creation_timestamp:
@@ -274,7 +328,10 @@ components:
                 - type
               description: Deposit address of a legacy wallet type account
             - $ref: '#/components/schemas/coinbase_address_book_item'
-          description: Object if address is created, null otherwise
+          description: >-
+            Deposit address object, or `null` when the account has no deposit
+            address for the requested currency (and network, for Coinbase wallet
+            type accounts)
       required:
         - result
         - jsonrpc
@@ -451,8 +508,8 @@ components:
 
 ## Related topics
 
+- [private/get_current_deposit_address](https://docs.deribit.com/api-reference/wallet/private-get_current_deposit_address.md)
 - [private/get_address_book](https://docs.deribit.com/api-reference/wallet/private-get_address_book.md)
 - [Managing Deposits](https://docs.deribit.com/articles/managing-deposits-api.md)
 - [Coinbase Wallet API](https://docs.deribit.com/articles/coinbase-wallet-api.md)
 - [Coinbase International Exchange API Migration](https://docs.deribit.com/articles/intx-api-migration.md)
-- [private/get_current_deposit_address](https://docs.deribit.com/api-reference/wallet/private-get_current_deposit_address.md)

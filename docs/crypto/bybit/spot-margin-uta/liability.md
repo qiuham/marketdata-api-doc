@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/spot-margin-uta/liability
 api_type: REST
-updated_at: 2026-12-27 18:54:41.838541
+updated_at: 2026-12-28 18:55:21.591472
 ---
 
 # Get Liability Info

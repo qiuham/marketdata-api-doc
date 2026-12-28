@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-get-bills-details-last-7-days
 anchor_id: trading-account-rest-api-get-bills-details-last-7-days
 api_type: REST
-updated_at: 2026-12-27 19:02:10.675622
+updated_at: 2026-12-28 19:03:25.350870
 ---
 
 # Get bills details (last 7 days)

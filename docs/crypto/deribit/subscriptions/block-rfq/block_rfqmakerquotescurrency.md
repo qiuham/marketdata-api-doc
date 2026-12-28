@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/block-rfq/block_rfqmakerquotescurrency
 api_type: WebSocket
-updated_at: 2026-12-27 19:03:18.583623
+updated_at: 2026-12-28 19:04:45.270723
 ---
 
 # block_rfq.maker.quotes.(currency)
@@ -240,26 +240,26 @@ operations:
                       the Unix epoch)
                     type: integer
                     example: 1536569522277
-                    x-parser-schema-id: <anonymous-schema-1692>
+                    x-parser-schema-id: <anonymous-schema-1693>
                   last_update_timestamp:
                     type: integer
                     example: 1536569522277
                     description: >-
                       Timestamp of the last update of the quote (milliseconds
                       since the UNIX epoch)
-                    x-parser-schema-id: <anonymous-schema-1693>
+                    x-parser-schema-id: <anonymous-schema-1694>
                   block_rfq_id:
                     type: integer
                     description: ID of the Block RFQ
-                    x-parser-schema-id: <anonymous-schema-1694>
+                    x-parser-schema-id: <anonymous-schema-1695>
                   block_rfq_quote_id:
                     type: integer
                     description: ID of the Block RFQ quote
-                    x-parser-schema-id: <anonymous-schema-1695>
+                    x-parser-schema-id: <anonymous-schema-1696>
                   quote_state:
                     description: State of the quote
                     type: string
-                    x-parser-schema-id: <anonymous-schema-1696>
+                    x-parser-schema-id: <anonymous-schema-1697>
                   execution_instruction:
                     type: string
                     description: >-
@@ -279,31 +279,31 @@ operations:
                     enum:
                       - any_part_of
                       - all_or_none
-                    x-parser-schema-id: <anonymous-schema-1697>
+                    x-parser-schema-id: <anonymous-schema-1698>
                   price:
                     description: Price of a quote
                     type: number
-                    x-parser-schema-id: <anonymous-schema-1698>
+                    x-parser-schema-id: <anonymous-schema-1699>
                   amount:
                     description: >-
                       This value multiplied by the ratio of a leg gives trade
                       size on that leg.
                     type: number
-                    x-parser-schema-id: <anonymous-schema-1699>
+                    x-parser-schema-id: <anonymous-schema-1700>
                   direction:
                     type: string
                     description: Direction of trade from the maker perspective
                     enum:
                       - buy
                       - sell
-                    x-parser-schema-id: <anonymous-schema-1700>
+                    x-parser-schema-id: <anonymous-schema-1701>
                   filled_amount:
                     type: number
                     description: >-
                       Filled amount of the quote. For perpetual and futures the
                       filled_amount is in USD units, for options - in units or
                       corresponding cryptocurrency contracts, e.g., BTC or ETH.
-                    x-parser-schema-id: <anonymous-schema-1701>
+                    x-parser-schema-id: <anonymous-schema-1702>
                   legs:
                     type: array
                     items:
@@ -312,25 +312,25 @@ operations:
                         ratio:
                           description: Ratio of amount between legs
                           type: integer
-                          x-parser-schema-id: <anonymous-schema-1704>
+                          x-parser-schema-id: <anonymous-schema-1705>
                         instrument_name:
                           type: string
                           description: Unique instrument identifier
                           example: BTC-PERPETUAL
-                          x-parser-schema-id: <anonymous-schema-1705>
+                          x-parser-schema-id: <anonymous-schema-1706>
                         direction:
                           type: string
                           description: 'Direction: `buy`, or `sell`'
                           enum:
                             - buy
                             - sell
-                          x-parser-schema-id: <anonymous-schema-1706>
+                          x-parser-schema-id: <anonymous-schema-1707>
                         price:
                           description: Price for a leg
                           type: number
-                          x-parser-schema-id: <anonymous-schema-1707>
-                      x-parser-schema-id: <anonymous-schema-1703>
-                    x-parser-schema-id: <anonymous-schema-1702>
+                          x-parser-schema-id: <anonymous-schema-1708>
+                      x-parser-schema-id: <anonymous-schema-1704>
+                    x-parser-schema-id: <anonymous-schema-1703>
                   hedge:
                     type: object
                     properties:
@@ -341,49 +341,49 @@ operations:
                           units. For options and linear futures it is the
                           underlying base currency coin.
                         type: integer
-                        x-parser-schema-id: <anonymous-schema-1709>
+                        x-parser-schema-id: <anonymous-schema-1710>
                       instrument_name:
                         type: string
                         description: Unique instrument identifier
                         example: BTC-PERPETUAL
-                        x-parser-schema-id: <anonymous-schema-1710>
+                        x-parser-schema-id: <anonymous-schema-1711>
                       direction:
                         type: string
                         description: 'Direction: `buy`, or `sell`'
                         enum:
                           - buy
                           - sell
-                        x-parser-schema-id: <anonymous-schema-1711>
+                        x-parser-schema-id: <anonymous-schema-1712>
                       price:
                         description: Price for a hedge leg
                         type: number
-                        x-parser-schema-id: <anonymous-schema-1712>
-                    x-parser-schema-id: <anonymous-schema-1708>
+                        x-parser-schema-id: <anonymous-schema-1713>
+                    x-parser-schema-id: <anonymous-schema-1709>
                   replaced:
                     type: boolean
                     description: '`true` if the quote was edited, otherwise `false`.'
-                    x-parser-schema-id: <anonymous-schema-1713>
+                    x-parser-schema-id: <anonymous-schema-1714>
                   label:
                     type: string
                     description: User defined label for the quote (maximum 64 characters)
-                    x-parser-schema-id: <anonymous-schema-1714>
+                    x-parser-schema-id: <anonymous-schema-1715>
                   app_name:
                     description: >-
                       The name of the application that placed the quote on
                       behalf of the user (optional).
                     type: string
                     example: Example Application
-                    x-parser-schema-id: <anonymous-schema-1715>
+                    x-parser-schema-id: <anonymous-schema-1716>
                   quote_state_reason:
                     description: Reason of quote cancellation
                     type: string
-                    x-parser-schema-id: <anonymous-schema-1716>
-                x-parser-schema-id: <anonymous-schema-1691>
-              x-parser-schema-id: <anonymous-schema-1690>
+                    x-parser-schema-id: <anonymous-schema-1717>
+                x-parser-schema-id: <anonymous-schema-1692>
+              x-parser-schema-id: <anonymous-schema-1691>
           required:
             - data
           additionalProperties: false
-          x-parser-schema-id: <anonymous-schema-1689>
+          x-parser-schema-id: <anonymous-schema-1690>
         title: Subscription Notification Data
         description: Server sends subscription notification data
         example: |-
@@ -469,16 +469,16 @@ operations:
             jsonrpc:
               type: string
               const: '2.0'
-              x-parser-schema-id: <anonymous-schema-1683>
+              x-parser-schema-id: <anonymous-schema-1684>
             id:
               type: integer
-              x-parser-schema-id: <anonymous-schema-1684>
+              x-parser-schema-id: <anonymous-schema-1685>
             method:
               type: string
               enum:
                 - public/subscribe
                 - private/subscribe
-              x-parser-schema-id: <anonymous-schema-1685>
+              x-parser-schema-id: <anonymous-schema-1686>
             params:
               type: object
               properties:
@@ -486,18 +486,18 @@ operations:
                   type: array
                   items:
                     type: string
-                    x-parser-schema-id: <anonymous-schema-1688>
-                  x-parser-schema-id: <anonymous-schema-1687>
+                    x-parser-schema-id: <anonymous-schema-1689>
+                  x-parser-schema-id: <anonymous-schema-1688>
               required:
                 - channels
-              x-parser-schema-id: <anonymous-schema-1686>
+              x-parser-schema-id: <anonymous-schema-1687>
           required:
             - jsonrpc
             - id
             - method
             - params
           additionalProperties: false
-          x-parser-schema-id: <anonymous-schema-1682>
+          x-parser-schema-id: <anonymous-schema-1683>
         title: Subscription Request
         description: >-
           Client sends subscription request to subscribe to notification
@@ -540,6 +540,6 @@ securitySchemes: []
 
 - [Deribit Block RFQ API Walkthrough](https://docs.deribit.com/articles/block-rfq-api-walkthrough.md)
 - [block_rfq.maker.(currency) ](https://docs.deribit.com/subscriptions/block-rfq/block_rfqmakercurrency.md)
+- [private/set_block_rfq_account_quote_limits](https://docs.deribit.com/api-reference/block-rfq/private-set_block_rfq_account_quote_limits.md)
+- [private/get_block_rfq_account_quote_limits](https://docs.deribit.com/api-reference/block-rfq/private-get_block_rfq_account_quote_limits.md)
 - [block_rfq.taker.(currency) ](https://docs.deribit.com/subscriptions/block-rfq/block_rfqtakercurrency.md)
-- [private/get_block_rfq_quotes](https://docs.deribit.com/api-reference/block-rfq/private-get_block_rfq_quotes.md)
-- [private/add_block_rfq_quote](https://docs.deribit.com/api-reference/block-rfq/private-add_block_rfq_quote.md)

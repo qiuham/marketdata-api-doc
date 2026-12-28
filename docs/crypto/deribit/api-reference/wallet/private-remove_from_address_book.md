@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/wallet/private-remove_from_address_book
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:24.150801
+updated_at: 2026-12-28 19:04:53.523756
 ---
 
 # private/remove_from_address_book
@@ -14,9 +14,13 @@ updated_at: 2026-12-27 19:03:24.150801
 
 > Removes an entry from the address book. This method allows you to delete a saved address that is no longer needed.
 
+**Legacy wallet type**
+
+Only the main account can remove addresses; a subaccount receives `12100` (`transfer_not_allowed`). `address` is required.
+
 **Coinbase wallet type**
 
-For Coinbase wallet type accounts the required parameters are `currency` (portfolio currencies or `"all"`) and `type`, plus one of `address` or `id` (the entry identifier returned by `private/get_address_book`). Use `network` and `tag` together with `address` to disambiguate entries sharing the same address.
+For Coinbase wallet type accounts the required parameters are `currency` (portfolio currencies or `"all"`) and `type`, plus one of `address` or `id` (the entry identifier returned by `private/get_address_book`). Use `network` and `tag` together with `address` to disambiguate entries sharing the same address. If both `id` and `address` are supplied, `id` takes precedence. If no entry matches, the request fails with `13020` (`not_found`).
 
 **📖 Related Article:** [Managing Withdrawals](https://docs.deribit.com/articles/managing-withdrawals-api)
 
@@ -81,6 +85,13 @@ paths:
         a saved address that is no longer needed.
 
 
+        **Legacy wallet type**
+
+
+        Only the main account can remove addresses; a subaccount receives
+        `12100` (`transfer_not_allowed`). `address` is required.
+
+
         **Coinbase wallet type**
 
 
@@ -88,7 +99,9 @@ paths:
         (portfolio currencies or `"all"`) and `type`, plus one of `address` or
         `id` (the entry identifier returned by `private/get_address_book`). Use
         `network` and `tag` together with `address` to disambiguate entries
-        sharing the same address.
+        sharing the same address. If both `id` and `address` are supplied, `id`
+        takes precedence. If no entry matches, the request fails with `13020`
+        (`not_found`).
 
 
         **📖 Related Article:** [Managing
@@ -106,7 +119,14 @@ paths:
           in: query
           required: true
           schema:
-            $ref: '#/components/schemas/currency'
+            anyOf:
+              - $ref: '#/components/schemas/currency'
+              - type: string
+                enum:
+                  - all
+                description: >-
+                  Coinbase wallet type only: all currencies (CTN counterparty
+                  entries)
             example: BTC
           description: >-
             The currency symbol. Legacy wallet type: wallet currencies only.
@@ -177,6 +197,17 @@ paths:
                     currency: BTC
                     type: transfer
                     address: bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf0uyj
+              coinbaseRequest:
+                summary: Coinbase Request
+                value:
+                  jsonrpc: '2.0'
+                  id: 46
+                  method: private/remove_from_address_book
+                  params:
+                    currency: ETH
+                    type: withdrawal
+                    address: <WALLET_ADDRESS_1>
+                    network: networks/ethereum-mainnet
         description: JSON-RPC request body
       responses:
         '200':
@@ -208,6 +239,24 @@ paths:
                 "currency": "BTC",
                 "type": "transfer",
                 "address": "bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf0uyj"
+              }
+            }'
+        - lang: bash
+          label: cURL (Coinbase)
+          source: |-
+            curl --request POST \
+              --url https://test.deribit.com/api/v2/private/remove_from_address_book \
+              --header 'Authorization: Bearer <ACCESS_TOKEN>' \
+              --header 'Content-Type: application/json' \
+              --data '{
+              "jsonrpc": "2.0",
+              "id": 46,
+              "method": "private/remove_from_address_book",
+              "params": {
+                "currency": "ETH",
+                "type": "withdrawal",
+                "address": "<WALLET_ADDRESS_1>",
+                "network": "networks/ethereum-mainnet"
               }
             }'
 components:

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/abandon/enable-unitransfer-subuid
 api_type: REST
-updated_at: 2026-12-27 18:51:10.835575
+updated_at: 2026-12-28 18:51:33.605045
 ---
 
 # Enable Universal Transfer for Sub UID

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/trading/private-get_order_history_by_currency
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:23.475216
+updated_at: 2026-12-28 19:04:52.374292
 ---
 
 # private/get_order_history_by_currency
@@ -639,7 +639,7 @@ components:
         `"mark_price"`, `"last_price"`.
     trigger_price:
       type: number
-      description: Trigger price (Only for future trigger orders)
+      description: Trigger price (Only for trigger orders)
     trigger_offset:
       type: number
       description: >-

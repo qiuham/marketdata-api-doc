@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/spot-trading-venues
 api_type: Guide
-updated_at: 2026-12-27 19:03:17.461440
+updated_at: 2026-12-28 19:04:43.781298
 ---
 
 # Spot Trading: Deribit and Coinbase-Routed Instruments
@@ -176,6 +176,6 @@ For the full public trade tape, candles and venue volume of a routed instrument,
 
 - [trades.(instrument_name).(interval) ](https://docs.deribit.com/subscriptions/trades/tradesinstrument_nameinterval.md)
 - [chart.trades.(instrument_name).(resolution) ](https://docs.deribit.com/subscriptions/market-data/charttradesinstrument_nameresolution.md)
-- [public/get_tradingview_chart_data](https://docs.deribit.com/api-reference/market-data/public-get_tradingview_chart_data.md)
 - [public/get_instrument](https://docs.deribit.com/api-reference/market-data/public-get_instrument.md)
-- [public/get_last_trades_by_instrument_and_time](https://docs.deribit.com/api-reference/market-data/public-get_last_trades_by_instrument_and_time.md)
+- [private/edit_by_label](https://docs.deribit.com/api-reference/trading/private-edit_by_label.md)
+- [public/get_trade_volumes](https://docs.deribit.com/api-reference/market-data/public-get_trade_volumes.md)

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/openservice/get-user-pay-id
 api_type: Guide
-updated_at: 2026-12-27 18:35:57.231256
+updated_at: 2026-12-28 18:37:02.504981
 ---
 
 # GetUserPayId

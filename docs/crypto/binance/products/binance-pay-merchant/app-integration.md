@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/app-integration
 api_type: Guide
-updated_at: 2026-12-27 18:32:45.774799
+updated_at: 2026-12-28 18:33:59.119765
 ---
 
 # Integrate Binance Pay with your App

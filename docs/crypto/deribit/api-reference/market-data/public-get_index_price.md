@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-get_index_price
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:22.347943
+updated_at: 2026-12-28 19:04:50.818569
 ---
 
 # public/get_index_price
@@ -14,7 +14,11 @@ updated_at: 2026-12-27 19:03:22.347943
 
 > Retrieves the current index price value for a given index name. Index prices are used as reference prices for mark price calculations and settlement.
 
-Use `get_index_price_names` or `get_supported_index_names` to retrieve available index names.
+`index_name` is required and must be written in lowercase, exactly as returned by `public/get_index_price_names` (for example `btc_usd`, `eth_usdc`). The accepted names are checked against the indexes configured on the server, so use `public/get_index_price_names` as the source of valid names; `public/get_supported_index_names` is built from supported currency pairs and may differ.
+
+The result contains `index_price` and `estimated_delivery_price`.
+
+**Errors:** `-32602` (`Invalid params`, reason `invalid index`) when `index_name` is not a currently supported index name, including names written in a different case (for example `BTC_USD`).
 
 [Try in API console](https://test.deribit.com/api_console?method=%2Fpublic%2Fget_index_price)
 
@@ -76,8 +80,20 @@ paths:
         settlement.
 
 
-        Use `get_index_price_names` or `get_supported_index_names` to retrieve
-        available index names.
+        `index_name` is required and must be written in lowercase, exactly as
+        returned by `public/get_index_price_names` (for example `btc_usd`,
+        `eth_usdc`). The accepted names are checked against the indexes
+        configured on the server, so use `public/get_index_price_names` as the
+        source of valid names; `public/get_supported_index_names` is built from
+        supported currency pairs and may differ.
+
+
+        The result contains `index_price` and `estimated_delivery_price`.
+
+
+        **Errors:** `-32602` (`Invalid params`, reason `invalid index`) when
+        `index_name` is not a currently supported index name, including names
+        written in a different case (for example `BTC_USD`).
 
 
         [Try in API
@@ -109,6 +125,15 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PublicGetIndexPriceResponse'
+              examples:
+                response:
+                  summary: Response example
+                  value:
+                    jsonrpc: '2.0'
+                    id: 3637
+                    result:
+                      index_price: 66930.31
+                      estimated_delivery_price: 66930.31
           description: Success response
       x-codeSamples:
         - lang: bash

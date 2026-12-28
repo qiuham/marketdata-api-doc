@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/tm-onchain/appeal-list
 api_type: REST
-updated_at: 2026-12-27 18:54:50.398878
+updated_at: 2026-12-28 18:55:31.424132
 ---
 
 # Get Appeal List
@@ -17,7 +17,7 @@ GET`/v5/compliance/appeal/list`
 
 Parameter| Required| Type| Comments  
 ---|---|---|---  
-[appealTypes](/docs/v5/enum#tm-onchain-appealtype)| false| array<string>| Filter by appeal type: `TM_Onchain` / `TM_Onchain_KYB`. Returns all when omitted  
+[appealTypes](/docs/v5/enum#tm-onchain-appealtype)| false| array<string>| Filter by appeal type: `TM_Onchain`. Returns all when omitted  
 page| false| long| Page number, starts from `1`, default `1`  
 pageSize| false| long| Page size, default `20`, max `100`  
   
@@ -30,7 +30,7 @@ page| string| Current page number
 pageSize| string| Current page size  
 cases| array<object>| Appeal list  
 > appealId| string| Unique appeal ID, used by subsequent detail / commit calls  
-> [appealType](/docs/v5/enum#tm-onchain-appealtype)| string| Appeal type: `TM_Onchain` / `TM_Onchain_KYB`  
+> [appealType](/docs/v5/enum#tm-onchain-appealtype)| string| Appeal type: `TM_Onchain`  
 > [triggerType](/docs/v5/enum#tm-onchain-triggertype)| string| Trigger type: `Auto-approve` / `Auto-create-Initial` / `Manual`  
 > uid| string| Master account UID  
 > triggerUid| string| UID of the sub-account that triggered this appeal  
@@ -101,7 +101,7 @@ GET`/v5/compliance/appeal/list`
 
 參數| 是否必需| 類型| 說明  
 ---|---|---|---  
-[appealTypes](/docs/zh-TW/v5/enum#tm-onchain-appealtype)| false| array<string>| 工單類型過濾：`TM_Onchain` / `TM_Onchain_KYB`；不填返回全部  
+[appealTypes](/docs/zh-TW/v5/enum#tm-onchain-appealtype)| false| array<string>| 工單類型過濾：`TM_Onchain`；不填返回全部  
 page| false| long| 頁碼，從 `1` 開始，默認 `1`  
 pageSize| false| long| 每頁條數，默認 `20`，最大 `100`  
   
@@ -114,7 +114,7 @@ page| string| 當前頁碼
 pageSize| string| 當前每頁條數  
 cases| array<object>| 工單列表  
 > appealId| string| 工單唯一 ID，後續詳情 / 提交接口使用  
-> [appealType](/docs/zh-TW/v5/enum#tm-onchain-appealtype)| string| 工單類型：`TM_Onchain` / `TM_Onchain_KYB`  
+> [appealType](/docs/zh-TW/v5/enum#tm-onchain-appealtype)| string| 工單類型：`TM_Onchain`  
 > [triggerType](/docs/zh-TW/v5/enum#tm-onchain-triggertype)| string| 觸發類型：`Auto-approve` / `Auto-create-Initial` / `Manual`  
 > uid| string| 母帳戶 UID  
 > triggerUid| string| 觸發工單的子帳戶 UID  

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/wallet/private-submit_transfer_between_subaccounts
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:24.245505
+updated_at: 2026-12-28 19:04:53.685785
 ---
 
 # private/submit_transfer_between_subaccounts
@@ -14,9 +14,26 @@ updated_at: 2026-12-27 19:03:24.245505
 
 > Transfer funds between two subaccounts or between a subaccount and the main account.
 
+**Who can transfer where**
+
+- Without `source`, the funds are taken from the account that made the request.
+- With `source` set to another account, the request must carry the `mainaccount` scope, and `source` must belong to the same main account. `source` can be a subaccount or the main account itself.
+- Called with main account credentials, `source` can be the main account or any of its subaccounts, and `destination` any other of those accounts.
+- Called with subaccount credentials, the only possible transfer is from that subaccount to its main account.
+
+**Constraints**
+
+- `source` and `destination` must belong to the same main account, must differ from each other, and must not be disabled subaccounts. Otherwise the request fails with `12100` (`transfer_not_allowed`).
+- Vault subaccounts can neither send nor receive transfers: the request fails with `14049` (`vault_subaccount_not_allowed`).
+- If subaccount transfers are disabled for the account, the request fails with `13021` (`forbidden`).
+- While a settlement of the transferred currency is running, the request fails with `10041` (`settlement_in_progress`).
+- Other errors: `10009` (`not_enough_funds`), `11098` (`account_locked`), and `-32602` for a non-positive amount or an amount with excess precision.
+- When `nonce` is supplied and a transfer from the same `source` with that nonce already exists, that transfer is returned instead of creating a new one. The amount, currency and destination of the repeated request are not compared with the original.
+- The response contains `source`, the id of the account the funds were taken from.
+
 **📖 Related Article:** [Managing Transfers](https://docs.deribit.com/articles/managing-transfers-api)
 
-**Scope:** `wallets:read_write`
+**Scope:** `wallet:read_write`; `mainaccount` when `source` is a different account than the caller
 
 [Try in API console](https://test.deribit.com/api_console?method=%2Fprivate%2Fsubmit_transfer_between_subaccounts)
 
@@ -77,11 +94,59 @@ paths:
         main account.
 
 
+        **Who can transfer where**
+
+
+        - Without `source`, the funds are taken from the account that made the
+        request.
+
+        - With `source` set to another account, the request must carry the
+        `mainaccount` scope, and `source` must belong to the same main account.
+        `source` can be a subaccount or the main account itself.
+
+        - Called with main account credentials, `source` can be the main account
+        or any of its subaccounts, and `destination` any other of those
+        accounts.
+
+        - Called with subaccount credentials, the only possible transfer is from
+        that subaccount to its main account.
+
+
+        **Constraints**
+
+
+        - `source` and `destination` must belong to the same main account, must
+        differ from each other, and must not be disabled subaccounts. Otherwise
+        the request fails with `12100` (`transfer_not_allowed`).
+
+        - Vault subaccounts can neither send nor receive transfers: the request
+        fails with `14049` (`vault_subaccount_not_allowed`).
+
+        - If subaccount transfers are disabled for the account, the request
+        fails with `13021` (`forbidden`).
+
+        - While a settlement of the transferred currency is running, the request
+        fails with `10041` (`settlement_in_progress`).
+
+        - Other errors: `10009` (`not_enough_funds`), `11098`
+        (`account_locked`), and `-32602` for a non-positive amount or an amount
+        with excess precision.
+
+        - When `nonce` is supplied and a transfer from the same `source` with
+        that nonce already exists, that transfer is returned instead of creating
+        a new one. The amount, currency and destination of the repeated request
+        are not compared with the original.
+
+        - The response contains `source`, the id of the account the funds were
+        taken from.
+
+
         **📖 Related Article:** [Managing
         Transfers](https://docs.deribit.com/articles/managing-transfers-api)
 
 
-        **Scope:** `wallets:read_write`
+        **Scope:** `wallet:read_write`; `mainaccount` when `source` is a
+        different account than the caller
 
 
         [Try in API
@@ -101,30 +166,39 @@ paths:
             Parameter](https://docs.deribit.com/articles/currency-parameter)
         - name: amount
           in: query
+          required: true
           schema:
             type: number
-          required: true
-          description: Amount of funds to be transferred
+            exclusiveMinimum: true
+            minimum: 0
+            example: 12.1234
+          description: >-
+            Amount of funds to be transferred. Must be greater than `0`. The
+            amount must not have more decimal places than the currency allows
+            for transfers: excess precision is rejected with `-32602` (`too big
+            precision`), not rounded.
         - name: destination
           in: query
+          required: true
           schema:
             type: integer
-            example: 1
-          required: true
+            example: 20
           description: >-
-            Id of destination subaccount. Can be found in `My Account >>
+            Id of the destination account: a subaccount of the same main
+            account, or the main account itself. Can be found in `My Account >>
             Subaccounts` tab
         - name: source
           in: query
-          schema:
-            type: integer
-            example: 1
           required: false
+          schema:
+            example: 10
+            type: integer
           description: >-
-            Source account id, defaulting to the caller. With main-account
-            authorization, either the main account or one of its subaccounts may
-            be the source; a subaccount caller can transfer only from itself to
-            its main account.
+            Id of the source account: a subaccount of the same main account, or
+            the main account itself. Can be found in `My Account >> Subaccounts`
+            tab. By default, it is the Id of the account which made the request.
+            If a different source is specified, the request must carry the
+            `mainaccount` scope.
         - in: query
           name: nonce
           required: false
@@ -167,8 +241,10 @@ paths:
                     result:
                       updated_timestamp: 1550226218504
                       type: subaccount
+                      note: ''
+                      source: 10
                       state: confirmed
-                      other_side: MySubAccount
+                      other_side: <SUBACCOUNT_LABEL>
                       id: 1
                       direction: payment
                       currency: ETH
@@ -308,8 +384,8 @@ components:
 
 ## Related topics
 
+- [private/submit_transfer_to_subaccount](https://docs.deribit.com/api-reference/wallet/private-submit_transfer_to_subaccount.md)
 - [Managing Transfers](https://docs.deribit.com/articles/managing-transfers-api.md)
 - [JSON-RPC API Changelog](https://docs.deribit.com/changelogs/jsonrpc.md)
-- [private/submit_transfer_to_subaccount](https://docs.deribit.com/api-reference/wallet/private-submit_transfer_to_subaccount.md)
 - [private/submit_transfer_to_user](https://docs.deribit.com/api-reference/wallet/private-submit_transfer_to_user.md)
 - [private/get_transfers](https://docs.deribit.com/api-reference/wallet/private-get_transfers.md)

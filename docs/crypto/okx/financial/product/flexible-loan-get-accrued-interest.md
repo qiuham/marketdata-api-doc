@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#financial-product-flexible-loan-get-accrued-interest
 anchor_id: financial-product-flexible-loan-get-accrued-interest
 api_type: REST
-updated_at: 2026-12-27 19:02:18.591542
+updated_at: 2026-12-28 19:03:38.034472
 ---
 
 # GET / Accrued interest

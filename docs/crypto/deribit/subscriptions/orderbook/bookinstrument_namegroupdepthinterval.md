@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/orderbook/bookinstrument_namegroupdepthinterval
 api_type: WebSocket
-updated_at: 2026-12-27 19:03:17.744359
+updated_at: 2026-12-28 19:04:44.092659
 ---
 
 # book.(instrument_name).(group).(depth).(interval)
@@ -425,7 +425,7 @@ securitySchemes: []
 ## Related topics
 
 - [book.(instrument_name).(interval) ](https://docs.deribit.com/subscriptions/orderbook/bookinstrument_nameinterval.md)
+- [public/get_order_book](https://docs.deribit.com/api-reference/market-data/public-get_order_book.md)
 - [Options Data Collection](https://docs.deribit.com/articles/options-data-collection-best-practices.md)
 - [Notifications](https://docs.deribit.com/articles/notifications.md)
 - [JSON-RPC API Changelog](https://docs.deribit.com/changelogs/jsonrpc.md)
-- [public/get_order_book_by_instrument_id](https://docs.deribit.com/api-reference/market-data/public-get_order_book_by_instrument_id.md)

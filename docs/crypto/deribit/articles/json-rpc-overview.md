@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/json-rpc-overview
 api_type: Guide
-updated_at: 2026-12-27 19:03:20.239635
+updated_at: 2026-12-28 19:04:47.676139
 ---
 
 # JSON-RPC 2.0 Protocol
@@ -652,7 +652,7 @@ Inverse (coin-settled) instruments omit the quote currency from the name. Linear
 ## Related topics
 
 - [JSON-RPC API Changelog](https://docs.deribit.com/changelogs/jsonrpc.md)
+- [API Authentication with OAuth 2.0 and Signatures](https://docs.deribit.com/articles/authentication.md)
 - [private/unsubscribe_all](https://docs.deribit.com/api-reference/subscription-management/private-unsubscribe_all.md)
 - [public/unsubscribe_all](https://docs.deribit.com/api-reference/subscription-management/public-unsubscribe_all.md)
 - [public/test](https://docs.deribit.com/api-reference/supporting/public-test.md)
-- [public/get_time](https://docs.deribit.com/api-reference/supporting/public-get_time.md)

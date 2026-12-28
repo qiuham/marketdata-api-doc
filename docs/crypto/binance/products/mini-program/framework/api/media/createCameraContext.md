@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/media/createCameraContext
 api_type: Guide
-updated_at: 2026-12-27 18:43:44.490954
+updated_at: 2026-12-28 18:44:09.866908
 ---
 
 # bn.createCameraContext

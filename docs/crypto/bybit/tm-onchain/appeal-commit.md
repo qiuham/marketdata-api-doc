@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/tm-onchain/appeal-commit
 api_type: REST
-updated_at: 2026-12-27 18:54:50.328068
+updated_at: 2026-12-28 18:55:31.324617
 ---
 
 # Commit Appeal
@@ -22,9 +22,9 @@ decisionType| false| integer| `0` = normal submit (default); `1` = refuse submit
 itemsData| **true**|  array<object>| Submission content per material, one element per material  
 > documentCode| **true**|  string| Material code, must match the `documentCode` returned by the detail endpoint  
 > resources| Conditional| array<object>| File resource list, used when `styleBox` is `UPLOAD` / `MIXUPLOAD`  
->> resourceId| **true**|  string| Resource ID returned after a successful file upload  
+>> resourceId| **true**|  string| Resource ID returned after a successful file upload. `resourceId` cannot be reused.  
 >> [fileType](/docs/v5/enum#tm-onchain-filetype)| **true**|  string| File type: `fiat-image` / `fiat-pdf` / `fiat-video`  
-> content| Conditional| string| Text or single-selection value, used when `styleBox` is `INPUT` / `SINGLEINPUT` / `SELECT` / `RADIO` / `DATEPICKER` / `COUNTRYNAME`  
+> content| Conditional| string| Text or single-selection value  
 > mulContent| Conditional| array<string>| Multi-selection values, used when `styleBox` is `CHECKBOX`  
 > detailContent| Conditional| string| Additional explanation for the selected option; required when the chosen option asks for supplementary details  
   
@@ -62,7 +62,7 @@ result| object| Always an empty object `{}`
             },  
             {  
                 "documentCode": "OnchainWithdrawPurpose",  
-                "content": "investment"  
+                "content": "2"  
             },  
             {  
                 "documentCode": "OnchainTransactionDescription",  
@@ -102,9 +102,9 @@ decisionType| false| integer| `0` = 正常提交（默認）；`1` = 拒絕提�
 itemsData| **true**|  array<object>| 各材料的提交內容，每個材料一個元素  
 > documentCode| **true**|  string| 材料編碼，與詳情接口返回的 `documentCode` 一致  
 > resources| 條件| array<object>| 文件資源列表，`styleBox` 為 `UPLOAD` / `MIXUPLOAD` 時使用  
->> resourceId| **true**|  string| 文件上傳成功後返回的資源 ID  
+>> resourceId| **true**|  string| 文件上傳成功後返回的資源 ID。 `resourceId` 不可重複使用。  
 >> [fileType](/docs/zh-TW/v5/enum#tm-onchain-filetype)| **true**|  string| 文件類型：`fiat-image` / `fiat-pdf` / `fiat-video`  
-> content| 條件| string| 文本內容或單選值，`styleBox` 為 `INPUT` / `SINGLEINPUT` / `SELECT` / `RADIO` / `DATEPICKER` / `COUNTRYNAME` 時使用  
+> content| 條件| string| 文本內容或單選值  
 > mulContent| 條件| array<string>| 多選值列表，`styleBox` 為 `CHECKBOX` 時使用  
 > detailContent| 條件| string| 選項的附加說明，所選選項要求補充說明時必填  
   
@@ -142,7 +142,7 @@ result| object| 固定為空對象 `{}`
             },  
             {  
                 "documentCode": "OnchainWithdrawPurpose",  
-                "content": "investment"  
+                "content": "2"  
             },  
             {  
                 "documentCode": "OnchainTransactionDescription",  

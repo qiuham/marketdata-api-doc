@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/wallet/private-get_deposits
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:24.057340
+updated_at: 2026-12-28 19:04:53.355967
 ---
 
 # private/get_deposits
@@ -12,7 +12,15 @@ updated_at: 2026-12-27 19:03:24.057340
 > Use this file to discover all available pages before exploring further.
 
 
-> Retrieve the latest user deposits. Returns a list of deposit transactions with their status, amounts, addresses, confirmations, and other relevant details.
+> Retrieve the latest user deposits. Returns a list of deposit transactions with their status, amounts, addresses, and other relevant details, together with the total number of deposits available in `count`.
+
+`currency` is required. Legacy wallet type accounts can request wallet currencies only; Coinbase wallet type accounts can request any portfolio currency.
+
+A deposit rejected during compliance checks and returned to the sender is reported with `state` `refunded` and the `refund_transaction_id` of the refund.
+
+**Coinbase wallet type**
+
+The list contains the Coinbase deposits of the account (objects with a `uuid`) first, followed by the historical legacy deposits. `count` is the total of both groups, and `offset` and `count` apply to this combined sequence. Items are ordered newest first within each group, but the two groups are not merged by timestamp. Fields that are not set are omitted from Coinbase deposit objects.
 
 **📖 Related Article:** [Managing Deposits](https://docs.deribit.com/articles/managing-deposits-api)
 
@@ -74,8 +82,30 @@ paths:
         - Private
       description: >+
         Retrieve the latest user deposits. Returns a list of deposit
-        transactions with their status, amounts, addresses, confirmations, and
-        other relevant details.
+        transactions with their status, amounts, addresses, and other relevant
+        details, together with the total number of deposits available in
+        `count`.
+
+
+        `currency` is required. Legacy wallet type accounts can request wallet
+        currencies only; Coinbase wallet type accounts can request any portfolio
+        currency.
+
+
+        A deposit rejected during compliance checks and returned to the sender
+        is reported with `state` `refunded` and the `refund_transaction_id` of
+        the refund.
+
+
+        **Coinbase wallet type**
+
+
+        The list contains the Coinbase deposits of the account (objects with a
+        `uuid`) first, followed by the historical legacy deposits. `count` is
+        the total of both groups, and `offset` and `count` apply to this
+        combined sequence. Items are ordered newest first within each group, but
+        the two groups are not merged by timestamp. Fields that are not set are
+        omitted from Coinbase deposit objects.
 
 
         **📖 Related Article:** [Managing
@@ -101,20 +131,23 @@ paths:
             **📖 Related Article:** [Using the currency
             Parameter](https://docs.deribit.com/articles/currency-parameter)
         - name: count
-          required: false
           in: query
+          required: false
           schema:
             type: integer
-            maximum: 1000
             minimum: 1
-          description: Number of requested items, default - `10`, maximum - `1000`
+            example: 10
+          description: >-
+            Number of requested items, default - `10`. Must be a positive
+            integer.
         - name: offset
           in: query
           required: false
           schema:
-            example: 10
             type: integer
-          description: The offset for pagination, default - `0`
+            minimum: 0
+            example: 0
+          description: The offset for pagination, default - `0`. Must not be negative.
       requestBody:
         content:
           application/json:
@@ -128,6 +161,16 @@ paths:
                   params:
                     currency: BTC
                     count: 10
+                    offset: 0
+              coinbaseRequest:
+                summary: Coinbase Request
+                value:
+                  jsonrpc: '2.0'
+                  id: 5612
+                  method: private/get_deposits
+                  params:
+                    currency: ETH
+                    count: 2
                     offset: 0
         description: JSON-RPC request body
       responses:
@@ -153,6 +196,35 @@ paths:
                           transaction_id: >-
                             230669110fdaf0a0dbcdc079b6b8b43d5af29cc73683835b9bc6b3406c065fda
                           updated_timestamp: 1549295130159
+                coinbaseResponse:
+                  summary: Coinbase response example
+                  value:
+                    jsonrpc: '2.0'
+                    id: 5612
+                    result:
+                      count: 2
+                      data:
+                        - uuid: <DEPOSIT_ID_3>
+                          currency: ETH
+                          transfer_idem: <CUSTODIAN_TRANSFER_ID_1>
+                          address: <WALLET_ADDRESS_1>
+                          amount: 1.25
+                          state: completed
+                          transaction_id: <TRANSACTION_HASH_1>
+                          source_address: <WALLET_ADDRESS_3>
+                          received_timestamp: 1719995033041
+                          updated_timestamp: 1719995133041
+                          clearance_state: success
+                          note: ''
+                          network: networks/ethereum-mainnet
+                          network_display_name: Ethereum
+                        - address: <WALLET_ADDRESS_4>
+                          amount: 5
+                          currency: ETH
+                          received_timestamp: 1549295017670
+                          state: completed
+                          transaction_id: <TRANSACTION_HASH_2>
+                          updated_timestamp: 1549295130159
           description: Success response
       x-codeSamples:
         - lang: bash
@@ -169,6 +241,23 @@ paths:
               "params": {
                 "currency": "BTC",
                 "count": 10,
+                "offset": 0
+              }
+            }'
+        - lang: bash
+          label: cURL (Coinbase)
+          source: |-
+            curl --request POST \
+              --url https://test.deribit.com/api/v2/private/get_deposits \
+              --header 'Authorization: Bearer <ACCESS_TOKEN>' \
+              --header 'Content-Type: application/json' \
+              --data '{
+              "jsonrpc": "2.0",
+              "id": 5612,
+              "method": "private/get_deposits",
+              "params": {
+                "currency": "ETH",
+                "count": 2,
                 "offset": 0
               }
             }'
@@ -199,7 +288,85 @@ components:
             data:
               type: array
               items:
-                $ref: '#/components/schemas/deposit'
+                anyOf:
+                  - $ref: '#/components/schemas/deposit'
+                  - type: object
+                    properties:
+                      uuid:
+                        type: string
+                        example: <DEPOSIT_ID>
+                        description: Unique identifier (UUID7) of the deposit
+                      currency:
+                        $ref: '#/components/schemas/currency'
+                      transfer_idem:
+                        type: string
+                        example: <CUSTODIAN_TRANSFER_ID>
+                        description: >-
+                          Idempotency identifier of the transfer at the
+                          custodian
+                      address:
+                        type: string
+                        example: <WALLET_ADDRESS>
+                        description: Deposit address that received the funds
+                      amount:
+                        $ref: '#/components/schemas/currency_amount'
+                      state:
+                        type: string
+                        enum:
+                          - completed
+                        description: State of the deposit
+                      transaction_id:
+                        type: string
+                        description: Hash of the on-chain transaction
+                      source_address:
+                        type: string
+                        description: Address the funds were sent from
+                      received_timestamp:
+                        $ref: '#/components/schemas/timestamp'
+                      updated_timestamp:
+                        $ref: '#/components/schemas/timestamp'
+                      clearance_state:
+                        type: string
+                        enum:
+                          - success
+                          - pending
+                        description: >-
+                          Compliance clearance state of the deposit, `success`
+                          or `pending`
+                      note:
+                        type: string
+                        description: >-
+                          Note attached to the deposit; empty string when not
+                          set
+                      network:
+                        type: string
+                        example: networks/ethereum-mainnet
+                        description: >-
+                          Network resource name of the deposit (e.g.
+                          `"networks/ethereum-mainnet"`)
+                      network_display_name:
+                        type: string
+                        example: Ethereum
+                        description: Human-readable name of the network (e.g. `"Ethereum"`)
+                      destination_tag:
+                        type: string
+                        description: Destination tag / memo of the deposit
+                    required:
+                      - uuid
+                      - currency
+                      - amount
+                      - state
+                      - received_timestamp
+                      - updated_timestamp
+                      - note
+                    description: >-
+                      Deposit of a Coinbase wallet type account. Fields that are
+                      not set are omitted from the response.
+              description: >-
+                Deposits, newest first within each group. Legacy wallet type
+                accounts receive legacy deposit objects. Coinbase wallet type
+                accounts receive Coinbase deposit objects first, followed by
+                their historical legacy deposit objects.
             count:
               $ref: '#/components/schemas/result_count'
           required:
@@ -242,6 +409,14 @@ components:
         - received_timestamp
         - updated_timestamp
       type: object
+    currency_amount:
+      example: 1
+      type: number
+      description: Amount of funds in given currency
+    timestamp:
+      example: 1536569522277
+      type: integer
+      description: The timestamp (milliseconds since the Unix epoch)
     result_count:
       example: 101
       type: integer
@@ -250,10 +425,6 @@ components:
       example: 1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa
       type: string
       description: Address in proper format for currency
-    currency_amount:
-      example: 1
-      type: number
-      description: Amount of funds in given currency
     deposit_state:
       enum:
         - pending
@@ -278,10 +449,6 @@ components:
       description: >-
         Transaction id in proper format for currency, `null` if id is not
         available
-    timestamp:
-      example: 1536569522277
-      type: integer
-      description: The timestamp (milliseconds since the Unix epoch)
     clearance_state:
       enum:
         - in_progress
@@ -318,4 +485,4 @@ components:
 - [Using the currency Parameter](https://docs.deribit.com/articles/currency-parameter.md)
 - [private/get_current_deposit_address](https://docs.deribit.com/api-reference/wallet/private-get_current_deposit_address.md)
 - [private/get_address_book](https://docs.deribit.com/api-reference/wallet/private-get_address_book.md)
-- [private/get_withdrawals](https://docs.deribit.com/api-reference/wallet/private-get_withdrawals.md)
+- [private/get_transaction_log](https://docs.deribit.com/api-reference/account-management/private-get_transaction_log.md)

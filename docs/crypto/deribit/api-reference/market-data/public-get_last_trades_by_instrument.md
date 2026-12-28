@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-get_last_trades_by_instrument
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:22.489402
+updated_at: 2026-12-28 19:04:50.914453
 ---
 
 # public/get_last_trades_by_instrument
@@ -14,11 +14,18 @@ updated_at: 2026-12-27 19:03:22.489402
 
 > Retrieves the latest trades that have occurred for a specific instrument. Returns trade details including price, amount, direction, timestamp, and trade ID.
 
-Results can be filtered by sequence number range or timestamp range. Use the `count` parameter to limit the number of trades returned, and `sorting` to control the order (ascending or descending by trade ID).
+Results can be filtered by sequence number range (`start_seq`, `end_seq`) or millisecond timestamp range (`start_timestamp`, `end_timestamp`). Use the `count` parameter to limit the number of trades returned (default `10`, maximum `1000`), and `sorting` to control the order. Use `has_more` in the response to detect that more trades are available.
+
+**Constraints:**
+- `start_seq` and `start_timestamp` cannot be sent together, and neither can `end_seq` and `end_timestamp` (`-32602`, reasons `start_bound_already_defined` / `end_bound_already_defined`). Only the same side of the range is checked.
+- Timestamps and sequence numbers must be non-negative integers. `start_timestamp` cannot be in the future or later than `end_timestamp` (`-32602`, with the reason in `data.reason`).
+- `count` above `1000` returns `-32602` (`value is too high`).
+- If `end_timestamp` is older than the recent trade history kept by the server, the call succeeds with `trades: []` and `has_more: false`. An empty result therefore does not prove that no trades ever existed in that period.
+- When `sorting` is omitted, results are ascending if a start bound is supplied and descending otherwise.
 
 **Note:** Block RFQ trades with delayed publication are returned only after their publication time (`block_delayed`). They keep their original `timestamp` and `trade_seq`, so results for a past time or sequence range can gain trades after publication.
 
-**Note:** For spot instruments routed to Coinbase Exchange, this call is not supported. Use [Get product trades](https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-trades) directly for full trade history.
+**Note:** For spot instruments routed to Coinbase Exchange, this call is not supported and fails with error `11060` (`not_supported_for_coinbase_routed_spot`). Use [Get product trades](https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-trades) directly for full trade history.
 
 **📖 Related Article:** [Spot Trading: Deribit and Coinbase-Routed Instruments](https://docs.deribit.com/articles/spot-trading-venues)
 
@@ -82,9 +89,34 @@ paths:
         timestamp, and trade ID.
 
 
-        Results can be filtered by sequence number range or timestamp range. Use
-        the `count` parameter to limit the number of trades returned, and
-        `sorting` to control the order (ascending or descending by trade ID).
+        Results can be filtered by sequence number range (`start_seq`,
+        `end_seq`) or millisecond timestamp range (`start_timestamp`,
+        `end_timestamp`). Use the `count` parameter to limit the number of
+        trades returned (default `10`, maximum `1000`), and `sorting` to control
+        the order. Use `has_more` in the response to detect that more trades are
+        available.
+
+
+        **Constraints:**
+
+        - `start_seq` and `start_timestamp` cannot be sent together, and neither
+        can `end_seq` and `end_timestamp` (`-32602`, reasons
+        `start_bound_already_defined` / `end_bound_already_defined`). Only the
+        same side of the range is checked.
+
+        - Timestamps and sequence numbers must be non-negative integers.
+        `start_timestamp` cannot be in the future or later than `end_timestamp`
+        (`-32602`, with the reason in `data.reason`).
+
+        - `count` above `1000` returns `-32602` (`value is too high`).
+
+        - If `end_timestamp` is older than the recent trade history kept by the
+        server, the call succeeds with `trades: []` and `has_more: false`. An
+        empty result therefore does not prove that no trades ever existed in
+        that period.
+
+        - When `sorting` is omitted, results are ascending if a start bound is
+        supplied and descending otherwise.
 
 
         **Note:** Block RFQ trades with delayed publication are returned only
@@ -94,7 +126,8 @@ paths:
 
 
         **Note:** For spot instruments routed to Coinbase Exchange, this call is
-        not supported. Use [Get product
+        not supported and fails with error `11060`
+        (`not_supported_for_coinbase_routed_spot`). Use [Get product
         trades](https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-trades)
         directly for full trade history.
 
@@ -114,35 +147,42 @@ paths:
             $ref: '#/components/schemas/instrument_name'
           description: Instrument name
         - name: start_seq
-          required: false
           in: query
+          required: false
           schema:
             type: integer
+            minimum: 0
           description: >-
-            Inclusive sequence number of the first trade to return; cannot be
-            combined with start_timestamp.
+            The sequence number of the first trade to be returned. Non-negative
+            integer. Cannot be combined with `start_timestamp`.
         - name: end_seq
-          required: false
           in: query
+          required: false
           schema:
             type: integer
+            minimum: 0
           description: >-
-            Inclusive sequence number of the last trade to return; cannot be
-            combined with end_timestamp.
+            The sequence number of the last trade to be returned. Non-negative
+            integer. Cannot be combined with `end_timestamp`.
         - name: start_timestamp
-          required: false
           in: query
+          required: false
           schema:
             $ref: '#/components/schemas/timestamp'
           description: >-
-            Inclusive earliest timestamp (milliseconds since the Unix epoch);
-            cannot be combined with a start_id or start_seq bound.
+            The earliest timestamp to return result from (milliseconds since the
+            UNIX epoch). Non-negative integer. Cannot be in the future or later
+            than `end_timestamp`. Cannot be combined with `start_seq`.
         - name: end_timestamp
-          required: false
           in: query
+          required: false
           schema:
             $ref: '#/components/schemas/timestamp'
-          description: Inclusive latest timestamp (milliseconds since the Unix epoch).
+          description: >-
+            The most recent timestamp to return result from (milliseconds since
+            the UNIX epoch). Non-negative integer. If it is older than the
+            recent trade history kept by the server, an empty result is returned
+            (see the method description). Cannot be combined with `end_seq`.
         - name: count
           required: false
           in: query
@@ -152,11 +192,16 @@ paths:
             minimum: 1
           description: Number of requested items, default - `10`, maximum - `1000`
         - name: sorting
-          required: false
           in: query
+          required: false
           schema:
             $ref: '#/components/schemas/sorting'
-          description: 'Result ordering: asc, desc, or the method-specific default.'
+          description: >-
+            Direction of results sorting: `asc` (oldest first) or `desc` (newest
+            first). When omitted or `default`, results are ascending if a start
+            bound (`start_seq` or `start_timestamp`) is supplied and descending
+            otherwise, so the default is a deterministic order. An explicit
+            `asc` / `desc` is always honoured.
       requestBody:
         content:
           application/json:
@@ -170,6 +215,16 @@ paths:
                   params:
                     instrument_name: BTC-PERPETUAL
                     count: 1
+              sequence_rangeRequest:
+                summary: Sequence range Request
+                value:
+                  jsonrpc: '2.0'
+                  id: 9268
+                  method: public/get_last_trades_by_instrument
+                  params:
+                    instrument_name: BTC-PERPETUAL
+                    start_seq: 36797
+                    end_seq: 36799
         description: JSON-RPC request body
       responses:
         '200':
@@ -196,6 +251,44 @@ paths:
                           direction: sell
                           amount: 100
                       has_more: true
+                sequence_rangeResponse:
+                  summary: Sequence_range response example
+                  value:
+                    jsonrpc: '2.0'
+                    id: 9268
+                    result:
+                      trades:
+                        - trade_seq: 36797
+                          trade_id: '277975'
+                          timestamp: 1590476705134
+                          tick_direction: 1
+                          price: 8766.5
+                          mark_price: 8829.4
+                          instrument_name: BTC-PERPETUAL
+                          index_price: 8878.2
+                          direction: buy
+                          amount: 20
+                        - trade_seq: 36798
+                          trade_id: '277976'
+                          timestamp: 1590476708320
+                          tick_direction: 2
+                          price: 8767.08
+                          mark_price: 8829.7
+                          instrument_name: BTC-PERPETUAL
+                          index_price: 8878.53
+                          direction: sell
+                          amount: 100
+                        - trade_seq: 36799
+                          trade_id: '277977'
+                          timestamp: 1590476712901
+                          tick_direction: 0
+                          price: 8767.08
+                          mark_price: 8829.7
+                          instrument_name: BTC-PERPETUAL
+                          index_price: 8878.53
+                          direction: sell
+                          amount: 50
+                      has_more: false
           description: Success response
       x-codeSamples:
         - lang: bash
@@ -211,6 +304,22 @@ paths:
               "params": {
                 "instrument_name": "BTC-PERPETUAL",
                 "count": 1
+              }
+            }'
+        - lang: bash
+          label: cURL (Sequence range)
+          source: |-
+            curl --request POST \
+              --url https://test.deribit.com/api/v2/public/get_last_trades_by_instrument \
+              --header 'Content-Type: application/json' \
+              --data '{
+              "jsonrpc": "2.0",
+              "id": 9268,
+              "method": "public/get_last_trades_by_instrument",
+              "params": {
+                "instrument_name": "BTC-PERPETUAL",
+                "start_seq": 36797,
+                "end_seq": 36799
               }
             }'
 components:

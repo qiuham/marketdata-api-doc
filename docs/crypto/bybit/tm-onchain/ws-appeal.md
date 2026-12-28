@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/tm-onchain/ws-appeal
 api_type: REST
-updated_at: 2026-12-27 18:54:50.434683
+updated_at: 2026-12-28 18:55:31.470242
 ---
 
 # WebSocket Appeal Status Push
@@ -45,7 +45,7 @@ Parameter| Type| Comments
 topic| string| Topic name, always `fiat.compliance.appeal`  
 data| Object| Push payload  
 > appealId| string| Unique appeal ID  
-> [appealType](/docs/v5/enum#tm-onchain-appealtype)| string| Appeal type: `TM_Onchain` / `TM_Onchain_KYB`  
+> [appealType](/docs/v5/enum#tm-onchain-appealtype)| string| Appeal type: `TM_Onchain`  
 > uid| long| Master account UID  
 > triggerUid| long| UID of the sub-account that triggered this appeal  
 > createdAt| long| Appeal creation time (Unix seconds)  
@@ -119,7 +119,7 @@ Topic| `fiat.compliance.appeal`
 topic| string| Topic 名，固定為 `fiat.compliance.appeal`  
 data| Object| 推送業務內容  
 > appealId| string| 工單唯一 ID  
-> [appealType](/docs/zh-TW/v5/enum#tm-onchain-appealtype)| string| 工單類型：`TM_Onchain` / `TM_Onchain_KYB`  
+> [appealType](/docs/zh-TW/v5/enum#tm-onchain-appealtype)| string| 工單類型：`TM_Onchain`  
 > uid| long| 母帳戶 UID  
 > triggerUid| long| 觸發工單的子帳戶 UID  
 > createdAt| long| 工單創建時間（Unix 秒）  

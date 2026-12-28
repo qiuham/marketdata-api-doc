@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/wallet/private-set_clearance_originator
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:24.191014
+updated_at: 2026-12-28 19:04:53.615777
 ---
 
 # private/set_clearance_originator
@@ -291,4 +291,4 @@ components:
 - [Managing Deposits](https://docs.deribit.com/articles/managing-deposits-api.md)
 - [private/withdraw](https://docs.deribit.com/api-reference/wallet/private-withdraw.md)
 - [private/cancel_withdrawal](https://docs.deribit.com/api-reference/wallet/private-cancel_withdrawal.md)
-- [private/set_member](https://docs.deribit.com/api-reference/account-management/private-set_member.md)
+- [private/get_withdrawals](https://docs.deribit.com/api-reference/wallet/private-get_withdrawals.md)

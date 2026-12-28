@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-get-liquidity-booster-budget
 anchor_id: trading-account-rest-api-get-liquidity-booster-budget
 api_type: REST
-updated_at: 2026-12-27 19:02:11.111707
+updated_at: 2026-12-28 19:03:26.041535
 ---
 
 # Get Liquidity Booster budget

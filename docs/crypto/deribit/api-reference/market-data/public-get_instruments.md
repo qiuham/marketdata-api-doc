@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-get_instruments
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:22.392655
+updated_at: 2026-12-28 19:04:50.855786
 ---
 
 # public/get_instruments
@@ -12,9 +12,9 @@ updated_at: 2026-12-27 19:03:22.392655
 > Use this file to discover all available pages before exploring further.
 
 
-> Retrieves trading instruments, filtered by `currency` and optional `kind`. Responses are cached for about 1 minute and can be stale relative to live book state.
+> Retrieves trading instruments, filtered by optional `currency` (default `any`, i.e. every settlement currency) and optional `kind`. Responses are cached for about 1 minute and can be stale relative to live book state.
 
-**Note - This method has distinct API rate limiting requirements:** Sustained rate: 1 request/second. To avoid rate limits, we recommend using either the REST requests for server-cached data or the WebSocket subscription to [instrument_state.{kind}.{currency}](https://docs.deribit.com/subscriptions/market-data/instrumentstatekindcurrency) for real-time updates. For more information, see [Rate Limits](https://docs.deribit.com/articles/rate-limits).
+**Note - This method has distinct API rate limiting requirements:** Sustained rate: 1 request/second, with a burst of up to 50 requests, counted per client IP address. To avoid rate limits, we recommend using either the REST requests for server-cached data or the WebSocket subscription to [instrument_state.{kind}.{currency}](https://docs.deribit.com/subscriptions/market-data/instrumentstatekindcurrency) for real-time updates. For more information, see [Rate Limits](https://docs.deribit.com/articles/rate-limits).
 
 With `expired=false` (default) the list is not limited to tradable books. It includes visible instruments (`open`, `settlement`, `locked`, `halted`) plus inactive non-combo instruments. Inactive combos are omitted; combo kinds (`future_combo`, `option_combo`) return only visible books. `is_active` can therefore be `false` on this default list. Only `state` `open` accepts new orders.
 
@@ -24,7 +24,7 @@ With `expired=true` the list is instruments still in the live table with `state`
 
 Spot matching is different. A spot's settlement field is the pair symbol (for example `BTC_USDC`), not `BTC` or `USDC`. When `expired=false` and `kind` is omitted/`any` for a specific currency, the response unions (1) derivatives with that settlement currency and (2) spots whose base or quote is that currency. `kind=spot` with a specific currency matches spots on either side of the pair. `expired=true` does not apply that extra spot union, so recently delivered spots are not returned under `currency=BTC`.
 
-Results are sorted with perpetuals first, then by expiration. Each instrument includes `underlying_type`. Spot routed to Coinbase Exchange includes `is_cbe_routed` / `is_csr`. Set `extended=true` for extra commission and (on futures) trading bandwidth/perpetual fields that `public/get_instrument` does not return.
+Results are sorted with perpetuals and spots first, then dated instruments by expiration. Each instrument includes `underlying_type`. Spot routed to Coinbase Exchange includes `is_cbe_routed` / `is_csr`. Set `extended=true` for extra commission and (on futures) trading bandwidth/perpetual fields that `public/get_instrument` does not return.
 
 **📖 Related Articles:**
 - [Using the currency Parameter](https://docs.deribit.com/articles/currency-parameter)
@@ -86,14 +86,16 @@ paths:
         - Market Data
         - Public
       description: >+
-        Retrieves trading instruments, filtered by `currency` and optional
-        `kind`. Responses are cached for about 1 minute and can be stale
-        relative to live book state.
+        Retrieves trading instruments, filtered by optional `currency` (default
+        `any`, i.e. every settlement currency) and optional `kind`. Responses
+        are cached for about 1 minute and can be stale relative to live book
+        state.
 
 
         **Note - This method has distinct API rate limiting requirements:**
-        Sustained rate: 1 request/second. To avoid rate limits, we recommend
-        using either the REST requests for server-cached data or the WebSocket
+        Sustained rate: 1 request/second, with a burst of up to 50 requests,
+        counted per client IP address. To avoid rate limits, we recommend using
+        either the REST requests for server-cached data or the WebSocket
         subscription to
         [instrument_state.{kind}.{currency}](https://docs.deribit.com/subscriptions/market-data/instrumentstatekindcurrency)
         for real-time updates. For more information, see [Rate
@@ -130,11 +132,11 @@ paths:
         `currency=BTC`.
 
 
-        Results are sorted with perpetuals first, then by expiration. Each
-        instrument includes `underlying_type`. Spot routed to Coinbase Exchange
-        includes `is_cbe_routed` / `is_csr`. Set `extended=true` for extra
-        commission and (on futures) trading bandwidth/perpetual fields that
-        `public/get_instrument` does not return.
+        Results are sorted with perpetuals and spots first, then dated
+        instruments by expiration. Each instrument includes `underlying_type`.
+        Spot routed to Coinbase Exchange includes `is_cbe_routed` / `is_csr`.
+        Set `extended=true` for extra commission and (on futures) trading
+        bandwidth/perpetual fields that `public/get_instrument` does not return.
 
 
         **📖 Related Articles:**
@@ -154,12 +156,14 @@ paths:
 
       parameters:
         - name: currency
-          required: true
           in: query
+          required: false
           schema:
             $ref: '#/components/schemas/currency_with_any'
+            example: BTC
           description: >
-            The currency symbol or `"any"` for all.
+            The currency symbol or `"any"` for all. Optional - when omitted,
+            defaults to `"any"`.
 
 
             **📖 Related Article:** [Using the currency
@@ -213,6 +217,16 @@ paths:
                   params:
                     currency: BTC
                     kind: future
+              expiredRequest:
+                summary: Expired Request
+                value:
+                  jsonrpc: '2.0'
+                  id: 2
+                  method: public/get_instruments
+                  params:
+                    currency: BTC
+                    kind: future
+                    expired: true
         description: JSON-RPC request body
       responses:
         '200':
@@ -227,35 +241,6 @@ paths:
                     jsonrpc: '2.0'
                     id: 1
                     result:
-                      - tick_size: 2.5
-                        tick_size_steps: []
-                        taker_commission: 0.0005
-                        settlement_period: month
-                        settlement_currency: BTC
-                        quote_currency: USD
-                        price_index: btc_usd
-                        min_trade_amount: 10
-                        max_liquidation_commission: 0.0075
-                        max_leverage: 50
-                        maker_commission: 0
-                        kind: future
-                        is_active: true
-                        instrument_name: BTC-29SEP23
-                        instrument_id: 138583
-                        instrument_type: reversed
-                        expiration_timestamp: 1695974400000
-                        creation_timestamp: 1664524802000
-                        counter_currency: USD
-                        contract_size: 10
-                        lot_size: 1
-                        block_trade_tick_size: 0.01
-                        block_trade_min_trade_amount: 200000
-                        block_trade_commission: 0.00025
-                        base_currency: BTC
-                        state: open
-                        index_id: 1000033
-                        product_group: BTC
-                        underlying_type: crypto
                       - tick_size: 0.5
                         tick_size_steps: []
                         taker_commission: 0.0005
@@ -285,6 +270,70 @@ paths:
                         index_id: 1000033
                         product_group: BTC
                         underlying_type: crypto
+                      - tick_size: 2.5
+                        tick_size_steps: []
+                        taker_commission: 0.0005
+                        settlement_period: month
+                        settlement_currency: BTC
+                        quote_currency: USD
+                        price_index: btc_usd
+                        min_trade_amount: 10
+                        max_liquidation_commission: 0.0075
+                        max_leverage: 50
+                        maker_commission: 0
+                        kind: future
+                        is_active: true
+                        instrument_name: BTC-29SEP23
+                        instrument_id: 138583
+                        instrument_type: reversed
+                        expiration_timestamp: 1695974400000
+                        creation_timestamp: 1664524802000
+                        counter_currency: USD
+                        contract_size: 10
+                        lot_size: 1
+                        block_trade_tick_size: 0.01
+                        block_trade_min_trade_amount: 200000
+                        block_trade_commission: 0.00025
+                        base_currency: BTC
+                        state: open
+                        index_id: 1000033
+                        product_group: BTC
+                        underlying_type: crypto
+                expiredResponse:
+                  summary: Expired response example
+                  value:
+                    jsonrpc: '2.0'
+                    id: 2
+                    result:
+                      - tick_size: 2.5
+                        tick_size_steps: []
+                        taker_commission: 0.0005
+                        settlement_period: month
+                        settlement_currency: BTC
+                        quote_currency: USD
+                        price_index: btc_usd
+                        min_trade_amount: 10
+                        max_liquidation_commission: 0.0075
+                        max_leverage: 50
+                        maker_commission: 0
+                        kind: future
+                        is_active: false
+                        instrument_name: BTC-29SEP23
+                        instrument_id: 138583
+                        instrument_type: reversed
+                        expiration_timestamp: 1695974400000
+                        creation_timestamp: 1664524802000
+                        counter_currency: USD
+                        contract_size: 10
+                        lot_size: 1
+                        block_trade_tick_size: 0.01
+                        block_trade_min_trade_amount: 200000
+                        block_trade_commission: 0.00025
+                        base_currency: BTC
+                        state: delivered
+                        index_id: 1000033
+                        product_group: BTC
+                        underlying_type: crypto
           description: Success response
       x-codeSamples:
         - lang: bash
@@ -300,6 +349,22 @@ paths:
               "params": {
                 "currency": "BTC",
                 "kind": "future"
+              }
+            }'
+        - lang: bash
+          label: cURL (Expired)
+          source: |-
+            curl --request POST \
+              --url https://test.deribit.com/api/v2/public/get_instruments \
+              --header 'Content-Type: application/json' \
+              --data '{
+              "jsonrpc": "2.0",
+              "id": 2,
+              "method": "public/get_instruments",
+              "params": {
+                "currency": "BTC",
+                "kind": "future",
+                "expired": true
               }
             }'
 components:
@@ -427,7 +492,9 @@ components:
             Specifies minimal price change and, as follows, the number of
             decimal places for instrument prices.
         tick_size_steps:
-          $ref: '#/components/schemas/tick_size_step'
+          type: array
+          items:
+            $ref: '#/components/schemas/tick_size_step'
         expiration_timestamp:
           type: integer
           description: >-

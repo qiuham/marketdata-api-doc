@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/wallet/private-submit_transfer_to_subaccount
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:24.298003
+updated_at: 2026-12-28 19:04:53.725004
 ---
 
 # private/submit_transfer_to_subaccount
@@ -12,11 +12,30 @@ updated_at: 2026-12-27 19:03:24.298003
 > Use this file to discover all available pages before exploring further.
 
 
-> Transfer funds from the main account to a subaccount.
+> Transfer funds from the account that made the request to another account of the same main account: a subaccount, or the main account itself.
+
+**Who can transfer where**
+
+- Called with main account credentials, the source is the main account and `destination` can be any of its subaccounts.
+- Called with subaccount credentials, the source is that subaccount and the only possible `destination` is its main account.
+- Use `private/submit_transfer_between_subaccounts` to move funds between two subaccounts, or to choose a `source` other than the calling account.
+
+**Constraints**
+
+- `destination` must belong to the same main account as the calling account, must not be the calling account itself, and must not be a disabled subaccount. Otherwise the request fails with `12100` (`transfer_not_allowed`).
+- Vault subaccounts can neither send nor receive transfers: the request fails with `14049` (`vault_subaccount_not_allowed`).
+- If subaccount transfers are disabled for the account, the request fails with `13021` (`forbidden`).
+- While a settlement of the transferred currency is running, the request fails with `10041` (`settlement_in_progress`).
+- A `destination` that no longer exists (for example a removed subaccount) fails with `-32602` (`invalid_destination`).
+- For accounts connected through the Coinbase retail gateway, only transfers between the main account and an isolated-margin subaccount are allowed; any other transfer fails with `12100` (`transfer_not_allowed`).
+- While an isolated-margin subaccount is in a transitional state (setup pending, returning funds, stranded insurance or migrating), transfers to or from it fail with `13008` (`request_failed`, reason `isolated_margin_transitional`).
+- Under heavy load the request can fail with `10047` (`matching_engine_queue_full`) or `10050` (`lock_time_exceeded`); retry later.
+- Other errors: `10009` (`not_enough_funds`), `11098` (`account_locked`), and `-32602` for a non-positive amount or an amount with excess precision.
+- The response contains `source`, the id of the account the funds were taken from.
 
 **📖 Related Article:** [Managing Transfers](https://docs.deribit.com/articles/managing-transfers-api)
 
-**Scope:** `wallets:read_write`
+**Scope:** `wallet:read_write`
 
 [Try in API console](https://test.deribit.com/api_console?method=%2Fprivate%2Fsubmit_transfer_to_subaccount)
 
@@ -73,14 +92,70 @@ paths:
         - Wallet
         - Private
       description: >+
-        Transfer funds from the main account to a subaccount.
+        Transfer funds from the account that made the request to another account
+        of the same main account: a subaccount, or the main account itself.
+
+
+        **Who can transfer where**
+
+
+        - Called with main account credentials, the source is the main account
+        and `destination` can be any of its subaccounts.
+
+        - Called with subaccount credentials, the source is that subaccount and
+        the only possible `destination` is its main account.
+
+        - Use `private/submit_transfer_between_subaccounts` to move funds
+        between two subaccounts, or to choose a `source` other than the calling
+        account.
+
+
+        **Constraints**
+
+
+        - `destination` must belong to the same main account as the calling
+        account, must not be the calling account itself, and must not be a
+        disabled subaccount. Otherwise the request fails with `12100`
+        (`transfer_not_allowed`).
+
+        - Vault subaccounts can neither send nor receive transfers: the request
+        fails with `14049` (`vault_subaccount_not_allowed`).
+
+        - If subaccount transfers are disabled for the account, the request
+        fails with `13021` (`forbidden`).
+
+        - While a settlement of the transferred currency is running, the request
+        fails with `10041` (`settlement_in_progress`).
+
+        - A `destination` that no longer exists (for example a removed
+        subaccount) fails with `-32602` (`invalid_destination`).
+
+        - For accounts connected through the Coinbase retail gateway, only
+        transfers between the main account and an isolated-margin subaccount are
+        allowed; any other transfer fails with `12100` (`transfer_not_allowed`).
+
+        - While an isolated-margin subaccount is in a transitional state (setup
+        pending, returning funds, stranded insurance or migrating), transfers to
+        or from it fail with `13008` (`request_failed`, reason
+        `isolated_margin_transitional`).
+
+        - Under heavy load the request can fail with `10047`
+        (`matching_engine_queue_full`) or `10050` (`lock_time_exceeded`); retry
+        later.
+
+        - Other errors: `10009` (`not_enough_funds`), `11098`
+        (`account_locked`), and `-32602` for a non-positive amount or an amount
+        with excess precision.
+
+        - The response contains `source`, the id of the account the funds were
+        taken from.
 
 
         **📖 Related Article:** [Managing
         Transfers](https://docs.deribit.com/articles/managing-transfers-api)
 
 
-        **Scope:** `wallets:read_write`
+        **Scope:** `wallet:read_write`
 
 
         [Try in API
@@ -100,18 +175,26 @@ paths:
             Parameter](https://docs.deribit.com/articles/currency-parameter)
         - name: amount
           in: query
+          required: true
           schema:
             type: number
-          required: true
-          description: Amount of funds to be transferred
+            exclusiveMinimum: true
+            minimum: 0
+            example: 12.1234
+          description: >-
+            Amount of funds to be transferred. Must be greater than `0`. The
+            amount must not have more decimal places than the currency allows
+            for transfers: excess precision is rejected with `-32602` (`too big
+            precision`), not rounded.
         - name: destination
           in: query
+          required: true
           schema:
             type: integer
-            example: 1
-          required: true
+            example: 20
           description: >-
-            Id of destination subaccount. Can be found in `My Account >>
+            Id of the destination account: a subaccount of the same main
+            account, or the main account itself. Can be found in `My Account >>
             Subaccounts` tab
       requestBody:
         content:
@@ -143,8 +226,10 @@ paths:
                     result:
                       updated_timestamp: 1550226218504
                       type: subaccount
+                      note: ''
+                      source: 3
                       state: confirmed
-                      other_side: MySubAccount
+                      other_side: <SUBACCOUNT_LABEL>
                       id: 1
                       direction: payment
                       currency: ETH

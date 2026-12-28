@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-get_book_summary_by_instrument
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:22.171482
+updated_at: 2026-12-28 19:04:50.498448
 ---
 
 # public/get_book_summary_by_instrument
@@ -16,7 +16,9 @@ updated_at: 2026-12-27 19:03:22.171482
 
 **Note:** `open_interest` is always reported with an 8-hour delay, regardless of trade type (on-screen, Block Trade or Block RFQ). `volume` equals `volume_realtime` plus `volume_delayed`; `volume_delayed` covers Block RFQ trades with delayed publication and is reported 8 hours late.
 
-This method provides a quick overview of current market activity and liquidity for a single instrument.
+This method provides a quick overview of current market activity and liquidity for a single instrument. The result is an array with a single element (empty if no order book information is available).
+
+The instrument must have a visible order book (`open`, `settlement`, `locked` or `halted`); otherwise the call fails with `-32602` (`Invalid params`, reason `instrument is not open`). Fields depend on the instrument kind in the same way as in `public/get_book_summary_by_currency`: `open_interest` for derivatives only, `current_funding` / `funding_8h` for perpetuals only, and `mark_iv`, `underlying_index`, `underlying_price`, `interest_rate` for options only. Price fields and `estimated_delivery_price` can be `null`.
 
 [Try in API console](https://test.deribit.com/api_console?method=%2Fpublic%2Fget_book_summary_by_instrument)
 
@@ -85,7 +87,18 @@ paths:
 
 
         This method provides a quick overview of current market activity and
-        liquidity for a single instrument.
+        liquidity for a single instrument. The result is an array with a single
+        element (empty if no order book information is available).
+
+
+        The instrument must have a visible order book (`open`, `settlement`,
+        `locked` or `halted`); otherwise the call fails with `-32602` (`Invalid
+        params`, reason `instrument is not open`). Fields depend on the
+        instrument kind in the same way as in
+        `public/get_book_summary_by_currency`: `open_interest` for derivatives
+        only, `current_funding` / `funding_8h` for perpetuals only, and
+        `mark_iv`, `underlying_index`, `underlying_price`, `interest_rate` for
+        options only. Price fields and `estimated_delivery_price` can be `null`.
 
 
         [Try in API
@@ -136,13 +149,15 @@ paths:
                         price_change: -26.7793594
                         open_interest: 0.55
                         mid_price: 0.2444
-                        mark_price: 80
+                        mark_price: 0.179112
+                        mark_iv: 80
                         low: 0.34
                         last: 0.34
                         interest_rate: 0.207
                         instrument_name: ETH-22FEB19-140-P
                         high: 0.34
                         creation_timestamp: 1550227952163
+                        estimated_delivery_price: 121.38
                         bid_price: 0.1488
                         base_currency: ETH
                         ask_price: 0.34
@@ -259,9 +274,10 @@ components:
         estimated_delivery_price:
           example: 11628.81
           type: number
+          nullable: true
           description: >-
-            Optional (only for derivatives). Estimated delivery price for the
-            market.
+            Estimated delivery price for the market, or `null` when not
+            applicable (for example on spot instruments).
         volume_usd:
           type: number
           description: Volume in USD

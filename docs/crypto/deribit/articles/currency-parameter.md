@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/currency-parameter
 api_type: Guide
-updated_at: 2026-12-27 19:03:17.172392
+updated_at: 2026-12-28 19:04:43.462069
 ---
 
 # Using the currency Parameter
@@ -256,4 +256,4 @@ Code `11060` is also returned under its earlier message `not_supported_for_csr_s
 - [public/get_currencies](https://docs.deribit.com/api-reference/market-data/public-get_currencies.md)
 - [private/get_open_orders_by_currency](https://docs.deribit.com/api-reference/trading/private-get_open_orders_by_currency.md)
 - [private/get_order_history_by_currency](https://docs.deribit.com/api-reference/trading/private-get_order_history_by_currency.md)
-- [public/get_book_summary_by_currency](https://docs.deribit.com/api-reference/market-data/public-get_book_summary_by_currency.md)
+- [private/get_user_trades_by_currency](https://docs.deribit.com/api-reference/trading/private-get_user_trades_by_currency.md)

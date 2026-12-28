@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/block-rfq/private-create_block_rfq
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:21.454320
+updated_at: 2026-12-28 19:04:49.438196
 ---
 
 # private/create_block_rfq
@@ -673,5 +673,5 @@ components:
 - [private/cancel_block_rfq](https://docs.deribit.com/api-reference/block-rfq/private-cancel_block_rfq.md)
 - [private/get_block_rfq_makers](https://docs.deribit.com/api-reference/block-rfq/private-get_block_rfq_makers.md)
 - [Deribit Block RFQ API Walkthrough](https://docs.deribit.com/articles/block-rfq-api-walkthrough.md)
+- [private/get_block_rfq_account_quote_limits](https://docs.deribit.com/api-reference/block-rfq/private-get_block_rfq_account_quote_limits.md)
 - [private/accept_block_rfq](https://docs.deribit.com/api-reference/block-rfq/private-accept_block_rfq.md)
-- [private/get_block_rfqs](https://docs.deribit.com/api-reference/block-rfq/private-get_block_rfqs.md)

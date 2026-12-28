@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/market
 api_type: REST
-updated_at: 2026-12-27 19:05:09.155439
+updated_at: 2026-12-28 19:06:40.514061
 ---
 
 # Market

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/block-rfq/private-get_block_rfq_user_info
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:21.552039
+updated_at: 2026-12-28 19:04:49.630069
 ---
 
 # private/get_block_rfq_user_info
@@ -204,5 +204,5 @@ components:
 - [private/get_block_rfqs](https://docs.deribit.com/api-reference/block-rfq/private-get_block_rfqs.md)
 - [private/get_block_rfq_quotes](https://docs.deribit.com/api-reference/block-rfq/private-get_block_rfq_quotes.md)
 - [private/get_block_rfq_makers](https://docs.deribit.com/api-reference/block-rfq/private-get_block_rfq_makers.md)
+- [private/get_block_rfq_account_quote_limits](https://docs.deribit.com/api-reference/block-rfq/private-get_block_rfq_account_quote_limits.md)
 - [private/create_block_rfq](https://docs.deribit.com/api-reference/block-rfq/private-create_block_rfq.md)
-- [private/get_block_trade](https://docs.deribit.com/api-reference/block-trade/private-get_block_trade.md)

@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/openapi.yaml'
-updated_at: 2026-12-27
+updated_at: 2026-12-28
 ---
 
 # openapi.yaml
@@ -26,13 +26,13 @@ info:
 
 servers:
   - url: https://external-api.kalshi.com/trade-api/v2
-    description: Production Trade API server
+    description: Production trading (POST, PUT, DELETE). For GET, use https://external-api-read.kalshi.com/trade-api/v2
   - url: https://api.elections.kalshi.com/trade-api/v2
-    description: Production shared API server, also supported
+    description: Production reads and writes
   - url: https://external-api.demo.kalshi.co/trade-api/v2
-    description: Demo Trade API server
+    description: Demo trading (POST, PUT, DELETE). For GET, use https://external-api-read.demo.kalshi.co/trade-api/v2
   - url: https://demo-api.kalshi.co/trade-api/v2
-    description: Demo shared API server, also supported
+    description: Demo reads and writes
 
 paths:
   /portfolio/positions/{ticker}/exit_trigger:

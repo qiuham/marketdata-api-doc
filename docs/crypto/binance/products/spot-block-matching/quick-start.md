@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot-block-matching/quick-start
 api_type: Guide
-updated_at: 2026-12-27 18:28:01.332914
+updated_at: 2026-12-28 18:29:40.971244
 ---
 
 # Quick Start

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-get_email_language
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:20.772282
+updated_at: 2026-12-28 19:04:48.418717
 ---
 
 # private/get_email_language
@@ -152,4 +152,4 @@ components:
 - [private/get_subaccounts](https://docs.deribit.com/api-reference/account-management/private-get_subaccounts.md)
 - [private/get_access_log](https://docs.deribit.com/api-reference/account-management/private-get_access_log.md)
 - [private/get_account_summaries](https://docs.deribit.com/api-reference/account-management/private-get_account_summaries.md)
-- [private/get_address_book](https://docs.deribit.com/api-reference/wallet/private-get_address_book.md)
+- [private/get_withdrawals](https://docs.deribit.com/api-reference/wallet/private-get_withdrawals.md)

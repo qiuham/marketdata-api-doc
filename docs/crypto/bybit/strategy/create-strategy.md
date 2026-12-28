@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/strategy/create-strategy
 api_type: REST
-updated_at: 2026-12-27 18:54:46.059629
+updated_at: 2026-12-28 18:55:26.343560
 ---
 
 # Create Strategy Order

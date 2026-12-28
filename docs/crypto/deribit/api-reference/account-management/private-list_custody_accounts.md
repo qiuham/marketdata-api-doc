@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-list_custody_accounts
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:20.971069
+updated_at: 2026-12-28 19:04:48.770956
 ---
 
 # private/list_custody_accounts
@@ -209,19 +209,6 @@ components:
             platform, requires scope 'custody:read_write'
         external_id:
           $ref: '#/components/schemas/external_id'
-        withdrawal_address:
-          type: string
-          description: Address that is used for withdrawals
-        withdrawal_address_change:
-          type: number
-          description: >-
-            UNIX timestamp after when new withdrawal address will be used for
-            withdrawals
-        pending_withdrawal_addres:
-          type: string
-          description: >-
-            New withdrawal address that will be used after
-            'withdrawal_address_change'
         deposit_address:
           type: string
           description: Address that can be used for deposits
@@ -234,7 +221,6 @@ components:
     custody_name:
       enum:
         - copper
-        - cobo
       type: string
       description: Custody name
     currency_amount:
@@ -250,8 +236,8 @@ components:
 
 ## Related topics
 
-- [Using the currency Parameter](https://docs.deribit.com/articles/currency-parameter.md)
 - [private/list_api_keys](https://docs.deribit.com/api-reference/account-management/private-list_api_keys.md)
+- [Using the currency Parameter](https://docs.deribit.com/articles/currency-parameter.md)
 - [private/set_member](https://docs.deribit.com/api-reference/account-management/private-set_member.md)
 - [Account Model](https://docs.deribit.com/starbase/account-model.md)
 - [private/get_account_summaries](https://docs.deribit.com/api-reference/account-management/private-get_account_summaries.md)

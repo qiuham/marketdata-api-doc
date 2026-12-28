@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-set-greeks-pa-bs
 anchor_id: trading-account-rest-api-set-greeks-pa-bs
 api_type: REST
-updated_at: 2026-12-27 19:02:10.840066
+updated_at: 2026-12-28 19:03:25.612455
 ---
 
 # Set greeks (PA/BS)

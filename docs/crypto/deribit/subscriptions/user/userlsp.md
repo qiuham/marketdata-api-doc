@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/user/userlsp
 api_type: WebSocket
-updated_at: 2026-12-27 19:03:18.514865
+updated_at: 2026-12-28 19:04:45.157694
 ---
 
 # user.lsp
@@ -285,31 +285,31 @@ operations:
                     - enabled
                     - disabled
                     - configuration_changed
-                  x-parser-schema-id: <anonymous-schema-1546>
+                  x-parser-schema-id: <anonymous-schema-1547>
                 instrument_name:
                   type: string
                   description: Present for `transfer` only.
                   example: BTC-PERPETUAL
-                  x-parser-schema-id: <anonymous-schema-1547>
+                  x-parser-schema-id: <anonymous-schema-1548>
                 direction:
                   description: Present for `transfer` only.
                   type: string
                   enum:
                     - buy
                     - sell
-                  x-parser-schema-id: <anonymous-schema-1548>
+                  x-parser-schema-id: <anonymous-schema-1549>
                 amount:
                   description: >-
                     Present for `transfer` only. Size of the position assigned
                     (or attempted).
                   type: number
-                  x-parser-schema-id: <anonymous-schema-1549>
+                  x-parser-schema-id: <anonymous-schema-1550>
                 price:
                   description: >-
                     Present for `transfer` only. The transfer price applied to
                     this assignment attempt.
                   type: number
-                  x-parser-schema-id: <anonymous-schema-1550>
+                  x-parser-schema-id: <anonymous-schema-1551>
                 currency:
                   type: string
                   description: Present for `transfer` only.
@@ -319,7 +319,7 @@ operations:
                     - USDC
                     - USDT
                     - EURR
-                  x-parser-schema-id: <anonymous-schema-1551>
+                  x-parser-schema-id: <anonymous-schema-1552>
                 success:
                   description: >-
                     Present for `transfer` only. `true` if the assignment
@@ -329,14 +329,14 @@ operations:
                     the portfolio belongs to a Starbase Member; a failed one is
                     not.
                   type: boolean
-                  x-parser-schema-id: <anonymous-schema-1552>
+                  x-parser-schema-id: <anonymous-schema-1553>
                 starbase_match_id:
                   description: >-
                     Present for a successful `transfer` executed on Starbase.
                     Equals `TrdMatchID` (tag 880) on the matching FIX Drop Copy
                     TradeCaptureReport.
                   type: integer
-                  x-parser-schema-id: <anonymous-schema-1553>
+                  x-parser-schema-id: <anonymous-schema-1554>
                 error_reason:
                   description: >-
                     Present for `transfer` only, and only when `success` is
@@ -349,27 +349,27 @@ operations:
                     - temporarily_unavailable
                     - not_enough_funds
                     - internal_error
-                  x-parser-schema-id: <anonymous-schema-1554>
+                  x-parser-schema-id: <anonymous-schema-1555>
                 automatic:
                   description: >-
                     Present for `disabled` only. `true` if this was an automatic
                     disable after repeated transfer failures, `false` if a
                     manual configuration change.
                   type: boolean
-                  x-parser-schema-id: <anonymous-schema-1555>
+                  x-parser-schema-id: <anonymous-schema-1556>
                 failure_count:
                   description: >-
                     Present for `disabled` only, and only when `automatic` is
                     `true`. Number of transfer failures that triggered the
                     auto-disable.
                   type: integer
-                  x-parser-schema-id: <anonymous-schema-1556>
+                  x-parser-schema-id: <anonymous-schema-1557>
                 window_minutes:
                   description: >-
                     Present for `disabled` only, and only when `automatic` is
                     `true`. Length of the failure-counting window, in minutes.
                   type: integer
-                  x-parser-schema-id: <anonymous-schema-1557>
+                  x-parser-schema-id: <anonymous-schema-1558>
                 configuration:
                   description: >-
                     Present for `configuration_changed` only. The participant's
@@ -386,7 +386,7 @@ operations:
                         Whether this subaccount is currently an active LSP
                         participant eligible to receive assignments.
                       type: boolean
-                      x-parser-schema-id: <anonymous-schema-1559>
+                      x-parser-schema-id: <anonymous-schema-1560>
                     group_limits:
                       description: >
                         The effective assignment limit for each cooldown group,
@@ -404,26 +404,26 @@ operations:
                       type: object
                       additionalProperties:
                         type: number
-                        x-parser-schema-id: <anonymous-schema-1561>
-                      x-parser-schema-id: <anonymous-schema-1560>
+                        x-parser-schema-id: <anonymous-schema-1562>
+                      x-parser-schema-id: <anonymous-schema-1561>
                   required:
                     - enabled
                     - group_limits
-                  x-parser-schema-id: <anonymous-schema-1558>
+                  x-parser-schema-id: <anonymous-schema-1559>
                 timestamp:
                   type: integer
                   example: 1536569522277
                   description: The timestamp (milliseconds since the Unix epoch)
-                  x-parser-schema-id: <anonymous-schema-1562>
+                  x-parser-schema-id: <anonymous-schema-1563>
               required:
                 - type
                 - timestamp
               type: object
-              x-parser-schema-id: <anonymous-schema-1545>
+              x-parser-schema-id: <anonymous-schema-1546>
           required:
             - data
           additionalProperties: false
-          x-parser-schema-id: <anonymous-schema-1544>
+          x-parser-schema-id: <anonymous-schema-1545>
         title: Subscription Notification Data
         description: Server sends subscription notification data
         example: |-
@@ -497,16 +497,16 @@ operations:
             jsonrpc:
               type: string
               const: '2.0'
-              x-parser-schema-id: <anonymous-schema-1538>
+              x-parser-schema-id: <anonymous-schema-1539>
             id:
               type: integer
-              x-parser-schema-id: <anonymous-schema-1539>
+              x-parser-schema-id: <anonymous-schema-1540>
             method:
               type: string
               enum:
                 - public/subscribe
                 - private/subscribe
-              x-parser-schema-id: <anonymous-schema-1540>
+              x-parser-schema-id: <anonymous-schema-1541>
             params:
               type: object
               properties:
@@ -514,18 +514,18 @@ operations:
                   type: array
                   items:
                     type: string
-                    x-parser-schema-id: <anonymous-schema-1543>
-                  x-parser-schema-id: <anonymous-schema-1542>
+                    x-parser-schema-id: <anonymous-schema-1544>
+                  x-parser-schema-id: <anonymous-schema-1543>
               required:
                 - channels
-              x-parser-schema-id: <anonymous-schema-1541>
+              x-parser-schema-id: <anonymous-schema-1542>
           required:
             - jsonrpc
             - id
             - method
             - params
           additionalProperties: false
-          x-parser-schema-id: <anonymous-schema-1537>
+          x-parser-schema-id: <anonymous-schema-1538>
         title: Subscription Request
         description: >-
           Client sends subscription request to subscribe to notification

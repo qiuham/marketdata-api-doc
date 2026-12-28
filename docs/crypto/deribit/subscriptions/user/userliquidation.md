@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/user/userliquidation
 api_type: WebSocket
-updated_at: 2026-12-27 19:03:18.447378
+updated_at: 2026-12-28 19:04:45.032326
 ---
 
 # user.liquidation
@@ -278,18 +278,18 @@ operations:
                     - lsp_transfer
                     - adl_transfer
                     - adl_transfer_received
-                  x-parser-schema-id: <anonymous-schema-1498>
+                  x-parser-schema-id: <anonymous-schema-1499>
                 user_id:
                   description: Unique user identifier
                   type: integer
                   example: 57874
-                  x-parser-schema-id: <anonymous-schema-1499>
+                  x-parser-schema-id: <anonymous-schema-1500>
                 isolated:
                   description: >-
                     Present and `true` only when this event applies to an
                     isolated-margin subaccount.
                   type: boolean
-                  x-parser-schema-id: <anonymous-schema-1500>
+                  x-parser-schema-id: <anonymous-schema-1501>
                 currency:
                   type: string
                   description: >-
@@ -303,49 +303,49 @@ operations:
                     - USDC
                     - USDT
                     - EURR
-                  x-parser-schema-id: <anonymous-schema-1501>
+                  x-parser-schema-id: <anonymous-schema-1502>
                 margin_balance:
                   description: >-
                     Present for `liquidation_started`, `liquidation_completed`,
                     `close_out_liquidation_started`, and
                     `close_out_liquidation_completed`.
                   type: number
-                  x-parser-schema-id: <anonymous-schema-1502>
+                  x-parser-schema-id: <anonymous-schema-1503>
                 maintenance_margin:
                   description: >-
                     Present for `liquidation_started`, `liquidation_completed`,
                     `close_out_liquidation_started`, and
                     `close_out_liquidation_completed`.
                   type: number
-                  x-parser-schema-id: <anonymous-schema-1503>
+                  x-parser-schema-id: <anonymous-schema-1504>
                 initial_margin:
                   description: >-
                     Present for `liquidation_started`, `liquidation_completed`,
                     `close_out_liquidation_started`, and
                     `close_out_liquidation_completed`.
                   type: number
-                  x-parser-schema-id: <anonymous-schema-1504>
+                  x-parser-schema-id: <anonymous-schema-1505>
                 close_out_margin:
                   description: >-
                     Present for `liquidation_started`, `liquidation_completed`,
                     `close_out_liquidation_started`, and
                     `close_out_liquidation_completed`.
                   type: number
-                  x-parser-schema-id: <anonymous-schema-1505>
+                  x-parser-schema-id: <anonymous-schema-1506>
                 equity:
                   description: >-
                     Present for `liquidation_started`, `liquidation_completed`,
                     `close_out_liquidation_started`, and
                     `close_out_liquidation_completed`.
                   type: number
-                  x-parser-schema-id: <anonymous-schema-1506>
+                  x-parser-schema-id: <anonymous-schema-1507>
                 instrument_name:
                   type: string
                   description: >-
                     Present for `lsp_transfer`, `adl_transfer`, and
                     `adl_transfer_received`.
                   example: BTC-PERPETUAL
-                  x-parser-schema-id: <anonymous-schema-1507>
+                  x-parser-schema-id: <anonymous-schema-1508>
                 direction:
                   description: >-
                     Present for `lsp_transfer`, `adl_transfer`, and
@@ -355,19 +355,19 @@ operations:
                   enum:
                     - buy
                     - sell
-                  x-parser-schema-id: <anonymous-schema-1508>
+                  x-parser-schema-id: <anonymous-schema-1509>
                 amount:
                   description: >-
                     Present for `lsp_transfer`, `adl_transfer`, and
                     `adl_transfer_received`.
                   type: number
-                  x-parser-schema-id: <anonymous-schema-1509>
+                  x-parser-schema-id: <anonymous-schema-1510>
                 price:
                   description: >-
                     Present for `lsp_transfer`, `adl_transfer`, and
                     `adl_transfer_received`. The transfer price applied.
                   type: number
-                  x-parser-schema-id: <anonymous-schema-1510>
+                  x-parser-schema-id: <anonymous-schema-1511>
                 commission:
                   description: >-
                     Present for `lsp_transfer`, `adl_transfer`, and
@@ -378,22 +378,22 @@ operations:
                     subaccount ADL moves are commissioned the same way as moves
                     onto another user's account.
                   type: number
-                  x-parser-schema-id: <anonymous-schema-1511>
+                  x-parser-schema-id: <anonymous-schema-1512>
                 timestamp:
                   type: integer
                   example: 1536569522277
                   description: The timestamp (milliseconds since the Unix epoch)
-                  x-parser-schema-id: <anonymous-schema-1512>
+                  x-parser-schema-id: <anonymous-schema-1513>
               required:
                 - state
                 - user_id
                 - timestamp
               type: object
-              x-parser-schema-id: <anonymous-schema-1497>
+              x-parser-schema-id: <anonymous-schema-1498>
           required:
             - data
           additionalProperties: false
-          x-parser-schema-id: <anonymous-schema-1496>
+          x-parser-schema-id: <anonymous-schema-1497>
         title: Subscription Notification Data
         description: Server sends subscription notification data
         example: |-
@@ -467,16 +467,16 @@ operations:
             jsonrpc:
               type: string
               const: '2.0'
-              x-parser-schema-id: <anonymous-schema-1490>
+              x-parser-schema-id: <anonymous-schema-1491>
             id:
               type: integer
-              x-parser-schema-id: <anonymous-schema-1491>
+              x-parser-schema-id: <anonymous-schema-1492>
             method:
               type: string
               enum:
                 - public/subscribe
                 - private/subscribe
-              x-parser-schema-id: <anonymous-schema-1492>
+              x-parser-schema-id: <anonymous-schema-1493>
             params:
               type: object
               properties:
@@ -484,18 +484,18 @@ operations:
                   type: array
                   items:
                     type: string
-                    x-parser-schema-id: <anonymous-schema-1495>
-                  x-parser-schema-id: <anonymous-schema-1494>
+                    x-parser-schema-id: <anonymous-schema-1496>
+                  x-parser-schema-id: <anonymous-schema-1495>
               required:
                 - channels
-              x-parser-schema-id: <anonymous-schema-1493>
+              x-parser-schema-id: <anonymous-schema-1494>
           required:
             - jsonrpc
             - id
             - method
             - params
           additionalProperties: false
-          x-parser-schema-id: <anonymous-schema-1489>
+          x-parser-schema-id: <anonymous-schema-1490>
         title: Subscription Request
         description: >-
           Client sends subscription request to subscribe to notification

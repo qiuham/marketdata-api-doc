@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/wallet/private-delete_address_beneficiary
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:23.966205
+updated_at: 2026-12-28 19:04:53.166789
 ---
 
 # private/delete_address_beneficiary
@@ -201,4 +201,4 @@ components:
 - [private/get_address_beneficiary](https://docs.deribit.com/api-reference/wallet/private-get_address_beneficiary.md)
 - [private/list_address_beneficiaries](https://docs.deribit.com/api-reference/wallet/private-list_address_beneficiaries.md)
 - [private/get_address_book](https://docs.deribit.com/api-reference/wallet/private-get_address_book.md)
-- [private/create_deposit_address](https://docs.deribit.com/api-reference/wallet/private-create_deposit_address.md)
+- [private/update_in_address_book](https://docs.deribit.com/api-reference/wallet/private-update_in_address_book.md)

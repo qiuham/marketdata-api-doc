@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/block-rfq/block_rfqtradescurrency
 api_type: WebSocket
-updated_at: 2026-12-27 19:03:18.610785
+updated_at: 2026-12-28 19:04:45.199204
 ---
 
 # block_rfq.trades.(currency)
@@ -220,31 +220,31 @@ operations:
                   id:
                     type: integer
                     description: ID of the Block RFQ
-                    x-parser-schema-id: <anonymous-schema-1728>
+                    x-parser-schema-id: <anonymous-schema-1729>
                   timestamp:
                     description: >-
                       The timestamp of the trade (milliseconds since the UNIX
                       epoch)
                     example: 1517329113791
                     type: integer
-                    x-parser-schema-id: <anonymous-schema-1729>
+                    x-parser-schema-id: <anonymous-schema-1730>
                   direction:
                     type: string
                     description: Trade direction of the taker
                     enum:
                       - buy
                       - sell
-                    x-parser-schema-id: <anonymous-schema-1730>
+                    x-parser-schema-id: <anonymous-schema-1731>
                   amount:
                     description: >-
                       This value multiplied by the ratio of a leg gives trade
                       size on that leg.
                     type: number
-                    x-parser-schema-id: <anonymous-schema-1731>
+                    x-parser-schema-id: <anonymous-schema-1732>
                   mark_price:
                     description: Mark Price at the moment of trade
                     type: number
-                    x-parser-schema-id: <anonymous-schema-1732>
+                    x-parser-schema-id: <anonymous-schema-1733>
                   legs:
                     type: array
                     items:
@@ -253,30 +253,30 @@ operations:
                         ratio:
                           description: Ratio of amount between legs
                           type: integer
-                          x-parser-schema-id: <anonymous-schema-1735>
+                          x-parser-schema-id: <anonymous-schema-1736>
                         instrument_name:
                           type: string
                           description: Unique instrument identifier
                           example: BTC-PERPETUAL
-                          x-parser-schema-id: <anonymous-schema-1736>
+                          x-parser-schema-id: <anonymous-schema-1737>
                         direction:
                           type: string
                           description: 'Direction: `buy`, or `sell`'
                           enum:
                             - buy
                             - sell
-                          x-parser-schema-id: <anonymous-schema-1737>
+                          x-parser-schema-id: <anonymous-schema-1738>
                         price:
                           description: Price for a leg
                           type: number
-                          x-parser-schema-id: <anonymous-schema-1738>
-                      x-parser-schema-id: <anonymous-schema-1734>
-                    x-parser-schema-id: <anonymous-schema-1733>
+                          x-parser-schema-id: <anonymous-schema-1739>
+                      x-parser-schema-id: <anonymous-schema-1735>
+                    x-parser-schema-id: <anonymous-schema-1734>
                   combo_id:
                     type: string
                     description: Unique combo identifier
                     example: BTC-FS-31DEC21-PERP
-                    x-parser-schema-id: <anonymous-schema-1739>
+                    x-parser-schema-id: <anonymous-schema-1740>
                   hedge:
                     type: object
                     properties:
@@ -287,24 +287,24 @@ operations:
                           units. For options and linear futures it is the
                           underlying base currency coin.
                         type: integer
-                        x-parser-schema-id: <anonymous-schema-1741>
+                        x-parser-schema-id: <anonymous-schema-1742>
                       instrument_name:
                         type: string
                         description: Unique instrument identifier
                         example: BTC-PERPETUAL
-                        x-parser-schema-id: <anonymous-schema-1742>
+                        x-parser-schema-id: <anonymous-schema-1743>
                       direction:
                         type: string
                         description: 'Direction: `buy`, or `sell`'
                         enum:
                           - buy
                           - sell
-                        x-parser-schema-id: <anonymous-schema-1743>
+                        x-parser-schema-id: <anonymous-schema-1744>
                       price:
                         description: Price for a hedge leg
                         type: number
-                        x-parser-schema-id: <anonymous-schema-1744>
-                    x-parser-schema-id: <anonymous-schema-1740>
+                        x-parser-schema-id: <anonymous-schema-1745>
+                    x-parser-schema-id: <anonymous-schema-1741>
                   trades:
                     type: array
                     items:
@@ -316,13 +316,13 @@ operations:
                           enum:
                             - buy
                             - sell
-                          x-parser-schema-id: <anonymous-schema-1747>
+                          x-parser-schema-id: <anonymous-schema-1748>
                         price:
                           description: >-
                             Price in the instrument's price units (quote
                             currency for futures and spot).
                           type: number
-                          x-parser-schema-id: <anonymous-schema-1748>
+                          x-parser-schema-id: <anonymous-schema-1749>
                         amount:
                           description: >-
                             Trade amount. For options, linear futures, linear
@@ -331,7 +331,7 @@ operations:
                             perpetuals and inverse futures are denominated in
                             USD units.
                           type: number
-                          x-parser-schema-id: <anonymous-schema-1749>
+                          x-parser-schema-id: <anonymous-schema-1750>
                         hedge_amount:
                           type: number
                           description: >-
@@ -340,15 +340,15 @@ operations:
                             the underlying base currency coin. The inverse
                             perpetuals and inverse futures are denominated in
                             USD units.
-                          x-parser-schema-id: <anonymous-schema-1750>
-                      x-parser-schema-id: <anonymous-schema-1746>
-                    x-parser-schema-id: <anonymous-schema-1745>
-                x-parser-schema-id: <anonymous-schema-1727>
-              x-parser-schema-id: <anonymous-schema-1726>
+                          x-parser-schema-id: <anonymous-schema-1751>
+                      x-parser-schema-id: <anonymous-schema-1747>
+                    x-parser-schema-id: <anonymous-schema-1746>
+                x-parser-schema-id: <anonymous-schema-1728>
+              x-parser-schema-id: <anonymous-schema-1727>
           required:
             - data
           additionalProperties: false
-          x-parser-schema-id: <anonymous-schema-1725>
+          x-parser-schema-id: <anonymous-schema-1726>
         title: Subscription Notification Data
         description: Server sends subscription notification data
         example: |-
@@ -434,16 +434,16 @@ operations:
             jsonrpc:
               type: string
               const: '2.0'
-              x-parser-schema-id: <anonymous-schema-1719>
+              x-parser-schema-id: <anonymous-schema-1720>
             id:
               type: integer
-              x-parser-schema-id: <anonymous-schema-1720>
+              x-parser-schema-id: <anonymous-schema-1721>
             method:
               type: string
               enum:
                 - public/subscribe
                 - private/subscribe
-              x-parser-schema-id: <anonymous-schema-1721>
+              x-parser-schema-id: <anonymous-schema-1722>
             params:
               type: object
               properties:
@@ -451,18 +451,18 @@ operations:
                   type: array
                   items:
                     type: string
-                    x-parser-schema-id: <anonymous-schema-1724>
-                  x-parser-schema-id: <anonymous-schema-1723>
+                    x-parser-schema-id: <anonymous-schema-1725>
+                  x-parser-schema-id: <anonymous-schema-1724>
               required:
                 - channels
-              x-parser-schema-id: <anonymous-schema-1722>
+              x-parser-schema-id: <anonymous-schema-1723>
           required:
             - jsonrpc
             - id
             - method
             - params
           additionalProperties: false
-          x-parser-schema-id: <anonymous-schema-1718>
+          x-parser-schema-id: <anonymous-schema-1719>
         title: Subscription Request
         description: >-
           Client sends subscription request to subscribe to notification

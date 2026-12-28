@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-position-builder-trend-graph
 anchor_id: trading-account-rest-api-position-builder-trend-graph
 api_type: REST
-updated_at: 2026-12-27 19:02:10.932116
+updated_at: 2026-12-28 19:03:25.763212
 ---
 
 # Position builder trend graph

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-create_api_key
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:20.500513
+updated_at: 2026-12-28 19:04:48.040041
 ---
 
 # private/create_api_key
@@ -14,7 +14,7 @@ updated_at: 2026-12-27 19:03:20.500513
 
 > Creates a new API key with the specified scope and permissions. API keys are used for programmatic access to the Deribit API and can be restricted to specific operations and IP addresses.
 
-The response includes both the API key ID and the secret key. Store the secret securely as it will not be displayed again. You can view the API key details (without the secret) using the `list_api_keys` method.
+The response includes the API key ID and `client_secret`. For symmetric keys, store the secret securely. For asymmetric keys, `client_secret` contains a public-key fingerprint rather than a secret. See `private/list_api_keys` for the rules that determine when `client_secret` is included in a list response.
 
 **Note:** The new API key cannot be granted higher scopes than the API key used for authentication. Attempting to assign a scope that exceeds the authenticating key's permissions will result in an error.
 
@@ -86,9 +86,11 @@ paths:
         restricted to specific operations and IP addresses.
 
 
-        The response includes both the API key ID and the secret key. Store the
-        secret securely as it will not be displayed again. You can view the API
-        key details (without the secret) using the `list_api_keys` method.
+        The response includes the API key ID and `client_secret`. For symmetric
+        keys, store the secret securely. For asymmetric keys, `client_secret`
+        contains a public-key fingerprint rather than a secret. See
+        `private/list_api_keys` for the rules that determine when
+        `client_secret` is included in a list response.
 
 
         **Note:** The new API key cannot be granted higher scopes than the API

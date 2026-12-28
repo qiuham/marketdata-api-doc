@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/user/userlock
 api_type: WebSocket
-updated_at: 2026-12-27 19:03:18.450840
+updated_at: 2026-12-28 19:04:45.054735
 ---
 
 # user.lock
@@ -86,23 +86,23 @@ operations:
                   description: >-
                     Currency on which account lock has changed, `ALL` if changed
                     for all currencies
-                  x-parser-schema-id: <anonymous-schema-1487>
+                  x-parser-schema-id: <anonymous-schema-1488>
                 locked:
                   type: boolean
                   example: false
                   description: >-
                     Value is set to 'true' when user account is locked in
                     currency
-                  x-parser-schema-id: <anonymous-schema-1488>
+                  x-parser-schema-id: <anonymous-schema-1489>
               required:
                 - currency
                 - locked
               type: object
-              x-parser-schema-id: <anonymous-schema-1486>
+              x-parser-schema-id: <anonymous-schema-1487>
           required:
             - data
           additionalProperties: false
-          x-parser-schema-id: <anonymous-schema-1485>
+          x-parser-schema-id: <anonymous-schema-1486>
         title: Subscription Notification Data
         description: Server sends subscription notification data
         example: |-
@@ -169,16 +169,16 @@ operations:
             jsonrpc:
               type: string
               const: '2.0'
-              x-parser-schema-id: <anonymous-schema-1479>
+              x-parser-schema-id: <anonymous-schema-1480>
             id:
               type: integer
-              x-parser-schema-id: <anonymous-schema-1480>
+              x-parser-schema-id: <anonymous-schema-1481>
             method:
               type: string
               enum:
                 - public/subscribe
                 - private/subscribe
-              x-parser-schema-id: <anonymous-schema-1481>
+              x-parser-schema-id: <anonymous-schema-1482>
             params:
               type: object
               properties:
@@ -186,18 +186,18 @@ operations:
                   type: array
                   items:
                     type: string
-                    x-parser-schema-id: <anonymous-schema-1484>
-                  x-parser-schema-id: <anonymous-schema-1483>
+                    x-parser-schema-id: <anonymous-schema-1485>
+                  x-parser-schema-id: <anonymous-schema-1484>
               required:
                 - channels
-              x-parser-schema-id: <anonymous-schema-1482>
+              x-parser-schema-id: <anonymous-schema-1483>
           required:
             - jsonrpc
             - id
             - method
             - params
           additionalProperties: false
-          x-parser-schema-id: <anonymous-schema-1478>
+          x-parser-schema-id: <anonymous-schema-1479>
         title: Subscription Request
         description: >-
           Client sends subscription request to subscribe to notification
@@ -241,5 +241,5 @@ securitySchemes: []
 - [Notifications](https://docs.deribit.com/articles/notifications.md)
 - [private/get_user_locks](https://docs.deribit.com/api-reference/account-management/private-get_user_locks.md)
 - [Order Management](https://docs.deribit.com/articles/order-management-best-practices.md)
+- [private/submit_transfer_to_user](https://docs.deribit.com/api-reference/wallet/private-submit_transfer_to_user.md)
 - [Voice Broker Trading API](https://docs.deribit.com/articles/voice-broker-trading-api.md)
-- [user.lsp ](https://docs.deribit.com/subscriptions/user/userlsp.md)

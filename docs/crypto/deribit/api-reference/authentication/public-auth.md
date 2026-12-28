@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/authentication/public-auth
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:20.315419
+updated_at: 2026-12-28 19:04:47.829160
 ---
 
 # public/auth
@@ -612,8 +612,8 @@ components:
 
 ## Related topics
 
-- [public/fork_token](https://docs.deribit.com/api-reference/authentication/public-fork_token.md)
 - [API Authentication with OAuth 2.0 and Signatures](https://docs.deribit.com/articles/authentication.md)
+- [public/fork_token](https://docs.deribit.com/api-reference/authentication/public-fork_token.md)
 - [Managing Transfers](https://docs.deribit.com/articles/managing-transfers-api.md)
 - [Creating new API key](https://docs.deribit.com/articles/creating-api-key.md)
 - [Asymmetric API Keys](https://docs.deribit.com/articles/asymmetric-api-keys.md)

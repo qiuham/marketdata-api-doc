@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/stock-options/common-definition
 api_type: Guide
-updated_at: 2026-12-27 18:27:40.492500
+updated_at: 2026-12-28 18:29:32.014541
 ---
 
 # Common Definition

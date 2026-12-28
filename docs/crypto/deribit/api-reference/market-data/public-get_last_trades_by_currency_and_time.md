@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-get_last_trades_by_currency_and_time
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:22.469089
+updated_at: 2026-12-28 19:04:50.905232
 ---
 
 # public/get_last_trades_by_currency_and_time
@@ -14,17 +14,22 @@ updated_at: 2026-12-27 19:03:22.469089
 
 > Retrieves the latest trades that have occurred for instruments in a specific currency within a specified time range. Returns trade details including price, amount, direction, timestamp, and trade ID.
 
-Results can be filtered by instrument kind. Use the `count` parameter to limit the number of trades returned, and `sorting` to control the order (ascending or descending by trade ID).
+At least one of `start_timestamp` and `end_timestamp` is required; both can be sent together. Results can be filtered by instrument kind (and, for options, by `option_kind`). Use the `count` parameter to limit the number of trades returned (default `10`, maximum `1000`), and `sorting` to control the order.
+
+**Constraints:**
+- `option_kind` is accepted only together with `kind=option`.
+- Timestamps must be non-negative integers. `start_timestamp` cannot be in the future or later than `end_timestamp` (`-32602`, with the reason in `data.reason`).
+- `count` above `1000` returns `-32602` (`value is too high`).
+- If `end_timestamp` is older than the recent trade history kept by the server, the call succeeds with `trades: []` and `has_more: false`. An empty result therefore does not prove that no trades ever existed in that period.
+- When `sorting` is omitted, results are ascending if a start bound is supplied and descending otherwise.
 
 **Note:** Block RFQ trades with delayed publication are returned only after their publication time (`block_delayed`). They keep their original `timestamp` and `trade_seq`, so results for a past time or sequence range can gain trades after publication.
 
-**Note:** For currencies with spot instruments routed to Coinbase Exchange, this call is not supported when `kind` is `spot` or `any` — and `any` is the default when `kind` is omitted. A currency counts as routed when it is the base or the quote of a routed pair. Other kinds are unaffected. Use [Get product trades](https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-trades) directly for full trade history by instrument.
+**Note:** For currencies with spot instruments routed to Coinbase Exchange, this call is not supported when `kind` is `spot` or `any` (error `11060`, `not_supported_for_coinbase_routed_spot`) — and `any` is the default when `kind` is omitted, so pass a derivative `kind` (for example `future` or `option`) to avoid it. A currency counts as routed when it is the base or the quote of a routed pair. Other kinds are unaffected. Use [Get product trades](https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-trades) directly for full trade history by instrument.
 
 **📖 Related Articles:** 
 - [Using the currency Parameter](https://docs.deribit.com/articles/currency-parameter)
 - [Spot Trading: Deribit and Coinbase-Routed Instruments](https://docs.deribit.com/articles/spot-trading-venues)
-
-**Scope:** `trade:read`
 
 [Try in API console](https://test.deribit.com/api_console?method=%2Fpublic%2Fget_last_trades_by_currency_and_time)
 
@@ -86,9 +91,30 @@ paths:
         including price, amount, direction, timestamp, and trade ID.
 
 
-        Results can be filtered by instrument kind. Use the `count` parameter to
-        limit the number of trades returned, and `sorting` to control the order
-        (ascending or descending by trade ID).
+        At least one of `start_timestamp` and `end_timestamp` is required; both
+        can be sent together. Results can be filtered by instrument kind (and,
+        for options, by `option_kind`). Use the `count` parameter to limit the
+        number of trades returned (default `10`, maximum `1000`), and `sorting`
+        to control the order.
+
+
+        **Constraints:**
+
+        - `option_kind` is accepted only together with `kind=option`.
+
+        - Timestamps must be non-negative integers. `start_timestamp` cannot be
+        in the future or later than `end_timestamp` (`-32602`, with the reason
+        in `data.reason`).
+
+        - `count` above `1000` returns `-32602` (`value is too high`).
+
+        - If `end_timestamp` is older than the recent trade history kept by the
+        server, the call succeeds with `trades: []` and `has_more: false`. An
+        empty result therefore does not prove that no trades ever existed in
+        that period.
+
+        - When `sorting` is omitted, results are ascending if a start bound is
+        supplied and descending otherwise.
 
 
         **Note:** Block RFQ trades with delayed publication are returned only
@@ -98,10 +124,12 @@ paths:
 
 
         **Note:** For currencies with spot instruments routed to Coinbase
-        Exchange, this call is not supported when `kind` is `spot` or `any` —
-        and `any` is the default when `kind` is omitted. A currency counts as
-        routed when it is the base or the quote of a routed pair. Other kinds
-        are unaffected. Use [Get product
+        Exchange, this call is not supported when `kind` is `spot` or `any`
+        (error `11060`, `not_supported_for_coinbase_routed_spot`) — and `any` is
+        the default when `kind` is omitted, so pass a derivative `kind` (for
+        example `future` or `option`) to avoid it. A currency counts as routed
+        when it is the base or the quote of a routed pair. Other kinds are
+        unaffected. Use [Get product
         trades](https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-trades)
         directly for full trade history by instrument.
 
@@ -113,9 +141,6 @@ paths:
 
         - [Spot Trading: Deribit and Coinbase-Routed
         Instruments](https://docs.deribit.com/articles/spot-trading-venues)
-
-
-        **Scope:** `trade:read`
 
 
         [Try in API
@@ -141,24 +166,42 @@ paths:
           description: >-
             Instrument kind, `"combo"` for any combo or `"any"` for all. If not
             provided instruments of all kinds are considered
+        - name: option_kind
+          in: query
+          required: false
+          schema:
+            type: string
+            enum:
+              - call
+              - put
+              - any
+          description: >-
+            Option type filter: `call`, `put` or `any`. Valid only when `kind`
+            is `option`; with any other `kind` the request fails with `-32602`.
+            Omitting it is equivalent to `any`.
         - name: start_timestamp
-          required: false
           in: query
+          required: false
           schema:
             $ref: '#/components/schemas/timestamp'
+            example: 1770984000000
           description: >-
-            Inclusive earliest timestamp (milliseconds since the Unix epoch).
-            Time-based methods require at least one of start_timestamp or
-            end_timestamp.
+            The earliest timestamp to return result from (milliseconds since the
+            UNIX epoch). Non-negative integer. Cannot be in the future or later
+            than `end_timestamp`. At least one of `start_timestamp` and
+            `end_timestamp` must be provided.
         - name: end_timestamp
-          required: false
           in: query
+          required: false
           schema:
             $ref: '#/components/schemas/timestamp'
+            example: 1770987600000
           description: >-
-            Inclusive latest timestamp (milliseconds since the Unix epoch).
-            Time-based methods require at least one of start_timestamp or
-            end_timestamp.
+            The most recent timestamp to return result from (milliseconds since
+            the UNIX epoch). Non-negative integer. If it is older than the
+            recent trade history kept by the server, an empty result is returned
+            (see the method description). At least one of `start_timestamp` and
+            `end_timestamp` must be provided.
         - name: count
           required: false
           in: query
@@ -168,11 +211,16 @@ paths:
             minimum: 1
           description: Number of requested items, default - `10`, maximum - `1000`
         - name: sorting
-          required: false
           in: query
+          required: false
           schema:
             $ref: '#/components/schemas/sorting'
-          description: 'Result ordering: asc, desc, or the method-specific default.'
+          description: >-
+            Direction of results sorting: `asc` (oldest first) or `desc` (newest
+            first). When omitted or `default`, results are ascending if a start
+            bound (`start_timestamp`) is supplied and descending otherwise, so
+            the default is a deterministic order. An explicit `asc` / `desc` is
+            always honoured.
       requestBody:
         content:
           application/json:
@@ -185,8 +233,8 @@ paths:
                   method: public/get_last_trades_by_currency_and_time
                   params:
                     currency: BTC
-                    start_timestamp: 1590470022768
-                    end_timestamp: 1590480022768
+                    start_timestamp: 1770984000000
+                    end_timestamp: 1770987600000
                     count: 1
         description: JSON-RPC request body
       responses:
@@ -230,8 +278,8 @@ paths:
               "method": "public/get_last_trades_by_currency_and_time",
               "params": {
                 "currency": "BTC",
-                "start_timestamp": 1590470022768,
-                "end_timestamp": 1590480022768,
+                "start_timestamp": 1770984000000,
+                "end_timestamp": 1770987600000,
                 "count": 1
               }
             }'

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-change_api_key_name
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:20.419373
+updated_at: 2026-12-28 19:04:47.939373
 ---
 
 # private/change_api_key_name
@@ -286,5 +286,5 @@ components:
 - [private/change_scope_in_api_key](https://docs.deribit.com/api-reference/account-management/private-change_scope_in_api_key.md)
 - [private/edit_api_key](https://docs.deribit.com/api-reference/account-management/private-edit_api_key.md)
 - [private/change_subaccount_name](https://docs.deribit.com/api-reference/account-management/private-change_subaccount_name.md)
-- [private/list_api_keys](https://docs.deribit.com/api-reference/account-management/private-list_api_keys.md)
 - [private/create_api_key](https://docs.deribit.com/api-reference/account-management/private-create_api_key.md)
+- [private/list_api_keys](https://docs.deribit.com/api-reference/account-management/private-list_api_keys.md)

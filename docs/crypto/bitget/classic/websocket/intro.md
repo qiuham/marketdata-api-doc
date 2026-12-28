@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/classic/websocket/intro
 api_type: WebSocket
-updated_at: 2026-12-27 19:03:59.342619
+updated_at: 2026-12-28 19:05:27.476161
 ---
 
 # Websocket API

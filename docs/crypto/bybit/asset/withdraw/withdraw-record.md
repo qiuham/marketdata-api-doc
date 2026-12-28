@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/withdraw/withdraw-record
 api_type: REST
-updated_at: 2026-12-27 18:52:08.080675
+updated_at: 2026-12-28 18:52:35.773789
 ---
 
 # Get Withdrawal Records

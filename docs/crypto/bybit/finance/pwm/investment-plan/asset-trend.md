@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/pwm/investment-plan/asset-trend
 api_type: REST
-updated_at: 2026-12-27 18:53:19.434769
+updated_at: 2026-12-28 18:53:50.330105
 ---
 
 # Get Asset Trend

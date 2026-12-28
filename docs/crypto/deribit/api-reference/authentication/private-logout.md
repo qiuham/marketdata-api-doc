@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/authentication/private-logout
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:20.355272
+updated_at: 2026-12-28 19:04:47.871652
 ---
 
 # private/logout
@@ -222,4 +222,4 @@ paths:
 - [private/enable_cancel_on_disconnect](https://docs.deribit.com/api-reference/session-management/private-enable_cancel_on_disconnect.md)
 - [private/unsubscribe](https://docs.deribit.com/api-reference/subscription-management/private-unsubscribe.md)
 - [private/subscribe](https://docs.deribit.com/api-reference/subscription-management/private-subscribe.md)
-- [private/withdraw](https://docs.deribit.com/api-reference/wallet/private-withdraw.md)
+- [private/edit](https://docs.deribit.com/api-reference/trading/private-edit.md)

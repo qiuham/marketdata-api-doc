@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-get_order_book_by_instrument_id
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:22.575809
+updated_at: 2026-12-28 19:04:51.062256
 ---
 
 # public/get_order_book_by_instrument_id
@@ -14,9 +14,11 @@ updated_at: 2026-12-27 19:03:22.575809
 
 > Retrieves the order book (bids and asks) for a given instrument ID, along with other market values such as best bid/ask prices, last trade price, mark price, and index price.
 
-This method is similar to `get_order_book` but uses instrument ID instead of instrument name. The order book depth can be controlled using the `depth` parameter, which accepts values from 1 to 10000.
+This method is similar to `public/get_order_book` but uses instrument ID instead of instrument name. The `depth` parameter works the same way: default `20`, any positive integer up to `10000` is accepted and rounded **up** to the nearest supported level (`1`, `5`, `10`, `20`, `50`, `100`, `1000`, `10000`). The response is cached server-side for up to 1000ms. If one side of the book is empty, its array is empty and the matching `best_*_price` / `best_*_amount` fields are `0` (not `null`).
 
 **Rate limit:** `public/ticker`, `public/get_order_book` and `public/get_order_book_by_instrument_id` share one rate limit of 1 request per second, with a burst of 5 requests, across all three methods combined. Authenticated requests are counted per sub-account, and non-authenticated requests per IP address. This limit applies in addition to the default non-matching engine limit. Requests over the limit fail with `too_many_requests` (code `10028`). For real-time data, subscribe to `ticker.{instrument_name}.{interval}` or `book.{instrument_name}.{interval}` instead of polling. See [Rate Limits](https://docs.deribit.com/articles/rate-limits).
+
+**Errors:** `13020` (`not_found`, with `data.object` = `instrument_id` and `data.key` = the requested ID) when no instrument has the given ID; `-32602` (`Invalid params`) when `instrument_id` or `depth` is not a positive integer, or when `depth` is above `10000` (`value is too high`).
 
 [Try in API console](https://test.deribit.com/api_console?method=%2Fpublic%2Fget_order_book_by_instrument_id)
 
@@ -78,9 +80,13 @@ paths:
         price, mark price, and index price.
 
 
-        This method is similar to `get_order_book` but uses instrument ID
-        instead of instrument name. The order book depth can be controlled using
-        the `depth` parameter, which accepts values from 1 to 10000.
+        This method is similar to `public/get_order_book` but uses instrument ID
+        instead of instrument name. The `depth` parameter works the same way:
+        default `20`, any positive integer up to `10000` is accepted and rounded
+        **up** to the nearest supported level (`1`, `5`, `10`, `20`, `50`,
+        `100`, `1000`, `10000`). The response is cached server-side for up to
+        1000ms. If one side of the book is empty, its array is empty and the
+        matching `best_*_price` / `best_*_amount` fields are `0` (not `null`).
 
 
         **Rate limit:** `public/ticker`, `public/get_order_book` and
@@ -95,6 +101,13 @@ paths:
         Limits](https://docs.deribit.com/articles/rate-limits).
 
 
+        **Errors:** `13020` (`not_found`, with `data.object` = `instrument_id`
+        and `data.key` = the requested ID) when no instrument has the given ID;
+        `-32602` (`Invalid params`) when `instrument_id` or `depth` is not a
+        positive integer, or when `depth` is above `10000` (`value is too
+        high`).
+
+
         [Try in API
         console](https://test.deribit.com/api_console?method=%2Fpublic%2Fget_order_book_by_instrument_id)
 
@@ -104,6 +117,7 @@ paths:
           required: true
           schema:
             type: integer
+            minimum: 1
             example: 124972
           description: >-
             The instrument ID for which to retrieve the order book, see
@@ -114,19 +128,16 @@ paths:
           required: false
           schema:
             type: integer
-            enum:
-              - 1
-              - 5
-              - 10
-              - 20
-              - 50
-              - 100
-              - 1000
-              - 10000
-            example: 1
+            minimum: 1
+            maximum: 10000
+            default: 20
+            example: 5
           description: >-
-            The number of entries to return for bids and asks, maximum -
-            `10000`.
+            The number of price levels to return for bids and asks. Default -
+            `20`, maximum - `10000`. Any positive integer up to the maximum is
+            accepted and rounded **up** to the nearest supported level (`1`,
+            `5`, `10`, `20`, `50`, `100`, `1000`, `10000`), for example `2`
+            returns up to `5` levels per side.
       requestBody:
         content:
           application/json:
@@ -139,7 +150,7 @@ paths:
                   method: public/get_order_book_by_instrument_id
                   params:
                     instrument_id: 124972
-                    depth: 1
+                    depth: 5
         description: JSON-RPC request body
       responses:
         '200':
@@ -147,6 +158,43 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PublicGetOrderBookResponse'
+              examples:
+                response:
+                  summary: Response example
+                  value:
+                    jsonrpc: '2.0'
+                    id: 8773
+                    result:
+                      timestamp: 1550757626706
+                      stats:
+                        volume: 93.35589552
+                        price_change: 0.6913
+                        low: 3940.75
+                        high: 3976.25
+                      state: open
+                      settlement_price: 3925.85
+                      open_interest: 45.27600333464605
+                      min_price: 3932.22
+                      max_price: 3971.74
+                      mark_price: 3931.97
+                      last_price: 3955.75
+                      instrument_name: BTC-PERPETUAL
+                      index_price: 3910.46
+                      funding_8h: 0.00455263
+                      current_funding: 0.00500063
+                      change_id: 474988
+                      bids:
+                        - - 3955.75
+                          - 30
+                        - - 3940.75
+                          - 102020
+                        - - 3423
+                          - 42840
+                      best_bid_price: 3955.75
+                      best_bid_amount: 30
+                      best_ask_price: 0
+                      best_ask_amount: 0
+                      asks: []
           description: Success response
       x-codeSamples:
         - lang: bash
@@ -161,7 +209,7 @@ paths:
               "method": "public/get_order_book_by_instrument_id",
               "params": {
                 "instrument_id": 124972,
-                "depth": 1
+                "depth": 5
               }
             }'
 components:
@@ -186,6 +234,9 @@ components:
       properties:
         instrument_name:
           $ref: '#/components/schemas/instrument_name'
+        change_id:
+          type: integer
+          description: Order-book change identifier.
         timestamp:
           $ref: '#/components/schemas/timestamp'
         state:
@@ -234,16 +285,18 @@ components:
           $ref: '#/components/schemas/delivery_price'
         settlement_price:
           $ref: '#/components/schemas/settlement_price'
+        estimated_delivery_price:
+          $ref: '#/components/schemas/estimated_delivery_price'
         bids:
           $ref: '#/components/schemas/bids'
         asks:
           $ref: '#/components/schemas/asks'
       required:
+        - change_id
         - instrument_name
         - timestamp
         - state
         - stats
-        - open_interest
         - index_price
         - best_bid_price
         - best_bid_amount
@@ -583,6 +636,12 @@ components:
       description: >-
         Optional (not added for spot). The settlement price for the instrument.
         Only when `state = open`
+    estimated_delivery_price:
+      example: 11628.81
+      type: number
+      description: >-
+        Estimated delivery price for the market. For more details, see Contract
+        Specification > General Documentation > Expiration Price
     bids:
       items:
         items:
@@ -644,6 +703,6 @@ components:
 
 - [public/get_order_book](https://docs.deribit.com/api-reference/market-data/public-get_order_book.md)
 - [JSON-RPC API Changelog](https://docs.deribit.com/changelogs/jsonrpc.md)
-- [public/ticker](https://docs.deribit.com/api-reference/market-data/public-ticker.md)
 - [Rate Limits](https://docs.deribit.com/articles/rate-limits.md)
+- [public/ticker](https://docs.deribit.com/api-reference/market-data/public-ticker.md)
 - [public/get_book_summary_by_instrument](https://docs.deribit.com/api-reference/market-data/public-get_book_summary_by_instrument.md)

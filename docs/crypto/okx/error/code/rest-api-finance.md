@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#error-code-rest-api-finance
 anchor_id: error-code-rest-api-finance
 api_type: REST
-updated_at: 2026-12-27 19:02:19.089867
+updated_at: 2026-12-28 19:03:38.833290
 ---
 
 # Finance

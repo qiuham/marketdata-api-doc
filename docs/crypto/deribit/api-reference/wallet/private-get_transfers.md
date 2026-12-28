@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/wallet/private-get_transfers
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:24.097038
+updated_at: 2026-12-28 19:04:53.424036
 ---
 
 # private/get_transfers
@@ -12,7 +12,9 @@ updated_at: 2026-12-27 19:03:24.097038
 > Use this file to discover all available pages before exploring further.
 
 
-> Retrieve the user's transfers list. Returns a list of internal transfers between accounts, subaccounts, or to other users, including their status, amounts, and other relevant details.
+> Retrieve the user's transfers list. Returns a list of internal transfers between accounts, subaccounts, or to other users, including their status, amounts, and other relevant details, together with the total number of transfers available in `count`.
+
+`currency` is required and must be a portfolio currency. Items are ordered newest first. For each transfer `direction` is `payment` when the account sent the funds and `income` when it received them.
 
 **📖 Related Article:** [Managing Transfers](https://docs.deribit.com/articles/managing-transfers-api)
 
@@ -75,7 +77,13 @@ paths:
       description: >+
         Retrieve the user's transfers list. Returns a list of internal transfers
         between accounts, subaccounts, or to other users, including their
-        status, amounts, and other relevant details.
+        status, amounts, and other relevant details, together with the total
+        number of transfers available in `count`.
+
+
+        `currency` is required and must be a portfolio currency. Items are
+        ordered newest first. For each transfer `direction` is `payment` when
+        the account sent the funds and `income` when it received them.
 
 
         **📖 Related Article:** [Managing
@@ -101,20 +109,23 @@ paths:
             **📖 Related Article:** [Using the currency
             Parameter](https://docs.deribit.com/articles/currency-parameter)
         - name: count
-          required: false
           in: query
+          required: false
           schema:
             type: integer
-            maximum: 1000
             minimum: 1
-          description: Number of requested items, default - `10`, maximum - `1000`
+            example: 10
+          description: >-
+            Number of requested items, default - `10`. Must be a positive
+            integer.
         - name: offset
           in: query
           required: false
           schema:
-            example: 10
             type: integer
-          description: The offset for pagination, default - `0`
+            minimum: 0
+            example: 0
+          description: The offset for pagination, default - `0`. Must not be negative.
       requestBody:
         content:
           application/json:
@@ -149,7 +160,8 @@ paths:
                           currency: BTC
                           direction: payment
                           id: 2
-                          other_side: 2MzyQc5Tkik61kJbEpJV5D5H9VfWHZK9Sgy
+                          other_side: <WALLET_ADDRESS_2>
+                          note: ''
                           state: prepared
                           type: user
                           updated_timestamp: 1550579457727
@@ -158,7 +170,8 @@ paths:
                           currency: BTC
                           direction: payment
                           id: 1
-                          other_side: new_user_1_1
+                          other_side: <SUBACCOUNT_LABEL>
+                          note: ''
                           state: confirmed
                           type: subaccount
                           updated_timestamp: 1550579255800

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-submerchant-add
 api_type: Guide
-updated_at: 2026-12-27 18:32:58.096305
+updated_at: 2026-12-28 18:34:11.182754
 ---
 
 # Create SubMerchant

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/authentication
 api_type: Guide
-updated_at: 2026-12-27 19:03:16.894558
+updated_at: 2026-12-28 19:04:43.310113
 ---
 
 # API Authentication with OAuth 2.0 and Signatures
@@ -322,6 +322,32 @@ Access tokens have a limited lifetime (defined in the `expires_in` field). Inste
 ```
 
 Response contains a new `access_token` (and a new `refresh_token`).
+
+You don't need the old access token to refresh. The request carries only `grant_type` and `refresh_token`.
+
+Over WebSocket, send the JSON-RPC message above. Over HTTP, `public/auth` accepts both GET and POST, like every other method (see [JSON-RPC overview](https://docs.deribit.com/articles/json-rpc-overview.md)):
+
+> [tab] GET (Query String)
+>
+> ```bash theme={null}
+> curl "https://www.deribit.com/api/v2/public/auth?grant_type=refresh_token&refresh_token=<YOUR_REFRESH_TOKEN>"
+> ```
+
+> [tab] POST
+>
+> ```bash theme={null}
+> curl -X POST "https://www.deribit.com/api/v2/public/auth" \
+>   -H "Content-Type: application/json" \
+>   -d '{
+>     "jsonrpc": "2.0",
+>     "method": "public/auth",
+>     "params": {
+>       "grant_type": "refresh_token",
+>       "refresh_token": "<YOUR_REFRESH_TOKEN>"
+>     },
+>     "id": 1
+>   }'
+> ```
 
 ### Session behavior
 

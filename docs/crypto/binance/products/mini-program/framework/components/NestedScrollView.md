@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/NestedScrollView
 api_type: Guide
-updated_at: 2026-12-27 18:40:48.937928
+updated_at: 2026-12-28 18:41:35.648997
 ---
 
 # nested-scroll-view

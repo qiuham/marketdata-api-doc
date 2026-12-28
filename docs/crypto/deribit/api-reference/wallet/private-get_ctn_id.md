@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/wallet/private-get_ctn_id
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:24.000892
+updated_at: 2026-12-28 19:04:53.291610
 ---
 
 # private/get_ctn_id
@@ -162,7 +162,7 @@ components:
 ## Related topics
 
 - [JSON-RPC API Changelog](https://docs.deribit.com/changelogs/jsonrpc.md)
+- [private/get_withdrawals](https://docs.deribit.com/api-reference/wallet/private-get_withdrawals.md)
 - [private/withdraw](https://docs.deribit.com/api-reference/wallet/private-withdraw.md)
 - [private/get_address_book](https://docs.deribit.com/api-reference/wallet/private-get_address_book.md)
 - [private/get_current_deposit_address](https://docs.deribit.com/api-reference/wallet/private-get_current_deposit_address.md)
-- [private/get_members](https://docs.deribit.com/api-reference/account-management/private-get_members.md)

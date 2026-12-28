@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/openapis/getMpcProvider
 api_type: Guide
-updated_at: 2026-12-27 18:42:50.977439
+updated_at: 2026-12-28 18:43:28.366784
 ---
 
 # bn.getMpcProvider

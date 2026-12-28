@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/wallet/private-get_current_deposit_address
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:24.033667
+updated_at: 2026-12-28 19:04:53.309948
 ---
 
 # private/get_current_deposit_address
@@ -14,9 +14,11 @@ updated_at: 2026-12-27 19:03:24.033667
 
 > Retrieve the current deposit address for the specified currency. Returns the most recently created or used deposit address for receiving funds.
 
+The result is `null` when the account has no deposit address for the currency yet; create one with `private/create_deposit_address`.
+
 **Coinbase wallet type**
 
-For Coinbase wallet type accounts the `network` parameter is required and selects the blockchain network of the deposit address. The networks available for each currency are returned by `public/get_currencies` in the `coinbase_networks` field. Returns `null` when no deposit address exists for the given currency and network. This method is available to institutional Coinbase accounts only.
+For Coinbase wallet type accounts the `network` parameter is required and selects the blockchain network of the deposit address. The networks available for each currency are returned by `public/get_currencies` in the `coinbase_networks` field. Returns `null` when no deposit address exists for the given currency and network. This method is available to institutional Coinbase accounts only; other accounts receive `11050` (`bad_request`, `not_coinbase_insto_user`). An unknown `network` fails with `-32602`.
 
 **📖 Related Article:** [Managing Deposits](https://docs.deribit.com/articles/managing-deposits-api)
 
@@ -81,6 +83,10 @@ paths:
         the most recently created or used deposit address for receiving funds.
 
 
+        The result is `null` when the account has no deposit address for the
+        currency yet; create one with `private/create_deposit_address`.
+
+
         **Coinbase wallet type**
 
 
@@ -89,7 +95,9 @@ paths:
         available for each currency are returned by `public/get_currencies` in
         the `coinbase_networks` field. Returns `null` when no deposit address
         exists for the given currency and network. This method is available to
-        institutional Coinbase accounts only.
+        institutional Coinbase accounts only; other accounts receive `11050`
+        (`bad_request`, `not_coinbase_insto_user`). An unknown `network` fails
+        with `-32602`.
 
 
         **📖 Related Article:** [Managing
@@ -139,6 +147,15 @@ paths:
                   method: private/get_current_deposit_address
                   params:
                     currency: BTC
+              coinbaseRequest:
+                summary: Coinbase Request
+                value:
+                  jsonrpc: '2.0'
+                  id: 3461
+                  method: private/get_current_deposit_address
+                  params:
+                    currency: ETH
+                    network: networks/ethereum-mainnet
         description: JSON-RPC request body
       responses:
         '200':
@@ -163,9 +180,9 @@ paths:
                     jsonrpc: '2.0'
                     id: 3461
                     result:
-                      id: 0190a1b2-7c3d-7e5f-8a9b-0c1d2e3f4a5b
+                      id: <DEPOSIT_ADDRESS_ID_1>
                       currency: ETH
-                      address: '0x742d35Cc6634C0532925a3b844Bc454e4438f44e'
+                      address: <WALLET_ADDRESS_1>
                       type: deposit
                       kind: onchain
                       label: deposit address
@@ -179,6 +196,12 @@ paths:
                       info_required: true
                       network: networks/ethereum-mainnet
                       network_display_name: Ethereum
+                nullResponse:
+                  summary: Null response example
+                  value:
+                    jsonrpc: '2.0'
+                    id: 3461
+                    result: null
           description: Success response
       x-codeSamples:
         - lang: bash
@@ -194,6 +217,22 @@ paths:
               "method": "private/get_current_deposit_address",
               "params": {
                 "currency": "BTC"
+              }
+            }'
+        - lang: bash
+          label: cURL (Coinbase)
+          source: |-
+            curl --request POST \
+              --url https://test.deribit.com/api/v2/private/get_current_deposit_address \
+              --header 'Authorization: Bearer <ACCESS_TOKEN>' \
+              --header 'Content-Type: application/json' \
+              --data '{
+              "jsonrpc": "2.0",
+              "id": 3461,
+              "method": "private/get_current_deposit_address",
+              "params": {
+                "currency": "ETH",
+                "network": "networks/ethereum-mainnet"
               }
             }'
 components:
@@ -218,7 +257,8 @@ components:
           type: integer
           description: The id that was sent in the request
         result:
-          oneOf:
+          nullable: true
+          anyOf:
             - type: object
               properties:
                 creation_timestamp:
@@ -236,7 +276,10 @@ components:
                 - type
               description: Deposit address of a legacy wallet type account
             - $ref: '#/components/schemas/coinbase_address_book_item'
-          description: Object if address is created, null otherwise
+          description: >-
+            Deposit address object, or `null` when the account has no deposit
+            address for the requested currency (and network, for Coinbase wallet
+            type accounts)
       required:
         - result
         - jsonrpc

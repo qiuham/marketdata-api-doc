@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-reset_api_key
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:21.073425
+updated_at: 2026-12-28 19:04:48.920966
 ---
 
 # private/reset_api_key
@@ -14,7 +14,7 @@ updated_at: 2026-12-27 19:03:21.073425
 
 > Generates a new secret key for an existing API key while keeping the same key ID and other properties. This is useful if the secret has been compromised or needs to be rotated for security purposes.
 
-The old secret becomes invalid immediately, and the new secret is returned in the response. Store the new secret securely as it will not be displayed again. All applications using the old secret will need to be updated with the new secret.
+The old secret becomes invalid immediately, and the response includes the new secret. Store it securely and update any applications that used the old secret. See `private/list_api_keys` for the rules that determine when the secret is included in a list response.
 
 **📖 Related Article:** [Creating new API key on Deribit](https://docs.deribit.com/articles/creating-api-key)
 
@@ -80,10 +80,10 @@ paths:
         compromised or needs to be rotated for security purposes.
 
 
-        The old secret becomes invalid immediately, and the new secret is
-        returned in the response. Store the new secret securely as it will not
-        be displayed again. All applications using the old secret will need to
-        be updated with the new secret.
+        The old secret becomes invalid immediately, and the response includes
+        the new secret. Store it securely and update any applications that used
+        the old secret. See `private/list_api_keys` for the rules that determine
+        when the secret is included in a list response.
 
 
         **📖 Related Article:** [Creating new API key on

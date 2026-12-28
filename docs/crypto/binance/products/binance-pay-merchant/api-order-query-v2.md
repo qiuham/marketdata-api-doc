@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-order-query-v2
 api_type: Guide
-updated_at: 2026-12-27 18:33:18.498563
+updated_at: 2026-12-28 18:34:29.383916
 ---
 
 # Query Order

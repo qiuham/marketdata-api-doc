@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/wallet/private-submit_transfer_to_user
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:24.316195
+updated_at: 2026-12-28 19:04:53.798386
 ---
 
 # private/submit_transfer_to_user
@@ -13,6 +13,22 @@ updated_at: 2026-12-27 19:03:24.316195
 
 
 > Transfer funds to another user. This method allows you to send funds from your main account to another Deribit user's account. The transfer is processed internally and does not require blockchain transactions.
+
+The destination must be an address of type `transfer` in your address book (see `private/add_to_address_book`) whose security delay has passed; any other value fails with `-32602` (`address not from address book` or `address is not usable yet`).
+
+**Confirmation**
+
+- If the destination address is trusted, the transfer is created in state `confirmed` (or `waiting_for_admin` when it needs manual approval).
+- Otherwise the transfer is created in state `prepared` and a confirmation link is sent by email. It is executed once confirmed and can be cancelled before that with `private/cancel_transfer_by_id`.
+
+**Constraints**
+
+- Only the main account can transfer to another user; calling with a subaccount fails with `12100` (`transfer_not_allowed`). The same error is returned when transfers to other users are not enabled for the account or the currency.
+- While a settlement of the transferred currency is running, the request fails with `10041` (`settlement_in_progress`).
+- For a transfer that the backend classifies as a withdrawal, the request fails with `13022` (`withdrawals_disabled`) if withdrawals are disabled for the sending account.
+- A `destination` that does not resolve to a valid recipient fails with `-32602` (`invalid_destination`).
+- Under heavy load the request can fail with `10047` (`matching_engine_queue_full`) or `10050` (`lock_time_exceeded`); retry later.
+- Other errors: `10009` (`not_enough_funds`), `11098` (`account_locked`), `13028` (`temporarily_unavailable`, `reason` `transfer_limit`), and `-32602` for a non-positive amount or an amount with excess precision.
 
 **📖 Related Article:** [Managing Transfers](https://docs.deribit.com/articles/managing-transfers-api)
 
@@ -78,6 +94,52 @@ paths:
         is processed internally and does not require blockchain transactions.
 
 
+        The destination must be an address of type `transfer` in your address
+        book (see `private/add_to_address_book`) whose security delay has
+        passed; any other value fails with `-32602` (`address not from address
+        book` or `address is not usable yet`).
+
+
+        **Confirmation**
+
+
+        - If the destination address is trusted, the transfer is created in
+        state `confirmed` (or `waiting_for_admin` when it needs manual
+        approval).
+
+        - Otherwise the transfer is created in state `prepared` and a
+        confirmation link is sent by email. It is executed once confirmed and
+        can be cancelled before that with `private/cancel_transfer_by_id`.
+
+
+        **Constraints**
+
+
+        - Only the main account can transfer to another user; calling with a
+        subaccount fails with `12100` (`transfer_not_allowed`). The same error
+        is returned when transfers to other users are not enabled for the
+        account or the currency.
+
+        - While a settlement of the transferred currency is running, the request
+        fails with `10041` (`settlement_in_progress`).
+
+        - For a transfer that the backend classifies as a withdrawal, the
+        request fails with `13022` (`withdrawals_disabled`) if withdrawals are
+        disabled for the sending account.
+
+        - A `destination` that does not resolve to a valid recipient fails with
+        `-32602` (`invalid_destination`).
+
+        - Under heavy load the request can fail with `10047`
+        (`matching_engine_queue_full`) or `10050` (`lock_time_exceeded`); retry
+        later.
+
+        - Other errors: `10009` (`not_enough_funds`), `11098`
+        (`account_locked`), `13028` (`temporarily_unavailable`, `reason`
+        `transfer_limit`), and `-32602` for a non-positive amount or an amount
+        with excess precision.
+
+
         **📖 Related Article:** [Managing
         Transfers](https://docs.deribit.com/articles/managing-transfers-api)
 
@@ -102,16 +164,26 @@ paths:
             Parameter](https://docs.deribit.com/articles/currency-parameter)
         - name: amount
           in: query
+          required: true
           schema:
             type: number
-          required: true
-          description: Amount of funds to be transferred
+            exclusiveMinimum: true
+            minimum: 0
+            example: 13.456
+          description: >-
+            Amount of funds to be transferred. Must be greater than `0`. The
+            amount must not have more decimal places than the currency allows
+            for transfers: excess precision is rejected with `-32602` (`too big
+            precision`), not rounded.
         - name: destination
           in: query
+          required: true
           schema:
             type: string
-          required: true
-          description: Destination wallet's address taken from address book
+            example: '0x4aa0753d798d668056920094d65321a8e8913e26'
+          description: >-
+            Destination wallet's address taken from the address book (type
+            `transfer`)
       requestBody:
         content:
           application/json:
@@ -142,8 +214,9 @@ paths:
                     result:
                       updated_timestamp: 1550232862350
                       type: user
+                      note: ''
                       state: prepared
-                      other_side: '0x4aa0753d798d668056920094d65321a8e8913e26'
+                      other_side: <WALLET_ADDRESS_4>
                       id: 3
                       direction: payment
                       currency: ETH
@@ -278,8 +351,8 @@ components:
 
 ## Related topics
 
+- [private/add_to_address_book](https://docs.deribit.com/api-reference/wallet/private-add_to_address_book.md)
 - [private/submit_transfer_to_subaccount](https://docs.deribit.com/api-reference/wallet/private-submit_transfer_to_subaccount.md)
 - [private/submit_transfer_between_subaccounts](https://docs.deribit.com/api-reference/wallet/private-submit_transfer_between_subaccounts.md)
 - [private/get_transfers](https://docs.deribit.com/api-reference/wallet/private-get_transfers.md)
 - [Managing Transfers](https://docs.deribit.com/articles/managing-transfers-api.md)
-- [private/cancel_transfer_by_id](https://docs.deribit.com/api-reference/wallet/private-cancel_transfer_by_id.md)

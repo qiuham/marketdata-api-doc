@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-list_api_keys
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:20.931443
+updated_at: 2026-12-28 19:04:48.746979
 ---
 
 # private/list_api_keys
@@ -12,11 +12,11 @@ updated_at: 2026-12-27 19:03:20.931443
 > Use this file to discover all available pages before exploring further.
 
 
-> Retrieves a list of all API keys associated with the authenticated account. The response includes key details such as ID, name, scope, creation date, last usage, and status (enabled/disabled), but does not include the secret keys for security reasons.
+> Lists the API keys associated with the authenticated account, including their IDs, names, scopes, creation timestamps, and status.
 
-Use this method to review and manage your API keys, check their permissions, and monitor their usage.
+**Secret visibility:** Access tokens with `account:read` do not receive `client_secret`. If you authenticate with an API key and your access token has `account:read_write`, the response includes `client_secret` only for listed keys whose `max_scope` does not exceed your allowed scope. For asymmetric keys, this field contains a public-key fingerprint, not the private key.
 
-**[TFA required](https://docs.deribit.com/articles/security-keys)**
+**Two-factor authentication (TFA):** For password-token calls with `account:read_write`, this method returns secrets after any required [account security-key check](https://docs.deribit.com/articles/security-keys). The check applies when account TFA is configured. This method does not prompt for TFA when you authenticate with an API key.
 
 **📖 Related Article:** [Creating new API key on Deribit](https://docs.deribit.com/articles/creating-api-key)
 
@@ -77,17 +77,24 @@ paths:
         - Account Management
         - Private
       description: >+
-        Retrieves a list of all API keys associated with the authenticated
-        account. The response includes key details such as ID, name, scope,
-        creation date, last usage, and status (enabled/disabled), but does not
-        include the secret keys for security reasons.
+        Lists the API keys associated with the authenticated account, including
+        their IDs, names, scopes, creation timestamps, and status.
 
 
-        Use this method to review and manage your API keys, check their
-        permissions, and monitor their usage.
+        **Secret visibility:** Access tokens with `account:read` do not receive
+        `client_secret`. If you authenticate with an API key and your access
+        token has `account:read_write`, the response includes `client_secret`
+        only for listed keys whose `max_scope` does not exceed your allowed
+        scope. For asymmetric keys, this field contains a public-key
+        fingerprint, not the private key.
 
 
-        **[TFA required](https://docs.deribit.com/articles/security-keys)**
+        **Two-factor authentication (TFA):** For password-token calls with
+        `account:read_write`, this method returns secrets after any required
+        [account security-key
+        check](https://docs.deribit.com/articles/security-keys). The check
+        applies when account TFA is configured. This method does not prompt for
+        TFA when you authenticate with an API key.
 
 
         **📖 Related Article:** [Creating new API key on
@@ -178,12 +185,12 @@ components:
         result:
           type: array
           items:
-            $ref: '#/components/schemas/api_key'
+            $ref: '#/components/schemas/listed_api_key'
       required:
         - result
         - jsonrpc
       type: object
-    api_key:
+    listed_api_key:
       properties:
         id:
           $ref: '#/components/schemas/key_id'
@@ -196,7 +203,8 @@ components:
         public_key:
           $ref: '#/components/schemas/public_key'
         max_scope:
-          $ref: '#/components/schemas/max_scope'
+          type: string
+          description: Maximum access scope of the key, as a space-separated string.
         enabled:
           $ref: '#/components/schemas/api_key_enabled'
         default:
@@ -207,12 +215,13 @@ components:
           $ref: '#/components/schemas/api_key_features'
         ip_whitelist:
           type: array
-          description: List of IP addresses whitelisted for a selected key
+          items:
+            type: string
+          description: List of IP addresses or ranges allowed to use the key.
       required:
         - id
         - timestamp
         - client_id
-        - client_secret
         - max_scope
         - default
       type: object
@@ -241,22 +250,6 @@ components:
       description: >-
         PEM encoded public key (Ed25519/RSA) used for asymmetric signatures
         (optional)
-    max_scope:
-      items:
-        type: string
-      example:
-        - account:read
-        - trade:read
-        - block_trade:read_write
-        - wallet:none
-      type: array
-      description: >
-        Describes maximal access for tokens generated with given key. If scope
-        is not provided, its value is set as none.
-
-
-        **📖 Related Article:** [Access
-        Scope](https://docs.deribit.com/articles/access-scope)
     api_key_enabled:
       example: true
       type: boolean
@@ -288,8 +281,8 @@ components:
 
 ## Related topics
 
-- [Security Keys](https://docs.deribit.com/articles/security-keys.md)
+- [private/reset_api_key](https://docs.deribit.com/api-reference/account-management/private-reset_api_key.md)
 - [private/create_api_key](https://docs.deribit.com/api-reference/account-management/private-create_api_key.md)
+- [Security Keys](https://docs.deribit.com/articles/security-keys.md)
 - [private/edit_api_key](https://docs.deribit.com/api-reference/account-management/private-edit_api_key.md)
 - [private/change_api_key_name](https://docs.deribit.com/api-reference/account-management/private-change_api_key_name.md)
-- [private/enable_api_key](https://docs.deribit.com/api-reference/account-management/private-enable_api_key.md)

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/wallet/private-cancel_withdrawal
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:23.911174
+updated_at: 2026-12-28 19:04:53.105131
 ---
 
 # private/cancel_withdrawal
@@ -12,7 +12,22 @@ updated_at: 2026-12-27 19:03:23.911174
 > Use this file to discover all available pages before exploring further.
 
 
-> Cancels a pending withdrawal request. This method allows you to cancel a withdrawal that has not yet been processed. Once a withdrawal is processed, it cannot be cancelled.
+> Cancels a withdrawal request that has not yet been sent to the network. Once a withdrawal has been processed, it cannot be cancelled.
+
+**Legacy wallet type**
+
+- `id` is the positive integer id of the withdrawal.
+- A withdrawal can be cancelled in the states `unconfirmed` and `confirmed` (the account owner can also cancel a withdrawal in the state `waiting_for_admin`, i.e. waiting for admin approval); the withdrawn amount is returned to the account balance if it had already been reserved.
+- Cancelling an already cancelled withdrawal succeeds and returns the cancelled withdrawal again.
+- A withdrawal in any other state (for example `completed`, `rejected` or `interrupted`) cannot be cancelled and the request fails with `11050` (`bad_request`, `Invalid state for withdrawal cancellation`).
+
+**Coinbase wallet type**
+
+- `id` is the string (UUID7) id of the Coinbase withdrawal, as returned by `private/withdraw` or `private/get_withdrawals`; a numeric id is rejected with `-32602`.
+- Only withdrawals in the states `prepared` and `awaiting_second_email` (waiting for email confirmation) can be cancelled. Any other state, including `cancelled`, fails with `11050` (`bad_request`, `Invalid state for withdrawal cancellation`).
+- The response is a Coinbase withdrawal object instead of the legacy withdrawal object.
+
+If no withdrawal with the given `id` exists for the account, the request fails with `13020` (`not_found`).
 
 **📖 Related Article:** [Managing Withdrawals](https://docs.deribit.com/articles/managing-withdrawals-api)
 
@@ -73,9 +88,47 @@ paths:
         - Wallet
         - Private
       description: >+
-        Cancels a pending withdrawal request. This method allows you to cancel a
-        withdrawal that has not yet been processed. Once a withdrawal is
-        processed, it cannot be cancelled.
+        Cancels a withdrawal request that has not yet been sent to the network.
+        Once a withdrawal has been processed, it cannot be cancelled.
+
+
+        **Legacy wallet type**
+
+
+        - `id` is the positive integer id of the withdrawal.
+
+        - A withdrawal can be cancelled in the states `unconfirmed` and
+        `confirmed` (the account owner can also cancel a withdrawal in the state
+        `waiting_for_admin`, i.e. waiting for admin approval); the withdrawn
+        amount is returned to the account balance if it had already been
+        reserved.
+
+        - Cancelling an already cancelled withdrawal succeeds and returns the
+        cancelled withdrawal again.
+
+        - A withdrawal in any other state (for example `completed`, `rejected`
+        or `interrupted`) cannot be cancelled and the request fails with `11050`
+        (`bad_request`, `Invalid state for withdrawal cancellation`).
+
+
+        **Coinbase wallet type**
+
+
+        - `id` is the string (UUID7) id of the Coinbase withdrawal, as returned
+        by `private/withdraw` or `private/get_withdrawals`; a numeric id is
+        rejected with `-32602`.
+
+        - Only withdrawals in the states `prepared` and `awaiting_second_email`
+        (waiting for email confirmation) can be cancelled. Any other state,
+        including `cancelled`, fails with `11050` (`bad_request`, `Invalid state
+        for withdrawal cancellation`).
+
+        - The response is a Coinbase withdrawal object instead of the legacy
+        withdrawal object.
+
+
+        If no withdrawal with the given `id` exists for the account, the request
+        fails with `13020` (`not_found`).
 
 
         **📖 Related Article:** [Managing
@@ -100,13 +153,21 @@ paths:
 
             **📖 Related Article:** [Using the currency
             Parameter](https://docs.deribit.com/articles/currency-parameter)
-        - in: query
-          name: id
+        - name: id
+          in: query
           required: true
           schema:
-            type: number
+            oneOf:
+              - type: integer
+                minimum: 1
+                example: 1
+              - type: string
+                example: <WITHDRAWAL_ID>
             example: 1
-          description: The withdrawal id
+          description: >-
+            The withdrawal id: the integer `id` of a legacy withdrawal (must be
+            positive), or the string (UUID7) `id` of a Coinbase withdrawal for
+            Coinbase wallet type accounts.
       requestBody:
         content:
           application/json:
@@ -120,6 +181,15 @@ paths:
                   params:
                     currency: BTC
                     id: 1
+              coinbaseRequest:
+                summary: Coinbase Request
+                value:
+                  jsonrpc: '2.0'
+                  id: 7421
+                  method: private/cancel_withdrawal
+                  params:
+                    currency: ETH
+                    id: <WITHDRAWAL_ID_1>
         description: JSON-RPC request body
       responses:
         '200':
@@ -145,6 +215,22 @@ paths:
                       state: cancelled
                       transaction_id: null
                       updated_timestamp: 1550571443070
+                coinbaseResponse:
+                  summary: Coinbase response example
+                  value:
+                    jsonrpc: '2.0'
+                    id: 7421
+                    result:
+                      id: <WITHDRAWAL_ID_1>
+                      currency: ETH
+                      state: cancelled
+                      amount: 0.5
+                      address: <WALLET_ADDRESS_1>
+                      network: networks/ethereum-mainnet
+                      network_display_name: Ethereum
+                      created_timestamp: 1719993033041
+                      updated_timestamp: 1719993123041
+                      note: ''
           description: Success response
       x-codeSamples:
         - lang: bash
@@ -161,6 +247,22 @@ paths:
               "params": {
                 "currency": "BTC",
                 "id": 1
+              }
+            }'
+        - lang: bash
+          label: cURL (Coinbase)
+          source: |-
+            curl --request POST \
+              --url https://test.deribit.com/api/v2/private/cancel_withdrawal \
+              --header 'Authorization: Bearer <ACCESS_TOKEN>' \
+              --header 'Content-Type: application/json' \
+              --data '{
+              "jsonrpc": "2.0",
+              "id": 7421,
+              "method": "private/cancel_withdrawal",
+              "params": {
+                "currency": "ETH",
+                "id": "<WITHDRAWAL_ID_1>"
               }
             }'
 components:

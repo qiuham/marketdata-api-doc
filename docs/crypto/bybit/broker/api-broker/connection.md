@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/broker/api-broker/connection
 api_type: REST
-updated_at: 2026-12-27 18:52:17.666154
+updated_at: 2026-12-28 18:52:45.613717
 ---
 
 # Broker Connection

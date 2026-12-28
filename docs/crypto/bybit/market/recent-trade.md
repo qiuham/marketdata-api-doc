@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/market/recent-trade
 api_type: Market Data
-updated_at: 2026-12-27 18:53:42.191966
+updated_at: 2026-12-28 18:54:15.262042
 ---
 
 # Get Recent Public Trades

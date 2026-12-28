@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/tm-onchain/appeal-detail
 api_type: REST
-updated_at: 2026-12-27 18:54:50.360961
+updated_at: 2026-12-28 18:55:31.374699
 ---
 
 # Get Appeal Detail
@@ -24,7 +24,7 @@ appealId| **true**|  string| Appeal ID, obtained from the [list endpoint](/docs/
 Parameter| Type| Comments  
 ---|---|---  
 appealId| string| Unique appeal ID  
-[appealType](/docs/v5/enum#tm-onchain-appealtype)| string| Appeal type: `TM_Onchain` / `TM_Onchain_KYB`  
+[appealType](/docs/v5/enum#tm-onchain-appealtype)| string| Appeal type: `TM_Onchain`  
 [status](/docs/v5/enum#tm-onchain-resultstatus)| string| Appeal status enum  
 createdAt| string| Appeal creation time (Unix seconds)  
 documents| array<object>| List of materials to submit, in the suggested filling order  
@@ -104,7 +104,7 @@ appealId| **true**|  string| 工單 ID，取自 [列表接口](/docs/zh-TW/v5/tm
 參數| 類型| 說明  
 ---|---|---  
 appealId| string| 工單唯一 ID  
-[appealType](/docs/zh-TW/v5/enum#tm-onchain-appealtype)| string| 工單類型：`TM_Onchain` / `TM_Onchain_KYB`  
+[appealType](/docs/zh-TW/v5/enum#tm-onchain-appealtype)| string| 工單類型：`TM_Onchain`  
 [status](/docs/zh-TW/v5/enum#tm-onchain-resultstatus)| string| 工單狀態枚舉  
 createdAt| string| 工單創建時間（Unix 秒）  
 documents| array<object>| 待提交材料列表，順序即建議的填寫順序  

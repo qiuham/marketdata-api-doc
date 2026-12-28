@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/block-rfq/public-get_block_rfq_trades
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:21.622636
+updated_at: 2026-12-28 19:04:49.742912
 ---
 
 # public/get_block_rfq_trades
@@ -409,6 +409,6 @@ components:
 
 - [JSON-RPC API Changelog](https://docs.deribit.com/changelogs/jsonrpc.md)
 - [block_rfq.trades.(currency) ](https://docs.deribit.com/subscriptions/block-rfq/block_rfqtradescurrency.md)
-- [public/get_last_trades_by_instrument](https://docs.deribit.com/api-reference/market-data/public-get_last_trades_by_instrument.md)
 - [public/get_trade_volumes](https://docs.deribit.com/api-reference/market-data/public-get_trade_volumes.md)
-- [public/get_last_trades_by_currency](https://docs.deribit.com/api-reference/market-data/public-get_last_trades_by_currency.md)
+- [public/get_last_trades_by_instrument](https://docs.deribit.com/api-reference/market-data/public-get_last_trades_by_instrument.md)
+- [public/get_last_trades_by_instrument_and_time](https://docs.deribit.com/api-reference/market-data/public-get_last_trades_by_instrument_and_time.md)

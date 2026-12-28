@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/changelogs/jsonrpc
 api_type: Changelog
-updated_at: 2026-12-27 19:03:17.567567
+updated_at: 2026-12-28 19:04:43.818073
 ---
 
 # JSON-RPC API Changelog
@@ -47,8 +47,8 @@ As a precautionary measure, the following methods have been temporarily switched
 
 **Affected methods:**
 
-* [`public/get_last_settlements_by_instrument`](https://docs.deribit.com/api-reference/market-data/public-get_last_settlements_by_instrument)
-* [`public/get_last_settlements_by_currency`](https://docs.deribit.com/api-reference/market-data/public-get_last_settlements_by_currency)
+* `public/get_last_settlements_by_instrument`
+* `public/get_last_settlements_by_currency`
 
 Requests to these methods, over REST and WebSocket, are rejected with the `method_switched_off_by_admin` error (13025).
 

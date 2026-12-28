@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/market-data/tickerinstrument_nameinterval
 api_type: WebSocket
-updated_at: 2026-12-27 19:03:17.784041
+updated_at: 2026-12-28 19:04:44.010287
 ---
 
 # ticker.(instrument_name).(interval)
@@ -321,7 +321,7 @@ operations:
                       reported with an 8-hour delay, i.e. the open interest as
                       of 8 hours ago, regardless of trade type (on-screen, Block
                       Trade or Block RFQ).
-                    required: true
+                    required: false
                   - name: best_bid_price
                     type: &ref_3
                       - number
@@ -597,7 +597,7 @@ operations:
                       Estimated delivery price for the market. For more details,
                       see Contract Specification > General Documentation >
                       Expiration Price
-                    required: true
+                    required: false
                   - name: is_anchor_breached
                     type: boolean
                     description: >-
@@ -1082,7 +1082,6 @@ operations:
                 - timestamp
                 - state
                 - stats
-                - open_interest
                 - index_price
                 - best_bid_price
                 - best_bid_amount
@@ -1092,7 +1091,6 @@ operations:
                 - max_price
                 - mark_price
                 - last_price
-                - estimated_delivery_price
               type: object
               x-parser-schema-id: <anonymous-schema-98>
           required:
@@ -1268,4 +1266,4 @@ securitySchemes: []
 - [public/ticker](https://docs.deribit.com/api-reference/market-data/public-ticker.md)
 - [Options Data Collection](https://docs.deribit.com/articles/options-data-collection-best-practices.md)
 - [JSON-RPC API Changelog](https://docs.deribit.com/changelogs/jsonrpc.md)
-- [public/get_order_book_by_instrument_id](https://docs.deribit.com/api-reference/market-data/public-get_order_book_by_instrument_id.md)
+- [Spot Trading: Deribit and Coinbase-Routed Instruments](https://docs.deribit.com/articles/spot-trading-venues.md)

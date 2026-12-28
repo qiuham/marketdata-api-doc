@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-remove_subaccount
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:21.048621
+updated_at: 2026-12-28 19:04:48.923890
 ---
 
 # private/remove_subaccount
@@ -253,7 +253,7 @@ components:
 ## Related topics
 
 - [Managing Subaccounts](https://docs.deribit.com/articles/managing-subaccounts-api.md)
+- [private/remove_from_address_book](https://docs.deribit.com/api-reference/wallet/private-remove_from_address_book.md)
 - [private/create_subaccount](https://docs.deribit.com/api-reference/account-management/private-create_subaccount.md)
 - [private/get_subaccounts](https://docs.deribit.com/api-reference/account-management/private-get_subaccounts.md)
 - [private/toggle_subaccount_login](https://docs.deribit.com/api-reference/account-management/private-toggle_subaccount_login.md)
-- [private/change_subaccount_name](https://docs.deribit.com/api-reference/account-management/private-change_subaccount_name.md)

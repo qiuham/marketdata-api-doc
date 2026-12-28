@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/user/userchangesinstrument_nameinterval
 api_type: WebSocket
-updated_at: 2026-12-27 19:03:18.380428
+updated_at: 2026-12-28 19:04:44.900716
 ---
 
 # user.changes.(instrument_name).(interval)
@@ -676,7 +676,7 @@ operations:
                         required: false
                       - name: trigger_price
                         type: number
-                        description: Trigger price (Only for future trigger orders)
+                        description: Trigger price (Only for trigger orders)
                         required: false
                       - name: trigger_offset
                         type: number
@@ -1009,7 +1009,7 @@ operations:
                   type: string
                   description: Unique instrument identifier
                   example: BTC-PERPETUAL
-                  x-parser-schema-id: <anonymous-schema-1164>
+                  x-parser-schema-id: <anonymous-schema-1165>
                 trades:
                   type: array
                   items:
@@ -1017,23 +1017,23 @@ operations:
                       trade_id:
                         type: string
                         description: Unique (per currency) trade identifier
-                        x-parser-schema-id: <anonymous-schema-1167>
+                        x-parser-schema-id: <anonymous-schema-1168>
                       trade_seq:
                         description: The sequence number of the trade within instrument
                         type: integer
-                        x-parser-schema-id: <anonymous-schema-1168>
+                        x-parser-schema-id: <anonymous-schema-1169>
                       instrument_name:
                         type: string
                         description: Unique instrument identifier
                         example: BTC-PERPETUAL
-                        x-parser-schema-id: <anonymous-schema-1169>
+                        x-parser-schema-id: <anonymous-schema-1170>
                       timestamp:
                         description: >-
                           The timestamp of the trade (milliseconds since the
                           UNIX epoch)
                         example: 1517329113791
                         type: integer
-                        x-parser-schema-id: <anonymous-schema-1170>
+                        x-parser-schema-id: <anonymous-schema-1171>
                       starbase_timestamp:
                         type: integer
                         example: 1536569522277000000
@@ -1041,7 +1041,7 @@ operations:
                           Optional field: the Starbase causal timestamp of the
                           trade, in nanoseconds since the UNIX epoch (present
                           only for trades matched in Starbase)
-                        x-parser-schema-id: <anonymous-schema-1171>
+                        x-parser-schema-id: <anonymous-schema-1172>
                       starbase_order_id:
                         description: >-
                           Raw Starbase order id of the user's order, in
@@ -1049,7 +1049,7 @@ operations:
                           (present only for trades matched in Starbase)
                         type: integer
                         example: 103148386170
-                        x-parser-schema-id: <anonymous-schema-1172>
+                        x-parser-schema-id: <anonymous-schema-1173>
                       starbase_client_order_id:
                         description: >-
                           Client order id of the user's own order (maker or
@@ -1059,7 +1059,7 @@ operations:
                           through the Deribit API; for self-trades this is the
                           taker order's client order id
                         type: string
-                        x-parser-schema-id: <anonymous-schema-1173>
+                        x-parser-schema-id: <anonymous-schema-1174>
                       order_type:
                         description: 'Order type: `"limit"`, `"market"`, or `"liquidation"`'
                         type: string
@@ -1067,7 +1067,7 @@ operations:
                           - limit
                           - market
                           - liquidation
-                        x-parser-schema-id: <anonymous-schema-1174>
+                        x-parser-schema-id: <anonymous-schema-1175>
                       original_order_type:
                         type: string
                         description: >-
@@ -1078,7 +1078,7 @@ operations:
                         enum:
                           - market
                           - market_limit
-                        x-parser-schema-id: <anonymous-schema-1175>
+                        x-parser-schema-id: <anonymous-schema-1176>
                       advanced:
                         type: string
                         description: >-
@@ -1087,24 +1087,24 @@ operations:
                         enum:
                           - usd
                           - implv
-                        x-parser-schema-id: <anonymous-schema-1176>
+                        x-parser-schema-id: <anonymous-schema-1177>
                       order_id:
                         description: >-
                           Id of the user order (maker or taker), i.e.
                           subscriber's order id that took part in the trade
                         type: *ref_0
-                        x-parser-schema-id: <anonymous-schema-1177>
+                        x-parser-schema-id: <anonymous-schema-1178>
                       matching_id:
                         description: Matched order id for self-trades; null otherwise.
                         type: *ref_1
-                        x-parser-schema-id: <anonymous-schema-1178>
+                        x-parser-schema-id: <anonymous-schema-1179>
                       direction:
                         type: string
                         description: Trade direction of the user
                         enum:
                           - buy
                           - sell
-                        x-parser-schema-id: <anonymous-schema-1179>
+                        x-parser-schema-id: <anonymous-schema-1180>
                       tick_direction:
                         type: integer
                         enum:
@@ -1116,38 +1116,38 @@ operations:
                           Direction of the "tick" (`0` = Plus Tick, `1` =
                           Zero-Plus Tick, `2` = Minus Tick, `3` = Zero-Minus
                           Tick).
-                        x-parser-schema-id: <anonymous-schema-1180>
+                        x-parser-schema-id: <anonymous-schema-1181>
                       index_price:
                         description: Index Price at the moment of trade
                         type: number
-                        x-parser-schema-id: <anonymous-schema-1181>
+                        x-parser-schema-id: <anonymous-schema-1182>
                       price:
                         description: The price of the trade
                         type: number
-                        x-parser-schema-id: <anonymous-schema-1182>
+                        x-parser-schema-id: <anonymous-schema-1183>
                       amount:
                         description: >-
                           Trade amount. For perpetual and inverse futures the
                           amount is in USD units. For options and linear futures
                           it is the underlying base currency coin.
                         type: number
-                        x-parser-schema-id: <anonymous-schema-1183>
+                        x-parser-schema-id: <anonymous-schema-1184>
                       contracts:
                         description: >-
                           Trade size in contract units (optional, may be absent
                           in historical trades)
                         type: number
-                        x-parser-schema-id: <anonymous-schema-1184>
+                        x-parser-schema-id: <anonymous-schema-1185>
                       iv:
                         description: Option implied volatility for the price (Option only)
                         type: number
-                        x-parser-schema-id: <anonymous-schema-1185>
+                        x-parser-schema-id: <anonymous-schema-1186>
                       underlying_price:
                         description: >-
                           Underlying price for implied volatility calculations
                           (Options only)
                         type: number
-                        x-parser-schema-id: <anonymous-schema-1186>
+                        x-parser-schema-id: <anonymous-schema-1187>
                       liquidation:
                         description: >-
                           Optional field (only for trades caused by
@@ -1160,7 +1160,7 @@ operations:
                           - M
                           - T
                           - MT
-                        x-parser-schema-id: <anonymous-schema-1187>
+                        x-parser-schema-id: <anonymous-schema-1188>
                       liquidity:
                         description: >-
                           Describes what was role of users order: `"M"` when it
@@ -1169,11 +1169,11 @@ operations:
                         enum:
                           - M
                           - T
-                        x-parser-schema-id: <anonymous-schema-1188>
+                        x-parser-schema-id: <anonymous-schema-1189>
                       fee:
                         description: User's fee in units of the specified `fee_currency`
                         type: number
-                        x-parser-schema-id: <anonymous-schema-1189>
+                        x-parser-schema-id: <anonymous-schema-1190>
                       fee_currency:
                         type: string
                         description: Currency, i.e `"BTC"`, `"ETH"`, `"USDC"`
@@ -1183,13 +1183,13 @@ operations:
                           - USDC
                           - USDT
                           - EURR
-                        x-parser-schema-id: <anonymous-schema-1190>
+                        x-parser-schema-id: <anonymous-schema-1191>
                       label:
                         type: string
                         description: >-
                           User defined label (presented only when previously set
                           for order by user)
-                        x-parser-schema-id: <anonymous-schema-1191>
+                        x-parser-schema-id: <anonymous-schema-1192>
                       state:
                         type: string
                         description: >-
@@ -1203,21 +1203,21 @@ operations:
                           - cancelled
                           - untriggered
                           - archive
-                        x-parser-schema-id: <anonymous-schema-1192>
+                        x-parser-schema-id: <anonymous-schema-1193>
                       block_trade_id:
                         description: >-
                           ID of the Block Trade or Block RFQ trade, when the
                           trade was part of one
                         type: string
                         example: '154'
-                        x-parser-schema-id: <anonymous-schema-1193>
+                        x-parser-schema-id: <anonymous-schema-1194>
                       block_trade_leg_count:
                         description: >-
                           Number of legs in the Block Trade or Block RFQ trade,
                           when the trade was part of one
                         type: integer
                         example: 3
-                        x-parser-schema-id: <anonymous-schema-1194>
+                        x-parser-schema-id: <anonymous-schema-1195>
                       block_delayed:
                         description: >-
                           Optional field (only for Block RFQ trades with delayed
@@ -1231,52 +1231,52 @@ operations:
                           reported in `volume_delayed`.
                         type: integer
                         example: 1730827181502
-                        x-parser-schema-id: <anonymous-schema-1195>
+                        x-parser-schema-id: <anonymous-schema-1196>
                       block_rfq_id:
                         type: integer
                         description: >-
                           ID of the Block RFQ - when trade was part of the Block
                           RFQ
-                        x-parser-schema-id: <anonymous-schema-1196>
+                        x-parser-schema-id: <anonymous-schema-1197>
                       block_rfq_quote_id:
                         type: integer
                         description: >-
                           ID of the Block RFQ quote - when trade was part of the
                           Block RFQ
-                        x-parser-schema-id: <anonymous-schema-1197>
+                        x-parser-schema-id: <anonymous-schema-1198>
                       reduce_only:
                         description: >-
                           `true` if user order is reduce-only; omitted for spot
                           trades.
                         type: boolean
-                        x-parser-schema-id: <anonymous-schema-1198>
+                        x-parser-schema-id: <anonymous-schema-1199>
                       post_only:
                         description: '`true` if user order is post-only'
                         type: boolean
-                        x-parser-schema-id: <anonymous-schema-1199>
+                        x-parser-schema-id: <anonymous-schema-1200>
                       mmp:
                         type: boolean
                         description: '`true` if user order is MMP'
-                        x-parser-schema-id: <anonymous-schema-1200>
+                        x-parser-schema-id: <anonymous-schema-1201>
                       risk_reducing:
                         type: boolean
                         description: >-
                           `true` if user order is marked by the platform as a
                           risk reducing order (can apply only to orders placed
                           by PM users)
-                        x-parser-schema-id: <anonymous-schema-1201>
+                        x-parser-schema-id: <anonymous-schema-1202>
                       api:
                         type: boolean
                         description: '`true` if user order was created with API'
-                        x-parser-schema-id: <anonymous-schema-1202>
+                        x-parser-schema-id: <anonymous-schema-1203>
                       profit_loss:
                         type: number
                         description: Profit and loss in base currency.
-                        x-parser-schema-id: <anonymous-schema-1203>
+                        x-parser-schema-id: <anonymous-schema-1204>
                       mark_price:
                         description: Mark Price at the moment of trade
                         type: *ref_2
-                        x-parser-schema-id: <anonymous-schema-1204>
+                        x-parser-schema-id: <anonymous-schema-1205>
                       legs:
                         description: >-
                           Optional field containing leg trades if trade is a
@@ -1289,38 +1289,38 @@ operations:
                           [Starbase](https://docs.deribit.com/starbase/overview)
                           direct access.
                         type: array
-                        x-parser-schema-id: <anonymous-schema-1205>
+                        x-parser-schema-id: <anonymous-schema-1206>
                       combo_id:
                         description: >-
                           Optional field containing combo instrument name if the
                           trade is a combo trade
                         type: string
-                        x-parser-schema-id: <anonymous-schema-1206>
+                        x-parser-schema-id: <anonymous-schema-1207>
                       combo_trade_id:
                         description: >-
                           Optional field containing combo trade identifier if
                           the trade is a combo trade
                         type: string
-                        x-parser-schema-id: <anonymous-schema-1207>
+                        x-parser-schema-id: <anonymous-schema-1208>
                       starbase_match_id:
                         description: >-
                           Optional field containing the Starbase match
                           identifier (present only for trades matched via
                           Starbase)
                         type: integer
-                        x-parser-schema-id: <anonymous-schema-1208>
+                        x-parser-schema-id: <anonymous-schema-1209>
                       quote_set_id:
                         type: string
                         description: >-
                           QuoteSet of the user order (optional, present only for
                           orders placed with `private/mass_quote`)
-                        x-parser-schema-id: <anonymous-schema-1209>
+                        x-parser-schema-id: <anonymous-schema-1210>
                       quote_id:
                         type: string
                         description: >-
                           QuoteID of the user order (optional, present only for
                           orders placed with `private/mass_quote`)
-                        x-parser-schema-id: <anonymous-schema-1210>
+                        x-parser-schema-id: <anonymous-schema-1211>
                       trade_allocations:
                         description: >-
                           List of allocations for Block RFQ pre-allocation. Each
@@ -1336,15 +1336,15 @@ operations:
                                 User ID to which part of the trade is allocated.
                                 For brokers the User ID is obstructed.
                               type: integer
-                              x-parser-schema-id: <anonymous-schema-1213>
+                              x-parser-schema-id: <anonymous-schema-1214>
                             amount:
                               description: Amount allocated to this user.
                               type: number
-                              x-parser-schema-id: <anonymous-schema-1214>
+                              x-parser-schema-id: <anonymous-schema-1215>
                             fee:
                               description: Fee for the allocated part of the trade.
                               type: number
-                              x-parser-schema-id: <anonymous-schema-1215>
+                              x-parser-schema-id: <anonymous-schema-1216>
                             client_info:
                               description: Optional client allocation info for brokers.
                               type: object
@@ -1355,25 +1355,25 @@ operations:
                                     Represents a group of users under a common
                                     name.
                                   type: integer
-                                  x-parser-schema-id: <anonymous-schema-1217>
+                                  x-parser-schema-id: <anonymous-schema-1218>
                                 client_link_id:
                                   description: >-
                                     ID assigned to a single user in a client;
                                     available to broker.
                                   type: integer
-                                  x-parser-schema-id: <anonymous-schema-1218>
+                                  x-parser-schema-id: <anonymous-schema-1219>
                                 name:
                                   description: >-
                                     Name of the linked user within the client;
                                     available to broker.
                                   type: string
-                                  x-parser-schema-id: <anonymous-schema-1219>
-                              x-parser-schema-id: <anonymous-schema-1216>
+                                  x-parser-schema-id: <anonymous-schema-1220>
+                              x-parser-schema-id: <anonymous-schema-1217>
                           required:
                             - amount
                             - fee
-                          x-parser-schema-id: <anonymous-schema-1212>
-                        x-parser-schema-id: <anonymous-schema-1211>
+                          x-parser-schema-id: <anonymous-schema-1213>
+                        x-parser-schema-id: <anonymous-schema-1212>
                     required:
                       - trade_id
                       - trade_seq
@@ -1391,8 +1391,8 @@ operations:
                       - state
                       - mark_price
                     type: object
-                    x-parser-schema-id: <anonymous-schema-1166>
-                  x-parser-schema-id: <anonymous-schema-1165>
+                    x-parser-schema-id: <anonymous-schema-1167>
+                  x-parser-schema-id: <anonymous-schema-1166>
                 orders:
                   type: array
                   items:
@@ -1402,7 +1402,7 @@ operations:
                         description: Unique order identifier
                         type: string
                         example: ETH-100234
-                        x-parser-schema-id: <anonymous-schema-1222>
+                        x-parser-schema-id: <anonymous-schema-1223>
                       order_state:
                         type: string
                         description: >-
@@ -1415,7 +1415,7 @@ operations:
                           - cancelled
                           - untriggered
                           - triggered
-                        x-parser-schema-id: <anonymous-schema-1223>
+                        x-parser-schema-id: <anonymous-schema-1224>
                       order_type:
                         type: string
                         description: >-
@@ -1430,7 +1430,7 @@ operations:
                           - take_market
                           - take_limit
                           - trailing_stop
-                        x-parser-schema-id: <anonymous-schema-1224>
+                        x-parser-schema-id: <anonymous-schema-1225>
                       original_order_type:
                         type: string
                         description: >-
@@ -1441,7 +1441,7 @@ operations:
                         enum:
                           - market
                           - market_limit
-                        x-parser-schema-id: <anonymous-schema-1225>
+                        x-parser-schema-id: <anonymous-schema-1226>
                       time_in_force:
                         type: string
                         description: >-
@@ -1453,35 +1453,35 @@ operations:
                           - good_til_day
                           - fill_or_kill
                           - immediate_or_cancel
-                        x-parser-schema-id: <anonymous-schema-1226>
+                        x-parser-schema-id: <anonymous-schema-1227>
                       is_rebalance:
                         description: >-
                           Optional (only for spot). `true` if order was
                           automatically created during cross-collateral balance
                           restoration
                         type: boolean
-                        x-parser-schema-id: <anonymous-schema-1227>
+                        x-parser-schema-id: <anonymous-schema-1228>
                       is_liquidation:
                         description: >-
                           Optional (not added for spot). `true` if order was
                           automatically created during liquidation
                         type: boolean
-                        x-parser-schema-id: <anonymous-schema-1228>
+                        x-parser-schema-id: <anonymous-schema-1229>
                       instrument_name:
                         type: string
                         description: Unique instrument identifier
                         example: BTC-PERPETUAL
-                        x-parser-schema-id: <anonymous-schema-1229>
+                        x-parser-schema-id: <anonymous-schema-1230>
                       creation_timestamp:
                         type: integer
                         example: 1536569522277
                         description: The timestamp (milliseconds since the Unix epoch)
-                        x-parser-schema-id: <anonymous-schema-1230>
+                        x-parser-schema-id: <anonymous-schema-1231>
                       last_update_timestamp:
                         type: integer
                         example: 1536569522277
                         description: The timestamp (milliseconds since the Unix epoch)
-                        x-parser-schema-id: <anonymous-schema-1231>
+                        x-parser-schema-id: <anonymous-schema-1232>
                       starbase_last_update_timestamp:
                         type: integer
                         example: 1536569522277000000
@@ -1491,7 +1491,7 @@ operations:
                           order. Present only for orders placed in Starbase,
                           including combo leg order updates; not always
                           available for direct access orders
-                        x-parser-schema-id: <anonymous-schema-1232>
+                        x-parser-schema-id: <anonymous-schema-1233>
                       starbase_client_order_id:
                         description: >-
                           Client order id of an order submitted directly to
@@ -1500,14 +1500,14 @@ operations:
                           through the Deribit API (combo legs inherit the parent
                           combo order's client order id)
                         type: string
-                        x-parser-schema-id: <anonymous-schema-1233>
+                        x-parser-schema-id: <anonymous-schema-1234>
                       direction:
                         type: string
                         description: 'Direction: `buy`, or `sell`'
                         enum:
                           - buy
                           - sell
-                        x-parser-schema-id: <anonymous-schema-1234>
+                        x-parser-schema-id: <anonymous-schema-1235>
                       price:
                         description: >-
                           Price in the instrument's price units (quote currency
@@ -1515,46 +1515,46 @@ operations:
                           trigger market orders.
                         oneOf:
                           - type: number
-                            x-parser-schema-id: <anonymous-schema-1236>
+                            x-parser-schema-id: <anonymous-schema-1237>
                           - type: string
                             enum:
                               - market_price
-                            x-parser-schema-id: <anonymous-schema-1237>
-                        x-parser-schema-id: <anonymous-schema-1235>
+                            x-parser-schema-id: <anonymous-schema-1238>
+                        x-parser-schema-id: <anonymous-schema-1236>
                       label:
                         type: string
                         description: User defined label (up to 64 characters)
-                        x-parser-schema-id: <anonymous-schema-1238>
+                        x-parser-schema-id: <anonymous-schema-1239>
                       post_only:
                         type: boolean
                         description: '`true` for post-only orders only'
-                        x-parser-schema-id: <anonymous-schema-1239>
+                        x-parser-schema-id: <anonymous-schema-1240>
                       reject_post_only:
                         description: >-
                           `true` if order has `reject_post_only` flag (field is
                           present only when `post_only` is `true`)
                         type: boolean
-                        x-parser-schema-id: <anonymous-schema-1240>
+                        x-parser-schema-id: <anonymous-schema-1241>
                       reduce_only:
                         type: boolean
                         description: >-
                           Optional (not added for spot). '`true` for reduce-only
                           orders only'
-                        x-parser-schema-id: <anonymous-schema-1241>
+                        x-parser-schema-id: <anonymous-schema-1242>
                       api:
                         type: boolean
                         description: '`true` if created with API'
-                        x-parser-schema-id: <anonymous-schema-1242>
+                        x-parser-schema-id: <anonymous-schema-1243>
                       web:
                         type: boolean
                         description: '`true` if created via Deribit frontend (optional)'
-                        x-parser-schema-id: <anonymous-schema-1243>
+                        x-parser-schema-id: <anonymous-schema-1244>
                       mobile:
                         type: boolean
                         description: >-
                           Optional field with value `true` added only when
                           created with Mobile Application
-                        x-parser-schema-id: <anonymous-schema-1244>
+                        x-parser-schema-id: <anonymous-schema-1245>
                       refresh_amount:
                         type: number
                         description: >-
@@ -1562,13 +1562,13 @@ operations:
                           order display amount will be refreshed to that value
                           after match consuming actual display amount. Absent
                           for other types of orders
-                        x-parser-schema-id: <anonymous-schema-1245>
+                        x-parser-schema-id: <anonymous-schema-1246>
                       display_amount:
                         type: number
                         description: >-
                           The actual display amount of iceberg order. Absent for
                           other types of orders.
-                        x-parser-schema-id: <anonymous-schema-1246>
+                        x-parser-schema-id: <anonymous-schema-1247>
                       amount:
                         type: number
                         description: >-
@@ -1576,13 +1576,13 @@ operations:
                           and inverse futures the amount is in USD units. For
                           options and linear futures it is the underlying base
                           currency coin.
-                        x-parser-schema-id: <anonymous-schema-1247>
+                        x-parser-schema-id: <anonymous-schema-1248>
                       contracts:
                         type: number
                         description: >-
                           It represents the order size in contract units.
                           (Optional, may be absent in historical data).
-                        x-parser-schema-id: <anonymous-schema-1248>
+                        x-parser-schema-id: <anonymous-schema-1249>
                       filled_amount:
                         type: number
                         description: >-
@@ -1590,11 +1590,11 @@ operations:
                           the filled_amount is in USD units, for options - in
                           units or corresponding cryptocurrency contracts, e.g.,
                           BTC or ETH.
-                        x-parser-schema-id: <anonymous-schema-1249>
+                        x-parser-schema-id: <anonymous-schema-1250>
                       average_price:
                         type: number
                         description: Average fill price of the order
-                        x-parser-schema-id: <anonymous-schema-1250>
+                        x-parser-schema-id: <anonymous-schema-1251>
                       advanced:
                         type: string
                         description: >
@@ -1603,21 +1603,21 @@ operations:
                         enum:
                           - usd
                           - implv
-                        x-parser-schema-id: <anonymous-schema-1251>
+                        x-parser-schema-id: <anonymous-schema-1252>
                       implv:
                         type: number
                         description: >-
                           Implied volatility in percent. (Only if
                           `advanced="implv"`)
-                        x-parser-schema-id: <anonymous-schema-1252>
+                        x-parser-schema-id: <anonymous-schema-1253>
                       usd:
                         type: number
                         description: Option price in USD (Only if `advanced="usd"`)
-                        x-parser-schema-id: <anonymous-schema-1253>
+                        x-parser-schema-id: <anonymous-schema-1254>
                       triggered:
                         type: boolean
                         description: Whether the trigger order has been triggered
-                        x-parser-schema-id: <anonymous-schema-1254>
+                        x-parser-schema-id: <anonymous-schema-1255>
                       trigger:
                         type: string
                         description: >-
@@ -1628,88 +1628,88 @@ operations:
                           - index_price
                           - mark_price
                           - last_price
-                        x-parser-schema-id: <anonymous-schema-1255>
+                        x-parser-schema-id: <anonymous-schema-1256>
                       trigger_price:
                         type: number
-                        description: Trigger price (Only for future trigger orders)
-                        x-parser-schema-id: <anonymous-schema-1256>
+                        description: Trigger price (Only for trigger orders)
+                        x-parser-schema-id: <anonymous-schema-1257>
                       trigger_offset:
                         type: number
                         description: >-
                           The maximum deviation from the price peak beyond which
                           the order will be triggered (Only for trailing trigger
                           orders)
-                        x-parser-schema-id: <anonymous-schema-1257>
+                        x-parser-schema-id: <anonymous-schema-1258>
                       trigger_reference_price:
                         type: number
                         description: >-
                           The price of the given trigger at the time when the
                           order was placed (Only for trailing trigger orders)
-                        x-parser-schema-id: <anonymous-schema-1258>
+                        x-parser-schema-id: <anonymous-schema-1259>
                       block_trade:
                         description: >-
                           `true` if order made from block_trade trade, added
                           only in that case.
                         type: boolean
                         example: true
-                        x-parser-schema-id: <anonymous-schema-1259>
+                        x-parser-schema-id: <anonymous-schema-1260>
                       mmp:
                         type: boolean
                         description: '`true` if the order is a MMP order, otherwise `false`.'
-                        x-parser-schema-id: <anonymous-schema-1260>
+                        x-parser-schema-id: <anonymous-schema-1261>
                       risk_reducing:
                         type: boolean
                         description: >-
                           `true` if the order is marked by the platform as a
                           risk reducing order (can apply only to orders placed
                           by PM users), otherwise `false`.
-                        x-parser-schema-id: <anonymous-schema-1261>
+                        x-parser-schema-id: <anonymous-schema-1262>
                       replaced:
                         type: boolean
                         description: >-
                           `true` if the order was edited (by user or - in case
                           of advanced options orders - by pricing engine),
                           otherwise `false`.
-                        x-parser-schema-id: <anonymous-schema-1262>
+                        x-parser-schema-id: <anonymous-schema-1263>
                       auto_replaced:
                         type: boolean
                         description: >-
                           Options, advanced orders only - `true` if last
                           modification of the order was performed by the pricing
                           engine, otherwise `false`.
-                        x-parser-schema-id: <anonymous-schema-1263>
+                        x-parser-schema-id: <anonymous-schema-1264>
                       quote:
                         type: boolean
                         description: If order is a quote. Present only if true.
-                        x-parser-schema-id: <anonymous-schema-1264>
+                        x-parser-schema-id: <anonymous-schema-1265>
                       mmp_group:
                         type: string
                         description: >-
                           Name of the MMP group supplied in the
                           `private/mass_quote` request. Only present for quote
                           orders.
-                        x-parser-schema-id: <anonymous-schema-1265>
+                        x-parser-schema-id: <anonymous-schema-1266>
                       quote_set_id:
                         type: string
                         description: >-
                           Identifier of the QuoteSet supplied in the
                           `private/mass_quote` request. Only present for quote
                           orders.
-                        x-parser-schema-id: <anonymous-schema-1266>
+                        x-parser-schema-id: <anonymous-schema-1267>
                       quote_id:
                         type: string
                         description: >-
                           The same QuoteID as supplied in the
                           `private/mass_quote` request. Only present for quote
                           orders.
-                        x-parser-schema-id: <anonymous-schema-1267>
+                        x-parser-schema-id: <anonymous-schema-1268>
                       trigger_order_id:
                         description: >-
                           Id of the trigger order that created the order (Only
                           for orders that were created by triggered orders).
                         type: string
                         example: SLIB-370
-                        x-parser-schema-id: <anonymous-schema-1268>
+                        x-parser-schema-id: <anonymous-schema-1269>
                       combo_order_id:
                         description: >-
                           Id of the combo order that created this order (only
@@ -1717,7 +1717,7 @@ operations:
                           combo order).
                         type: string
                         example: '103148386169'
-                        x-parser-schema-id: <anonymous-schema-1269>
+                        x-parser-schema-id: <anonymous-schema-1270>
                       starbase_order_id:
                         description: >-
                           Raw Starbase order id, in Starbase's own (non
@@ -1726,21 +1726,21 @@ operations:
                           parent combo order's Starbase order id.
                         type: integer
                         example: 103148386170
-                        x-parser-schema-id: <anonymous-schema-1270>
+                        x-parser-schema-id: <anonymous-schema-1271>
                       app_name:
                         description: >-
                           The name of the application that placed the order on
                           behalf of the user (optional).
                         type: string
                         example: Example Application
-                        x-parser-schema-id: <anonymous-schema-1271>
+                        x-parser-schema-id: <anonymous-schema-1272>
                       mmp_cancelled:
                         description: >-
                           `true` if order was cancelled by mmp trigger
                           (optional)
                         type: boolean
                         example: true
-                        x-parser-schema-id: <anonymous-schema-1272>
+                        x-parser-schema-id: <anonymous-schema-1273>
                       cancel_reason:
                         type: string
                         description: >-
@@ -1776,7 +1776,7 @@ operations:
                           - oco_other_closed
                           - oto_primary_closed
                           - settlement
-                        x-parser-schema-id: <anonymous-schema-1273>
+                        x-parser-schema-id: <anonymous-schema-1274>
                       oto_order_ids:
                         description: >-
                           The Ids of the orders that will be triggered if the
@@ -1786,8 +1786,8 @@ operations:
                           description: Order Id
                           type: string
                           example: ETH-100234
-                          x-parser-schema-id: <anonymous-schema-1275>
-                        x-parser-schema-id: <anonymous-schema-1274>
+                          x-parser-schema-id: <anonymous-schema-1276>
+                        x-parser-schema-id: <anonymous-schema-1275>
                       trigger_fill_condition:
                         description: >-
                           <p>The fill condition of the linked order (Only for
@@ -1807,30 +1807,30 @@ operations:
                           - first_hit
                           - complete_fill
                           - incremental
-                        x-parser-schema-id: <anonymous-schema-1276>
+                        x-parser-schema-id: <anonymous-schema-1277>
                       oco_ref:
                         type: string
                         description: >-
                           Unique reference that identifies a one_cancels_others
                           (OCO) pair.
-                        x-parser-schema-id: <anonymous-schema-1277>
+                        x-parser-schema-id: <anonymous-schema-1278>
                       primary_order_id:
                         description: ID of the order that triggered this order.
                         type: string
                         example: ETH-100234
-                        x-parser-schema-id: <anonymous-schema-1278>
+                        x-parser-schema-id: <anonymous-schema-1279>
                       is_secondary_oto:
                         type: boolean
                         description: >-
                           `true` if the order is an order that can be triggered
                           by another order, otherwise not present.
-                        x-parser-schema-id: <anonymous-schema-1279>
+                        x-parser-schema-id: <anonymous-schema-1280>
                       is_primary_otoco:
                         type: boolean
                         description: >-
                           `true` if the order is an order that can trigger an
                           OCO pair, otherwise not present.
-                        x-parser-schema-id: <anonymous-schema-1280>
+                        x-parser-schema-id: <anonymous-schema-1281>
                     required:
                       - order_id
                       - order_state
@@ -1844,8 +1844,8 @@ operations:
                       - label
                       - post_only
                       - api
-                    x-parser-schema-id: <anonymous-schema-1221>
-                  x-parser-schema-id: <anonymous-schema-1220>
+                    x-parser-schema-id: <anonymous-schema-1222>
+                  x-parser-schema-id: <anonymous-schema-1221>
                 positions:
                   type: array
                   items:
@@ -1855,7 +1855,7 @@ operations:
                         type: string
                         description: Unique instrument identifier
                         example: BTC-PERPETUAL
-                        x-parser-schema-id: <anonymous-schema-1283>
+                        x-parser-schema-id: <anonymous-schema-1284>
                       kind:
                         type: string
                         description: >-
@@ -1867,16 +1867,16 @@ operations:
                           - spot
                           - future_combo
                           - option_combo
-                        x-parser-schema-id: <anonymous-schema-1284>
+                        x-parser-schema-id: <anonymous-schema-1285>
                       user_id:
                         description: Unique user identifier
                         type: integer
                         example: 57874
-                        x-parser-schema-id: <anonymous-schema-1285>
+                        x-parser-schema-id: <anonymous-schema-1286>
                       average_price:
                         description: Average price of trades that built this position
                         type: number
-                        x-parser-schema-id: <anonymous-schema-1286>
+                        x-parser-schema-id: <anonymous-schema-1287>
                       direction:
                         type: string
                         description: 'Direction: `buy`, `sell` or `zero`'
@@ -1884,76 +1884,76 @@ operations:
                           - buy
                           - sell
                           - zero
-                        x-parser-schema-id: <anonymous-schema-1287>
+                        x-parser-schema-id: <anonymous-schema-1288>
                       mark_price:
                         description: Current mark price for position's instrument
                         type: number
-                        x-parser-schema-id: <anonymous-schema-1288>
+                        x-parser-schema-id: <anonymous-schema-1289>
                       delta:
                         description: Delta parameter
                         type: number
-                        x-parser-schema-id: <anonymous-schema-1289>
+                        x-parser-schema-id: <anonymous-schema-1290>
                       gamma:
                         description: Only for options, Gamma parameter
                         type: number
-                        x-parser-schema-id: <anonymous-schema-1290>
+                        x-parser-schema-id: <anonymous-schema-1291>
                       vega:
                         description: Only for options, Vega parameter
                         type: number
-                        x-parser-schema-id: <anonymous-schema-1291>
+                        x-parser-schema-id: <anonymous-schema-1292>
                       theta:
                         description: Only for options, Theta parameter
                         type: number
-                        x-parser-schema-id: <anonymous-schema-1292>
+                        x-parser-schema-id: <anonymous-schema-1293>
                       index_price:
                         description: Current index price
                         type: number
-                        x-parser-schema-id: <anonymous-schema-1293>
+                        x-parser-schema-id: <anonymous-schema-1294>
                       initial_margin:
                         description: Initial margin
                         type: number
-                        x-parser-schema-id: <anonymous-schema-1294>
+                        x-parser-schema-id: <anonymous-schema-1295>
                       maintenance_margin:
                         description: Maintenance margin
                         type: number
-                        x-parser-schema-id: <anonymous-schema-1295>
+                        x-parser-schema-id: <anonymous-schema-1296>
                       settlement_price:
                         description: >-
                           Optional (not added for spot). Last settlement price
                           for position's instrument 0 if instrument wasn't
                           settled yet
                         type: number
-                        x-parser-schema-id: <anonymous-schema-1296>
+                        x-parser-schema-id: <anonymous-schema-1297>
                       total_profit_loss:
                         description: Profit or loss from position
                         type: number
-                        x-parser-schema-id: <anonymous-schema-1297>
+                        x-parser-schema-id: <anonymous-schema-1298>
                       floating_profit_loss:
                         description: Floating profit or loss
                         type: number
-                        x-parser-schema-id: <anonymous-schema-1298>
+                        x-parser-schema-id: <anonymous-schema-1299>
                       realized_profit_loss:
                         description: Realized profit or loss
                         type: number
-                        x-parser-schema-id: <anonymous-schema-1299>
+                        x-parser-schema-id: <anonymous-schema-1300>
                       size:
                         description: >-
                           Position size for futures size in quote currency (e.g.
                           USD), for options size is in base currency (e.g. BTC)
                         type: number
-                        x-parser-schema-id: <anonymous-schema-1300>
+                        x-parser-schema-id: <anonymous-schema-1301>
                       size_currency:
                         description: Only for futures, position size in base currency
                         type: number
-                        x-parser-schema-id: <anonymous-schema-1301>
+                        x-parser-schema-id: <anonymous-schema-1302>
                       average_price_usd:
                         description: Only for options, average price in USD
                         type: number
-                        x-parser-schema-id: <anonymous-schema-1302>
+                        x-parser-schema-id: <anonymous-schema-1303>
                       floating_profit_loss_usd:
                         description: Only for options, floating profit or loss in USD
                         type: number
-                        x-parser-schema-id: <anonymous-schema-1303>
+                        x-parser-schema-id: <anonymous-schema-1304>
                       leverage:
                         description: >
                           Current available leverage for a future position. A
@@ -1963,20 +1963,20 @@ operations:
                           to a fractional value (rounded to 6 decimal places),
                           for example `35.639422`.
                         type: number
-                        x-parser-schema-id: <anonymous-schema-1304>
+                        x-parser-schema-id: <anonymous-schema-1305>
                       realized_funding:
                         description: >-
                           Realized Funding in current session included in
                           session realized profit or loss, only for positions of
                           perpetual instruments
                         type: number
-                        x-parser-schema-id: <anonymous-schema-1305>
+                        x-parser-schema-id: <anonymous-schema-1306>
                       interest_value:
                         description: >-
                           Value used to calculate `realized_funding` (perpetual
                           only)
                         type: number
-                        x-parser-schema-id: <anonymous-schema-1306>
+                        x-parser-schema-id: <anonymous-schema-1307>
                     required:
                       - instrument_name
                       - kind
@@ -1993,13 +1993,13 @@ operations:
                       - floating_profit_loss
                       - realized_profit_loss
                       - size
-                    x-parser-schema-id: <anonymous-schema-1282>
-                  x-parser-schema-id: <anonymous-schema-1281>
-              x-parser-schema-id: <anonymous-schema-1163>
+                    x-parser-schema-id: <anonymous-schema-1283>
+                  x-parser-schema-id: <anonymous-schema-1282>
+              x-parser-schema-id: <anonymous-schema-1164>
           required:
             - data
           additionalProperties: false
-          x-parser-schema-id: <anonymous-schema-1162>
+          x-parser-schema-id: <anonymous-schema-1163>
         title: Subscription Notification Data
         description: Server sends subscription notification data
         example: |-
@@ -2137,16 +2137,16 @@ operations:
             jsonrpc:
               type: string
               const: '2.0'
-              x-parser-schema-id: <anonymous-schema-1156>
+              x-parser-schema-id: <anonymous-schema-1157>
             id:
               type: integer
-              x-parser-schema-id: <anonymous-schema-1157>
+              x-parser-schema-id: <anonymous-schema-1158>
             method:
               type: string
               enum:
                 - public/subscribe
                 - private/subscribe
-              x-parser-schema-id: <anonymous-schema-1158>
+              x-parser-schema-id: <anonymous-schema-1159>
             params:
               type: object
               properties:
@@ -2154,18 +2154,18 @@ operations:
                   type: array
                   items:
                     type: string
-                    x-parser-schema-id: <anonymous-schema-1161>
-                  x-parser-schema-id: <anonymous-schema-1160>
+                    x-parser-schema-id: <anonymous-schema-1162>
+                  x-parser-schema-id: <anonymous-schema-1161>
               required:
                 - channels
-              x-parser-schema-id: <anonymous-schema-1159>
+              x-parser-schema-id: <anonymous-schema-1160>
           required:
             - jsonrpc
             - id
             - method
             - params
           additionalProperties: false
-          x-parser-schema-id: <anonymous-schema-1155>
+          x-parser-schema-id: <anonymous-schema-1156>
         title: Subscription Request
         description: >-
           Client sends subscription request to subscribe to notification

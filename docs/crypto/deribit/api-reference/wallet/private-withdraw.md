@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/wallet/private-withdraw
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:24.334417
+updated_at: 2026-12-28 19:04:53.802325
 ---
 
 # private/withdraw
@@ -14,27 +14,34 @@ updated_at: 2026-12-27 19:03:24.334417
 
 > Creates a new withdrawal request. This method allows you to withdraw funds from your account to an external address. The withdrawal can be configured with priority settings and must use an address from your address book.
 
-**Withdrawal Checks & Balance Updates**
+**Legacy withdrawal checks**
 
 Withdrawal funds are checked twice: when a user requests a withdrawal and again when they confirm it via the email link. If available funds decrease between these steps, the withdrawal may be rejected.
 
 A withdrawal may also be rejected if the on-chain fee increases between the request and confirmation.
 
-The withdrawal amount is deducted only after all checks pass and the transaction is scheduled. The web-interface Withdrawal tab displays all withdrawals regardless of their status (pending, cancelled, rejected, or completed).
+**Preconditions & errors**
+
+- **Address:** the destination must already be in the address book (`private/add_to_address_book`) and past its security delay. Otherwise the request fails with `-32602` (`address not from address book`, `address is not usable yet`, or — legacy wallet type — `address is awaiting admin confirmation`).
+- **Settlement:** while a settlement or delivery of the withdrawn currency is running, the request fails with error `10041` (`settlement_in_progress`). Retry after the settlement has finished.
+- **Other errors:** `10009` (`not_enough_funds`), `13022` (`withdrawals_disabled`), and `13028` (`temporarily_unavailable`) with a `reason` such as `withdrawal_limit` (the error data also carries the current `value` and `limit`). Legacy wallet type additionally returns `10052` (`withdrawal_address_risk_is_too_high`), `10053` (`withdrawal_address_info_required`) and `11098` (`account_locked`); Coinbase wallet type reports a locked account as `13028` with `reason` `account_locked`, and an unsupported currency as `-32602`.
+- **Legacy wallet type — confirmation:** a withdrawal to an address that is not trusted is created in state `unconfirmed` and must be confirmed through the link sent by email (to both the primary and the secondary security email when a secondary email is configured). A withdrawal to a trusted address needs no email confirmation.
+- **Legacy wallet type — idempotency:** when `nonce` is supplied and a withdrawal with the same nonce already exists, that withdrawal is returned instead of creating a new one. The amount, currency and address of the repeated request are not compared with the original.
 
 **Coinbase wallet type**
 
 For Coinbase wallet type accounts the method supports network selection and CTN (Coinbase Transfer Network) counterparties, and behaves differently:
 
-- Required parameters are `currency` (any portfolio currency) and `amount`, plus one of `address` or `id` (the address book entry identifier returned by `private/get_address_book`).
-- When `address` is an on-chain address, pass `network` (and `tag` when applicable) to identify the address book entry. For a CTN withdrawal, pass the CTN counterparty identifier of the entry as `address`.
-- `priority` and `nonce` are not supported. Use `private/coinbase/estimate_withdrawal_fee` to estimate the network fee.
-- Subaccounts can withdraw only when enabled by the main account via `private/set_coinbase_subaccount_withdrawals_allowed`.
+- Required parameters are `currency` (a portfolio currency that is currently supported and enabled for Coinbase withdrawals) and `amount`, plus at least one of `address` or `id` (the address book entry identifier returned by `private/get_address_book`). If both are given, `id` takes precedence and `address`, `network` and `tag` are ignored.
+- When `address` is an on-chain address, `network` and `tag` are used only to select among address book entries that share the same address: `network` is required when the address exists on more than one network, and `tag` when it exists with more than one tag. If `tag` is omitted, the entry without a tag is preferred, but a single tagged entry is still selected. If no entry matches, the request fails with `13020` (`not_found`); if several still match, with `-32602` (`ambiguous address book entry`). For a CTN withdrawal, pass the CTN counterparty identifier of the entry as `address`.
+- The address book entry must not be waiting for its security delay (`-32602`, `address is not usable yet`). A CTN withdrawal from an account that is not a legal-entity account fails with `13021` (`forbidden`, `ctn_withdrawal_requires_le_account`).
+- `priority` and `nonce` are ignored. Use `private/coinbase/estimate_withdrawal_fee` to estimate the network fee.
+- Subaccounts can withdraw only when enabled by the main account via `private/set_coinbase_subaccount_withdrawals_allowed`; otherwise the request fails with `13021` (`forbidden`). The `mainaccount` scope is not required.
 - The response is a Coinbase withdrawal object instead of the legacy withdrawal object. Its `state` is one of `prepared`, `awaiting_second_email`, `unconfirmed`, `completed` or `cancelled`; withdrawals to an address that is not trusted start as `prepared` and require email confirmation, in which case `transfer_idem` is absent until the withdrawal is submitted to the custodian. Fields that are not set are omitted from the response.
 
 **📖 Related Article:** [Managing Withdrawals](https://docs.deribit.com/articles/managing-withdrawals-api)
 
-**Scope:** `wallet:read_write` and mainaccount
+**Scope:** Legacy wallet type: `wallet:read_write` and mainaccount. Coinbase wallet type: `wallet:read_write`
 
 [Try in API console](https://test.deribit.com/api_console?method=%2Fprivate%2Fwithdraw)
 
@@ -97,7 +104,7 @@ paths:
         address book.
 
 
-        **Withdrawal Checks & Balance Updates**
+        **Legacy withdrawal checks**
 
 
         Withdrawal funds are checked twice: when a user requests a withdrawal
@@ -109,10 +116,38 @@ paths:
         the request and confirmation.
 
 
-        The withdrawal amount is deducted only after all checks pass and the
-        transaction is scheduled. The web-interface Withdrawal tab displays all
-        withdrawals regardless of their status (pending, cancelled, rejected, or
-        completed).
+        **Preconditions & errors**
+
+
+        - **Address:** the destination must already be in the address book
+        (`private/add_to_address_book`) and past its security delay. Otherwise
+        the request fails with `-32602` (`address not from address book`,
+        `address is not usable yet`, or — legacy wallet type — `address is
+        awaiting admin confirmation`).
+
+        - **Settlement:** while a settlement or delivery of the withdrawn
+        currency is running, the request fails with error `10041`
+        (`settlement_in_progress`). Retry after the settlement has finished.
+
+        - **Other errors:** `10009` (`not_enough_funds`), `13022`
+        (`withdrawals_disabled`), and `13028` (`temporarily_unavailable`) with a
+        `reason` such as `withdrawal_limit` (the error data also carries the
+        current `value` and `limit`). Legacy wallet type additionally returns
+        `10052` (`withdrawal_address_risk_is_too_high`), `10053`
+        (`withdrawal_address_info_required`) and `11098` (`account_locked`);
+        Coinbase wallet type reports a locked account as `13028` with `reason`
+        `account_locked`, and an unsupported currency as `-32602`.
+
+        - **Legacy wallet type — confirmation:** a withdrawal to an address that
+        is not trusted is created in state `unconfirmed` and must be confirmed
+        through the link sent by email (to both the primary and the secondary
+        security email when a secondary email is configured). A withdrawal to a
+        trusted address needs no email confirmation.
+
+        - **Legacy wallet type — idempotency:** when `nonce` is supplied and a
+        withdrawal with the same nonce already exists, that withdrawal is
+        returned instead of creating a new one. The amount, currency and address
+        of the repeated request are not compared with the original.
 
 
         **Coinbase wallet type**
@@ -123,19 +158,34 @@ paths:
         differently:
 
 
-        - Required parameters are `currency` (any portfolio currency) and
-        `amount`, plus one of `address` or `id` (the address book entry
-        identifier returned by `private/get_address_book`).
+        - Required parameters are `currency` (a portfolio currency that is
+        currently supported and enabled for Coinbase withdrawals) and `amount`,
+        plus at least one of `address` or `id` (the address book entry
+        identifier returned by `private/get_address_book`). If both are given,
+        `id` takes precedence and `address`, `network` and `tag` are ignored.
 
-        - When `address` is an on-chain address, pass `network` (and `tag` when
-        applicable) to identify the address book entry. For a CTN withdrawal,
-        pass the CTN counterparty identifier of the entry as `address`.
+        - When `address` is an on-chain address, `network` and `tag` are used
+        only to select among address book entries that share the same address:
+        `network` is required when the address exists on more than one network,
+        and `tag` when it exists with more than one tag. If `tag` is omitted,
+        the entry without a tag is preferred, but a single tagged entry is still
+        selected. If no entry matches, the request fails with `13020`
+        (`not_found`); if several still match, with `-32602` (`ambiguous address
+        book entry`). For a CTN withdrawal, pass the CTN counterparty identifier
+        of the entry as `address`.
 
-        - `priority` and `nonce` are not supported. Use
+        - The address book entry must not be waiting for its security delay
+        (`-32602`, `address is not usable yet`). A CTN withdrawal from an
+        account that is not a legal-entity account fails with `13021`
+        (`forbidden`, `ctn_withdrawal_requires_le_account`).
+
+        - `priority` and `nonce` are ignored. Use
         `private/coinbase/estimate_withdrawal_fee` to estimate the network fee.
 
         - Subaccounts can withdraw only when enabled by the main account via
-        `private/set_coinbase_subaccount_withdrawals_allowed`.
+        `private/set_coinbase_subaccount_withdrawals_allowed`; otherwise the
+        request fails with `13021` (`forbidden`). The `mainaccount` scope is not
+        required.
 
         - The response is a Coinbase withdrawal object instead of the legacy
         withdrawal object. Its `state` is one of `prepared`,
@@ -150,7 +200,8 @@ paths:
         Withdrawals](https://docs.deribit.com/articles/managing-withdrawals-api)
 
 
-        **Scope:** `wallet:read_write` and mainaccount
+        **Scope:** Legacy wallet type: `wallet:read_write` and mainaccount.
+        Coinbase wallet type: `wallet:read_write`
 
 
         [Try in API
@@ -182,10 +233,19 @@ paths:
             counterparty identifier of an existing address book entry.
         - name: amount
           in: query
+          required: true
           schema:
             type: number
-          required: true
-          description: Amount of funds to be withdrawn
+            exclusiveMinimum: true
+            minimum: 0
+            example: 0.4
+          description: >-
+            Amount of funds to be withdrawn. Must be greater than `0`. The
+            amount must not have more decimal places than the currency allows
+            for withdrawals: excess precision is rejected with `-32602` (`too
+            big precision`), not rounded. For legacy wallet type accounts, an
+            amount below the minimum withdrawal amount of the currency is
+            rejected with `-32602` (`value too small - min <amount>`).
         - name: network
           in: query
           schema:
@@ -222,6 +282,7 @@ paths:
             and `tag`) to identify the entry.
         - name: priority
           in: query
+          required: false
           schema:
             type: string
             enum:
@@ -233,11 +294,12 @@ paths:
               - mid
               - low
               - very_low
-          required: false
+            example: mid
           description: >-
-            Withdrawal priority, default: `high`. Note: fee priority levels are
-            only configured for BTC; other currencies default to standard ratio
-            1.0.
+            Withdrawal priority, default: `high`. For currencies without
+            configured priority tiers, all priorities use the standard fee
+            multiplier (`1.0`). **Legacy wallet type only** — ignored for
+            Coinbase wallet type accounts.
         - in: query
           name: nonce
           required: false
@@ -264,6 +326,27 @@ paths:
                     address: 2NBqqD5GRJ8wHy1PYyCXTe9ke5226FhavBz
                     amount: 0.4
                     priority: mid
+              coinbase_addressRequest:
+                summary: Coinbase address Request
+                value:
+                  jsonrpc: '2.0'
+                  id: 6932
+                  method: private/withdraw
+                  params:
+                    currency: ETH
+                    address: <WALLET_ADDRESS_1>
+                    network: networks/ethereum-mainnet
+                    amount: 0.5
+              coinbase_entry_idRequest:
+                summary: Coinbase entry id Request
+                value:
+                  jsonrpc: '2.0'
+                  id: 6931
+                  method: private/withdraw
+                  params:
+                    currency: ETH
+                    id: <ADDRESS_BOOK_ENTRY_ID_1>
+                    amount: 0.5
         description: JSON-RPC request body
       responses:
         '200':
@@ -295,12 +378,28 @@ paths:
                     jsonrpc: '2.0'
                     id: 6931
                     result:
-                      id: 0190a1b2-7c3d-7e5f-8a9b-0c1d2e3f4a5b
-                      transfer_idem: a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d
+                      id: <WITHDRAWAL_ID_1>
+                      transfer_idem: <CUSTODIAN_TRANSFER_ID_2>
                       currency: ETH
                       state: unconfirmed
                       amount: 0.5
-                      address: '0x742d35Cc6634C0532925a3b844Bc454e4438f44e'
+                      address: <WALLET_ADDRESS_1>
+                      network: networks/ethereum-mainnet
+                      network_display_name: Ethereum
+                      created_timestamp: 1719993033041
+                      updated_timestamp: 1719993033041
+                      note: ''
+                coinbase_preparedResponse:
+                  summary: Coinbase_prepared response example
+                  value:
+                    jsonrpc: '2.0'
+                    id: 6932
+                    result:
+                      id: <WITHDRAWAL_ID_1>
+                      currency: ETH
+                      state: prepared
+                      amount: 0.5
+                      address: <WALLET_ADDRESS_1>
                       network: networks/ethereum-mainnet
                       network_display_name: Ethereum
                       created_timestamp: 1719993033041
@@ -324,6 +423,41 @@ paths:
                 "address": "2NBqqD5GRJ8wHy1PYyCXTe9ke5226FhavBz",
                 "amount": 0.4,
                 "priority": "mid"
+              }
+            }'
+        - lang: bash
+          label: cURL (Coinbase address)
+          source: |-
+            curl --request POST \
+              --url https://test.deribit.com/api/v2/private/withdraw \
+              --header 'Authorization: Bearer <ACCESS_TOKEN>' \
+              --header 'Content-Type: application/json' \
+              --data '{
+              "jsonrpc": "2.0",
+              "id": 6932,
+              "method": "private/withdraw",
+              "params": {
+                "currency": "ETH",
+                "address": "<WALLET_ADDRESS_1>",
+                "network": "networks/ethereum-mainnet",
+                "amount": 0.5
+              }
+            }'
+        - lang: bash
+          label: cURL (Coinbase entry id)
+          source: |-
+            curl --request POST \
+              --url https://test.deribit.com/api/v2/private/withdraw \
+              --header 'Authorization: Bearer <ACCESS_TOKEN>' \
+              --header 'Content-Type: application/json' \
+              --data '{
+              "jsonrpc": "2.0",
+              "id": 6931,
+              "method": "private/withdraw",
+              "params": {
+                "currency": "ETH",
+                "id": "<ADDRESS_BOOK_ENTRY_ID_1>",
+                "amount": 0.5
               }
             }'
 components:
@@ -579,8 +713,8 @@ components:
 
 ## Related topics
 
+- [private/get_withdrawals](https://docs.deribit.com/api-reference/wallet/private-get_withdrawals.md)
 - [private/set_coinbase_subaccount_withdrawals_allowed](https://docs.deribit.com/api-reference/wallet/private-set_coinbase_subaccount_withdrawals_allowed.md)
+- [private/cancel_withdrawal](https://docs.deribit.com/api-reference/wallet/private-cancel_withdrawal.md)
 - [Coinbase Wallet API](https://docs.deribit.com/articles/coinbase-wallet-api.md)
 - [Managing Withdrawals](https://docs.deribit.com/articles/managing-withdrawals-api.md)
-- [JSON-RPC API Changelog](https://docs.deribit.com/changelogs/jsonrpc.md)
-- [private/get_withdrawals](https://docs.deribit.com/api-reference/wallet/private-get_withdrawals.md)

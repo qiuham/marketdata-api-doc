@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/gift-card/general-info
 api_type: Guide
-updated_at: 2026-12-27 18:30:11.436780
+updated_at: 2026-12-28 18:31:43.282077
 ---
 
 # General Info

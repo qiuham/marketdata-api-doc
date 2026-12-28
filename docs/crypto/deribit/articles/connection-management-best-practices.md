@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/connection-management-best-practices
 api_type: Guide
-updated_at: 2026-12-27 19:03:17.046218
+updated_at: 2026-12-28 19:04:43.376905
 ---
 
 # Connection Management

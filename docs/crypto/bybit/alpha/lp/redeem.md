@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/alpha/lp/redeem
 api_type: REST
-updated_at: 2026-12-27 18:51:30.883211
+updated_at: 2026-12-28 18:51:55.452625
 ---
 
 # Execute LP Redeem

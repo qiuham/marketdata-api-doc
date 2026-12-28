@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/wallet/private-get_withdrawals
 api_type: JSON-RPC
-updated_at: 2026-12-27 19:03:24.101291
+updated_at: 2026-12-28 19:04:53.466485
 ---
 
 # private/get_withdrawals
@@ -12,7 +12,13 @@ updated_at: 2026-12-27 19:03:24.101291
 > Use this file to discover all available pages before exploring further.
 
 
-> Retrieve the latest user withdrawals. Returns a list of withdrawal requests with their status, amounts, addresses, and other relevant details.
+> Retrieve the latest user withdrawals. Returns a list of withdrawal requests with their status, amounts, addresses, and other relevant details, together with the total number of withdrawals available in `count`.
+
+`currency` is required. Legacy wallet type accounts can request wallet currencies only; Coinbase wallet type accounts can request any portfolio currency.
+
+**Coinbase wallet type**
+
+The list contains the Coinbase withdrawals of the account (objects with a string `id`, as returned by `private/withdraw`) first, followed by the historical legacy withdrawals (objects with an integer `id`). `count` is the total of both groups, and `offset` and `count` apply to this combined sequence. Items are ordered newest first within each group, but the two groups are not merged by timestamp. Fields that are not set are omitted from Coinbase withdrawal objects.
 
 **📖 Related Article:** [Managing Withdrawals](https://docs.deribit.com/articles/managing-withdrawals-api)
 
@@ -75,7 +81,25 @@ paths:
       description: >+
         Retrieve the latest user withdrawals. Returns a list of withdrawal
         requests with their status, amounts, addresses, and other relevant
-        details.
+        details, together with the total number of withdrawals available in
+        `count`.
+
+
+        `currency` is required. Legacy wallet type accounts can request wallet
+        currencies only; Coinbase wallet type accounts can request any portfolio
+        currency.
+
+
+        **Coinbase wallet type**
+
+
+        The list contains the Coinbase withdrawals of the account (objects with
+        a string `id`, as returned by `private/withdraw`) first, followed by the
+        historical legacy withdrawals (objects with an integer `id`). `count` is
+        the total of both groups, and `offset` and `count` apply to this
+        combined sequence. Items are ordered newest first within each group, but
+        the two groups are not merged by timestamp. Fields that are not set are
+        omitted from Coinbase withdrawal objects.
 
 
         **📖 Related Article:** [Managing
@@ -101,20 +125,23 @@ paths:
             **📖 Related Article:** [Using the currency
             Parameter](https://docs.deribit.com/articles/currency-parameter)
         - name: count
-          required: false
           in: query
+          required: false
           schema:
             type: integer
-            maximum: 1000
             minimum: 1
-          description: Number of requested items, default - `10`, maximum - `1000`
+            example: 10
+          description: >-
+            Number of requested items, default - `10`. Must be a positive
+            integer.
         - name: offset
           in: query
           required: false
           schema:
-            example: 10
             type: integer
-          description: The offset for pagination, default - `0`
+            minimum: 0
+            example: 0
+          description: The offset for pagination, default - `0`. Must not be negative.
       requestBody:
         content:
           application/json:
@@ -128,6 +155,16 @@ paths:
                   params:
                     currency: BTC
                     count: 10
+                    offset: 0
+              coinbaseRequest:
+                summary: Coinbase Request
+                value:
+                  jsonrpc: '2.0'
+                  id: 2746
+                  method: private/get_withdrawals
+                  params:
+                    currency: ETH
+                    count: 2
                     offset: 0
         description: JSON-RPC request body
       responses:
@@ -156,6 +193,38 @@ paths:
                           state: unconfirmed
                           transaction_id: null
                           updated_timestamp: 1550571443070
+                coinbaseResponse:
+                  summary: Coinbase response example
+                  value:
+                    jsonrpc: '2.0'
+                    id: 2746
+                    result:
+                      count: 3
+                      data:
+                        - id: <WITHDRAWAL_ID_1>
+                          transfer_idem: <CUSTODIAN_TRANSFER_ID_2>
+                          currency: ETH
+                          state: completed
+                          amount: 0.5
+                          address: <WALLET_ADDRESS_1>
+                          transaction_id: <TRANSACTION_HASH_3>
+                          network: networks/ethereum-mainnet
+                          network_display_name: Ethereum
+                          created_timestamp: 1719993033041
+                          updated_timestamp: 1719993333041
+                          confirmed_timestamp: 1719993133041
+                          clearance_state: success
+                          note: ''
+                        - id: <WITHDRAWAL_ID_2>
+                          currency: ETH
+                          state: prepared
+                          amount: 0.1
+                          address: <WALLET_ADDRESS_1>
+                          network: networks/ethereum-mainnet
+                          network_display_name: Ethereum
+                          created_timestamp: 1719990033041
+                          updated_timestamp: 1719990033041
+                          note: ''
           description: Success response
       x-codeSamples:
         - lang: bash
@@ -172,6 +241,23 @@ paths:
               "params": {
                 "currency": "BTC",
                 "count": 10,
+                "offset": 0
+              }
+            }'
+        - lang: bash
+          label: cURL (Coinbase)
+          source: |-
+            curl --request POST \
+              --url https://test.deribit.com/api/v2/private/get_withdrawals \
+              --header 'Authorization: Bearer <ACCESS_TOKEN>' \
+              --header 'Content-Type: application/json' \
+              --data '{
+              "jsonrpc": "2.0",
+              "id": 2746,
+              "method": "private/get_withdrawals",
+              "params": {
+                "currency": "ETH",
+                "count": 2,
                 "offset": 0
               }
             }'
@@ -202,7 +288,14 @@ components:
             data:
               type: array
               items:
-                $ref: '#/components/schemas/withdrawal'
+                anyOf:
+                  - $ref: '#/components/schemas/withdrawal'
+                  - $ref: '#/components/schemas/coinbase_withdrawal_result'
+              description: >-
+                Withdrawals, newest first within each group. Legacy wallet type
+                accounts receive legacy withdrawal objects. Coinbase wallet type
+                accounts receive Coinbase withdrawal objects first, followed by
+                their historical legacy withdrawal objects.
             count:
               $ref: '#/components/schemas/result_count'
           required:
@@ -269,6 +362,102 @@ components:
         - transaction_id
         - updated_timestamp
       type: object
+    coinbase_withdrawal_result:
+      properties:
+        id:
+          type: string
+          example: 0190a1b2-7c3d-7e5f-8a9b-0c1d2e3f4a5b
+          description: Unique identifier (UUID7) of the withdrawal
+        transfer_idem:
+          type: string
+          example: a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d
+          description: >-
+            Idempotency identifier of the transfer at the custodian. Absent
+            until the withdrawal has been submitted to the custodian — for
+            example while the withdrawal is still `prepared` and awaiting email
+            confirmation.
+        currency:
+          $ref: '#/components/schemas/currency'
+        state:
+          type: string
+          enum:
+            - prepared
+            - awaiting_second_email
+            - unconfirmed
+            - completed
+            - cancelled
+          description: State of the withdrawal
+        amount:
+          type: number
+          example: 0.5
+          description: Amount of the withdrawal, in the given currency
+        address:
+          type: string
+          example: '0x742d35Cc6634C0532925a3b844Bc454e4438f44e'
+          description: >-
+            Destination of the withdrawal: the on-chain address, or the CTN
+            counterparty identifier for a CTN withdrawal
+        transaction_id:
+          type: string
+          description: >-
+            Hash of the on-chain transaction. Absent until the transaction has
+            been broadcast.
+        network:
+          type: string
+          example: networks/ethereum-mainnet
+          description: >-
+            Network resource name of the destination (e.g.
+            `"networks/ethereum-mainnet"`); absent for CTN withdrawals
+        network_display_name:
+          type: string
+          example: Ethereum
+          description: >-
+            Human-readable name of the network (e.g. `"Ethereum"`); absent for
+            CTN withdrawals
+        destination_tag:
+          type: string
+          description: Destination tag / memo of the withdrawal; absent when not set
+        payment_id:
+          type: string
+          description: Payment identifier assigned by the custodian; absent when not set
+        source_ctn_id:
+          type: string
+          description: >-
+            CTN counterparty identifier of the source; present for CTN
+            withdrawals
+        destination_ctn_id:
+          type: string
+          description: >-
+            CTN counterparty identifier of the destination; present for CTN
+            withdrawals
+        created_timestamp:
+          $ref: '#/components/schemas/timestamp'
+        updated_timestamp:
+          $ref: '#/components/schemas/timestamp'
+        confirmed_timestamp:
+          $ref: '#/components/schemas/timestamp'
+        clearance_state:
+          type: string
+          example: success
+          description: >-
+            Compliance clearance state of the withdrawal; absent while no
+            clearance decision has been recorded
+        note:
+          type: string
+          description: Note attached to the withdrawal; empty string when not set
+      required:
+        - id
+        - currency
+        - state
+        - amount
+        - created_timestamp
+        - updated_timestamp
+        - note
+      type: object
+      description: >-
+        Result of a withdrawal for a Coinbase wallet type account. Returned
+        instead of `withdrawal` for Coinbase wallet type users. Fields that are
+        not set are omitted from the response.
     result_count:
       example: 101
       type: integer
@@ -341,7 +530,7 @@ components:
 ## Related topics
 
 - [Managing Withdrawals](https://docs.deribit.com/articles/managing-withdrawals-api.md)
+- [private/cancel_withdrawal](https://docs.deribit.com/api-reference/wallet/private-cancel_withdrawal.md)
 - [Coinbase Wallet API](https://docs.deribit.com/articles/coinbase-wallet-api.md)
 - [Using the currency Parameter](https://docs.deribit.com/articles/currency-parameter.md)
-- [private/get_address_book](https://docs.deribit.com/api-reference/wallet/private-get_address_book.md)
 - [private/get_address_beneficiary](https://docs.deribit.com/api-reference/wallet/private-get_address_beneficiary.md)
