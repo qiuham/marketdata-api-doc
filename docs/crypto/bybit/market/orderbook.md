@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/market/orderbook
 api_type: Market Data
-updated_at: 2026-12-28 18:54:13.078222
+updated_at: 2026-12-29 18:58:00.065980
 ---
 
 # Get Orderbook
@@ -20,7 +20,6 @@ Query for orderbook depth data.
 info
 
   * The response is in the snapshot format.
-  * [Retail Price Improvement (RPI)](https://www.bybit.com/en/help-center/article/Retail-Price-Improvement-RPI-Order) orders will not be included in the response message and will not be visible over API.
 
 
 

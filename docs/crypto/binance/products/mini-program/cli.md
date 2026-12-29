@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/cli
 api_type: Guide
-updated_at: 2026-12-28 18:30:56.945303
+updated_at: 2026-12-29 18:33:04.872648
 ---
 
 # CLI

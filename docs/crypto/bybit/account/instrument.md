@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/account/instrument
 api_type: Account
-updated_at: 2026-12-28 18:51:43.011069
+updated_at: 2026-12-29 18:56:15.162905
 ---
 
 # Get Account Instruments Info
@@ -124,13 +124,8 @@ list| array| Object
 >>> takerFeeRate| string| The taker fee rate during continues trading phase   
 >>> makerFeeRate| string| The maker fee rate during continues trading phase  
 >> skipCallAuction| boolean| `false`, `true` Whether the pre-market contract skips the call auction phase  
-> isPublicRpi| boolean| Indicates whether RPI quoting is enabled for this symbol.
-
-  * `true`: All users can submit RPI orders.
-  * `false`: RPI orders are disabled for this symbol, and no users can submit them.
-
-**Note:** The value may be delayed by up to 1 hour.  
-> myRpiPermission | boolean| **Deprecated** , and will always have the same value as `isPublicRpi`  
+> isPublicRpi| boolean| **Deprecated**  
+> myRpiPermission | boolean| **Deprecated**  
   
 Parameter| Type| Comments  
 ---|---|---  
@@ -163,19 +158,14 @@ relationship: stock_price = token_price / mutiplier; stock_qty = token_qty * mut
 >> maxOrderAmt| string| Maximum order amount, deprecated, no longer check `maxOrderAmt`, check `maxLimitOrderQty` and `maxMarketOrderQty` instead  
 >> maxLimitOrderQty| string| Maximum Limit order quantity   
 >> maxMarketOrderQty| string| Maximum Market order quantity   
->> postOnlyMaxLimitOrderSize | string| Maximum limit order size for Post-only and RPI orders   
+>> postOnlyMaxLimitOrderSize | string| Maximum limit order size for Post-only   
 > priceFilter| Object| Price attributes   
 >> tickSize| string| The step to increase/reduce order price   
 > riskParameters| Object| Risk parameters for limit order price, refer to [announcement](https://announcements.bybit.com/en/article/title-adjustments-to-bybit-s-spot-trading-limit-order-mechanism-blt786c0c5abf865983/)  
 >> priceLimitRatioX| string| Ratio X  
 >> priceLimitRatioY| string| Ratio Y  
-> isPublicRpi| boolean| Indicates whether RPI quoting is enabled for this symbol.
-
-  * `true`: All users can submit RPI orders.
-  * `false`: RPI orders are disabled for this symbol, and no users can submit them.
-
-**Note:** The value may be delayed by up to 1 hour.  
-> myRpiPermission | boolean| **Deprecated** , and will always have the same value as `isPublicRpi`  
+> isPublicRpi| boolean| **deprecated**  
+> myRpiPermission | boolean| **Deprecated**  
   
 * * *
 
@@ -466,13 +456,8 @@ list| array| Object
 >>> takerFeeRate| string| 連續競價期間的吃單成交手續費率  
 >>> makerFeeRate| string| 連續競價期間的掛單成交手續費率  
 >> skipCallAuction| boolean| `false`, `true` 是否跳過集合競價階段  
-> isPublicRpi| boolean| 表示該symbol是否支持RPI報價
-
-  * `true`: 所有用戶均可發送RPI報價
-  * `false`: 該symbol不支持RPI，所有用戶都無法發送RPI訂單
-
-**注意:** 值的更新可能有1小時的延遲  
-> myRpiPermission | boolean| **廢棄** , 值總是和`isPublicRpi`保持一致  
+> isPublicRpi| boolean| **已廢棄**  
+> myRpiPermission | boolean| **已廢棄**  
   
 參數| 類型| 說明  
 ---|---|---  
@@ -505,19 +490,14 @@ list| array| Object
 >> maxOrderAmt| string| 單筆訂單最大訂單額, 已廢棄, 不再檢查 `maxOrderAmt`，而是檢查 `maxLimitOrderQty` 和 `maxMarketOrderQty`  
 >> maxLimitOrderQty| string| 單筆限價訂單最大下單量   
 >> maxMarketOrderQty| string| 單筆市價訂單最大下單量   
->> postOnlyMaxLimitOrderSize | string| 被動委託(Post-Only)與零售價格優化(RPI)的最大限價單規模  
+>> postOnlyMaxLimitOrderSize | string| 被動委託(Post-Only)的最大限價單規模  
 > priceFilter| Object| 價格屬性   
 >> tickSize| string| 修改訂單的步長   
 > riskParameters| Object| 限價單價格風控參數, 參讀該[公告內容](https://announcements.bybit.com/zh-TW/article/title-adjustments-to-bybit-s-spot-trading-limit-order-mechanism-blt786c0c5abf865983/)  
 >> priceLimitRatioX| string| 參數 X  
 >> priceLimitRatioY| string| 參數 Y  
-> isPublicRpi| boolean| 表示該symbol是否支持RPI報價
-
-  * `true`: 所有用戶均可發送RPI報價
-  * `false`: 該symbol不支持RPI，所有用戶都無法發送RPI訂單
-
-**注意:** 值的更新可能有1小時的延遲  
-> myRpiPermission | boolean| **廢棄** , 值總是和`isPublicRpi`保持一致  
+> isPublicRpi| boolean| **已廢棄**  
+> myRpiPermission | boolean| **已廢棄**  
   
 * * *
 

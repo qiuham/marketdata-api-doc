@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/transfer/transferable-coin
 api_type: REST
-updated_at: 2026-12-28 18:52:30.887893
+updated_at: 2026-12-29 18:56:49.079106
 ---
 
 # Get Transferable Coin

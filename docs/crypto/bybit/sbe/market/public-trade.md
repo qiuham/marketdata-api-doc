@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/sbe/market/public-trade
 api_type: Market Data
-updated_at: 2026-12-28 18:55:11.074124
+updated_at: 2026-12-29 18:58:40.085177
 ---
 
 # SBE Public Trade Integration
@@ -77,7 +77,7 @@ size (3)| int64| Apply sizeExponent. Display ask size = `size × 10^sizeExponent
 seq (4)| int64| Cross sequence id  
 side (5)| SideType(uint8)| Side of taker  
 isBlockTrade (6)| BoolEnum(uint8)| IsBlockTrade(0 = not blockTrade, 1 = blockTrade)  
-isRPI (7)| BoolEnum(uint8)| IsRPI (0 = not RPI, 1 = RPI)  
+isRPI (7)| BoolEnum(uint8)| **Deprecated**  
 execId (100)| varString8| Trade ID  
   
 #### SideType
@@ -561,7 +561,7 @@ size(3)| int64| 套用 sizeExponent。顯示數量 = `size × 10^sizeExponent`�
 seq(4)| int64| 撮合序列 ID  
 side(5)| SideType(uint8)| taker單方向  
 isBlockTrade(6)| BoolEnum(uint8)| 是否為大宗交易(0 = 非 blockTrade,1 = blockTrade)  
-isRPI(7)| BoolEnum(uint8)| 是否為 RPI(0 = 非 RPI,1 = RPI)  
+isRPI(7)| BoolEnum(uint8)| **已廢棄**  
 execId(100)| varString8| 成交 ID  
   
 #### SideType

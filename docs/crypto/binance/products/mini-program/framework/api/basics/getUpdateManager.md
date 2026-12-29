@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/basics/getUpdateManager
 api_type: Guide
-updated_at: 2026-12-28 18:46:22.604915
+updated_at: 2026-12-29 18:50:47.043246
 ---
 
 # bn.getUpdateManager

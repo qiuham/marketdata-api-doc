@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/futures/ws/en
 api_type: WebSocket
-updated_at: 2026-12-28 19:02:44.985777
+updated_at: 2026-12-29 19:05:06.120961
 ---
 
 # Gate Futures WebSocket v4.0.0
@@ -54,6 +54,10 @@ WARNING
 If you use old server urls(`wss://fx-ws.gateio.ws/v4/ws` or `wss://fx-ws-testnet.gateio.ws/v4/ws`), we will use BTC contract for you.
 
 ##  Changelog
+
+2026-12-29
+
+  * Added subscription and update examples for the public Rpi Best ask/bid channel (`futures.rpi_bbo`).
 
 2026-12-04
 
@@ -816,7 +820,7 @@ Every enabled connection receives these fields, whether or not the user is OMS 3
 Public channelsChannel | Kept | Added  
 ---|---|---  
 `futures.trades` | `create_time`, `create_time_ms` | `create_time_us`  
-`futures.order_book`, `futures.order_book_update`, `futures.obu`, `futures.rpi_order_book`, `futures.rpi_obu`, `futures.book_ticker` | `t` (milliseconds) | `t_us`  
+`futures.order_book`, `futures.order_book_update`, `futures.obu`, `futures.rpi_order_book`, `futures.rpi_obu`, `futures.book_ticker`, `futures.rpi_bbo` | `t` (milliseconds) | `t_us`  
 `futures.tickers` | `t` (milliseconds) | `t_us`  
 `futures.candlesticks` | `t` (seconds) | `t_us`  
 `futures.public_liquidates` | `time`, `time_ms` | `time_us`  
@@ -1048,6 +1052,7 @@ Channel | Description
 `futures.rpi_order_book` | RPI order book (depth)  
 `futures.order_book_update` | Order book incremental updates  
 `futures.book_ticker` | Best bid/offer (BBO)  
+`futures.rpi_bbo` | Rpi Best ask/bid  
 `futures.obu` | Order book updates (OBU)  
 `futures.rpi_obu` | RPI order book updates (OBU)  
 `futures.candlesticks` | Candlesticks  
@@ -2316,6 +2321,10 @@ Public RPI channel. It uses `all` to push a limited-level order book snapshot. P
 
 Push best bid and ask in real-time.
 
+  * `futures.rpi_bbo`
+
+Rpi Best ask/bid provides the best bid and ask prices and sizes on the RPI order book.
+
   * `futures.order_book_update`
 
 Push order book change with user-specified update frequency.
@@ -3238,6 +3247,380 @@ The above command returns JSON structured like this:
       "result": {
         "status": "success"
       }
+    }
+    
+
+##  Rpi Best ask/bid
+
+`futures.rpi_bbo`
+
+Pushes the best bid and ask prices and corresponding sizes on the RPI order book. This is a public channel.
+
+Quotes may differ from `futures.book_ticker`.
+
+**Update speed:** Typically `10ms` for JSON and PB and `200µs` for SBE. A new quote is sent immediately if a full interval has elapsed since the last push.
+
+**Drop policy:** Only the latest pending quote is kept for each contract. Intermediate updates are discarded, as are quotes whose update ID (`u`) is less than or equal to the highest ID already received for that contract. No message is sent if there is no new quote. Update IDs may have gaps.
+
+SBE reuses the `bbo` template (templateId=`1`). The `channel` field in the frame is `futures.rpi_bbo`. SBE sends updates only when both sides have quotes.
+
+In PB v1, read the `rpi_bbo` field (number `108`) of `WsEnvelope` as a `BookTicker`. On a one-sided book, the price and size mantissas for the missing side are omitted.
+
+###  Rpi Best ask/bid subscription
+
+Subscribe `to the best bid and ask on the RPI order book.`
+
+####  Request
+
+  * channel
+
+`futures.rpi_bbo`
+
+  * event
+
+`subscribe`
+
+  * params
+
+RequestName | Type | Required | Description  
+---|---|---|---  
+`payload` | `Array[String]` | Required | List of contract names  
+  
+Code example
+    
+    
+    import time
+    import json
+    
+    # pip install websocket_client
+    from websocket import create_connection
+    
+    ws = create_connection("wss://fx-ws.gateio.ws/v4/ws/usdt")
+    ws.send(json.dumps({
+        "time": int(time.time()),
+        "id": 1001,
+        "channel": "futures.rpi_bbo",
+        "event": "subscribe",
+        "payload": ["BTC_USDT", "ETH_USDT"]
+    }))
+    print(ws.recv())
+    
+
+Code example
+    
+    
+    import time
+    import json
+    
+    # pip install websocket_client
+    from websocket import create_connection
+    
+    ws = create_connection("wss://fx-ws.gateio.ws/v4/ws/usdt", header={"timeUnit": "microsecond", "X-Gate-Size-Decimal": "1"})
+    ws.send(json.dumps({
+        "time": int(time.time()),
+        "id": 1001,
+        "channel": "futures.rpi_bbo",
+        "event": "subscribe",
+        "payload": ["BTC_USDT", "ETH_USDT"]
+    }))
+    print(ws.recv())
+    
+
+Code example
+    
+    
+    package main
+    
+    import (
+    	"encoding/json"
+    	"fmt"
+    	"log"
+    	"time"
+    
+    	"github.com/gorilla/websocket"
+    )
+    
+    func main() {
+    	url := "wss://fx-ws.gateio.ws/v4/ws/usdt"
+    	conn, _, err := websocket.DefaultDialer.Dial(url, nil)
+    	if err != nil {
+    		log.Fatal("dial error:", err)
+    	}
+    	defer conn.Close()
+    
+    	subscribe := map[string]interface{}{
+    		"time":    time.Now().Unix(),
+    		"id":      1001,
+    		"channel": "futures.rpi_bbo",
+    		"event":   "subscribe",
+    		"payload": []string{"BTC_USDT", "ETH_USDT"},
+    	}
+    
+    	msg, err := json.Marshal(subscribe)
+    	if err != nil {
+    		log.Fatal("json marshal error:", err)
+    	}
+    
+    	err = conn.WriteMessage(websocket.TextMessage, msg)
+    	if err != nil {
+    		log.Fatal("write message error:", err)
+    	}
+    
+    	_, message, err := conn.ReadMessage()
+    	if err != nil {
+    		log.Fatal("read message error:", err)
+    	}
+    	fmt.Println(string(message))
+    }
+    
+
+Code example
+    
+    
+    package main
+    
+    import (
+    	"encoding/json"
+    	"fmt"
+    	"log"
+    	"net/http"
+    	"time"
+    
+    	"github.com/gorilla/websocket"
+    )
+    
+    func main() {
+    	url := "wss://fx-ws.gateio.ws/v4/ws/usdt"
+    	conn, _, err := websocket.DefaultDialer.Dial(url, http.Header{"timeUnit": []string{"microsecond"}, "X-Gate-Size-Decimal": []string{"1"}})
+    	if err != nil {
+    		log.Fatal("dial error:", err)
+    	}
+    	defer conn.Close()
+    
+    	subscribe := map[string]interface{}{
+    		"time":    time.Now().Unix(),
+    		"id":      1001,
+    		"channel": "futures.rpi_bbo",
+    		"event":   "subscribe",
+    		"payload": []string{"BTC_USDT", "ETH_USDT"},
+    	}
+    
+    	msg, err := json.Marshal(subscribe)
+    	if err != nil {
+    		log.Fatal("json marshal error:", err)
+    	}
+    
+    	err = conn.WriteMessage(websocket.TextMessage, msg)
+    	if err != nil {
+    		log.Fatal("write message error:", err)
+    	}
+    
+    	_, message, err := conn.ReadMessage()
+    	if err != nil {
+    		log.Fatal("read message error:", err)
+    	}
+    	fmt.Println(string(message))
+    }
+    
+
+The command above returns JSON structured like this:
+    
+    
+    {
+      "time": 1780000000,
+      "time_ms": 1780000000050,
+      "id": 1001,
+      "channel": "futures.rpi_bbo",
+      "event": "subscribe",
+      "payload": ["BTC_USDT", "ETH_USDT"],
+      "result": {
+        "status": "success"
+      }
+    }
+    
+
+###  Rpi Best ask/bid notification
+
+**Rpi Best ask/bid notification**
+
+####  Notification parameters
+
+  * channel
+
+`futures.rpi_bbo`
+
+  * event
+
+`update`
+
+  * params
+
+Notification parametersName | Type | Description  
+---|---|---  
+`result` | object | Best bid and ask on the RPI order book  
+»`t` | Integer | Book ticker generated timestamp in milliseconds  
+»`t_us` | Integer | Same as the `t` field, microsecond precision  
+»`u` | Integer | Order book update ID  
+»`s` | String | Contract name  
+»`b` | String | Best bid price  
+»`B` | String/Integer | Best bid size  
+»`a` | String | Best ask price  
+»`A` | String/Integer | Best ask size  
+  
+Sizes are in contracts. By default, `B` and `A` are integers with any fractional part truncated. To receive decimal strings with the full size, set `X-Gate-Size-Decimal: 1` during the handshake.
+
+On a one-sided book, the missing price is `""`. The corresponding size is omitted by default and is `""` in decimal mode.
+    
+    
+    {
+      "time": 1780000000,
+      "time_ms": 1780000000126,
+      "channel": "futures.rpi_bbo",
+      "event": "update",
+      "result": {
+        "t": 1780000000123,
+        "u": 48733182,
+        "s": "BTC_USDT",
+        "b": "96500.10",
+        "B": 17,
+        "a": "96500.20",
+        "A": 23
+      }
+    }
+    
+
+With the request header `timeUnit: microsecond`, microsecond fields are added alongside the original fields.
+
+`futures.rpi_bbo`
+    
+    
+    from websocket import create_connection
+    
+    ws = create_connection("wss://fx-ws.gateio.ws/v4/ws/usdt", header={"timeUnit": "microsecond", "X-Gate-Size-Decimal": "1"})
+    
+    
+    
+    {
+      "time": 1780000000,
+      "time_ms": 1780000000126,
+      "time_us": 1780000000126789,
+      "channel": "futures.rpi_bbo",
+      "event": "update",
+      "result": {
+        "t": 1780000000123,
+        "t_us": 1780000000123456,
+        "u": 48733182,
+        "s": "BTC_USDT",
+        "b": "96500.10",
+        "B": "17.25",
+        "a": "96500.20",
+        "A": "23.875"
+      }
+    }
+    
+
+With the request header `timeUnit: microsecond`, microsecond fields are added alongside the original fields.
+
+`futures.rpi_bbo`
+    
+    
+    conn, _, err := websocket.DefaultDialer.Dial(
+    	"wss://fx-ws.gateio.ws/v4/ws/usdt",
+    	http.Header{"timeUnit": []string{"microsecond"}, "X-Gate-Size-Decimal": []string{"1"}},
+    )
+    
+    
+    
+    {
+      "time": 1780000000,
+      "time_ms": 1780000000126,
+      "time_us": 1780000000126789,
+      "channel": "futures.rpi_bbo",
+      "event": "update",
+      "result": {
+        "t": 1780000000123,
+        "t_us": 1780000000123456,
+        "u": 48733182,
+        "s": "BTC_USDT",
+        "b": "96500.10",
+        "B": "17.25",
+        "a": "96500.20",
+        "A": "23.875"
+      }
+    }
+    
+
+###  Rpi Best ask/bid unsubscription
+
+Unsubscribe `from the best bid and ask on the RPI order book for a contract.`
+
+####  Request
+
+  * channel
+
+`futures.rpi_bbo`
+
+  * event
+
+`unsubscribe`
+
+  * params
+
+Send the request on the same connection. `payload` lists the contract names to unsubscribe from.
+
+Code example
+    
+    
+    ws.send(json.dumps({
+        "time": int(time.time()),
+        "id": 1002,
+        "channel": "futures.rpi_bbo",
+        "event": "unsubscribe",
+        "payload": ["BTC_USDT"]
+    }))
+    print(ws.recv())
+    
+
+Code example
+    
+    
+    ws.send(json.dumps({
+        "time": int(time.time()),
+        "id": 1002,
+        "channel": "futures.rpi_bbo",
+        "event": "unsubscribe",
+        "payload": ["BTC_USDT"]
+    }))
+    print(ws.recv())
+    
+
+Code example
+    
+    
+    err = conn.WriteJSON(map[string]interface{}{
+    	"time":    time.Now().Unix(),
+    	"id":      1002,
+    	"channel": "futures.rpi_bbo",
+    	"event":   "unsubscribe",
+    	"payload": []string{"BTC_USDT"},
+    })
+    if err != nil {
+    	log.Fatal("write message error:", err)
+    }
+    
+
+Code example
+    
+    
+    err = conn.WriteJSON(map[string]interface{}{
+    	"time":    time.Now().Unix(),
+    	"id":      1002,
+    	"channel": "futures.rpi_bbo",
+    	"event":   "unsubscribe",
+    	"payload": []string{"BTC_USDT"},
+    })
+    if err != nil {
+    	log.Fatal("write message error:", err)
     }
     
 
@@ -17772,4 +18155,4 @@ Order status notification example
     }
     
 
-Last Updated: 12/4/2026, 6:24:45 AM
+Last Updated: 12/29/2026, 9:33:08 AM

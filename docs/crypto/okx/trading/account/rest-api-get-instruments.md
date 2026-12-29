@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-get-instruments
 anchor_id: trading-account-rest-api-get-instruments
 api_type: REST
-updated_at: 2026-12-28 19:03:25.219546
+updated_at: 2026-12-29 19:05:39.433063
 ---
 
 # Get instruments
@@ -203,6 +203,7 @@ rpi | String | RPI maker permission.
 A `1`/`2` value does not imply RPI liquidity is present.  
 expTime | String | Expiry time   
 Applicable to `SPOT`/`MARGIN`/`FUTURES`/`SWAP`/`OPTION`. For `FUTURES`/`OPTION`, it is natural delivery/exercise time. It is the instrument offline time when there is `SPOT/MARGIN/FUTURES/SWAP/` manual offline. Update once change.  
+For `MARGIN`, this field indicates the estimated start of delisting (the start of the announced delisting window). The actual completion time may vary.  
 lever | String | Max Leverage,   
 Not applicable to `SPOT`, `OPTION`  
 tickSz | String | Tick size, e.g. `0.0001`.  
@@ -481,6 +482,7 @@ rpi | String | RPI 做市商权限。
 `1`/`2` 不代表当前存在 RPI 流动性。  
 expTime | String | 产品下线时间  
 适用于`币币/杠杆/交割/永续/期权`，对于 `交割/期权`，为交割/行权日期；亦可以为产品下线时间，有变动就会推送。  
+对于`杠杆`，该字段表示预计下线开始时间（即公告中下线时间段的起始时间），实际下线完成时间可能因执行情况而有所不同。  
 lever | String | 该`instId`支持的最大杠杆倍数，不适用于`币币`、`期权`  
 tickSz | String | 下单价格精度，如 `0.0001`。  
 对于 `OPTION`/`EVENTS`，该值为 tick band 中的最小 tickSz。如需获取各价格区间的精确 tickSz，请使用"获取期权价格梯度"接口并传入对应的 `instType` 参数。  

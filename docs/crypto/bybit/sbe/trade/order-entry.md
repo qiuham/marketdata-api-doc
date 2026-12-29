@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/sbe/trade/order-entry
 api_type: Trading
-updated_at: 2026-12-28 18:55:14.135527
+updated_at: 2026-12-29 18:58:42.948492
 ---
 
 # SBE Order Entry Integration
@@ -230,7 +230,7 @@ Enum| Values (uint8)
 `CategoryType`| 0=UNKNOWN, 1=SPOT, 2=LINEAR, 3=INVERSE, 4=OPTION, 254=NON_REPRESENTABLE  
 `SideType`| 0=UNKNOWN, 1=BUY, 2=SELL, 254=NON_REPRESENTABLE  
 `OrderType`| 0=UNKNOWN, 1=MARKET, 2=LIMIT, 254=NON_REPRESENTABLE  
-`TimeInForceType`| 0=UNKNOWN, 1=GTC, 2=POST_ONLY, 3=IOC, 4=FOK, 5=RPI, 254=NON_REPRESENTABLE  
+`TimeInForceType`| 0=UNKNOWN, 1=GTC, 2=POST_ONLY, 3=IOC, 4=FOK, 254=NON_REPRESENTABLE  
 `PositionIdxType`| 0=ONE_WAY, 1=HEDGE_BUY, 2=HEDGE_SELL, 253=UNKNOWN, 254=NON_REPRESENTABLE  
 `MarketUnitType`| 0=UNKNOWN, 1=BASE_COIN, 2=QUOTE_COIN, 254=NON_REPRESENTABLE  
 `SmpType`| 0=UNKNOWN, 1=CANCEL_TAKER, 2=CANCEL_MAKER, 3=CANCEL_BOTH, 254=NON_REPRESENTABLE  
@@ -281,7 +281,7 @@ ID| Field| Type| Size (bytes)| Description
 6| qty| Decimal64| 9| Order quantity  
 7| price| Decimal64| 9| Order price; set mantissa=0 for MARKET orders  
 8| orderLinkId| char[64]| 64| Client order ID (null-padded)  
-9| timeInForce| TimeInForceType| 1| 1=GTC, 2=POST_ONLY, 3=IOC, 4=FOK, 5=RPI  
+9| timeInForce| TimeInForceType| 1| 1=GTC, 2=POST_ONLY, 3=IOC, 4=FOK  
 10| positionIdx| PositionIdxType| 1| 0=ONE_WAY, 1=HEDGE_BUY, 2=HEDGE_SELL  
 11| marketUnit| MarketUnitType| 1| 1=BASE_COIN, 2=QUOTE_COIN  
 12| isLeverage| BoolEnum| 1| 0=FALSE, 1=TRUE  
@@ -289,7 +289,7 @@ ID| Field| Type| Size (bytes)| Description
 14| closeOnTrigger| BoolEnum| 1| 0=FALSE, 1=TRUE  
 15| mmp| BoolEnum| 1| Market Maker Protection  
 16| smpType| SmpType| 1| 0=UNKNOWN, 1=CANCEL_TAKER, 2=CANCEL_MAKER, 3=CANCEL_BOTH  
-17| rpiTakerAccess| BoolEnum| 1| 0=FALSE, 1=TRUE; added in schema version 2; Supported order combinations: (1) `orderType=Market`; (2) `orderType=Limit` with `timeInForce=IOC` or `FOK`. See [announcement](https://announcements.bybit.com/en/article/rpi-liquidity-now-available-to-api-taker-orders-bltb943887bfa4c4d17/)  
+17| rpiTakerAccess| BoolEnum| 1| **Deprecated**  
   
 #### `CreateOrderRespV5` (id=6, blockLength=364)
 
@@ -344,7 +344,7 @@ ID| Field| Type| Size (bytes)| Description
 4| qty| Decimal64| 9| Order quantity  
 5| price| Decimal64| 9| Order price  
 6| orderLinkId| char[64]| 64| Client order ID  
-7| timeInForce| TimeInForceType| 1| 1=GTC, 2=POST_ONLY, 3=IOC, 4=FOK, 5=RPI  
+7| timeInForce| TimeInForceType| 1| 1=GTC, 2=POST_ONLY, 3=IOC, 4=FOK  
 8| positionIdx| PositionIdxType| 1| Position mode  
 9| marketUnit| MarketUnitType| 1| 1=BASE_COIN, 2=QUOTE_COIN  
 10| isLeverage| BoolEnum| 1| 0=FALSE, 1=TRUE  
@@ -1035,7 +1035,7 @@ Enum| Values (uint8)
 `CategoryType`| 0=UNKNOWN, 1=SPOT, 2=LINEAR, 3=INVERSE, 4=OPTION, 254=NON_REPRESENTABLE  
 `SideType`| 0=UNKNOWN, 1=BUY, 2=SELL, 254=NON_REPRESENTABLE  
 `OrderType`| 0=UNKNOWN, 1=MARKET, 2=LIMIT, 254=NON_REPRESENTABLE  
-`TimeInForceType`| 0=UNKNOWN, 1=GTC, 2=POST_ONLY, 3=IOC, 4=FOK, 5=RPI, 254=NON_REPRESENTABLE  
+`TimeInForceType`| 0=UNKNOWN, 1=GTC, 2=POST_ONLY, 3=IOC, 4=FOK, 254=NON_REPRESENTABLE  
 `PositionIdxType`| 0=ONE_WAY, 1=HEDGE_BUY, 2=HEDGE_SELL, 253=UNKNOWN, 254=NON_REPRESENTABLE  
 `MarketUnitType`| 0=UNKNOWN, 1=BASE_COIN, 2=QUOTE_COIN, 254=NON_REPRESENTABLE  
 `SmpType`| 0=UNKNOWN, 1=CANCEL_TAKER, 2=CANCEL_MAKER, 3=CANCEL_BOTH, 254=NON_REPRESENTABLE  
@@ -1086,7 +1086,7 @@ ID| Field| Type| Size (bytes)| Description
 6| qty| Decimal64| 9| 訂單數量 Order quantity  
 7| price| Decimal64| 9| 訂單價格; MARKET 單設 mantissa=0 Order price; set mantissa=0 for MARKET orders  
 8| orderLinkId| char[64]| 64| 客戶端訂單 ID (補 null) Client order ID (null-padded)  
-9| timeInForce| TimeInForceType| 1| 1=GTC, 2=POST_ONLY, 3=IOC, 4=FOK, 5=RPI  
+9| timeInForce| TimeInForceType| 1| 1=GTC, 2=POST_ONLY, 3=IOC, 4=FOK  
 10| positionIdx| PositionIdxType| 1| 0=ONE_WAY, 1=HEDGE_BUY, 2=HEDGE_SELL  
 11| marketUnit| MarketUnitType| 1| 1=BASE_COIN, 2=QUOTE_COIN  
 12| isLeverage| BoolEnum| 1| 0=FALSE, 1=TRUE  
@@ -1094,7 +1094,7 @@ ID| Field| Type| Size (bytes)| Description
 14| closeOnTrigger| BoolEnum| 1| 0=FALSE, 1=TRUE  
 15| mmp| BoolEnum| 1| 造市商保護 Market Maker Protection  
 16| smpType| SmpType| 1| 0=UNKNOWN, 1=CANCEL_TAKER, 2=CANCEL_MAKER, 3=CANCEL_BOTH  
-17| rpiTakerAccess| BoolEnum| 1| 0=FALSE, 1=TRUE；schema version 2 新增；支持的訂單組合：(1) `orderType=Market`；(2) `orderType=Limit` 且 `timeInForce=IOC` 或 `FOK`。相關[公告](https://announcements.bybit.com/en/article/rpi-liquidity-now-available-to-api-taker-orders-bltb943887bfa4c4d17/)  
+17| rpiTakerAccess| BoolEnum| 1| **已廢棄**  
   
 #### `CreateOrderRespV5` (id=6, blockLength=364)
 
@@ -1149,7 +1149,7 @@ ID| Field| Type| Size (bytes)| Description
 4| qty| Decimal64| 9| 訂單數量 Order quantity  
 5| price| Decimal64| 9| 訂單價格 Order price  
 6| orderLinkId| char[64]| 64| 客戶端訂單 ID Client order ID  
-7| timeInForce| TimeInForceType| 1| 1=GTC, 2=POST_ONLY, 3=IOC, 4=FOK, 5=RPI  
+7| timeInForce| TimeInForceType| 1| 1=GTC, 2=POST_ONLY, 3=IOC, 4=FOK  
 8| positionIdx| PositionIdxType| 1| 倉位模式 Position mode  
 9| marketUnit| MarketUnitType| 1| 1=BASE_COIN, 2=QUOTE_COIN  
 10| isLeverage| BoolEnum| 1| 0=FALSE, 1=TRUE  

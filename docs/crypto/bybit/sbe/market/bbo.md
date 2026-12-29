@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/sbe/market/bbo
 api_type: Market Data
-updated_at: 2026-12-28 18:55:10.811418
+updated_at: 2026-12-29 18:58:39.829358
 ---
 
 # SBE BBO Integration
@@ -120,12 +120,12 @@ ID| Field| Type| Description
 4| u| int64| Update ID  
 5| askNormalPrice| int64| Best ask price mantissa  
 6| askNormalSize| int64| Best ask size (normal) mantissa  
-7| askRpiPrice| int64| Best RPI ask price mantissa  
-8| askRpiSize| int64| Best RPI ask size mantissa  
+7| askRpiPrice| int64| **Deprecated**  
+8| askRpiSize| int64| **Deprecated**  
 9| bidNormalPrice| int64| Best bid price mantissa  
 10| bidNormalSize| int64| Best bid size (normal) mantissa  
-11| bidRpiPrice| int64| Best bid price (RPI) mantissa  
-12| bidRpiSize| int64| Best bid size (RPI) mantissa  
+11| bidRpiPrice| int64| **Deprecated**  
+12| bidRpiSize| int64| **Deprecated**  
 13| priceExponent| int8| Price exponent  
 14| sizeExponent| int8| Size exponent  
 55| symbol| varStr| Trading pair (e.g., `BTCUSDT`)  
@@ -140,8 +140,8 @@ Field| Definition
 ---|---  
 askNormalPrice| No RPI order best ask price  
 askNormalSize| No RPI order best ask size  
-askRpiPrice| RPI order best ask price  
-askRpiSize| RPI order best ask size  
+askRpiPrice| **Deprecated**  
+askRpiSize| **Deprecated**  
   
 The current logic might result in:
 
@@ -580,12 +580,12 @@ ID| Field| Type| Description
 4| u| int64| 更新 ID Update ID  
 5| askNormalPrice| int64| 最佳賣價 mantissa Best ask price mantissa  
 6| askNormalSize| int64| 最佳賣量 (normal) mantissa Best ask size (normal) mantissa  
-7| askRpiPrice| int64| 最佳 RPI 賣價 mantissa Best RPI ask price mantissa  
-8| askRpiSize| int64| 最佳 RPI 賣量 mantissa Best RPI ask size mantissa  
+7| askRpiPrice| int64| **已廢棄**  
+8| askRpiSize| int64| **已廢棄**  
 9| bidNormalPrice| int64| 最佳買價 mantissa Best bid price mantissa  
 10| bidNormalSize| int64| 最佳買量 (normal) mantissa Best bid size (normal) mantissa  
-11| bidRpiPrice| int64| 最佳買價 (RPI) mantissa Best bid price (RPI) mantissa  
-12| bidRpiSize| int64| 最佳買量 (RPI) mantissa Best bid size (RPI) mantissa  
+11| bidRpiPrice| int64| **已廢棄**  
+12| bidRpiSize| int64| **已廢棄**  
 13| priceExponent| int8| 價格 exponent Price exponent  
 14| sizeExponent| int8| 數量 exponent Size exponent  
 55| symbol| varStr| 交易對 (例如 `BTCUSDT`) Trading pair (e.g., `BTCUSDT`)  
@@ -598,8 +598,8 @@ Field| Definition
 ---|---  
 askNormalPrice| 無 RPI 訂單的最佳賣價 No RPI order best ask price  
 askNormalSize| 無 RPI 訂單的最佳賣量 No RPI order best ask size  
-askRpiPrice| RPI 訂單的最佳賣價 RPI order best ask price  
-askRpiSize| RPI 訂單的最佳賣量 RPI order best ask size  
+askRpiPrice| **已廢棄**  
+askRpiSize| **已廢棄**  
   
 目前的邏輯可能出現以下狀況:
 

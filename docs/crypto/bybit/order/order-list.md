@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/order/order-list
 api_type: Trading
-updated_at: 2026-12-28 18:54:37.999556
+updated_at: 2026-12-29 18:58:18.161338
 ---
 
 # Get Order History
@@ -94,6 +94,7 @@ list| array| Object
   * `linear`, `spot`: Deprecated. Use `cumFeeDetail` instead.
 
   
+> optionTaxMarkupFee| string| Option order tax markup fee amount as a decimal string, e.g., `"0.12345678"`. Returned only for `category=option` when a tax markup fee is recorded. A recorded zero amount is returned as `"0"`.  
 > [timeInForce](/docs/v5/enum#timeinforce)| string| Time in force  
 > [orderType](/docs/v5/enum#ordertype)| string| Order type. `Market`,`Limit`. For TP/SL orders, is the order type after the order was triggered 
 
@@ -132,8 +133,8 @@ list| array| Object
   * `linear`, `spot`: Cumulative trading fee details instead of `cumExecFee`
 
   
-> rpiTakerAccess| boolean| Whether the order has matched with an RPI order as the counterparty. `true`: the counterparty is an RPI order, `false`: the counterparty is not an RPI order.  
-> rpiMatchedQty| string| Cumulative quantity matched against RPI orders as the counterparty.  
+> rpiTakerAccess| boolean| **Deprecated**  
+> rpiMatchedQty| string| **Deprecated**  
 nextPageCursor| string| Refer to the `cursor` request parameter  
 [](/docs/api-explorer/v5/trade/order-list)
 
@@ -373,6 +374,7 @@ list| array| Object
   * `linear`, `spot`: 已棄用. 用`cumFeeDetail`替代.
 
   
+> optionTaxMarkupFee| string| 期權訂單的稅費加價金額，以十進位字串表示，例如 `"0.12345678"`。僅在 `category=option` 且有稅費加價紀錄時返回。若記錄的金額為零，則返回 `"0"`。  
 > [timeInForce](/docs/zh-TW/v5/enum#timeinforce)| string| 執行策略  
 > [orderType](/docs/zh-TW/v5/enum#ordertype)| string| 訂單類型. `Market`,`Limit`. 對於止盈止損單, 則表示為觸發後的訂單類型  
 > [stopOrderType](/docs/zh-TW/v5/enum#stopordertype)| string| 條件單類型  
@@ -404,8 +406,8 @@ list| array| Object
 > updatedTime| string| 訂單更新的時間戳 (毫秒)  
 > extraFees| string| 交易費率。目前，僅針對kyc=Indian用戶或在印尼網站的現貨訂單或在歐盟站的現貨法定貨幣訂單返回此數據。在其他情況下，傳回空字串。字段枚舉: [feeType](/docs/zh-TW/v5/enum#extrafeesfeetype), [subFeeType](/docs/zh-TW/v5/enum#extrafeessubfeetype)  
 > cumFeeDetail| json| `linear`, `spot`: 累積交易費詳情, 替代`cumExecFee`  
-> rpiTakerAccess| boolean| 訂單的交易對手方是否為RPI訂單。`true`: 交易對手方為RPI訂單, `false`: 交易對手方非RPI訂單。  
-> rpiMatchedQty| string| 與RPI訂單作為交易對手方的累計成交數量。  
+> rpiTakerAccess| boolean| **已廢棄**  
+> rpiMatchedQty| string| **已廢棄**  
 [](/docs/zh-TW/api-explorer/v5/trade/order-list)
 
 * * *

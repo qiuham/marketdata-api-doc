@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/market/fee-group-info
 api_type: Market Data
-updated_at: 2026-12-28 18:54:05.548246
+updated_at: 2026-12-29 18:57:54.640608
 ---
 
 # Get Fee Group Structure
@@ -53,7 +53,7 @@ list| array| List of fee group objects
 >> marketMaker| array| Market Maker-level fee structures  
 >>> level| string| Market Maker level name. `MM 1`, `MM 2`, `MM 3`  
 >>> makerRebate| string| Maker rebate fee rate  
->>> rpiMakerRebate| string| Maker rebate fee rate for RPI orders  
+>>> rpiMakerRebate| string| **Deprecated**  
 > updateTime| string| Latest data update timestamp (ms)  
   
 * * *
@@ -1567,7 +1567,7 @@ list| array| Object
 >> marketMaker| array| 做市商等級費率結構  
 >>> level| string| 做市商等級名稱, `MM 1`, `MM 2`, `MM 3`  
 >>> makerRebate| string| 掛單返佣率  
->>> rpiMakerRebate| string| RPI掛單返佣率  
+>>> rpiMakerRebate| string| **已廢棄**  
 > updateTime| string| 數據最近更新的時間戳 (毫秒)  
   
 * * *

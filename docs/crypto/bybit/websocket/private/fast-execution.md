@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/websocket/private/fast-execution
 api_type: WebSocket
-updated_at: 2026-12-28 18:55:41.170968
+updated_at: 2026-12-29 18:59:04.071443
 ---
 
 # Fast Execution

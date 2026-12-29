@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/change-log
 api_type: Changelog
-updated_at: 2026-12-28 18:35:27.287627
+updated_at: 2026-12-29 18:38:16.270640
 ---
 
 # Change Log

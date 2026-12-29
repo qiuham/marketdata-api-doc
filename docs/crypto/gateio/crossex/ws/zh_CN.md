@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/crossex/ws/zh_CN
 api_type: WebSocket
-updated_at: 2026-12-28 19:02:36.468505
+updated_at: 2026-12-29 19:04:57.440534
 ---
 
 # CrossEx WebSocket v1.0.0
@@ -20,6 +20,7 @@ CrossEx 提供简单而强大的 Websocket API，将交易状态集成到您的�
   * 线上地址： 
     * 公有行情：wss://api.gateio.ws/ws/crossex/public
     * 私有推送：wss://api.gateio.ws/ws/crossex
+    * 预测市场私有推送：wss://crossex-fund-api.gateio.ws/ws
   * 心跳：客户端应每 30 秒内发送一次协议层 Ping 帧。公有连接也接受内容为 `ping` 的文本帧并返回 `pong` 文本帧。私有连接另有应用层心跳。
   * 私有连接数量限制：每个 UID 和频道最多 20 个连接。
   * 公有连接限额按服务器配置执行。默认每 IP 最多 100 个连接、每 IP 每分钟最多 60 次操作、每个连接的每个频道最多订阅 1000 个交易对。
@@ -3854,4 +3855,4 @@ code 说明返回码 | 说明
 `1000117` | 订阅未能完成，可稍后重试  
 `1000119` | 股票和 ETF 不支持 `order_book_update`  
   
-Last Updated: 12/23/2026, 2:03:16 AM
+Last Updated: 12/28/2026, 7:18:17 AM

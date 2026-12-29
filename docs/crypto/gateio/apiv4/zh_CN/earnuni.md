@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN/earnuni
 api_type: Earn
-updated_at: 2026-12-28 19:02:00.657285
+updated_at: 2026-12-29 19:04:16.215208
 ---
 
 # EarnUni
@@ -1195,9 +1195,9 @@ WARNING
 
 #  模型
 
-##  PatchUniLend
+##  UniInterestRecord
 
-PatchUniLend
+派息记录
 
 类型 | 约束  
 ---|---  
@@ -1207,13 +1207,21 @@ object |
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-currency | string | Optional |  | 币种名称  
-min_rate | string | Optional |  | 最低小时利率。  
+status | integer | Optional | readOnly: true | 状态 0 - 失败 , 1 - 成功  
+currency | string | Optional | readOnly: true | 币种  
+actual_rate | string | Optional | readOnly: true | 真实利率  
+interest | string | Optional | readOnly: true | 利息  
+interest_status | string | Optional | readOnly: true | 利息状态; interest_dividend - 正常派息, interest_reinvest - 利息复投  
+create_time | integer(int64) | Optional | readOnly: true | 创建时间戳  
       
     
     {
+      "status": 0,
       "currency": "string",
-      "min_rate": "string"
+      "actual_rate": "string",
+      "interest": "string",
+      "interest_status": "string",
+      "create_time": 0
     }
     
     
@@ -1266,33 +1274,6 @@ interest_status | string | Optional | readOnly: true | 利息状态; interest_di
     {
       "currency": "string",
       "interest_status": "string"
-    }
-    
-    
-
-##  CreateUniLend
-
-创建理财或赎回
-
-类型 | 约束  
----|---  
-object | required: ["currency","amount","type"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-currency | string | Required |  | 币种名称  
-amount | string | Required |  | 投入理财池数量  
-type | string | Required | enum: ["lend","redeem"] | 操作类型 ; lend - 借出 ， redeem - 赎回  
-min_rate | string | Optional |  | 最小利率，如设置过高可能导致借出失败则该无法获得利息，借出时必填  
-      
-    
-    {
-      "currency": "string",
-      "amount": "string",
-      "type": "lend",
-      "min_rate": "string"
     }
     
     
@@ -1369,9 +1350,9 @@ create_time | integer(int64) | Optional | readOnly: true | 创建时间戳
     
     
 
-##  UniInterestRecord
+##  PatchUniLend
 
-派息记录
+PatchUniLend
 
 类型 | 约束  
 ---|---  
@@ -1381,21 +1362,40 @@ object |
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-status | integer | Optional | readOnly: true | 状态 0 - 失败 , 1 - 成功  
-currency | string | Optional | readOnly: true | 币种  
-actual_rate | string | Optional | readOnly: true | 真实利率  
-interest | string | Optional | readOnly: true | 利息  
-interest_status | string | Optional | readOnly: true | 利息状态; interest_dividend - 正常派息, interest_reinvest - 利息复投  
-create_time | integer(int64) | Optional | readOnly: true | 创建时间戳  
+currency | string | Optional |  | 币种名称  
+min_rate | string | Optional |  | 最低小时利率。  
       
     
     {
-      "status": 0,
       "currency": "string",
-      "actual_rate": "string",
-      "interest": "string",
-      "interest_status": "string",
-      "create_time": 0
+      "min_rate": "string"
+    }
+    
+    
+
+##  CreateUniLend
+
+创建理财或赎回
+
+类型 | 约束  
+---|---  
+object | required: ["currency","amount","type"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+currency | string | Required |  | 币种名称  
+amount | string | Required |  | 投入理财池数量  
+type | string | Required | enum: ["lend","redeem"] | 操作类型 ; lend - 借出 ， redeem - 赎回  
+min_rate | string | Optional |  | 最小利率，如设置过高可能导致借出失败则该无法获得利息，借出时必填  
+      
+    
+    {
+      "currency": "string",
+      "amount": "string",
+      "type": "lend",
+      "min_rate": "string"
     }
     
     

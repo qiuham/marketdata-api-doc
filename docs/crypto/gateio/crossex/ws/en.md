@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/crossex/ws/en
 api_type: WebSocket
-updated_at: 2026-12-28 19:02:34.580194
+updated_at: 2026-12-29 19:04:52.991012
 ---
 
 # CrossEx WebSocket v1.0.0
@@ -20,6 +20,7 @@ CrossEx provides a simple and powerful Websocket API to integrate trading status
   * Production: 
     * Public Market: wss://api.gateio.ws/ws/crossex/public
     * Private Push: wss://api.gateio.ws/ws/crossex
+    * Prediction Market Private Push: wss://crossex-fund-api.gateio.ws/ws
   * Heartbeat: Clients should send a protocol-level Ping frame at least once every 30 seconds. Public connections also accept a text frame containing `ping` and reply with a `pong` text frame. Private connections also support an application-level heartbeat.
   * Private connection limit: Up to 20 connections per UID and channel.
   * Public connection limits are configured on the server. By default, each IP can open up to 100 connections and perform up to 60 operations per minute. Each connection can subscribe to up to 1,000 trading pairs per channel.
@@ -3973,4 +3974,4 @@ When a public subscription or unsubscription fails, `result.status` is `failed`.
 `1000117` | The subscription did not complete. Retry later.  
 `1000119` | Stocks and ETFs do not support `order_book_update`.  
   
-Last Updated: 12/23/2026, 2:25:26 AM
+Last Updated: 12/28/2026, 8:09:41 AM

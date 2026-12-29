@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/futures/get-current-margin-window
 api_type: REST
-updated_at: 2026-12-28 19:00:17.933276
+updated_at: 2026-12-29 19:02:28.800775
 ---
 
 # Get Current Margin Window

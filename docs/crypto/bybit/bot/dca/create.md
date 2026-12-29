@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/bot/dca/create
 api_type: REST
-updated_at: 2026-12-28 18:52:35.874378
+updated_at: 2026-12-29 18:56:52.819209
 ---
 
 # Create DCA Bot

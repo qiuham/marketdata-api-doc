@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/SortableHandle
 api_type: Guide
-updated_at: 2026-12-28 18:41:21.382156
+updated_at: 2026-12-29 18:44:56.677916
 ---
 
 # SortableHandle

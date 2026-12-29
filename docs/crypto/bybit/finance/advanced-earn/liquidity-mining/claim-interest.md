@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/liquidity-mining/claim-interest
 api_type: REST
-updated_at: 2026-12-28 18:53:20.395371
+updated_at: 2026-12-29 18:57:23.447076
 ---
 
 # Claim Interest

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/ScrollView
 api_type: Guide
-updated_at: 2026-12-28 18:41:25.563990
+updated_at: 2026-12-29 18:45:01.057771
 ---
 
 # scroll-view

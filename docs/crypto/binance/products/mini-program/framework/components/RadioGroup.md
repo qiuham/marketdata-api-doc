@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/RadioGroup
 api_type: Guide
-updated_at: 2026-12-28 18:41:30.615920
+updated_at: 2026-12-29 18:45:07.092442
 ---
 
 # radio-group

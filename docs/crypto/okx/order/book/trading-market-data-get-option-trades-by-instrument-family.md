@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-market-data-get-option-trades-by-instrument-family
 anchor_id: order-book-trading-market-data-get-option-trades-by-instrument-family
 api_type: API
-updated_at: 2026-12-28 19:03:31.700092
+updated_at: 2026-12-29 19:05:45.334694
 ---
 
 # GET / Option trades by instrument family

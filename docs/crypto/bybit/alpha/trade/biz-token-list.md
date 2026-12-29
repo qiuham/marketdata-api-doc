@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/alpha/trade/biz-token-list
 api_type: Trading
-updated_at: 2026-12-28 18:52:07.916421
+updated_at: 2026-12-29 18:56:31.868326
 ---
 
 # Get Biz Token List

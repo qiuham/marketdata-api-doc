@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/sdks-tools/tools/asymmetric-key-generator
 api_type: Guide
-updated_at: 2026-12-28 18:28:06.394926
+updated_at: 2026-12-29 18:29:43.324509
 ---
 
 # Asymmetric Key Generator

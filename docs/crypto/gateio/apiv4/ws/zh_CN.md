@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/ws/zh_CN
 api_type: WebSocket
-updated_at: 2026-12-28 19:01:43.491940
+updated_at: 2026-12-29 19:03:58.697004
 ---
 
 # Spot WebSocket v4.0.0
@@ -39,6 +39,10 @@ TIP
 SDK 的源代码 在 [gatews ](https://github.com/gate/gatews) GitHub 仓库。
 
 ##  变更历史
+
+2026-12-29
+
+  * 新增公开频道 Rpi 最佳买卖价（`spot.rpi_bbo`）的订阅与推送说明。
 
 2026-12-04
 
@@ -690,7 +694,7 @@ URL 示例：`wss://api.gateio.ws/ws/v4/?timeUnit=microsecond`
 公有通道通道 | 保留 | 新增  
 ---|---|---  
 `spot.trades`、`spot.trades_v2` | `create_time`、`create_time_ms` | `create_time_us`。`create_time_ms` 带小数时按小数换算，原字符串不变  
-`spot.order_book`、`spot.rpi_order_book`、`spot.order_book_update`、`spot.obu`、`spot.rpi_obu`、`spot.book_ticker`、`spot.tickers` | `t`（毫秒） | `t_us`  
+`spot.order_book`、`spot.rpi_order_book`、`spot.order_book_update`、`spot.obu`、`spot.rpi_obu`、`spot.book_ticker`、`spot.rpi_bbo`、`spot.tickers` | `t`（毫秒） | `t_us`  
 `spot.candlesticks` | `t`（秒，字符串） | `t_us`。`t` 仍是字符串  
   
 各通道的微秒示例写在对应频道的推送说明中。
@@ -958,6 +962,7 @@ WebSocket 认证使用与 Gate APIv4 API 相同的签名计算方法，即: `Hex
 `spot.rpi_order_book` | 4 | orderBook | RPI 订单簿（全量深度）  
 `spot.order_book_update` | 5 | orderBookUpdate | 订单簿增量更新  
 `spot.book_ticker` | 1 | bbo | 最优买卖价（BBO）  
+`spot.rpi_bbo` | 1 | bbo | Rpi 最佳买卖价  
 `spot.obu` | 3 | obu | 订单簿增量（OBU）  
 `spot.rpi_obu` | 3 | obu | RPI 订单簿增量（OBU）  
 `spot.usertrades` | 8 | userTrade | 用户成交  
@@ -2389,6 +2394,10 @@ TIP
 
 及时推送订阅货币对的最优卖/买（ask/bid）单。
 
+  * `spot.rpi_bbo`
+
+Rpi 最佳买卖价 频道推送 RPI 订单簿的买一价、卖一价和对应数量。
+
   * `spot.order_book_update`
 
 定时推送 深度增量更新数据，可用于维护本地深度。
@@ -2669,6 +2678,262 @@ TIP
         "B": "0.0003341504",
         "a": "19179.38",
         "A": "0.09"
+      }
+    }
+    
+
+##  Rpi 最佳买卖价
+
+`spot.rpi_bbo`
+
+推送 RPI 订单簿的买一价、卖一价和对应数量。本频道是公开频道。
+
+报价可能与 `spot.book_ticker` 不同。
+
+**更新速度:** JSON 通常为 `10ms`，SBE 通常为 `200µs`。
+
+**丢弃策略:** 同一交易对在一个推送周期内有多次更新时，只推送最后一条报价，丢弃中间更新。没有新报价时不重复推送。更新 ID `u` 可能不连续。
+
+SBE 复用 `bbo` 模板（templateId=`1`），帧里的 `channel` 为 `spot.rpi_bbo`。
+
+###  客户端订阅
+
+订阅参数格式:
+
+字段 | 类型 | 必选 | 描述  
+---|---|---|---  
+`payload` | `Array[String]` | 是 | 交易货币对列表  
+  
+取消订阅使用相同的 `payload`，`event` 改为 `unsubscribe`。
+
+代码示例：
+    
+    
+    import time
+    import json
+    
+    # pip install websocket_client
+    from websocket import create_connection
+    
+    ws = create_connection("wss://api.gateio.ws/ws/v4/")
+    ws.send(json.dumps({
+        "time": int(time.time()),
+        "channel": "spot.rpi_bbo",
+        "event": "subscribe",  # "unsubscribe" for unsubscription
+        "payload": ["BTC_USDT", "ETH_USDT"]
+    }))
+    print(ws.recv())
+    
+
+代码示例：
+    
+    
+    import time
+    import json
+    
+    # pip install websocket_client
+    from websocket import create_connection
+    
+    ws = create_connection("wss://api.gateio.ws/ws/v4/", header={"timeUnit": "microsecond"})
+    ws.send(json.dumps({
+        "time": int(time.time()),
+        "channel": "spot.rpi_bbo",
+        "event": "subscribe",  # "unsubscribe" for unsubscription
+        "payload": ["BTC_USDT", "ETH_USDT"]
+    }))
+    print(ws.recv())
+    
+
+代码示例：
+    
+    
+    package main
+    
+    import (
+    	"encoding/json"
+    	"fmt"
+    	"log"
+    	"time"
+    
+    	"github.com/gorilla/websocket"
+    )
+    
+    func main() {
+    	url := "wss://api.gateio.ws/ws/v4/"
+    	conn, _, err := websocket.DefaultDialer.Dial(url, nil)
+    	if err != nil {
+    		log.Fatal("dial error:", err)
+    	}
+    	defer conn.Close()
+    
+    	subscribe := map[string]interface{}{
+    		"time":    time.Now().Unix(),
+    		"channel": "spot.rpi_bbo",
+    		"event":   "subscribe",
+    		"payload": []string{"BTC_USDT", "ETH_USDT"},
+    	}
+    
+    	msg, err := json.Marshal(subscribe)
+    	if err != nil {
+    		log.Fatal("json marshal error:", err)
+    	}
+    
+    	err = conn.WriteMessage(websocket.TextMessage, msg)
+    	if err != nil {
+    		log.Fatal("write message error:", err)
+    	}
+    
+    	_, message, err := conn.ReadMessage()
+    	if err != nil {
+    		log.Fatal("read message error:", err)
+    	}
+    	fmt.Println(string(message))
+    }
+    
+
+代码示例：
+    
+    
+    package main
+    
+    import (
+    	"encoding/json"
+    	"fmt"
+    	"log"
+    	"net/http"
+    	"time"
+    
+    	"github.com/gorilla/websocket"
+    )
+    
+    func main() {
+    	url := "wss://api.gateio.ws/ws/v4/"
+    	conn, _, err := websocket.DefaultDialer.Dial(url, http.Header{"timeUnit": []string{"microsecond"}})
+    	if err != nil {
+    		log.Fatal("dial error:", err)
+    	}
+    	defer conn.Close()
+    
+    	subscribe := map[string]interface{}{
+    		"time":    time.Now().Unix(),
+    		"channel": "spot.rpi_bbo",
+    		"event":   "subscribe",
+    		"payload": []string{"BTC_USDT", "ETH_USDT"},
+    	}
+    
+    	msg, err := json.Marshal(subscribe)
+    	if err != nil {
+    		log.Fatal("json marshal error:", err)
+    	}
+    
+    	err = conn.WriteMessage(websocket.TextMessage, msg)
+    	if err != nil {
+    		log.Fatal("write message error:", err)
+    	}
+    
+    	_, message, err := conn.ReadMessage()
+    	if err != nil {
+    		log.Fatal("read message error:", err)
+    	}
+    	fmt.Println(string(message))
+    }
+    
+
+###  服务端推送
+
+通知结果格式：
+
+字段 | 类型 | 描述  
+---|---|---  
+`result` | Object | RPI 订单簿最佳买卖价  
+» `t` | Integer | 深度更新毫秒时间戳  
+» `t_us` | Integer | 同 `t` 字段，微秒精度  
+» `u` | Integer | 深度更新 ID  
+» `s` | String | 货币对  
+» `b` | String | 最优买单价  
+» `B` | String | 最优买单数量  
+» `a` | String | 最优卖单价  
+» `A` | String | 最优卖单数量  
+  
+数量以基础币种计。例如，`BTC_USDT` 的价格单位是 USDT，数量单位是 BTC。价格和数量均为十进制字符串。
+
+通知示例：
+    
+    
+    {
+      "time": 1780000000,
+      "time_ms": 1780000000126,
+      "channel": "spot.rpi_bbo",
+      "event": "update",
+      "result": {
+        "t": 1780000000123,
+        "u": 48733182,
+        "s": "BTC_USDT",
+        "b": "96500.10",
+        "B": "0.125",
+        "a": "96500.20",
+        "A": "0.340"
+      }
+    }
+    
+
+请求 Header `timeUnit: microsecond` 开启后，在原有字段之外追加微秒字段。
+
+`spot.rpi_bbo`
+    
+    
+    from websocket import create_connection
+    
+    ws = create_connection("wss://api.gateio.ws/ws/v4/", header={"timeUnit": "microsecond"})
+    
+    
+    
+    {
+      "time": 1780000000,
+      "time_ms": 1780000000126,
+      "time_us": 1780000000126789,
+      "channel": "spot.rpi_bbo",
+      "event": "update",
+      "result": {
+        "t": 1780000000123,
+        "t_us": 1780000000123456,
+        "u": 48733182,
+        "s": "BTC_USDT",
+        "b": "96500.10",
+        "B": "0.125",
+        "a": "96500.20",
+        "A": "0.340"
+      }
+    }
+    
+
+请求 Header `timeUnit: microsecond` 开启后，在原有字段之外追加微秒字段。
+
+`spot.rpi_bbo`
+    
+    
+    conn, _, err := websocket.DefaultDialer.Dial(
+    	"wss://api.gateio.ws/ws/v4/",
+    	http.Header{"timeUnit": []string{"microsecond"}},
+    )
+    
+    
+    
+    {
+      "time": 1780000000,
+      "time_ms": 1780000000126,
+      "time_us": 1780000000126789,
+      "channel": "spot.rpi_bbo",
+      "event": "update",
+      "result": {
+        "t": 1780000000123,
+        "t_us": 1780000000123456,
+        "u": 48733182,
+        "s": "BTC_USDT",
+        "b": "96500.10",
+        "B": "0.125",
+        "a": "96500.20",
+        "A": "0.340"
       }
     }
     
@@ -13523,4 +13788,4 @@ OMS 3.0 连接在请求 Header `timeUnit: microsecond` 开启后，在原有字�
     }
     
 
-Last Updated: 12/4/2026, 6:24:45 AM
+Last Updated: 12/29/2026, 9:33:08 AM

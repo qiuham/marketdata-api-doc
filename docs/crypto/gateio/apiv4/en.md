@@ -2,12 +2,12 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en
 api_type: REST
-updated_at: 2026-12-28 19:00:55.335339
+updated_at: 2026-12-29 19:03:07.547374
 ---
 
-# Gate API v4.106.201
+# Gate API v4.106.202
 
-v4.106.201 · Stable
+v4.106.202 · Stable
 
 
 Welcome to Gate API APIv4 provides operations related to spot, margin, and contract trading, including public interfaces for querying market data and authenticated private interfaces for implementing API-based automated trading.
@@ -102,6 +102,12 @@ DANGER
 Even if you submit a problem, you should not submit the API key information to customer service or others, otherwise there will be serious asset risk. If it has been accidentally leaked, please delete the existing API and rebuild it.
 
 #  Changelog
+
+**v4.106.202**
+
+2026-12-29
+
+  * To receive private WebSocket updates for the CrossEx prediction market, connect to `wss://crossex-fund-api.gateio.ws/ws`.
 
 **v4.106.201**
 

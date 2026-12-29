@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/classic/websocket/spot/private/Fill-Channel
 api_type: WebSocket
-updated_at: 2026-12-28 19:05:31.665495
+updated_at: 2026-12-29 19:07:39.046061
 ---
 
 # Fill Channel

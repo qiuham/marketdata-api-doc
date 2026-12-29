@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/block-trade/block_trade_confirmationscurrency
 api_type: WebSocket
-updated_at: 2026-12-28 19:04:44.582412
+updated_at: 2026-12-29 19:06:51.972380
 ---
 
 # block_trade_confirmations.(currency)

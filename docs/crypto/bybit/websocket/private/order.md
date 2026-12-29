@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/websocket/private/order
 api_type: WebSocket
-updated_at: 2026-12-28 18:55:43.540315
+updated_at: 2026-12-29 18:59:04.178146
 ---
 
 # Order
@@ -102,8 +102,8 @@ data| array| Object
   * `linear`, `spot`: Cumulative trading fee details instead of `cumExecFee`
 
   
-> rpiTakerAccess| boolean| Whether the order has matched with an RPI order as the counterparty. `true`: the counterparty is an RPI order, `false`: the counterparty is not an RPI order.  
-> rpiMatchedQty| string| Cumulative quantity matched against RPI orders as the counterparty.  
+> rpiTakerAccess| boolean| **Deprecated**  
+> rpiMatchedQty| string| **Deprecated**  
   
 ### Subscribe Example
     
@@ -303,8 +303,8 @@ data| array| Object
   * `linear`, `spot`: 累積交易費詳情, 替代`cumExecFee`
 
 `  
-> rpiTakerAccess| boolean| 訂單的交易對手方是否為RPI訂單。`true`: 交易對手方為RPI訂單, `false`: 交易對手方非RPI訂單。  
-> rpiMatchedQty| string| 與RPI訂單作為交易對手方的累計成交數量。  
+> rpiTakerAccess| boolean| **已廢棄**  
+> rpiMatchedQty| string| **已廢棄**  
   
 ### 訂閱示例
     

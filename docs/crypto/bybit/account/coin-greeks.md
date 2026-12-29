@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/account/coin-greeks
 api_type: Account
-updated_at: 2026-12-28 18:51:40.450695
+updated_at: 2026-12-29 18:56:13.463351
 ---
 
 # Get Coin Greeks

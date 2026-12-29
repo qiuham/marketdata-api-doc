@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/execution-reports
 api_type: FIX
-updated_at: 2026-12-28 19:04:46.108983
+updated_at: 2026-12-29 19:06:52.628706
 ---
 
 # Execution Reports(8) (Production FIX API)

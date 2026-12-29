@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/testnet/CHANGELOG
 api_type: Changelog
-updated_at: 2026-12-28 18:35:55.335300
+updated_at: 2026-12-29 18:38:50.093493
 ---
 
 # CHANGELOG for Binance SPOT Testnet

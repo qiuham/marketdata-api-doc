@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/error
 api_type: REST
-updated_at: 2026-12-28 18:53:03.247075
+updated_at: 2026-12-29 18:57:10.050245
 ---
 
 # Error Codes
@@ -186,6 +186,8 @@ Code| Description
 110135| You currently hold a position in an Event Futures contract. Order placement and modification are not supported under Portfolio Margin (PM) mode. Please close the relevant positions before proceeding.  
 110136| Event Futures are currently available for trading via OpenAPI to whitelisted accounts only. Your account does not have the required access at this time.  
 110137| This Event Futures contract has entered the reduce-only window before settlement. New orders and order modifications are temporarily suspended.  
+110140| Order can't be modify during the speedbump period  
+110141| Order can't be cancel during the speedbump period  
 170346| Settle coin is not a collateral coin, cannot trade  
 181017| OrderStatus must be final status  
 182100| Compulsory closing of positions, no repayment allowed  
@@ -1031,6 +1033,8 @@ Code| Description
 110135| You currently hold a position in an Event Futures contract. Order placement and modification are not supported under Portfolio Margin (PM) mode. Please close the relevant positions before proceeding.  
 110136| Event Futures are currently available for trading via OpenAPI to whitelisted accounts only. Your account does not have the required access at this time.  
 110137| This Event Futures contract has entered the reduce-only window before settlement. New orders and order modifications are temporarily suspended.  
+110140| Order can't be modify during the speedbump period  
+110141| Order can't be cancel during the speedbump period  
 170346| Settle coin is not a collateral coin, cannot trade settleCoin不是抵押品, 无法交易  
 170360| symbol[XXXX] cannot trade 價差交易需要幣種打開抵押品  
 3100101| xxx_coin does not exist  

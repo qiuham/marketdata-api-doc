@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/classic/websocket/contract/private/Plan-Order-Channel
 api_type: WebSocket
-updated_at: 2026-12-28 19:05:24.479400
+updated_at: 2026-12-29 19:07:30.953967
 ---
 
 # Trigger Order Channel

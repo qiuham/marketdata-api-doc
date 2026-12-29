@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/websocket/public/full-ob
 api_type: WebSocket
-updated_at: 2026-12-28 18:55:46.019312
+updated_at: 2026-12-29 18:59:05.986338
 ---
 
 # Full Orderbook
@@ -13,7 +13,6 @@ Subscribe to the full orderbook stream. Delivers **delta-only** updates for deep
 
 info
 
-  * [Retail Price Improvement (RPI)](https://www.bybit.com/en/help-center/article/Retail-Price-Improvement-RPI-Order) orders will not be included in the messages.
   * This stream pushes **delta updates only** — there is no initial snapshot message. You must initialize your local order book via the [REST full orderbook snapshot](/docs/v5/market/full-ob) before applying deltas.
 
 
@@ -179,7 +178,6 @@ Therefore, quantities for levels beyond the snapshot depth may not represent the
 
 信息
 
-  * 零售價格優化（RPI）訂單不會包含在推送消息中。
   * 此頻道**僅推送增量數據** ，不會推送初始全量快照。請先通過 [REST 全深度訂單簿接口](/docs/zh-TW/v5/market/full-ob) 初始化本地訂單簿，再應用增量更新。
 
 

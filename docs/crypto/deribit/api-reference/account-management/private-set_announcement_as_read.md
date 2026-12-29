@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-set_announcement_as_read
 api_type: JSON-RPC
-updated_at: 2026-12-28 19:04:48.935154
+updated_at: 2026-12-29 19:06:54.073376
 ---
 
 # private/set_announcement_as_read

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/c2c/general-info
 api_type: Guide
-updated_at: 2026-12-28 18:33:07.537643
+updated_at: 2026-12-29 18:35:37.207257
 ---
 
 # General Info

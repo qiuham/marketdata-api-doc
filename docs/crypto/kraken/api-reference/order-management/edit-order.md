@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/order-management/edit-order'
-updated_at: 2026-12-28
+updated_at: 2026-12-29
 ---
 
 # Edit order

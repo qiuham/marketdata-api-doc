@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-get_mark_price_history
 api_type: JSON-RPC
-updated_at: 2026-12-28 19:04:51.027871
+updated_at: 2026-12-29 19:06:55.107612
 ---
 
 # public/get_mark_price_history

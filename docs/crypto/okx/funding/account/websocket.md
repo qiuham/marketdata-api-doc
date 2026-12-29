@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#funding-account-websocket
 anchor_id: funding-account-websocket
 api_type: WebSocket
-updated_at: 2026-12-28 19:03:36.596588
+updated_at: 2026-12-29 19:05:50.000660
 ---
 
 # WebSocket

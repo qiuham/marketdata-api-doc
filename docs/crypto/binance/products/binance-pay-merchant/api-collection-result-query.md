@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-collection-result-query
 api_type: Guide
-updated_at: 2026-12-28 18:34:53.838079
+updated_at: 2026-12-29 18:37:37.338478
 ---
 
 # Query Collection Result

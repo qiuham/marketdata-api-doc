@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/agentic-wallet/use-cases/trading/defi
 api_type: Guide
-updated_at: 2026-12-28 18:42:31.142899
+updated_at: 2026-12-29 18:46:18.504990
 ---
 
 # DeFi

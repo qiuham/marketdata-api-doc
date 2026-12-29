@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/orderbook/bookinstrument_nameinterval
 api_type: WebSocket
-updated_at: 2026-12-28 19:04:43.972532
+updated_at: 2026-12-29 19:06:51.687885
 ---
 
 # book.(instrument_name).(interval)

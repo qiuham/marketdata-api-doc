@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/order/create-order
 api_type: Trading
-updated_at: 2026-12-28 18:54:37.729932
+updated_at: 2026-12-29 18:58:16.374620
 ---
 
 # Place Order
@@ -20,8 +20,7 @@ Limit order: `orderType`=_Limit_ , it is necessary to specify order qty and pric
 `GTC`  
 `IOC`  
 `FOK`  
-`PostOnly`: If the order would be filled immediately when submitted, it will be **cancelled**. The purpose of this is to protect your order during the submission process. If the matching system cannot entrust the order to the order book due to price changes on the market, it will be cancelled.  
-`RPI`: Retail Price Improvement order. Assigned market maker can place this kind of order, and it is a post only order, only match with the order from Web or APP.
+`PostOnly`: If the order would be filled immediately when submitted, it will be **cancelled**. The purpose of this is to protect your order during the submission process. If the matching system cannot entrust the order to the order book due to price changes on the market, it will be cancelled.
 
   * **How to create a conditional order:**  
 When submitting an order, if `triggerPrice` is set, the order will be automatically converted into a conditional order. In addition, the conditional order does not occupy the margin. If the margin is insufficient after the conditional order is triggered, the order will be cancelled.
@@ -84,7 +83,7 @@ marketUnit| false| string| Select the unit for `qty` when create **Spot market**
   * `quoteCoin`: for example, sell BTCUSDT, then "qty" unit is USDT
 
   
-rpiTakerAccess| false| boolean| `true`: Your order will be eligible to match against RPI quotes, `false`: not eligible. Supported order combinations: (1) `orderType=Market`; (2) `orderType=Limit` with `timeInForce=IOC` or `FOK`. Please read the [RPI taker feature](https://announcements.bybit.com/en/article/rpi-liquidity-now-available-to-api-taker-orders-bltb943887bfa4c4d17/)  
+rpiTakerAccess| false| boolean| **Deprecated**  
 slippageToleranceType| false| string| Slippage tolerance Type for **market order** , `TickSize`, `Percent`
 
   * take profit, stoploss, conditional orders are not supported
@@ -438,8 +437,7 @@ The acknowledgement of an place order request indicates that the request was suc
 `GTC` 一直有效至取消  
 `IOC` 立即成交或取消  
 `FOK` 完全成交或取消  
-`PostOnly`: 被動委托類型，如果該訂單在提交時會被立即執行成交，它將被**取消**. 這樣做的目的是為了保護您的訂單在提交的過程中，如果因為場內的價格變化，而撮合系統無法委託該筆訂單到訂單簿，因此會被取消。針對 PostOnly 訂單類型，單筆訂單可提交的數量比其他類型的訂單更多，請參考該[接口](/docs/zh-TW/v5/market/instrument)中的`lotSizeFilter > postOnlyMaxOrderQty`參數.  
-`RPI`: 提升零售訂單價格流動訂單; 指定做市商允許下此類訂單; 本身具有post only屬性, 但是此訂單僅和來自網頁或者APP端的訂單成交
+`PostOnly`: 被動委托類型，如果該訂單在提交時會被立即執行成交，它將被**取消**. 這樣做的目的是為了保護您的訂單在提交的過程中，如果因為場內的價格變化，而撮合系統無法委託該筆訂單到訂單簿，因此會被取消。針對 PostOnly 訂單類型，單筆訂單可提交的數量比其他類型的訂單更多，請參考該[接口](/docs/zh-TW/v5/market/instrument)中的`lotSizeFilter > postOnlyMaxOrderQty`參數.
 
   * **如何創建條件單:**  
 在提交訂單時，如果設置了**triggerPrice** ，則該訂單會自動轉為條件單。另外條件單不佔用保證金，如果條件單觸發後，保證金不足，則該筆訂單會被取消。
@@ -495,7 +493,7 @@ marketUnit| false| string| **現貨交易** 創建市價單時給入參`qty`指�
   * `quoteCoin`: 比如, 賣BTCUSDT, 則"qty"的單位是USDT
 
   
-rpiTakerAccess| false| boolean| `true`: 您的訂單可以和RPI報價撮合, `false`: 不能和RPI報價撮合. 支持的訂單組合：(1) `orderType=Market`；(2) `orderType=Limit` 且 `timeInForce=IOC` 或 `FOK`。請先仔細閱讀[RPI Taker](https://announcements.bybit.com/en/article/rpi-liquidity-now-available-to-api-taker-orders-bltb943887bfa4c4d17/)的特性  
+rpiTakerAccess| false| boolean| **已廢棄**  
 slippageToleranceType| false| string| 市價單滑點容差類型, `TickSize`, `Percent`
 
   * 不支持止盈止損、條件單

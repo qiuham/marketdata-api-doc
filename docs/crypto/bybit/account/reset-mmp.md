@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/account/reset-mmp
 api_type: Account
-updated_at: 2026-12-28 18:51:45.564778
+updated_at: 2026-12-29 18:56:16.771185
 ---
 
 # Reset MMP

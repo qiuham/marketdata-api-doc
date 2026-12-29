@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data
 anchor_id: public-data
 api_type: API
-updated_at: 2026-12-28 19:03:34.181249
+updated_at: 2026-12-29 19:05:47.682650
 ---
 
 # Public Data
@@ -200,6 +200,7 @@ openType | String | Open type
 Only applicable to `SPOT`/`MARGIN`, return "" for all other business lines  
 expTime | String | Expiry time   
 Applicable to `SPOT`/`MARGIN`/`FUTURES`/`SWAP`/`OPTION`. For `FUTURES`/`OPTION`, it is natural delivery/exercise time. It is the instrument offline time when there is `SPOT/MARGIN/FUTURES/SWAP/` manual offline. Update once change.  
+For `MARGIN`, this field indicates the estimated start of delisting (the start of the announced delisting window). The actual completion time may vary.  
 lever | String | Exchange-defined maximum leverage ceiling for this instrument. The actual leverage available to a specific account may be lower based on VIP tier and position size. Use GET /api/v5/account/leverage-info for the user's current configured leverage.   
 Not applicable to `SPOT`, `OPTION`  
 tickSz | String | Minimum price increment, e.g. `0.0001`.  
@@ -3378,6 +3379,7 @@ Only applicable to pre-market `SWAP` and pre-market X-Perp `FUTURES`. Populated 
 Only applicable to `SPOT`/`MARGIN`, return "" for all other business lines  
 > expTime | String | Expiry time  
 Applicable to `SPOT`/`MARGIN`/`FUTURES`/`SWAP`/`OPTION`. For `FUTURES`/`OPTION`, it is the delivery/exercise time. It can also be the delisting time of the trading instrument. Update once change.  
+For `MARGIN`, this field indicates the estimated start of delisting (the start of the announced delisting window). The actual completion time may vary.  
 > lever | String | Max Leverage  
 Not applicable to `SPOT`/`OPTION`, used to distinguish between `MARGIN` and `SPOT`.  
 > tickSz | String | Tick size, e.g. `0.0001`.  
@@ -5682,6 +5684,7 @@ openType | String | 开盘类型
 只适用于`SPOT`/`MARGIN`，其他业务线返回""  
 expTime | String | 产品下线时间  
 适用于`币币/杠杆/交割/永续/期权`，对于 `交割/期权`，为交割/行权日期；亦可以为产品下线时间，有变动就会推送。  
+对于`杠杆`，该字段表示预计下线开始时间（即公告中下线时间段的起始时间），实际下线完成时间可能因执行情况而有所不同。  
 lever | String | 交易所对该合约设定的最大杠杆上限。账户实际可用杠杆可能因VIP等级和仓位大小而更低。用户当前配置的杠杆请使用 GET /api/v5/account/leverage-info 查询。  
 不适用于 `SPOT`、`OPTION`  
 tickSz | String | 最小价格变动单位，如 `0.0001`。  
@@ -8820,6 +8823,7 @@ data | Array of objects | 订阅的数据
 只适用于`SPOT`/`MARGIN`，其他业务线返回""  
 > expTime | String | 产品下线时间  
 适用于`币币/杠杆/交割/永续/期权`，对于 `交割/期权`，为自然的交割/行权时间；如果`币币/杠杆/交割/永续`产品人工下线，为产品下线时间，有变动就会推送。  
+对于`杠杆`，该字段表示预计下线开始时间（即公告中下线时间段的起始时间），实际下线完成时间可能因执行情况而有所不同。  
 > lever | String | 该产品支持的最大杠杆倍数  
 不适用于`币币`/`期权`。可用来区分`币币杠杆`和`币币`  
 > tickSz | String | 下单价格精度，如 `0.0001`。  

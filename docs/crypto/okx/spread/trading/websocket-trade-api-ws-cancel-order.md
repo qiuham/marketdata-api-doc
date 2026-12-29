@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#spread-trading-websocket-trade-api-ws-cancel-order
 anchor_id: spread-trading-websocket-trade-api-ws-cancel-order
 api_type: WebSocket
-updated_at: 2026-12-28 19:03:33.608361
+updated_at: 2026-12-29 19:05:47.136823
 ---
 
 # WS / Cancel order

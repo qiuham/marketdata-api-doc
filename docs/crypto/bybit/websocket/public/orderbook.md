@@ -2,16 +2,12 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/websocket/public/orderbook
 api_type: WebSocket
-updated_at: 2026-12-28 18:55:48.513462
+updated_at: 2026-12-29 18:59:07.558337
 ---
 
 # Orderbook
 
 Subscribe to the orderbook stream. Supports different depths.
-
-info
-
-[Retail Price Improvement (RPI)](https://www.bybit.com/en/help-center/article/Retail-Price-Improvement-RPI-Order) orders will not be included in the messages.
 
 ### Depths
 

@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/websocket/public/Tickers-Channel
 api_type: WebSocket
-updated_at: 2026-12-28 19:06:11.972022
+updated_at: 2026-12-29 19:08:24.490035
 ---
 
 # Tickers Channel

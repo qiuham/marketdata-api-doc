@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-market-data-ws-trades-channel
 anchor_id: order-book-trading-market-data-ws-trades-channel
 api_type: WebSocket
-updated_at: 2026-12-28 19:03:31.794192
+updated_at: 2026-12-29 19:05:45.417157
 ---
 
 # WS / Trades channel

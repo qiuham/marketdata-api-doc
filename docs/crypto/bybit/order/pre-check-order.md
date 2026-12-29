@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/order/pre-check-order
 api_type: Trading
-updated_at: 2026-12-28 18:54:40.361496
+updated_at: 2026-12-29 18:58:18.223148
 ---
 
 # Pre Check Order

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/institution/connection-limit
 api_type: REST
-updated_at: 2026-12-28 18:54:00.432326
+updated_at: 2026-12-29 18:57:50.562266
 ---
 
 # Get Institution Connection Limit

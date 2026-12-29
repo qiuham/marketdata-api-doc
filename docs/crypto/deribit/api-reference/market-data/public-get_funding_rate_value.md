@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-get_funding_rate_value
 api_type: JSON-RPC
-updated_at: 2026-12-28 19:04:50.672773
+updated_at: 2026-12-29 19:06:54.981790
 ---
 
 # public/get_funding_rate_value

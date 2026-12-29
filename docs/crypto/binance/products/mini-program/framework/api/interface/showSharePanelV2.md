@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/interface/showSharePanelV2
 api_type: Guide
-updated_at: 2026-12-28 18:44:37.023052
+updated_at: 2026-12-29 18:48:44.234432
 ---
 
 # bn.showSharePanelV2

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/order/amend-order
 api_type: Trading
-updated_at: 2026-12-28 18:54:33.177621
+updated_at: 2026-12-29 18:58:14.432881
 ---
 
 # Amend Order

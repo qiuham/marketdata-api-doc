@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/ws/en
 api_type: WebSocket
-updated_at: 2026-12-28 19:01:41.203127
+updated_at: 2026-12-29 19:03:56.650648
 ---
 
 # Spot WebSocket v4.0.0
@@ -37,6 +37,10 @@ We provide WebSocket SDK to help developers with service integration.
 The SDK's source code are available in [gatews ](https://github.com/gate/gatews) GitHub repository.
 
 ##  Changelog
+
+2026-12-29
+
+  * Added subscription and update examples for the public Rpi Best ask/bid channel (`spot.rpi_bbo`).
 
 2026-12-04
 
@@ -684,7 +688,7 @@ Every enabled connection receives these fields, whether or not the user is OMS 3
 Public channelsChannel | Kept | Added  
 ---|---|---  
 `spot.trades`, `spot.trades_v2` | `create_time`, `create_time_ms` | `create_time_us`. A fractional `create_time_ms` is converted from that fraction. The original string is unchanged  
-`spot.order_book`, `spot.rpi_order_book`, `spot.order_book_update`, `spot.obu`, `spot.rpi_obu`, `spot.book_ticker`, `spot.tickers` | `t` (milliseconds) | `t_us`  
+`spot.order_book`, `spot.rpi_order_book`, `spot.order_book_update`, `spot.obu`, `spot.rpi_obu`, `spot.book_ticker`, `spot.rpi_bbo`, `spot.tickers` | `t` (milliseconds) | `t_us`  
 `spot.candlesticks` | `t` (seconds, string) | `t_us`. `t` remains a string  
   
 Microsecond examples are in each channel's notification section.
@@ -945,6 +949,7 @@ Channel | templateId | Message Type | Description
 `spot.rpi_order_book` | 4 | orderBook | RPI order book (full depth)  
 `spot.order_book_update` | 5 | orderBookUpdate | Order book incremental update  
 `spot.book_ticker` | 1 | bbo | Best bid/offer (BBO)  
+`spot.rpi_bbo` | 1 | bbo | Rpi Best ask/bid  
 `spot.obu` | 3 | obu | Order book update (OBU)  
 `spot.rpi_obu` | 3 | obu | RPI order book update (OBU)  
 `spot.usertrades` | 8 | userTrade | User trades  
@@ -2370,6 +2375,10 @@ Order book channels for subscription are:
 
 Pushes any update about the price and amount of best bid or ask price in realtime for subscribed currency pairs.
 
+  * `spot.rpi_bbo`
+
+Rpi Best ask/bid provides the best bid and ask prices and sizes on the RPI order book.
+
   * `spot.order_book_update`
 
 Periodically notify order book changed levels which can be used to locally manage an order book.
@@ -2643,6 +2652,262 @@ With the request header `timeUnit: microsecond`, microsecond fields are added al
         "B": "0.0003341504",
         "a": "19179.38",
         "A": "0.09"
+      }
+    }
+    
+
+##  Rpi Best ask/bid
+
+`spot.rpi_bbo`
+
+Pushes the best bid and ask prices and corresponding sizes on the RPI order book. This is a public channel.
+
+Quotes may differ from `spot.book_ticker`.
+
+**Update speed:** Typically `10ms` for JSON and `200µs` for SBE.
+
+**Drop policy:** If a currency pair receives multiple updates in one interval, only the last quote is sent. Intermediate updates are discarded. No message is sent if there is no new quote. Update IDs (`u`) may have gaps.
+
+SBE reuses the `bbo` template (templateId=`1`). The `channel` field in the frame is `spot.rpi_bbo`.
+
+###  Client Subscription
+
+Subscription payload:
+
+Field | Type | Required | Description  
+---|---|---|---  
+`payload` | `Array[String]` | Yes | List of currency pairs  
+  
+Use the same `payload` with `event` set to `unsubscribe` to cancel the subscription.
+
+Code example:
+    
+    
+    import time
+    import json
+    
+    # pip install websocket_client
+    from websocket import create_connection
+    
+    ws = create_connection("wss://api.gateio.ws/ws/v4/")
+    ws.send(json.dumps({
+        "time": int(time.time()),
+        "channel": "spot.rpi_bbo",
+        "event": "subscribe",  # "unsubscribe" for unsubscription
+        "payload": ["BTC_USDT", "ETH_USDT"]
+    }))
+    print(ws.recv())
+    
+
+Code example:
+    
+    
+    import time
+    import json
+    
+    # pip install websocket_client
+    from websocket import create_connection
+    
+    ws = create_connection("wss://api.gateio.ws/ws/v4/", header={"timeUnit": "microsecond"})
+    ws.send(json.dumps({
+        "time": int(time.time()),
+        "channel": "spot.rpi_bbo",
+        "event": "subscribe",  # "unsubscribe" for unsubscription
+        "payload": ["BTC_USDT", "ETH_USDT"]
+    }))
+    print(ws.recv())
+    
+
+Code example:
+    
+    
+    package main
+    
+    import (
+    	"encoding/json"
+    	"fmt"
+    	"log"
+    	"time"
+    
+    	"github.com/gorilla/websocket"
+    )
+    
+    func main() {
+    	url := "wss://api.gateio.ws/ws/v4/"
+    	conn, _, err := websocket.DefaultDialer.Dial(url, nil)
+    	if err != nil {
+    		log.Fatal("dial error:", err)
+    	}
+    	defer conn.Close()
+    
+    	subscribe := map[string]interface{}{
+    		"time":    time.Now().Unix(),
+    		"channel": "spot.rpi_bbo",
+    		"event":   "subscribe",
+    		"payload": []string{"BTC_USDT", "ETH_USDT"},
+    	}
+    
+    	msg, err := json.Marshal(subscribe)
+    	if err != nil {
+    		log.Fatal("json marshal error:", err)
+    	}
+    
+    	err = conn.WriteMessage(websocket.TextMessage, msg)
+    	if err != nil {
+    		log.Fatal("write message error:", err)
+    	}
+    
+    	_, message, err := conn.ReadMessage()
+    	if err != nil {
+    		log.Fatal("read message error:", err)
+    	}
+    	fmt.Println(string(message))
+    }
+    
+
+Code example:
+    
+    
+    package main
+    
+    import (
+    	"encoding/json"
+    	"fmt"
+    	"log"
+    	"net/http"
+    	"time"
+    
+    	"github.com/gorilla/websocket"
+    )
+    
+    func main() {
+    	url := "wss://api.gateio.ws/ws/v4/"
+    	conn, _, err := websocket.DefaultDialer.Dial(url, http.Header{"timeUnit": []string{"microsecond"}})
+    	if err != nil {
+    		log.Fatal("dial error:", err)
+    	}
+    	defer conn.Close()
+    
+    	subscribe := map[string]interface{}{
+    		"time":    time.Now().Unix(),
+    		"channel": "spot.rpi_bbo",
+    		"event":   "subscribe",
+    		"payload": []string{"BTC_USDT", "ETH_USDT"},
+    	}
+    
+    	msg, err := json.Marshal(subscribe)
+    	if err != nil {
+    		log.Fatal("json marshal error:", err)
+    	}
+    
+    	err = conn.WriteMessage(websocket.TextMessage, msg)
+    	if err != nil {
+    		log.Fatal("write message error:", err)
+    	}
+    
+    	_, message, err := conn.ReadMessage()
+    	if err != nil {
+    		log.Fatal("read message error:", err)
+    	}
+    	fmt.Println(string(message))
+    }
+    
+
+###  Server Notification
+
+Result format:
+
+Field | Type | Description  
+---|---|---  
+`result` | Object | Best bid and ask on the RPI order book  
+»`t` | Integer | Order book update time in milliseconds  
+»`t_us` | Integer | Same as the `t` field, microsecond precision  
+»`u` | Integer | Order book update ID  
+»`s` | String | Currency pair  
+»`b` | String | best bid price  
+»`B` | String | best bid amount  
+»`a` | String | best ask price  
+»`A` | String | best ask amount  
+  
+Prices and sizes are decimal strings. For `BTC_USDT`, prices are in USDT and sizes are in BTC.
+
+Notification example:
+    
+    
+    {
+      "time": 1780000000,
+      "time_ms": 1780000000126,
+      "channel": "spot.rpi_bbo",
+      "event": "update",
+      "result": {
+        "t": 1780000000123,
+        "u": 48733182,
+        "s": "BTC_USDT",
+        "b": "96500.10",
+        "B": "0.125",
+        "a": "96500.20",
+        "A": "0.340"
+      }
+    }
+    
+
+With the request header `timeUnit: microsecond`, microsecond fields are added alongside the original fields.
+
+`spot.rpi_bbo`
+    
+    
+    from websocket import create_connection
+    
+    ws = create_connection("wss://api.gateio.ws/ws/v4/", header={"timeUnit": "microsecond"})
+    
+    
+    
+    {
+      "time": 1780000000,
+      "time_ms": 1780000000126,
+      "time_us": 1780000000126789,
+      "channel": "spot.rpi_bbo",
+      "event": "update",
+      "result": {
+        "t": 1780000000123,
+        "t_us": 1780000000123456,
+        "u": 48733182,
+        "s": "BTC_USDT",
+        "b": "96500.10",
+        "B": "0.125",
+        "a": "96500.20",
+        "A": "0.340"
+      }
+    }
+    
+
+With the request header `timeUnit: microsecond`, microsecond fields are added alongside the original fields.
+
+`spot.rpi_bbo`
+    
+    
+    conn, _, err := websocket.DefaultDialer.Dial(
+    	"wss://api.gateio.ws/ws/v4/",
+    	http.Header{"timeUnit": []string{"microsecond"}},
+    )
+    
+    
+    
+    {
+      "time": 1780000000,
+      "time_ms": 1780000000126,
+      "time_us": 1780000000126789,
+      "channel": "spot.rpi_bbo",
+      "event": "update",
+      "result": {
+        "t": 1780000000123,
+        "t_us": 1780000000123456,
+        "u": 48733182,
+        "s": "BTC_USDT",
+        "b": "96500.10",
+        "B": "0.125",
+        "a": "96500.20",
+        "A": "0.340"
       }
     }
     
@@ -13482,4 +13747,4 @@ Responses example
     }
     
 
-Last Updated: 12/4/2026, 6:24:45 AM
+Last Updated: 12/29/2026, 9:33:08 AM

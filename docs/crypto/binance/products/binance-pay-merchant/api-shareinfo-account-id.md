@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-shareinfo-account-id
 api_type: Guide
-updated_at: 2026-12-28 18:34:12.456107
+updated_at: 2026-12-29 18:36:50.258669
 ---
 
 # Share Account Id

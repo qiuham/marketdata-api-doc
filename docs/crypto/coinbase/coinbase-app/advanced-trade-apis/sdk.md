@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/sdk
 api_type: REST
-updated_at: 2026-12-28 19:00:20.074707
+updated_at: 2026-12-29 19:02:30.907741
 ---
 
 # Python SDK Overview

@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/enum
 api_type: Guide
-updated_at: 2026-12-28 19:05:50.419248
+updated_at: 2026-12-29 19:08:00.254482
 ---
 
 # Enumeration

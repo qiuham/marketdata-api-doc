@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/crossexprediction
 api_type: Trading
-updated_at: 2026-12-28 19:01:04.555019
+updated_at: 2026-12-29 19:03:17.317789
 ---
 
 # CrossExPrediction
@@ -1562,9 +1562,32 @@ create_time | integer(int64) | Optional |  | Creation time in milliseconds
     
     
 
-##  CrossexFundAccount
+##  CrossexOrderActionResponse
 
-CrossexFundAccount
+CrossexOrderActionResponse
+
+Type | Constraints  
+---|---  
+object | required: ["order_id","text"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+order_id | string | Required |  | Order ID  
+text | string | Required |  | User-defined Order ID  
+      
+    
+    {
+      "order_id": "string",
+      "text": "string"
+    }
+    
+    
+
+##  CrossexPredictionTransaction
+
+CrossexPredictionTransaction
 
 Type | Constraints  
 ---|---  
@@ -1575,37 +1598,40 @@ object |
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
 user_id | integer(int64) | Optional |  | User ID  
-assets | array | Optional |  |   
-create_time | integer(int64) | Optional |  | Creation time in milliseconds  
-update_time | integer(int64) | Optional |  | Last update time in milliseconds  
-  
-**assets**
-
-Type | Constraints  
----|---  
-array |   
-  
-**assets / items**
-
-CrossexFundAsset
-
-Type | Constraints  
----|---  
-CrossexFundAsset |   
+transaction_id | integer(int64) | Optional |  | Trade ID  
+order_id | integer(int64) | Optional |  | Order ID  
+text | string | Optional |  | User-defined Order ID  
+exchange_type | string | Optional |  | Exchange  
+symbol | string | Optional |  | Market symbol  
+outcome | string | Optional |  | Outcome  
+side | string | Optional |  | Buy/Sell Direction  
+qty | string | Optional |  | Number of shares filled  
+price | string | Optional |  | Fill Price  
+fee_coin | string | Optional |  | Fee currency  
+fee | string | Optional |  | Fee  
+fee_rate | string | Optional |  | Fee Rate  
+match_role | string | Optional |  | Liquidity role (MAKER or TAKER)  
+rpnl | string | Optional |  | Realized PnL  
+create_time | integer(int64) | Optional |  | Trade time in milliseconds  
       
     
     {
       "user_id": 0,
-      "assets": [
-        {
-          "user_id": 0,
-          "coin": "string",
-          "available_balance": "string",
-          "balance": "string"
-        }
-      ],
-      "create_time": 0,
-      "update_time": 0
+      "transaction_id": 0,
+      "order_id": 0,
+      "text": "string",
+      "exchange_type": "string",
+      "symbol": "string",
+      "outcome": "string",
+      "side": "string",
+      "qty": "string",
+      "price": "string",
+      "fee_coin": "string",
+      "fee": "string",
+      "fee_rate": "string",
+      "match_role": "string",
+      "rpnl": "string",
+      "create_time": 0
     }
     
     
@@ -1645,114 +1671,6 @@ pattern: "^[a-zA-Z0-9_-]*$" | Client order ID. Use only ASCII letters, digits, u
       "quote_qty": "string",
       "price": "string",
       "text": "string"
-    }
-    
-    
-
-##  CrossexPredictionPosition
-
-CrossexPredictionPosition
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-position_id | integer(int64) | Optional |  | Position ID  
-user_id | integer(int64) | Optional |  | User ID  
-symbol | string | Optional |  | Market symbol  
-outcome | string | Optional |  | Outcome  
-asset_id | string | Optional |  | Outcome asset ID  
-position_qty | string | Optional |  | Number of shares held  
-position_value | string | Optional |  | Position value  
-upnl | string | Optional |  | Unrealized PNL  
-upnl_rate | string | Optional |  | Unrealized PnL ratio  
-entry_price | string | Optional |  | Average Opening Price  
-last_price | string | Optional |  | Latest price  
-fee | string | Optional |  | Fee  
-closed_pnl | string | Optional |  | PnL on closed shares  
-closed_pnl_rate | string | Optional |  | PnL ratio on closed shares  
-closed_avg_price | string | Optional |  | Average Close Price  
-max_position_qty | string | Optional |  | Maximum number of shares held  
-closed_qty | string | Optional |  | Number of shares closed  
-closed_value | string | Optional |  | Value of closed shares  
-create_time | integer(int64) | Optional |  | Creation time in milliseconds  
-update_time | integer(int64) | Optional |  | Last update time in milliseconds  
-      
-    
-    {
-      "position_id": 0,
-      "user_id": 0,
-      "symbol": "string",
-      "outcome": "string",
-      "asset_id": "string",
-      "position_qty": "string",
-      "position_value": "string",
-      "upnl": "string",
-      "upnl_rate": "string",
-      "entry_price": "string",
-      "last_price": "string",
-      "fee": "string",
-      "closed_pnl": "string",
-      "closed_pnl_rate": "string",
-      "closed_avg_price": "string",
-      "max_position_qty": "string",
-      "closed_qty": "string",
-      "closed_value": "string",
-      "create_time": 0,
-      "update_time": 0
-    }
-    
-    
-
-##  CrossexPredictionPositionHistory
-
-CrossexPredictionPositionHistory
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-user_id | integer(int64) | Optional |  | User ID  
-position_id | integer(int64) | Optional |  | Position ID  
-symbol | string | Optional |  | Market symbol  
-outcome | string | Optional |  | Outcome  
-closed_type | string | Optional |  | Closure type (PARTIAL_CLOSED for a partial close or COMPLETE_CLOSED for a full close)  
-closed_pnl | string | Optional |  | PnL on closed shares  
-closed_pnl_rate | string | Optional |  | PnL ratio on closed shares  
-open_avg_price | string | Optional |  | Average Opening Price  
-closed_avg_price | string | Optional |  | Average Close Price  
-max_position_qty | string | Optional |  | Maximum number of shares held  
-closed_qty | string | Optional |  | Number of shares closed in this transaction  
-fee | string | Optional |  | Fee  
-create_time | integer(int64) | Optional |  | Creation time in milliseconds  
-update_time | integer(int64) | Optional |  | Last update time in milliseconds  
-closed_value | string | Optional |  | Value of shares closed in this transaction  
-      
-    
-    {
-      "user_id": 0,
-      "position_id": 0,
-      "symbol": "string",
-      "outcome": "string",
-      "closed_type": "string",
-      "closed_pnl": "string",
-      "closed_pnl_rate": "string",
-      "open_avg_price": "string",
-      "closed_avg_price": "string",
-      "max_position_qty": "string",
-      "closed_qty": "string",
-      "fee": "string",
-      "create_time": 0,
-      "update_time": 0,
-      "closed_value": "string"
     }
     
     
@@ -1824,9 +1742,9 @@ update_time | integer(int64) | Optional |  | Last update time in milliseconds
     
     
 
-##  CrossexFundAsset
+##  CrossexPredictionPositionHistory
 
-CrossexFundAsset
+CrossexPredictionPositionHistory
 
 Type | Constraints  
 ---|---  
@@ -1837,16 +1755,86 @@ object |
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
 user_id | integer(int64) | Optional |  | User ID  
-coin | string | Optional |  | Currency  
-available_balance | string | Optional |  | Available Balance  
-balance | string | Optional |  | Total balance  
+position_id | integer(int64) | Optional |  | Position ID  
+symbol | string | Optional |  | Market symbol  
+outcome | string | Optional |  | Outcome  
+closed_type | string | Optional |  | Closure type (PARTIAL_CLOSED for a partial close or COMPLETE_CLOSED for a full close)  
+closed_pnl | string | Optional |  | PnL on closed shares  
+closed_pnl_rate | string | Optional |  | PnL ratio on closed shares  
+open_avg_price | string | Optional |  | Average Opening Price  
+closed_avg_price | string | Optional |  | Average Close Price  
+max_position_qty | string | Optional |  | Maximum number of shares held  
+closed_qty | string | Optional |  | Number of shares closed in this transaction  
+fee | string | Optional |  | Fee  
+create_time | integer(int64) | Optional |  | Creation time in milliseconds  
+update_time | integer(int64) | Optional |  | Last update time in milliseconds  
+closed_value | string | Optional |  | Value of shares closed in this transaction  
       
     
     {
       "user_id": 0,
-      "coin": "string",
-      "available_balance": "string",
-      "balance": "string"
+      "position_id": 0,
+      "symbol": "string",
+      "outcome": "string",
+      "closed_type": "string",
+      "closed_pnl": "string",
+      "closed_pnl_rate": "string",
+      "open_avg_price": "string",
+      "closed_avg_price": "string",
+      "max_position_qty": "string",
+      "closed_qty": "string",
+      "fee": "string",
+      "create_time": 0,
+      "update_time": 0,
+      "closed_value": "string"
+    }
+    
+    
+
+##  CrossexFundAccount
+
+CrossexFundAccount
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+user_id | integer(int64) | Optional |  | User ID  
+assets | array | Optional |  |   
+create_time | integer(int64) | Optional |  | Creation time in milliseconds  
+update_time | integer(int64) | Optional |  | Last update time in milliseconds  
+  
+**assets**
+
+Type | Constraints  
+---|---  
+array |   
+  
+**assets / items**
+
+CrossexFundAsset
+
+Type | Constraints  
+---|---  
+CrossexFundAsset |   
+      
+    
+    {
+      "user_id": 0,
+      "assets": [
+        {
+          "user_id": 0,
+          "coin": "string",
+          "available_balance": "string",
+          "balance": "string"
+        }
+      ],
+      "create_time": 0,
+      "update_time": 0
     }
     
     
@@ -1910,32 +1898,9 @@ end_time | integer(int64) | Optional |  | Market end time in milliseconds
     
     
 
-##  CrossexOrderActionResponse
+##  CrossexFundAsset
 
-CrossexOrderActionResponse
-
-Type | Constraints  
----|---  
-object | required: ["order_id","text"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-order_id | string | Required |  | Order ID  
-text | string | Required |  | User-defined Order ID  
-      
-    
-    {
-      "order_id": "string",
-      "text": "string"
-    }
-    
-    
-
-##  CrossexPredictionTransaction
-
-CrossexPredictionTransaction
+CrossexFundAsset
 
 Type | Constraints  
 ---|---  
@@ -1946,38 +1911,73 @@ object |
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
 user_id | integer(int64) | Optional |  | User ID  
-transaction_id | integer(int64) | Optional |  | Trade ID  
-order_id | integer(int64) | Optional |  | Order ID  
-text | string | Optional |  | User-defined Order ID  
-exchange_type | string | Optional |  | Exchange  
-symbol | string | Optional |  | Market symbol  
-outcome | string | Optional |  | Outcome  
-side | string | Optional |  | Buy/Sell Direction  
-qty | string | Optional |  | Number of shares filled  
-price | string | Optional |  | Fill Price  
-fee_coin | string | Optional |  | Fee currency  
-fee | string | Optional |  | Fee  
-fee_rate | string | Optional |  | Fee Rate  
-match_role | string | Optional |  | Liquidity role (MAKER or TAKER)  
-rpnl | string | Optional |  | Realized PnL  
-create_time | integer(int64) | Optional |  | Trade time in milliseconds  
+coin | string | Optional |  | Currency  
+available_balance | string | Optional |  | Available Balance  
+balance | string | Optional |  | Total balance  
       
     
     {
       "user_id": 0,
-      "transaction_id": 0,
-      "order_id": 0,
-      "text": "string",
-      "exchange_type": "string",
+      "coin": "string",
+      "available_balance": "string",
+      "balance": "string"
+    }
+    
+    
+
+##  CrossexPredictionPosition
+
+CrossexPredictionPosition
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+position_id | integer(int64) | Optional |  | Position ID  
+user_id | integer(int64) | Optional |  | User ID  
+symbol | string | Optional |  | Market symbol  
+outcome | string | Optional |  | Outcome  
+asset_id | string | Optional |  | Outcome asset ID  
+position_qty | string | Optional |  | Number of shares held  
+position_value | string | Optional |  | Position value  
+upnl | string | Optional |  | Unrealized PNL  
+upnl_rate | string | Optional |  | Unrealized PnL ratio  
+entry_price | string | Optional |  | Average Opening Price  
+last_price | string | Optional |  | Latest price  
+fee | string | Optional |  | Fee  
+closed_pnl | string | Optional |  | PnL on closed shares  
+closed_pnl_rate | string | Optional |  | PnL ratio on closed shares  
+closed_avg_price | string | Optional |  | Average Close Price  
+max_position_qty | string | Optional |  | Maximum number of shares held  
+closed_qty | string | Optional |  | Number of shares closed  
+closed_value | string | Optional |  | Value of closed shares  
+create_time | integer(int64) | Optional |  | Creation time in milliseconds  
+update_time | integer(int64) | Optional |  | Last update time in milliseconds  
+      
+    
+    {
+      "position_id": 0,
+      "user_id": 0,
       "symbol": "string",
       "outcome": "string",
-      "side": "string",
-      "qty": "string",
-      "price": "string",
-      "fee_coin": "string",
+      "asset_id": "string",
+      "position_qty": "string",
+      "position_value": "string",
+      "upnl": "string",
+      "upnl_rate": "string",
+      "entry_price": "string",
+      "last_price": "string",
       "fee": "string",
-      "fee_rate": "string",
-      "match_role": "string",
-      "rpnl": "string",
-      "create_time": 0
+      "closed_pnl": "string",
+      "closed_pnl_rate": "string",
+      "closed_avg_price": "string",
+      "max_position_qty": "string",
+      "closed_qty": "string",
+      "closed_value": "string",
+      "create_time": 0,
+      "update_time": 0
     }

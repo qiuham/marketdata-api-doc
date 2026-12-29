@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/margin-trading/best-practice
 api_type: Guide
-updated_at: 2026-12-28 18:31:12.175356
+updated_at: 2026-12-29 18:33:22.541128
 ---
 
 # Best Practice

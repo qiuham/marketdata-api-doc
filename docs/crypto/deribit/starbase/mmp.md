@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/mmp
 api_type: Starbase
-updated_at: 2026-12-28 19:04:47.393303
+updated_at: 2026-12-29 19:06:53.332447
 ---
 
 # Starbase Market Maker Protection (MMP)

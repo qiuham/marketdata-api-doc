@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/wallet/private-add_to_address_book
 api_type: JSON-RPC
-updated_at: 2026-12-28 19:04:52.985353
+updated_at: 2026-12-29 19:06:56.025244
 ---
 
 # private/add_to_address_book

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/dual-asset/product-info
 api_type: REST
-updated_at: 2026-12-28 18:53:20.149731
+updated_at: 2026-12-29 18:57:21.838985
 ---
 
 # Get Product Info

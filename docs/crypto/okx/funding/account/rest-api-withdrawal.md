@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#funding-account-rest-api-withdrawal
 anchor_id: funding-account-rest-api-withdrawal
 api_type: REST
-updated_at: 2026-12-28 19:03:36.254872
+updated_at: 2026-12-29 19:05:49.694360
 ---
 
 # Withdrawal

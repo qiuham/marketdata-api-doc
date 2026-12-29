@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/websocket/private/greek
 api_type: WebSocket
-updated_at: 2026-12-28 18:55:43.458546
+updated_at: 2026-12-29 18:59:04.119650
 ---
 
 # Greek

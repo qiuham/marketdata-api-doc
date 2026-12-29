@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/FlutterScrollView
 api_type: Guide
-updated_at: 2026-12-28 18:41:56.323073
+updated_at: 2026-12-29 18:45:37.780093
 ---
 
 # scroll-view

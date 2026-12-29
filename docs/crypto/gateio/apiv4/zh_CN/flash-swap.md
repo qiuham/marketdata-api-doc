@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN/flash-swap
 api_type: REST
-updated_at: 2026-12-28 19:02:01.391509
+updated_at: 2026-12-29 19:04:18.343054
 ---
 
 # Flash_swap
@@ -868,27 +868,29 @@ message | string | Required |  | 错误信息
 
 #  模型
 
-##  FlashSwapOrderRequest
+##  FlashSwapPreviewRequest
 
 创建闪兑订单参数
 
 类型 | 约束  
 ---|---  
-object | required: ["preview_id","sell_currency","sell_amount","buy_currency","buy_amount"]  
+object | required: ["sell_currency","buy_currency"]  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-preview_id | string | Required |  | 预览结果id  
-sell_currency | string | Required |  | 卖出的资产名称，根据接口`查询支持闪兑的所有交易对列表 GET /flash_swap/currency_pairs`获取  
-sell_amount | string | Required |  | 卖出的资产数量(根据预览结果)  
-buy_currency | string | Required |  | 买入的资产名称，根据接口`查询支持闪兑的所有交易对列表 GET /flash_swap/currency_pairs`获取  
-buy_amount | string | Required |  | 买入的资产数量(根据预览结果)  
+sell_currency | string | Required |  | 卖出的资产名称，  
+根据接口`查询支持闪兑的所有交易对列表 GET /flash_swap/currency_pairs`获取  
+sell_amount | string | Optional |  | 卖出的资产数量，  
+`sell_amount`和`buy_amount`二选一必填  
+buy_currency | string | Required |  | 买入的资产名称，  
+根据接口`查询支持闪兑的所有交易对列表 GET /flash_swap/currency_pairs`获取  
+buy_amount | string | Optional |  | 买入的资产数量，  
+`sell_amount`和`buy_amount`二选一必填  
       
     
     {
-      "preview_id": "string",
       "sell_currency": "string",
       "sell_amount": "string",
       "buy_currency": "string",
@@ -948,9 +950,9 @@ FlashSwapV1CurrencyPair | required: ["market","sell_asset","sell_min_amount","se
     
     
 
-##  FlashSwapOrderPreview
+##  FlashSwapOrder
 
-闪兑订单预览
+闪兑订单
 
 类型 | 约束  
 ---|---  
@@ -960,54 +962,30 @@ object |
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-preview_id | string | Optional |  | 预览结果id  
-sell_currency | string | Optional |  | 卖出的资产名称，  
-根据接口`查询支持闪兑的货币列表 GET /flash_swap/currencies`获取  
-sell_amount | string | Optional |  | 卖出的资产数量  
-buy_currency | string | Optional |  | 买入的资产名称，  
-根据接口`查询支持闪兑的货币列表 GET /flash_swap/currencies`获取  
-buy_amount | string | Optional |  | 买入的资产数量  
-price | string | Optional |  | 价格  
+id | integer(int64) | Optional | readOnly: true | 闪兑订单id  
+create_time | integer(int64) | Optional | readOnly: true | 订单创建时间，毫秒精度  
+user_id | integer(int64) | Optional | readOnly: true | 用户id  
+sell_currency | string | Optional | readOnly: true | 卖出的资产名称  
+sell_amount | string | Optional | readOnly: true | 卖出的资产数量  
+buy_currency | string | Optional | readOnly: true | 买入的资产名称  
+buy_amount | string | Optional | readOnly: true | 买入的资产数量  
+price | string | Optional | readOnly: true | 价格  
+status | integer | Optional | readOnly: true | 闪兑订单状态  
+  
+\- `1`: 成功  
+\- `2`: 失败  
       
     
     {
-      "preview_id": "string",
+      "id": 0,
+      "create_time": 0,
+      "user_id": 0,
       "sell_currency": "string",
       "sell_amount": "string",
       "buy_currency": "string",
       "buy_amount": "string",
-      "price": "string"
-    }
-    
-    
-
-##  FlashSwapPreviewRequest
-
-创建闪兑订单参数
-
-类型 | 约束  
----|---  
-object | required: ["sell_currency","buy_currency"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-sell_currency | string | Required |  | 卖出的资产名称，  
-根据接口`查询支持闪兑的所有交易对列表 GET /flash_swap/currency_pairs`获取  
-sell_amount | string | Optional |  | 卖出的资产数量，  
-`sell_amount`和`buy_amount`二选一必填  
-buy_currency | string | Required |  | 买入的资产名称，  
-根据接口`查询支持闪兑的所有交易对列表 GET /flash_swap/currency_pairs`获取  
-buy_amount | string | Optional |  | 买入的资产数量，  
-`sell_amount`和`buy_amount`二选一必填  
-      
-    
-    {
-      "sell_currency": "string",
-      "sell_amount": "string",
-      "buy_currency": "string",
-      "buy_amount": "string"
+      "price": "string",
+      "status": 0
     }
     
     
@@ -1047,42 +1025,31 @@ buy_max_amount | string | Required | readOnly: true | 买入最大数量
     
     
 
-##  FlashSwapOrder
+##  FlashSwapOrderRequest
 
-闪兑订单
+创建闪兑订单参数
 
 类型 | 约束  
 ---|---  
-object |   
+object | required: ["preview_id","sell_currency","sell_amount","buy_currency","buy_amount"]  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-id | integer(int64) | Optional | readOnly: true | 闪兑订单id  
-create_time | integer(int64) | Optional | readOnly: true | 订单创建时间，毫秒精度  
-user_id | integer(int64) | Optional | readOnly: true | 用户id  
-sell_currency | string | Optional | readOnly: true | 卖出的资产名称  
-sell_amount | string | Optional | readOnly: true | 卖出的资产数量  
-buy_currency | string | Optional | readOnly: true | 买入的资产名称  
-buy_amount | string | Optional | readOnly: true | 买入的资产数量  
-price | string | Optional | readOnly: true | 价格  
-status | integer | Optional | readOnly: true | 闪兑订单状态  
-  
-\- `1`: 成功  
-\- `2`: 失败  
+preview_id | string | Required |  | 预览结果id  
+sell_currency | string | Required |  | 卖出的资产名称，根据接口`查询支持闪兑的所有交易对列表 GET /flash_swap/currency_pairs`获取  
+sell_amount | string | Required |  | 卖出的资产数量(根据预览结果)  
+buy_currency | string | Required |  | 买入的资产名称，根据接口`查询支持闪兑的所有交易对列表 GET /flash_swap/currency_pairs`获取  
+buy_amount | string | Required |  | 买入的资产数量(根据预览结果)  
       
     
     {
-      "id": 0,
-      "create_time": 0,
-      "user_id": 0,
+      "preview_id": "string",
       "sell_currency": "string",
       "sell_amount": "string",
       "buy_currency": "string",
-      "buy_amount": "string",
-      "price": "string",
-      "status": 0
+      "buy_amount": "string"
     }
     
     
@@ -1139,4 +1106,37 @@ buy_max_amount | string | Optional | readOnly: true | 买入最大数量
       "sell_max_amount": "100",
       "buy_min_amount": "10",
       "buy_max_amount": "10000000"
+    }
+    
+    
+
+##  FlashSwapOrderPreview
+
+闪兑订单预览
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+preview_id | string | Optional |  | 预览结果id  
+sell_currency | string | Optional |  | 卖出的资产名称，  
+根据接口`查询支持闪兑的货币列表 GET /flash_swap/currencies`获取  
+sell_amount | string | Optional |  | 卖出的资产数量  
+buy_currency | string | Optional |  | 买入的资产名称，  
+根据接口`查询支持闪兑的货币列表 GET /flash_swap/currencies`获取  
+buy_amount | string | Optional |  | 买入的资产数量  
+price | string | Optional |  | 价格  
+      
+    
+    {
+      "preview_id": "string",
+      "sell_currency": "string",
+      "sell_amount": "string",
+      "buy_currency": "string",
+      "buy_amount": "string",
+      "price": "string"
     }

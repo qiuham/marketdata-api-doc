@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data-websocket-instruments-channel
 anchor_id: public-data-websocket-instruments-channel
 api_type: WebSocket
-updated_at: 2026-12-28 19:03:35.029094
+updated_at: 2026-12-29 19:05:48.493743
 ---
 
 # Instruments channel
@@ -270,6 +270,7 @@ Only applicable to pre-market `SWAP` and pre-market X-Perp `FUTURES`. Populated 
 Only applicable to `SPOT`/`MARGIN`, return "" for all other business lines  
 > expTime | String | Expiry time  
 Applicable to `SPOT`/`MARGIN`/`FUTURES`/`SWAP`/`OPTION`. For `FUTURES`/`OPTION`, it is the delivery/exercise time. It can also be the delisting time of the trading instrument. Update once change.  
+For `MARGIN`, this field indicates the estimated start of delisting (the start of the announced delisting window). The actual completion time may vary.  
 > lever | String | Max Leverage  
 Not applicable to `SPOT`/`OPTION`, used to distinguish between `MARGIN` and `SPOT`.  
 > tickSz | String | Tick size, e.g. `0.0001`.  
@@ -609,6 +610,7 @@ data | Array of objects | 订阅的数据
 只适用于`SPOT`/`MARGIN`，其他业务线返回""  
 > expTime | String | 产品下线时间  
 适用于`币币/杠杆/交割/永续/期权`，对于 `交割/期权`，为自然的交割/行权时间；如果`币币/杠杆/交割/永续`产品人工下线，为产品下线时间，有变动就会推送。  
+对于`杠杆`，该字段表示预计下线开始时间（即公告中下线时间段的起始时间），实际下线完成时间可能因执行情况而有所不同。  
 > lever | String | 该产品支持的最大杠杆倍数  
 不适用于`币币`/`期权`。可用来区分`币币杠杆`和`币币`  
 > tickSz | String | 下单价格精度，如 `0.0001`。  

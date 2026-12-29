@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/get-settlement-estimate-by-asset-class'
-updated_at: 2026-12-28
+updated_at: 2026-12-29
 ---
 
 # Get Settlement Estimate By Asset Class
@@ -99,7 +99,10 @@ components:
         - settlement_balance_fp
         - swaps_settlement_balance_centicents
         - swaps_settlement_balance_fp
+        - collateral_balances
       properties:
+        collateral_balances:
+          $ref: '#/components/schemas/SettlementCollateralBalances'
         estimates:
           type: object
           description: >-
@@ -123,6 +126,24 @@ components:
         swaps_settlement_balance_fp:
           type: string
           description: Available swaps settlement balance in dollars with 6 decimal places.
+    SettlementCollateralBalances:
+      type: object
+      description: >-
+        Futures collateral by instrument ID, including USD. Quantities are in
+        native units with 6 decimal places, before valuation or haircuts.
+        Instruments with zero available and locked balances are omitted. The USD
+        entry includes the futures cash shown in the top-level fields. Count it
+        only once.
+      additionalProperties:
+        type: object
+        required:
+          - balance_available_fp
+          - locked_balance_fp
+        properties:
+          balance_available_fp:
+            type: string
+          locked_balance_fp:
+            type: string
     AssetClassSettlementEstimate:
       type: object
       required:

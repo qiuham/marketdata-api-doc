@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/Lottie
 api_type: Guide
-updated_at: 2026-12-28 18:41:40.698706
+updated_at: 2026-12-29 18:45:18.896962
 ---
 
 # lottie

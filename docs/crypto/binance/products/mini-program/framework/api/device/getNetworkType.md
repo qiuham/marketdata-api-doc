@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/device/getNetworkType
 api_type: Guide
-updated_at: 2026-12-28 18:45:49.278151
+updated_at: 2026-12-29 18:50:07.950488
 ---
 
 # bn.getNetworkType

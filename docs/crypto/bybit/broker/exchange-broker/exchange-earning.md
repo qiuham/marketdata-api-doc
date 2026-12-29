@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/broker/exchange-broker/exchange-earning
 api_type: REST
-updated_at: 2026-12-28 18:52:48.063791
+updated_at: 2026-12-29 18:56:59.963243
 ---
 
 # Get Earning
@@ -65,9 +65,10 @@ details| array| Object. Detailed trading information for each sub UID and each c
 > bizType| string| Business type. `SPOT`, `DERIVATIVES`, `OPTIONS`, `CONVERT`, `FIAT_CONVERT`  
 > symbol| string| Symbol name  
 > coin| string| Rebate coin name  
-> earning| string| Rebate amount  
+> earning| string| Total commission amount, including `taxMarkupEarning`. Do not add `taxMarkupEarning` again.  
 > markupEarning| string| Earning generated from markup fee rate  
 > baseFeeEarning| string| Earning generated from base fee rate  
+> taxMarkupEarning| string| Amount collected for tax remittance (Options only)  
 > orderId| string| Order ID  
 > execId| string| Trade ID  
 > execTime| string| Order execution timestamp (ms)  
@@ -130,6 +131,8 @@ nextPageCursor| string| Refer to the `cursor` request parameter
     
 
 ### Response Example
+
+**Fiat Convert**
     
     
     {  
@@ -165,13 +168,60 @@ nextPageCursor| string| Refer to the `cursor` request parameter
                     "baseFeeEarning": "0.00023568",  
                     "orderId": "f26255a9-3db4-43d6-8c4a-9b31e295a16b",  
                     "execId": "35c3ac53-2d71-5e0a-9098-69aa5c911a65",  
-                    "execTime": "1719785271731"  
+                    "execTime": "1719785271731",  
+                    "taxMarkupEarning": "0"  
                 }  
             ],  
             "nextPageCursor": ""  
         },  
         "retExtInfo": {},  
         "time": 1701398193964  
+    }  
+    
+
+**Options with a non-zero`taxMarkupEarning`**
+    
+    
+    {  
+        "retCode": 0,  
+        "retMsg": "OK",  
+        "result": {  
+            "totalEarningCat": {  
+                "spot": [],  
+                "derivatives": [],  
+                "options": [  
+                    {  
+                        "coin": "USDT",  
+                        "earning": "0.6"  
+                    }  
+                ],  
+                "convert": [],  
+                "total": [  
+                    {  
+                        "coin": "USDT",  
+                        "earning": "0.6"  
+                    }  
+                ]  
+            },  
+            "details": [  
+                {  
+                    "userId": "12345678",  
+                    "bizType": "OPTIONS",  
+                    "symbol": "BTC-30DEC22-18000-C",  
+                    "coin": "USDT",  
+                    "earning": "0.6",  
+                    "markupEarning": "0.1",  
+                    "baseFeeEarning": "0.4",  
+                    "orderId": "option-order001",  
+                    "execTime": "1672221263862",  
+                    "execId": "option-exec001",  
+                    "taxMarkupEarning": "0.1"  
+                }  
+            ],  
+            "nextPageCursor": ""  
+        },  
+        "retExtInfo": {},  
+        "time": 1672221263862  
     }
 
 ---
@@ -236,9 +286,10 @@ details| array| Object. 每個子UID以及每個業務類型的交易細節
 > bizType| string| 業務類型. `SPOT`, `DERIVATIVES`, `OPTIONS`, `CONVERT`, `FIAT_CONVERT`  
 > symbol| string| 幣對名  
 > coin| string| 返佣幣種  
-> earning| string| 返佣金額  
+> earning| string| 返佣總金額，已包含 `taxMarkupEarning`，請勿再次加上 `taxMarkupEarning`。  
 > markupEarning| string| 加點佣金  
 > baseFeeEarning| string| 基礎佣金  
+> taxMarkupEarning| string| 代收繳稅金額 (僅期權)  
 > orderId| string| 訂單ID  
 > execId| string| 成交ID  
 > execTime| string| 訂單執行時間戳 (毫秒)  
@@ -301,6 +352,8 @@ nextPageCursor| string| 游標，用於翻頁
     
 
 ### 響應示例
+
+**法幣閃兌**
     
     
     {  
@@ -336,11 +389,58 @@ nextPageCursor| string| 游標，用於翻頁
                     "baseFeeEarning": "0.00023568",  
                     "orderId": "f26255a9-3db4-43d6-8c4a-9b31e295a16b",  
                     "execId": "35c3ac53-2d71-5e0a-9098-69aa5c911a65",  
-                    "execTime": "1719785271731"  
+                    "execTime": "1719785271731",  
+                    "taxMarkupEarning": "0"  
                 }  
             ],  
             "nextPageCursor": ""  
         },  
         "retExtInfo": {},  
         "time": 1701398193964  
+    }  
+    
+
+**期權：`taxMarkupEarning` 非零**
+    
+    
+    {  
+        "retCode": 0,  
+        "retMsg": "OK",  
+        "result": {  
+            "totalEarningCat": {  
+                "spot": [],  
+                "derivatives": [],  
+                "options": [  
+                    {  
+                        "coin": "USDT",  
+                        "earning": "0.6"  
+                    }  
+                ],  
+                "convert": [],  
+                "total": [  
+                    {  
+                        "coin": "USDT",  
+                        "earning": "0.6"  
+                    }  
+                ]  
+            },  
+            "details": [  
+                {  
+                    "userId": "12345678",  
+                    "bizType": "OPTIONS",  
+                    "symbol": "BTC-30DEC22-18000-C",  
+                    "coin": "USDT",  
+                    "earning": "0.6",  
+                    "markupEarning": "0.1",  
+                    "baseFeeEarning": "0.4",  
+                    "orderId": "option-order001",  
+                    "execTime": "1672221263862",  
+                    "execId": "option-exec001",  
+                    "taxMarkupEarning": "0.1"  
+                }  
+            ],  
+            "nextPageCursor": ""  
+        },  
+        "retExtInfo": {},  
+        "time": 1672221263862  
     }

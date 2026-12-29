@@ -2,12 +2,12 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/market/corporate-action
 api_type: Market Data
-updated_at: 2026-12-28 18:54:05.242543
+updated_at: 2026-12-29 18:57:52.493071
 ---
 
 # Query Corporate Action
 
-Query current corporate actions for TradFi options, including forward splits, reverse splits, and dividends.
+Query current corporate actions for TradFi options, including forward splits, reverse splits, and dividends. No authentication is required.
 
 Corporate actions are retained for 14 days and are returned in descending order of `effectiveTime`.
 
@@ -165,7 +165,7 @@ For forward and reverse splits in `PROCESSING` status, `effectiveTime` is `limit
 
 # 查詢公司行動
 
-查詢 TradFi 期權目前的公司行動，包含正向拆股、反向拆股及股息。
+查詢 TradFi 期權目前的公司行動，包含正向拆股、反向拆股及股息。無需身份驗證。
 
 公司行動資料保留 14 天，並依 `effectiveTime` 由新到舊排序返回。
 

@@ -10,17 +10,17 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/margin-rest/corporate-actions/get-margin-corporate-actions'
-updated_at: 2026-12-28
+updated_at: 2026-12-29
 ---
 
 # Get Margin Corporate Actions
 
-> Returns scheduled notices and notices updated in the last seven days for margin markets.
+> Returns scheduled notices and notices updated in the last 30 days for margin markets.
 Notices are sorted by ex-date ascending (earliest first), with notices without an ex-date last.
 Ties are ordered by updated_ts ascending, then id ascending.
 Covers cash dividends, special dividends, cash spin-offs, stock splits, final settlements, and ticker changes.
-Each notice identifies its type and has a scheduled, cancelled, applied, or lapsed status.
-Scheduled, applied, and lapsed notices include exactly one terms object matching the type:
+Each notice identifies its type and has a scheduled, cancelled, or applied status.
+Scheduled and applied notices include exactly one terms object matching the type:
 cash, split, final_settlement, or ticker_change. Cancelled notices omit all terms and
 execution_time; use the stable notice id to associate a cancellation with an earlier announcement.
 Amounts are US dollar strings. Per-contract amounts are computed by clearing and are
@@ -83,7 +83,7 @@ paths:
         - corporate-actions
       summary: Get Margin Corporate Actions
       description: >
-        Returns scheduled notices and notices updated in the last seven days for
+        Returns scheduled notices and notices updated in the last 30 days for
         margin markets.
 
         Notices are sorted by ex-date ascending (earliest first), with notices
@@ -94,11 +94,11 @@ paths:
         Covers cash dividends, special dividends, cash spin-offs, stock splits,
         final settlements, and ticker changes.
 
-        Each notice identifies its type and has a scheduled, cancelled, applied,
-        or lapsed status.
+        Each notice identifies its type and has a scheduled, cancelled, or
+        applied status.
 
-        Scheduled, applied, and lapsed notices include exactly one terms object
-        matching the type:
+        Scheduled and applied notices include exactly one terms object matching
+        the type:
 
         cash, split, final_settlement, or ticker_change. Cancelled notices omit
         all terms and
@@ -164,8 +164,8 @@ components:
     MarginCorporateAction:
       type: object
       description: >-
-        A margin corporate action notice. Scheduled, applied, and lapsed notices
-        have exactly one terms object matching type: cash for cash_dividend,
+        A margin corporate action notice. Scheduled and applied notices have
+        exactly one terms object matching type: cash for cash_dividend,
         special_dividend, or spin_off, split for stock_split, final_settlement
         for final_settlement, or ticker_change for ticker_change. Cancelled
         notices omit all four terms objects and execution_time.
@@ -209,7 +209,6 @@ components:
             - scheduled
             - cancelled
             - applied
-            - lapsed
           description: Public notice status.
         updated_ts:
           type: string
@@ -246,6 +245,9 @@ components:
       description: >-
         Terms for cash_dividend, special_dividend, or spin_off. Omitted for
         other types and cancelled notices.
+      required:
+        - adjust_mark_price
+        - halts_trading
       properties:
         cash_per_share:
           $ref: '#/components/schemas/FixedPointDollars'
@@ -259,10 +261,32 @@ components:
           type: string
           format: date
           description: Corporate action ex-date, where available.
+        adjust_mark_price:
+          type: boolean
+          description: >-
+            Whether the approved cash action calls for a settlement mark price
+            adjustment.
+        halts_trading:
+          type: boolean
+          description: Whether the cash action halts trading.
+        halt_time:
+          type: string
+          format: date-time
+          description: >-
+            Scheduled trading halt at execution_time. Omitted when trading
+            continues.
+        reopen_time:
+          type: string
+          format: date-time
+          description: >-
+            Scheduled reopening after the halt, when available. Trading may
+            resume later.
     MarginCorporateActionSplitTerms:
       type: object
       nullable: true
       description: Terms for stock_split. Omitted for other types and cancelled notices.
+      required:
+        - halts_trading
       properties:
         ratio_old:
           type: string
@@ -274,6 +298,19 @@ components:
           type: string
           format: date
           description: Corporate action ex-date, where available.
+        halts_trading:
+          type: boolean
+          description: Always true for stock splits.
+        halt_time:
+          type: string
+          format: date-time
+          description: Scheduled trading halt at execution_time.
+        reopen_time:
+          type: string
+          format: date-time
+          description: >-
+            Scheduled reopening after the halt, when available. Trading may
+            resume later.
     MarginCorporateActionFinalSettlementTerms:
       type: object
       nullable: true

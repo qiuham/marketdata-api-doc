@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/interface/removeWidgetSkeleton
 api_type: Guide
-updated_at: 2026-12-28 18:44:56.224889
+updated_at: 2026-12-29 18:49:07.708870
 ---
 
 # bn.removeWidgetSkeleton

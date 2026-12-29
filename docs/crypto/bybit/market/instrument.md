@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/market/instrument
 api_type: Market Data
-updated_at: 2026-12-28 18:54:07.996618
+updated_at: 2026-12-29 18:57:56.500344
 ---
 
 # Get Instruments Info
@@ -105,7 +105,7 @@ list| array| Object
 >> maxMktOrderQty| string| Maximum quantity for Market order   
 >> minOrderQty| string| Minimum order quantity   
 >> qtyStep| string| The step to increase/reduce order quantity   
->> postOnlyMaxOrderQty| string| deprecated, please use `maxOrderQty`  
+>> postOnlyMaxOrderQty| string| **deprecated**  
 > unifiedMarginTrade| boolean| Whether to support unified margin trade   
 > fundingInterval| integer| Funding interval (minute)   
 > settleCoin| string| Settle coin   
@@ -171,10 +171,10 @@ list| array| Object
 >> minPrice| string| Minimum order price   
 >> maxPrice| string| Maximum order price   
 >> tickSize| string| The step to increase/reduce order price   
->>> tickSizeStep| array<object>| Order price tick sizes by price range  
->>>> min| string| Lower bound of the price range  
->>>> max| string| Upper bound of the price range. An empty string means no upper bound  
->>>> tickSize| string| The step to increase/reduce order price within this price range  
+>> tickSizeStep| array<object>| Order price tick sizes by price range  
+>>> min| string| Lower bound of the price range  
+>>> max| string| Upper bound of the price range. An empty string means no upper bound  
+>>> tickSize| string| The step to increase/reduce order price within this price range  
 > lotSizeFilter| Object| Size attributes   
 >> maxOrderQty| string| Maximum order quantity   
 >> minOrderQty| string| Minimum order quantity   
@@ -189,7 +189,7 @@ list| array| Object
 > symbol| string| Symbol name   
 > baseCoin| string| Base coin   
 > quoteCoin| string| Quote coin   
-> innovation| string| deprecated, please use `symbolType`  
+> innovation| string| **deprecated**  
 > [symbolType](/docs/v5/enum#symboltype)| string| the region to which the trading pair belongs  
 > xstockMultiplier| string| Xstock mutiplier 
 * It only applies to those "symbolType"=`xstocks` trading pairs  
@@ -207,17 +207,17 @@ relationship: stock_price = token_price / mutiplier; stock_qty = token_qty * mut
 > lotSizeFilter| Object| Size attributes   
 >> basePrecision| string| The precision of base coin   
 >> quotePrecision| string| The precision of quote coin   
->> minOrderQty| string| Minimum order quantity, deprecated, no longer check `minOrderQty`, check `minOrderAmt` instead  
->> maxOrderQty| string| Maximum order quantity, deprecated, please refer to `maxLimitOrderQty`, `maxMarketOrderQty` based on order type   
 >> minOrderAmt| string| Minimum order amount   
->> maxOrderAmt| string| Maximum order amount, deprecated, no longer check `maxOrderAmt`, check `maxLimitOrderQty` and `maxMarketOrderQty` instead  
+>> maxOrderQty| string| **deprecated**  
+>> maxOrderAmt| string| **deprecated**  
+>> minOrderQty| string| **deprecated**  
 >> maxLimitOrderQty| string| Maximum Limit order quantity 
 
-  * For post-only and retail price improvement (RPI) orders, the maximum limit order quantity is 5x `maxLimitOrderQty`
+  * For post-only orders, the maximum limit order quantity is 5x `maxLimitOrderQty`
 
   
 >> maxMarketOrderQty| string| Maximum Market order quantity   
->> postOnlyMaxLimitOrderSize | string| Maximum limit order size for Post-only and RPI orders   
+>> postOnlyMaxLimitOrderSize | string| Maximum limit order size for Post-only orders   
 > priceFilter| Object| Price attributes   
 >> tickSize| string| The step to increase/reduce order price   
 > riskParameters| Object| Risk parameters for limit order price, refer to [announcement](https://announcements.bybit.com/en/article/title-adjustments-to-bybit-s-spot-trading-limit-order-mechanism-blt786c0c5abf865983/)  
@@ -828,10 +828,10 @@ list| array| Object
 >> minPrice| string| 最小訂單價格   
 >> maxPrice| string| 最大訂單價格   
 >> tickSize| string| 修改訂單價格的步長   
->>> tickSizeStep| array<object>| 價格區間對應的訂單價格步長  
->>>> min| string| 價格區間下限  
->>>> max| string| 價格區間上限，空字串表示無上限  
->>>> tickSize| string| 該價格區間內的訂單價格步長  
+>> tickSizeStep| array<object>| 價格區間對應的訂單價格步長  
+>>> min| string| 價格區間下限  
+>>> max| string| 價格區間上限，空字串表示無上限  
+>>> tickSize| string| 該價格區間內的訂單價格步長  
 > lotSizeFilter| Object| 訂單量屬性   
 >> maxOrderQty| string| 單筆訂單最大下單量   
 >> minOrderQty| string| 單筆訂單最小下單量   
@@ -869,11 +869,11 @@ list| array| Object
 >> maxOrderAmt| string| 單筆訂單最大訂單額, 已廢棄, 不再檢查 `maxOrderAmt`，而是檢查 `maxLimitOrderQty` 和 `maxMarketOrderQty`  
 >> maxLimitOrderQty| string| 單筆限價訂單最大下單量 
 
-  * 被動委託(Post-Only)與零售價格優化(RPI)的最大限價訂單下單量為5x `maxLimitOrderQty`
+  * 被動委託(Post-Only)的最大限價訂單下單量為5x `maxLimitOrderQty`
 
   
 >> maxMarketOrderQty| string| 單筆市價訂單最大下單量   
->> postOnlyMaxLimitOrderSize | string| 被動委託(Post-Only)與零售價格優化(RPI)的最大限價單規模  
+>> postOnlyMaxLimitOrderSize | string| 被動委託(Post-Only)的最大限價單規模  
 > priceFilter| Object| 價格屬性   
 >> tickSize| string| 修改訂單的步長   
 > riskParameters| Object| 限價單價格風控參數, 參讀該[公告內容](https://announcements.bybit.com/zh-TW/article/title-adjustments-to-bybit-s-spot-trading-limit-order-mechanism-blt786c0c5abf865983/)  

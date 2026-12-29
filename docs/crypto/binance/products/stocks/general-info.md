@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/stocks/general-info
 api_type: Guide
-updated_at: 2026-12-28 18:29:21.677020
+updated_at: 2026-12-29 18:31:15.496792
 ---
 
 # General Info

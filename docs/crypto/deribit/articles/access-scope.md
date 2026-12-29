@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/access-scope
 api_type: Guide
-updated_at: 2026-12-28 19:04:43.304158
+updated_at: 2026-12-29 19:06:51.129578
 ---
 
 # Access Scope

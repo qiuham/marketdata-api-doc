@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/sbe/market/level-50
 api_type: Market Data
-updated_at: 2026-12-28 18:55:10.950208
+updated_at: 2026-12-29 18:58:39.966189
 ---
 
 # SBE Level 50 Integration
@@ -12,7 +12,7 @@ updated_at: 2026-12-28 18:55:10.950208
   * **Channel:** Private MM WebSocket only (not available on public WS).
   * **Topic:** `ob.50.sbe.{symbol}` (snapshot or delta, every 20 ms).
   * **Format:** SBE binary frames (`opcode = 2`), little-endian.
-  * **Depth:** 50 levels per side (no RPI in this stream).
+  * **Depth:** 50 levels per side.
   * **Units:** timestamps in microseconds (µs); price/size are mantissas with exponents.
 
 
@@ -632,7 +632,7 @@ u| Type| Notes
   * **Channel:** 僅支援MMWS域名
   * **Topic:** `ob.50.sbe.{symbol}` (每 20 ms 推送 snapshot 或 delta).
   * **Format:** SBE 二進制 frame (`opcode = 2`), little-endian.
-  * **Depth:** 每一側 50 檔深度, 此頻道內不包含 RPI.
+  * **Depth:** 每一側 50 檔深度。
   * **Units:** 時間戳為 microseconds (µs), price/size 為 mantissa 搭配 exponent.
 
 

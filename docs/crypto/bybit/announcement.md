@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/announcement
 api_type: REST
-updated_at: 2026-12-28 18:52:10.482682
+updated_at: 2026-12-29 18:56:35.063402
 ---
 
 # Get Announcement

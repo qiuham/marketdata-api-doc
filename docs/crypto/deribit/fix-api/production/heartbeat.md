@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/heartbeat
 api_type: FIX
-updated_at: 2026-12-28 19:04:45.464722
+updated_at: 2026-12-29 19:06:52.336732
 ---
 
 # Heartbeat(0) (Production FIX API)

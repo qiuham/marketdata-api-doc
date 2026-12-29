@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-trade-post-cancel-order
 anchor_id: order-book-trading-trade-post-cancel-order
 api_type: API
-updated_at: 2026-12-28 19:03:28.214629
+updated_at: 2026-12-29 19:05:42.249151
 ---
 
 # POST / Cancel order

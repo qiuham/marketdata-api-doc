@@ -2,12 +2,12 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN
 api_type: REST
-updated_at: 2026-12-28 19:01:44.744112
+updated_at: 2026-12-29 19:04:00.422005
 ---
 
-# Gate API v4.106.201
+# Gate API v4.106.202
 
-v4.106.201 · Stable
+v4.106.202 · Stable
 
 
 欢迎使用 Gate API APIv4 接口提供了现货、杠杆、合约交易相关的操作，包括公共接口查询市场行情，以及需要认证的私有接口， 实现基于 API 的自动交易。
@@ -104,6 +104,12 @@ DANGER
 即使是提交问题，也切勿将API key信息提交给客服及他人，否则会有严重的资产风险。如果已经不小心泄漏，请将已有API删除并重新生成。
 
 #  Changelog
+
+**v4.106.202**
+
+2026-12-29
+
+  * 接收 CrossEx 预测市场私有推送时，请连接 WebSocket 地址 `wss://crossex-fund-api.gateio.ws/ws`。
 
 **v4.106.201**
 

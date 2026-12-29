@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/websocket/public/trade
 api_type: WebSocket
-updated_at: 2026-12-28 18:55:48.726943
+updated_at: 2026-12-29 18:59:07.674142
 ---
 
 # Trade
@@ -41,7 +41,7 @@ data| array| Object. Sorted by the time the trade was matched in ascending order
 > [L](/docs/v5/enum#tickdirection)| string| Direction of price change. _Unique field for Perps & futures_  
 > i| string| Trade ID  
 > BT| boolean| Whether it is a block trade order or not  
-> RPI| boolean| Whether it is a RPI trade or not  
+> RPI| boolean| **Deprecated**  
 > seq| integer| cross sequence  
 > mP| string| Mark price, unique field for `option`  
 > iP| string| Index price, unique field for `option`  
@@ -125,7 +125,7 @@ data| array| Object. 如有多條, 則數組中的元素按照匹配時間升序
 > [L](/docs/zh-TW/v5/enum#tickdirection)| string| 價格變化的方向. _期權沒有該字段_  
 > i| string| 成交Id  
 > BT| boolean| 成交類型是否為大宗交易  
-> RPI| boolean| 成交類型是否為RPI交易  
+> RPI| boolean| **已廢棄**  
 > seq| integer| 撮合序列號  
 > mP| string| 標記價格, 期權的特有字段  
 > iP| string| 指數價格, 期權的特有字段  

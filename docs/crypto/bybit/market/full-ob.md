@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/market/full-ob
 api_type: Market Data
-updated_at: 2026-12-28 18:54:05.617440
+updated_at: 2026-12-29 18:57:54.707278
 ---
 
 # Get Full Depth Orderbook
@@ -17,9 +17,8 @@ Query for full orderbook depth data.
 
 info
 
-  * The response is in the snapshot format.
+  * The response is in the snapshot format and it has 1-sec CDN cache
   * Use this REST endpoint to initialize your local order book, then apply delta updates from the [WebSocket full orderbook stream](/docs/v5/websocket/public/full-ob).
-  * Retail Price Improvement (RPI) orders will not be included in the response.
 
 
 
@@ -114,9 +113,8 @@ cts| integer| The timestamp from the matching engine when this orderbook data is
 
 信息
 
-  * 響應為切片（snapshot）格式。
+  * 響應為切片（snapshot）格式，且有1秒鐘的CDN緩存
   * 請使用此 REST 接口初始化本地訂單簿，再通過 [WebSocket 全深度訂單簿](/docs/zh-TW/v5/websocket/public/full-ob) 應用增量更新。
-  * 零售價格優化（RPI）訂單不會包含在響應中。
 
 
 

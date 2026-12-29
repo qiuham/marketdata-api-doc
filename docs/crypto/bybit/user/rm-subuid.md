@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/user/rm-subuid
 api_type: REST
-updated_at: 2026-12-28 18:55:38.795665
+updated_at: 2026-12-29 18:59:00.776998
 ---
 
 # Delete Sub UID

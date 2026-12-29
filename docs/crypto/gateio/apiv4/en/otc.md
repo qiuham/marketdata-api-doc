@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/otc
 api_type: REST
-updated_at: 2026-12-28 19:01:23.007120
+updated_at: 2026-12-29 19:03:36.632082
 ---
 
 # OTC
@@ -2617,10 +2617,10 @@ Code samples
           "channel_memo": "string",
           "reject_reason": "string",
           "supplement_reject_reason": "string",
-          "approved_at": "2026-12-24T08:55:03Z",
-          "first_approved_at": "2026-12-24T08:55:03Z",
-          "cooling_off_expire_at": "2026-12-24T08:55:03Z",
-          "deadline_at": "2026-12-24T08:55:03Z",
+          "approved_at": "2026-12-29T10:17:38Z",
+          "first_approved_at": "2026-12-29T10:17:38Z",
+          "cooling_off_expire_at": "2026-12-29T10:17:38Z",
+          "deadline_at": "2026-12-29T10:17:38Z",
           "cooling_off_remaining_seconds": 0,
           "can_order": true,
           "can_delete": true,
@@ -5304,10 +5304,10 @@ Code samples
         "channel_memo": "string",
         "reject_reason": "string",
         "supplement_reject_reason": "string",
-        "approved_at": "2026-12-24T08:55:03Z",
-        "first_approved_at": "2026-12-24T08:55:03Z",
-        "cooling_off_expire_at": "2026-12-24T08:55:03Z",
-        "deadline_at": "2026-12-24T08:55:03Z",
+        "approved_at": "2026-12-29T10:17:38Z",
+        "first_approved_at": "2026-12-29T10:17:38Z",
+        "cooling_off_expire_at": "2026-12-29T10:17:38Z",
+        "deadline_at": "2026-12-29T10:17:38Z",
         "cooling_off_remaining_seconds": 0,
         "can_order": true,
         "can_delete": true,
@@ -7977,26 +7977,98 @@ Code samples
 
 #  Schemas
 
-##  OtcUploadPreUploadRequest
+##  OtcBankCreateRequest
 
-File pre-upload request body
+OtcBankCreateRequest
+
+Provide the documents listed in requirements. KYC, country restrictions and limits still apply. Omit liveness_verification_id.
 
 Type | Constraints  
 ---|---  
-object | required: ["content_type"]  
+object | required: ["bank_account_name","bank_name","bank_country","bank_address","iban","swift"]  
   
 **Properties**
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-content_type | string | Required | enum: ["aW1hZ2UvcG5n","aW1hZ2UvanBlZw==","aW1hZ2UvanBn","YXBwbGljYXRpb24vcGRm"] | **Base64** of the file MIME type, required. Only image/png, image/jpeg, image/jpg, and application/pdf are supported.  
-scene | string | Optional | enum: ["general","bank","assessment","credit"]  
-default: "general" | general = payment receipt (default), bank = bank documents, assessment = professional verification, credit = limit increase.  
+bank_account_name | string | Required |  | Bank account holder name in plain UTF-8.  
+bank_name | string | Required |  | Bank name  
+bank_country | string | Required |  | Bank country or region identifier.  
+bank_address | string | Required |  | Bank address  
+iban | string | Required | minLength: 8  
+pattern: "^[^*•]{8,}$" | Full account number or IBAN, at least 8 characters; masked values are rejected.  
+swift | string | Required |  | Bank SWIFT/BIC.  
+remittance_line_number | string|null | Optional | nullable: true | Routing number; may be empty.  
+agent_bank_name | string|null | Optional | nullable: true | Intermediary bank name; may be empty.  
+agent_bank_swift | string|null | Optional | nullable: true | Intermediary bank SWIFT; may be empty.  
+request_id | string | Optional | minLength: 1  
+maxLength: 64 | Action idempotency key. The same key and payload replay the original result; a changed payload conflicts.  
+material_schema_version | integer | Optional | enum: [2] | 2=categorized material schema.  
+bank_materials | OtcBankMaterials | Optional | additionalProperties: false | Categorized files. Submissions allow at most 5 files per category, each 1-10485760 bytes, in JPEG, PNG or PDF format. Omitted categories retain authorized files, [] clears a category and a nonempty array replaces it. Clearing a required category without a valid substitute is rejected. Displayed files do not authorize reuse on another bank.  
+binding_reason | string | Optional | maxLength: 500 | Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason.  
+withdrawal_relationship | string | Optional | maxLength: 500 | Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship.  
+agreement_version | string | Optional | maxLength: 64 | Send agreement.version only when requires_confirmation=true.  
+agreement_accepted | boolean | Optional |  | Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field.  
+  
+**bank_materials**
+
+OtcBankMaterials
+
+Categorized files. Submissions allow at most 5 files per category, each 1-10485760 bytes, in JPEG, PNG or PDF format. Omitted categories retain authorized files, [] clears a category and a nonempty array replaces it. Clearing a required category without a valid substitute is rejected. Displayed files do not authorize reuse on another bank.
+
+Type | Constraints  
+---|---  
+OtcBankMaterials | additionalProperties: false  
       
     
     {
-      "content_type": "aW1hZ2UvcG5n",
-      "scene": "bank"
+      "bank_account_name": "string",
+      "bank_name": "string",
+      "bank_country": "string",
+      "bank_address": "string",
+      "iban": "stringst",
+      "swift": "string",
+      "remittance_line_number": "string",
+      "agent_bank_name": "string",
+      "agent_bank_swift": "string",
+      "request_id": "string",
+      "material_schema_version": 2,
+      "bank_materials": {
+        "proof_account_opening": [
+          {}
+        ],
+        "bank_statement": [
+          {}
+        ],
+        "address_proof": [
+          {}
+        ],
+        "certificate": [
+          {}
+        ],
+        "hk_incorporation_certificate": [
+          {}
+        ],
+        "share_holders": [
+          {}
+        ],
+        "hk_annual_return": [
+          {}
+        ],
+        "passport": [
+          {}
+        ],
+        "share_holding_structure": [
+          {}
+        ],
+        "additional": [
+          {}
+        ]
+      },
+      "binding_reason": "string",
+      "withdrawal_relationship": "string",
+      "agreement_version": "string",
+      "agreement_accepted": true
     }
     
     
@@ -8097,6 +8169,2327 @@ OtcBankMaterials | additionalProperties: false
       "withdrawal_relationship": "string",
       "agreement_version": "string",
       "agreement_accepted": true
+    }
+    
+    
+
+##  OtcUploadPreUploadRequest
+
+File pre-upload request body
+
+Type | Constraints  
+---|---  
+object | required: ["content_type"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+content_type | string | Required | enum: ["aW1hZ2UvcG5n","aW1hZ2UvanBlZw==","aW1hZ2UvanBn","YXBwbGljYXRpb24vcGRm"] | **Base64** of the file MIME type, required. Only image/png, image/jpeg, image/jpg, and application/pdf are supported.  
+scene | string | Optional | enum: ["general","bank","assessment","credit"]  
+default: "general" | general = payment receipt (default), bank = bank documents, assessment = professional verification, credit = limit increase.  
+      
+    
+    {
+      "content_type": "aW1hZ2UvcG5n",
+      "scene": "bank"
+    }
+    
+    
+
+##  OtcOrderCreateResponse
+
+OtcOrderCreateResponse
+
+Type | Constraints  
+---|---  
+object | required: ["code","message","timestamp"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+code | integer | Required |  | Business code. 0 indicates success.  
+message | string | Required |  | Message  
+data | OtcOrderCreateData | Optional | required: ["order_id"] | Fiat order creation result  
+timestamp | integer | Required |  | Server Unix timestamp in seconds  
+  
+**data**
+
+OtcOrderCreateData
+
+Fiat order creation result
+
+Type | Constraints  
+---|---  
+OtcOrderCreateData | required: ["order_id"]  
+      
+    
+    {
+      "code": 0,
+      "message": "string",
+      "data": {
+        "order_id": 0,
+        "merchant_order_id": "string",
+        "status": "string",
+        "client_order_id": "string"
+      },
+      "timestamp": 0
+    }
+    
+    
+
+##  OtcActionResponse
+
+OtcActionResponse
+
+Type | Constraints  
+---|---  
+object | required: ["code","message","timestamp"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+code | integer | Required |  |   
+message | string | Required |  |   
+timestamp | integer | Required |  |   
+      
+    
+    {
+      "code": 0,
+      "message": "string",
+      "timestamp": 0
+    }
+    
+    
+
+##  OtcQuoteRequest
+
+Fiat and Stablecoin Quote Request Body
+
+Type | Constraints  
+---|---  
+object | required: ["side","pay_coin","get_coin"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+side | string | Required |  | PAY: specify the payment amount (`pay_amount` is required); GET: specify the receive amount (`get_amount` is required).  
+pay_coin | string | Required |  | Payment currency. Supported currencies are available on the OTC web quote page.  
+get_coin | string | Required |  | Receive currency. Supported currencies are available on the OTC web quote page.  
+pay_amount | string | Optional |  | User payment currency amount  
+get_amount | string | Optional |  | Amount of currency received by the user  
+create_quote_token | string | Optional |  | Create quote token: 0: quote preview only; 1: generate quote token for order placement.  
+promotion_code | string | Optional |  | Promotion code  
+      
+    
+    {
+      "side": "PAY",
+      "pay_coin": "USDT",
+      "get_coin": "USD",
+      "pay_amount": "30000",
+      "get_amount": "30000",
+      "create_quote_token": "0",
+      "promotion_code": ""
+    }
+    
+    
+
+##  OtcBankLegacyComplianceSupplementRequest
+
+OtcBankLegacyComplianceSupplementRequest
+
+Materials-only supplementation. Bank details are read-only; omit the holder name, IBAN and other bank fields.
+
+Type | Constraints  
+---|---  
+object | required: ["bank_id"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+request_id | string | Optional | minLength: 1  
+maxLength: 64 | Supply an explicit idempotency key of 1–64 characters. If omitted, the server generates an identifier for this action only; retries across requests are not guaranteed to replay.  
+material_schema_version | integer | Optional | enum: [2] | 2=categorized material schema.  
+bank_materials | OtcBankMaterials | Optional | additionalProperties: false | Categorized files. Submissions allow at most 5 files per category, each 1-10485760 bytes, in JPEG, PNG or PDF format. Omitted categories retain authorized files, [] clears a category and a nonempty array replaces it. Clearing a required category without a valid substitute is rejected. Displayed files do not authorize reuse on another bank.  
+binding_reason | string | Optional | maxLength: 500 | Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason.  
+withdrawal_relationship | string | Optional | maxLength: 500 | Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship.  
+agreement_version | string | Optional | maxLength: 64 | Send agreement.version only when requires_confirmation=true.  
+agreement_accepted | boolean | Optional |  | Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field.  
+bank_id | integer(int64) | Required | minimum: 1 | Current original bank ID, not the rejected child application ID. Multipart forms use its decimal string representation.  
+supplement_type | string | Optional | enum: ["material_supplement","compliance_supplement"] | material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically.  
+  
+**bank_materials**
+
+OtcBankMaterials
+
+Categorized files. Submissions allow at most 5 files per category, each 1-10485760 bytes, in JPEG, PNG or PDF format. Omitted categories retain authorized files, [] clears a category and a nonempty array replaces it. Clearing a required category without a valid substitute is rejected. Displayed files do not authorize reuse on another bank.
+
+Type | Constraints  
+---|---  
+OtcBankMaterials | additionalProperties: false  
+      
+    
+    {
+      "request_id": "string",
+      "material_schema_version": 2,
+      "bank_materials": {
+        "proof_account_opening": [
+          {}
+        ],
+        "bank_statement": [
+          {}
+        ],
+        "address_proof": [
+          {}
+        ],
+        "certificate": [
+          {}
+        ],
+        "hk_incorporation_certificate": [
+          {}
+        ],
+        "share_holders": [
+          {}
+        ],
+        "hk_annual_return": [
+          {}
+        ],
+        "passport": [
+          {}
+        ],
+        "share_holding_structure": [
+          {}
+        ],
+        "additional": [
+          {}
+        ]
+      },
+      "binding_reason": "string",
+      "withdrawal_relationship": "string",
+      "agreement_version": "string",
+      "agreement_accepted": true,
+      "bank_id": 1001,
+      "supplement_type": "material_supplement"
+    }
+    
+    
+
+##  OtcBankDetailResponse
+
+OtcBankDetailResponse
+
+Type | Constraints  
+---|---  
+object | required: ["code","message","data"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+code | integer | Required |  | 0=business success; nonzero=business failure. Always inspect code first.  
+message | string | Required |  | Message in the current language.  
+data | OtcBankDetailData | Required |  |   
+timestamp | integer | Optional |  | Optional timestamp from compatibility endpoints; not guaranteed for new queries.  
+  
+**data**
+
+OtcBankDetailData
+
+Type | Constraints  
+---|---  
+OtcBankDetailData |   
+      
+    
+    {
+      "code": 0,
+      "message": "string",
+      "data": {
+        "bank_id": "1001",
+        "current_bank_id": "1001",
+        "bank_account_name": "string",
+        "bank_name": "string",
+        "bank_country": "string",
+        "bank_country_name": "string",
+        "bank_address": "string",
+        "iban": "string",
+        "iban_masked": "string",
+        "swift": "string",
+        "remittance_line_number": "string",
+        "agent_bank_name": "string",
+        "agent_bank_swift": "string",
+        "status": 1,
+        "is_default": 0,
+        "is_same_name_account": 0,
+        "is_corporate": 0,
+        "compliance_status": "pending",
+        "channel_status": "pending",
+        "channel_pending_reason": "to_authenticate",
+        "supplement_status": "none",
+        "review_version": 0,
+        "submission_version": 0,
+        "allowed_actions": [
+          "delete"
+        ],
+        "binding_reason": "string",
+        "withdrawal_relationship": "string",
+        "bank_materials": {
+          "proof_account_opening": [],
+          "bank_statement": [],
+          "address_proof": [],
+          "certificate": [],
+          "hk_incorporation_certificate": [],
+          "share_holders": [],
+          "hk_annual_return": [],
+          "passport": [],
+          "share_holding_structure": [],
+          "additional": []
+        },
+        "quota": {
+          "owner_uid": "string",
+          "total_limit": 0,
+          "total_occupied_count": 0,
+          "active_limit": 0,
+          "active_count": 0,
+          "total_remaining": 0,
+          "active_remaining": 0
+        },
+        "original_bank_id": "1001",
+        "active_supplement_bank_id": "1001",
+        "replaced_by_bank_id": "1001",
+        "compliance_memo": "string",
+        "channel_memo": "string",
+        "reject_reason": "string",
+        "supplement_reject_reason": "string",
+        "approved_at": "2026-12-29T10:17:38Z",
+        "first_approved_at": "2026-12-29T10:17:38Z",
+        "cooling_off_expire_at": "2026-12-29T10:17:38Z",
+        "deadline_at": "2026-12-29T10:17:38Z",
+        "cooling_off_remaining_seconds": 0,
+        "can_order": true,
+        "can_delete": true,
+        "activation_pending": true,
+        "supplement_overdue": true,
+        "activation_block_reason": "string",
+        "trade_block_reason": "string",
+        "supplement_source": "none",
+        "lifecycle_reject_reason": "supplement_expired",
+        "error_key": "string",
+        "message_key": "string",
+        "message_params": {
+          "limit": 1
+        },
+        "limit": 0,
+        "add_bank_permission": {
+          "can_add_bank": true,
+          "block_reason": "BANK_LIMIT_TOTAL_REACHED",
+          "message_key": "string",
+          "message_params": {}
+        },
+        "errors": {
+          "property1": "string",
+          "property2": "string"
+        },
+        "pending_dependencies": [
+          "string"
+        ]
+      },
+      "timestamp": 0
+    }
+    
+    
+
+##  OtcMarkOrderPaidRequest
+
+Request body for marking a fiat order as paid (deposit confirmation). Must include the user's payment receipt (consistent with §3.2). **`payment_receipt_file_key` is required**; the order primary key for this path is `order_id`. When accessed via the Pay gateway using `client_order_id`, the gateway's rewritten field prevails.
+
+Type | Constraints  
+---|---  
+object | required: ["order_id","payment_receipt_file_key"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+order_id | string | Required |  | Order ID  
+client_order_id | string | Optional |  | Client order ID (used by some gateway/Inner Pay paths, optional)  
+payment_receipt_file_key | string | Required |  | User payment receipt: **required**. Recommended: call `POST /otc/upload/pre_upload` (`scene=general`) to upload to the temporary bucket, then pass the returned **base64 file_key unchanged** (do not decode); the server moves to the production bucket and persists. Still compatible with legacy production-bucket base64 keys. Single file; jpg/jpeg/png/pdf; ≤10MB.  
+payment_receipt | string | Optional |  | Alias compatible with `payment_receipt_file_key` (depends on the gateway's external field name)  
+      
+    
+    {
+      "order_id": "203",
+      "client_order_id": "",
+      "payment_receipt_file_key": "b3RjX3RlbXAvMTIzNDU2Nzg5MC9nZW5lcmFsLzIwMjYwODMxMjEwMDEyMzQ1Njc4LnBuZw==",
+      "payment_receipt": ""
+    }
+    
+    
+
+##  OtcBankIdRequest
+
+Type | Constraints  
+---|---  
+object | required: ["bank_id"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+bank_id | string | Required |  | Bank card ID  
+      
+    
+    {
+      "bank_id": "string"
+    }
+    
+    
+
+##  OtcBankRequirementsResponse
+
+OtcBankRequirementsResponse
+
+Type | Constraints  
+---|---  
+object | required: ["code","message","data"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+code | integer | Required |  | 0=business success; nonzero=business failure. Always inspect code first.  
+message | string | Required |  | Message in the current language.  
+data | OtcBankRequirementsData | Required |  | bank may be returned with bank_id. Legacy funds_statement files appear under additional. Explicit category values, including empty arrays, take precedence.  
+timestamp | integer | Optional |  | Optional timestamp from compatibility endpoints; not guaranteed for new queries.  
+  
+**data**
+
+OtcBankRequirementsData
+
+bank may be returned with bank_id. Legacy funds_statement files appear under additional. Explicit category values, including empty arrays, take precedence.
+
+Type | Constraints  
+---|---  
+OtcBankRequirementsData |   
+      
+    
+    {
+      "code": 0,
+      "message": "string",
+      "data": {
+        "user_type": "personal",
+        "quota": {
+          "owner_uid": "string",
+          "total_limit": 0,
+          "total_occupied_count": 0,
+          "active_limit": 0,
+          "active_count": 0,
+          "total_remaining": 0,
+          "active_remaining": 0
+        },
+        "items": [
+          {}
+        ],
+        "is_same_name_account": 0,
+        "material_rule_version": "string",
+        "skip_material_page": true,
+        "material_reuse": {
+          "available": true,
+          "source_bank_id": "1001"
+        },
+        "agreement": {
+          "version": "string",
+          "title": "string",
+          "content": [],
+          "requires_confirmation": true,
+          "pending_dependencies": []
+        },
+        "readiness": {
+          "kyc": true,
+          "material_rules": true
+        },
+        "pending_dependencies": [
+          "string"
+        ],
+        "kyc_pending_items": [
+          "string"
+        ],
+        "bank": {
+          "bank_id": "1001",
+          "current_bank_id": "1001",
+          "bank_account_name": "string",
+          "bank_name": "string",
+          "bank_country": "string",
+          "bank_country_name": "string",
+          "bank_address": "string",
+          "iban": "string",
+          "iban_masked": "string",
+          "swift": "string",
+          "remittance_line_number": "string",
+          "agent_bank_name": "string",
+          "agent_bank_swift": "string",
+          "status": 1,
+          "is_default": 0,
+          "is_same_name_account": 0,
+          "is_corporate": 0,
+          "compliance_status": "pending",
+          "channel_status": "pending",
+          "channel_pending_reason": "to_authenticate",
+          "supplement_status": "none",
+          "review_version": 0,
+          "submission_version": 0,
+          "allowed_actions": [],
+          "binding_reason": "string",
+          "withdrawal_relationship": "string",
+          "bank_materials": {},
+          "quota": {},
+          "original_bank_id": "1001",
+          "active_supplement_bank_id": "1001",
+          "replaced_by_bank_id": "1001",
+          "compliance_memo": "string",
+          "channel_memo": "string",
+          "reject_reason": "string",
+          "supplement_reject_reason": "string",
+          "approved_at": "2026-12-29T10:17:38Z",
+          "first_approved_at": "2026-12-29T10:17:38Z",
+          "cooling_off_expire_at": "2026-12-29T10:17:38Z",
+          "deadline_at": "2026-12-29T10:17:38Z",
+          "cooling_off_remaining_seconds": 0,
+          "can_order": true,
+          "can_delete": true,
+          "activation_pending": true,
+          "supplement_overdue": true,
+          "activation_block_reason": "string",
+          "trade_block_reason": "string",
+          "supplement_source": "none",
+          "lifecycle_reject_reason": "supplement_expired"
+        },
+        "error_key": "string",
+        "message_key": "string",
+        "message_params": {
+          "limit": 1
+        },
+        "limit": 0,
+        "add_bank_permission": {
+          "can_add_bank": true,
+          "block_reason": "BANK_LIMIT_TOTAL_REACHED",
+          "message_key": "string",
+          "message_params": {}
+        },
+        "errors": {
+          "property1": "string",
+          "property2": "string"
+        },
+        "current_bank_id": "1001"
+      },
+      "timestamp": 0
+    }
+    
+    
+
+##  OtcStableCoinOrderCreateResponse
+
+OtcStableCoinOrderCreateResponse
+
+Type | Constraints  
+---|---  
+object | required: ["code","message","timestamp"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+code | integer | Required |  | Business code; 0 indicates success  
+message | string | Required |  | Message  
+timestamp | integer | Required |  | Server Unix timestamp in seconds  
+data | OtcStableCoinOrderCreateData | Optional | required: ["order_id"] | Stablecoin order creation result  
+  
+**data**
+
+OtcStableCoinOrderCreateData
+
+Stablecoin order creation result
+
+Type | Constraints  
+---|---  
+OtcStableCoinOrderCreateData | required: ["order_id"]  
+      
+    
+    {
+      "code": 0,
+      "message": "string",
+      "timestamp": 0,
+      "data": {
+        "order_id": 0,
+        "merchant_order_id": "string"
+      }
+    }
+    
+    
+
+##  OtcBankPersonalSupplementMultipartRequest
+
+Ordinary supplementation retains the legacy file fields or relationship_proof below. Compliance supplementation selects evidence from the dynamic checklist and does not require legacy categories. bank_materials is a JSON object string; omit it or use {} to retain evidence. Direct uploads use category or category[] field names, with at most 5 files per category.
+
+Type | Constraints  
+---|---  
+object | required: ["bank_id"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+bank_id | string | Required |  |   
+id_document_front | string | Optional |  | ID document front-side file content (multipart file field, binary/Base64)  
+id_document_back | string | Optional |  | ID document back-side file content (multipart file field, binary/Base64)  
+address_proof | string | Optional |  | Proof-of-address file content (multipart file field, binary/Base64)  
+relationship_proof | string | Optional |  | Optional. JSON string of relationship_proof.  
+supplement_type | string | Optional | enum: ["material_supplement","compliance_supplement"] | material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically.  
+request_id | string | Optional | minLength: 1  
+maxLength: 64 | Supply an explicit idempotency key of 1–64 characters. If omitted, the server generates an identifier for this action only; retries across requests are not guaranteed to replay.  
+material_schema_version | integer | Optional | enum: [2] | 2=categorized material schema.  
+binding_reason | string | Optional | maxLength: 500 | Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason.  
+withdrawal_relationship | string | Optional | maxLength: 500 | Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship.  
+agreement_version | string | Optional | maxLength: 64 | Send agreement.version only when requires_confirmation=true.  
+agreement_accepted | boolean | Optional |  | Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field.  
+bank_materials | string | Optional |  | JSON object string for categorized compliance evidence; categories, file references and empty arrays follow OtcBankMaterials.  
+      
+    
+    {
+      "bank_id": "string",
+      "id_document_front": "string",
+      "id_document_back": "string",
+      "address_proof": "string",
+      "relationship_proof": "string",
+      "supplement_type": "material_supplement",
+      "request_id": "string",
+      "material_schema_version": 2,
+      "binding_reason": "string",
+      "withdrawal_relationship": "string",
+      "agreement_version": "string",
+      "agreement_accepted": true,
+      "bank_materials": "{\"bank_statement\":[]}"
+    }
+    
+    
+
+##  OtcOrderRequest
+
+Fiat Order Request Body
+
+Type | Constraints  
+---|---  
+object | required: ["type","side","crypto_currency","fiat_currency","crypto_amount","fiat_amount","quote_token","bank_id"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+type | string | Required |  | BUY for on-ramp, SELL for off-ramp  
+side | string | Required |  | The side returned by the quote endpoint (used for order validation). For backward compatibility, `FIAT`/`CRYPTO` or `PAY`/`GET` are accepted; new integrations should use the value returned by the quote response.  
+crypto_currency | string | Required |  | Cryptocurrency (supported currencies can be queried from the OTC web fiat quote page)  
+fiat_currency | string | Required |  | Fiat currency (supported currencies can be queried from the OTC web fiat quote page)  
+crypto_amount | string | Required |  | Amount of cryptocurrency  
+fiat_amount | string | Required |  | Fiat amount  
+promotion_code | string | Optional |  | Promotion code  
+quote_token | string | Required |  | Parameter returned by the quote API  
+bank_id | string | Required |  | Bank card ID used to place the order. Select one from the list returned by `GET /otc/bank/list`; the default card has `is_default=1`.  
+receive_type | string | Optional | enum: ["YOU","GATE","RECIPIENT","PERSON","VA"] | Optional remittance designation. If provided, choose a value for your account type:  
+Corporate accounts: `YOU` (remit in your company's name), `GATE` (remit in Gate's name), `RECIPIENT` (remit in the recipient's name), or `VA` (remit via a virtual account).  
+Individual accounts: `GATE` (remit in Gate's name), `PERSON` (remit in your own name), or `VA` (remit via a virtual account).  
+merchant_order_id | string | Optional | minLength: 1  
+maxLength: 64  
+pattern: "^[A-Za-z0-9._-]+$" | Optional case-sensitive merchant order ID of 1 to 64 letters (A-Z or a-z), digits, periods, underscores or hyphens. A user cannot reuse an ID for a new order in the same category.  
+      
+    
+    {
+      "type": "BUY",
+      "side": "FIAT",
+      "crypto_currency": "USDT",
+      "fiat_currency": "USD",
+      "crypto_amount": "30000",
+      "fiat_amount": "30000",
+      "promotion_code": "",
+      "quote_token": "",
+      "bank_id": "2",
+      "receive_type": "GATE",
+      "merchant_order_id": "FIAT-265"
+    }
+    
+    
+
+##  OtcQuoteResponse
+
+OtcQuoteResponse
+
+Type | Constraints  
+---|---  
+object | required: ["code","message","data","timestamp"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+code | integer | Required |  |   
+message | string | Required |  |   
+data | object | Required | required: ["type","pay_coin","get_coin","pay_amount","get_amount","rate","rate_reci","promotion_code","side","order_type","quote_token"] |   
+timestamp | integer | Required |  | Server Unix timestamp in seconds  
+  
+**data**
+
+OtcQuoteResult
+
+Type | Constraints  
+---|---  
+object | required: ["type","pay_coin","get_coin","pay_amount","get_amount","rate","rate_reci","promotion_code","side","order_type","quote_token"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+type | string | Required |  | BUY (on-ramp) or SELL (off-ramp)  
+pay_coin | string | Required |  | Payment currency  
+get_coin | string | Required |  | Currency  
+pay_amount | string | Required |  | Payment amount  
+get_amount | string | Required |  | Redemption Amount  
+rate | string | Required |  | Exchange rate  
+rate_reci | string | Required |  | Reciprocal of the exchange rate  
+promotion_code | string | Required |  | Promotion code  
+side | string | Required |  | Quote method  
+order_type | string | Required |  | Order type: FIAT (fiat) / STABLE (stablecoin)  
+quote_token | string | Required |  | Quote token required when placing an order  
+validity_period | string | Optional |  | Quote validity period (seconds)  
+refresh_limit | integer | Optional |  | Quote refresh limit  
+refresh_limit_msg | string | Optional |  | Quote refresh limit message  
+      
+    
+    {
+      "code": 0,
+      "message": "string",
+      "data": {
+        "type": "string",
+        "pay_coin": "string",
+        "get_coin": "string",
+        "pay_amount": "string",
+        "get_amount": "string",
+        "rate": "string",
+        "rate_reci": "string",
+        "promotion_code": "string",
+        "side": "string",
+        "order_type": "string",
+        "quote_token": "string",
+        "validity_period": "string",
+        "refresh_limit": 0,
+        "refresh_limit_msg": "string"
+      },
+      "timestamp": 0
+    }
+    
+    
+
+##  OtcBankRequirementsData
+
+OtcBankRequirementsData
+
+bank may be returned with bank_id. Legacy funds_statement files appear under additional. Explicit category values, including empty arrays, take precedence.
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+user_type | string | Optional | enum: ["personal","enterprise"] | personal=individual; enterprise=enterprise.  
+quota | OtcBankQuota | Optional |  | Defaults are cumulative/concurrent limits of 10/5 for individuals and 40/20 for enterprises. Effective configuration takes precedence. Valid supplementation reuses the original logical group without an extra cumulative slot.  
+items | array | Optional |  |   
+is_same_name_account | integer|null | Optional | enum: [0,1]  
+nullable: true | 0=non-same-name; 1=same-name; null=no holder-name context.  
+material_rule_version | string|null | Optional | nullable: true | Current material-rule version. A fallback version does not establish submission readiness.  
+skip_material_page | boolean | Optional |  | Whether document entry can be skipped. For a company account in another name, both explanations are required even when documents are reused, so this is false.  
+material_reuse | OtcBankMaterialReuse | Optional |  |   
+agreement | OtcBankAgreement | Optional |  |   
+readiness | OtcBankReadiness | Optional |  |   
+pending_dependencies | array | Optional |  | BANK_ACCOUNT_NAME_CONTEXT_REQUIRED = account name required, NON_SAME_NAME_PERSONAL_NOT_SUPPORTED = personal accounts must match the verified name, BANK_AGREEMENT_CONTENT_PENDING = non-placeholder agreement unavailable.  
+kyc_pending_items | array | Optional |  | Markers for new KYC dependencies; they do not change the API exemptions for address proof and liveness.  
+bank | OtcBankComplianceDetail | Optional | required: ["bank_id","status"] |   
+error_key | string | Optional |  | Business error identifier.  
+message_key | string | Optional |  | Translation key.  
+message_params | OtcBankMessageParams | Optional |  |   
+limit | integer | Optional |  | Effective limit.  
+add_bank_permission | OtcBankAddPermission | Optional |  |   
+errors | object | Optional |  | Mapping from field paths to errors, such as bank_materials.bank_statement.0.key.  
+current_bank_id | string | Optional | pattern: "^[1-9][0-9]*$" | Bank ID as a decimal string.  
+  
+**quota**
+
+OtcBankQuota
+
+Defaults are cumulative/concurrent limits of 10/5 for individuals and 40/20 for enterprises. Effective configuration takes precedence. Valid supplementation reuses the original logical group without an extra cumulative slot.
+
+Type | Constraints  
+---|---  
+OtcBankQuota |   
+  
+**items**
+
+Type | Constraints  
+---|---  
+array |   
+  
+**items / items**
+
+OtcBankMaterialRequirement
+
+Type | Constraints  
+---|---  
+OtcBankMaterialRequirement | required: ["code"]  
+  
+**material_reuse**
+
+OtcBankMaterialReuse
+
+Type | Constraints  
+---|---  
+OtcBankMaterialReuse |   
+  
+**agreement**
+
+OtcBankAgreement
+
+Type | Constraints  
+---|---  
+OtcBankAgreement |   
+  
+**readiness**
+
+OtcBankReadiness
+
+Type | Constraints  
+---|---  
+OtcBankReadiness |   
+  
+**pending_dependencies**
+
+BANK_ACCOUNT_NAME_CONTEXT_REQUIRED = account name required, NON_SAME_NAME_PERSONAL_NOT_SUPPORTED = personal accounts must match the verified name, BANK_AGREEMENT_CONTENT_PENDING = non-placeholder agreement unavailable.
+
+Type | Constraints  
+---|---  
+array |   
+  
+**pending_dependencies / items**
+
+Type | Constraints  
+---|---  
+string |   
+  
+**kyc_pending_items**
+
+Markers for new KYC dependencies; they do not change the API exemptions for address proof and liveness.
+
+Type | Constraints  
+---|---  
+array |   
+  
+**kyc_pending_items / items**
+
+Type | Constraints  
+---|---  
+string |   
+  
+**bank**
+
+OtcBankComplianceDetail
+
+Type | Constraints  
+---|---  
+OtcBankComplianceDetail | required: ["bank_id","status"]  
+  
+**message_params**
+
+OtcBankMessageParams
+
+Type | Constraints  
+---|---  
+OtcBankMessageParams |   
+  
+**add_bank_permission**
+
+OtcBankAddPermission
+
+Type | Constraints  
+---|---  
+OtcBankAddPermission |   
+  
+**errors**
+
+Mapping from field paths to errors, such as bank_materials.bank_statement.0.key.
+
+Type | Constraints  
+---|---  
+object |   
+  
+**errors / additionalProperties**
+
+Type | Constraints  
+---|---  
+string |   
+      
+    
+    {
+      "user_type": "personal",
+      "quota": {
+        "owner_uid": "string",
+        "total_limit": 0,
+        "total_occupied_count": 0,
+        "active_limit": 0,
+        "active_count": 0,
+        "total_remaining": 0,
+        "active_remaining": 0
+      },
+      "items": [
+        {
+          "code": "proof_account_opening",
+          "required": true,
+          "scope": "bank",
+          "min_files": 0,
+          "max_files": 5,
+          "min_file_bytes": 1,
+          "max_file_bytes": 10485760,
+          "allowed_file_types": [],
+          "reuse_status": "available",
+          "reusable_files": [],
+          "reuse_reason": "string"
+        }
+      ],
+      "is_same_name_account": 0,
+      "material_rule_version": "string",
+      "skip_material_page": true,
+      "material_reuse": {
+        "available": true,
+        "source_bank_id": "1001"
+      },
+      "agreement": {
+        "version": "string",
+        "title": "string",
+        "content": [
+          "string"
+        ],
+        "requires_confirmation": true,
+        "pending_dependencies": [
+          "string"
+        ]
+      },
+      "readiness": {
+        "kyc": true,
+        "material_rules": true
+      },
+      "pending_dependencies": [
+        "string"
+      ],
+      "kyc_pending_items": [
+        "string"
+      ],
+      "bank": {
+        "bank_id": "1001",
+        "current_bank_id": "1001",
+        "bank_account_name": "string",
+        "bank_name": "string",
+        "bank_country": "string",
+        "bank_country_name": "string",
+        "bank_address": "string",
+        "iban": "string",
+        "iban_masked": "string",
+        "swift": "string",
+        "remittance_line_number": "string",
+        "agent_bank_name": "string",
+        "agent_bank_swift": "string",
+        "status": 1,
+        "is_default": 0,
+        "is_same_name_account": 0,
+        "is_corporate": 0,
+        "compliance_status": "pending",
+        "channel_status": "pending",
+        "channel_pending_reason": "to_authenticate",
+        "supplement_status": "none",
+        "review_version": 0,
+        "submission_version": 0,
+        "allowed_actions": [
+          "delete"
+        ],
+        "binding_reason": "string",
+        "withdrawal_relationship": "string",
+        "bank_materials": {
+          "proof_account_opening": [],
+          "bank_statement": [],
+          "address_proof": [],
+          "certificate": [],
+          "hk_incorporation_certificate": [],
+          "share_holders": [],
+          "hk_annual_return": [],
+          "passport": [],
+          "share_holding_structure": [],
+          "additional": []
+        },
+        "quota": {
+          "owner_uid": "string",
+          "total_limit": 0,
+          "total_occupied_count": 0,
+          "active_limit": 0,
+          "active_count": 0,
+          "total_remaining": 0,
+          "active_remaining": 0
+        },
+        "original_bank_id": "1001",
+        "active_supplement_bank_id": "1001",
+        "replaced_by_bank_id": "1001",
+        "compliance_memo": "string",
+        "channel_memo": "string",
+        "reject_reason": "string",
+        "supplement_reject_reason": "string",
+        "approved_at": "2026-12-29T10:17:38Z",
+        "first_approved_at": "2026-12-29T10:17:38Z",
+        "cooling_off_expire_at": "2026-12-29T10:17:38Z",
+        "deadline_at": "2026-12-29T10:17:38Z",
+        "cooling_off_remaining_seconds": 0,
+        "can_order": true,
+        "can_delete": true,
+        "activation_pending": true,
+        "supplement_overdue": true,
+        "activation_block_reason": "string",
+        "trade_block_reason": "string",
+        "supplement_source": "none",
+        "lifecycle_reject_reason": "supplement_expired"
+      },
+      "error_key": "string",
+      "message_key": "string",
+      "message_params": {
+        "limit": 1
+      },
+      "limit": 0,
+      "add_bank_permission": {
+        "can_add_bank": true,
+        "block_reason": "BANK_LIMIT_TOTAL_REACHED",
+        "message_key": "string",
+        "message_params": {
+          "limit": 1
+        }
+      },
+      "errors": {
+        "property1": "string",
+        "property2": "string"
+      },
+      "current_bank_id": "1001"
+    }
+    
+    
+
+##  OtcOrderListResponse
+
+OtcOrderListResponse
+
+Type | Constraints  
+---|---  
+object | required: ["code","message","data"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+code | integer | Required |  |   
+message | string | Required |  |   
+data | object | Required | required: ["pn","ps","total_pn","count","lists"] |   
+  
+**data**
+
+OtcOrderListResult
+
+Type | Constraints  
+---|---  
+object | required: ["pn","ps","total_pn","count","lists"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+pn | integer | Required |  |   
+ps | integer | Required |  |   
+total_pn | integer | Required |  |   
+count | integer | Required |  |   
+lists | array | Required |  |   
+  
+**data / lists**
+
+Type | Constraints  
+---|---  
+array |   
+  
+**data / lists / items**
+
+OtcOrderListItem
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+time | string | Optional |  | Current time  
+timestamp | integer | Optional |  | Current timestamp  
+order_id | string | Optional |  | orderId  
+trade_no | string | Optional |  | Trade number  
+type | string | Optional |  | BUY deposit / SELL withdrawal  
+status | string | Optional |  | Order status  
+fiat_currency | string | Optional |  | Fiat currency  
+fiat_currency_info | object | Optional | required: ["name","icon"] |   
+fiat_amount | string | Optional |  | Fiat amount  
+crypto_currency | string | Optional |  | Digital currency  
+crypto_currency_info | object | Optional | required: ["name","icon"] |   
+crypto_amount | string | Optional |  | Cryptocurrency amount  
+rate | string | Optional |  | Exchange rate  
+promotion_code | string | Optional |  | Promotion code  
+  
+**data / lists / items / fiat_currency_info**
+
+OtcOrderListFiatCurrencyInfo
+
+Type | Constraints  
+---|---  
+object | required: ["name","icon"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+name | string | Required |  | Name  
+icon | string | Required |  | Image  
+  
+**data / lists / items / crypto_currency_info**
+
+OtcOrderListCryptoCurrencyInfo
+
+Type | Constraints  
+---|---  
+object | required: ["name","icon"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+name | string | Required |  |   
+icon | string | Required |  |   
+      
+    
+    {
+      "code": 0,
+      "message": "string",
+      "data": {
+        "pn": 0,
+        "ps": 0,
+        "total_pn": 0,
+        "count": 0,
+        "lists": [
+          {}
+        ]
+      }
+    }
+    
+    
+
+##  OtcBankCreateMultipartRequest
+
+Form request for adding a bank account. In the compliance flow, send bank_materials as a serialized JSON object in a single form field. When submitting proof of account opening in the legacy flow, upload documentation_file directly or submit both documentation_file_key and file_type from the pre-upload flow. API bank creation is exempt from address-proof and liveness checks.
+
+Type | Constraints  
+---|---  
+object | required: ["bank_account_name","bank_name","bank_country","bank_address","iban","swift"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+bank_account_name | string | Required |  | Bank account holder name in plain UTF-8.  
+bank_name | string | Required |  |   
+bank_country | string | Required |  |   
+bank_address | string | Required |  |   
+iban | string | Required |  |   
+swift | string | Required |  |   
+remittance_line_number | string | Optional |  |   
+agent_bank_name | string | Optional |  |   
+agent_bank_swift | string | Optional |  |   
+documentation_file | string | Optional |  | Multipart direct upload; mutually exclusive with documentation_file_key  
+documentation_file_key | string | Optional |  | Pre-upload mode; file_key returned by pre_upload (plaintext or base64 accepted)  
+file_type | string | Optional |  | Required when using documentation_file_key; plaintext MIME or its base64  
+request_id | string | Optional | minLength: 1  
+maxLength: 64 | Action idempotency key. The same key and payload replay the original result; a changed payload conflicts.  
+material_schema_version | integer | Optional | enum: [2] | 2=categorized material schema.  
+bank_materials | string | Optional |  | JSON object text containing categorized key/file_type references. An empty object does not clear all categories.  
+binding_reason | string | Optional | maxLength: 500 | Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason.  
+withdrawal_relationship | string | Optional | maxLength: 500 | Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship.  
+agreement_version | string | Optional | maxLength: 64 | Send agreement.version only when requires_confirmation=true.  
+agreement_accepted | boolean | Optional |  | Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field.  
+      
+    
+    {
+      "bank_account_name": "string",
+      "bank_name": "string",
+      "bank_country": "string",
+      "bank_address": "string",
+      "iban": "string",
+      "swift": "string",
+      "remittance_line_number": "string",
+      "agent_bank_name": "string",
+      "agent_bank_swift": "string",
+      "documentation_file": "string",
+      "documentation_file_key": "string",
+      "file_type": "string",
+      "request_id": "string",
+      "material_schema_version": 2,
+      "bank_materials": "string",
+      "binding_reason": "string",
+      "withdrawal_relationship": "string",
+      "agreement_version": "string",
+      "agreement_accepted": true
+    }
+    
+    
+
+##  OtcOrderDetailResponse
+
+OtcOrderDetailResponse
+
+Type | Constraints  
+---|---  
+object | required: ["message","code","data"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+message | string | Required |  |   
+code | integer | Required |  |   
+data | object | Required | required: ["order_id","uid","type","fiat_currency","fiat_amount","crypto_currency","crypto_amount","rate","status","create_time"] |   
+  
+**data**
+
+OtcOrderDetail
+
+Type | Constraints  
+---|---  
+object | required: ["order_id","uid","type","fiat_currency","fiat_amount","crypto_currency","crypto_amount","rate","status","create_time"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+order_id | string | Required |  | Order ID  
+uid | string | Required |  | User ID  
+type | string | Required |  | Order Type  
+fiat_currency | string | Required |  | Fiat currency  
+fiat_amount | string | Required |  | Fiat amount  
+crypto_currency | string | Required |  | Digital currency  
+crypto_amount | string | Required |  | Cryptocurrency amount  
+rate | string | Required |  | Exchange rate  
+bank_account_name | string | Optional |  | User payment/receiving name  
+bank_name | string | Optional |  | User payment/receiving bank name  
+bank_country | string | Optional |  | User payment/receiving bank country  
+bank_address | string | Optional |  | User payment/receiving bank address  
+bank_account_number_iban | string | Optional |  | User payment/receiving bank account number/IBAN  
+swift_code | string | Optional |  | User payment/receiving bank SWIFT code  
+intermediate_bank_name | string | Optional |  | User payment/receiving intermediary bank name  
+intermediary_bank_swift_code | string | Optional |  | User payment/receiving intermediary bank SWIFT code  
+gate_bank_account_name | string | Optional |  | Gate beneficiary name, shown for BUY only  
+gate_bank_name | string | Optional |  | Gate beneficiary bank name, shown for BUY only  
+gate_bank_country | string | Optional |  | Gate beneficiary bank country, shown for BUY only  
+gate_bank_address | string | Optional |  | Gate beneficiary bank address, shown for BUY only  
+gate_bank_account_number_iban | string | Optional |  | Gate beneficiary bank account number/IBAN, shown for BUY only  
+gate_swift_code | string | Optional |  | Gate beneficiary bank SWIFT code, shown for BUY only  
+gate_intermediary_bank_name | string | Optional |  | Gate beneficiary intermediary bank name, shown for BUY only  
+gate_intermediary_bank_swift_code | string | Optional |  | Gate beneficiary intermediary bank SWIFT code, shown for BUY only  
+gate_transfer_remark | string | Optional |  | Transfer remark (mutually exclusive with `gate_reference_code`; empty when a BUY deposit order has a reference code), shown for BUY only  
+gate_reference_code | string | Optional |  | Be sure to include the reference code when making the transfer so that your order can be processed promptly. (Mutually exclusive with `gate_transfer_remark`.)  
+status | string | Required |  | Status  
+create_time | string | Required |  | Created time  
+merchant_order_id | string | Optional |  | Merchant order ID assigned to the online order. Both lookup methods return it when assigned. Otherwise the field is omitted.  
+      
+    
+    {
+      "message": "string",
+      "code": 0,
+      "data": {
+        "order_id": "string",
+        "uid": "string",
+        "type": "string",
+        "fiat_currency": "string",
+        "fiat_amount": "string",
+        "crypto_currency": "string",
+        "crypto_amount": "string",
+        "rate": "string",
+        "bank_account_name": "string",
+        "bank_name": "string",
+        "bank_country": "string",
+        "bank_address": "string",
+        "bank_account_number_iban": "string",
+        "swift_code": "string",
+        "intermediate_bank_name": "string",
+        "intermediary_bank_swift_code": "string",
+        "gate_bank_account_name": "string",
+        "gate_bank_name": "string",
+        "gate_bank_country": "string",
+        "gate_bank_address": "string",
+        "gate_bank_account_number_iban": "string",
+        "gate_swift_code": "string",
+        "gate_intermediary_bank_name": "string",
+        "gate_intermediary_bank_swift_code": "string",
+        "gate_transfer_remark": "string",
+        "gate_reference_code": "string",
+        "status": "string",
+        "create_time": "string",
+        "merchant_order_id": "string"
+      }
+    }
+    
+    
+
+##  OtcStableCoinOrderRequest
+
+Stablecoin Order Request Body
+
+Type | Constraints  
+---|---  
+object | required: ["pay_coin","get_coin","pay_amount","get_amount","side","quote_token"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+pay_coin | string | Required |  | Currency paid by the user. Supported currencies can be queried from the OTC web stablecoin quote page.  
+get_coin | string | Required |  | Currency to be received by the user. Supported currencies can be queried from the OTC web stablecoin quote page.  
+pay_amount | string | Required |  | User payment currency amount  
+get_amount | string | Required |  | Amount of currency received by the user  
+side | string | Required |  | The side returned by the quote endpoint (used for order validation). For backward compatibility, `PAY`/`GET` are accepted; new integrations should use the value returned by the quote response.  
+promotion_code | string | Optional |  | Promotion code (optional)  
+quote_token | string | Required |  | Parameter returned by the quote API  
+merchant_order_id | string | Optional | minLength: 1  
+maxLength: 64  
+pattern: "^[A-Za-z0-9._-]+$" | Optional case-sensitive merchant order ID of 1 to 64 letters (A-Z or a-z), digits, periods, underscores or hyphens. A user cannot reuse an ID for a new order in the same category.  
+      
+    
+    {
+      "pay_coin": "USDC",
+      "get_coin": "USDT",
+      "pay_amount": "30000",
+      "get_amount": "20000",
+      "side": "PAY",
+      "promotion_code": "",
+      "quote_token": "dsafjkdshfjdsjkfah",
+      "merchant_order_id": "SC-82"
+    }
+    
+    
+
+##  OtcBankMutationResponse
+
+OtcBankMutationResponse
+
+Type | Constraints  
+---|---  
+object | required: ["code","message","data"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+code | integer | Required |  | 0=business success; nonzero=business failure. Always inspect code first.  
+message | string | Required |  | Message in the current language.  
+data | OtcBankMutationData | Required |  |   
+timestamp | integer | Optional |  | Optional timestamp from compatibility endpoints; not guaranteed for new queries.  
+  
+**data**
+
+OtcBankMutationData
+
+Type | Constraints  
+---|---  
+OtcBankMutationData |   
+      
+    
+    {
+      "code": 0,
+      "message": "string",
+      "data": {
+        "bank_id": "1001",
+        "original_bank_id": "1001",
+        "current_bank_id": "1001",
+        "previous_bank_id": "1001",
+        "status": 1,
+        "submission_version": 0,
+        "supplement_status": "none",
+        "quota": {
+          "owner_uid": "string",
+          "total_limit": 0,
+          "total_occupied_count": 0,
+          "active_limit": 0,
+          "active_count": 0,
+          "total_remaining": 0,
+          "active_remaining": 0
+        },
+        "activation_pending": true,
+        "activation_block_reason": "string",
+        "default_bank_id": "1001",
+        "has_default_bank": true,
+        "delete_target": "current_bank",
+        "error_key": "string",
+        "message_key": "string",
+        "message_params": {
+          "limit": 1
+        },
+        "limit": 0,
+        "add_bank_permission": {
+          "can_add_bank": true,
+          "block_reason": "BANK_LIMIT_TOTAL_REACHED",
+          "message_key": "string",
+          "message_params": {}
+        },
+        "errors": {
+          "property1": "string",
+          "property2": "string"
+        },
+        "pending_dependencies": [
+          "string"
+        ]
+      },
+      "timestamp": 0
+    }
+    
+    
+
+##  OtcBankSupplementRequest
+
+OtcBankSupplementRequest
+
+Materials-only supplementation. Bank details are read-only; omit the holder name, IBAN and other bank fields.
+
+Type | Constraints  
+---|---  
+object | required: ["original_bank_id","request_id"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+original_bank_id | string | Required | pattern: "^[1-9][0-9]*$" | Current original bank ID, not the rejected application ID.  
+request_id | string | Required | minLength: 1  
+maxLength: 64 | Action idempotency key. The same key and payload replay the original result; a changed payload conflicts.  
+material_schema_version | integer | Optional | enum: [2] | 2=categorized material schema.  
+bank_materials | OtcBankMaterials | Optional | additionalProperties: false | Categorized files. Submissions allow at most 5 files per category, each 1-10485760 bytes, in JPEG, PNG or PDF format. Omitted categories retain authorized files, [] clears a category and a nonempty array replaces it. Clearing a required category without a valid substitute is rejected. Displayed files do not authorize reuse on another bank.  
+binding_reason | string | Optional | maxLength: 500 | Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason.  
+withdrawal_relationship | string | Optional | maxLength: 500 | Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship.  
+agreement_version | string | Optional | maxLength: 64 | Send agreement.version only when requires_confirmation=true.  
+agreement_accepted | boolean | Optional |  | Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field.  
+  
+**bank_materials**
+
+OtcBankMaterials
+
+Categorized files. Submissions allow at most 5 files per category, each 1-10485760 bytes, in JPEG, PNG or PDF format. Omitted categories retain authorized files, [] clears a category and a nonempty array replaces it. Clearing a required category without a valid substitute is rejected. Displayed files do not authorize reuse on another bank.
+
+Type | Constraints  
+---|---  
+OtcBankMaterials | additionalProperties: false  
+      
+    
+    {
+      "original_bank_id": "1001",
+      "request_id": "string",
+      "material_schema_version": 2,
+      "bank_materials": {
+        "proof_account_opening": [
+          {}
+        ],
+        "bank_statement": [
+          {}
+        ],
+        "address_proof": [
+          {}
+        ],
+        "certificate": [
+          {}
+        ],
+        "hk_incorporation_certificate": [
+          {}
+        ],
+        "share_holders": [
+          {}
+        ],
+        "hk_annual_return": [
+          {}
+        ],
+        "passport": [
+          {}
+        ],
+        "share_holding_structure": [
+          {}
+        ],
+        "additional": [
+          {}
+        ]
+      },
+      "binding_reason": "string",
+      "withdrawal_relationship": "string",
+      "agreement_version": "string",
+      "agreement_accepted": true
+    }
+    
+    
+
+##  OtcBankCreateResponse
+
+On success, bank_id is an integer. New same-name accounts start with compliance pending, channel approved and status 2. For validation error 71100100, see data.errors.
+
+Type | Constraints  
+---|---  
+object | required: ["code","message","data"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+code | integer | Required |  |   
+message | string | Required |  |   
+data | object | Required |  | When code=0, contains integer bank_id and integer status. On business failure, returns error_key, errors or other failure context; do not decode it as a successful creation result.  
+timestamp | integer | Optional |  |   
+  
+**data**
+
+OtcBankCreateResult
+
+When code=0, contains integer bank_id and integer status. On business failure, returns error_key, errors or other failure context; do not decode it as a successful creation result.
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+bank_id | integer(int64) | Optional |  | New bank ID as a JSON integer, consistent across legacy and compliance flows.  
+status | integer | Optional | enum: [1,2,3,90,99,100] | 1=approved; 2=pending; 3=editing; 90=invalid; 99=rejected or an old replaced record; 100=deleted.  
+submission_version | integer | Optional | minimum: 0 | Server-side submission round.  
+quota | OtcBankQuota | Optional |  | Defaults are cumulative/concurrent limits of 10/5 for individuals and 40/20 for enterprises. Effective configuration takes precedence. Valid supplementation reuses the original logical group without an extra cumulative slot.  
+error_key | string | Optional |  | Business error identifier.  
+errors | object | Optional |  | Mapping from field paths to errors, such as bank_materials.bank_statement.0.key.  
+  
+**data / quota**
+
+OtcBankQuota
+
+Defaults are cumulative/concurrent limits of 10/5 for individuals and 40/20 for enterprises. Effective configuration takes precedence. Valid supplementation reuses the original logical group without an extra cumulative slot.
+
+Type | Constraints  
+---|---  
+OtcBankQuota |   
+  
+**data / errors**
+
+Mapping from field paths to errors, such as bank_materials.bank_statement.0.key.
+
+Type | Constraints  
+---|---  
+object |   
+  
+**data / errors / additionalProperties**
+
+Type | Constraints  
+---|---  
+string |   
+      
+    
+    {
+      "code": 0,
+      "message": "string",
+      "data": {
+        "bank_id": 1001,
+        "status": 1,
+        "submission_version": 0,
+        "quota": {
+          "owner_uid": "string",
+          "total_limit": 0,
+          "total_occupied_count": 0,
+          "active_limit": 0,
+          "active_count": 0,
+          "total_remaining": 0,
+          "active_remaining": 0
+        },
+        "error_key": "string",
+        "errors": {
+          "property1": "string",
+          "property2": "string"
+        }
+      },
+      "timestamp": 0
+    }
+    
+    
+
+##  OtcStableCoinOrderListResponse
+
+OtcStableCoinOrderListResponse
+
+Type | Constraints  
+---|---  
+object | required: ["code","message","data"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+code | integer | Required |  |   
+message | string | Required |  |   
+data | object | Required | required: ["total","page_size","page_number","total_page","lists"] |   
+  
+**data**
+
+OtcStableCoinOrderListResult
+
+Type | Constraints  
+---|---  
+object | required: ["total","page_size","page_number","total_page","lists"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+total | integer | Required |  |   
+page_size | integer | Required |  |   
+page_number | integer | Required |  |   
+total_page | integer | Required |  |   
+lists | array | Required |  |   
+  
+**data / lists**
+
+Type | Constraints  
+---|---  
+array |   
+  
+**data / lists / items**
+
+OtcStableCoinOrderListItem
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+id | integer | Optional |  | Order ID  
+trade_no | string | Optional |  | Transaction reference number  
+pay_coin | string | Optional |  | Payment currency  
+pay_icon | string | Optional |  | Payment currency icon  
+pay_amount | string | Optional |  | Payment amount  
+get_coin | string | Optional |  | Received currency  
+get_icon | string | Optional |  | Received currency icon  
+get_amount | string | Optional |  | Received amount  
+rate | string | Optional |  | Exchange rate  
+rate_reci | string | Optional |  | Reciprocal of the exchange rate  
+status | string | Optional |  | PROCESSING: in progress / DONE: completed / FAILED: failed  
+create_timest | integer | Optional |  | Created time  
+create_time | string | Optional |  | Created time  
+      
+    
+    {
+      "code": 0,
+      "message": "string",
+      "data": {
+        "total": 0,
+        "page_size": 0,
+        "page_number": 0,
+        "total_page": 0,
+        "lists": [
+          {}
+        ]
+      }
+    }
+    
+    
+
+##  OtcBankMaterialReuse
+
+OtcBankMaterialReuse
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+available | boolean | Optional |  | Approved documents meeting current requirements can be reused for the same user, entity and company account name. Channel review still applies.  
+source_bank_id | string|null | Optional | nullable: true  
+pattern: "^[1-9][0-9]*$" | Source bank ID; null when no source is available.  
+      
+    
+    {
+      "available": true,
+      "source_bank_id": "1001"
+    }
+    
+    
+
+##  OtcStableCoinOrderDetailResponse
+
+OtcStableCoinOrderDetailResponse
+
+Type | Constraints  
+---|---  
+object | required: ["code","message","data","timestamp"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+code | integer | Required |  | 0 means success, 10010400 means an invalid parameter, and 71100008 means the order lookup failed  
+message | string | Required |  | Response message  
+data | OtcStableCoinOrderDetail | Required | required: ["id","trade_no","pay_coin","get_coin","pay_amount","get_amount","rate","status","create_time","order_type","order_type_text"] | Online stablecoin order details with amounts and exchange rate scaled by 10^8  
+timestamp | integer(int64) | Required |  | Response timestamp (in seconds)  
+  
+**data**
+
+OtcStableCoinOrderDetail
+
+Online stablecoin order details with amounts and exchange rate scaled by 10^8
+
+Type | Constraints  
+---|---  
+OtcStableCoinOrderDetail | required: ["id","trade_no","pay_coin","get_coin","pay_amount","get_amount","rate","status","create_time","order_type","order_type_text"]  
+      
+    
+    {
+      "code": 0,
+      "message": "string",
+      "data": {
+        "id": 0,
+        "uid": 0,
+        "trade_no": "string",
+        "source": "string",
+        "pay_coin": "string",
+        "get_coin": "string",
+        "pay_amount": "string",
+        "get_amount": "string",
+        "actual_get_amount": "string",
+        "rate": "string",
+        "status": "PROCESSING",
+        "transfer_status": "string",
+        "client_order_id": "string",
+        "paid_time": "string",
+        "create_time": "string",
+        "update_time": "string",
+        "order_type": "1",
+        "order_type_text": "Online",
+        "merchant_order_id": "string"
+      },
+      "timestamp": 0
+    }
+    
+    
+
+##  OtcBankMessageParams
+
+OtcBankMessageParams
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+limit | integer | Optional | minimum: 1 | Effective limit for this restriction.  
+      
+    
+    {
+      "limit": 1
+    }
+    
+    
+
+##  OtcBankAgreement
+
+OtcBankAgreement
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+version | string|null | Optional | nullable: true | Null if no agreement applies. If corporate-declaration-placeholder-v1 has no text, omit agreement fields when linking an account or submitting supplements.  
+title | string | Optional |  | Agreement title in the current language; empty when configuration or translation is incomplete.  
+content | array | Optional |  | Ordered agreement paragraphs. An empty array does not mean an agreement has been displayed.  
+requires_confirmation | boolean|null | Optional | nullable: true | A value of true means the user must explicitly accept the current agreement. A value of false means the agreement cannot be accepted now. Check pending_dependencies to distinguish a placeholder agreement whose fields may be omitted from a formal agreement that is pending. A value of null means no agreement applies.  
+pending_dependencies | array | Optional |  | An untranslated placeholder agreement returns []. When this list contains BANK_AGREEMENT_CONTENT_PENDING, the formal agreement is pending and submission returns 10010502.  
+  
+**content**
+
+Ordered agreement paragraphs. An empty array does not mean an agreement has been displayed.
+
+Type | Constraints  
+---|---  
+array |   
+  
+**content / items**
+
+Type | Constraints  
+---|---  
+string |   
+  
+**pending_dependencies**
+
+An untranslated placeholder agreement returns []. When this list contains BANK_AGREEMENT_CONTENT_PENDING, the formal agreement is pending and submission returns 10010502.
+
+Type | Constraints  
+---|---  
+array |   
+  
+**pending_dependencies / items**
+
+Type | Constraints  
+---|---  
+string |   
+      
+    
+    {
+      "version": "string",
+      "title": "string",
+      "content": [
+        "string"
+      ],
+      "requires_confirmation": true,
+      "pending_dependencies": [
+        "string"
+      ]
+    }
+    
+    
+
+##  OtcBankReadiness
+
+OtcBankReadiness
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+kyc | boolean | Optional |  | Readiness marker for new KYC dependencies. false does not require API users to perform address-proof or liveness verification.  
+material_rules | boolean | Optional |  | Whether the material-rule context is ready; final submission revalidates configuration.  
+      
+    
+    {
+      "kyc": true,
+      "material_rules": true
+    }
+    
+    
+
+##  OtcBankAddPermission
+
+OtcBankAddPermission
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+can_add_bank | boolean | Optional |  | Whether adding a bank is allowed; this does not approve materials or other admission checks.  
+block_reason | string|null | Optional | enum: ["BANK_LIMIT_TOTAL_REACHED","BANK_LIMIT_ACTIVE_REACHED"]  
+nullable: true | BANK_LIMIT_TOTAL_REACHED=cumulative limit; BANK_LIMIT_ACTIVE_REACHED=concurrent limit; null=no quota block.  
+message_key | string|null | Optional | nullable: true | account_bank_limit=cumulative-limit translation key; account_bank_concurrent=concurrent-limit translation key; null when not blocked.  
+message_params | OtcBankMessageParams | Optional |  |   
+  
+**message_params**
+
+OtcBankMessageParams
+
+Type | Constraints  
+---|---  
+OtcBankMessageParams |   
+      
+    
+    {
+      "can_add_bank": true,
+      "block_reason": "BANK_LIMIT_TOTAL_REACHED",
+      "message_key": "string",
+      "message_params": {
+        "limit": 1
+      }
+    }
+    
+    
+
+##  OtcOrderCreateData
+
+OtcOrderCreateData
+
+Fiat order creation result
+
+Type | Constraints  
+---|---  
+object | required: ["order_id"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+order_id | integer(int64) | Required |  | Platform order ID  
+merchant_order_id | string | Optional |  | Merchant order ID supplied at creation. Omitted if none was supplied.  
+status | string | Optional |  | Order status at creation  
+client_order_id | string | Optional |  | Business reference ID, independent of the merchant order ID  
+      
+    
+    {
+      "order_id": 0,
+      "merchant_order_id": "string",
+      "status": "string",
+      "client_order_id": "string"
+    }
+    
+    
+
+##  OtcBankQuota
+
+OtcBankQuota
+
+Defaults are cumulative/concurrent limits of 10/5 for individuals and 40/20 for enterprises. Effective configuration takes precedence. Valid supplementation reuses the original logical group without an extra cumulative slot.
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+owner_uid | string | Optional |  | Original user UID owning the quota; it is not a client-selectable request parameter.  
+total_limit | integer | Optional | minimum: 0 | Cumulative bank limit.  
+total_occupied_count | integer | Optional | minimum: 0 | Cumulative occupied count, including occupied pending review groups.  
+active_limit | integer | Optional | minimum: 0 | Concurrent approved-bank limit.  
+active_count | integer | Optional | minimum: 0 | Current number of approved logical bank groups.  
+total_remaining | integer | Optional | minimum: 0 | Remaining cumulative capacity.  
+active_remaining | integer | Optional | minimum: 0 | Remaining concurrent capacity.  
+      
+    
+    {
+      "owner_uid": "string",
+      "total_limit": 0,
+      "total_occupied_count": 0,
+      "active_limit": 0,
+      "active_count": 0,
+      "total_remaining": 0,
+      "active_remaining": 0
+    }
+    
+    
+
+##  OtcBankSupplementSummaryResponse
+
+OtcBankSupplementSummaryResponse
+
+Type | Constraints  
+---|---  
+object | required: ["code","message","data"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+code | integer | Required |  | 0=business success; nonzero=business failure. Always inspect code first.  
+message | string | Required |  | Message in the current language.  
+data | OtcBankSupplementSummaryData | Required |  |   
+timestamp | integer | Optional |  | Optional timestamp from compatibility endpoints; not guaranteed for new queries.  
+  
+**data**
+
+OtcBankSupplementSummaryData
+
+Type | Constraints  
+---|---  
+OtcBankSupplementSummaryData |   
+      
+    
+    {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "has_pending": true,
+        "count": 1,
+        "pending_count": 1,
+        "deadline_at": "2027-01-31T00:00:00Z",
+        "update_url": "https://example.invalid/otc/bank"
+      }
+    }
+    
+    
+
+##  OtcBankSupplementSummaryData
+
+OtcBankSupplementSummaryData
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+has_pending | boolean | Optional |  | Whether supplementation currently requires user action.  
+count | integer | Optional | minimum: 0 | Number requiring user action.  
+pending_count | integer | Optional | minimum: 0 | Compatibility pending count from the same source as count.  
+deadline_at | string(date-time)|null | Optional | nullable: true | Deadline of an active supplementation campaign; null if not configured. UTC.  
+update_url | string|null | Optional | nullable: true | Bank management or supplementation entry; may be empty if not configured.  
+error_key | string | Optional |  | Business error identifier.  
+message_key | string | Optional |  | Translation key.  
+message_params | OtcBankMessageParams | Optional |  |   
+limit | integer | Optional |  | Effective limit.  
+quota | OtcBankQuota | Optional |  | Defaults are cumulative/concurrent limits of 10/5 for individuals and 40/20 for enterprises. Effective configuration takes precedence. Valid supplementation reuses the original logical group without an extra cumulative slot.  
+add_bank_permission | OtcBankAddPermission | Optional |  |   
+errors | object | Optional |  | Mapping from field paths to errors, such as bank_materials.bank_statement.0.key.  
+pending_dependencies | array | Optional |  | Dependencies that are not ready.  
+current_bank_id | string | Optional | pattern: "^[1-9][0-9]*$" | Bank ID as a decimal string.  
+  
+**message_params**
+
+OtcBankMessageParams
+
+Type | Constraints  
+---|---  
+OtcBankMessageParams |   
+  
+**quota**
+
+OtcBankQuota
+
+Defaults are cumulative/concurrent limits of 10/5 for individuals and 40/20 for enterprises. Effective configuration takes precedence. Valid supplementation reuses the original logical group without an extra cumulative slot.
+
+Type | Constraints  
+---|---  
+OtcBankQuota |   
+  
+**add_bank_permission**
+
+OtcBankAddPermission
+
+Type | Constraints  
+---|---  
+OtcBankAddPermission |   
+  
+**errors**
+
+Mapping from field paths to errors, such as bank_materials.bank_statement.0.key.
+
+Type | Constraints  
+---|---  
+object |   
+  
+**errors / additionalProperties**
+
+Type | Constraints  
+---|---  
+string |   
+  
+**pending_dependencies**
+
+Dependencies that are not ready.
+
+Type | Constraints  
+---|---  
+array |   
+  
+**pending_dependencies / items**
+
+Type | Constraints  
+---|---  
+string |   
+      
+    
+    {
+      "has_pending": true,
+      "count": 1,
+      "pending_count": 1,
+      "deadline_at": "2027-01-31T00:00:00Z",
+      "update_url": "https://example.invalid/otc/bank"
+    }
+    
+    
+
+##  OtcStableCoinOrderDetail
+
+OtcStableCoinOrderDetail
+
+Online stablecoin order details with amounts and exchange rate scaled by 10^8
+
+Type | Constraints  
+---|---  
+object | required: ["id","trade_no","pay_coin","get_coin","pay_amount","get_amount","rate","status","create_time","order_type","order_type_text"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+id | integer(int64) | Required |  | Order ID  
+uid | integer(int64) | Optional |  | User ID  
+trade_no | string | Required |  | Transaction reference number  
+source | string | Optional |  | Order Origin  
+pay_coin | string | Required |  | Payment currency  
+get_coin | string | Required |  | Received currency  
+pay_amount | string | Required |  | Payment amount as a string scaled by 10^8  
+get_amount | string | Required |  | Receive amount as a string scaled by 10^8  
+actual_get_amount | string|null | Optional | nullable: true | Actual amount delivered as a string scaled by 10^8. May be null before delivery.  
+rate | string | Required |  | Exchange rate as a string scaled by 10^8. The rate is pay_amount / get_amount.  
+status | string | Required | enum: ["PROCESSING","DONE","FAILED"] | Order display status: PROCESSING (in progress), DONE (completed), or FAILED (failed)  
+transfer_status | string|null | Optional | nullable: true | Raw transfer status, such as DONE or TRANSFER_REFUND  
+client_order_id | string|null | Optional | nullable: true | Conversion order ID  
+paid_time | string|null | Optional | nullable: true | User payment time in YYYY-MM-DD HH:mm:ss format. May be null before payment.  
+create_time | string | Required |  | Creation time in YYYY-MM-DD HH:mm:ss format  
+update_time | string|null | Optional | nullable: true | Last update time in YYYY-MM-DD HH:mm:ss format. May be null.  
+order_type | string | Required | enum: ["1"] | Order type. Always the string 1 for online orders.  
+order_type_text | string | Required | enum: ["Online"] | Order type label. Always Online for online orders.  
+merchant_order_id | string | Optional |  | Merchant order ID assigned to the online order. Both lookup methods return it when assigned. Otherwise the field is omitted.  
+      
+    
+    {
+      "id": 0,
+      "uid": 0,
+      "trade_no": "string",
+      "source": "string",
+      "pay_coin": "string",
+      "get_coin": "string",
+      "pay_amount": "string",
+      "get_amount": "string",
+      "actual_get_amount": "string",
+      "rate": "string",
+      "status": "PROCESSING",
+      "transfer_status": "string",
+      "client_order_id": "string",
+      "paid_time": "string",
+      "create_time": "string",
+      "update_time": "string",
+      "order_type": "1",
+      "order_type_text": "Online",
+      "merchant_order_id": "string"
+    }
+    
+    
+
+##  OtcBankListResponse
+
+OtcBankListResponse
+
+Type | Constraints  
+---|---  
+object | required: ["code","message","data","timestamp"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+code | integer | Required |  |   
+message | string | Required |  |   
+data | object | Required | required: ["lists"] |   
+timestamp | integer | Required |  |   
+  
+**data**
+
+OtcBankListResult
+
+Type | Constraints  
+---|---  
+object | required: ["lists"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+lists | array | Required |  | Bank card list  
+quota | OtcBankQuota | Optional |  | Defaults are cumulative/concurrent limits of 10/5 for individuals and 40/20 for enterprises. Effective configuration takes precedence. Valid supplementation reuses the original logical group without an extra cumulative slot.  
+total_count | integer | Optional | minimum: 0 | Number of matching current banks.  
+  
+**data / lists**
+
+Bank card list
+
+Type | Constraints  
+---|---  
+array |   
+  
+**data / lists / items**
+
+OtcBankListItem
+
+Type | Constraints  
+---|---  
+object | required: ["id","bank_account_name","bank_name"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+id | string | Required |  | Bank card ID (used when placing an order; the synonymous `bank_id` field has been consolidated into `id`)  
+bank_account_name | string | Required |  | Bank account name  
+bank_name | string | Required |  | Bank name  
+bank_country | string | Optional |  | Bank country  
+bank_address | string | Optional |  | Bank address  
+iban | string | Optional |  | Masked account number or IBAN. Omit it on resubmission if unchanged; submit the full account number when changed.  
+swift | string | Optional |  | SWIFT code  
+remittance_line_number | string | Optional |  | Remittance routing number  
+agent_bank_name | string | Optional |  | Correspondent bank name  
+agent_bank_swift | string | Optional |  | Correspondent bank SWIFT code  
+submit_time | string | Optional |  | Submission time  
+update_time | string | Optional |  | Update time  
+status | string | Optional |  | String status: 1=approved; 2=pending; 3=editing; 90=invalid; 99=rejected or an old replaced record; 100=deleted.  
+is_default | integer | Optional |  | Whether it is the default bank card. 1 - Yes, 0 - No  
+bank_id | string | Optional | pattern: "^[1-9][0-9]*$" | Bank ID as a decimal string.  
+current_bank_id | string | Optional | pattern: "^[1-9][0-9]*$" | Current effective bank ID after a successful replacement.  
+bank_country_name | string | Optional |  | Bank country or region name.  
+iban_masked | string | Optional |  | Masked account number, displayed consistently with iban.  
+is_same_name_account | integer | Optional | enum: [0,1] | 0=non-same-name; 1=same-name, determined by the server.  
+is_corporate | integer | Optional | enum: [0,1] | 0=individual bank; 1=corporate bank.  
+compliance_status | string | Optional | enum: ["pending","pass","reject"] | Compliance review: pending=awaiting review; pass=approved; reject=rejected.  
+channel_status | string | Optional | enum: ["pending","pass","reject"] | Channel review: pending=awaiting review; pass=approved; reject=rejected.  
+channel_pending_reason | string|null | Optional | enum: ["to_authenticate","reviewing"]  
+nullable: true | to_authenticate=awaiting authentication; reviewing=channel review in progress; null=no applicable detail.  
+supplement_status | string | Optional | enum: ["none","to_submit","reviewing","reject","pass"] | none=not required; to_submit=awaiting submission; reviewing=under review; reject=rejected; pass=approved.  
+review_version | integer(int64) | Optional | minimum: 0 | Latest version of the rejected application for resubmission; do not increment it locally.  
+submission_version | integer | Optional | minimum: 0 | Server-side submission round.  
+allowed_actions | array | Optional |  | Server-authorized actions: delete=delete; view=details; supplement=supplement; resubmit=resubmit rejection; set_default=set default; bind_new=add a new bank.  
+binding_reason | string | Optional | maxLength: 500 | Reason for binding a non-same-name bank, at most 500 characters; empty if unavailable.  
+withdrawal_relationship | string | Optional | maxLength: 500 | Withdrawal relationship explanation, at most 500 characters; empty if unavailable.  
+original_bank_id | string|null | Optional | nullable: true  
+pattern: "^[1-9][0-9]*$" | Bank ID as a decimal string.  
+active_supplement_bank_id | string|null | Optional | nullable: true  
+pattern: "^[1-9][0-9]*$" | Bank ID as a decimal string.  
+replaced_by_bank_id | string|null | Optional | nullable: true  
+pattern: "^[1-9][0-9]*$" | Bank ID as a decimal string.  
+compliance_memo | string|null | Optional | nullable: true | Compliance review notes.  
+channel_memo | string|null | Optional | nullable: true | Channel review notes.  
+reject_reason | string|null | Optional | nullable: true | Current rejection reason.  
+supplement_reject_reason | string|null | Optional | nullable: true | Supplement rejection reason.  
+approved_at | string(date-time)|null | Optional | nullable: true | Approval time for the current application. UTC.  
+first_approved_at | string(date-time)|null | Optional | nullable: true | First approval time. UTC.  
+cooling_off_expire_at | string(date-time)|null | Optional | nullable: true | Cooling-off deadline; normally 24 hours for same-name and 48 hours for non-same-name new banks, subject to server policy. UTC.  
+deadline_at | string(date-time)|null | Optional | nullable: true | Deadline of an active supplementation campaign; null if not configured. UTC.  
+cooling_off_remaining_seconds | integer | Optional | minimum: 0 | Remaining cooling-off seconds.  
+can_order | boolean | Optional |  | Whether bank lifecycle conditions allow orders; other trading admission checks still apply.  
+can_delete | boolean | Optional |  | Whether deletion is currently allowed.  
+activation_pending | boolean | Optional |  | Whether both reviews passed but quota activation is pending.  
+supplement_overdue | boolean | Optional |  | Whether supplementation is overdue.  
+activation_block_reason | string|null | Optional | nullable: true | BANK_LIMIT_ACTIVE_REACHED=concurrent capacity is exhausted; null when not blocked.  
+trade_block_reason | string|null | Optional | nullable: true | BANK_COOLING_OFF=cooling-off period; BANK_SUPPLEMENT_EXPIRED=overdue supplementation; null when not blocked.  
+supplement_source | string | Optional | enum: ["none","legacy_rollout","missing_statement"] | none=none; legacy_rollout=historical migration; missing_statement=missing bank statement.  
+lifecycle_reject_reason | string|null | Optional | enum: ["supplement_expired"]  
+nullable: true | supplement_expired=rejected for overdue supplementation; otherwise null.  
+  
+**data / lists / items / allowed_actions**
+
+Server-authorized actions: delete=delete; view=details; supplement=supplement; resubmit=resubmit rejection; set_default=set default; bind_new=add a new bank.
+
+Type | Constraints  
+---|---  
+array |   
+  
+**data / lists / items / allowed_actions / items**
+
+Type | Constraints  
+---|---  
+string |   
+  
+**Enumerated Values**
+
+Value  
+---  
+"delete"  
+"view"  
+"supplement"  
+"resubmit"  
+"set_default"  
+"bind_new"  
+  
+**data / quota**
+
+OtcBankQuota
+
+Defaults are cumulative/concurrent limits of 10/5 for individuals and 40/20 for enterprises. Effective configuration takes precedence. Valid supplementation reuses the original logical group without an extra cumulative slot.
+
+Type | Constraints  
+---|---  
+OtcBankQuota |   
+      
+    
+    {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "lists": [
+          {
+            "id": "1001",
+            "bank_id": "1001",
+            "current_bank_id": "1001",
+            "bank_account_name": "Example Person",
+            "bank_name": "Example Bank",
+            "bank_country": "71",
+            "iban": "EXAM********0001",
+            "iban_masked": "EXAM********0001",
+            "status": "1",
+            "is_default": 1,
+            "is_same_name_account": 1,
+            "is_corporate": 0,
+            "compliance_status": "pass",
+            "channel_status": "pass",
+            "supplement_source": "legacy_rollout",
+            "supplement_status": "to_submit",
+            "deadline_at": "2027-01-31T00:00:00Z",
+            "supplement_overdue": false,
+            "cooling_off_remaining_seconds": 0,
+            "can_order": true,
+            "can_delete": true,
+            "allowed_actions": [
+              "delete",
+              "supplement"
+            ]
+          }
+        ],
+        "quota": {
+          "owner_uid": "88000001",
+          "total_limit": 10,
+          "total_occupied_count": 1,
+          "active_limit": 5,
+          "active_count": 1,
+          "total_remaining": 9,
+          "active_remaining": 4
+        },
+        "total_count": 1
+      },
+      "timestamp": 1797206400
     }
     
     
@@ -8342,10 +10735,10 @@ string |
           "channel_memo": "string",
           "reject_reason": "string",
           "supplement_reject_reason": "string",
-          "approved_at": "2026-12-24T08:55:03Z",
-          "first_approved_at": "2026-12-24T08:55:03Z",
-          "cooling_off_expire_at": "2026-12-24T08:55:03Z",
-          "deadline_at": "2026-12-24T08:55:03Z",
+          "approved_at": "2026-12-29T10:17:38Z",
+          "first_approved_at": "2026-12-29T10:17:38Z",
+          "cooling_off_expire_at": "2026-12-29T10:17:38Z",
+          "deadline_at": "2026-12-29T10:17:38Z",
           "cooling_off_remaining_seconds": 0,
           "can_order": true,
           "can_delete": true,
@@ -8376,193 +10769,6 @@ string |
         "supplement_type": "material_supplement"
       },
       "timestamp": 0
-    }
-    
-    
-
-##  OtcBankCreateMultipartRequest
-
-Form request for adding a bank account. In the compliance flow, send bank_materials as a serialized JSON object in a single form field. When submitting proof of account opening in the legacy flow, upload documentation_file directly or submit both documentation_file_key and file_type from the pre-upload flow. API bank creation is exempt from address-proof and liveness checks.
-
-Type | Constraints  
----|---  
-object | required: ["bank_account_name","bank_name","bank_country","bank_address","iban","swift"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-bank_account_name | string | Required |  | Bank account holder name in plain UTF-8.  
-bank_name | string | Required |  |   
-bank_country | string | Required |  |   
-bank_address | string | Required |  |   
-iban | string | Required |  |   
-swift | string | Required |  |   
-remittance_line_number | string | Optional |  |   
-agent_bank_name | string | Optional |  |   
-agent_bank_swift | string | Optional |  |   
-documentation_file | string | Optional |  | Multipart direct upload; mutually exclusive with documentation_file_key  
-documentation_file_key | string | Optional |  | Pre-upload mode; file_key returned by pre_upload (plaintext or base64 accepted)  
-file_type | string | Optional |  | Required when using documentation_file_key; plaintext MIME or its base64  
-request_id | string | Optional | minLength: 1  
-maxLength: 64 | Action idempotency key. The same key and payload replay the original result; a changed payload conflicts.  
-material_schema_version | integer | Optional | enum: [2] | 2=categorized material schema.  
-bank_materials | string | Optional |  | JSON object text containing categorized key/file_type references. An empty object does not clear all categories.  
-binding_reason | string | Optional | maxLength: 500 | Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason.  
-withdrawal_relationship | string | Optional | maxLength: 500 | Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship.  
-agreement_version | string | Optional | maxLength: 64 | Send agreement.version only when requires_confirmation=true.  
-agreement_accepted | boolean | Optional |  | Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field.  
-      
-    
-    {
-      "bank_account_name": "string",
-      "bank_name": "string",
-      "bank_country": "string",
-      "bank_address": "string",
-      "iban": "string",
-      "swift": "string",
-      "remittance_line_number": "string",
-      "agent_bank_name": "string",
-      "agent_bank_swift": "string",
-      "documentation_file": "string",
-      "documentation_file_key": "string",
-      "file_type": "string",
-      "request_id": "string",
-      "material_schema_version": 2,
-      "bank_materials": "string",
-      "binding_reason": "string",
-      "withdrawal_relationship": "string",
-      "agreement_version": "string",
-      "agreement_accepted": true
-    }
-    
-    
-
-##  OtcBankPersonalSupplementMultipartRequest
-
-Ordinary supplementation retains the legacy file fields or relationship_proof below. Compliance supplementation selects evidence from the dynamic checklist and does not require legacy categories. bank_materials is a JSON object string; omit it or use {} to retain evidence. Direct uploads use category or category[] field names, with at most 5 files per category.
-
-Type | Constraints  
----|---  
-object | required: ["bank_id"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-bank_id | string | Required |  |   
-id_document_front | string | Optional |  | ID document front-side file content (multipart file field, binary/Base64)  
-id_document_back | string | Optional |  | ID document back-side file content (multipart file field, binary/Base64)  
-address_proof | string | Optional |  | Proof-of-address file content (multipart file field, binary/Base64)  
-relationship_proof | string | Optional |  | Optional. JSON string of relationship_proof.  
-supplement_type | string | Optional | enum: ["material_supplement","compliance_supplement"] | material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically.  
-request_id | string | Optional | minLength: 1  
-maxLength: 64 | Supply an explicit idempotency key of 1–64 characters. If omitted, the server generates an identifier for this action only; retries across requests are not guaranteed to replay.  
-material_schema_version | integer | Optional | enum: [2] | 2=categorized material schema.  
-binding_reason | string | Optional | maxLength: 500 | Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason.  
-withdrawal_relationship | string | Optional | maxLength: 500 | Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship.  
-agreement_version | string | Optional | maxLength: 64 | Send agreement.version only when requires_confirmation=true.  
-agreement_accepted | boolean | Optional |  | Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field.  
-bank_materials | string | Optional |  | JSON object string for categorized compliance evidence; categories, file references and empty arrays follow OtcBankMaterials.  
-      
-    
-    {
-      "bank_id": "string",
-      "id_document_front": "string",
-      "id_document_back": "string",
-      "address_proof": "string",
-      "relationship_proof": "string",
-      "supplement_type": "material_supplement",
-      "request_id": "string",
-      "material_schema_version": 2,
-      "binding_reason": "string",
-      "withdrawal_relationship": "string",
-      "agreement_version": "string",
-      "agreement_accepted": true,
-      "bank_materials": "{\"bank_statement\":[]}"
-    }
-    
-    
-
-##  OtcStableCoinOrderListResponse
-
-OtcStableCoinOrderListResponse
-
-Type | Constraints  
----|---  
-object | required: ["code","message","data"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-code | integer | Required |  |   
-message | string | Required |  |   
-data | object | Required | required: ["total","page_size","page_number","total_page","lists"] |   
-  
-**data**
-
-OtcStableCoinOrderListResult
-
-Type | Constraints  
----|---  
-object | required: ["total","page_size","page_number","total_page","lists"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-total | integer | Required |  |   
-page_size | integer | Required |  |   
-page_number | integer | Required |  |   
-total_page | integer | Required |  |   
-lists | array | Required |  |   
-  
-**data / lists**
-
-Type | Constraints  
----|---  
-array |   
-  
-**data / lists / items**
-
-OtcStableCoinOrderListItem
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-id | integer | Optional |  | Order ID  
-trade_no | string | Optional |  | Transaction reference number  
-pay_coin | string | Optional |  | Payment currency  
-pay_icon | string | Optional |  | Payment currency icon  
-pay_amount | string | Optional |  | Payment amount  
-get_coin | string | Optional |  | Received currency  
-get_icon | string | Optional |  | Received currency icon  
-get_amount | string | Optional |  | Received amount  
-rate | string | Optional |  | Exchange rate  
-rate_reci | string | Optional |  | Reciprocal of the exchange rate  
-status | string | Optional |  | PROCESSING: in progress / DONE: completed / FAILED: failed  
-create_timest | integer | Optional |  | Created time  
-create_time | string | Optional |  | Created time  
-      
-    
-    {
-      "code": 0,
-      "message": "string",
-      "data": {
-        "total": 0,
-        "page_size": 0,
-        "page_number": 0,
-        "total_page": 0,
-        "lists": [
-          {}
-        ]
-      }
     }
     
     
@@ -8607,906 +10813,33 @@ timestamp | integer | Required |  | Response timestamp (in seconds)
     
     
 
-##  OtcBankLegacyComplianceSupplementRequest
+##  OtcBankComplianceDetail
 
-OtcBankLegacyComplianceSupplementRequest
-
-Materials-only supplementation. Bank details are read-only; omit the holder name, IBAN and other bank fields.
+OtcBankComplianceDetail
 
 Type | Constraints  
 ---|---  
-object | required: ["bank_id"]  
+object | required: ["bank_id","status"]  
   
 **Properties**
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-request_id | string | Optional | minLength: 1  
-maxLength: 64 | Supply an explicit idempotency key of 1–64 characters. If omitted, the server generates an identifier for this action only; retries across requests are not guaranteed to replay.  
-material_schema_version | integer | Optional | enum: [2] | 2=categorized material schema.  
-bank_materials | OtcBankMaterials | Optional | additionalProperties: false | Categorized files. Submissions allow at most 5 files per category, each 1-10485760 bytes, in JPEG, PNG or PDF format. Omitted categories retain authorized files, [] clears a category and a nonempty array replaces it. Clearing a required category without a valid substitute is rejected. Displayed files do not authorize reuse on another bank.  
-binding_reason | string | Optional | maxLength: 500 | Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason.  
-withdrawal_relationship | string | Optional | maxLength: 500 | Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship.  
-agreement_version | string | Optional | maxLength: 64 | Send agreement.version only when requires_confirmation=true.  
-agreement_accepted | boolean | Optional |  | Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field.  
-bank_id | integer(int64) | Required | minimum: 1 | Current original bank ID, not the rejected child application ID. Multipart forms use its decimal string representation.  
-supplement_type | string | Optional | enum: ["material_supplement","compliance_supplement"] | material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically.  
-  
-**bank_materials**
-
-OtcBankMaterials
-
-Categorized files. Submissions allow at most 5 files per category, each 1-10485760 bytes, in JPEG, PNG or PDF format. Omitted categories retain authorized files, [] clears a category and a nonempty array replaces it. Clearing a required category without a valid substitute is rejected. Displayed files do not authorize reuse on another bank.
-
-Type | Constraints  
----|---  
-OtcBankMaterials | additionalProperties: false  
-      
-    
-    {
-      "request_id": "string",
-      "material_schema_version": 2,
-      "bank_materials": {
-        "proof_account_opening": [
-          {}
-        ],
-        "bank_statement": [
-          {}
-        ],
-        "address_proof": [
-          {}
-        ],
-        "certificate": [
-          {}
-        ],
-        "hk_incorporation_certificate": [
-          {}
-        ],
-        "share_holders": [
-          {}
-        ],
-        "hk_annual_return": [
-          {}
-        ],
-        "passport": [
-          {}
-        ],
-        "share_holding_structure": [
-          {}
-        ],
-        "additional": [
-          {}
-        ]
-      },
-      "binding_reason": "string",
-      "withdrawal_relationship": "string",
-      "agreement_version": "string",
-      "agreement_accepted": true,
-      "bank_id": 1001,
-      "supplement_type": "material_supplement"
-    }
-    
-    
-
-##  OtcBankMaterialReuse
-
-OtcBankMaterialReuse
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-available | boolean | Optional |  | Approved documents meeting current requirements can be reused for the same user, entity and company account name. Channel review still applies.  
-source_bank_id | string|null | Optional | nullable: true  
-pattern: "^[1-9][0-9]*$" | Source bank ID; null when no source is available.  
-      
-    
-    {
-      "available": true,
-      "source_bank_id": "1001"
-    }
-    
-    
-
-##  OtcQuoteRequest
-
-Fiat and Stablecoin Quote Request Body
-
-Type | Constraints  
----|---  
-object | required: ["side","pay_coin","get_coin"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-side | string | Required |  | PAY: specify the payment amount (`pay_amount` is required); GET: specify the receive amount (`get_amount` is required).  
-pay_coin | string | Required |  | Payment currency. Supported currencies are available on the OTC web quote page.  
-get_coin | string | Required |  | Receive currency. Supported currencies are available on the OTC web quote page.  
-pay_amount | string | Optional |  | User payment currency amount  
-get_amount | string | Optional |  | Amount of currency received by the user  
-create_quote_token | string | Optional |  | Create quote token: 0: quote preview only; 1: generate quote token for order placement.  
-promotion_code | string | Optional |  | Promotion code  
-      
-    
-    {
-      "side": "PAY",
-      "pay_coin": "USDT",
-      "get_coin": "USD",
-      "pay_amount": "30000",
-      "get_amount": "30000",
-      "create_quote_token": "0",
-      "promotion_code": ""
-    }
-    
-    
-
-##  OtcBankAgreement
-
-OtcBankAgreement
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-version | string|null | Optional | nullable: true | Null if no agreement applies. If corporate-declaration-placeholder-v1 has no text, omit agreement fields when linking an account or submitting supplements.  
-title | string | Optional |  | Agreement title in the current language; empty when configuration or translation is incomplete.  
-content | array | Optional |  | Ordered agreement paragraphs. An empty array does not mean an agreement has been displayed.  
-requires_confirmation | boolean|null | Optional | nullable: true | A value of true means the user must explicitly accept the current agreement. A value of false means the agreement cannot be accepted now. Check pending_dependencies to distinguish a placeholder agreement whose fields may be omitted from a formal agreement that is pending. A value of null means no agreement applies.  
-pending_dependencies | array | Optional |  | An untranslated placeholder agreement returns []. When this list contains BANK_AGREEMENT_CONTENT_PENDING, the formal agreement is pending and submission returns 10010502.  
-  
-**content**
-
-Ordered agreement paragraphs. An empty array does not mean an agreement has been displayed.
-
-Type | Constraints  
----|---  
-array |   
-  
-**content / items**
-
-Type | Constraints  
----|---  
-string |   
-  
-**pending_dependencies**
-
-An untranslated placeholder agreement returns []. When this list contains BANK_AGREEMENT_CONTENT_PENDING, the formal agreement is pending and submission returns 10010502.
-
-Type | Constraints  
----|---  
-array |   
-  
-**pending_dependencies / items**
-
-Type | Constraints  
----|---  
-string |   
-      
-    
-    {
-      "version": "string",
-      "title": "string",
-      "content": [
-        "string"
-      ],
-      "requires_confirmation": true,
-      "pending_dependencies": [
-        "string"
-      ]
-    }
-    
-    
-
-##  OtcQuoteResponse
-
-OtcQuoteResponse
-
-Type | Constraints  
----|---  
-object | required: ["code","message","data","timestamp"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-code | integer | Required |  |   
-message | string | Required |  |   
-data | object | Required | required: ["type","pay_coin","get_coin","pay_amount","get_amount","rate","rate_reci","promotion_code","side","order_type","quote_token"] |   
-timestamp | integer | Required |  | Server Unix timestamp in seconds  
-  
-**data**
-
-OtcQuoteResult
-
-Type | Constraints  
----|---  
-object | required: ["type","pay_coin","get_coin","pay_amount","get_amount","rate","rate_reci","promotion_code","side","order_type","quote_token"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-type | string | Required |  | BUY (on-ramp) or SELL (off-ramp)  
-pay_coin | string | Required |  | Payment currency  
-get_coin | string | Required |  | Currency  
-pay_amount | string | Required |  | Payment amount  
-get_amount | string | Required |  | Redemption Amount  
-rate | string | Required |  | Exchange rate  
-rate_reci | string | Required |  | Reciprocal of the exchange rate  
-promotion_code | string | Required |  | Promotion code  
-side | string | Required |  | Quote method  
-order_type | string | Required |  | Order type: FIAT (fiat) / STABLE (stablecoin)  
-quote_token | string | Required |  | Quote token required when placing an order  
-validity_period | string | Optional |  | Quote validity period (seconds)  
-refresh_limit | integer | Optional |  | Quote refresh limit  
-refresh_limit_msg | string | Optional |  | Quote refresh limit message  
-      
-    
-    {
-      "code": 0,
-      "message": "string",
-      "data": {
-        "type": "string",
-        "pay_coin": "string",
-        "get_coin": "string",
-        "pay_amount": "string",
-        "get_amount": "string",
-        "rate": "string",
-        "rate_reci": "string",
-        "promotion_code": "string",
-        "side": "string",
-        "order_type": "string",
-        "quote_token": "string",
-        "validity_period": "string",
-        "refresh_limit": 0,
-        "refresh_limit_msg": "string"
-      },
-      "timestamp": 0
-    }
-    
-    
-
-##  OtcMarkOrderPaidRequest
-
-Request body for marking a fiat order as paid (deposit confirmation). Must include the user's payment receipt (consistent with §3.2). **`payment_receipt_file_key` is required**; the order primary key for this path is `order_id`. When accessed via the Pay gateway using `client_order_id`, the gateway's rewritten field prevails.
-
-Type | Constraints  
----|---  
-object | required: ["order_id","payment_receipt_file_key"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-order_id | string | Required |  | Order ID  
-client_order_id | string | Optional |  | Client order ID (used by some gateway/Inner Pay paths, optional)  
-payment_receipt_file_key | string | Required |  | User payment receipt: **required**. Recommended: call `POST /otc/upload/pre_upload` (`scene=general`) to upload to the temporary bucket, then pass the returned **base64 file_key unchanged** (do not decode); the server moves to the production bucket and persists. Still compatible with legacy production-bucket base64 keys. Single file; jpg/jpeg/png/pdf; ≤10MB.  
-payment_receipt | string | Optional |  | Alias compatible with `payment_receipt_file_key` (depends on the gateway's external field name)  
-      
-    
-    {
-      "order_id": "203",
-      "client_order_id": "",
-      "payment_receipt_file_key": "b3RjX3RlbXAvMTIzNDU2Nzg5MC9nZW5lcmFsLzIwMjYwODMxMjEwMDEyMzQ1Njc4LnBuZw==",
-      "payment_receipt": ""
-    }
-    
-    
-
-##  OtcOrderListResponse
-
-OtcOrderListResponse
-
-Type | Constraints  
----|---  
-object | required: ["code","message","data"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-code | integer | Required |  |   
-message | string | Required |  |   
-data | object | Required | required: ["pn","ps","total_pn","count","lists"] |   
-  
-**data**
-
-OtcOrderListResult
-
-Type | Constraints  
----|---  
-object | required: ["pn","ps","total_pn","count","lists"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-pn | integer | Required |  |   
-ps | integer | Required |  |   
-total_pn | integer | Required |  |   
-count | integer | Required |  |   
-lists | array | Required |  |   
-  
-**data / lists**
-
-Type | Constraints  
----|---  
-array |   
-  
-**data / lists / items**
-
-OtcOrderListItem
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-time | string | Optional |  | Current time  
-timestamp | integer | Optional |  | Current timestamp  
-order_id | string | Optional |  | orderId  
-trade_no | string | Optional |  | Trade number  
-type | string | Optional |  | BUY deposit / SELL withdrawal  
-status | string | Optional |  | Order status  
-fiat_currency | string | Optional |  | Fiat currency  
-fiat_currency_info | object | Optional | required: ["name","icon"] |   
-fiat_amount | string | Optional |  | Fiat amount  
-crypto_currency | string | Optional |  | Digital currency  
-crypto_currency_info | object | Optional | required: ["name","icon"] |   
-crypto_amount | string | Optional |  | Cryptocurrency amount  
-rate | string | Optional |  | Exchange rate  
-promotion_code | string | Optional |  | Promotion code  
-  
-**data / lists / items / fiat_currency_info**
-
-OtcOrderListFiatCurrencyInfo
-
-Type | Constraints  
----|---  
-object | required: ["name","icon"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-name | string | Required |  | Name  
-icon | string | Required |  | Image  
-  
-**data / lists / items / crypto_currency_info**
-
-OtcOrderListCryptoCurrencyInfo
-
-Type | Constraints  
----|---  
-object | required: ["name","icon"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-name | string | Required |  |   
-icon | string | Required |  |   
-      
-    
-    {
-      "code": 0,
-      "message": "string",
-      "data": {
-        "pn": 0,
-        "ps": 0,
-        "total_pn": 0,
-        "count": 0,
-        "lists": [
-          {}
-        ]
-      }
-    }
-    
-    
-
-##  OtcStableCoinOrderDetailResponse
-
-OtcStableCoinOrderDetailResponse
-
-Type | Constraints  
----|---  
-object | required: ["code","message","data","timestamp"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-code | integer | Required |  | 0 means success, 10010400 means an invalid parameter, and 71100008 means the order lookup failed  
-message | string | Required |  | Response message  
-data | OtcStableCoinOrderDetail | Required | required: ["id","trade_no","pay_coin","get_coin","pay_amount","get_amount","rate","status","create_time","order_type","order_type_text"] | Online stablecoin order details with amounts and exchange rate scaled by 10^8  
-timestamp | integer(int64) | Required |  | Response timestamp (in seconds)  
-  
-**data**
-
-OtcStableCoinOrderDetail
-
-Online stablecoin order details with amounts and exchange rate scaled by 10^8
-
-Type | Constraints  
----|---  
-OtcStableCoinOrderDetail | required: ["id","trade_no","pay_coin","get_coin","pay_amount","get_amount","rate","status","create_time","order_type","order_type_text"]  
-      
-    
-    {
-      "code": 0,
-      "message": "string",
-      "data": {
-        "id": 0,
-        "uid": 0,
-        "trade_no": "string",
-        "source": "string",
-        "pay_coin": "string",
-        "get_coin": "string",
-        "pay_amount": "string",
-        "get_amount": "string",
-        "actual_get_amount": "string",
-        "rate": "string",
-        "status": "PROCESSING",
-        "transfer_status": "string",
-        "client_order_id": "string",
-        "paid_time": "string",
-        "create_time": "string",
-        "update_time": "string",
-        "order_type": "1",
-        "order_type_text": "Online",
-        "merchant_order_id": "string"
-      },
-      "timestamp": 0
-    }
-    
-    
-
-##  OtcBankMutationResponse
-
-OtcBankMutationResponse
-
-Type | Constraints  
----|---  
-object | required: ["code","message","data"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-code | integer | Required |  | 0=business success; nonzero=business failure. Always inspect code first.  
-message | string | Required |  | Message in the current language.  
-data | OtcBankMutationData | Required |  |   
-timestamp | integer | Optional |  | Optional timestamp from compatibility endpoints; not guaranteed for new queries.  
-  
-**data**
-
-OtcBankMutationData
-
-Type | Constraints  
----|---  
-OtcBankMutationData |   
-      
-    
-    {
-      "code": 0,
-      "message": "string",
-      "data": {
-        "bank_id": "1001",
-        "original_bank_id": "1001",
-        "current_bank_id": "1001",
-        "previous_bank_id": "1001",
-        "status": 1,
-        "submission_version": 0,
-        "supplement_status": "none",
-        "quota": {
-          "owner_uid": "string",
-          "total_limit": 0,
-          "total_occupied_count": 0,
-          "active_limit": 0,
-          "active_count": 0,
-          "total_remaining": 0,
-          "active_remaining": 0
-        },
-        "activation_pending": true,
-        "activation_block_reason": "string",
-        "default_bank_id": "1001",
-        "has_default_bank": true,
-        "delete_target": "current_bank",
-        "error_key": "string",
-        "message_key": "string",
-        "message_params": {
-          "limit": 1
-        },
-        "limit": 0,
-        "add_bank_permission": {
-          "can_add_bank": true,
-          "block_reason": "BANK_LIMIT_TOTAL_REACHED",
-          "message_key": "string",
-          "message_params": {}
-        },
-        "errors": {
-          "property1": "string",
-          "property2": "string"
-        },
-        "pending_dependencies": [
-          "string"
-        ]
-      },
-      "timestamp": 0
-    }
-    
-    
-
-##  OtcOrderRequest
-
-Fiat Order Request Body
-
-Type | Constraints  
----|---  
-object | required: ["type","side","crypto_currency","fiat_currency","crypto_amount","fiat_amount","quote_token","bank_id"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-type | string | Required |  | BUY for on-ramp, SELL for off-ramp  
-side | string | Required |  | The side returned by the quote endpoint (used for order validation). For backward compatibility, `FIAT`/`CRYPTO` or `PAY`/`GET` are accepted; new integrations should use the value returned by the quote response.  
-crypto_currency | string | Required |  | Cryptocurrency (supported currencies can be queried from the OTC web fiat quote page)  
-fiat_currency | string | Required |  | Fiat currency (supported currencies can be queried from the OTC web fiat quote page)  
-crypto_amount | string | Required |  | Amount of cryptocurrency  
-fiat_amount | string | Required |  | Fiat amount  
-promotion_code | string | Optional |  | Promotion code  
-quote_token | string | Required |  | Parameter returned by the quote API  
-bank_id | string | Required |  | Bank card ID used to place the order. Select one from the list returned by `GET /otc/bank/list`; the default card has `is_default=1`.  
-receive_type | string | Optional | enum: ["YOU","GATE","RECIPIENT","PERSON","VA"] | Optional remittance designation. If provided, choose a value for your account type:  
-Corporate accounts: `YOU` (remit in your company's name), `GATE` (remit in Gate's name), `RECIPIENT` (remit in the recipient's name), or `VA` (remit via a virtual account).  
-Individual accounts: `GATE` (remit in Gate's name), `PERSON` (remit in your own name), or `VA` (remit via a virtual account).  
-merchant_order_id | string | Optional | minLength: 1  
-maxLength: 64  
-pattern: "^[A-Za-z0-9._-]+$" | Optional case-sensitive merchant order ID of 1 to 64 letters (A-Z or a-z), digits, periods, underscores or hyphens. A user cannot reuse an ID for a new order in the same category.  
-      
-    
-    {
-      "type": "BUY",
-      "side": "FIAT",
-      "crypto_currency": "USDT",
-      "fiat_currency": "USD",
-      "crypto_amount": "30000",
-      "fiat_amount": "30000",
-      "promotion_code": "",
-      "quote_token": "",
-      "bank_id": "2",
-      "receive_type": "GATE",
-      "merchant_order_id": "FIAT-265"
-    }
-    
-    
-
-##  OtcBankAddPermission
-
-OtcBankAddPermission
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-can_add_bank | boolean | Optional |  | Whether adding a bank is allowed; this does not approve materials or other admission checks.  
-block_reason | string|null | Optional | enum: ["BANK_LIMIT_TOTAL_REACHED","BANK_LIMIT_ACTIVE_REACHED"]  
-nullable: true | BANK_LIMIT_TOTAL_REACHED=cumulative limit; BANK_LIMIT_ACTIVE_REACHED=concurrent limit; null=no quota block.  
-message_key | string|null | Optional | nullable: true | account_bank_limit=cumulative-limit translation key; account_bank_concurrent=concurrent-limit translation key; null when not blocked.  
-message_params | OtcBankMessageParams | Optional |  |   
-  
-**message_params**
-
-OtcBankMessageParams
-
-Type | Constraints  
----|---  
-OtcBankMessageParams |   
-      
-    
-    {
-      "can_add_bank": true,
-      "block_reason": "BANK_LIMIT_TOTAL_REACHED",
-      "message_key": "string",
-      "message_params": {
-        "limit": 1
-      }
-    }
-    
-    
-
-##  OtcStableCoinOrderRequest
-
-Stablecoin Order Request Body
-
-Type | Constraints  
----|---  
-object | required: ["pay_coin","get_coin","pay_amount","get_amount","side","quote_token"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-pay_coin | string | Required |  | Currency paid by the user. Supported currencies can be queried from the OTC web stablecoin quote page.  
-get_coin | string | Required |  | Currency to be received by the user. Supported currencies can be queried from the OTC web stablecoin quote page.  
-pay_amount | string | Required |  | User payment currency amount  
-get_amount | string | Required |  | Amount of currency received by the user  
-side | string | Required |  | The side returned by the quote endpoint (used for order validation). For backward compatibility, `PAY`/`GET` are accepted; new integrations should use the value returned by the quote response.  
-promotion_code | string | Optional |  | Promotion code (optional)  
-quote_token | string | Required |  | Parameter returned by the quote API  
-merchant_order_id | string | Optional | minLength: 1  
-maxLength: 64  
-pattern: "^[A-Za-z0-9._-]+$" | Optional case-sensitive merchant order ID of 1 to 64 letters (A-Z or a-z), digits, periods, underscores or hyphens. A user cannot reuse an ID for a new order in the same category.  
-      
-    
-    {
-      "pay_coin": "USDC",
-      "get_coin": "USDT",
-      "pay_amount": "30000",
-      "get_amount": "20000",
-      "side": "PAY",
-      "promotion_code": "",
-      "quote_token": "dsafjkdshfjdsjkfah",
-      "merchant_order_id": "SC-82"
-    }
-    
-    
-
-##  OtcOrderCreateResponse
-
-OtcOrderCreateResponse
-
-Type | Constraints  
----|---  
-object | required: ["code","message","timestamp"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-code | integer | Required |  | Business code. 0 indicates success.  
-message | string | Required |  | Message  
-data | OtcOrderCreateData | Optional | required: ["order_id"] | Fiat order creation result  
-timestamp | integer | Required |  | Server Unix timestamp in seconds  
-  
-**data**
-
-OtcOrderCreateData
-
-Fiat order creation result
-
-Type | Constraints  
----|---  
-OtcOrderCreateData | required: ["order_id"]  
-      
-    
-    {
-      "code": 0,
-      "message": "string",
-      "data": {
-        "order_id": 0,
-        "merchant_order_id": "string",
-        "status": "string",
-        "client_order_id": "string"
-      },
-      "timestamp": 0
-    }
-    
-    
-
-##  OtcBankMessageParams
-
-OtcBankMessageParams
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-limit | integer | Optional | minimum: 1 | Effective limit for this restriction.  
-      
-    
-    {
-      "limit": 1
-    }
-    
-    
-
-##  OtcOrderCreateData
-
-OtcOrderCreateData
-
-Fiat order creation result
-
-Type | Constraints  
----|---  
-object | required: ["order_id"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-order_id | integer(int64) | Required |  | Platform order ID  
-merchant_order_id | string | Optional |  | Merchant order ID supplied at creation. Omitted if none was supplied.  
-status | string | Optional |  | Order status at creation  
-client_order_id | string | Optional |  | Business reference ID, independent of the merchant order ID  
-      
-    
-    {
-      "order_id": 0,
-      "merchant_order_id": "string",
-      "status": "string",
-      "client_order_id": "string"
-    }
-    
-    
-
-##  OtcBankQuota
-
-OtcBankQuota
-
-Defaults are cumulative/concurrent limits of 10/5 for individuals and 40/20 for enterprises. Effective configuration takes precedence. Valid supplementation reuses the original logical group without an extra cumulative slot.
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-owner_uid | string | Optional |  | Original user UID owning the quota; it is not a client-selectable request parameter.  
-total_limit | integer | Optional | minimum: 0 | Cumulative bank limit.  
-total_occupied_count | integer | Optional | minimum: 0 | Cumulative occupied count, including occupied pending review groups.  
-active_limit | integer | Optional | minimum: 0 | Concurrent approved-bank limit.  
-active_count | integer | Optional | minimum: 0 | Current number of approved logical bank groups.  
-total_remaining | integer | Optional | minimum: 0 | Remaining cumulative capacity.  
-active_remaining | integer | Optional | minimum: 0 | Remaining concurrent capacity.  
-      
-    
-    {
-      "owner_uid": "string",
-      "total_limit": 0,
-      "total_occupied_count": 0,
-      "active_limit": 0,
-      "active_count": 0,
-      "total_remaining": 0,
-      "active_remaining": 0
-    }
-    
-    
-
-##  OtcBankSupplementSummaryResponse
-
-OtcBankSupplementSummaryResponse
-
-Type | Constraints  
----|---  
-object | required: ["code","message","data"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-code | integer | Required |  | 0=business success; nonzero=business failure. Always inspect code first.  
-message | string | Required |  | Message in the current language.  
-data | OtcBankSupplementSummaryData | Required |  |   
-timestamp | integer | Optional |  | Optional timestamp from compatibility endpoints; not guaranteed for new queries.  
-  
-**data**
-
-OtcBankSupplementSummaryData
-
-Type | Constraints  
----|---  
-OtcBankSupplementSummaryData |   
-      
-    
-    {
-      "code": 0,
-      "message": "success",
-      "data": {
-        "has_pending": true,
-        "count": 1,
-        "pending_count": 1,
-        "deadline_at": "2027-01-31T00:00:00Z",
-        "update_url": "https://example.invalid/otc/bank"
-      }
-    }
-    
-    
-
-##  OtcBankListResponse
-
-OtcBankListResponse
-
-Type | Constraints  
----|---  
-object | required: ["code","message","data","timestamp"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-code | integer | Required |  |   
-message | string | Required |  |   
-data | object | Required | required: ["lists"] |   
-timestamp | integer | Required |  |   
-  
-**data**
-
-OtcBankListResult
-
-Type | Constraints  
----|---  
-object | required: ["lists"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-lists | array | Required |  | Bank card list  
-quota | OtcBankQuota | Optional |  | Defaults are cumulative/concurrent limits of 10/5 for individuals and 40/20 for enterprises. Effective configuration takes precedence. Valid supplementation reuses the original logical group without an extra cumulative slot.  
-total_count | integer | Optional | minimum: 0 | Number of matching current banks.  
-  
-**data / lists**
-
-Bank card list
-
-Type | Constraints  
----|---  
-array |   
-  
-**data / lists / items**
-
-OtcBankListItem
-
-Type | Constraints  
----|---  
-object | required: ["id","bank_account_name","bank_name"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-id | string | Required |  | Bank card ID (used when placing an order; the synonymous `bank_id` field has been consolidated into `id`)  
-bank_account_name | string | Required |  | Bank account name  
-bank_name | string | Required |  | Bank name  
-bank_country | string | Optional |  | Bank country  
+bank_id | string | Required | pattern: "^[1-9][0-9]*$" | Bank ID as a decimal string.  
+current_bank_id | string | Optional | pattern: "^[1-9][0-9]*$" | Current effective bank ID after a successful replacement.  
+bank_account_name | string | Optional |  | Bank account holder name in plain UTF-8.  
+bank_name | string | Optional |  | Bank name  
+bank_country | string | Optional |  | Bank country or region identifier.  
+bank_country_name | string | Optional |  | Bank country or region name.  
 bank_address | string | Optional |  | Bank address  
 iban | string | Optional |  | Masked account number or IBAN. Omit it on resubmission if unchanged; submit the full account number when changed.  
-swift | string | Optional |  | SWIFT code  
-remittance_line_number | string | Optional |  | Remittance routing number  
-agent_bank_name | string | Optional |  | Correspondent bank name  
-agent_bank_swift | string | Optional |  | Correspondent bank SWIFT code  
-submit_time | string | Optional |  | Submission time  
-update_time | string | Optional |  | Update time  
-status | string | Optional |  | String status: 1=approved; 2=pending; 3=editing; 90=invalid; 99=rejected or an old replaced record; 100=deleted.  
-is_default | integer | Optional |  | Whether it is the default bank card. 1 - Yes, 0 - No  
-bank_id | string | Optional | pattern: "^[1-9][0-9]*$" | Bank ID as a decimal string.  
-current_bank_id | string | Optional | pattern: "^[1-9][0-9]*$" | Current effective bank ID after a successful replacement.  
-bank_country_name | string | Optional |  | Bank country or region name.  
 iban_masked | string | Optional |  | Masked account number, displayed consistently with iban.  
+swift | string | Optional |  | Bank SWIFT/BIC.  
+remittance_line_number | string|null | Optional | nullable: true | Routing number; may be empty.  
+agent_bank_name | string|null | Optional | nullable: true | Intermediary bank name; may be empty.  
+agent_bank_swift | string|null | Optional | nullable: true | Intermediary bank SWIFT; may be empty.  
+status | integer | Required | enum: [1,2,3,90,99,100] | 1=approved; 2=pending; 3=editing; 90=invalid; 99=rejected or an old replaced record; 100=deleted.  
+is_default | integer | Optional | enum: [0,1] | 0=not default; 1=default.  
 is_same_name_account | integer | Optional | enum: [0,1] | 0=non-same-name; 1=same-name, determined by the server.  
 is_corporate | integer | Optional | enum: [0,1] | 0=individual bank; 1=corporate bank.  
 compliance_status | string | Optional | enum: ["pending","pass","reject"] | Compliance review: pending=awaiting review; pass=approved; reject=rejected.  
@@ -9519,6 +10852,8 @@ submission_version | integer | Optional | minimum: 0 | Server-side submission ro
 allowed_actions | array | Optional |  | Server-authorized actions: delete=delete; view=details; supplement=supplement; resubmit=resubmit rejection; set_default=set default; bind_new=add a new bank.  
 binding_reason | string | Optional | maxLength: 500 | Reason for binding a non-same-name bank, at most 500 characters; empty if unavailable.  
 withdrawal_relationship | string | Optional | maxLength: 500 | Withdrawal relationship explanation, at most 500 characters; empty if unavailable.  
+bank_materials | OtcBankMaterialViews | Optional | additionalProperties: false | Categorized files. Submissions allow at most 5 files per category, each 1-10485760 bytes, in JPEG, PNG or PDF format. Omitted categories retain authorized files, [] clears a category and a nonempty array replaces it. Clearing a required category without a valid substitute is rejected. Displayed files do not authorize reuse on another bank.  
+quota | OtcBankQuota | Optional |  | Defaults are cumulative/concurrent limits of 10/5 for individuals and 40/20 for enterprises. Effective configuration takes precedence. Valid supplementation reuses the original logical group without an extra cumulative slot.  
 original_bank_id | string|null | Optional | nullable: true  
 pattern: "^[1-9][0-9]*$" | Bank ID as a decimal string.  
 active_supplement_bank_id | string|null | Optional | nullable: true  
@@ -9544,7 +10879,7 @@ supplement_source | string | Optional | enum: ["none","legacy_rollout","missing_
 lifecycle_reject_reason | string|null | Optional | enum: ["supplement_expired"]  
 nullable: true | supplement_expired=rejected for overdue supplementation; otherwise null.  
   
-**data / lists / items / allowed_actions**
+**allowed_actions**
 
 Server-authorized actions: delete=delete; view=details; supplement=supplement; resubmit=resubmit rejection; set_default=set default; bind_new=add a new bank.
 
@@ -9552,7 +10887,7 @@ Type | Constraints
 ---|---  
 array |   
   
-**data / lists / items / allowed_actions / items**
+**allowed_actions / items**
 
 Type | Constraints  
 ---|---  
@@ -9569,319 +10904,56 @@ Value
 "set_default"  
 "bind_new"  
   
-**data / quota**
-
-OtcBankQuota
-
-Defaults are cumulative/concurrent limits of 10/5 for individuals and 40/20 for enterprises. Effective configuration takes precedence. Valid supplementation reuses the original logical group without an extra cumulative slot.
-
-Type | Constraints  
----|---  
-OtcBankQuota |   
-      
-    
-    {
-      "code": 0,
-      "message": "success",
-      "data": {
-        "lists": [
-          {
-            "id": "1001",
-            "bank_id": "1001",
-            "current_bank_id": "1001",
-            "bank_account_name": "Example Person",
-            "bank_name": "Example Bank",
-            "bank_country": "71",
-            "iban": "EXAM********0001",
-            "iban_masked": "EXAM********0001",
-            "status": "1",
-            "is_default": 1,
-            "is_same_name_account": 1,
-            "is_corporate": 0,
-            "compliance_status": "pass",
-            "channel_status": "pass",
-            "supplement_source": "legacy_rollout",
-            "supplement_status": "to_submit",
-            "deadline_at": "2027-01-31T00:00:00Z",
-            "supplement_overdue": false,
-            "cooling_off_remaining_seconds": 0,
-            "can_order": true,
-            "can_delete": true,
-            "allowed_actions": [
-              "delete",
-              "supplement"
-            ]
-          }
-        ],
-        "quota": {
-          "owner_uid": "88000001",
-          "total_limit": 10,
-          "total_occupied_count": 1,
-          "active_limit": 5,
-          "active_count": 1,
-          "total_remaining": 9,
-          "active_remaining": 4
-        },
-        "total_count": 1
-      },
-      "timestamp": 1797206400
-    }
-    
-    
-
-##  OtcBankCreateResponse
-
-On success, bank_id is an integer. New same-name accounts start with compliance pending, channel approved and status 2. For validation error 71100100, see data.errors.
-
-Type | Constraints  
----|---  
-object | required: ["code","message","data"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-code | integer | Required |  |   
-message | string | Required |  |   
-data | object | Required |  | When code=0, contains integer bank_id and integer status. On business failure, returns error_key, errors or other failure context; do not decode it as a successful creation result.  
-timestamp | integer | Optional |  |   
-  
-**data**
-
-OtcBankCreateResult
-
-When code=0, contains integer bank_id and integer status. On business failure, returns error_key, errors or other failure context; do not decode it as a successful creation result.
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-bank_id | integer(int64) | Optional |  | New bank ID as a JSON integer, consistent across legacy and compliance flows.  
-status | integer | Optional | enum: [1,2,3,90,99,100] | 1=approved; 2=pending; 3=editing; 90=invalid; 99=rejected or an old replaced record; 100=deleted.  
-submission_version | integer | Optional | minimum: 0 | Server-side submission round.  
-quota | OtcBankQuota | Optional |  | Defaults are cumulative/concurrent limits of 10/5 for individuals and 40/20 for enterprises. Effective configuration takes precedence. Valid supplementation reuses the original logical group without an extra cumulative slot.  
-error_key | string | Optional |  | Business error identifier.  
-errors | object | Optional |  | Mapping from field paths to errors, such as bank_materials.bank_statement.0.key.  
-  
-**data / quota**
-
-OtcBankQuota
-
-Defaults are cumulative/concurrent limits of 10/5 for individuals and 40/20 for enterprises. Effective configuration takes precedence. Valid supplementation reuses the original logical group without an extra cumulative slot.
-
-Type | Constraints  
----|---  
-OtcBankQuota |   
-  
-**data / errors**
-
-Mapping from field paths to errors, such as bank_materials.bank_statement.0.key.
-
-Type | Constraints  
----|---  
-object |   
-  
-**data / errors / additionalProperties**
-
-Type | Constraints  
----|---  
-string |   
-      
-    
-    {
-      "code": 0,
-      "message": "string",
-      "data": {
-        "bank_id": 1001,
-        "status": 1,
-        "submission_version": 0,
-        "quota": {
-          "owner_uid": "string",
-          "total_limit": 0,
-          "total_occupied_count": 0,
-          "active_limit": 0,
-          "active_count": 0,
-          "total_remaining": 0,
-          "active_remaining": 0
-        },
-        "error_key": "string",
-        "errors": {
-          "property1": "string",
-          "property2": "string"
-        }
-      },
-      "timestamp": 0
-    }
-    
-    
-
-##  OtcBankDetailResponse
-
-OtcBankDetailResponse
-
-Type | Constraints  
----|---  
-object | required: ["code","message","data"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-code | integer | Required |  | 0=business success; nonzero=business failure. Always inspect code first.  
-message | string | Required |  | Message in the current language.  
-data | OtcBankDetailData | Required |  |   
-timestamp | integer | Optional |  | Optional timestamp from compatibility endpoints; not guaranteed for new queries.  
-  
-**data**
-
-OtcBankDetailData
-
-Type | Constraints  
----|---  
-OtcBankDetailData |   
-      
-    
-    {
-      "code": 0,
-      "message": "string",
-      "data": {
-        "bank_id": "1001",
-        "current_bank_id": "1001",
-        "bank_account_name": "string",
-        "bank_name": "string",
-        "bank_country": "string",
-        "bank_country_name": "string",
-        "bank_address": "string",
-        "iban": "string",
-        "iban_masked": "string",
-        "swift": "string",
-        "remittance_line_number": "string",
-        "agent_bank_name": "string",
-        "agent_bank_swift": "string",
-        "status": 1,
-        "is_default": 0,
-        "is_same_name_account": 0,
-        "is_corporate": 0,
-        "compliance_status": "pending",
-        "channel_status": "pending",
-        "channel_pending_reason": "to_authenticate",
-        "supplement_status": "none",
-        "review_version": 0,
-        "submission_version": 0,
-        "allowed_actions": [
-          "delete"
-        ],
-        "binding_reason": "string",
-        "withdrawal_relationship": "string",
-        "bank_materials": {
-          "proof_account_opening": [],
-          "bank_statement": [],
-          "address_proof": [],
-          "certificate": [],
-          "hk_incorporation_certificate": [],
-          "share_holders": [],
-          "hk_annual_return": [],
-          "passport": [],
-          "share_holding_structure": [],
-          "additional": []
-        },
-        "quota": {
-          "owner_uid": "string",
-          "total_limit": 0,
-          "total_occupied_count": 0,
-          "active_limit": 0,
-          "active_count": 0,
-          "total_remaining": 0,
-          "active_remaining": 0
-        },
-        "original_bank_id": "1001",
-        "active_supplement_bank_id": "1001",
-        "replaced_by_bank_id": "1001",
-        "compliance_memo": "string",
-        "channel_memo": "string",
-        "reject_reason": "string",
-        "supplement_reject_reason": "string",
-        "approved_at": "2026-12-24T08:55:03Z",
-        "first_approved_at": "2026-12-24T08:55:03Z",
-        "cooling_off_expire_at": "2026-12-24T08:55:03Z",
-        "deadline_at": "2026-12-24T08:55:03Z",
-        "cooling_off_remaining_seconds": 0,
-        "can_order": true,
-        "can_delete": true,
-        "activation_pending": true,
-        "supplement_overdue": true,
-        "activation_block_reason": "string",
-        "trade_block_reason": "string",
-        "supplement_source": "none",
-        "lifecycle_reject_reason": "supplement_expired",
-        "error_key": "string",
-        "message_key": "string",
-        "message_params": {
-          "limit": 1
-        },
-        "limit": 0,
-        "add_bank_permission": {
-          "can_add_bank": true,
-          "block_reason": "BANK_LIMIT_TOTAL_REACHED",
-          "message_key": "string",
-          "message_params": {}
-        },
-        "errors": {
-          "property1": "string",
-          "property2": "string"
-        },
-        "pending_dependencies": [
-          "string"
-        ]
-      },
-      "timestamp": 0
-    }
-    
-    
-
-##  OtcBankSupplementRequest
-
-OtcBankSupplementRequest
-
-Materials-only supplementation. Bank details are read-only; omit the holder name, IBAN and other bank fields.
-
-Type | Constraints  
----|---  
-object | required: ["original_bank_id","request_id"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-original_bank_id | string | Required | pattern: "^[1-9][0-9]*$" | Current original bank ID, not the rejected application ID.  
-request_id | string | Required | minLength: 1  
-maxLength: 64 | Action idempotency key. The same key and payload replay the original result; a changed payload conflicts.  
-material_schema_version | integer | Optional | enum: [2] | 2=categorized material schema.  
-bank_materials | OtcBankMaterials | Optional | additionalProperties: false | Categorized files. Submissions allow at most 5 files per category, each 1-10485760 bytes, in JPEG, PNG or PDF format. Omitted categories retain authorized files, [] clears a category and a nonempty array replaces it. Clearing a required category without a valid substitute is rejected. Displayed files do not authorize reuse on another bank.  
-binding_reason | string | Optional | maxLength: 500 | Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason.  
-withdrawal_relationship | string | Optional | maxLength: 500 | Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship.  
-agreement_version | string | Optional | maxLength: 64 | Send agreement.version only when requires_confirmation=true.  
-agreement_accepted | boolean | Optional |  | Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field.  
-  
 **bank_materials**
 
-OtcBankMaterials
+OtcBankMaterialViews
 
 Categorized files. Submissions allow at most 5 files per category, each 1-10485760 bytes, in JPEG, PNG or PDF format. Omitted categories retain authorized files, [] clears a category and a nonempty array replaces it. Clearing a required category without a valid substitute is rejected. Displayed files do not authorize reuse on another bank.
 
 Type | Constraints  
 ---|---  
-OtcBankMaterials | additionalProperties: false  
+OtcBankMaterialViews | additionalProperties: false  
+  
+**quota**
+
+OtcBankQuota
+
+Defaults are cumulative/concurrent limits of 10/5 for individuals and 40/20 for enterprises. Effective configuration takes precedence. Valid supplementation reuses the original logical group without an extra cumulative slot.
+
+Type | Constraints  
+---|---  
+OtcBankQuota |   
       
     
     {
-      "original_bank_id": "1001",
-      "request_id": "string",
-      "material_schema_version": 2,
+      "bank_id": "1001",
+      "current_bank_id": "1001",
+      "bank_account_name": "string",
+      "bank_name": "string",
+      "bank_country": "string",
+      "bank_country_name": "string",
+      "bank_address": "string",
+      "iban": "string",
+      "iban_masked": "string",
+      "swift": "string",
+      "remittance_line_number": "string",
+      "agent_bank_name": "string",
+      "agent_bank_swift": "string",
+      "status": 1,
+      "is_default": 0,
+      "is_same_name_account": 0,
+      "is_corporate": 0,
+      "compliance_status": "pending",
+      "channel_status": "pending",
+      "channel_pending_reason": "to_authenticate",
+      "supplement_status": "none",
+      "review_version": 0,
+      "submission_version": 0,
+      "allowed_actions": [
+        "delete"
+      ],
+      "binding_reason": "string",
+      "withdrawal_relationship": "string",
       "bank_materials": {
         "proof_account_opening": [
           {}
@@ -9914,147 +10986,89 @@ OtcBankMaterials | additionalProperties: false
           {}
         ]
       },
+      "quota": {
+        "owner_uid": "string",
+        "total_limit": 0,
+        "total_occupied_count": 0,
+        "active_limit": 0,
+        "active_count": 0,
+        "total_remaining": 0,
+        "active_remaining": 0
+      },
+      "original_bank_id": "1001",
+      "active_supplement_bank_id": "1001",
+      "replaced_by_bank_id": "1001",
+      "compliance_memo": "string",
+      "channel_memo": "string",
+      "reject_reason": "string",
+      "supplement_reject_reason": "string",
+      "approved_at": "2026-12-29T10:17:38Z",
+      "first_approved_at": "2026-12-29T10:17:38Z",
+      "cooling_off_expire_at": "2026-12-29T10:17:38Z",
+      "deadline_at": "2026-12-29T10:17:38Z",
+      "cooling_off_remaining_seconds": 0,
+      "can_order": true,
+      "can_delete": true,
+      "activation_pending": true,
+      "supplement_overdue": true,
+      "activation_block_reason": "string",
+      "trade_block_reason": "string",
+      "supplement_source": "none",
+      "lifecycle_reject_reason": "supplement_expired"
+    }
+    
+    
+
+##  OtcBankEnterpriseSupplementMultipartRequest
+
+Ordinary supplementation retains the legacy file fields or relationship_proof below. Compliance supplementation selects evidence from the dynamic checklist and does not require legacy categories. bank_materials is a JSON object string; omit it or use {} to retain evidence. Direct uploads use category or category[] field names, with at most 5 files per category.
+
+Type | Constraints  
+---|---  
+object | required: ["bank_id"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+uid | string | Optional |  |   
+bank_id | string | Required |  |   
+certificate | string | Optional |  | Business license / registration certificate file content (multipart file field, binary/Base64)  
+share_holders | string | Optional |  | Register of shareholders file content (multipart file field, binary/Base64)  
+passport | string | Optional |  | Legal representative / shareholder passport file content (multipart file field, binary/Base64)  
+share_holding_structure | string | Optional |  | Ownership structure chart file content (multipart file field, binary/Base64)  
+funds_statement | string | Optional |  | Proof-of-funds file content (multipart file field, binary/Base64, optional)  
+additional | string | Optional |  | Other supplementary material file content (multipart file field, binary/Base64, optional)  
+relationship_proof | string | Optional |  | Optional. JSON string of relationship_proof.  
+supplement_type | string | Optional | enum: ["material_supplement","compliance_supplement"] | material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically.  
+request_id | string | Optional | minLength: 1  
+maxLength: 64 | Supply an explicit idempotency key of 1–64 characters. If omitted, the server generates an identifier for this action only; retries across requests are not guaranteed to replay.  
+material_schema_version | integer | Optional | enum: [2] | 2=categorized material schema.  
+binding_reason | string | Optional | maxLength: 500 | Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason.  
+withdrawal_relationship | string | Optional | maxLength: 500 | Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship.  
+agreement_version | string | Optional | maxLength: 64 | Send agreement.version only when requires_confirmation=true.  
+agreement_accepted | boolean | Optional |  | Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field.  
+bank_materials | string | Optional |  | JSON object string for categorized compliance evidence; categories, file references and empty arrays follow OtcBankMaterials.  
+      
+    
+    {
+      "uid": "string",
+      "bank_id": "string",
+      "certificate": "string",
+      "share_holders": "string",
+      "passport": "string",
+      "share_holding_structure": "string",
+      "funds_statement": "string",
+      "additional": "string",
+      "relationship_proof": "string",
+      "supplement_type": "material_supplement",
+      "request_id": "string",
+      "material_schema_version": 2,
       "binding_reason": "string",
       "withdrawal_relationship": "string",
       "agreement_version": "string",
-      "agreement_accepted": true
-    }
-    
-    
-
-##  OtcStableCoinOrderCreateResponse
-
-OtcStableCoinOrderCreateResponse
-
-Type | Constraints  
----|---  
-object | required: ["code","message","timestamp"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-code | integer | Required |  | Business code; 0 indicates success  
-message | string | Required |  | Message  
-timestamp | integer | Required |  | Server Unix timestamp in seconds  
-data | OtcStableCoinOrderCreateData | Optional | required: ["order_id"] | Stablecoin order creation result  
-  
-**data**
-
-OtcStableCoinOrderCreateData
-
-Stablecoin order creation result
-
-Type | Constraints  
----|---  
-OtcStableCoinOrderCreateData | required: ["order_id"]  
-      
-    
-    {
-      "code": 0,
-      "message": "string",
-      "timestamp": 0,
-      "data": {
-        "order_id": 0,
-        "merchant_order_id": "string"
-      }
-    }
-    
-    
-
-##  OtcOrderDetailResponse
-
-OtcOrderDetailResponse
-
-Type | Constraints  
----|---  
-object | required: ["message","code","data"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-message | string | Required |  |   
-code | integer | Required |  |   
-data | object | Required | required: ["order_id","uid","type","fiat_currency","fiat_amount","crypto_currency","crypto_amount","rate","status","create_time"] |   
-  
-**data**
-
-OtcOrderDetail
-
-Type | Constraints  
----|---  
-object | required: ["order_id","uid","type","fiat_currency","fiat_amount","crypto_currency","crypto_amount","rate","status","create_time"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-order_id | string | Required |  | Order ID  
-uid | string | Required |  | User ID  
-type | string | Required |  | Order Type  
-fiat_currency | string | Required |  | Fiat currency  
-fiat_amount | string | Required |  | Fiat amount  
-crypto_currency | string | Required |  | Digital currency  
-crypto_amount | string | Required |  | Cryptocurrency amount  
-rate | string | Required |  | Exchange rate  
-bank_account_name | string | Optional |  | User payment/receiving name  
-bank_name | string | Optional |  | User payment/receiving bank name  
-bank_country | string | Optional |  | User payment/receiving bank country  
-bank_address | string | Optional |  | User payment/receiving bank address  
-bank_account_number_iban | string | Optional |  | User payment/receiving bank account number/IBAN  
-swift_code | string | Optional |  | User payment/receiving bank SWIFT code  
-intermediate_bank_name | string | Optional |  | User payment/receiving intermediary bank name  
-intermediary_bank_swift_code | string | Optional |  | User payment/receiving intermediary bank SWIFT code  
-gate_bank_account_name | string | Optional |  | Gate beneficiary name, shown for BUY only  
-gate_bank_name | string | Optional |  | Gate beneficiary bank name, shown for BUY only  
-gate_bank_country | string | Optional |  | Gate beneficiary bank country, shown for BUY only  
-gate_bank_address | string | Optional |  | Gate beneficiary bank address, shown for BUY only  
-gate_bank_account_number_iban | string | Optional |  | Gate beneficiary bank account number/IBAN, shown for BUY only  
-gate_swift_code | string | Optional |  | Gate beneficiary bank SWIFT code, shown for BUY only  
-gate_intermediary_bank_name | string | Optional |  | Gate beneficiary intermediary bank name, shown for BUY only  
-gate_intermediary_bank_swift_code | string | Optional |  | Gate beneficiary intermediary bank SWIFT code, shown for BUY only  
-gate_transfer_remark | string | Optional |  | Transfer remark (mutually exclusive with `gate_reference_code`; empty when a BUY deposit order has a reference code), shown for BUY only  
-gate_reference_code | string | Optional |  | Be sure to include the reference code when making the transfer so that your order can be processed promptly. (Mutually exclusive with `gate_transfer_remark`.)  
-status | string | Required |  | Status  
-create_time | string | Required |  | Created time  
-merchant_order_id | string | Optional |  | Merchant order ID assigned to the online order. Both lookup methods return it when assigned. Otherwise the field is omitted.  
-      
-    
-    {
-      "message": "string",
-      "code": 0,
-      "data": {
-        "order_id": "string",
-        "uid": "string",
-        "type": "string",
-        "fiat_currency": "string",
-        "fiat_amount": "string",
-        "crypto_currency": "string",
-        "crypto_amount": "string",
-        "rate": "string",
-        "bank_account_name": "string",
-        "bank_name": "string",
-        "bank_country": "string",
-        "bank_address": "string",
-        "bank_account_number_iban": "string",
-        "swift_code": "string",
-        "intermediate_bank_name": "string",
-        "intermediary_bank_swift_code": "string",
-        "gate_bank_account_name": "string",
-        "gate_bank_name": "string",
-        "gate_bank_country": "string",
-        "gate_bank_address": "string",
-        "gate_bank_account_number_iban": "string",
-        "gate_swift_code": "string",
-        "gate_intermediary_bank_name": "string",
-        "gate_intermediary_bank_swift_code": "string",
-        "gate_transfer_remark": "string",
-        "gate_reference_code": "string",
-        "status": "string",
-        "create_time": "string",
-        "merchant_order_id": "string"
-      }
+      "agreement_accepted": true,
+      "bank_materials": "{\"bank_statement\":[]}"
     }
     
     
@@ -10335,81 +11349,42 @@ merchant_order_id | string | Optional |  | Merchant order ID supplied at creatio
     
     
 
-##  OtcBankComplianceDetail
+##  OtcBankMaterialRequirement
 
-OtcBankComplianceDetail
+OtcBankMaterialRequirement
 
 Type | Constraints  
 ---|---  
-object | required: ["bank_id","status"]  
+object | required: ["code"]  
   
 **Properties**
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-bank_id | string | Required | pattern: "^[1-9][0-9]*$" | Bank ID as a decimal string.  
-current_bank_id | string | Optional | pattern: "^[1-9][0-9]*$" | Current effective bank ID after a successful replacement.  
-bank_account_name | string | Optional |  | Bank account holder name in plain UTF-8.  
-bank_name | string | Optional |  | Bank name  
-bank_country | string | Optional |  | Bank country or region identifier.  
-bank_country_name | string | Optional |  | Bank country or region name.  
-bank_address | string | Optional |  | Bank address  
-iban | string | Optional |  | Masked account number or IBAN. Omit it on resubmission if unchanged; submit the full account number when changed.  
-iban_masked | string | Optional |  | Masked account number, displayed consistently with iban.  
-swift | string | Optional |  | Bank SWIFT/BIC.  
-remittance_line_number | string|null | Optional | nullable: true | Routing number; may be empty.  
-agent_bank_name | string|null | Optional | nullable: true | Intermediary bank name; may be empty.  
-agent_bank_swift | string|null | Optional | nullable: true | Intermediary bank SWIFT; may be empty.  
-status | integer | Required | enum: [1,2,3,90,99,100] | 1=approved; 2=pending; 3=editing; 90=invalid; 99=rejected or an old replaced record; 100=deleted.  
-is_default | integer | Optional | enum: [0,1] | 0=not default; 1=default.  
-is_same_name_account | integer | Optional | enum: [0,1] | 0=non-same-name; 1=same-name, determined by the server.  
-is_corporate | integer | Optional | enum: [0,1] | 0=individual bank; 1=corporate bank.  
-compliance_status | string | Optional | enum: ["pending","pass","reject"] | Compliance review: pending=awaiting review; pass=approved; reject=rejected.  
-channel_status | string | Optional | enum: ["pending","pass","reject"] | Channel review: pending=awaiting review; pass=approved; reject=rejected.  
-channel_pending_reason | string|null | Optional | enum: ["to_authenticate","reviewing"]  
-nullable: true | to_authenticate=awaiting authentication; reviewing=channel review in progress; null=no applicable detail.  
-supplement_status | string | Optional | enum: ["none","to_submit","reviewing","reject","pass"] | none=not required; to_submit=awaiting submission; reviewing=under review; reject=rejected; pass=approved.  
-review_version | integer(int64) | Optional | minimum: 0 | Latest version of the rejected application for resubmission; do not increment it locally.  
-submission_version | integer | Optional | minimum: 0 | Server-side submission round.  
-allowed_actions | array | Optional |  | Server-authorized actions: delete=delete; view=details; supplement=supplement; resubmit=resubmit rejection; set_default=set default; bind_new=add a new bank.  
-binding_reason | string | Optional | maxLength: 500 | Reason for binding a non-same-name bank, at most 500 characters; empty if unavailable.  
-withdrawal_relationship | string | Optional | maxLength: 500 | Withdrawal relationship explanation, at most 500 characters; empty if unavailable.  
-bank_materials | OtcBankMaterialViews | Optional | additionalProperties: false | Categorized files. Submissions allow at most 5 files per category, each 1-10485760 bytes, in JPEG, PNG or PDF format. Omitted categories retain authorized files, [] clears a category and a nonempty array replaces it. Clearing a required category without a valid substitute is rejected. Displayed files do not authorize reuse on another bank.  
-quota | OtcBankQuota | Optional |  | Defaults are cumulative/concurrent limits of 10/5 for individuals and 40/20 for enterprises. Effective configuration takes precedence. Valid supplementation reuses the original logical group without an extra cumulative slot.  
-original_bank_id | string|null | Optional | nullable: true  
-pattern: "^[1-9][0-9]*$" | Bank ID as a decimal string.  
-active_supplement_bank_id | string|null | Optional | nullable: true  
-pattern: "^[1-9][0-9]*$" | Bank ID as a decimal string.  
-replaced_by_bank_id | string|null | Optional | nullable: true  
-pattern: "^[1-9][0-9]*$" | Bank ID as a decimal string.  
-compliance_memo | string|null | Optional | nullable: true | Compliance review notes.  
-channel_memo | string|null | Optional | nullable: true | Channel review notes.  
-reject_reason | string|null | Optional | nullable: true | Current rejection reason.  
-supplement_reject_reason | string|null | Optional | nullable: true | Supplement rejection reason.  
-approved_at | string(date-time)|null | Optional | nullable: true | Approval time for the current application. UTC.  
-first_approved_at | string(date-time)|null | Optional | nullable: true | First approval time. UTC.  
-cooling_off_expire_at | string(date-time)|null | Optional | nullable: true | Cooling-off deadline; normally 24 hours for same-name and 48 hours for non-same-name new banks, subject to server policy. UTC.  
-deadline_at | string(date-time)|null | Optional | nullable: true | Deadline of an active supplementation campaign; null if not configured. UTC.  
-cooling_off_remaining_seconds | integer | Optional | minimum: 0 | Remaining cooling-off seconds.  
-can_order | boolean | Optional |  | Whether bank lifecycle conditions allow orders; other trading admission checks still apply.  
-can_delete | boolean | Optional |  | Whether deletion is currently allowed.  
-activation_pending | boolean | Optional |  | Whether both reviews passed but quota activation is pending.  
-supplement_overdue | boolean | Optional |  | Whether supplementation is overdue.  
-activation_block_reason | string|null | Optional | nullable: true | BANK_LIMIT_ACTIVE_REACHED=concurrent capacity is exhausted; null when not blocked.  
-trade_block_reason | string|null | Optional | nullable: true | BANK_COOLING_OFF=cooling-off period; BANK_SUPPLEMENT_EXPIRED=overdue supplementation; null when not blocked.  
-supplement_source | string | Optional | enum: ["none","legacy_rollout","missing_statement"] | none=none; legacy_rollout=historical migration; missing_statement=missing bank statement.  
-lifecycle_reject_reason | string|null | Optional | enum: ["supplement_expired"]  
-nullable: true | supplement_expired=rejected for overdue supplementation; otherwise null.  
+code | string | Required | enum: ["proof_account_opening","bank_statement","address_proof","certificate","hk_incorporation_certificate","share_holders","hk_annual_return","passport","share_holding_structure","additional"] | Material category: proof_account_opening=Proof of account opening or a bank card photo containing the holder name and account number.; bank_statement=Bank statements for the past three months, separate from proof of account opening.; address_proof=Legacy address-proof category. API bank creation is exempt from address-proof verification and does not require this category.; certificate=Business activity or company registration certificate, not proof of bank account opening.; hk_incorporation_certificate=Hong Kong Certificate of Incorporation (CI), when required by the applicable rules.; share_holders=Evidence identifying company directors and shareholders.; hk_annual_return=Hong Kong annual return (NAR1) or incorporation form (NNC1), as applicable to the company.; passport=Identity documents for directors and shareholders; passports are recommended.; share_holding_structure=Ownership structure chart with a director signature, company seal and applicable ultimate beneficial owner details.; additional=Additional documents. Historical funds_statement files are displayed here and are not bank statements.  
+required | boolean | Optional |  | true=required; false=optional; an omitted field means applicability is unresolved and must not be treated as false.  
+scope | string | Optional | enum: ["bank","company","account"] | bank=current bank; company=company; account=account identity.  
+min_files | integer|null | Optional | nullable: true  
+minimum: 0 | Minimum number of files; null when applicability is unresolved.  
+max_files | integer | Optional | enum: [5] | At most 5 files per category.  
+min_file_bytes | integer | Optional | enum: [1] | At least 1 byte per file.  
+max_file_bytes | integer | Optional | enum: [10485760] | At most 10485760 bytes (10MB) per file.  
+allowed_file_types | array | Optional |  | File MIME types allowed for the current material category. When submitting files in this category, use one of these values as the plain-text file_type.  
+reuse_status | string | Optional | enum: ["available","unavailable","pending"] | available=reusable; unavailable=not reusable; pending=reuse evidence is pending.  
+reusable_files | array | Optional |  |   
+reuse_reason | string | Optional |  | Reason for reuse availability or unavailability.  
   
-**allowed_actions**
+**allowed_file_types**
 
-Server-authorized actions: delete=delete; view=details; supplement=supplement; resubmit=resubmit rejection; set_default=set default; bind_new=add a new bank.
+File MIME types allowed for the current material category. When submitting files in this category, use one of these values as the plain-text file_type.
 
 Type | Constraints  
 ---|---  
 array |   
   
-**allowed_actions / items**
+**allowed_file_types / items**
+
+File MIME type, such as application/pdf.
 
 Type | Constraints  
 ---|---  
@@ -10419,183 +11394,47 @@ string |
 
 Value  
 ---  
-"delete"  
-"view"  
-"supplement"  
-"resubmit"  
-"set_default"  
-"bind_new"  
+"image/jpeg"  
+"image/png"  
+"application/pdf"  
   
-**bank_materials**
-
-OtcBankMaterialViews
-
-Categorized files. Submissions allow at most 5 files per category, each 1-10485760 bytes, in JPEG, PNG or PDF format. Omitted categories retain authorized files, [] clears a category and a nonempty array replaces it. Clearing a required category without a valid substitute is rejected. Displayed files do not authorize reuse on another bank.
+**reusable_files**
 
 Type | Constraints  
 ---|---  
-OtcBankMaterialViews | additionalProperties: false  
+array |   
   
-**quota**
+**reusable_files / items**
 
-OtcBankQuota
-
-Defaults are cumulative/concurrent limits of 10/5 for individuals and 40/20 for enterprises. Effective configuration takes precedence. Valid supplementation reuses the original logical group without an extra cumulative slot.
+OtcBankMaterialViewFile
 
 Type | Constraints  
 ---|---  
-OtcBankQuota |   
+OtcBankMaterialViewFile |   
       
     
     {
-      "bank_id": "1001",
-      "current_bank_id": "1001",
-      "bank_account_name": "string",
-      "bank_name": "string",
-      "bank_country": "string",
-      "bank_country_name": "string",
-      "bank_address": "string",
-      "iban": "string",
-      "iban_masked": "string",
-      "swift": "string",
-      "remittance_line_number": "string",
-      "agent_bank_name": "string",
-      "agent_bank_swift": "string",
-      "status": 1,
-      "is_default": 0,
-      "is_same_name_account": 0,
-      "is_corporate": 0,
-      "compliance_status": "pending",
-      "channel_status": "pending",
-      "channel_pending_reason": "to_authenticate",
-      "supplement_status": "none",
-      "review_version": 0,
-      "submission_version": 0,
-      "allowed_actions": [
-        "delete"
+      "code": "proof_account_opening",
+      "required": true,
+      "scope": "bank",
+      "min_files": 0,
+      "max_files": 5,
+      "min_file_bytes": 1,
+      "max_file_bytes": 10485760,
+      "allowed_file_types": [
+        "image/jpeg"
       ],
-      "binding_reason": "string",
-      "withdrawal_relationship": "string",
-      "bank_materials": {
-        "proof_account_opening": [
-          {}
-        ],
-        "bank_statement": [
-          {}
-        ],
-        "address_proof": [
-          {}
-        ],
-        "certificate": [
-          {}
-        ],
-        "hk_incorporation_certificate": [
-          {}
-        ],
-        "share_holders": [
-          {}
-        ],
-        "hk_annual_return": [
-          {}
-        ],
-        "passport": [
-          {}
-        ],
-        "share_holding_structure": [
-          {}
-        ],
-        "additional": [
-          {}
-        ]
-      },
-      "quota": {
-        "owner_uid": "string",
-        "total_limit": 0,
-        "total_occupied_count": 0,
-        "active_limit": 0,
-        "active_count": 0,
-        "total_remaining": 0,
-        "active_remaining": 0
-      },
-      "original_bank_id": "1001",
-      "active_supplement_bank_id": "1001",
-      "replaced_by_bank_id": "1001",
-      "compliance_memo": "string",
-      "channel_memo": "string",
-      "reject_reason": "string",
-      "supplement_reject_reason": "string",
-      "approved_at": "2026-12-24T08:55:03Z",
-      "first_approved_at": "2026-12-24T08:55:03Z",
-      "cooling_off_expire_at": "2026-12-24T08:55:03Z",
-      "deadline_at": "2026-12-24T08:55:03Z",
-      "cooling_off_remaining_seconds": 0,
-      "can_order": true,
-      "can_delete": true,
-      "activation_pending": true,
-      "supplement_overdue": true,
-      "activation_block_reason": "string",
-      "trade_block_reason": "string",
-      "supplement_source": "none",
-      "lifecycle_reject_reason": "supplement_expired"
-    }
-    
-    
-
-##  OtcStableCoinOrderDetail
-
-OtcStableCoinOrderDetail
-
-Online stablecoin order details with amounts and exchange rate scaled by 10^8
-
-Type | Constraints  
----|---  
-object | required: ["id","trade_no","pay_coin","get_coin","pay_amount","get_amount","rate","status","create_time","order_type","order_type_text"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-id | integer(int64) | Required |  | Order ID  
-uid | integer(int64) | Optional |  | User ID  
-trade_no | string | Required |  | Transaction reference number  
-source | string | Optional |  | Order Origin  
-pay_coin | string | Required |  | Payment currency  
-get_coin | string | Required |  | Received currency  
-pay_amount | string | Required |  | Payment amount as a string scaled by 10^8  
-get_amount | string | Required |  | Receive amount as a string scaled by 10^8  
-actual_get_amount | string|null | Optional | nullable: true | Actual amount delivered as a string scaled by 10^8. May be null before delivery.  
-rate | string | Required |  | Exchange rate as a string scaled by 10^8. The rate is pay_amount / get_amount.  
-status | string | Required | enum: ["PROCESSING","DONE","FAILED"] | Order display status: PROCESSING (in progress), DONE (completed), or FAILED (failed)  
-transfer_status | string|null | Optional | nullable: true | Raw transfer status, such as DONE or TRANSFER_REFUND  
-client_order_id | string|null | Optional | nullable: true | Conversion order ID  
-paid_time | string|null | Optional | nullable: true | User payment time in YYYY-MM-DD HH:mm:ss format. May be null before payment.  
-create_time | string | Required |  | Creation time in YYYY-MM-DD HH:mm:ss format  
-update_time | string|null | Optional | nullable: true | Last update time in YYYY-MM-DD HH:mm:ss format. May be null.  
-order_type | string | Required | enum: ["1"] | Order type. Always the string 1 for online orders.  
-order_type_text | string | Required | enum: ["Online"] | Order type label. Always Online for online orders.  
-merchant_order_id | string | Optional |  | Merchant order ID assigned to the online order. Both lookup methods return it when assigned. Otherwise the field is omitted.  
-      
-    
-    {
-      "id": 0,
-      "uid": 0,
-      "trade_no": "string",
-      "source": "string",
-      "pay_coin": "string",
-      "get_coin": "string",
-      "pay_amount": "string",
-      "get_amount": "string",
-      "actual_get_amount": "string",
-      "rate": "string",
-      "status": "PROCESSING",
-      "transfer_status": "string",
-      "client_order_id": "string",
-      "paid_time": "string",
-      "create_time": "string",
-      "update_time": "string",
-      "order_type": "1",
-      "order_type_text": "Online",
-      "merchant_order_id": "string"
+      "reuse_status": "available",
+      "reusable_files": [
+        {
+          "key": "string",
+          "file_type": "image/jpeg",
+          "name": "string",
+          "file_name": "string",
+          "url": "string"
+        }
+      ],
+      "reuse_reason": "string"
     }
     
     
@@ -10696,291 +11535,9 @@ OtcBankMaterialViewFile |
     
     
 
-##  OtcBankRequirementsResponse
+##  OtcBankDetailData
 
-OtcBankRequirementsResponse
-
-Type | Constraints  
----|---  
-object | required: ["code","message","data"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-code | integer | Required |  | 0=business success; nonzero=business failure. Always inspect code first.  
-message | string | Required |  | Message in the current language.  
-data | OtcBankRequirementsData | Required |  | bank may be returned with bank_id. Legacy funds_statement files appear under additional. Explicit category values, including empty arrays, take precedence.  
-timestamp | integer | Optional |  | Optional timestamp from compatibility endpoints; not guaranteed for new queries.  
-  
-**data**
-
-OtcBankRequirementsData
-
-bank may be returned with bank_id. Legacy funds_statement files appear under additional. Explicit category values, including empty arrays, take precedence.
-
-Type | Constraints  
----|---  
-OtcBankRequirementsData |   
-      
-    
-    {
-      "code": 0,
-      "message": "string",
-      "data": {
-        "user_type": "personal",
-        "quota": {
-          "owner_uid": "string",
-          "total_limit": 0,
-          "total_occupied_count": 0,
-          "active_limit": 0,
-          "active_count": 0,
-          "total_remaining": 0,
-          "active_remaining": 0
-        },
-        "items": [
-          {}
-        ],
-        "is_same_name_account": 0,
-        "material_rule_version": "string",
-        "skip_material_page": true,
-        "material_reuse": {
-          "available": true,
-          "source_bank_id": "1001"
-        },
-        "agreement": {
-          "version": "string",
-          "title": "string",
-          "content": [],
-          "requires_confirmation": true,
-          "pending_dependencies": []
-        },
-        "readiness": {
-          "kyc": true,
-          "material_rules": true
-        },
-        "pending_dependencies": [
-          "string"
-        ],
-        "kyc_pending_items": [
-          "string"
-        ],
-        "bank": {
-          "bank_id": "1001",
-          "current_bank_id": "1001",
-          "bank_account_name": "string",
-          "bank_name": "string",
-          "bank_country": "string",
-          "bank_country_name": "string",
-          "bank_address": "string",
-          "iban": "string",
-          "iban_masked": "string",
-          "swift": "string",
-          "remittance_line_number": "string",
-          "agent_bank_name": "string",
-          "agent_bank_swift": "string",
-          "status": 1,
-          "is_default": 0,
-          "is_same_name_account": 0,
-          "is_corporate": 0,
-          "compliance_status": "pending",
-          "channel_status": "pending",
-          "channel_pending_reason": "to_authenticate",
-          "supplement_status": "none",
-          "review_version": 0,
-          "submission_version": 0,
-          "allowed_actions": [],
-          "binding_reason": "string",
-          "withdrawal_relationship": "string",
-          "bank_materials": {},
-          "quota": {},
-          "original_bank_id": "1001",
-          "active_supplement_bank_id": "1001",
-          "replaced_by_bank_id": "1001",
-          "compliance_memo": "string",
-          "channel_memo": "string",
-          "reject_reason": "string",
-          "supplement_reject_reason": "string",
-          "approved_at": "2026-12-24T08:55:03Z",
-          "first_approved_at": "2026-12-24T08:55:03Z",
-          "cooling_off_expire_at": "2026-12-24T08:55:03Z",
-          "deadline_at": "2026-12-24T08:55:03Z",
-          "cooling_off_remaining_seconds": 0,
-          "can_order": true,
-          "can_delete": true,
-          "activation_pending": true,
-          "supplement_overdue": true,
-          "activation_block_reason": "string",
-          "trade_block_reason": "string",
-          "supplement_source": "none",
-          "lifecycle_reject_reason": "supplement_expired"
-        },
-        "error_key": "string",
-        "message_key": "string",
-        "message_params": {
-          "limit": 1
-        },
-        "limit": 0,
-        "add_bank_permission": {
-          "can_add_bank": true,
-          "block_reason": "BANK_LIMIT_TOTAL_REACHED",
-          "message_key": "string",
-          "message_params": {}
-        },
-        "errors": {
-          "property1": "string",
-          "property2": "string"
-        },
-        "current_bank_id": "1001"
-      },
-      "timestamp": 0
-    }
-    
-    
-
-##  OtcBankCreateRequest
-
-OtcBankCreateRequest
-
-Provide the documents listed in requirements. KYC, country restrictions and limits still apply. Omit liveness_verification_id.
-
-Type | Constraints  
----|---  
-object | required: ["bank_account_name","bank_name","bank_country","bank_address","iban","swift"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-bank_account_name | string | Required |  | Bank account holder name in plain UTF-8.  
-bank_name | string | Required |  | Bank name  
-bank_country | string | Required |  | Bank country or region identifier.  
-bank_address | string | Required |  | Bank address  
-iban | string | Required | minLength: 8  
-pattern: "^[^*•]{8,}$" | Full account number or IBAN, at least 8 characters; masked values are rejected.  
-swift | string | Required |  | Bank SWIFT/BIC.  
-remittance_line_number | string|null | Optional | nullable: true | Routing number; may be empty.  
-agent_bank_name | string|null | Optional | nullable: true | Intermediary bank name; may be empty.  
-agent_bank_swift | string|null | Optional | nullable: true | Intermediary bank SWIFT; may be empty.  
-request_id | string | Optional | minLength: 1  
-maxLength: 64 | Action idempotency key. The same key and payload replay the original result; a changed payload conflicts.  
-material_schema_version | integer | Optional | enum: [2] | 2=categorized material schema.  
-bank_materials | OtcBankMaterials | Optional | additionalProperties: false | Categorized files. Submissions allow at most 5 files per category, each 1-10485760 bytes, in JPEG, PNG or PDF format. Omitted categories retain authorized files, [] clears a category and a nonempty array replaces it. Clearing a required category without a valid substitute is rejected. Displayed files do not authorize reuse on another bank.  
-binding_reason | string | Optional | maxLength: 500 | Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason.  
-withdrawal_relationship | string | Optional | maxLength: 500 | Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship.  
-agreement_version | string | Optional | maxLength: 64 | Send agreement.version only when requires_confirmation=true.  
-agreement_accepted | boolean | Optional |  | Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field.  
-  
-**bank_materials**
-
-OtcBankMaterials
-
-Categorized files. Submissions allow at most 5 files per category, each 1-10485760 bytes, in JPEG, PNG or PDF format. Omitted categories retain authorized files, [] clears a category and a nonempty array replaces it. Clearing a required category without a valid substitute is rejected. Displayed files do not authorize reuse on another bank.
-
-Type | Constraints  
----|---  
-OtcBankMaterials | additionalProperties: false  
-      
-    
-    {
-      "bank_account_name": "string",
-      "bank_name": "string",
-      "bank_country": "string",
-      "bank_address": "string",
-      "iban": "stringst",
-      "swift": "string",
-      "remittance_line_number": "string",
-      "agent_bank_name": "string",
-      "agent_bank_swift": "string",
-      "request_id": "string",
-      "material_schema_version": 2,
-      "bank_materials": {
-        "proof_account_opening": [
-          {}
-        ],
-        "bank_statement": [
-          {}
-        ],
-        "address_proof": [
-          {}
-        ],
-        "certificate": [
-          {}
-        ],
-        "hk_incorporation_certificate": [
-          {}
-        ],
-        "share_holders": [
-          {}
-        ],
-        "hk_annual_return": [
-          {}
-        ],
-        "passport": [
-          {}
-        ],
-        "share_holding_structure": [
-          {}
-        ],
-        "additional": [
-          {}
-        ]
-      },
-      "binding_reason": "string",
-      "withdrawal_relationship": "string",
-      "agreement_version": "string",
-      "agreement_accepted": true
-    }
-    
-    
-
-##  OtcActionResponse
-
-OtcActionResponse
-
-Type | Constraints  
----|---  
-object | required: ["code","message","timestamp"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-code | integer | Required |  |   
-message | string | Required |  |   
-timestamp | integer | Required |  |   
-      
-    
-    {
-      "code": 0,
-      "message": "string",
-      "timestamp": 0
-    }
-    
-    
-
-##  OtcBankIdRequest
-
-Type | Constraints  
----|---  
-object | required: ["bank_id"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-bank_id | string | Required |  | Bank card ID  
-      
-    
-    {
-      "bank_id": "string"
-    }
-    
-    
-
-##  OtcBankSupplementSummaryData
-
-OtcBankSupplementSummaryData
+OtcBankDetailData
 
 Type | Constraints  
 ---|---  
@@ -10990,28 +11547,101 @@ object |
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-has_pending | boolean | Optional |  | Whether supplementation currently requires user action.  
-count | integer | Optional | minimum: 0 | Number requiring user action.  
-pending_count | integer | Optional | minimum: 0 | Compatibility pending count from the same source as count.  
+bank_id | string | Optional | pattern: "^[1-9][0-9]*$" | Bank ID as a decimal string.  
+current_bank_id | string | Optional | pattern: "^[1-9][0-9]*$" | Current effective bank ID after a successful replacement.  
+bank_account_name | string | Optional |  | Bank account holder name in plain UTF-8.  
+bank_name | string | Optional |  | Bank name  
+bank_country | string | Optional |  | Bank country or region identifier.  
+bank_country_name | string | Optional |  | Bank country or region name.  
+bank_address | string | Optional |  | Bank address  
+iban | string | Optional |  | Masked account number or IBAN. Omit it on resubmission if unchanged; submit the full account number when changed.  
+iban_masked | string | Optional |  | Masked account number, displayed consistently with iban.  
+swift | string | Optional |  | Bank SWIFT/BIC.  
+remittance_line_number | string|null | Optional | nullable: true | Routing number; may be empty.  
+agent_bank_name | string|null | Optional | nullable: true | Intermediary bank name; may be empty.  
+agent_bank_swift | string|null | Optional | nullable: true | Intermediary bank SWIFT; may be empty.  
+status | integer | Optional | enum: [1,2,3,90,99,100] | 1=approved; 2=pending; 3=editing; 90=invalid; 99=rejected or an old replaced record; 100=deleted.  
+is_default | integer | Optional | enum: [0,1] | 0=not default; 1=default.  
+is_same_name_account | integer | Optional | enum: [0,1] | 0=non-same-name; 1=same-name, determined by the server.  
+is_corporate | integer | Optional | enum: [0,1] | 0=individual bank; 1=corporate bank.  
+compliance_status | string | Optional | enum: ["pending","pass","reject"] | Compliance review: pending=awaiting review; pass=approved; reject=rejected.  
+channel_status | string | Optional | enum: ["pending","pass","reject"] | Channel review: pending=awaiting review; pass=approved; reject=rejected.  
+channel_pending_reason | string|null | Optional | enum: ["to_authenticate","reviewing"]  
+nullable: true | to_authenticate=awaiting authentication; reviewing=channel review in progress; null=no applicable detail.  
+supplement_status | string | Optional | enum: ["none","to_submit","reviewing","reject","pass"] | none=not required; to_submit=awaiting submission; reviewing=under review; reject=rejected; pass=approved.  
+review_version | integer(int64) | Optional | minimum: 0 | Latest version of the rejected application for resubmission; do not increment it locally.  
+submission_version | integer | Optional | minimum: 0 | Server-side submission round.  
+allowed_actions | array | Optional |  | Server-authorized actions: delete=delete; view=details; supplement=supplement; resubmit=resubmit rejection; set_default=set default; bind_new=add a new bank.  
+binding_reason | string | Optional | maxLength: 500 | Reason for binding a non-same-name bank, at most 500 characters; empty if unavailable.  
+withdrawal_relationship | string | Optional | maxLength: 500 | Withdrawal relationship explanation, at most 500 characters; empty if unavailable.  
+bank_materials | OtcBankMaterialViews | Optional | additionalProperties: false | Categorized files. Submissions allow at most 5 files per category, each 1-10485760 bytes, in JPEG, PNG or PDF format. Omitted categories retain authorized files, [] clears a category and a nonempty array replaces it. Clearing a required category without a valid substitute is rejected. Displayed files do not authorize reuse on another bank.  
+quota | OtcBankQuota | Optional |  | Defaults are cumulative/concurrent limits of 10/5 for individuals and 40/20 for enterprises. Effective configuration takes precedence. Valid supplementation reuses the original logical group without an extra cumulative slot.  
+original_bank_id | string|null | Optional | nullable: true  
+pattern: "^[1-9][0-9]*$" | Bank ID as a decimal string.  
+active_supplement_bank_id | string|null | Optional | nullable: true  
+pattern: "^[1-9][0-9]*$" | Bank ID as a decimal string.  
+replaced_by_bank_id | string|null | Optional | nullable: true  
+pattern: "^[1-9][0-9]*$" | Bank ID as a decimal string.  
+compliance_memo | string|null | Optional | nullable: true | Compliance review notes.  
+channel_memo | string|null | Optional | nullable: true | Channel review notes.  
+reject_reason | string|null | Optional | nullable: true | Current rejection reason.  
+supplement_reject_reason | string|null | Optional | nullable: true | Supplement rejection reason.  
+approved_at | string(date-time)|null | Optional | nullable: true | Approval time for the current application. UTC.  
+first_approved_at | string(date-time)|null | Optional | nullable: true | First approval time. UTC.  
+cooling_off_expire_at | string(date-time)|null | Optional | nullable: true | Cooling-off deadline; normally 24 hours for same-name and 48 hours for non-same-name new banks, subject to server policy. UTC.  
 deadline_at | string(date-time)|null | Optional | nullable: true | Deadline of an active supplementation campaign; null if not configured. UTC.  
-update_url | string|null | Optional | nullable: true | Bank management or supplementation entry; may be empty if not configured.  
+cooling_off_remaining_seconds | integer | Optional | minimum: 0 | Remaining cooling-off seconds.  
+can_order | boolean | Optional |  | Whether bank lifecycle conditions allow orders; other trading admission checks still apply.  
+can_delete | boolean | Optional |  | Whether deletion is currently allowed.  
+activation_pending | boolean | Optional |  | Whether both reviews passed but quota activation is pending.  
+supplement_overdue | boolean | Optional |  | Whether supplementation is overdue.  
+activation_block_reason | string|null | Optional | nullable: true | BANK_LIMIT_ACTIVE_REACHED=concurrent capacity is exhausted; null when not blocked.  
+trade_block_reason | string|null | Optional | nullable: true | BANK_COOLING_OFF=cooling-off period; BANK_SUPPLEMENT_EXPIRED=overdue supplementation; null when not blocked.  
+supplement_source | string | Optional | enum: ["none","legacy_rollout","missing_statement"] | none=none; legacy_rollout=historical migration; missing_statement=missing bank statement.  
+lifecycle_reject_reason | string|null | Optional | enum: ["supplement_expired"]  
+nullable: true | supplement_expired=rejected for overdue supplementation; otherwise null.  
 error_key | string | Optional |  | Business error identifier.  
 message_key | string | Optional |  | Translation key.  
 message_params | OtcBankMessageParams | Optional |  |   
 limit | integer | Optional |  | Effective limit.  
-quota | OtcBankQuota | Optional |  | Defaults are cumulative/concurrent limits of 10/5 for individuals and 40/20 for enterprises. Effective configuration takes precedence. Valid supplementation reuses the original logical group without an extra cumulative slot.  
 add_bank_permission | OtcBankAddPermission | Optional |  |   
 errors | object | Optional |  | Mapping from field paths to errors, such as bank_materials.bank_statement.0.key.  
 pending_dependencies | array | Optional |  | Dependencies that are not ready.  
-current_bank_id | string | Optional | pattern: "^[1-9][0-9]*$" | Bank ID as a decimal string.  
   
-**message_params**
+**allowed_actions**
 
-OtcBankMessageParams
+Server-authorized actions: delete=delete; view=details; supplement=supplement; resubmit=resubmit rejection; set_default=set default; bind_new=add a new bank.
 
 Type | Constraints  
 ---|---  
-OtcBankMessageParams |   
+array |   
+  
+**allowed_actions / items**
+
+Type | Constraints  
+---|---  
+string |   
+  
+**Enumerated Values**
+
+Value  
+---  
+"delete"  
+"view"  
+"supplement"  
+"resubmit"  
+"set_default"  
+"bind_new"  
+  
+**bank_materials**
+
+OtcBankMaterialViews
+
+Categorized files. Submissions allow at most 5 files per category, each 1-10485760 bytes, in JPEG, PNG or PDF format. Omitted categories retain authorized files, [] clears a category and a nonempty array replaces it. Clearing a required category without a valid substitute is rejected. Displayed files do not authorize reuse on another bank.
+
+Type | Constraints  
+---|---  
+OtcBankMaterialViews | additionalProperties: false  
   
 **quota**
 
@@ -11022,6 +11652,14 @@ Defaults are cumulative/concurrent limits of 10/5 for individuals and 40/20 for 
 Type | Constraints  
 ---|---  
 OtcBankQuota |   
+  
+**message_params**
+
+OtcBankMessageParams
+
+Type | Constraints  
+---|---  
+OtcBankMessageParams |   
   
 **add_bank_permission**
 
@@ -11061,11 +11699,253 @@ string |
       
     
     {
-      "has_pending": true,
-      "count": 1,
-      "pending_count": 1,
-      "deadline_at": "2027-01-31T00:00:00Z",
-      "update_url": "https://example.invalid/otc/bank"
+      "bank_id": "1001",
+      "current_bank_id": "1001",
+      "bank_account_name": "string",
+      "bank_name": "string",
+      "bank_country": "string",
+      "bank_country_name": "string",
+      "bank_address": "string",
+      "iban": "string",
+      "iban_masked": "string",
+      "swift": "string",
+      "remittance_line_number": "string",
+      "agent_bank_name": "string",
+      "agent_bank_swift": "string",
+      "status": 1,
+      "is_default": 0,
+      "is_same_name_account": 0,
+      "is_corporate": 0,
+      "compliance_status": "pending",
+      "channel_status": "pending",
+      "channel_pending_reason": "to_authenticate",
+      "supplement_status": "none",
+      "review_version": 0,
+      "submission_version": 0,
+      "allowed_actions": [
+        "delete"
+      ],
+      "binding_reason": "string",
+      "withdrawal_relationship": "string",
+      "bank_materials": {
+        "proof_account_opening": [
+          {}
+        ],
+        "bank_statement": [
+          {}
+        ],
+        "address_proof": [
+          {}
+        ],
+        "certificate": [
+          {}
+        ],
+        "hk_incorporation_certificate": [
+          {}
+        ],
+        "share_holders": [
+          {}
+        ],
+        "hk_annual_return": [
+          {}
+        ],
+        "passport": [
+          {}
+        ],
+        "share_holding_structure": [
+          {}
+        ],
+        "additional": [
+          {}
+        ]
+      },
+      "quota": {
+        "owner_uid": "string",
+        "total_limit": 0,
+        "total_occupied_count": 0,
+        "active_limit": 0,
+        "active_count": 0,
+        "total_remaining": 0,
+        "active_remaining": 0
+      },
+      "original_bank_id": "1001",
+      "active_supplement_bank_id": "1001",
+      "replaced_by_bank_id": "1001",
+      "compliance_memo": "string",
+      "channel_memo": "string",
+      "reject_reason": "string",
+      "supplement_reject_reason": "string",
+      "approved_at": "2026-12-29T10:17:38Z",
+      "first_approved_at": "2026-12-29T10:17:38Z",
+      "cooling_off_expire_at": "2026-12-29T10:17:38Z",
+      "deadline_at": "2026-12-29T10:17:38Z",
+      "cooling_off_remaining_seconds": 0,
+      "can_order": true,
+      "can_delete": true,
+      "activation_pending": true,
+      "supplement_overdue": true,
+      "activation_block_reason": "string",
+      "trade_block_reason": "string",
+      "supplement_source": "none",
+      "lifecycle_reject_reason": "supplement_expired",
+      "error_key": "string",
+      "message_key": "string",
+      "message_params": {
+        "limit": 1
+      },
+      "limit": 0,
+      "add_bank_permission": {
+        "can_add_bank": true,
+        "block_reason": "BANK_LIMIT_TOTAL_REACHED",
+        "message_key": "string",
+        "message_params": {
+          "limit": 1
+        }
+      },
+      "errors": {
+        "property1": "string",
+        "property2": "string"
+      },
+      "pending_dependencies": [
+        "string"
+      ]
+    }
+    
+    
+
+##  OtcBankMutationData
+
+OtcBankMutationData
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+bank_id | string | Optional | pattern: "^[1-9][0-9]*$" | Bank ID as a decimal string.  
+original_bank_id | string|null | Optional | nullable: true  
+pattern: "^[1-9][0-9]*$" | Bank ID as a decimal string.  
+current_bank_id | string | Optional | pattern: "^[1-9][0-9]*$" | Bank ID as a decimal string.  
+previous_bank_id | string | Optional | pattern: "^[1-9][0-9]*$" | Previous record replaced by an ordinary rejected-bank resubmission.  
+status | integer | Optional | enum: [1,2,3,90,99,100] | 1=approved; 2=pending; 3=editing; 90=invalid; 99=rejected or an old replaced record; 100=deleted.  
+submission_version | integer | Optional | minimum: 0 | Server-side submission round.  
+supplement_status | string | Optional | enum: ["none","to_submit","reviewing","reject","pass"] | none=not required; to_submit=awaiting submission; reviewing=under review; reject=rejected; pass=approved.  
+quota | OtcBankQuota | Optional |  | Defaults are cumulative/concurrent limits of 10/5 for individuals and 40/20 for enterprises. Effective configuration takes precedence. Valid supplementation reuses the original logical group without an extra cumulative slot.  
+activation_pending | boolean | Optional |  | Whether both reviews passed but quota activation is pending.  
+activation_block_reason | string|null | Optional | nullable: true | BANK_LIMIT_ACTIVE_REACHED=concurrent capacity is exhausted; null when not blocked.  
+default_bank_id | string|null | Optional | nullable: true  
+pattern: "^[1-9][0-9]*$" | Default bank ID after the operation; null if absent.  
+has_default_bank | boolean | Optional |  | Whether a default bank exists after the operation.  
+delete_target | string | Optional | enum: ["current_bank","application","replaced_alias"] | current_bank=current bank; application=supplement application; replaced_alias=replaced old bank.  
+error_key | string | Optional |  | Business error identifier.  
+message_key | string | Optional |  | Translation key.  
+message_params | OtcBankMessageParams | Optional |  |   
+limit | integer | Optional |  | Effective limit.  
+add_bank_permission | OtcBankAddPermission | Optional |  |   
+errors | object | Optional |  | Mapping from field paths to errors, such as bank_materials.bank_statement.0.key.  
+pending_dependencies | array | Optional |  | Dependencies that are not ready.  
+  
+**quota**
+
+OtcBankQuota
+
+Defaults are cumulative/concurrent limits of 10/5 for individuals and 40/20 for enterprises. Effective configuration takes precedence. Valid supplementation reuses the original logical group without an extra cumulative slot.
+
+Type | Constraints  
+---|---  
+OtcBankQuota |   
+  
+**message_params**
+
+OtcBankMessageParams
+
+Type | Constraints  
+---|---  
+OtcBankMessageParams |   
+  
+**add_bank_permission**
+
+OtcBankAddPermission
+
+Type | Constraints  
+---|---  
+OtcBankAddPermission |   
+  
+**errors**
+
+Mapping from field paths to errors, such as bank_materials.bank_statement.0.key.
+
+Type | Constraints  
+---|---  
+object |   
+  
+**errors / additionalProperties**
+
+Type | Constraints  
+---|---  
+string |   
+  
+**pending_dependencies**
+
+Dependencies that are not ready.
+
+Type | Constraints  
+---|---  
+array |   
+  
+**pending_dependencies / items**
+
+Type | Constraints  
+---|---  
+string |   
+      
+    
+    {
+      "bank_id": "1001",
+      "original_bank_id": "1001",
+      "current_bank_id": "1001",
+      "previous_bank_id": "1001",
+      "status": 1,
+      "submission_version": 0,
+      "supplement_status": "none",
+      "quota": {
+        "owner_uid": "string",
+        "total_limit": 0,
+        "total_occupied_count": 0,
+        "active_limit": 0,
+        "active_count": 0,
+        "total_remaining": 0,
+        "active_remaining": 0
+      },
+      "activation_pending": true,
+      "activation_block_reason": "string",
+      "default_bank_id": "1001",
+      "has_default_bank": true,
+      "delete_target": "current_bank",
+      "error_key": "string",
+      "message_key": "string",
+      "message_params": {
+        "limit": 1
+      },
+      "limit": 0,
+      "add_bank_permission": {
+        "can_add_bank": true,
+        "block_reason": "BANK_LIMIT_TOTAL_REACHED",
+        "message_key": "string",
+        "message_params": {
+          "limit": 1
+        }
+      },
+      "errors": {
+        "property1": "string",
+        "property2": "string"
+      },
+      "pending_dependencies": [
+        "string"
+      ]
     }
     
     
@@ -11093,56 +11973,31 @@ file_type | string | Required | enum: ["image/jpeg","image/png","application/pdf
     
     
 
-##  OtcBankEnterpriseSupplementMultipartRequest
+##  OtcBankMaterialViewFile
 
-Ordinary supplementation retains the legacy file fields or relationship_proof below. Compliance supplementation selects evidence from the dynamic checklist and does not require legacy categories. bank_materials is a JSON object string; omit it or use {} to retain evidence. Direct uploads use category or category[] field names, with at most 5 files per category.
+OtcBankMaterialViewFile
 
 Type | Constraints  
 ---|---  
-object | required: ["bank_id"]  
+object |   
   
 **Properties**
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-uid | string | Optional |  |   
-bank_id | string | Required |  |   
-certificate | string | Optional |  | Business license / registration certificate file content (multipart file field, binary/Base64)  
-share_holders | string | Optional |  | Register of shareholders file content (multipart file field, binary/Base64)  
-passport | string | Optional |  | Legal representative / shareholder passport file content (multipart file field, binary/Base64)  
-share_holding_structure | string | Optional |  | Ownership structure chart file content (multipart file field, binary/Base64)  
-funds_statement | string | Optional |  | Proof-of-funds file content (multipart file field, binary/Base64, optional)  
-additional | string | Optional |  | Other supplementary material file content (multipart file field, binary/Base64, optional)  
-relationship_proof | string | Optional |  | Optional. JSON string of relationship_proof.  
-supplement_type | string | Optional | enum: ["material_supplement","compliance_supplement"] | material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically.  
-request_id | string | Optional | minLength: 1  
-maxLength: 64 | Supply an explicit idempotency key of 1–64 characters. If omitted, the server generates an identifier for this action only; retries across requests are not guaranteed to replay.  
-material_schema_version | integer | Optional | enum: [2] | 2=categorized material schema.  
-binding_reason | string | Optional | maxLength: 500 | Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason.  
-withdrawal_relationship | string | Optional | maxLength: 500 | Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship.  
-agreement_version | string | Optional | maxLength: 64 | Send agreement.version only when requires_confirmation=true.  
-agreement_accepted | boolean | Optional |  | Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field.  
-bank_materials | string | Optional |  | JSON object string for categorized compliance evidence; categories, file references and empty arrays follow OtcBankMaterials.  
+key | string | Optional |  | Controlled reference that may only be submitted within the server-authorized scope.  
+file_type | string | Optional | enum: ["image/jpeg","image/png","application/pdf",""] | File MIME. An empty string indicates an unknown historical type and cannot be directly submitted.  
+name | string | Optional |  | Material category name.  
+file_name | string | Optional |  | Display filename; historical files may use the object basename.  
+url | string | Optional |  | Temporary preview or download URL. Do not submit it as a key; an empty value means preview is unavailable.  
       
     
     {
-      "uid": "string",
-      "bank_id": "string",
-      "certificate": "string",
-      "share_holders": "string",
-      "passport": "string",
-      "share_holding_structure": "string",
-      "funds_statement": "string",
-      "additional": "string",
-      "relationship_proof": "string",
-      "supplement_type": "material_supplement",
-      "request_id": "string",
-      "material_schema_version": 2,
-      "binding_reason": "string",
-      "withdrawal_relationship": "string",
-      "agreement_version": "string",
-      "agreement_accepted": true,
-      "bank_materials": "{\"bank_statement\":[]}"
+      "key": "string",
+      "file_type": "image/jpeg",
+      "name": "string",
+      "file_name": "string",
+      "url": "string"
     }
     
     
@@ -11178,6 +12033,39 @@ expires_in | integer | Required |  | Policy validity period in seconds; currentl
         "X-Amz-Signature": "string"
       },
       "expires_in": 0
+    }
+    
+    
+
+##  OtcUploadPreUploadPolicyFields
+
+S3 POST Policy signature fields; send unchanged as form-data during direct upload
+
+Type | Constraints  
+---|---  
+object | required: ["key","Content-Type","X-Amz-Credential","X-Amz-Algorithm","X-Amz-Date","Policy","X-Amz-Signature"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+key | string | Required |  | Plaintext temporary object path, identical to base64_decode(file_key)  
+Content-Type | string | Required |  | Must match the decoded content_type from the pre-upload request  
+X-Amz-Credential | string | Required |  | AWS temporary credential and scope; submit them unchanged during direct upload  
+X-Amz-Algorithm | string | Required |  | AWS signing algorithm; submit it unchanged during direct upload  
+X-Amz-Date | string | Required |  | AWS signing timestamp; submit it unchanged during direct upload  
+Policy | string | Required |  | Base64-encoded S3 POST Policy; submit it unchanged during direct upload  
+X-Amz-Signature | string | Required |  | S3 POST Policy signature; submit it unchanged during direct upload  
+      
+    
+    {
+      "key": "string",
+      "Content-Type": "string",
+      "X-Amz-Credential": "string",
+      "X-Amz-Algorithm": "string",
+      "X-Amz-Date": "string",
+      "Policy": "string",
+      "X-Amz-Signature": "string"
     }
     
     
@@ -11459,892 +12347,4 @@ OtcBankMaterialViewFile |
           "url": "string"
         }
       ]
-    }
-    
-    
-
-##  OtcBankDetailData
-
-OtcBankDetailData
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-bank_id | string | Optional | pattern: "^[1-9][0-9]*$" | Bank ID as a decimal string.  
-current_bank_id | string | Optional | pattern: "^[1-9][0-9]*$" | Current effective bank ID after a successful replacement.  
-bank_account_name | string | Optional |  | Bank account holder name in plain UTF-8.  
-bank_name | string | Optional |  | Bank name  
-bank_country | string | Optional |  | Bank country or region identifier.  
-bank_country_name | string | Optional |  | Bank country or region name.  
-bank_address | string | Optional |  | Bank address  
-iban | string | Optional |  | Masked account number or IBAN. Omit it on resubmission if unchanged; submit the full account number when changed.  
-iban_masked | string | Optional |  | Masked account number, displayed consistently with iban.  
-swift | string | Optional |  | Bank SWIFT/BIC.  
-remittance_line_number | string|null | Optional | nullable: true | Routing number; may be empty.  
-agent_bank_name | string|null | Optional | nullable: true | Intermediary bank name; may be empty.  
-agent_bank_swift | string|null | Optional | nullable: true | Intermediary bank SWIFT; may be empty.  
-status | integer | Optional | enum: [1,2,3,90,99,100] | 1=approved; 2=pending; 3=editing; 90=invalid; 99=rejected or an old replaced record; 100=deleted.  
-is_default | integer | Optional | enum: [0,1] | 0=not default; 1=default.  
-is_same_name_account | integer | Optional | enum: [0,1] | 0=non-same-name; 1=same-name, determined by the server.  
-is_corporate | integer | Optional | enum: [0,1] | 0=individual bank; 1=corporate bank.  
-compliance_status | string | Optional | enum: ["pending","pass","reject"] | Compliance review: pending=awaiting review; pass=approved; reject=rejected.  
-channel_status | string | Optional | enum: ["pending","pass","reject"] | Channel review: pending=awaiting review; pass=approved; reject=rejected.  
-channel_pending_reason | string|null | Optional | enum: ["to_authenticate","reviewing"]  
-nullable: true | to_authenticate=awaiting authentication; reviewing=channel review in progress; null=no applicable detail.  
-supplement_status | string | Optional | enum: ["none","to_submit","reviewing","reject","pass"] | none=not required; to_submit=awaiting submission; reviewing=under review; reject=rejected; pass=approved.  
-review_version | integer(int64) | Optional | minimum: 0 | Latest version of the rejected application for resubmission; do not increment it locally.  
-submission_version | integer | Optional | minimum: 0 | Server-side submission round.  
-allowed_actions | array | Optional |  | Server-authorized actions: delete=delete; view=details; supplement=supplement; resubmit=resubmit rejection; set_default=set default; bind_new=add a new bank.  
-binding_reason | string | Optional | maxLength: 500 | Reason for binding a non-same-name bank, at most 500 characters; empty if unavailable.  
-withdrawal_relationship | string | Optional | maxLength: 500 | Withdrawal relationship explanation, at most 500 characters; empty if unavailable.  
-bank_materials | OtcBankMaterialViews | Optional | additionalProperties: false | Categorized files. Submissions allow at most 5 files per category, each 1-10485760 bytes, in JPEG, PNG or PDF format. Omitted categories retain authorized files, [] clears a category and a nonempty array replaces it. Clearing a required category without a valid substitute is rejected. Displayed files do not authorize reuse on another bank.  
-quota | OtcBankQuota | Optional |  | Defaults are cumulative/concurrent limits of 10/5 for individuals and 40/20 for enterprises. Effective configuration takes precedence. Valid supplementation reuses the original logical group without an extra cumulative slot.  
-original_bank_id | string|null | Optional | nullable: true  
-pattern: "^[1-9][0-9]*$" | Bank ID as a decimal string.  
-active_supplement_bank_id | string|null | Optional | nullable: true  
-pattern: "^[1-9][0-9]*$" | Bank ID as a decimal string.  
-replaced_by_bank_id | string|null | Optional | nullable: true  
-pattern: "^[1-9][0-9]*$" | Bank ID as a decimal string.  
-compliance_memo | string|null | Optional | nullable: true | Compliance review notes.  
-channel_memo | string|null | Optional | nullable: true | Channel review notes.  
-reject_reason | string|null | Optional | nullable: true | Current rejection reason.  
-supplement_reject_reason | string|null | Optional | nullable: true | Supplement rejection reason.  
-approved_at | string(date-time)|null | Optional | nullable: true | Approval time for the current application. UTC.  
-first_approved_at | string(date-time)|null | Optional | nullable: true | First approval time. UTC.  
-cooling_off_expire_at | string(date-time)|null | Optional | nullable: true | Cooling-off deadline; normally 24 hours for same-name and 48 hours for non-same-name new banks, subject to server policy. UTC.  
-deadline_at | string(date-time)|null | Optional | nullable: true | Deadline of an active supplementation campaign; null if not configured. UTC.  
-cooling_off_remaining_seconds | integer | Optional | minimum: 0 | Remaining cooling-off seconds.  
-can_order | boolean | Optional |  | Whether bank lifecycle conditions allow orders; other trading admission checks still apply.  
-can_delete | boolean | Optional |  | Whether deletion is currently allowed.  
-activation_pending | boolean | Optional |  | Whether both reviews passed but quota activation is pending.  
-supplement_overdue | boolean | Optional |  | Whether supplementation is overdue.  
-activation_block_reason | string|null | Optional | nullable: true | BANK_LIMIT_ACTIVE_REACHED=concurrent capacity is exhausted; null when not blocked.  
-trade_block_reason | string|null | Optional | nullable: true | BANK_COOLING_OFF=cooling-off period; BANK_SUPPLEMENT_EXPIRED=overdue supplementation; null when not blocked.  
-supplement_source | string | Optional | enum: ["none","legacy_rollout","missing_statement"] | none=none; legacy_rollout=historical migration; missing_statement=missing bank statement.  
-lifecycle_reject_reason | string|null | Optional | enum: ["supplement_expired"]  
-nullable: true | supplement_expired=rejected for overdue supplementation; otherwise null.  
-error_key | string | Optional |  | Business error identifier.  
-message_key | string | Optional |  | Translation key.  
-message_params | OtcBankMessageParams | Optional |  |   
-limit | integer | Optional |  | Effective limit.  
-add_bank_permission | OtcBankAddPermission | Optional |  |   
-errors | object | Optional |  | Mapping from field paths to errors, such as bank_materials.bank_statement.0.key.  
-pending_dependencies | array | Optional |  | Dependencies that are not ready.  
-  
-**allowed_actions**
-
-Server-authorized actions: delete=delete; view=details; supplement=supplement; resubmit=resubmit rejection; set_default=set default; bind_new=add a new bank.
-
-Type | Constraints  
----|---  
-array |   
-  
-**allowed_actions / items**
-
-Type | Constraints  
----|---  
-string |   
-  
-**Enumerated Values**
-
-Value  
----  
-"delete"  
-"view"  
-"supplement"  
-"resubmit"  
-"set_default"  
-"bind_new"  
-  
-**bank_materials**
-
-OtcBankMaterialViews
-
-Categorized files. Submissions allow at most 5 files per category, each 1-10485760 bytes, in JPEG, PNG or PDF format. Omitted categories retain authorized files, [] clears a category and a nonempty array replaces it. Clearing a required category without a valid substitute is rejected. Displayed files do not authorize reuse on another bank.
-
-Type | Constraints  
----|---  
-OtcBankMaterialViews | additionalProperties: false  
-  
-**quota**
-
-OtcBankQuota
-
-Defaults are cumulative/concurrent limits of 10/5 for individuals and 40/20 for enterprises. Effective configuration takes precedence. Valid supplementation reuses the original logical group without an extra cumulative slot.
-
-Type | Constraints  
----|---  
-OtcBankQuota |   
-  
-**message_params**
-
-OtcBankMessageParams
-
-Type | Constraints  
----|---  
-OtcBankMessageParams |   
-  
-**add_bank_permission**
-
-OtcBankAddPermission
-
-Type | Constraints  
----|---  
-OtcBankAddPermission |   
-  
-**errors**
-
-Mapping from field paths to errors, such as bank_materials.bank_statement.0.key.
-
-Type | Constraints  
----|---  
-object |   
-  
-**errors / additionalProperties**
-
-Type | Constraints  
----|---  
-string |   
-  
-**pending_dependencies**
-
-Dependencies that are not ready.
-
-Type | Constraints  
----|---  
-array |   
-  
-**pending_dependencies / items**
-
-Type | Constraints  
----|---  
-string |   
-      
-    
-    {
-      "bank_id": "1001",
-      "current_bank_id": "1001",
-      "bank_account_name": "string",
-      "bank_name": "string",
-      "bank_country": "string",
-      "bank_country_name": "string",
-      "bank_address": "string",
-      "iban": "string",
-      "iban_masked": "string",
-      "swift": "string",
-      "remittance_line_number": "string",
-      "agent_bank_name": "string",
-      "agent_bank_swift": "string",
-      "status": 1,
-      "is_default": 0,
-      "is_same_name_account": 0,
-      "is_corporate": 0,
-      "compliance_status": "pending",
-      "channel_status": "pending",
-      "channel_pending_reason": "to_authenticate",
-      "supplement_status": "none",
-      "review_version": 0,
-      "submission_version": 0,
-      "allowed_actions": [
-        "delete"
-      ],
-      "binding_reason": "string",
-      "withdrawal_relationship": "string",
-      "bank_materials": {
-        "proof_account_opening": [
-          {}
-        ],
-        "bank_statement": [
-          {}
-        ],
-        "address_proof": [
-          {}
-        ],
-        "certificate": [
-          {}
-        ],
-        "hk_incorporation_certificate": [
-          {}
-        ],
-        "share_holders": [
-          {}
-        ],
-        "hk_annual_return": [
-          {}
-        ],
-        "passport": [
-          {}
-        ],
-        "share_holding_structure": [
-          {}
-        ],
-        "additional": [
-          {}
-        ]
-      },
-      "quota": {
-        "owner_uid": "string",
-        "total_limit": 0,
-        "total_occupied_count": 0,
-        "active_limit": 0,
-        "active_count": 0,
-        "total_remaining": 0,
-        "active_remaining": 0
-      },
-      "original_bank_id": "1001",
-      "active_supplement_bank_id": "1001",
-      "replaced_by_bank_id": "1001",
-      "compliance_memo": "string",
-      "channel_memo": "string",
-      "reject_reason": "string",
-      "supplement_reject_reason": "string",
-      "approved_at": "2026-12-24T08:55:03Z",
-      "first_approved_at": "2026-12-24T08:55:03Z",
-      "cooling_off_expire_at": "2026-12-24T08:55:03Z",
-      "deadline_at": "2026-12-24T08:55:03Z",
-      "cooling_off_remaining_seconds": 0,
-      "can_order": true,
-      "can_delete": true,
-      "activation_pending": true,
-      "supplement_overdue": true,
-      "activation_block_reason": "string",
-      "trade_block_reason": "string",
-      "supplement_source": "none",
-      "lifecycle_reject_reason": "supplement_expired",
-      "error_key": "string",
-      "message_key": "string",
-      "message_params": {
-        "limit": 1
-      },
-      "limit": 0,
-      "add_bank_permission": {
-        "can_add_bank": true,
-        "block_reason": "BANK_LIMIT_TOTAL_REACHED",
-        "message_key": "string",
-        "message_params": {
-          "limit": 1
-        }
-      },
-      "errors": {
-        "property1": "string",
-        "property2": "string"
-      },
-      "pending_dependencies": [
-        "string"
-      ]
-    }
-    
-    
-
-##  OtcBankMutationData
-
-OtcBankMutationData
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-bank_id | string | Optional | pattern: "^[1-9][0-9]*$" | Bank ID as a decimal string.  
-original_bank_id | string|null | Optional | nullable: true  
-pattern: "^[1-9][0-9]*$" | Bank ID as a decimal string.  
-current_bank_id | string | Optional | pattern: "^[1-9][0-9]*$" | Bank ID as a decimal string.  
-previous_bank_id | string | Optional | pattern: "^[1-9][0-9]*$" | Previous record replaced by an ordinary rejected-bank resubmission.  
-status | integer | Optional | enum: [1,2,3,90,99,100] | 1=approved; 2=pending; 3=editing; 90=invalid; 99=rejected or an old replaced record; 100=deleted.  
-submission_version | integer | Optional | minimum: 0 | Server-side submission round.  
-supplement_status | string | Optional | enum: ["none","to_submit","reviewing","reject","pass"] | none=not required; to_submit=awaiting submission; reviewing=under review; reject=rejected; pass=approved.  
-quota | OtcBankQuota | Optional |  | Defaults are cumulative/concurrent limits of 10/5 for individuals and 40/20 for enterprises. Effective configuration takes precedence. Valid supplementation reuses the original logical group without an extra cumulative slot.  
-activation_pending | boolean | Optional |  | Whether both reviews passed but quota activation is pending.  
-activation_block_reason | string|null | Optional | nullable: true | BANK_LIMIT_ACTIVE_REACHED=concurrent capacity is exhausted; null when not blocked.  
-default_bank_id | string|null | Optional | nullable: true  
-pattern: "^[1-9][0-9]*$" | Default bank ID after the operation; null if absent.  
-has_default_bank | boolean | Optional |  | Whether a default bank exists after the operation.  
-delete_target | string | Optional | enum: ["current_bank","application","replaced_alias"] | current_bank=current bank; application=supplement application; replaced_alias=replaced old bank.  
-error_key | string | Optional |  | Business error identifier.  
-message_key | string | Optional |  | Translation key.  
-message_params | OtcBankMessageParams | Optional |  |   
-limit | integer | Optional |  | Effective limit.  
-add_bank_permission | OtcBankAddPermission | Optional |  |   
-errors | object | Optional |  | Mapping from field paths to errors, such as bank_materials.bank_statement.0.key.  
-pending_dependencies | array | Optional |  | Dependencies that are not ready.  
-  
-**quota**
-
-OtcBankQuota
-
-Defaults are cumulative/concurrent limits of 10/5 for individuals and 40/20 for enterprises. Effective configuration takes precedence. Valid supplementation reuses the original logical group without an extra cumulative slot.
-
-Type | Constraints  
----|---  
-OtcBankQuota |   
-  
-**message_params**
-
-OtcBankMessageParams
-
-Type | Constraints  
----|---  
-OtcBankMessageParams |   
-  
-**add_bank_permission**
-
-OtcBankAddPermission
-
-Type | Constraints  
----|---  
-OtcBankAddPermission |   
-  
-**errors**
-
-Mapping from field paths to errors, such as bank_materials.bank_statement.0.key.
-
-Type | Constraints  
----|---  
-object |   
-  
-**errors / additionalProperties**
-
-Type | Constraints  
----|---  
-string |   
-  
-**pending_dependencies**
-
-Dependencies that are not ready.
-
-Type | Constraints  
----|---  
-array |   
-  
-**pending_dependencies / items**
-
-Type | Constraints  
----|---  
-string |   
-      
-    
-    {
-      "bank_id": "1001",
-      "original_bank_id": "1001",
-      "current_bank_id": "1001",
-      "previous_bank_id": "1001",
-      "status": 1,
-      "submission_version": 0,
-      "supplement_status": "none",
-      "quota": {
-        "owner_uid": "string",
-        "total_limit": 0,
-        "total_occupied_count": 0,
-        "active_limit": 0,
-        "active_count": 0,
-        "total_remaining": 0,
-        "active_remaining": 0
-      },
-      "activation_pending": true,
-      "activation_block_reason": "string",
-      "default_bank_id": "1001",
-      "has_default_bank": true,
-      "delete_target": "current_bank",
-      "error_key": "string",
-      "message_key": "string",
-      "message_params": {
-        "limit": 1
-      },
-      "limit": 0,
-      "add_bank_permission": {
-        "can_add_bank": true,
-        "block_reason": "BANK_LIMIT_TOTAL_REACHED",
-        "message_key": "string",
-        "message_params": {
-          "limit": 1
-        }
-      },
-      "errors": {
-        "property1": "string",
-        "property2": "string"
-      },
-      "pending_dependencies": [
-        "string"
-      ]
-    }
-    
-    
-
-##  OtcBankReadiness
-
-OtcBankReadiness
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-kyc | boolean | Optional |  | Readiness marker for new KYC dependencies. false does not require API users to perform address-proof or liveness verification.  
-material_rules | boolean | Optional |  | Whether the material-rule context is ready; final submission revalidates configuration.  
-      
-    
-    {
-      "kyc": true,
-      "material_rules": true
-    }
-    
-    
-
-##  OtcBankMaterialViewFile
-
-OtcBankMaterialViewFile
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-key | string | Optional |  | Controlled reference that may only be submitted within the server-authorized scope.  
-file_type | string | Optional | enum: ["image/jpeg","image/png","application/pdf",""] | File MIME. An empty string indicates an unknown historical type and cannot be directly submitted.  
-name | string | Optional |  | Material category name.  
-file_name | string | Optional |  | Display filename; historical files may use the object basename.  
-url | string | Optional |  | Temporary preview or download URL. Do not submit it as a key; an empty value means preview is unavailable.  
-      
-    
-    {
-      "key": "string",
-      "file_type": "image/jpeg",
-      "name": "string",
-      "file_name": "string",
-      "url": "string"
-    }
-    
-    
-
-##  OtcUploadPreUploadPolicyFields
-
-S3 POST Policy signature fields; send unchanged as form-data during direct upload
-
-Type | Constraints  
----|---  
-object | required: ["key","Content-Type","X-Amz-Credential","X-Amz-Algorithm","X-Amz-Date","Policy","X-Amz-Signature"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-key | string | Required |  | Plaintext temporary object path, identical to base64_decode(file_key)  
-Content-Type | string | Required |  | Must match the decoded content_type from the pre-upload request  
-X-Amz-Credential | string | Required |  | AWS temporary credential and scope; submit them unchanged during direct upload  
-X-Amz-Algorithm | string | Required |  | AWS signing algorithm; submit it unchanged during direct upload  
-X-Amz-Date | string | Required |  | AWS signing timestamp; submit it unchanged during direct upload  
-Policy | string | Required |  | Base64-encoded S3 POST Policy; submit it unchanged during direct upload  
-X-Amz-Signature | string | Required |  | S3 POST Policy signature; submit it unchanged during direct upload  
-      
-    
-    {
-      "key": "string",
-      "Content-Type": "string",
-      "X-Amz-Credential": "string",
-      "X-Amz-Algorithm": "string",
-      "X-Amz-Date": "string",
-      "Policy": "string",
-      "X-Amz-Signature": "string"
-    }
-    
-    
-
-##  OtcBankRequirementsData
-
-OtcBankRequirementsData
-
-bank may be returned with bank_id. Legacy funds_statement files appear under additional. Explicit category values, including empty arrays, take precedence.
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-user_type | string | Optional | enum: ["personal","enterprise"] | personal=individual; enterprise=enterprise.  
-quota | OtcBankQuota | Optional |  | Defaults are cumulative/concurrent limits of 10/5 for individuals and 40/20 for enterprises. Effective configuration takes precedence. Valid supplementation reuses the original logical group without an extra cumulative slot.  
-items | array | Optional |  |   
-is_same_name_account | integer|null | Optional | enum: [0,1]  
-nullable: true | 0=non-same-name; 1=same-name; null=no holder-name context.  
-material_rule_version | string|null | Optional | nullable: true | Current material-rule version. A fallback version does not establish submission readiness.  
-skip_material_page | boolean | Optional |  | Whether document entry can be skipped. For a company account in another name, both explanations are required even when documents are reused, so this is false.  
-material_reuse | OtcBankMaterialReuse | Optional |  |   
-agreement | OtcBankAgreement | Optional |  |   
-readiness | OtcBankReadiness | Optional |  |   
-pending_dependencies | array | Optional |  | BANK_ACCOUNT_NAME_CONTEXT_REQUIRED = account name required, NON_SAME_NAME_PERSONAL_NOT_SUPPORTED = personal accounts must match the verified name, BANK_AGREEMENT_CONTENT_PENDING = non-placeholder agreement unavailable.  
-kyc_pending_items | array | Optional |  | Markers for new KYC dependencies; they do not change the API exemptions for address proof and liveness.  
-bank | OtcBankComplianceDetail | Optional | required: ["bank_id","status"] |   
-error_key | string | Optional |  | Business error identifier.  
-message_key | string | Optional |  | Translation key.  
-message_params | OtcBankMessageParams | Optional |  |   
-limit | integer | Optional |  | Effective limit.  
-add_bank_permission | OtcBankAddPermission | Optional |  |   
-errors | object | Optional |  | Mapping from field paths to errors, such as bank_materials.bank_statement.0.key.  
-current_bank_id | string | Optional | pattern: "^[1-9][0-9]*$" | Bank ID as a decimal string.  
-  
-**quota**
-
-OtcBankQuota
-
-Defaults are cumulative/concurrent limits of 10/5 for individuals and 40/20 for enterprises. Effective configuration takes precedence. Valid supplementation reuses the original logical group without an extra cumulative slot.
-
-Type | Constraints  
----|---  
-OtcBankQuota |   
-  
-**items**
-
-Type | Constraints  
----|---  
-array |   
-  
-**items / items**
-
-OtcBankMaterialRequirement
-
-Type | Constraints  
----|---  
-OtcBankMaterialRequirement | required: ["code"]  
-  
-**material_reuse**
-
-OtcBankMaterialReuse
-
-Type | Constraints  
----|---  
-OtcBankMaterialReuse |   
-  
-**agreement**
-
-OtcBankAgreement
-
-Type | Constraints  
----|---  
-OtcBankAgreement |   
-  
-**readiness**
-
-OtcBankReadiness
-
-Type | Constraints  
----|---  
-OtcBankReadiness |   
-  
-**pending_dependencies**
-
-BANK_ACCOUNT_NAME_CONTEXT_REQUIRED = account name required, NON_SAME_NAME_PERSONAL_NOT_SUPPORTED = personal accounts must match the verified name, BANK_AGREEMENT_CONTENT_PENDING = non-placeholder agreement unavailable.
-
-Type | Constraints  
----|---  
-array |   
-  
-**pending_dependencies / items**
-
-Type | Constraints  
----|---  
-string |   
-  
-**kyc_pending_items**
-
-Markers for new KYC dependencies; they do not change the API exemptions for address proof and liveness.
-
-Type | Constraints  
----|---  
-array |   
-  
-**kyc_pending_items / items**
-
-Type | Constraints  
----|---  
-string |   
-  
-**bank**
-
-OtcBankComplianceDetail
-
-Type | Constraints  
----|---  
-OtcBankComplianceDetail | required: ["bank_id","status"]  
-  
-**message_params**
-
-OtcBankMessageParams
-
-Type | Constraints  
----|---  
-OtcBankMessageParams |   
-  
-**add_bank_permission**
-
-OtcBankAddPermission
-
-Type | Constraints  
----|---  
-OtcBankAddPermission |   
-  
-**errors**
-
-Mapping from field paths to errors, such as bank_materials.bank_statement.0.key.
-
-Type | Constraints  
----|---  
-object |   
-  
-**errors / additionalProperties**
-
-Type | Constraints  
----|---  
-string |   
-      
-    
-    {
-      "user_type": "personal",
-      "quota": {
-        "owner_uid": "string",
-        "total_limit": 0,
-        "total_occupied_count": 0,
-        "active_limit": 0,
-        "active_count": 0,
-        "total_remaining": 0,
-        "active_remaining": 0
-      },
-      "items": [
-        {
-          "code": "proof_account_opening",
-          "required": true,
-          "scope": "bank",
-          "min_files": 0,
-          "max_files": 5,
-          "min_file_bytes": 1,
-          "max_file_bytes": 10485760,
-          "allowed_file_types": [],
-          "reuse_status": "available",
-          "reusable_files": [],
-          "reuse_reason": "string"
-        }
-      ],
-      "is_same_name_account": 0,
-      "material_rule_version": "string",
-      "skip_material_page": true,
-      "material_reuse": {
-        "available": true,
-        "source_bank_id": "1001"
-      },
-      "agreement": {
-        "version": "string",
-        "title": "string",
-        "content": [
-          "string"
-        ],
-        "requires_confirmation": true,
-        "pending_dependencies": [
-          "string"
-        ]
-      },
-      "readiness": {
-        "kyc": true,
-        "material_rules": true
-      },
-      "pending_dependencies": [
-        "string"
-      ],
-      "kyc_pending_items": [
-        "string"
-      ],
-      "bank": {
-        "bank_id": "1001",
-        "current_bank_id": "1001",
-        "bank_account_name": "string",
-        "bank_name": "string",
-        "bank_country": "string",
-        "bank_country_name": "string",
-        "bank_address": "string",
-        "iban": "string",
-        "iban_masked": "string",
-        "swift": "string",
-        "remittance_line_number": "string",
-        "agent_bank_name": "string",
-        "agent_bank_swift": "string",
-        "status": 1,
-        "is_default": 0,
-        "is_same_name_account": 0,
-        "is_corporate": 0,
-        "compliance_status": "pending",
-        "channel_status": "pending",
-        "channel_pending_reason": "to_authenticate",
-        "supplement_status": "none",
-        "review_version": 0,
-        "submission_version": 0,
-        "allowed_actions": [
-          "delete"
-        ],
-        "binding_reason": "string",
-        "withdrawal_relationship": "string",
-        "bank_materials": {
-          "proof_account_opening": [],
-          "bank_statement": [],
-          "address_proof": [],
-          "certificate": [],
-          "hk_incorporation_certificate": [],
-          "share_holders": [],
-          "hk_annual_return": [],
-          "passport": [],
-          "share_holding_structure": [],
-          "additional": []
-        },
-        "quota": {
-          "owner_uid": "string",
-          "total_limit": 0,
-          "total_occupied_count": 0,
-          "active_limit": 0,
-          "active_count": 0,
-          "total_remaining": 0,
-          "active_remaining": 0
-        },
-        "original_bank_id": "1001",
-        "active_supplement_bank_id": "1001",
-        "replaced_by_bank_id": "1001",
-        "compliance_memo": "string",
-        "channel_memo": "string",
-        "reject_reason": "string",
-        "supplement_reject_reason": "string",
-        "approved_at": "2026-12-24T08:55:03Z",
-        "first_approved_at": "2026-12-24T08:55:03Z",
-        "cooling_off_expire_at": "2026-12-24T08:55:03Z",
-        "deadline_at": "2026-12-24T08:55:03Z",
-        "cooling_off_remaining_seconds": 0,
-        "can_order": true,
-        "can_delete": true,
-        "activation_pending": true,
-        "supplement_overdue": true,
-        "activation_block_reason": "string",
-        "trade_block_reason": "string",
-        "supplement_source": "none",
-        "lifecycle_reject_reason": "supplement_expired"
-      },
-      "error_key": "string",
-      "message_key": "string",
-      "message_params": {
-        "limit": 1
-      },
-      "limit": 0,
-      "add_bank_permission": {
-        "can_add_bank": true,
-        "block_reason": "BANK_LIMIT_TOTAL_REACHED",
-        "message_key": "string",
-        "message_params": {
-          "limit": 1
-        }
-      },
-      "errors": {
-        "property1": "string",
-        "property2": "string"
-      },
-      "current_bank_id": "1001"
-    }
-    
-    
-
-##  OtcBankMaterialRequirement
-
-OtcBankMaterialRequirement
-
-Type | Constraints  
----|---  
-object | required: ["code"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-code | string | Required | enum: ["proof_account_opening","bank_statement","address_proof","certificate","hk_incorporation_certificate","share_holders","hk_annual_return","passport","share_holding_structure","additional"] | Material category: proof_account_opening=Proof of account opening or a bank card photo containing the holder name and account number.; bank_statement=Bank statements for the past three months, separate from proof of account opening.; address_proof=Legacy address-proof category. API bank creation is exempt from address-proof verification and does not require this category.; certificate=Business activity or company registration certificate, not proof of bank account opening.; hk_incorporation_certificate=Hong Kong Certificate of Incorporation (CI), when required by the applicable rules.; share_holders=Evidence identifying company directors and shareholders.; hk_annual_return=Hong Kong annual return (NAR1) or incorporation form (NNC1), as applicable to the company.; passport=Identity documents for directors and shareholders; passports are recommended.; share_holding_structure=Ownership structure chart with a director signature, company seal and applicable ultimate beneficial owner details.; additional=Additional documents. Historical funds_statement files are displayed here and are not bank statements.  
-required | boolean | Optional |  | true=required; false=optional; an omitted field means applicability is unresolved and must not be treated as false.  
-scope | string | Optional | enum: ["bank","company","account"] | bank=current bank; company=company; account=account identity.  
-min_files | integer|null | Optional | nullable: true  
-minimum: 0 | Minimum number of files; null when applicability is unresolved.  
-max_files | integer | Optional | enum: [5] | At most 5 files per category.  
-min_file_bytes | integer | Optional | enum: [1] | At least 1 byte per file.  
-max_file_bytes | integer | Optional | enum: [10485760] | At most 10485760 bytes (10MB) per file.  
-allowed_file_types | array | Optional |  | File MIME types allowed for the current material category. When submitting files in this category, use one of these values as the plain-text file_type.  
-reuse_status | string | Optional | enum: ["available","unavailable","pending"] | available=reusable; unavailable=not reusable; pending=reuse evidence is pending.  
-reusable_files | array | Optional |  |   
-reuse_reason | string | Optional |  | Reason for reuse availability or unavailability.  
-  
-**allowed_file_types**
-
-File MIME types allowed for the current material category. When submitting files in this category, use one of these values as the plain-text file_type.
-
-Type | Constraints  
----|---  
-array |   
-  
-**allowed_file_types / items**
-
-File MIME type, such as application/pdf.
-
-Type | Constraints  
----|---  
-string |   
-  
-**Enumerated Values**
-
-Value  
----  
-"image/jpeg"  
-"image/png"  
-"application/pdf"  
-  
-**reusable_files**
-
-Type | Constraints  
----|---  
-array |   
-  
-**reusable_files / items**
-
-OtcBankMaterialViewFile
-
-Type | Constraints  
----|---  
-OtcBankMaterialViewFile |   
-      
-    
-    {
-      "code": "proof_account_opening",
-      "required": true,
-      "scope": "bank",
-      "min_files": 0,
-      "max_files": 5,
-      "min_file_bytes": 1,
-      "max_file_bytes": 10485760,
-      "allowed_file_types": [
-        "image/jpeg"
-      ],
-      "reuse_status": "available",
-      "reusable_files": [
-        {
-          "key": "string",
-          "file_type": "image/jpeg",
-          "name": "string",
-          "file_name": "string",
-          "url": "string"
-        }
-      ],
-      "reuse_reason": "string"
     }

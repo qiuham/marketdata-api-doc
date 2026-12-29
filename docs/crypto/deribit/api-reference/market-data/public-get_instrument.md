@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-get_instrument
 api_type: JSON-RPC
-updated_at: 2026-12-28 19:04:50.871941
+updated_at: 2026-12-29 19:06:55.044623
 ---
 
 # public/get_instrument

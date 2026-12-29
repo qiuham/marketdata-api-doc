@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/alpha/trade/trade-purchase
 api_type: Trading
-updated_at: 2026-12-28 18:52:10.283680
+updated_at: 2026-12-29 18:56:33.494478
 ---
 
 # Execute Purchase

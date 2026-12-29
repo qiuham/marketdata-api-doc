@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/websocket/private/execution
 api_type: WebSocket
-updated_at: 2026-12-28 18:55:41.122202
+updated_at: 2026-12-29 18:59:02.529624
 ---
 
 # Execution
@@ -50,6 +50,7 @@ data| array| Object
 > [stopOrderType](/docs/v5/enum#stopordertype)| string| Stop order type. If the order is not stop order, any type is not returned  
 > execFee| string| Executed trading fee. You can get spot fee currency instruction [here](/docs/v5/enum#spot-fee-currency-instruction)  
   
+> optionTaxMarkupFee| string| Option execution tax markup fee amount as a decimal string, e.g., `"0.12345678"`. Valid only for `category=option`. A zero amount is returned as `"0"`.  
 > execId| string| Execution ID  
 > execPrice| string| Execution price  
 > execQty| string| Execution qty  
@@ -146,6 +147,53 @@ data| array| Object
                 "feeCurrency": "USDT"  
             }  
         ]  
+    }  
+    
+
+Option execution example:
+    
+    
+    {  
+        "topic": "execution",  
+        "id": "9454643_BTC-30DEC26-50000-C-USDT_87372270853",  
+        "creationTime": 1798538114261,  
+        "data": [  
+            {  
+                "category": "option",  
+                "symbol": "BTC-30DEC26-50000-C-USDT",  
+                "closedSize": "0",  
+                "execFee": "0.072",  
+                "optionTaxMarkupFee": "0",  
+                "execId": "ad653491-3749-5029-8716-1688d2a831b2",  
+                "execPrice": "120",  
+                "execQty": "0.01",  
+                "execType": "Trade",  
+                "execValue": "1.2",  
+                "feeRate": "0.0003",  
+                "tradeIv": "0.545587",  
+                "markIv": "0.5478",  
+                "blockTradeId": "",  
+                "markPrice": "122.11166369",  
+                "indexPrice": "48679.01604845",  
+                "underlyingPrice": "48693.90399147",  
+                "leavesQty": "0",  
+                "orderId": "4f7fd68e-1f77-4930-a19d-6ba6ecedd399",  
+                "orderLinkId": "13216462667009105052",  
+                "orderPrice": "120",  
+                "orderQty": "0.01",  
+                "orderType": "Limit",  
+                "stopOrderType": "UNKNOWN",  
+                "side": "Sell",  
+                "execTime": "1798538114257",  
+                "isLeverage": "0",  
+                "isMaker": false,  
+                "seq": 87372270853,  
+                "marketUnit": "",  
+                "execPnl": "0",  
+                "extraFees": [],  
+                "feeCurrency": "USDT"  
+            }  
+        ]  
     }
 
 ---
@@ -190,6 +238,7 @@ data| array| Object
 > [orderType](/docs/zh-TW/v5/enum#ordertype)| string| 訂單類型. 市價單：`Market`,限價單：`Limit`  
 > [stopOrderType](/docs/zh-TW/v5/enum#stopordertype)| string| 条件单的订单类型。如果该订单不是条件单，则不会返回任何类型  
 > execFee| string| 交易手續費. 您可以從[這裡](/docs/zh-TW/v5/enum#%E7%8F%BE%E8%B2%A8%E4%BA%A4%E6%98%93%E6%89%8B%E7%BA%8C%E8%B2%BB%E5%B9%A3%E7%A8%AE%E8%AA%AA%E6%98%8E)了解現貨手續費幣種信息  
+> optionTaxMarkupFee| string| 期權成交的稅費加價金額，以十進位字串表示，例如 `"0.12345678"`。僅適用於 `category=option`。金額為零時返回 `"0"`。  
 > execId| string| 成交Id  
 > execPrice| string| 成交價格  
 > execQty| string| 成交數量  
@@ -281,6 +330,53 @@ data| array| Object
                 "closedSize": "25",  
                 "extraFees":[{"feeCoin":"USDT","feeType":"GST","subFeeType":"IND_GST","feeRate":"0.0000675","fee":"0.006403779"}],  
                 "seq": 4688002127,  
+                "feeCurrency": "USDT"  
+            }  
+        ]  
+    }  
+    
+
+期權成交示例：
+    
+    
+    {  
+        "topic": "execution",  
+        "id": "9454643_BTC-30DEC26-50000-C-USDT_87372270853",  
+        "creationTime": 1798538114261,  
+        "data": [  
+            {  
+                "category": "option",  
+                "symbol": "BTC-30DEC26-50000-C-USDT",  
+                "closedSize": "0",  
+                "execFee": "0.072",  
+                "optionTaxMarkupFee": "0",  
+                "execId": "ad653491-3749-5029-8716-1688d2a831b2",  
+                "execPrice": "120",  
+                "execQty": "0.01",  
+                "execType": "Trade",  
+                "execValue": "1.2",  
+                "feeRate": "0.0003",  
+                "tradeIv": "0.545587",  
+                "markIv": "0.5478",  
+                "blockTradeId": "",  
+                "markPrice": "122.11166369",  
+                "indexPrice": "48679.01604845",  
+                "underlyingPrice": "48693.90399147",  
+                "leavesQty": "0",  
+                "orderId": "4f7fd68e-1f77-4930-a19d-6ba6ecedd399",  
+                "orderLinkId": "13216462667009105052",  
+                "orderPrice": "120",  
+                "orderQty": "0.01",  
+                "orderType": "Limit",  
+                "stopOrderType": "UNKNOWN",  
+                "side": "Sell",  
+                "execTime": "1798538114257",  
+                "isLeverage": "0",  
+                "isMaker": false,  
+                "seq": 87372270853,  
+                "marketUnit": "",  
+                "execPnl": "0",  
+                "extraFees": [],  
                 "feeCurrency": "USDT"  
             }  
         ]  

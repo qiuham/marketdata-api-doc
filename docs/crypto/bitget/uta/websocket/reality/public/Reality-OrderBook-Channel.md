@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/websocket/reality/public/Reality-OrderBook-Channel
 api_type: WebSocket
-updated_at: 2026-12-28 19:06:12.990913
+updated_at: 2026-12-29 19:08:25.604216
 ---
 
 # Reality Orderbook Channel

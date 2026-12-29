@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/fix-api/production/user-response
 api_type: FIX
-updated_at: 2026-12-28 19:04:46.227907
+updated_at: 2026-12-29 19:06:52.678183
 ---
 
 # User Response(BF) (Production FIX API)

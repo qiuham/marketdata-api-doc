@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-change_subaccount_name
 api_type: JSON-RPC
-updated_at: 2026-12-28 19:04:48.038117
+updated_at: 2026-12-29 19:06:53.605214
 ---
 
 # private/change_subaccount_name

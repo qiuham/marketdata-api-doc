@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/market/recent-trade
 api_type: Market Data
-updated_at: 2026-12-28 18:54:15.262042
+updated_at: 2026-12-29 18:58:00.175053
 ---
 
 # Get Recent Public Trades
@@ -55,7 +55,7 @@ list| array| Object
 > side| string| Side of taker `Buy`, `Sell`  
 > time| string| Trade time (ms)  
 > isBlockTrade| boolean| Whether the trade is block trade  
-> isRPITrade| boolean| Whether the trade is RPI trade  
+> isRPITrade| boolean| **Deprecated**  
 > mP| string| Mark price, unique field for `option`  
 > iP| string| Index price, unique field for `option`  
 > mIv| string| Mark iv, unique field for `option`  
@@ -205,7 +205,7 @@ list| array| Object
 > side| string| 吃單方向. `Buy`, `Sell`  
 > time| string| 成交時間戳 (毫秒)  
 > isBlockTrade| boolean| 成交類型是否為大宗交易  
-> isRPITrade| boolean| 成交類型是否為RPI交易  
+> isRPITrade| boolean| **已廢棄**  
 > mP| string| 標記價格, 期權的特有字段  
 > iP| string| 指數價格, 期權的特有字段  
 > mIv| string| 標記iv, 期權的特有字段  

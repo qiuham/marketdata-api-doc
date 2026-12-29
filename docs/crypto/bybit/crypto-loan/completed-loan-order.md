@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/crypto-loan/completed-loan-order
 api_type: REST
-updated_at: 2026-12-28 18:52:58.315994
+updated_at: 2026-12-29 18:57:06.551287
 ---
 
 # Get Completed Loan History

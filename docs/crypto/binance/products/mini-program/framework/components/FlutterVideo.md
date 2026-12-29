@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/FlutterVideo
 api_type: Guide
-updated_at: 2026-12-28 18:41:48.489024
+updated_at: 2026-12-29 18:45:28.523066
 ---
 
 # Video

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/enum
 api_type: REST
-updated_at: 2026-12-28 18:53:03.128752
+updated_at: 2026-12-29 18:57:09.949438
 ---
 
 # Enums Definitions
@@ -149,12 +149,6 @@ updated_at: 2026-12-28 18:53:03.128752
   * `IOC` ImmediateOrCancel
   * `FOK` FillOrKill
   * [PostOnly](https://www.bybit.com/en/help-center/article/Post-Only-Order)
-  * [RPI](https://www.bybit.com/en/help-center/article/Retail-Price-Improvement-RPI-Order) features:
-    * **Exclusive Matching** : Only match non-algorithmic users; no execution against orders from Open API.
-    * **Post-Only Mechanism** : Act as maker orders, adding liquidity
-    * **Lower Priority** : Execute after non-RPI orders at the same price level.
-    * **Limited Access** : Initially for select market makers across multiple pairs.
-    * **Order Book Updates** : Excluded from API but displayed on the GUI.
 
 
 
@@ -1449,12 +1443,6 @@ ban_tag_value| description
   * `IOC` 立即成交或取消
   * `FOK` 完全成交或取消
   * [PostOnly](https://www.bybit.com/zh-TW/help-center/bybitHC_Article?language=zh_TW&id=000001051) 被動委託
-  * [RPI(Retail Price Improvement)](https://www.bybit.com/en/help-center/article/Retail-Price-Improvement-RPI-Order) 特性:
-    * **獨家匹配** : 僅匹配非演算法用戶；不執行來自 Open API 的訂單.
-      * **Post-Only 機制** : 充當掛單，增加流動性
-      * **較低優先順序** : 在相同價格水準的非 RPI 訂單之後執行
-      * **有限訪問** : 最初僅針對部分幣對的選定做市商.
-      * **訂單簿更新** : 從 API 中排除，但顯示在 GUI 上.
 
 
 
