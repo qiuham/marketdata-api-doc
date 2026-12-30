@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data-websocket-funding-rate-channel
 anchor_id: public-data-websocket-funding-rate-channel
 api_type: WebSocket
-updated_at: 2026-12-29 19:05:48.546357
+updated_at: 2026-12-30 19:04:28.231375
 ---
 
 # Funding rate channel

@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/account
 api_type: Account
-updated_at: 2026-12-29 19:03:08.393544
+updated_at: 2026-12-30 19:01:47.640360
 ---
 
 # Account
@@ -1256,30 +1256,7 @@ Code samples
 
 #  Schemas
 
-##  AddSTPGroupUsersRequest
-
-Type | Constraints  
----|---  
-array |   
-  
-**items**
-
-Type | Constraints  
----|---  
-integer(int64) |   
-      
-    
-    [
-      0
-    ]
-    
-    
-
-##  AccountDetail
-
-AccountDetail
-
-Account details
+##  AccountRateLimit
 
 Type | Constraints  
 ---|---  
@@ -1289,88 +1266,40 @@ object |
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-ip_whitelist | array | Optional |  | IP Whitelist  
-currency_pairs | array | Optional |  | Trading pair whitelist  
-user_id | integer(int64) | Optional |  | User ID  
-tier | integer(int64) | Optional |  | User VIP level  
-key | object | Optional |  | API Key details  
-copy_trading_role | integer(int32) | Optional |  | User role: 0 - Normal user 1 - Copy trading leader 2 - Copy trading follower 3 - Both leader and follower  
-  
-**ip_whitelist**
-
-IP Whitelist
-
-Type | Constraints  
----|---  
-array |   
-  
-**ip_whitelist / items**
-
-Type | Constraints  
----|---  
-string |   
-  
-**currency_pairs**
-
-Trading pair whitelist
-
-Type | Constraints  
----|---  
-array |   
-  
-**currency_pairs / items**
-
-Type | Constraints  
----|---  
-string |   
-  
-**key**
-
-API Key details
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-mode | integer(int32) | Optional |  | Mode: 1 - Classic mode, 2 - Legacy unified mode  
+tier | string | Optional | readOnly: true | Frequency limit level (For detailed frequency limit rules, see [Transaction ratio frequency limit](/docs/developers/apiv4/en/#rate-limit-based-on-fill-ratio))  
+ratio | string | Optional |  | Fill rate  
+main_ratio | string | Optional | readOnly: true | Total fill ratio of main account  
+updated_at | string | Optional | readOnly: true | Update time  
       
     
     {
-      "ip_whitelist": [
-        "string"
-      ],
-      "currency_pairs": [
-        "string"
-      ],
-      "user_id": 0,
-      "tier": 0,
-      "key": {
-        "mode": 0
-      },
-      "copy_trading_role": 0
+      "tier": "string",
+      "ratio": "string",
+      "main_ratio": "string",
+      "updated_at": "string"
     }
     
     
 
-##  DebitFee
+##  StpGroupUser
 
 Type | Constraints  
 ---|---  
-object | required: ["enabled"]  
+object |   
   
 **Properties**
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-enabled | boolean | Required |  | Whether GT fee deduction is enabled  
+user_id | integer(int64) | Optional |  | User ID  
+stp_id | integer(int64) | Optional | readOnly: true | STP Group ID  
+create_time | integer(int64) | Optional | readOnly: true | Created time  
       
     
     {
-      "enabled": true
+      "user_id": 0,
+      "stp_id": 0,
+      "create_time": 0
     }
     
     
@@ -1396,6 +1325,44 @@ create_time | integer(int64) | Optional | readOnly: true | Created time
       "name": "string",
       "creator_id": 0,
       "create_time": 0
+    }
+    
+    
+
+##  AddSTPGroupUsersRequest
+
+Type | Constraints  
+---|---  
+array |   
+  
+**items**
+
+Type | Constraints  
+---|---  
+integer(int64) |   
+      
+    
+    [
+      0
+    ]
+    
+    
+
+##  DebitFee
+
+Type | Constraints  
+---|---  
+object | required: ["enabled"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+enabled | boolean | Required |  | Whether GT fee deduction is enabled  
+      
+    
+    {
+      "enabled": true
     }
     
     
@@ -1537,7 +1504,11 @@ mode | integer(int32) | Optional |  | Mode: 1 - Classic mode, 2 - Legacy unified
     
     
 
-##  AccountRateLimit
+##  AccountDetail
+
+AccountDetail
+
+Account details
 
 Type | Constraints  
 ---|---  
@@ -1547,38 +1518,67 @@ object |
 
 Name | Type | Required | Constraints | Description  
 ---|---|---|---|---  
-tier | string | Optional | readOnly: true | Frequency limit level (For detailed frequency limit rules, see [Transaction ratio frequency limit](/docs/developers/apiv4/en/#rate-limit-based-on-fill-ratio))  
-ratio | string | Optional |  | Fill rate  
-main_ratio | string | Optional | readOnly: true | Total fill ratio of main account  
-updated_at | string | Optional | readOnly: true | Update time  
-      
-    
-    {
-      "tier": "string",
-      "ratio": "string",
-      "main_ratio": "string",
-      "updated_at": "string"
-    }
-    
-    
-
-##  StpGroupUser
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
+ip_whitelist | array | Optional |  | IP Whitelist  
+currency_pairs | array | Optional |  | Trading pair whitelist  
 user_id | integer(int64) | Optional |  | User ID  
-stp_id | integer(int64) | Optional | readOnly: true | STP Group ID  
-create_time | integer(int64) | Optional | readOnly: true | Created time  
+tier | integer(int64) | Optional |  | User VIP level  
+key | object | Optional |  | API Key details  
+copy_trading_role | integer(int32) | Optional |  | User role: 0 - Normal user 1 - Copy trading leader 2 - Copy trading follower 3 - Both leader and follower  
+  
+**ip_whitelist**
+
+IP Whitelist
+
+Type | Constraints  
+---|---  
+array |   
+  
+**ip_whitelist / items**
+
+Type | Constraints  
+---|---  
+string |   
+  
+**currency_pairs**
+
+Trading pair whitelist
+
+Type | Constraints  
+---|---  
+array |   
+  
+**currency_pairs / items**
+
+Type | Constraints  
+---|---  
+string |   
+  
+**key**
+
+API Key details
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+mode | integer(int32) | Optional |  | Mode: 1 - Classic mode, 2 - Legacy unified mode  
       
     
     {
+      "ip_whitelist": [
+        "string"
+      ],
+      "currency_pairs": [
+        "string"
+      ],
       "user_id": 0,
-      "stp_id": 0,
-      "create_time": 0
+      "tier": 0,
+      "key": {
+        "mode": 0
+      },
+      "copy_trading_role": 0
     }

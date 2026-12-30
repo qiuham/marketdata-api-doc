@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/Camera
 api_type: Guide
-updated_at: 2026-12-29 18:46:02.701120
+updated_at: 2026-12-30 18:44:46.025996
 ---
 
 # Camera

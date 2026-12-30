@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/websocket/public/Margin-Loan-Channel
 api_type: WebSocket
-updated_at: 2026-12-29 19:08:20.987583
+updated_at: 2026-12-30 19:07:01.458987
 ---
 
 # Margin Loan Channel

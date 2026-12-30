@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data-rest-api-get-futures-settlement-history
 anchor_id: public-data-rest-api-get-futures-settlement-history
 api_type: REST
-updated_at: 2026-12-29 19:05:47.997212
+updated_at: 2026-12-30 19:04:27.672233
 ---
 
 # Get futures settlement history

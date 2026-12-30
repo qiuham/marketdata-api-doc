@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/openapi.yaml'
-updated_at: 2026-12-29
+updated_at: 2026-12-30
 ---
 
 # openapi.yaml
@@ -21,7 +21,7 @@ Source: https://docs.kalshi.com/openapi.yaml
 openapi: 3.0.0
 info:
   title: Kalshi Trade API Manual Endpoints
-  version: 3.42.0
+  version: 3.43.0
   description: Manually defined OpenAPI spec for endpoints being migrated to spec-first approach
 
 servers:
@@ -1903,7 +1903,7 @@ paths:
       operationId: IntraExchangeInstanceTransfer
       summary: Intra Account Transfer
       description: |
-        Transfers your funds between exchange shards, or between your Predictions and Perps accounts. Transfers between the Predictions and Perps accounts are not available to FCM members or self-clearing members.
+        Transfers your funds between exchange shards, or between your Predictions and Perps accounts. Eligible self-clearing members can transfer whole cents between Predictions shard 0 and their USD futures settlement balance. Use the primary account on both sides and specify the amount in centicents, in multiples of 100.
 
         Subaccount-restricted API keys can only transfer between `event_contract` exchange indices, with `source_subaccount` and `destination_subaccount` both set to the key's subaccount.
 
@@ -3041,7 +3041,9 @@ paths:
       x-mint:
         content: |
           <Note>
-          A batch has 2 to 120 child RFQs drawn from at most 7 distinct legs.
+          A batch has at least 2 child RFQs, and up to 120 drawn from at most 7
+          distinct legs. The limits in force can be lower and can change at any
+          time; a batch above them gets 400 invalid_parameters.
           All combos must be on one exchange index. You can have at most 2 open RFQ
           batches (a batch being confirmed or executed no longer counts); with
           replace_existing, creating a batch closes your oldest open batch
@@ -10898,13 +10900,12 @@ components:
           x-go-type-skip-optional-pointer: true
         selected_markets:
           type: array
-          maxItems: 7
           items:
             $ref: '#/components/schemas/TickerPair'
-          description: Legs of the combo, at most 7, looked up or created in the request's mve_collection_ticker as POST /multivariate_event_collections/{collection_ticker} does.
+          description: Legs of the combo, up to 7, looked up or created in the request's mve_collection_ticker as POST /multivariate_event_collections/{collection_ticker} does.
           x-go-type-skip-optional-pointer: true
           x-oapi-codegen-extra-tags:
-            validate: omitempty,max=7,dive
+            validate: omitempty,max=8,dive
         contracts_fp:
           $ref: '#/components/schemas/FixedPointCount'
           nullable: true
@@ -10922,12 +10923,11 @@ components:
         children:
           type: array
           minItems: 2
-          maxItems: 120
           items:
             $ref: '#/components/schemas/CreateRFQBatchChild'
           description: The combos to request quotes on, one child RFQ each. Children must be distinct combos.
           x-oapi-codegen-extra-tags:
-            validate: required,min=2,max=120,dive
+            validate: required,min=2,max=247,dive
         mve_collection_ticker:
           type: string
           description: Collection in which children given by selected_markets are looked up or created. Required when any child uses selected_markets.
@@ -11098,12 +11098,11 @@ components:
         quotes:
           type: array
           minItems: 2
-          maxItems: 120
           items:
             $ref: '#/components/schemas/RFQBatchQuoteEntry'
           description: Prices for every child RFQ of the batch, one entry per child.
           x-oapi-codegen-extra-tags:
-            validate: required,min=2,max=120,dive
+            validate: required,min=2,max=247,dive
         rest_remainder:
           type: boolean
           description: Whether to rest the remainder of each child quote after execution
@@ -11226,12 +11225,11 @@ components:
         min_bids:
           type: array
           minItems: 2
-          maxItems: 120
           items:
             $ref: '#/components/schemas/RFQBatchAcceptLimit'
           description: Price protection, exactly one entry per child. A child whose best bid on the accepted side is now below its entry fails the accept.
           x-oapi-codegen-extra-tags:
-            validate: required,min=2,max=120,dive
+            validate: required,min=2,max=247,dive
         client_order_id:
           type: string
           description: Optional idempotency key. Retrying an accept with the same client_order_id returns the result of the accept that succeeded.

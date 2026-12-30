@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/changelog/index'
-updated_at: 2026-12-29
+updated_at: 2026-12-30
 ---
 
 # API Changelog
@@ -26,6 +26,12 @@ Predictions and Margin exchanges. Use the entry tags to filter by API
 surface (`REST`, `WebSocket`, `FIX`) or exchange (`Predictions`, `Margin`).
 FIX API changes, previously tracked on a separate page, now live here under
 the `FIX` tag.
+
+**January 7, 2027**
+
+Eligible self-clearing members can use `POST /portfolio/intra_exchange_instance_transfer`
+to move funds between Predictions shard 0 and their USD futures settlement balance.
+Use the primary account on both sides. Set `amount` in centicents, in multiples of 100.
 
 **December 31, 2026**
 
@@ -146,11 +152,26 @@ Cancellation notifications remain available.
 
 **December 31, 2026**
 
-You can request every combination of two or more legs from seven picks
-in one RFQ batch. Each child can include up to seven legs.
+An RFQ batch can now carry every combination of two or more legs from seven
+picks, and each child up to seven legs. The limits in force when you create a
+batch can be lower than 120 children and 7 distinct legs.
 
 Makers should handle up to 120 entries in a batch quote, including the FIX
 `NoBatchQuoteEntries<21043>` group. A REST acceptance can include up to 120 minimum bids.
+
+**December 31, 2026**
+
+The most children and distinct legs you can create an RFQ batch with can now
+change at any time, without a release. They can be lower than the 120 children
+and 7 distinct legs makers should be ready to quote.
+
+Creating a batch above a limit in force returns `400 invalid_parameters`. A batch that
+already exists is not affected.
+
+The OpenAPI schemas no longer set `maxItems` on `children`,
+`selected_markets`, `quotes` or `min_bids`, so SDKs generated from them do not
+enforce the limits. Makers should size a batch quote, including the FIX
+`NoBatchQuoteEntries<21043>` group, from the children the batch has.
 
 **December 31, 2026**
 

@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/websocket/private/Fill-Channel
 api_type: WebSocket
-updated_at: 2026-12-29 19:08:15.080949
+updated_at: 2026-12-30 19:06:55.519926
 ---
 
 # Fill Channel
@@ -12,7 +12,9 @@ Push real-time fill data.
 
 Push rules:
 1. No push on first-time subscription
-2. Push when spot/leveraged/futures orders are filled
+2. Push when spot, margin, futures, or stock option orders are filled
+
+For [stock options](/docs/catalog/stock-option), use the same subscription and identify events by `category=stock-option`. `buy`/`open` opens a long position and `sell`/`close` closes it. Each fill triggers one update. Exercise and expiration settlement do not trigger fills. `execValue` in USD equals `execPrice` × contract multiplier × `execQty` (contracts). `execPnl` is zero for opening fills. Fees are charged in USDT.
 
 <div className="api-aligning">
 
@@ -123,7 +125,7 @@ Push rules:
 | &gt; topic         | String             | Topic <br/>`fill` fill                                                                                                                                                       |
 | action             | String             | Action <br/>`snapshot` Full data                                                                                                           |
 | data               | List&lt;Object&gt; | Subscribed data                                                                                                                                                              |
-| &gt; category      | String             | Product type <br/> `spot` Spot trading <br/> `margin` Margin trading <br/> `usdt-futures` USDT futures <br/> `coin-futures` Coin-M futures <br/> `usdc-futures` USDC futures |
+| &gt; category      | String             | Product type <br/> `spot` Spot trading <br/> `margin` Margin trading <br/> `usdt-futures` USDT futures <br/> `coin-futures` Coin-M futures <br/> `usdc-futures` USDC futures<br/>`stock-option` Stock options |
 | &gt; orderId       | String             | Order ID                                                                                                                                                                     |
 | &gt; clientOid     | String             | Client Order ID                                                                                                                                                              |
 | &gt; execId        | String             | Fill ID                                                                                                                                                                      |
@@ -158,7 +160,9 @@ Push rules:
 
 推送规则：
 1. 首次订阅不推送
-2. 统一账户现货/杠杆/合约委托单成交,推送
+2. 统一账户现货/杠杆/合约/股票期权委托单成交,推送
+
+[股票期权](/zh-CN/docs/catalog/stock-option)沿用原订阅参数，通过 `category=stock-option` 识别期权推送。`buy`/`open` 表示买入开仓，`sell`/`close` 表示卖出平仓。每笔成交推送一次，行权及到期结算不推送。`execValue`（USD）= `execPrice` × 合约乘数 × `execQty`（张），开仓成交的 `execPnl` 为 `0`。手续费以 USDT 扣除。
 
 <div className="api-aligning">
 
@@ -269,7 +273,7 @@ Push rules:
 | &gt; topic        | String             | 频道名<br/>`fill`成交频道                                                                                            |
 | action            | String             | 推送数据动作<br/>`snapshot`全量                                                                                       |
 | data              | List&lt;Object&gt; | 订阅的数据                                                                                                         |
-| &gt; category     | String             | 业务线 <br/>`spot`现货交易<br/>`margin` 杠杆交易<br/> `usdt-futures` U本位合约<br/>`coin-futures` 币本位合约 <br/>`usdc-futures` USDC合约 |
+| &gt; category     | String             | 业务线 <br/>`spot`现货交易<br/>`margin` 杠杆交易<br/> `usdt-futures` U本位合约<br/>`coin-futures` 币本位合约 <br/>`usdc-futures` USDC合约<br/>`stock-option` 股票期权 |
 | &gt; orderId      | String             | 订单ID                                                                                                          |
 | &gt; clientOid    | String             | 客户端订单ID                                                                                                       |
 | &gt; execId       | String             | 成交ID                                                                                                          |

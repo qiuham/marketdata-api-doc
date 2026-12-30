@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/cfd-account
 api_type: REST
-updated_at: 2026-12-29 19:08:31.152614
+updated_at: 2026-12-30 19:07:11.390129
 ---
 
 # CFD Account

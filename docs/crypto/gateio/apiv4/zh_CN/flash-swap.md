@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN/flash-swap
 api_type: REST
-updated_at: 2026-12-29 19:04:18.343054
+updated_at: 2026-12-30 19:02:58.933835
 ---
 
 # Flash_swap
@@ -868,6 +868,35 @@ message | string | Required |  | 错误信息
 
 #  模型
 
+##  FlashSwapOrderRequest
+
+创建闪兑订单参数
+
+类型 | 约束  
+---|---  
+object | required: ["preview_id","sell_currency","sell_amount","buy_currency","buy_amount"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+preview_id | string | Required |  | 预览结果id  
+sell_currency | string | Required |  | 卖出的资产名称，根据接口`查询支持闪兑的所有交易对列表 GET /flash_swap/currency_pairs`获取  
+sell_amount | string | Required |  | 卖出的资产数量(根据预览结果)  
+buy_currency | string | Required |  | 买入的资产名称，根据接口`查询支持闪兑的所有交易对列表 GET /flash_swap/currency_pairs`获取  
+buy_amount | string | Required |  | 买入的资产数量(根据预览结果)  
+      
+    
+    {
+      "preview_id": "string",
+      "sell_currency": "string",
+      "sell_amount": "string",
+      "buy_currency": "string",
+      "buy_amount": "string"
+    }
+    
+    
+
 ##  FlashSwapPreviewRequest
 
 创建闪兑订单参数
@@ -895,6 +924,79 @@ buy_amount | string | Optional |  | 买入的资产数量，
       "sell_amount": "string",
       "buy_currency": "string",
       "buy_amount": "string"
+    }
+    
+    
+
+##  FlashSwapCurrencyPair
+
+查询闪兑的交易对列表
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+currency_pair | string | Optional | readOnly: true | 交易对 ， `BTC_USDT` 表示卖`BTC`买`USDT`  
+sell_currency | string | Optional | readOnly: true | 卖出币种  
+buy_currency | string | Optional | readOnly: true | 买入币种  
+sell_min_amount | string | Optional | readOnly: true | 卖出最小数量  
+sell_max_amount | string | Optional | readOnly: true | 卖出最大数量  
+buy_min_amount | string | Optional | readOnly: true | 买入最小数量  
+buy_max_amount | string | Optional | readOnly: true | 买入最大数量  
+      
+    
+    {
+      "currency_pair": "string",
+      "sell_currency": "BTC",
+      "buy_currency": "USDT",
+      "sell_min_amount": "0.00001",
+      "sell_max_amount": "100",
+      "buy_min_amount": "10",
+      "buy_max_amount": "10000000"
+    }
+    
+    
+
+##  FlashSwapOrder
+
+闪兑订单
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+id | integer(int64) | Optional | readOnly: true | 闪兑订单id  
+create_time | integer(int64) | Optional | readOnly: true | 订单创建时间，毫秒精度  
+user_id | integer(int64) | Optional | readOnly: true | 用户id  
+sell_currency | string | Optional | readOnly: true | 卖出的资产名称  
+sell_amount | string | Optional | readOnly: true | 卖出的资产数量  
+buy_currency | string | Optional | readOnly: true | 买入的资产名称  
+buy_amount | string | Optional | readOnly: true | 买入的资产数量  
+price | string | Optional | readOnly: true | 价格  
+status | integer | Optional | readOnly: true | 闪兑订单状态  
+  
+\- `1`: 成功  
+\- `2`: 失败  
+      
+    
+    {
+      "id": 0,
+      "create_time": 0,
+      "user_id": 0,
+      "sell_currency": "string",
+      "sell_amount": "string",
+      "buy_currency": "string",
+      "buy_amount": "string",
+      "price": "string",
+      "status": 0
     }
     
     
@@ -950,9 +1052,32 @@ FlashSwapV1CurrencyPair | required: ["market","sell_asset","sell_min_amount","se
     
     
 
-##  FlashSwapOrder
+##  FlashSwapErrorResponse
 
-闪兑订单
+FlashSwapErrorResponse
+
+类型 | 约束  
+---|---  
+object | required: ["code","message"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+code | integer | Required |  | 错误码  
+message | string | Required |  | 错误信息  
+      
+    
+    {
+      "code": 0,
+      "message": "string"
+    }
+    
+    
+
+##  FlashSwapOrderPreview
+
+闪兑订单预览
 
 类型 | 约束  
 ---|---  
@@ -962,30 +1087,23 @@ object |
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-id | integer(int64) | Optional | readOnly: true | 闪兑订单id  
-create_time | integer(int64) | Optional | readOnly: true | 订单创建时间，毫秒精度  
-user_id | integer(int64) | Optional | readOnly: true | 用户id  
-sell_currency | string | Optional | readOnly: true | 卖出的资产名称  
-sell_amount | string | Optional | readOnly: true | 卖出的资产数量  
-buy_currency | string | Optional | readOnly: true | 买入的资产名称  
-buy_amount | string | Optional | readOnly: true | 买入的资产数量  
-price | string | Optional | readOnly: true | 价格  
-status | integer | Optional | readOnly: true | 闪兑订单状态  
-  
-\- `1`: 成功  
-\- `2`: 失败  
+preview_id | string | Optional |  | 预览结果id  
+sell_currency | string | Optional |  | 卖出的资产名称，  
+根据接口`查询支持闪兑的货币列表 GET /flash_swap/currencies`获取  
+sell_amount | string | Optional |  | 卖出的资产数量  
+buy_currency | string | Optional |  | 买入的资产名称，  
+根据接口`查询支持闪兑的货币列表 GET /flash_swap/currencies`获取  
+buy_amount | string | Optional |  | 买入的资产数量  
+price | string | Optional |  | 价格  
       
     
     {
-      "id": 0,
-      "create_time": 0,
-      "user_id": 0,
+      "preview_id": "string",
       "sell_currency": "string",
       "sell_amount": "string",
       "buy_currency": "string",
       "buy_amount": "string",
-      "price": "string",
-      "status": 0
+      "price": "string"
     }
     
     
@@ -1021,122 +1139,4 @@ buy_max_amount | string | Required | readOnly: true | 买入最大数量
       "buy_asset": "string",
       "buy_min_amount": "string",
       "buy_max_amount": "string"
-    }
-    
-    
-
-##  FlashSwapOrderRequest
-
-创建闪兑订单参数
-
-类型 | 约束  
----|---  
-object | required: ["preview_id","sell_currency","sell_amount","buy_currency","buy_amount"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-preview_id | string | Required |  | 预览结果id  
-sell_currency | string | Required |  | 卖出的资产名称，根据接口`查询支持闪兑的所有交易对列表 GET /flash_swap/currency_pairs`获取  
-sell_amount | string | Required |  | 卖出的资产数量(根据预览结果)  
-buy_currency | string | Required |  | 买入的资产名称，根据接口`查询支持闪兑的所有交易对列表 GET /flash_swap/currency_pairs`获取  
-buy_amount | string | Required |  | 买入的资产数量(根据预览结果)  
-      
-    
-    {
-      "preview_id": "string",
-      "sell_currency": "string",
-      "sell_amount": "string",
-      "buy_currency": "string",
-      "buy_amount": "string"
-    }
-    
-    
-
-##  FlashSwapErrorResponse
-
-FlashSwapErrorResponse
-
-类型 | 约束  
----|---  
-object | required: ["code","message"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-code | integer | Required |  | 错误码  
-message | string | Required |  | 错误信息  
-      
-    
-    {
-      "code": 0,
-      "message": "string"
-    }
-    
-    
-
-##  FlashSwapCurrencyPair
-
-查询闪兑的交易对列表
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-currency_pair | string | Optional | readOnly: true | 交易对 ， `BTC_USDT` 表示卖`BTC`买`USDT`  
-sell_currency | string | Optional | readOnly: true | 卖出币种  
-buy_currency | string | Optional | readOnly: true | 买入币种  
-sell_min_amount | string | Optional | readOnly: true | 卖出最小数量  
-sell_max_amount | string | Optional | readOnly: true | 卖出最大数量  
-buy_min_amount | string | Optional | readOnly: true | 买入最小数量  
-buy_max_amount | string | Optional | readOnly: true | 买入最大数量  
-      
-    
-    {
-      "currency_pair": "string",
-      "sell_currency": "BTC",
-      "buy_currency": "USDT",
-      "sell_min_amount": "0.00001",
-      "sell_max_amount": "100",
-      "buy_min_amount": "10",
-      "buy_max_amount": "10000000"
-    }
-    
-    
-
-##  FlashSwapOrderPreview
-
-闪兑订单预览
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-preview_id | string | Optional |  | 预览结果id  
-sell_currency | string | Optional |  | 卖出的资产名称，  
-根据接口`查询支持闪兑的货币列表 GET /flash_swap/currencies`获取  
-sell_amount | string | Optional |  | 卖出的资产数量  
-buy_currency | string | Optional |  | 买入的资产名称，  
-根据接口`查询支持闪兑的货币列表 GET /flash_swap/currencies`获取  
-buy_amount | string | Optional |  | 买入的资产数量  
-price | string | Optional |  | 价格  
-      
-    
-    {
-      "preview_id": "string",
-      "sell_currency": "string",
-      "sell_amount": "string",
-      "buy_currency": "string",
-      "buy_amount": "string",
-      "price": "string"
     }

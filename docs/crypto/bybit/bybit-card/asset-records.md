@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/bybit-card/asset-records
 api_type: REST
-updated_at: 2026-12-29 18:57:03.204197
+updated_at: 2026-12-30 18:55:43.643533
 ---
 
 # Query Asset Records

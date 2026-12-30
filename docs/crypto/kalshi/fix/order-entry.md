@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/fix/order-entry'
-updated_at: 2026-12-29
+updated_at: 2026-12-30
 ---
 
 # Order Entry
@@ -388,7 +388,9 @@ Response to mass cancel request.
 
 > [!NOTE]
 >
-> The report acknowledges the request. Individual ExecutionReports will follow for each canceled order.
+> The Mass Cancel Report acknowledges the request. Each canceled order also generates an Execution Report (`35=8`). For a session-wide cancel (`530=6`), these reports can arrive before or after the Mass Cancel Report.
+>
+> Each exchange index processes the request independently. An order still in flight can arrive after the cancel. If you lose the connection before receiving confirmation, reconcile your resting orders before resuming trading.
 
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

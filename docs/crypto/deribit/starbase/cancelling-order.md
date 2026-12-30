@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/cancelling-order
 api_type: Starbase
-updated_at: 2026-12-29 19:06:52.995740
+updated_at: 2026-12-30 19:05:34.492225
 ---
 
 # Cancelling an Order

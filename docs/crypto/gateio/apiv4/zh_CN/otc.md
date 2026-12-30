@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN/otc
 api_type: REST
-updated_at: 2026-12-29 19:04:30.334129
+updated_at: 2026-12-30 19:03:10.056713
 ---
 
 # OTC
@@ -2626,10 +2626,10 @@ WARNING
           "channel_memo": "string",
           "reject_reason": "string",
           "supplement_reject_reason": "string",
-          "approved_at": "2026-12-29T10:17:28Z",
-          "first_approved_at": "2026-12-29T10:17:28Z",
-          "cooling_off_expire_at": "2026-12-29T10:17:28Z",
-          "deadline_at": "2026-12-29T10:17:28Z",
+          "approved_at": "2026-12-30T03:21:05Z",
+          "first_approved_at": "2026-12-30T03:21:05Z",
+          "cooling_off_expire_at": "2026-12-30T03:21:05Z",
+          "deadline_at": "2026-12-30T03:21:05Z",
           "cooling_off_remaining_seconds": 0,
           "can_order": true,
           "can_delete": true,
@@ -5313,10 +5313,10 @@ WARNING
         "channel_memo": "string",
         "reject_reason": "string",
         "supplement_reject_reason": "string",
-        "approved_at": "2026-12-29T10:17:28Z",
-        "first_approved_at": "2026-12-29T10:17:28Z",
-        "cooling_off_expire_at": "2026-12-29T10:17:28Z",
-        "deadline_at": "2026-12-29T10:17:28Z",
+        "approved_at": "2026-12-30T03:21:05Z",
+        "first_approved_at": "2026-12-30T03:21:05Z",
+        "cooling_off_expire_at": "2026-12-30T03:21:05Z",
+        "deadline_at": "2026-12-30T03:21:05Z",
         "cooling_off_remaining_seconds": 0,
         "can_order": true,
         "can_delete": true,
@@ -7997,9 +7997,9 @@ WARNING
 
 #  模型
 
-##  OtcBankSupplementSummaryResponse
+##  OtcBankRequirementsResponse
 
-OtcBankSupplementSummaryResponse
+OtcBankRequirementsResponse
 
 类型 | 约束  
 ---|---  
@@ -8011,28 +8011,172 @@ object | required: ["code","message","data"]
 ---|---|---|---|---  
 code | integer | Required |  | 0=业务成功；非 0=业务失败，须先判断 code  
 message | string | Required |  | 当前语言提示  
-data | OtcBankSupplementSummaryData | Required |  |   
+data | OtcBankRequirementsData | Required |  | 传 bank_id 时可返回 bank。历史 funds_statement 回显在 additional，已提交的同类资料优先，包括空数组。  
 timestamp | integer | Optional |  | 兼容接口可返回的时间戳；新增查询不保证返回  
   
 **data**
 
-OtcBankSupplementSummaryData
+OtcBankRequirementsData
+
+传 bank_id 时可返回 bank。历史 funds_statement 回显在 additional，已提交的同类资料优先，包括空数组。
 
 类型 | 约束  
 ---|---  
-OtcBankSupplementSummaryData |   
+OtcBankRequirementsData |   
       
     
     {
       "code": 0,
-      "message": "success",
+      "message": "string",
       "data": {
-        "has_pending": true,
-        "count": 1,
-        "pending_count": 1,
-        "deadline_at": "2027-01-31T00:00:00Z",
-        "update_url": "https://example.invalid/otc/bank"
-      }
+        "user_type": "personal",
+        "quota": {
+          "owner_uid": "string",
+          "total_limit": 0,
+          "total_occupied_count": 0,
+          "active_limit": 0,
+          "active_count": 0,
+          "total_remaining": 0,
+          "active_remaining": 0
+        },
+        "items": [
+          {}
+        ],
+        "is_same_name_account": 0,
+        "material_rule_version": "string",
+        "skip_material_page": true,
+        "material_reuse": {
+          "available": true,
+          "source_bank_id": "1001"
+        },
+        "agreement": {
+          "version": "string",
+          "title": "string",
+          "content": [],
+          "requires_confirmation": true,
+          "pending_dependencies": []
+        },
+        "readiness": {
+          "kyc": true,
+          "material_rules": true
+        },
+        "pending_dependencies": [
+          "string"
+        ],
+        "kyc_pending_items": [
+          "string"
+        ],
+        "bank": {
+          "bank_id": "1001",
+          "current_bank_id": "1001",
+          "bank_account_name": "string",
+          "bank_name": "string",
+          "bank_country": "string",
+          "bank_country_name": "string",
+          "bank_address": "string",
+          "iban": "string",
+          "iban_masked": "string",
+          "swift": "string",
+          "remittance_line_number": "string",
+          "agent_bank_name": "string",
+          "agent_bank_swift": "string",
+          "status": 1,
+          "is_default": 0,
+          "is_same_name_account": 0,
+          "is_corporate": 0,
+          "compliance_status": "pending",
+          "channel_status": "pending",
+          "channel_pending_reason": "to_authenticate",
+          "supplement_status": "none",
+          "review_version": 0,
+          "submission_version": 0,
+          "allowed_actions": [],
+          "binding_reason": "string",
+          "withdrawal_relationship": "string",
+          "bank_materials": {},
+          "quota": {},
+          "original_bank_id": "1001",
+          "active_supplement_bank_id": "1001",
+          "replaced_by_bank_id": "1001",
+          "compliance_memo": "string",
+          "channel_memo": "string",
+          "reject_reason": "string",
+          "supplement_reject_reason": "string",
+          "approved_at": "2026-12-30T03:21:05Z",
+          "first_approved_at": "2026-12-30T03:21:05Z",
+          "cooling_off_expire_at": "2026-12-30T03:21:05Z",
+          "deadline_at": "2026-12-30T03:21:05Z",
+          "cooling_off_remaining_seconds": 0,
+          "can_order": true,
+          "can_delete": true,
+          "activation_pending": true,
+          "supplement_overdue": true,
+          "activation_block_reason": "string",
+          "trade_block_reason": "string",
+          "supplement_source": "none",
+          "lifecycle_reject_reason": "supplement_expired"
+        },
+        "error_key": "string",
+        "message_key": "string",
+        "message_params": {
+          "limit": 1
+        },
+        "limit": 0,
+        "add_bank_permission": {
+          "can_add_bank": true,
+          "block_reason": "BANK_LIMIT_TOTAL_REACHED",
+          "message_key": "string",
+          "message_params": {}
+        },
+        "errors": {
+          "property1": "string",
+          "property2": "string"
+        },
+        "current_bank_id": "1001"
+      },
+      "timestamp": 0
+    }
+    
+    
+
+##  OtcOrderCreateResponse
+
+OtcOrderCreateResponse
+
+类型 | 约束  
+---|---  
+object | required: ["code","message","timestamp"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+code | integer | Required |  | 业务码，0 表示成功  
+message | string | Required |  | 提示信息  
+data | OtcOrderCreateData | Optional | required: ["order_id"] | 法币订单创建结果  
+timestamp | integer | Required |  | 服务端秒级时间戳  
+  
+**data**
+
+OtcOrderCreateData
+
+法币订单创建结果
+
+类型 | 约束  
+---|---  
+OtcOrderCreateData | required: ["order_id"]  
+      
+    
+    {
+      "code": 0,
+      "message": "string",
+      "data": {
+        "order_id": 0,
+        "merchant_order_id": "string",
+        "status": "string",
+        "client_order_id": "string"
+      },
+      "timestamp": 0
     }
     
     
@@ -8230,637 +8374,7 @@ OtcBankQuota |
     
     
 
-##  OtcStableCoinOrderListResponse
-
-OtcStableCoinOrderListResponse
-
-类型 | 约束  
----|---  
-object | required: ["code","message","data"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-code | integer | Required |  |   
-message | string | Required |  |   
-data | object | Required | required: ["total","page_size","page_number","total_page","lists"] |   
-  
-**data**
-
-OtcStableCoinOrderListResult
-
-类型 | 约束  
----|---  
-object | required: ["total","page_size","page_number","total_page","lists"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-total | integer | Required |  |   
-page_size | integer | Required |  |   
-page_number | integer | Required |  |   
-total_page | integer | Required |  |   
-lists | array | Required |  |   
-  
-**data / lists**
-
-类型 | 约束  
----|---  
-array |   
-  
-**data / lists / items**
-
-OtcStableCoinOrderListItem
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-id | integer | Optional |  | 订单ID  
-trade_no | string | Optional |  | 交易流水号  
-pay_coin | string | Optional |  | 支付币种  
-pay_icon | string | Optional |  | 支付币种图标  
-pay_amount | string | Optional |  | 支付金额  
-get_coin | string | Optional |  | 获得币种  
-get_icon | string | Optional |  | 获得币种图标  
-get_amount | string | Optional |  | 获得金额  
-rate | string | Optional |  | 汇率  
-rate_reci | string | Optional |  | 汇率倒数  
-status | string | Optional |  | PROCESSING 进行中/ DONE 完成 / FAILED失败  
-create_timest | integer | Optional |  | 创建时间戳  
-create_time | string | Optional |  | 创建时间  
-      
-    
-    {
-      "code": 0,
-      "message": "string",
-      "data": {
-        "total": 0,
-        "page_size": 0,
-        "page_number": 0,
-        "total_page": 0,
-        "lists": [
-          {}
-        ]
-      }
-    }
-    
-    
-
-##  OtcActionResponse
-
-OtcActionResponse
-
-类型 | 约束  
----|---  
-object | required: ["code","message","timestamp"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-code | integer | Required |  |   
-message | string | Required |  |   
-timestamp | integer | Required |  |   
-      
-    
-    {
-      "code": 0,
-      "message": "string",
-      "timestamp": 0
-    }
-    
-    
-
-##  OtcQuoteResponse
-
-OtcQuoteResponse
-
-类型 | 约束  
----|---  
-object | required: ["code","message","data","timestamp"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-code | integer | Required |  |   
-message | string | Required |  |   
-data | object | Required | required: ["type","pay_coin","get_coin","pay_amount","get_amount","rate","rate_reci","promotion_code","side","order_type","quote_token"] |   
-timestamp | integer | Required |  | 服务端秒级时间戳  
-  
-**data**
-
-OtcQuoteResult
-
-类型 | 约束  
----|---  
-object | required: ["type","pay_coin","get_coin","pay_amount","get_amount","rate","rate_reci","promotion_code","side","order_type","quote_token"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-type | string | Required |  | BUY 入金 SELL 出金  
-pay_coin | string | Required |  | 支付币种  
-get_coin | string | Required |  | 兑换币种  
-pay_amount | string | Required |  | 支付金额  
-get_amount | string | Required |  | 兑换金额  
-rate | string | Required |  | 汇率  
-rate_reci | string | Required |  | 汇率倒数  
-promotion_code | string | Required |  | 优惠码  
-side | string | Required |  | 询价方式  
-order_type | string | Required |  | 订单类型 FIAT 法币 /STABLE 稳定币  
-quote_token | string | Required |  | 下单时需要用到的询价token  
-validity_period | string | Optional |  | 报价有效期（秒）  
-refresh_limit | integer | Optional |  | 报价刷新次数限制  
-refresh_limit_msg | string | Optional |  | 刷新限制提示文案  
-      
-    
-    {
-      "code": 0,
-      "message": "string",
-      "data": {
-        "type": "string",
-        "pay_coin": "string",
-        "get_coin": "string",
-        "pay_amount": "string",
-        "get_amount": "string",
-        "rate": "string",
-        "rate_reci": "string",
-        "promotion_code": "string",
-        "side": "string",
-        "order_type": "string",
-        "quote_token": "string",
-        "validity_period": "string",
-        "refresh_limit": 0,
-        "refresh_limit_msg": "string"
-      },
-      "timestamp": 0
-    }
-    
-    
-
-##  OtcBankSupplementChecklistResponse
-
-OtcBankSupplementChecklistResponse
-
-类型 | 约束  
----|---  
-object | required: ["code","message","data"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-code | integer | Required |  |   
-message | string | Required |  |   
-data | object | Required | required: ["user_type","items"] |   
-timestamp | integer | Optional |  |   
-  
-**data**
-
-类型 | 约束  
----|---  
-object | required: ["user_type","items"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-user_type | string | Required | enum: ["personal","enterprise"] | personal=个人；enterprise=企业  
-items | array | Required |  |   
-quota | OtcBankQuota | Optional |  | 默认个人累计 10、同时 5；企业累计 40、同时 20，实际以上限配置为准。合法存量补提沿原逻辑组，不新增累计占用。  
-is_same_name_account | integer|null | Optional | enum: [0,1]  
-nullable: true | 0=非同名；1=同名；null=尚无户名上下文  
-material_rule_version | string|null | Optional | nullable: true | 当前材料规则版本；占位版本不代表最终可提交  
-skip_material_page | boolean | Optional |  | 是否可跳过材料填写。企业非同名卡即使复用材料，仍需填写两项说明，此值为 false。  
-material_reuse | OtcBankMaterialReuse | Optional |  |   
-agreement | OtcBankAgreement | Optional |  |   
-readiness | OtcBankReadiness | Optional |  |   
-pending_dependencies | array | Optional |  | 未就绪依赖；items=[] 不代表无需材料  
-kyc_pending_items | array | Optional |  | 新增 KYC 依赖占位，不改变 API 新绑的地址证明及活体豁免  
-bank | OtcBankComplianceDetail | Optional | required: ["bank_id","status"] |   
-error_key | string | Optional |  | 业务错误标识  
-message_key | string | Optional |  | 多语言文案键  
-message_params | OtcBankMessageParams | Optional |  |   
-limit | integer | Optional |  | 实际限制数量  
-add_bank_permission | OtcBankAddPermission | Optional |  |   
-errors | object | Optional |  | 字段路径到错误说明，例如 bank_materials.bank_statement.0.key  
-current_bank_id | string | Optional | pattern: "^[1-9][0-9]*$" | 银行卡 ID，十进制字符串  
-supplement_type | string | Optional | enum: ["material_supplement","compliance_supplement"] | material_supplement=普通补件；compliance_supplement=存量卡合规补提。省略时默认普通补件，但原卡服务端补提标记为 1 或 2 时自动进入合规补提。  
-  
-**data / items**
-
-类型 | 约束  
----|---  
-array |   
-  
-**data / items / items**
-
-待补充资料项
-
-类型 | 约束  
----|---  
-OtcBankSupplementChecklistItem |   
-  
-**data / quota**
-
-OtcBankQuota
-
-默认个人累计 10、同时 5；企业累计 40、同时 20，实际以上限配置为准。合法存量补提沿原逻辑组，不新增累计占用。
-
-类型 | 约束  
----|---  
-OtcBankQuota |   
-  
-**data / material_reuse**
-
-OtcBankMaterialReuse
-
-类型 | 约束  
----|---  
-OtcBankMaterialReuse |   
-  
-**data / agreement**
-
-OtcBankAgreement
-
-类型 | 约束  
----|---  
-OtcBankAgreement |   
-  
-**data / readiness**
-
-OtcBankReadiness
-
-类型 | 约束  
----|---  
-OtcBankReadiness |   
-  
-**data / pending_dependencies**
-
-未就绪依赖；items=[] 不代表无需材料
-
-类型 | 约束  
----|---  
-array |   
-  
-**data / pending_dependencies / items**
-
-类型 | 约束  
----|---  
-string |   
-  
-**data / kyc_pending_items**
-
-新增 KYC 依赖占位，不改变 API 新绑的地址证明及活体豁免
-
-类型 | 约束  
----|---  
-array |   
-  
-**data / kyc_pending_items / items**
-
-类型 | 约束  
----|---  
-string |   
-  
-**data / bank**
-
-OtcBankComplianceDetail
-
-类型 | 约束  
----|---  
-OtcBankComplianceDetail | required: ["bank_id","status"]  
-  
-**data / message_params**
-
-OtcBankMessageParams
-
-类型 | 约束  
----|---  
-OtcBankMessageParams |   
-  
-**data / add_bank_permission**
-
-OtcBankAddPermission
-
-类型 | 约束  
----|---  
-OtcBankAddPermission |   
-  
-**data / errors**
-
-字段路径到错误说明，例如 bank_materials.bank_statement.0.key
-
-类型 | 约束  
----|---  
-object |   
-  
-**data / errors / additionalProperties**
-
-类型 | 约束  
----|---  
-string |   
-      
-    
-    {
-      "code": 0,
-      "message": "string",
-      "data": {
-        "user_type": "personal",
-        "items": [
-          {}
-        ],
-        "quota": {
-          "owner_uid": "string",
-          "total_limit": 0,
-          "total_occupied_count": 0,
-          "active_limit": 0,
-          "active_count": 0,
-          "total_remaining": 0,
-          "active_remaining": 0
-        },
-        "is_same_name_account": 0,
-        "material_rule_version": "string",
-        "skip_material_page": true,
-        "material_reuse": {
-          "available": true,
-          "source_bank_id": "1001"
-        },
-        "agreement": {
-          "version": "string",
-          "title": "string",
-          "content": [],
-          "requires_confirmation": true,
-          "pending_dependencies": []
-        },
-        "readiness": {
-          "kyc": true,
-          "material_rules": true
-        },
-        "pending_dependencies": [
-          "string"
-        ],
-        "kyc_pending_items": [
-          "string"
-        ],
-        "bank": {
-          "bank_id": "1001",
-          "current_bank_id": "1001",
-          "bank_account_name": "string",
-          "bank_name": "string",
-          "bank_country": "string",
-          "bank_country_name": "string",
-          "bank_address": "string",
-          "iban": "string",
-          "iban_masked": "string",
-          "swift": "string",
-          "remittance_line_number": "string",
-          "agent_bank_name": "string",
-          "agent_bank_swift": "string",
-          "status": 1,
-          "is_default": 0,
-          "is_same_name_account": 0,
-          "is_corporate": 0,
-          "compliance_status": "pending",
-          "channel_status": "pending",
-          "channel_pending_reason": "to_authenticate",
-          "supplement_status": "none",
-          "review_version": 0,
-          "submission_version": 0,
-          "allowed_actions": [],
-          "binding_reason": "string",
-          "withdrawal_relationship": "string",
-          "bank_materials": {},
-          "quota": {},
-          "original_bank_id": "1001",
-          "active_supplement_bank_id": "1001",
-          "replaced_by_bank_id": "1001",
-          "compliance_memo": "string",
-          "channel_memo": "string",
-          "reject_reason": "string",
-          "supplement_reject_reason": "string",
-          "approved_at": "2026-12-29T10:17:28Z",
-          "first_approved_at": "2026-12-29T10:17:28Z",
-          "cooling_off_expire_at": "2026-12-29T10:17:28Z",
-          "deadline_at": "2026-12-29T10:17:28Z",
-          "cooling_off_remaining_seconds": 0,
-          "can_order": true,
-          "can_delete": true,
-          "activation_pending": true,
-          "supplement_overdue": true,
-          "activation_block_reason": "string",
-          "trade_block_reason": "string",
-          "supplement_source": "none",
-          "lifecycle_reject_reason": "supplement_expired"
-        },
-        "error_key": "string",
-        "message_key": "string",
-        "message_params": {
-          "limit": 1
-        },
-        "limit": 0,
-        "add_bank_permission": {
-          "can_add_bank": true,
-          "block_reason": "BANK_LIMIT_TOTAL_REACHED",
-          "message_key": "string",
-          "message_params": {}
-        },
-        "errors": {
-          "property1": "string",
-          "property2": "string"
-        },
-        "current_bank_id": "1001",
-        "supplement_type": "material_supplement"
-      },
-      "timestamp": 0
-    }
-    
-    
-
-##  OtcBankSupplementRequest
-
-OtcBankSupplementRequest
-
-仅补资料，银行基础信息只读；必须省略户名、IBAN 和其他银行字段。
-
-类型 | 约束  
----|---  
-object | required: ["original_bank_id","request_id"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-original_bank_id | string | Required | pattern: "^[1-9][0-9]*$" | 当前原卡 ID，不是被拒绝子申请 ID  
-request_id | string | Required | minLength: 1  
-maxLength: 64 | 动作幂等键；同键同载荷重放，不同载荷冲突  
-material_schema_version | integer | Optional | enum: [2] | 2=分类材料协议  
-bank_materials | OtcBankMaterials | Optional | additionalProperties: false | 分类文件集合。提交时每类最多 5 份，每份 1-10485760 字节；JPEG、PNG、PDF。省略分类保留授权材料，[] 清空该类，非空数组完整替换；必填分类清空且无有效替代会拒绝。回显有文件不等于允许跨卡复用。  
-binding_reason | string | Optional | maxLength: 500 | 绑卡原因；企业非同名卡固定必填，其他场景按材料规则。UTF-8 字符串，最多 500 字符；必填时省略、空串或纯空白返回 71100100/data.errors.binding_reason。  
-withdrawal_relationship | string | Optional | maxLength: 500 | 出金关系说明；企业非同名卡固定必填，其他场景按材料规则。UTF-8 字符串，最多 500 字符；必填时省略、空串或纯空白返回 71100100/data.errors.withdrawal_relationship。  
-agreement_version | string | Optional | maxLength: 64 | 仅 requires_confirmation=true 时传 agreement.version  
-agreement_accepted | boolean | Optional |  | 仅需确认且用户明确同意后传 true，否则省略  
-  
-**bank_materials**
-
-OtcBankMaterials
-
-分类文件集合。提交时每类最多 5 份，每份 1-10485760 字节；JPEG、PNG、PDF。省略分类保留授权材料，[] 清空该类，非空数组完整替换；必填分类清空且无有效替代会拒绝。回显有文件不等于允许跨卡复用。
-
-类型 | 约束  
----|---  
-OtcBankMaterials | additionalProperties: false  
-      
-    
-    {
-      "original_bank_id": "1001",
-      "request_id": "string",
-      "material_schema_version": 2,
-      "bank_materials": {
-        "proof_account_opening": [
-          {}
-        ],
-        "bank_statement": [
-          {}
-        ],
-        "address_proof": [
-          {}
-        ],
-        "certificate": [
-          {}
-        ],
-        "hk_incorporation_certificate": [
-          {}
-        ],
-        "share_holders": [
-          {}
-        ],
-        "hk_annual_return": [
-          {}
-        ],
-        "passport": [
-          {}
-        ],
-        "share_holding_structure": [
-          {}
-        ],
-        "additional": [
-          {}
-        ]
-      },
-      "binding_reason": "string",
-      "withdrawal_relationship": "string",
-      "agreement_version": "string",
-      "agreement_accepted": true
-    }
-    
-    
-
-##  OtcBankEnterpriseSupplementMultipartRequest
-
-普通补件保留下述旧文件字段或 relationship_proof；合规补提按动态清单选择材料，不要求提交旧分类。bank_materials 为 JSON 对象字符串，可省略或传 {} 沿用原材料；文件直传按分类名或分类名[] 命名，每类总数最多 5。
-
-类型 | 约束  
----|---  
-object | required: ["bank_id"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-uid | string | Optional |  |   
-bank_id | string | Required |  |   
-certificate | string | Optional |  | 营业执照/注册证书文件内容（multipart 文件字段，二进制/Base64）  
-share_holders | string | Optional |  | 股东名册文件内容（multipart 文件字段，二进制/Base64）  
-passport | string | Optional |  | 法人/股东护照文件内容（multipart 文件字段，二进制/Base64）  
-share_holding_structure | string | Optional |  | 股权结构图文件内容（multipart 文件字段，二进制/Base64）  
-funds_statement | string | Optional |  | 资金证明文件内容（multipart 文件字段，二进制/Base64，可选）  
-additional | string | Optional |  | 其他补充材料文件内容（multipart 文件字段，二进制/Base64，可选）  
-relationship_proof | string | Optional |  | 可选，relationship_proof 的 JSON 字符串  
-supplement_type | string | Optional | enum: ["material_supplement","compliance_supplement"] | material_supplement=普通补件；compliance_supplement=存量卡合规补提。省略时默认普通补件，但原卡服务端补提标记为 1 或 2 时自动进入合规补提。  
-request_id | string | Optional | minLength: 1  
-maxLength: 64 | 建议显式提供 1~64 字符幂等键；省略时仅生成本次动作标识，不保证跨请求重放。  
-material_schema_version | integer | Optional | enum: [2] | 2=分类材料协议  
-binding_reason | string | Optional | maxLength: 500 | 绑卡原因；企业非同名卡固定必填，其他场景按材料规则。UTF-8 字符串，最多 500 字符；必填时省略、空串或纯空白返回 71100100/data.errors.binding_reason。  
-withdrawal_relationship | string | Optional | maxLength: 500 | 出金关系说明；企业非同名卡固定必填，其他场景按材料规则。UTF-8 字符串，最多 500 字符；必填时省略、空串或纯空白返回 71100100/data.errors.withdrawal_relationship。  
-agreement_version | string | Optional | maxLength: 64 | 仅 requires_confirmation=true 时传 agreement.version  
-agreement_accepted | boolean | Optional |  | 仅需确认且用户明确同意后传 true，否则省略  
-bank_materials | string | Optional |  | 合规分类材料的 JSON 对象字符串；分类、文件引用与空数组含义同 OtcBankMaterials。  
-      
-    
-    {
-      "uid": "string",
-      "bank_id": "string",
-      "certificate": "string",
-      "share_holders": "string",
-      "passport": "string",
-      "share_holding_structure": "string",
-      "funds_statement": "string",
-      "additional": "string",
-      "relationship_proof": "string",
-      "supplement_type": "material_supplement",
-      "request_id": "string",
-      "material_schema_version": 2,
-      "binding_reason": "string",
-      "withdrawal_relationship": "string",
-      "agreement_version": "string",
-      "agreement_accepted": true,
-      "bank_materials": "{\"bank_statement\":[]}"
-    }
-    
-    
-
-##  OtcUploadPreUploadRequest
-
-文件预上传请求体
-
-类型 | 约束  
----|---  
-object | required: ["content_type"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-content_type | string | Required | enum: ["aW1hZ2UvcG5n","aW1hZ2UvanBlZw==","aW1hZ2UvanBn","YXBwbGljYXRpb24vcGRm"] | 文件 MIME 类型的 **base64** ，必填。仅支持 image/png、image/jpeg、image/jpg、application/pdf。  
-scene | string | Optional | enum: ["general","bank","assessment","credit"]  
-default: "general" | general=付款凭证（默认），bank=银行卡材料，assessment=专业认证，credit=提额申请。  
-      
-    
-    {
-      "content_type": "aW1hZ2UvcG5n",
-      "scene": "bank"
-    }
-    
-    
-
-##  OtcOrderCreateResponse
-
-OtcOrderCreateResponse
-
-类型 | 约束  
----|---  
-object | required: ["code","message","timestamp"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-code | integer | Required |  | 业务码，0 表示成功  
-message | string | Required |  | 提示信息  
-data | OtcOrderCreateData | Optional | required: ["order_id"] | 法币订单创建结果  
-timestamp | integer | Required |  | 服务端秒级时间戳  
-  
-**data**
+##  OtcOrderCreateData
 
 OtcOrderCreateData
 
@@ -8868,321 +8382,23 @@ OtcOrderCreateData
 
 类型 | 约束  
 ---|---  
-OtcOrderCreateData | required: ["order_id"]  
-      
-    
-    {
-      "code": 0,
-      "message": "string",
-      "data": {
-        "order_id": 0,
-        "merchant_order_id": "string",
-        "status": "string",
-        "client_order_id": "string"
-      },
-      "timestamp": 0
-    }
-    
-    
-
-##  OtcBankSupplementChecklistItem
-
-待补充资料项
-
-类型 | 约束  
----|---  
-object |   
+object | required: ["order_id"]  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-description | string | Optional |  | 提交补件描述  
-code | string | Optional | enum: ["proof_account_opening","bank_statement","address_proof","certificate","hk_incorporation_certificate","share_holders","hk_annual_return","passport","share_holding_structure","additional","id_document_front","id_document_back","funds_statement"] | 清单分类：proof_account_opening=银行开户证明；bank_statement=近三个月银行流水；address_proof=地址证明；certificate=企业经营或注册证明；hk_incorporation_certificate=香港注册证书 CI；share_holders=董事及股东证明；hk_annual_return=香港年报 NAR1 或成立表 NNC1；passport=董事及股东身份证明；share_holding_structure=股权结构图；additional=附加材料；id_document_front=旧身份证明正面；id_document_back=旧身份证明背面；funds_statement=旧资金证明。后三项普通补件分类不得自动映射为合规分类。  
-required | boolean | Optional |  | true=本次必填；false=选填；字段省略=适用条件未确定，不能按 false 推断  
-scope | string | Optional | enum: ["bank","company","account"] | bank=当前银行卡；company=公司；account=账户身份  
-min_files | integer|null | Optional | nullable: true  
-minimum: 0 | 最少文件数量；条件未定为 null  
-max_files | integer | Optional | enum: [5] | 每类最多 5 份  
-min_file_bytes | integer | Optional | enum: [1] | 单文件至少 1 字节  
-max_file_bytes | integer | Optional | enum: [10485760] | 单文件最多 10485760 字节，即 10MB  
-allowed_file_types | array | Optional |  | 当前材料分类允许的文件 MIME 类型。提交该分类材料时，file_type 使用这里返回的明文值。  
-reuse_status | string | Optional | enum: ["available","unavailable","pending"] | available=可沿用；unavailable=不可沿用；pending=复用证据待定  
-reusable_files | array | Optional |  |   
-reuse_reason | string | Optional |  | 材料沿用或不可复用原因，供展示参考  
-zh | string | Optional |  | 普通补件资料项的中文名称  
-en | string | Optional |  | 普通补件资料项的英文名称  
-  
-**allowed_file_types**
-
-当前材料分类允许的文件 MIME 类型。提交该分类材料时，file_type 使用这里返回的明文值。
-
-类型 | 约束  
----|---  
-array |   
-  
-**allowed_file_types / items**
-
-文件 MIME 类型，例如 application/pdf。
-
-类型 | 约束  
----|---  
-string |   
-  
-**枚举值列表**
-
-值  
----  
-"image/jpeg"  
-"image/png"  
-"application/pdf"  
-  
-**reusable_files**
-
-类型 | 约束  
----|---  
-array |   
-  
-**reusable_files / items**
-
-OtcBankMaterialViewFile
-
-类型 | 约束  
----|---  
-OtcBankMaterialViewFile |   
+order_id | integer(int64) | Required |  | 平台订单 ID  
+merchant_order_id | string | Optional |  | 下单时传入的商户订单号，未传时不返回  
+status | string | Optional |  | 创建时的订单状态  
+client_order_id | string | Optional |  | 业务关联单号，与商户订单号相互独立  
       
     
     {
-      "description": "string",
-      "code": "proof_account_opening",
-      "required": true,
-      "scope": "bank",
-      "min_files": 0,
-      "max_files": 5,
-      "min_file_bytes": 1,
-      "max_file_bytes": 10485760,
-      "allowed_file_types": [
-        "image/jpeg"
-      ],
-      "reuse_status": "available",
-      "reusable_files": [
-        {
-          "key": "string",
-          "file_type": "image/jpeg",
-          "name": "string",
-          "file_name": "string",
-          "url": "string"
-        }
-      ],
-      "reuse_reason": "string",
-      "zh": "string",
-      "en": "string"
-    }
-    
-    
-
-##  OtcBankComplianceDetail
-
-OtcBankComplianceDetail
-
-类型 | 约束  
----|---  
-object | required: ["bank_id","status"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-bank_id | string | Required | pattern: "^[1-9][0-9]*$" | 银行卡 ID，十进制字符串  
-current_bank_id | string | Optional | pattern: "^[1-9][0-9]*$" | 当前有效卡 ID；旧卡成功替换后指向当前卡  
-bank_account_name | string | Optional |  | 银行户名，明文 UTF-8  
-bank_name | string | Optional |  | 银行名称  
-bank_country | string | Optional |  | 银行所在国家或地区编号  
-bank_country_name | string | Optional |  | 银行所在国家或地区名称  
-bank_address | string | Optional |  | 银行地址  
-iban | string | Optional |  | 脱敏账号或 IBAN；未修改时重提应省略，修改时提交完整账号  
-iban_masked | string | Optional |  | 脱敏账号，与 iban 展示一致  
-swift | string | Optional |  | 银行 SWIFT/BIC  
-remittance_line_number | string|null | Optional | nullable: true | Routing Number，可为空  
-agent_bank_name | string|null | Optional | nullable: true | 中间行名称，可为空  
-agent_bank_swift | string|null | Optional | nullable: true | 中间行 SWIFT，可为空  
-status | integer | Required | enum: [1,2,3,90,99,100] | 1=通过；2=待审；3=编辑中；90=无效；99=拒绝或成功替换的旧记录；100=已删除  
-is_default | integer | Optional | enum: [0,1] | 0=非默认；1=默认  
-is_same_name_account | integer | Optional | enum: [0,1] | 0=非同名；1=同名，由服务端计算  
-is_corporate | integer | Optional | enum: [0,1] | 0=个人卡；1=企业卡  
-compliance_status | string | Optional | enum: ["pending","pass","reject"] | 合规审核：pending=待审；pass=通过；reject=拒绝  
-channel_status | string | Optional | enum: ["pending","pass","reject"] | 渠道审核：pending=待审；pass=通过；reject=拒绝  
-channel_pending_reason | string|null | Optional | enum: ["to_authenticate","reviewing"]  
-nullable: true | to_authenticate=待认证；reviewing=渠道审核中；null=无适用细分  
-supplement_status | string | Optional | enum: ["none","to_submit","reviewing","reject","pass"] | none=无需补提；to_submit=待提交；reviewing=补提审核中；reject=补提拒绝；pass=补提通过  
-review_version | integer(int64) | Optional | minimum: 0 | 重提使用当前拒绝申请的最新版本，不能自行递增  
-submission_version | integer | Optional | minimum: 0 | 服务端提交轮次  
-allowed_actions | array | Optional |  | 服务端当前允许动作：delete=删除；view=详情；supplement=补提；resubmit=拒绝重提；set_default=设默认；bind_new=重新新增  
-binding_reason | string | Optional | maxLength: 500 | 非同名绑卡原因，最多 500 字符；无历史值为空  
-withdrawal_relationship | string | Optional | maxLength: 500 | 出金关系说明，最多 500 字符；无历史值为空  
-bank_materials | OtcBankMaterialViews | Optional | additionalProperties: false | 分类文件集合。提交时每类最多 5 份，每份 1-10485760 字节；JPEG、PNG、PDF。省略分类保留授权材料，[] 清空该类，非空数组完整替换；必填分类清空且无有效替代会拒绝。回显有文件不等于允许跨卡复用。  
-quota | OtcBankQuota | Optional |  | 默认个人累计 10、同时 5；企业累计 40、同时 20，实际以上限配置为准。合法存量补提沿原逻辑组，不新增累计占用。  
-original_bank_id | string|null | Optional | nullable: true  
-pattern: "^[1-9][0-9]*$" | 银行卡 ID，十进制字符串  
-active_supplement_bank_id | string|null | Optional | nullable: true  
-pattern: "^[1-9][0-9]*$" | 银行卡 ID，十进制字符串  
-replaced_by_bank_id | string|null | Optional | nullable: true  
-pattern: "^[1-9][0-9]*$" | 银行卡 ID，十进制字符串  
-compliance_memo | string|null | Optional | nullable: true | 合规审核备注  
-channel_memo | string|null | Optional | nullable: true | 渠道审核备注  
-reject_reason | string|null | Optional | nullable: true | 当前拒绝原因  
-supplement_reject_reason | string|null | Optional | nullable: true | 补提拒绝原因  
-approved_at | string(date-time)|null | Optional | nullable: true | 本次通过时间，UTC 时间  
-first_approved_at | string(date-time)|null | Optional | nullable: true | 首次通过时间，UTC 时间  
-cooling_off_expire_at | string(date-time)|null | Optional | nullable: true | 冷静期截止；同名新卡通常 24 小时、非同名 48 小时，以服务端策略为准，UTC 时间  
-deadline_at | string(date-time)|null | Optional | nullable: true | 已生效补提活动截止时间；未配置为 null，UTC 时间  
-cooling_off_remaining_seconds | integer | Optional | minimum: 0 | 剩余冷静期秒数  
-can_order | boolean | Optional |  | 是否满足银行卡生命周期下单条件；仍须其他交易准入  
-can_delete | boolean | Optional |  | 当前是否允许删除  
-activation_pending | boolean | Optional |  | 是否双通过但仍待额度激活  
-supplement_overdue | boolean | Optional |  | 是否补提逾期  
-activation_block_reason | string|null | Optional | nullable: true | BANK_LIMIT_ACTIVE_REACHED=同时名额不足；无阻断为 null  
-trade_block_reason | string|null | Optional | nullable: true | BANK_COOLING_OFF=冷静期；BANK_SUPPLEMENT_EXPIRED=补提逾期；无阻断为 null  
-supplement_source | string | Optional | enum: ["none","legacy_rollout","missing_statement"] | none=无；legacy_rollout=存量迁移；missing_statement=缺流水  
-lifecycle_reject_reason | string|null | Optional | enum: ["supplement_expired"]  
-nullable: true | supplement_expired=补提逾期拒绝；其余为 null  
-  
-**allowed_actions**
-
-服务端当前允许动作：delete=删除；view=详情；supplement=补提；resubmit=拒绝重提；set_default=设默认；bind_new=重新新增
-
-类型 | 约束  
----|---  
-array |   
-  
-**allowed_actions / items**
-
-类型 | 约束  
----|---  
-string |   
-  
-**枚举值列表**
-
-值  
----  
-"delete"  
-"view"  
-"supplement"  
-"resubmit"  
-"set_default"  
-"bind_new"  
-  
-**bank_materials**
-
-OtcBankMaterialViews
-
-分类文件集合。提交时每类最多 5 份，每份 1-10485760 字节；JPEG、PNG、PDF。省略分类保留授权材料，[] 清空该类，非空数组完整替换；必填分类清空且无有效替代会拒绝。回显有文件不等于允许跨卡复用。
-
-类型 | 约束  
----|---  
-OtcBankMaterialViews | additionalProperties: false  
-  
-**quota**
-
-OtcBankQuota
-
-默认个人累计 10、同时 5；企业累计 40、同时 20，实际以上限配置为准。合法存量补提沿原逻辑组，不新增累计占用。
-
-类型 | 约束  
----|---  
-OtcBankQuota |   
-      
-    
-    {
-      "bank_id": "1001",
-      "current_bank_id": "1001",
-      "bank_account_name": "string",
-      "bank_name": "string",
-      "bank_country": "string",
-      "bank_country_name": "string",
-      "bank_address": "string",
-      "iban": "string",
-      "iban_masked": "string",
-      "swift": "string",
-      "remittance_line_number": "string",
-      "agent_bank_name": "string",
-      "agent_bank_swift": "string",
-      "status": 1,
-      "is_default": 0,
-      "is_same_name_account": 0,
-      "is_corporate": 0,
-      "compliance_status": "pending",
-      "channel_status": "pending",
-      "channel_pending_reason": "to_authenticate",
-      "supplement_status": "none",
-      "review_version": 0,
-      "submission_version": 0,
-      "allowed_actions": [
-        "delete"
-      ],
-      "binding_reason": "string",
-      "withdrawal_relationship": "string",
-      "bank_materials": {
-        "proof_account_opening": [
-          {}
-        ],
-        "bank_statement": [
-          {}
-        ],
-        "address_proof": [
-          {}
-        ],
-        "certificate": [
-          {}
-        ],
-        "hk_incorporation_certificate": [
-          {}
-        ],
-        "share_holders": [
-          {}
-        ],
-        "hk_annual_return": [
-          {}
-        ],
-        "passport": [
-          {}
-        ],
-        "share_holding_structure": [
-          {}
-        ],
-        "additional": [
-          {}
-        ]
-      },
-      "quota": {
-        "owner_uid": "string",
-        "total_limit": 0,
-        "total_occupied_count": 0,
-        "active_limit": 0,
-        "active_count": 0,
-        "total_remaining": 0,
-        "active_remaining": 0
-      },
-      "original_bank_id": "1001",
-      "active_supplement_bank_id": "1001",
-      "replaced_by_bank_id": "1001",
-      "compliance_memo": "string",
-      "channel_memo": "string",
-      "reject_reason": "string",
-      "supplement_reject_reason": "string",
-      "approved_at": "2026-12-29T10:17:28Z",
-      "first_approved_at": "2026-12-29T10:17:28Z",
-      "cooling_off_expire_at": "2026-12-29T10:17:28Z",
-      "deadline_at": "2026-12-29T10:17:28Z",
-      "cooling_off_remaining_seconds": 0,
-      "can_order": true,
-      "can_delete": true,
-      "activation_pending": true,
-      "supplement_overdue": true,
-      "activation_block_reason": "string",
-      "trade_block_reason": "string",
-      "supplement_source": "none",
-      "lifecycle_reject_reason": "supplement_expired"
+      "order_id": 0,
+      "merchant_order_id": "string",
+      "status": "string",
+      "client_order_id": "string"
     }
     
     
@@ -9284,6 +8500,120 @@ merchant_order_id | string | Optional |  | 线上订单已绑定的商户订单�
     
     
 
+##  OtcActionResponse
+
+OtcActionResponse
+
+类型 | 约束  
+---|---  
+object | required: ["code","message","timestamp"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+code | integer | Required |  |   
+message | string | Required |  |   
+timestamp | integer | Required |  |   
+      
+    
+    {
+      "code": 0,
+      "message": "string",
+      "timestamp": 0
+    }
+    
+    
+
+##  OtcBankEnterpriseSupplementMultipartRequest
+
+普通补件保留下述旧文件字段或 relationship_proof；合规补提按动态清单选择材料，不要求提交旧分类。bank_materials 为 JSON 对象字符串，可省略或传 {} 沿用原材料；文件直传按分类名或分类名[] 命名，每类总数最多 5。
+
+类型 | 约束  
+---|---  
+object | required: ["bank_id"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+uid | string | Optional |  |   
+bank_id | string | Required |  |   
+certificate | string | Optional |  | 营业执照/注册证书文件内容（multipart 文件字段，二进制/Base64）  
+share_holders | string | Optional |  | 股东名册文件内容（multipart 文件字段，二进制/Base64）  
+passport | string | Optional |  | 法人/股东护照文件内容（multipart 文件字段，二进制/Base64）  
+share_holding_structure | string | Optional |  | 股权结构图文件内容（multipart 文件字段，二进制/Base64）  
+funds_statement | string | Optional |  | 资金证明文件内容（multipart 文件字段，二进制/Base64，可选）  
+additional | string | Optional |  | 其他补充材料文件内容（multipart 文件字段，二进制/Base64，可选）  
+relationship_proof | string | Optional |  | 可选，relationship_proof 的 JSON 字符串  
+supplement_type | string | Optional | enum: ["material_supplement","compliance_supplement"] | material_supplement=普通补件；compliance_supplement=存量卡合规补提。省略时默认普通补件，但原卡服务端补提标记为 1 或 2 时自动进入合规补提。  
+request_id | string | Optional | minLength: 1  
+maxLength: 64 | 建议显式提供 1~64 字符幂等键；省略时仅生成本次动作标识，不保证跨请求重放。  
+material_schema_version | integer | Optional | enum: [2] | 2=分类材料协议  
+binding_reason | string | Optional | maxLength: 500 | 绑卡原因；企业非同名卡固定必填，其他场景按材料规则。UTF-8 字符串，最多 500 字符；必填时省略、空串或纯空白返回 71100100/data.errors.binding_reason。  
+withdrawal_relationship | string | Optional | maxLength: 500 | 出金关系说明；企业非同名卡固定必填，其他场景按材料规则。UTF-8 字符串，最多 500 字符；必填时省略、空串或纯空白返回 71100100/data.errors.withdrawal_relationship。  
+agreement_version | string | Optional | maxLength: 64 | 仅 requires_confirmation=true 时传 agreement.version  
+agreement_accepted | boolean | Optional |  | 仅需确认且用户明确同意后传 true，否则省略  
+bank_materials | string | Optional |  | 合规分类材料的 JSON 对象字符串；分类、文件引用与空数组含义同 OtcBankMaterials。  
+      
+    
+    {
+      "uid": "string",
+      "bank_id": "string",
+      "certificate": "string",
+      "share_holders": "string",
+      "passport": "string",
+      "share_holding_structure": "string",
+      "funds_statement": "string",
+      "additional": "string",
+      "relationship_proof": "string",
+      "supplement_type": "material_supplement",
+      "request_id": "string",
+      "material_schema_version": 2,
+      "binding_reason": "string",
+      "withdrawal_relationship": "string",
+      "agreement_version": "string",
+      "agreement_accepted": true,
+      "bank_materials": "{\"bank_statement\":[]}"
+    }
+    
+    
+
+##  OtcBankQuota
+
+OtcBankQuota
+
+默认个人累计 10、同时 5；企业累计 40、同时 20，实际以上限配置为准。合法存量补提沿原逻辑组，不新增累计占用。
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+owner_uid | string | Optional |  | 额度归属原用户 UID；不是可指定的请求参数  
+total_limit | integer | Optional | minimum: 0 | 累计绑卡上限  
+total_occupied_count | integer | Optional | minimum: 0 | 当前累计占用数，含已占用的待审逻辑组  
+active_limit | integer | Optional | minimum: 0 | 同时通过上限  
+active_count | integer | Optional | minimum: 0 | 当前已通过逻辑组数量  
+total_remaining | integer | Optional | minimum: 0 | 剩余累计名额  
+active_remaining | integer | Optional | minimum: 0 | 剩余同时通过名额  
+      
+    
+    {
+      "owner_uid": "string",
+      "total_limit": 0,
+      "total_occupied_count": 0,
+      "active_limit": 0,
+      "active_count": 0,
+      "total_remaining": 0,
+      "active_remaining": 0
+    }
+    
+    
+
 ##  OtcStableCoinOrderRequest
 
 稳定币下单请求体
@@ -9321,179 +8651,368 @@ pattern: "^[A-Za-z0-9._-]+$" | 商户订单号，可选。限 1 至 64 位英文
     
     
 
-##  OtcBankCreateRequest
+##  OtcUploadPreUploadResponse
 
-OtcBankCreateRequest
-
-按 requirements 提供材料。仍校验 KYC、限制国和额度，无需传 liveness_verification_id。
+OtcUploadPreUploadResponse
 
 类型 | 约束  
 ---|---  
-object | required: ["bank_account_name","bank_name","bank_country","bank_address","iban","swift"]  
+object | required: ["code","message","data","timestamp"]  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-bank_account_name | string | Required |  | 银行户名，明文 UTF-8  
-bank_name | string | Required |  | 银行名称  
-bank_country | string | Required |  | 银行所在国家或地区编号  
-bank_address | string | Required |  | 银行地址  
-iban | string | Required | minLength: 8  
-pattern: "^[^*•]{8,}$" | 完整账号或 IBAN，至少 8 字符；不接受脱敏值  
-swift | string | Required |  | 银行 SWIFT/BIC  
-remittance_line_number | string|null | Optional | nullable: true | Routing Number，可为空  
-agent_bank_name | string|null | Optional | nullable: true | 中间行名称，可为空  
-agent_bank_swift | string|null | Optional | nullable: true | 中间行 SWIFT，可为空  
-request_id | string | Optional | minLength: 1  
-maxLength: 64 | 动作幂等键；同键同载荷重放，不同载荷冲突  
-material_schema_version | integer | Optional | enum: [2] | 2=分类材料协议  
-bank_materials | OtcBankMaterials | Optional | additionalProperties: false | 分类文件集合。提交时每类最多 5 份，每份 1-10485760 字节；JPEG、PNG、PDF。省略分类保留授权材料，[] 清空该类，非空数组完整替换；必填分类清空且无有效替代会拒绝。回显有文件不等于允许跨卡复用。  
-binding_reason | string | Optional | maxLength: 500 | 绑卡原因；企业非同名卡固定必填，其他场景按材料规则。UTF-8 字符串，最多 500 字符；必填时省略、空串或纯空白返回 71100100/data.errors.binding_reason。  
-withdrawal_relationship | string | Optional | maxLength: 500 | 出金关系说明；企业非同名卡固定必填，其他场景按材料规则。UTF-8 字符串，最多 500 字符；必填时省略、空串或纯空白返回 71100100/data.errors.withdrawal_relationship。  
-agreement_version | string | Optional | maxLength: 64 | 仅 requires_confirmation=true 时传 agreement.version  
-agreement_accepted | boolean | Optional |  | 仅需确认且用户明确同意后传 true，否则省略  
-  
-**bank_materials**
-
-OtcBankMaterials
-
-分类文件集合。提交时每类最多 5 份，每份 1-10485760 字节；JPEG、PNG、PDF。省略分类保留授权材料，[] 清空该类，非空数组完整替换；必填分类清空且无有效替代会拒绝。回显有文件不等于允许跨卡复用。
-
-类型 | 约束  
----|---  
-OtcBankMaterials | additionalProperties: false  
+code | integer | Required |  | 0 成功；10010400 参数错误  
+message | string | Required |  | 响应消息  
+data | OtcUploadPreUploadData | Required | required: ["file_key","url","fields","expires_in"] | 预上传凭证与 S3 直传参数  
+timestamp | integer | Required |  | 响应时间戳（秒）  
       
     
     {
-      "bank_account_name": "string",
-      "bank_name": "string",
-      "bank_country": "string",
-      "bank_address": "string",
-      "iban": "stringst",
-      "swift": "string",
-      "remittance_line_number": "string",
-      "agent_bank_name": "string",
-      "agent_bank_swift": "string",
-      "request_id": "string",
-      "material_schema_version": 2,
-      "bank_materials": {
-        "proof_account_opening": [
-          {}
-        ],
-        "bank_statement": [
-          {}
-        ],
-        "address_proof": [
-          {}
-        ],
-        "certificate": [
-          {}
-        ],
-        "hk_incorporation_certificate": [
-          {}
-        ],
-        "share_holders": [
-          {}
-        ],
-        "hk_annual_return": [
-          {}
-        ],
-        "passport": [
-          {}
-        ],
-        "share_holding_structure": [
-          {}
-        ],
-        "additional": [
-          {}
-        ]
+      "code": 0,
+      "message": "string",
+      "data": {
+        "file_key": "string",
+        "url": "string",
+        "fields": {
+          "key": "string",
+          "Content-Type": "string",
+          "X-Amz-Credential": "string",
+          "X-Amz-Algorithm": "string",
+          "X-Amz-Date": "string",
+          "Policy": "string",
+          "X-Amz-Signature": "string"
+        },
+        "expires_in": 0
       },
-      "binding_reason": "string",
-      "withdrawal_relationship": "string",
-      "agreement_version": "string",
-      "agreement_accepted": true
+      "timestamp": 0
     }
     
     
 
-##  OtcBankLegacyComplianceSupplementRequest
+##  OtcStableCoinOrderDetailResponse
 
-OtcBankLegacyComplianceSupplementRequest
-
-仅补资料，银行基础信息只读；必须省略户名、IBAN 和其他银行字段。
+OtcStableCoinOrderDetailResponse
 
 类型 | 约束  
 ---|---  
-object | required: ["bank_id"]  
+object | required: ["code","message","data","timestamp"]  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-request_id | string | Optional | minLength: 1  
-maxLength: 64 | 建议显式提供 1~64 字符幂等键；省略时仅生成本次动作标识，不保证跨请求重放。  
-material_schema_version | integer | Optional | enum: [2] | 2=分类材料协议  
-bank_materials | OtcBankMaterials | Optional | additionalProperties: false | 分类文件集合。提交时每类最多 5 份，每份 1-10485760 字节；JPEG、PNG、PDF。省略分类保留授权材料，[] 清空该类，非空数组完整替换；必填分类清空且无有效替代会拒绝。回显有文件不等于允许跨卡复用。  
-binding_reason | string | Optional | maxLength: 500 | 绑卡原因；企业非同名卡固定必填，其他场景按材料规则。UTF-8 字符串，最多 500 字符；必填时省略、空串或纯空白返回 71100100/data.errors.binding_reason。  
-withdrawal_relationship | string | Optional | maxLength: 500 | 出金关系说明；企业非同名卡固定必填，其他场景按材料规则。UTF-8 字符串，最多 500 字符；必填时省略、空串或纯空白返回 71100100/data.errors.withdrawal_relationship。  
-agreement_version | string | Optional | maxLength: 64 | 仅 requires_confirmation=true 时传 agreement.version  
-agreement_accepted | boolean | Optional |  | 仅需确认且用户明确同意后传 true，否则省略  
-bank_id | integer(int64) | Required | minimum: 1 | 当前原卡 ID；不是被拒绝子申请 ID。multipart 表单使用十进制字符串。  
-supplement_type | string | Optional | enum: ["material_supplement","compliance_supplement"] | material_supplement=普通补件；compliance_supplement=存量卡合规补提。省略时默认普通补件，但原卡服务端补提标记为 1 或 2 时自动进入合规补提。  
+code | integer | Required |  | 0 成功；10010400 参数错误；71100008 查询订单失败  
+message | string | Required |  | 响应消息  
+data | OtcStableCoinOrderDetail | Required | required: ["id","trade_no","pay_coin","get_coin","pay_amount","get_amount","rate","status","create_time","order_type","order_type_text"] | 线上稳定币订单详情，金额和汇率保留内部 10^8 精度  
+timestamp | integer(int64) | Required |  | 响应时间戳（秒）  
   
-**bank_materials**
+**data**
 
-OtcBankMaterials
+OtcStableCoinOrderDetail
 
-分类文件集合。提交时每类最多 5 份，每份 1-10485760 字节；JPEG、PNG、PDF。省略分类保留授权材料，[] 清空该类，非空数组完整替换；必填分类清空且无有效替代会拒绝。回显有文件不等于允许跨卡复用。
+线上稳定币订单详情，金额和汇率保留内部 10^8 精度
 
 类型 | 约束  
 ---|---  
-OtcBankMaterials | additionalProperties: false  
+OtcStableCoinOrderDetail | required: ["id","trade_no","pay_coin","get_coin","pay_amount","get_amount","rate","status","create_time","order_type","order_type_text"]  
       
     
     {
-      "request_id": "string",
-      "material_schema_version": 2,
-      "bank_materials": {
-        "proof_account_opening": [
-          {}
-        ],
-        "bank_statement": [
-          {}
-        ],
-        "address_proof": [
-          {}
-        ],
-        "certificate": [
-          {}
-        ],
-        "hk_incorporation_certificate": [
-          {}
-        ],
-        "share_holders": [
-          {}
-        ],
-        "hk_annual_return": [
-          {}
-        ],
-        "passport": [
-          {}
-        ],
-        "share_holding_structure": [
-          {}
-        ],
-        "additional": [
-          {}
+      "code": 0,
+      "message": "string",
+      "data": {
+        "id": 0,
+        "uid": 0,
+        "trade_no": "string",
+        "source": "string",
+        "pay_coin": "string",
+        "get_coin": "string",
+        "pay_amount": "string",
+        "get_amount": "string",
+        "actual_get_amount": "string",
+        "rate": "string",
+        "status": "PROCESSING",
+        "transfer_status": "string",
+        "client_order_id": "string",
+        "paid_time": "string",
+        "create_time": "string",
+        "update_time": "string",
+        "order_type": "1",
+        "order_type_text": "Online",
+        "merchant_order_id": "string"
+      },
+      "timestamp": 0
+    }
+    
+    
+
+##  OtcBankMutationResponse
+
+OtcBankMutationResponse
+
+类型 | 约束  
+---|---  
+object | required: ["code","message","data"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+code | integer | Required |  | 0=业务成功；非 0=业务失败，须先判断 code  
+message | string | Required |  | 当前语言提示  
+data | OtcBankMutationData | Required |  |   
+timestamp | integer | Optional |  | 兼容接口可返回的时间戳；新增查询不保证返回  
+  
+**data**
+
+OtcBankMutationData
+
+类型 | 约束  
+---|---  
+OtcBankMutationData |   
+      
+    
+    {
+      "code": 0,
+      "message": "string",
+      "data": {
+        "bank_id": "1001",
+        "original_bank_id": "1001",
+        "current_bank_id": "1001",
+        "previous_bank_id": "1001",
+        "status": 1,
+        "submission_version": 0,
+        "supplement_status": "none",
+        "quota": {
+          "owner_uid": "string",
+          "total_limit": 0,
+          "total_occupied_count": 0,
+          "active_limit": 0,
+          "active_count": 0,
+          "total_remaining": 0,
+          "active_remaining": 0
+        },
+        "activation_pending": true,
+        "activation_block_reason": "string",
+        "default_bank_id": "1001",
+        "has_default_bank": true,
+        "delete_target": "current_bank",
+        "error_key": "string",
+        "message_key": "string",
+        "message_params": {
+          "limit": 1
+        },
+        "limit": 0,
+        "add_bank_permission": {
+          "can_add_bank": true,
+          "block_reason": "BANK_LIMIT_TOTAL_REACHED",
+          "message_key": "string",
+          "message_params": {}
+        },
+        "errors": {
+          "property1": "string",
+          "property2": "string"
+        },
+        "pending_dependencies": [
+          "string"
         ]
       },
-      "binding_reason": "string",
-      "withdrawal_relationship": "string",
-      "agreement_version": "string",
-      "agreement_accepted": true,
-      "bank_id": 1001,
-      "supplement_type": "material_supplement"
+      "timestamp": 0
+    }
+    
+    
+
+##  OtcBankDetailResponse
+
+OtcBankDetailResponse
+
+类型 | 约束  
+---|---  
+object | required: ["code","message","data"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+code | integer | Required |  | 0=业务成功；非 0=业务失败，须先判断 code  
+message | string | Required |  | 当前语言提示  
+data | OtcBankDetailData | Required |  |   
+timestamp | integer | Optional |  | 兼容接口可返回的时间戳；新增查询不保证返回  
+  
+**data**
+
+OtcBankDetailData
+
+类型 | 约束  
+---|---  
+OtcBankDetailData |   
+      
+    
+    {
+      "code": 0,
+      "message": "string",
+      "data": {
+        "bank_id": "1001",
+        "current_bank_id": "1001",
+        "bank_account_name": "string",
+        "bank_name": "string",
+        "bank_country": "string",
+        "bank_country_name": "string",
+        "bank_address": "string",
+        "iban": "string",
+        "iban_masked": "string",
+        "swift": "string",
+        "remittance_line_number": "string",
+        "agent_bank_name": "string",
+        "agent_bank_swift": "string",
+        "status": 1,
+        "is_default": 0,
+        "is_same_name_account": 0,
+        "is_corporate": 0,
+        "compliance_status": "pending",
+        "channel_status": "pending",
+        "channel_pending_reason": "to_authenticate",
+        "supplement_status": "none",
+        "review_version": 0,
+        "submission_version": 0,
+        "allowed_actions": [
+          "delete"
+        ],
+        "binding_reason": "string",
+        "withdrawal_relationship": "string",
+        "bank_materials": {
+          "proof_account_opening": [],
+          "bank_statement": [],
+          "address_proof": [],
+          "certificate": [],
+          "hk_incorporation_certificate": [],
+          "share_holders": [],
+          "hk_annual_return": [],
+          "passport": [],
+          "share_holding_structure": [],
+          "additional": []
+        },
+        "quota": {
+          "owner_uid": "string",
+          "total_limit": 0,
+          "total_occupied_count": 0,
+          "active_limit": 0,
+          "active_count": 0,
+          "total_remaining": 0,
+          "active_remaining": 0
+        },
+        "original_bank_id": "1001",
+        "active_supplement_bank_id": "1001",
+        "replaced_by_bank_id": "1001",
+        "compliance_memo": "string",
+        "channel_memo": "string",
+        "reject_reason": "string",
+        "supplement_reject_reason": "string",
+        "approved_at": "2026-12-30T03:21:05Z",
+        "first_approved_at": "2026-12-30T03:21:05Z",
+        "cooling_off_expire_at": "2026-12-30T03:21:05Z",
+        "deadline_at": "2026-12-30T03:21:05Z",
+        "cooling_off_remaining_seconds": 0,
+        "can_order": true,
+        "can_delete": true,
+        "activation_pending": true,
+        "supplement_overdue": true,
+        "activation_block_reason": "string",
+        "trade_block_reason": "string",
+        "supplement_source": "none",
+        "lifecycle_reject_reason": "supplement_expired",
+        "error_key": "string",
+        "message_key": "string",
+        "message_params": {
+          "limit": 1
+        },
+        "limit": 0,
+        "add_bank_permission": {
+          "can_add_bank": true,
+          "block_reason": "BANK_LIMIT_TOTAL_REACHED",
+          "message_key": "string",
+          "message_params": {}
+        },
+        "errors": {
+          "property1": "string",
+          "property2": "string"
+        },
+        "pending_dependencies": [
+          "string"
+        ]
+      },
+      "timestamp": 0
+    }
+    
+    
+
+##  OtcQuoteResponse
+
+OtcQuoteResponse
+
+类型 | 约束  
+---|---  
+object | required: ["code","message","data","timestamp"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+code | integer | Required |  |   
+message | string | Required |  |   
+data | object | Required | required: ["type","pay_coin","get_coin","pay_amount","get_amount","rate","rate_reci","promotion_code","side","order_type","quote_token"] |   
+timestamp | integer | Required |  | 服务端秒级时间戳  
+  
+**data**
+
+OtcQuoteResult
+
+类型 | 约束  
+---|---  
+object | required: ["type","pay_coin","get_coin","pay_amount","get_amount","rate","rate_reci","promotion_code","side","order_type","quote_token"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+type | string | Required |  | BUY 入金 SELL 出金  
+pay_coin | string | Required |  | 支付币种  
+get_coin | string | Required |  | 兑换币种  
+pay_amount | string | Required |  | 支付金额  
+get_amount | string | Required |  | 兑换金额  
+rate | string | Required |  | 汇率  
+rate_reci | string | Required |  | 汇率倒数  
+promotion_code | string | Required |  | 优惠码  
+side | string | Required |  | 询价方式  
+order_type | string | Required |  | 订单类型 FIAT 法币 /STABLE 稳定币  
+quote_token | string | Required |  | 下单时需要用到的询价token  
+validity_period | string | Optional |  | 报价有效期（秒）  
+refresh_limit | integer | Optional |  | 报价刷新次数限制  
+refresh_limit_msg | string | Optional |  | 刷新限制提示文案  
+      
+    
+    {
+      "code": 0,
+      "message": "string",
+      "data": {
+        "type": "string",
+        "pay_coin": "string",
+        "get_coin": "string",
+        "pay_amount": "string",
+        "get_amount": "string",
+        "rate": "string",
+        "rate_reci": "string",
+        "promotion_code": "string",
+        "side": "string",
+        "order_type": "string",
+        "quote_token": "string",
+        "validity_period": "string",
+        "refresh_limit": 0,
+        "refresh_limit_msg": "string"
+      },
+      "timestamp": 0
     }
     
     
@@ -9598,37 +9117,47 @@ OtcBankMaterials | additionalProperties: false
     
     
 
-##  OtcBankQuota
+##  OtcOrderRequest
 
-OtcBankQuota
-
-默认个人累计 10、同时 5；企业累计 40、同时 20，实际以上限配置为准。合法存量补提沿原逻辑组，不新增累计占用。
+法币下单请求体
 
 类型 | 约束  
 ---|---  
-object |   
+object | required: ["type","side","crypto_currency","fiat_currency","crypto_amount","fiat_amount","quote_token","bank_id"]  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-owner_uid | string | Optional |  | 额度归属原用户 UID；不是可指定的请求参数  
-total_limit | integer | Optional | minimum: 0 | 累计绑卡上限  
-total_occupied_count | integer | Optional | minimum: 0 | 当前累计占用数，含已占用的待审逻辑组  
-active_limit | integer | Optional | minimum: 0 | 同时通过上限  
-active_count | integer | Optional | minimum: 0 | 当前已通过逻辑组数量  
-total_remaining | integer | Optional | minimum: 0 | 剩余累计名额  
-active_remaining | integer | Optional | minimum: 0 | 剩余同时通过名额  
+type | string | Required |  | BUY 入金 SELL 出金  
+side | string | Required |  | 询价接口返回的 side（下单校验用）。兼容历史传参 `FIAT`/`CRYPTO` 或 `PAY`/`GET`；新接入请与询价响应保持一致。  
+crypto_currency | string | Required |  | 数字货币币种 支持币种从otc web 法币 询价页面查询  
+fiat_currency | string | Required |  | 法币币种 支持币种从otc web 法币询价页面查询  
+crypto_amount | string | Required |  | 数字货币数量  
+fiat_amount | string | Required |  | 法币数量  
+promotion_code | string | Optional |  | 优惠码  
+quote_token | string | Required |  | 询价接口返回参数  
+bank_id | string | Required |  | 下单使用的银行卡 ID；请从 `GET /otc/bank/list`返回列表中选取，默认卡对应 `is_default=1`  
+receive_type | string | Optional | enum: ["YOU","GATE","RECIPIENT","PERSON","VA"] | 汇款名义，可选。传入时，请按账户类型选择：  
+企业账户：`YOU`（以本公司名义汇款）、`GATE`（以 Gate 名义汇款）、`RECIPIENT`（以收款人名义汇款）或 `VA`（通过虚拟账户汇款）。  
+个人账户：`GATE`（以 Gate 名义汇款）、`PERSON`（以本人名义汇款）或 `VA`（通过虚拟账户汇款）。  
+merchant_order_id | string | Optional | minLength: 1  
+maxLength: 64  
+pattern: "^[A-Za-z0-9._-]+$" | 商户订单号，可选。限 1 至 64 位英文字母、数字、点、下划线或连字符，区分大小写。同一用户在同一订单类型下不可重复使用该单号创建新订单。  
       
     
     {
-      "owner_uid": "string",
-      "total_limit": 0,
-      "total_occupied_count": 0,
-      "active_limit": 0,
-      "active_count": 0,
-      "total_remaining": 0,
-      "active_remaining": 0
+      "type": "BUY",
+      "side": "FIAT",
+      "crypto_currency": "USDT",
+      "fiat_currency": "USD",
+      "crypto_amount": "30000",
+      "fiat_amount": "30000",
+      "promotion_code": "",
+      "quote_token": "",
+      "bank_id": "2",
+      "receive_type": "GATE",
+      "merchant_order_id": "FIAT-265"
     }
     
     
@@ -9723,929 +9252,9 @@ string |
     
     
 
-##  OtcStableCoinOrderCreateResponse
+##  OtcBankPersonalSupplementMultipartRequest
 
-OtcStableCoinOrderCreateResponse
-
-类型 | 约束  
----|---  
-object | required: ["code","message","timestamp"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-code | integer | Required |  | 业务码，0 成功  
-message | string | Required |  | 提示信息  
-timestamp | integer | Required |  | 服务端秒级时间戳  
-data | OtcStableCoinOrderCreateData | Optional | required: ["order_id"] | 稳定币订单创建结果  
-  
-**data**
-
-OtcStableCoinOrderCreateData
-
-稳定币订单创建结果
-
-类型 | 约束  
----|---  
-OtcStableCoinOrderCreateData | required: ["order_id"]  
-      
-    
-    {
-      "code": 0,
-      "message": "string",
-      "timestamp": 0,
-      "data": {
-        "order_id": 0,
-        "merchant_order_id": "string"
-      }
-    }
-    
-    
-
-##  OtcOrderRequest
-
-法币下单请求体
-
-类型 | 约束  
----|---  
-object | required: ["type","side","crypto_currency","fiat_currency","crypto_amount","fiat_amount","quote_token","bank_id"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-type | string | Required |  | BUY 入金 SELL 出金  
-side | string | Required |  | 询价接口返回的 side（下单校验用）。兼容历史传参 `FIAT`/`CRYPTO` 或 `PAY`/`GET`；新接入请与询价响应保持一致。  
-crypto_currency | string | Required |  | 数字货币币种 支持币种从otc web 法币 询价页面查询  
-fiat_currency | string | Required |  | 法币币种 支持币种从otc web 法币询价页面查询  
-crypto_amount | string | Required |  | 数字货币数量  
-fiat_amount | string | Required |  | 法币数量  
-promotion_code | string | Optional |  | 优惠码  
-quote_token | string | Required |  | 询价接口返回参数  
-bank_id | string | Required |  | 下单使用的银行卡 ID；请从 `GET /otc/bank/list`返回列表中选取，默认卡对应 `is_default=1`  
-receive_type | string | Optional | enum: ["YOU","GATE","RECIPIENT","PERSON","VA"] | 汇款名义，可选。传入时，请按账户类型选择：  
-企业账户：`YOU`（以本公司名义汇款）、`GATE`（以 Gate 名义汇款）、`RECIPIENT`（以收款人名义汇款）或 `VA`（通过虚拟账户汇款）。  
-个人账户：`GATE`（以 Gate 名义汇款）、`PERSON`（以本人名义汇款）或 `VA`（通过虚拟账户汇款）。  
-merchant_order_id | string | Optional | minLength: 1  
-maxLength: 64  
-pattern: "^[A-Za-z0-9._-]+$" | 商户订单号，可选。限 1 至 64 位英文字母、数字、点、下划线或连字符，区分大小写。同一用户在同一订单类型下不可重复使用该单号创建新订单。  
-      
-    
-    {
-      "type": "BUY",
-      "side": "FIAT",
-      "crypto_currency": "USDT",
-      "fiat_currency": "USD",
-      "crypto_amount": "30000",
-      "fiat_amount": "30000",
-      "promotion_code": "",
-      "quote_token": "",
-      "bank_id": "2",
-      "receive_type": "GATE",
-      "merchant_order_id": "FIAT-265"
-    }
-    
-    
-
-##  OtcBankAgreement
-
-OtcBankAgreement
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-version | string|null | Optional | nullable: true | 无适用协议时为 null。corporate-declaration-placeholder-v1 缺少文案时，绑卡和补提均可省略协议字段。  
-title | string | Optional |  | 当前语言的协议标题；未配置或翻译不完整时为空  
-content | array | Optional |  | 协议正文段落，按顺序展示；空数组不能当成已展示协议  
-requires_confirmation | boolean|null | Optional | nullable: true | true 表示须明确同意当前协议。false 表示当前不可确认，请检查 pending_dependencies 区分可省略协议字段的占位协议和未就绪的正式协议。null 表示无适用协议。  
-pending_dependencies | array | Optional |  | 占位协议缺文案时为 []。包含 BANK_AGREEMENT_CONTENT_PENDING 时，正式协议尚未就绪，提交会返回 10010502。  
-  
-**content**
-
-协议正文段落，按顺序展示；空数组不能当成已展示协议
-
-类型 | 约束  
----|---  
-array |   
-  
-**content / items**
-
-类型 | 约束  
----|---  
-string |   
-  
-**pending_dependencies**
-
-占位协议缺文案时为 []。包含 BANK_AGREEMENT_CONTENT_PENDING 时，正式协议尚未就绪，提交会返回 10010502。
-
-类型 | 约束  
----|---  
-array |   
-  
-**pending_dependencies / items**
-
-类型 | 约束  
----|---  
-string |   
-      
-    
-    {
-      "version": "string",
-      "title": "string",
-      "content": [
-        "string"
-      ],
-      "requires_confirmation": true,
-      "pending_dependencies": [
-        "string"
-      ]
-    }
-    
-    
-
-##  OtcBankDetailResponse
-
-OtcBankDetailResponse
-
-类型 | 约束  
----|---  
-object | required: ["code","message","data"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-code | integer | Required |  | 0=业务成功；非 0=业务失败，须先判断 code  
-message | string | Required |  | 当前语言提示  
-data | OtcBankDetailData | Required |  |   
-timestamp | integer | Optional |  | 兼容接口可返回的时间戳；新增查询不保证返回  
-  
-**data**
-
-OtcBankDetailData
-
-类型 | 约束  
----|---  
-OtcBankDetailData |   
-      
-    
-    {
-      "code": 0,
-      "message": "string",
-      "data": {
-        "bank_id": "1001",
-        "current_bank_id": "1001",
-        "bank_account_name": "string",
-        "bank_name": "string",
-        "bank_country": "string",
-        "bank_country_name": "string",
-        "bank_address": "string",
-        "iban": "string",
-        "iban_masked": "string",
-        "swift": "string",
-        "remittance_line_number": "string",
-        "agent_bank_name": "string",
-        "agent_bank_swift": "string",
-        "status": 1,
-        "is_default": 0,
-        "is_same_name_account": 0,
-        "is_corporate": 0,
-        "compliance_status": "pending",
-        "channel_status": "pending",
-        "channel_pending_reason": "to_authenticate",
-        "supplement_status": "none",
-        "review_version": 0,
-        "submission_version": 0,
-        "allowed_actions": [
-          "delete"
-        ],
-        "binding_reason": "string",
-        "withdrawal_relationship": "string",
-        "bank_materials": {
-          "proof_account_opening": [],
-          "bank_statement": [],
-          "address_proof": [],
-          "certificate": [],
-          "hk_incorporation_certificate": [],
-          "share_holders": [],
-          "hk_annual_return": [],
-          "passport": [],
-          "share_holding_structure": [],
-          "additional": []
-        },
-        "quota": {
-          "owner_uid": "string",
-          "total_limit": 0,
-          "total_occupied_count": 0,
-          "active_limit": 0,
-          "active_count": 0,
-          "total_remaining": 0,
-          "active_remaining": 0
-        },
-        "original_bank_id": "1001",
-        "active_supplement_bank_id": "1001",
-        "replaced_by_bank_id": "1001",
-        "compliance_memo": "string",
-        "channel_memo": "string",
-        "reject_reason": "string",
-        "supplement_reject_reason": "string",
-        "approved_at": "2026-12-29T10:17:28Z",
-        "first_approved_at": "2026-12-29T10:17:28Z",
-        "cooling_off_expire_at": "2026-12-29T10:17:28Z",
-        "deadline_at": "2026-12-29T10:17:28Z",
-        "cooling_off_remaining_seconds": 0,
-        "can_order": true,
-        "can_delete": true,
-        "activation_pending": true,
-        "supplement_overdue": true,
-        "activation_block_reason": "string",
-        "trade_block_reason": "string",
-        "supplement_source": "none",
-        "lifecycle_reject_reason": "supplement_expired",
-        "error_key": "string",
-        "message_key": "string",
-        "message_params": {
-          "limit": 1
-        },
-        "limit": 0,
-        "add_bank_permission": {
-          "can_add_bank": true,
-          "block_reason": "BANK_LIMIT_TOTAL_REACHED",
-          "message_key": "string",
-          "message_params": {}
-        },
-        "errors": {
-          "property1": "string",
-          "property2": "string"
-        },
-        "pending_dependencies": [
-          "string"
-        ]
-      },
-      "timestamp": 0
-    }
-    
-    
-
-##  OtcBankMessageParams
-
-OtcBankMessageParams
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-limit | integer | Optional | minimum: 1 | 本次限制的实际数量  
-      
-    
-    {
-      "limit": 1
-    }
-    
-    
-
-##  OtcBankMutationResponse
-
-OtcBankMutationResponse
-
-类型 | 约束  
----|---  
-object | required: ["code","message","data"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-code | integer | Required |  | 0=业务成功；非 0=业务失败，须先判断 code  
-message | string | Required |  | 当前语言提示  
-data | OtcBankMutationData | Required |  |   
-timestamp | integer | Optional |  | 兼容接口可返回的时间戳；新增查询不保证返回  
-  
-**data**
-
-OtcBankMutationData
-
-类型 | 约束  
----|---  
-OtcBankMutationData |   
-      
-    
-    {
-      "code": 0,
-      "message": "string",
-      "data": {
-        "bank_id": "1001",
-        "original_bank_id": "1001",
-        "current_bank_id": "1001",
-        "previous_bank_id": "1001",
-        "status": 1,
-        "submission_version": 0,
-        "supplement_status": "none",
-        "quota": {
-          "owner_uid": "string",
-          "total_limit": 0,
-          "total_occupied_count": 0,
-          "active_limit": 0,
-          "active_count": 0,
-          "total_remaining": 0,
-          "active_remaining": 0
-        },
-        "activation_pending": true,
-        "activation_block_reason": "string",
-        "default_bank_id": "1001",
-        "has_default_bank": true,
-        "delete_target": "current_bank",
-        "error_key": "string",
-        "message_key": "string",
-        "message_params": {
-          "limit": 1
-        },
-        "limit": 0,
-        "add_bank_permission": {
-          "can_add_bank": true,
-          "block_reason": "BANK_LIMIT_TOTAL_REACHED",
-          "message_key": "string",
-          "message_params": {}
-        },
-        "errors": {
-          "property1": "string",
-          "property2": "string"
-        },
-        "pending_dependencies": [
-          "string"
-        ]
-      },
-      "timestamp": 0
-    }
-    
-    
-
-##  OtcBankMaterials
-
-OtcBankMaterials
-
-分类文件集合。提交时每类最多 5 份，每份 1-10485760 字节；JPEG、PNG、PDF。省略分类保留授权材料，[] 清空该类，非空数组完整替换；必填分类清空且无有效替代会拒绝。回显有文件不等于允许跨卡复用。
-
-类型 | 约束  
----|---  
-object | additionalProperties: false  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-proof_account_opening | array | Optional | maxItems: 5 | 银行开户证明或包含户名和账号的银行卡照片  
-bank_statement | array | Optional | maxItems: 5 | 近三个月银行流水；独立于开户证明  
-address_proof | array | Optional | maxItems: 5 | 地址证明兼容分类；API 新增银行卡豁免地址证明校验，不要求提交此分类  
-certificate | array | Optional | maxItems: 5 | 企业经营活动或注册证明，不是银行开户证明  
-hk_incorporation_certificate | array | Optional | maxItems: 5 | 香港公司注册证书 CI；按适用材料规则要求  
-share_holders | array | Optional | maxItems: 5 | 董事和股东信息证明  
-hk_annual_return | array | Optional | maxItems: 5 | 香港公司年报 NAR1 或法团成立表 NNC1；按公司情况适用  
-passport | array | Optional | maxItems: 5 | 董事和股东身份证明，建议护照  
-share_holding_structure | array | Optional | maxItems: 5 | 股权结构图，需董事签字、公章及适用的最终受益人信息  
-additional | array | Optional | maxItems: 5 | 其他补充材料；历史 funds_statement 归入此类，不等同银行流水  
-  
-**proof_account_opening**
-
-银行开户证明或包含户名和账号的银行卡照片
-
-类型 | 约束  
----|---  
-array | maxItems: 5  
-  
-**proof_account_opening / items**
-
-OtcBankMaterialFile
-
-类型 | 约束  
----|---  
-OtcBankMaterialFile | required: ["key","file_type"]  
-  
-**bank_statement**
-
-近三个月银行流水；独立于开户证明
-
-类型 | 约束  
----|---  
-array | maxItems: 5  
-  
-**bank_statement / items**
-
-OtcBankMaterialFile
-
-类型 | 约束  
----|---  
-OtcBankMaterialFile | required: ["key","file_type"]  
-  
-**address_proof**
-
-地址证明兼容分类；API 新增银行卡豁免地址证明校验，不要求提交此分类
-
-类型 | 约束  
----|---  
-array | maxItems: 5  
-  
-**address_proof / items**
-
-OtcBankMaterialFile
-
-类型 | 约束  
----|---  
-OtcBankMaterialFile | required: ["key","file_type"]  
-  
-**certificate**
-
-企业经营活动或注册证明，不是银行开户证明
-
-类型 | 约束  
----|---  
-array | maxItems: 5  
-  
-**certificate / items**
-
-OtcBankMaterialFile
-
-类型 | 约束  
----|---  
-OtcBankMaterialFile | required: ["key","file_type"]  
-  
-**hk_incorporation_certificate**
-
-香港公司注册证书 CI；按适用材料规则要求
-
-类型 | 约束  
----|---  
-array | maxItems: 5  
-  
-**hk_incorporation_certificate / items**
-
-OtcBankMaterialFile
-
-类型 | 约束  
----|---  
-OtcBankMaterialFile | required: ["key","file_type"]  
-  
-**share_holders**
-
-董事和股东信息证明
-
-类型 | 约束  
----|---  
-array | maxItems: 5  
-  
-**share_holders / items**
-
-OtcBankMaterialFile
-
-类型 | 约束  
----|---  
-OtcBankMaterialFile | required: ["key","file_type"]  
-  
-**hk_annual_return**
-
-香港公司年报 NAR1 或法团成立表 NNC1；按公司情况适用
-
-类型 | 约束  
----|---  
-array | maxItems: 5  
-  
-**hk_annual_return / items**
-
-OtcBankMaterialFile
-
-类型 | 约束  
----|---  
-OtcBankMaterialFile | required: ["key","file_type"]  
-  
-**passport**
-
-董事和股东身份证明，建议护照
-
-类型 | 约束  
----|---  
-array | maxItems: 5  
-  
-**passport / items**
-
-OtcBankMaterialFile
-
-类型 | 约束  
----|---  
-OtcBankMaterialFile | required: ["key","file_type"]  
-  
-**share_holding_structure**
-
-股权结构图，需董事签字、公章及适用的最终受益人信息
-
-类型 | 约束  
----|---  
-array | maxItems: 5  
-  
-**share_holding_structure / items**
-
-OtcBankMaterialFile
-
-类型 | 约束  
----|---  
-OtcBankMaterialFile | required: ["key","file_type"]  
-  
-**additional**
-
-其他补充材料；历史 funds_statement 归入此类，不等同银行流水
-
-类型 | 约束  
----|---  
-array | maxItems: 5  
-  
-**additional / items**
-
-OtcBankMaterialFile
-
-类型 | 约束  
----|---  
-OtcBankMaterialFile | required: ["key","file_type"]  
-      
-    
-    {
-      "proof_account_opening": [
-        {
-          "key": "otc_temp/88000001/bank/example-opening.pdf",
-          "file_type": "image/jpeg"
-        }
-      ],
-      "bank_statement": [
-        {
-          "key": "otc_temp/88000001/bank/example-opening.pdf",
-          "file_type": "image/jpeg"
-        }
-      ],
-      "address_proof": [
-        {
-          "key": "otc_temp/88000001/bank/example-opening.pdf",
-          "file_type": "image/jpeg"
-        }
-      ],
-      "certificate": [
-        {
-          "key": "otc_temp/88000001/bank/example-opening.pdf",
-          "file_type": "image/jpeg"
-        }
-      ],
-      "hk_incorporation_certificate": [
-        {
-          "key": "otc_temp/88000001/bank/example-opening.pdf",
-          "file_type": "image/jpeg"
-        }
-      ],
-      "share_holders": [
-        {
-          "key": "otc_temp/88000001/bank/example-opening.pdf",
-          "file_type": "image/jpeg"
-        }
-      ],
-      "hk_annual_return": [
-        {
-          "key": "otc_temp/88000001/bank/example-opening.pdf",
-          "file_type": "image/jpeg"
-        }
-      ],
-      "passport": [
-        {
-          "key": "otc_temp/88000001/bank/example-opening.pdf",
-          "file_type": "image/jpeg"
-        }
-      ],
-      "share_holding_structure": [
-        {
-          "key": "otc_temp/88000001/bank/example-opening.pdf",
-          "file_type": "image/jpeg"
-        }
-      ],
-      "additional": [
-        {
-          "key": "otc_temp/88000001/bank/example-opening.pdf",
-          "file_type": "image/jpeg"
-        }
-      ]
-    }
-    
-    
-
-##  OtcStableCoinOrderCreateData
-
-OtcStableCoinOrderCreateData
-
-稳定币订单创建结果
-
-类型 | 约束  
----|---  
-object | required: ["order_id"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-order_id | integer(int64) | Required |  | 平台订单 ID  
-merchant_order_id | string | Optional |  | 下单时传入的商户订单号，未传时不返回  
-      
-    
-    {
-      "order_id": 0,
-      "merchant_order_id": "string"
-    }
-    
-    
-
-##  OtcBankMutationData
-
-OtcBankMutationData
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-bank_id | string | Optional | pattern: "^[1-9][0-9]*$" | 银行卡 ID，十进制字符串  
-original_bank_id | string|null | Optional | nullable: true  
-pattern: "^[1-9][0-9]*$" | 银行卡 ID，十进制字符串  
-current_bank_id | string | Optional | pattern: "^[1-9][0-9]*$" | 银行卡 ID，十进制字符串  
-previous_bank_id | string | Optional | pattern: "^[1-9][0-9]*$" | 普通拒绝重提被替换的旧记录 ID  
-status | integer | Optional | enum: [1,2,3,90,99,100] | 1=通过；2=待审；3=编辑中；90=无效；99=拒绝或成功替换的旧记录；100=已删除  
-submission_version | integer | Optional | minimum: 0 | 服务端提交轮次  
-supplement_status | string | Optional | enum: ["none","to_submit","reviewing","reject","pass"] | none=无需补提；to_submit=待提交；reviewing=补提审核中；reject=补提拒绝；pass=补提通过  
-quota | OtcBankQuota | Optional |  | 默认个人累计 10、同时 5；企业累计 40、同时 20，实际以上限配置为准。合法存量补提沿原逻辑组，不新增累计占用。  
-activation_pending | boolean | Optional |  | 是否双通过但仍待额度激活  
-activation_block_reason | string|null | Optional | nullable: true | BANK_LIMIT_ACTIVE_REACHED=同时名额不足；无阻断为 null  
-default_bank_id | string|null | Optional | nullable: true  
-pattern: "^[1-9][0-9]*$" | 操作后的默认卡 ID；无默认为 null  
-has_default_bank | boolean | Optional |  | 操作后是否存在默认卡  
-delete_target | string | Optional | enum: ["current_bank","application","replaced_alias"] | current_bank=当前卡；application=补提申请；replaced_alias=已替换旧卡  
-error_key | string | Optional |  | 业务错误标识  
-message_key | string | Optional |  | 多语言文案键  
-message_params | OtcBankMessageParams | Optional |  |   
-limit | integer | Optional |  | 实际限制数量  
-add_bank_permission | OtcBankAddPermission | Optional |  |   
-errors | object | Optional |  | 字段路径到错误说明，例如 bank_materials.bank_statement.0.key  
-pending_dependencies | array | Optional |  | 尚未就绪依赖  
-  
-**quota**
-
-OtcBankQuota
-
-默认个人累计 10、同时 5；企业累计 40、同时 20，实际以上限配置为准。合法存量补提沿原逻辑组，不新增累计占用。
-
-类型 | 约束  
----|---  
-OtcBankQuota |   
-  
-**message_params**
-
-OtcBankMessageParams
-
-类型 | 约束  
----|---  
-OtcBankMessageParams |   
-  
-**add_bank_permission**
-
-OtcBankAddPermission
-
-类型 | 约束  
----|---  
-OtcBankAddPermission |   
-  
-**errors**
-
-字段路径到错误说明，例如 bank_materials.bank_statement.0.key
-
-类型 | 约束  
----|---  
-object |   
-  
-**errors / additionalProperties**
-
-类型 | 约束  
----|---  
-string |   
-  
-**pending_dependencies**
-
-尚未就绪依赖
-
-类型 | 约束  
----|---  
-array |   
-  
-**pending_dependencies / items**
-
-类型 | 约束  
----|---  
-string |   
-      
-    
-    {
-      "bank_id": "1001",
-      "original_bank_id": "1001",
-      "current_bank_id": "1001",
-      "previous_bank_id": "1001",
-      "status": 1,
-      "submission_version": 0,
-      "supplement_status": "none",
-      "quota": {
-        "owner_uid": "string",
-        "total_limit": 0,
-        "total_occupied_count": 0,
-        "active_limit": 0,
-        "active_count": 0,
-        "total_remaining": 0,
-        "active_remaining": 0
-      },
-      "activation_pending": true,
-      "activation_block_reason": "string",
-      "default_bank_id": "1001",
-      "has_default_bank": true,
-      "delete_target": "current_bank",
-      "error_key": "string",
-      "message_key": "string",
-      "message_params": {
-        "limit": 1
-      },
-      "limit": 0,
-      "add_bank_permission": {
-        "can_add_bank": true,
-        "block_reason": "BANK_LIMIT_TOTAL_REACHED",
-        "message_key": "string",
-        "message_params": {
-          "limit": 1
-        }
-      },
-      "errors": {
-        "property1": "string",
-        "property2": "string"
-      },
-      "pending_dependencies": [
-        "string"
-      ]
-    }
-    
-    
-
-##  OtcBankRequirementsResponse
-
-OtcBankRequirementsResponse
-
-类型 | 约束  
----|---  
-object | required: ["code","message","data"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-code | integer | Required |  | 0=业务成功；非 0=业务失败，须先判断 code  
-message | string | Required |  | 当前语言提示  
-data | OtcBankRequirementsData | Required |  | 传 bank_id 时可返回 bank。历史 funds_statement 回显在 additional，已提交的同类资料优先，包括空数组。  
-timestamp | integer | Optional |  | 兼容接口可返回的时间戳；新增查询不保证返回  
-  
-**data**
-
-OtcBankRequirementsData
-
-传 bank_id 时可返回 bank。历史 funds_statement 回显在 additional，已提交的同类资料优先，包括空数组。
-
-类型 | 约束  
----|---  
-OtcBankRequirementsData |   
-      
-    
-    {
-      "code": 0,
-      "message": "string",
-      "data": {
-        "user_type": "personal",
-        "quota": {
-          "owner_uid": "string",
-          "total_limit": 0,
-          "total_occupied_count": 0,
-          "active_limit": 0,
-          "active_count": 0,
-          "total_remaining": 0,
-          "active_remaining": 0
-        },
-        "items": [
-          {}
-        ],
-        "is_same_name_account": 0,
-        "material_rule_version": "string",
-        "skip_material_page": true,
-        "material_reuse": {
-          "available": true,
-          "source_bank_id": "1001"
-        },
-        "agreement": {
-          "version": "string",
-          "title": "string",
-          "content": [],
-          "requires_confirmation": true,
-          "pending_dependencies": []
-        },
-        "readiness": {
-          "kyc": true,
-          "material_rules": true
-        },
-        "pending_dependencies": [
-          "string"
-        ],
-        "kyc_pending_items": [
-          "string"
-        ],
-        "bank": {
-          "bank_id": "1001",
-          "current_bank_id": "1001",
-          "bank_account_name": "string",
-          "bank_name": "string",
-          "bank_country": "string",
-          "bank_country_name": "string",
-          "bank_address": "string",
-          "iban": "string",
-          "iban_masked": "string",
-          "swift": "string",
-          "remittance_line_number": "string",
-          "agent_bank_name": "string",
-          "agent_bank_swift": "string",
-          "status": 1,
-          "is_default": 0,
-          "is_same_name_account": 0,
-          "is_corporate": 0,
-          "compliance_status": "pending",
-          "channel_status": "pending",
-          "channel_pending_reason": "to_authenticate",
-          "supplement_status": "none",
-          "review_version": 0,
-          "submission_version": 0,
-          "allowed_actions": [],
-          "binding_reason": "string",
-          "withdrawal_relationship": "string",
-          "bank_materials": {},
-          "quota": {},
-          "original_bank_id": "1001",
-          "active_supplement_bank_id": "1001",
-          "replaced_by_bank_id": "1001",
-          "compliance_memo": "string",
-          "channel_memo": "string",
-          "reject_reason": "string",
-          "supplement_reject_reason": "string",
-          "approved_at": "2026-12-29T10:17:28Z",
-          "first_approved_at": "2026-12-29T10:17:28Z",
-          "cooling_off_expire_at": "2026-12-29T10:17:28Z",
-          "deadline_at": "2026-12-29T10:17:28Z",
-          "cooling_off_remaining_seconds": 0,
-          "can_order": true,
-          "can_delete": true,
-          "activation_pending": true,
-          "supplement_overdue": true,
-          "activation_block_reason": "string",
-          "trade_block_reason": "string",
-          "supplement_source": "none",
-          "lifecycle_reject_reason": "supplement_expired"
-        },
-        "error_key": "string",
-        "message_key": "string",
-        "message_params": {
-          "limit": 1
-        },
-        "limit": 0,
-        "add_bank_permission": {
-          "can_add_bank": true,
-          "block_reason": "BANK_LIMIT_TOTAL_REACHED",
-          "message_key": "string",
-          "message_params": {}
-        },
-        "errors": {
-          "property1": "string",
-          "property2": "string"
-        },
-        "current_bank_id": "1001"
-      },
-      "timestamp": 0
-    }
-    
-    
-
-##  OtcBankIdRequest
+普通补件保留下述旧文件字段或 relationship_proof；合规补提按动态清单选择材料，不要求提交旧分类。bank_materials 为 JSON 对象字符串，可省略或传 {} 沿用原材料；文件直传按分类名或分类名[] 命名，每类总数最多 5。
 
 类型 | 约束  
 ---|---  
@@ -10655,296 +9264,152 @@ object | required: ["bank_id"]
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-bank_id | string | Required |  | 银行卡 ID  
+bank_id | string | Required |  |   
+id_document_front | string | Optional |  | 身份证明正面文件内容（multipart 文件字段，二进制/Base64）  
+id_document_back | string | Optional |  | 身份证明背面文件内容（multipart 文件字段，二进制/Base64）  
+address_proof | string | Optional |  | 地址证明文件内容（multipart 文件字段，二进制/Base64）  
+relationship_proof | string | Optional |  | 可选，relationship_proof 的 JSON 字符串  
+supplement_type | string | Optional | enum: ["material_supplement","compliance_supplement"] | material_supplement=普通补件；compliance_supplement=存量卡合规补提。省略时默认普通补件，但原卡服务端补提标记为 1 或 2 时自动进入合规补提。  
+request_id | string | Optional | minLength: 1  
+maxLength: 64 | 建议显式提供 1~64 字符幂等键；省略时仅生成本次动作标识，不保证跨请求重放。  
+material_schema_version | integer | Optional | enum: [2] | 2=分类材料协议  
+binding_reason | string | Optional | maxLength: 500 | 绑卡原因；企业非同名卡固定必填，其他场景按材料规则。UTF-8 字符串，最多 500 字符；必填时省略、空串或纯空白返回 71100100/data.errors.binding_reason。  
+withdrawal_relationship | string | Optional | maxLength: 500 | 出金关系说明；企业非同名卡固定必填，其他场景按材料规则。UTF-8 字符串，最多 500 字符；必填时省略、空串或纯空白返回 71100100/data.errors.withdrawal_relationship。  
+agreement_version | string | Optional | maxLength: 64 | 仅 requires_confirmation=true 时传 agreement.version  
+agreement_accepted | boolean | Optional |  | 仅需确认且用户明确同意后传 true，否则省略  
+bank_materials | string | Optional |  | 合规分类材料的 JSON 对象字符串；分类、文件引用与空数组含义同 OtcBankMaterials。  
       
     
     {
-      "bank_id": "string"
+      "bank_id": "string",
+      "id_document_front": "string",
+      "id_document_back": "string",
+      "address_proof": "string",
+      "relationship_proof": "string",
+      "supplement_type": "material_supplement",
+      "request_id": "string",
+      "material_schema_version": 2,
+      "binding_reason": "string",
+      "withdrawal_relationship": "string",
+      "agreement_version": "string",
+      "agreement_accepted": true,
+      "bank_materials": "{\"bank_statement\":[]}"
     }
     
     
 
-##  OtcBankAddPermission
+##  OtcQuoteRequest
 
-OtcBankAddPermission
+法币和稳定币询价请求体
 
 类型 | 约束  
 ---|---  
-object |   
+object | required: ["side","pay_coin","get_coin"]  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-can_add_bank | boolean | Optional |  | 是否可新增；不代表材料或其他准入已通过  
-block_reason | string|null | Optional | enum: ["BANK_LIMIT_TOTAL_REACHED","BANK_LIMIT_ACTIVE_REACHED"]  
-nullable: true | BANK_LIMIT_TOTAL_REACHED=累计满；BANK_LIMIT_ACTIVE_REACHED=同时满；null=无额度阻断  
-message_key | string|null | Optional | nullable: true | account_bank_limit=累计限制翻译键；account_bank_concurrent=同时限制翻译键；无阻断为 null  
-message_params | OtcBankMessageParams | Optional |  |   
-  
-**message_params**
-
-OtcBankMessageParams
-
-类型 | 约束  
----|---  
-OtcBankMessageParams |   
+side | string | Required |  | PAY：输入支付数量（pay_amount 必传）；GET：输入获得数量（get_amount 必传）  
+pay_coin | string | Required |  | 支付币种，支持币种从 OTC web 询价页查询  
+get_coin | string | Required |  | 获得币种，支持币种从 OTC web 询价页查询  
+pay_amount | string | Optional |  | 用户支付币种数量  
+get_amount | string | Optional |  | 用户兑换币种数量  
+create_quote_token | string | Optional |  | 创建询价token 0:询价预览 1:创建询价token 用于下单  
+promotion_code | string | Optional |  | 优惠码  
       
     
     {
-      "can_add_bank": true,
-      "block_reason": "BANK_LIMIT_TOTAL_REACHED",
-      "message_key": "string",
-      "message_params": {
-        "limit": 1
-      }
+      "side": "PAY",
+      "pay_coin": "USDT",
+      "get_coin": "USD",
+      "pay_amount": "30000",
+      "get_amount": "30000",
+      "create_quote_token": "0",
+      "promotion_code": ""
     }
     
     
 
-##  OtcUploadPreUploadResponse
+##  OtcStableCoinOrderListResponse
 
-OtcUploadPreUploadResponse
+OtcStableCoinOrderListResponse
 
 类型 | 约束  
 ---|---  
-object | required: ["code","message","data","timestamp"]  
+object | required: ["code","message","data"]  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-code | integer | Required |  | 0 成功；10010400 参数错误  
-message | string | Required |  | 响应消息  
-data | OtcUploadPreUploadData | Required | required: ["file_key","url","fields","expires_in"] | 预上传凭证与 S3 直传参数  
-timestamp | integer | Required |  | 响应时间戳（秒）  
-      
-    
-    {
-      "code": 0,
-      "message": "string",
-      "data": {
-        "file_key": "string",
-        "url": "string",
-        "fields": {
-          "key": "string",
-          "Content-Type": "string",
-          "X-Amz-Credential": "string",
-          "X-Amz-Algorithm": "string",
-          "X-Amz-Date": "string",
-          "Policy": "string",
-          "X-Amz-Signature": "string"
-        },
-        "expires_in": 0
-      },
-      "timestamp": 0
-    }
-    
-    
-
-##  OtcOrderCreateData
-
-OtcOrderCreateData
-
-法币订单创建结果
-
-类型 | 约束  
----|---  
-object | required: ["order_id"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-order_id | integer(int64) | Required |  | 平台订单 ID  
-merchant_order_id | string | Optional |  | 下单时传入的商户订单号，未传时不返回  
-status | string | Optional |  | 创建时的订单状态  
-client_order_id | string | Optional |  | 业务关联单号，与商户订单号相互独立  
-      
-    
-    {
-      "order_id": 0,
-      "merchant_order_id": "string",
-      "status": "string",
-      "client_order_id": "string"
-    }
-    
-    
-
-##  OtcBankMaterialViewFile
-
-OtcBankMaterialViewFile
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-key | string | Optional |  | 文件受控引用；只可在服务端授权范围内用于提交  
-file_type | string | Optional | enum: ["image/jpeg","image/png","application/pdf",""] | 文件 MIME；空字符串表示历史类型未知，不可直接提交  
-name | string | Optional |  | 材料分类名称  
-file_name | string | Optional |  | 展示文件名，历史文件可由对象名兜底  
-url | string | Optional |  | 临时预览或下载 URL；不可作为提交 key，空值时不可预览  
-      
-    
-    {
-      "key": "string",
-      "file_type": "image/jpeg",
-      "name": "string",
-      "file_name": "string",
-      "url": "string"
-    }
-    
-    
-
-##  OtcStableCoinOrderDetailResponse
-
-OtcStableCoinOrderDetailResponse
-
-类型 | 约束  
----|---  
-object | required: ["code","message","data","timestamp"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-code | integer | Required |  | 0 成功；10010400 参数错误；71100008 查询订单失败  
-message | string | Required |  | 响应消息  
-data | OtcStableCoinOrderDetail | Required | required: ["id","trade_no","pay_coin","get_coin","pay_amount","get_amount","rate","status","create_time","order_type","order_type_text"] | 线上稳定币订单详情，金额和汇率保留内部 10^8 精度  
-timestamp | integer(int64) | Required |  | 响应时间戳（秒）  
+code | integer | Required |  |   
+message | string | Required |  |   
+data | object | Required | required: ["total","page_size","page_number","total_page","lists"] |   
   
 **data**
 
-OtcStableCoinOrderDetail
-
-线上稳定币订单详情，金额和汇率保留内部 10^8 精度
+OtcStableCoinOrderListResult
 
 类型 | 约束  
 ---|---  
-OtcStableCoinOrderDetail | required: ["id","trade_no","pay_coin","get_coin","pay_amount","get_amount","rate","status","create_time","order_type","order_type_text"]  
-      
-    
-    {
-      "code": 0,
-      "message": "string",
-      "data": {
-        "id": 0,
-        "uid": 0,
-        "trade_no": "string",
-        "source": "string",
-        "pay_coin": "string",
-        "get_coin": "string",
-        "pay_amount": "string",
-        "get_amount": "string",
-        "actual_get_amount": "string",
-        "rate": "string",
-        "status": "PROCESSING",
-        "transfer_status": "string",
-        "client_order_id": "string",
-        "paid_time": "string",
-        "create_time": "string",
-        "update_time": "string",
-        "order_type": "1",
-        "order_type_text": "Online",
-        "merchant_order_id": "string"
-      },
-      "timestamp": 0
-    }
-    
-    
-
-##  OtcBankSupplementSummaryData
-
-OtcBankSupplementSummaryData
-
-类型 | 约束  
----|---  
-object |   
+object | required: ["total","page_size","page_number","total_page","lists"]  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-has_pending | boolean | Optional |  | 是否存在当前需用户处理的补提  
-count | integer | Optional | minimum: 0 | 待用户处理数量  
-pending_count | integer | Optional | minimum: 0 | 兼容的待处理数量，与 count 同源  
-deadline_at | string(date-time)|null | Optional | nullable: true | 已生效补提活动截止时间；未配置为 null，UTC 时间  
-update_url | string|null | Optional | nullable: true | 银行账户管理或补提入口；未配置可为空  
-error_key | string | Optional |  | 业务错误标识  
-message_key | string | Optional |  | 多语言文案键  
-message_params | OtcBankMessageParams | Optional |  |   
-limit | integer | Optional |  | 实际限制数量  
-quota | OtcBankQuota | Optional |  | 默认个人累计 10、同时 5；企业累计 40、同时 20，实际以上限配置为准。合法存量补提沿原逻辑组，不新增累计占用。  
-add_bank_permission | OtcBankAddPermission | Optional |  |   
-errors | object | Optional |  | 字段路径到错误说明，例如 bank_materials.bank_statement.0.key  
-pending_dependencies | array | Optional |  | 尚未就绪依赖  
-current_bank_id | string | Optional | pattern: "^[1-9][0-9]*$" | 银行卡 ID，十进制字符串  
+total | integer | Required |  |   
+page_size | integer | Required |  |   
+page_number | integer | Required |  |   
+total_page | integer | Required |  |   
+lists | array | Required |  |   
   
-**message_params**
-
-OtcBankMessageParams
-
-类型 | 约束  
----|---  
-OtcBankMessageParams |   
-  
-**quota**
-
-OtcBankQuota
-
-默认个人累计 10、同时 5；企业累计 40、同时 20，实际以上限配置为准。合法存量补提沿原逻辑组，不新增累计占用。
-
-类型 | 约束  
----|---  
-OtcBankQuota |   
-  
-**add_bank_permission**
-
-OtcBankAddPermission
-
-类型 | 约束  
----|---  
-OtcBankAddPermission |   
-  
-**errors**
-
-字段路径到错误说明，例如 bank_materials.bank_statement.0.key
-
-类型 | 约束  
----|---  
-object |   
-  
-**errors / additionalProperties**
-
-类型 | 约束  
----|---  
-string |   
-  
-**pending_dependencies**
-
-尚未就绪依赖
+**data / lists**
 
 类型 | 约束  
 ---|---  
 array |   
   
-**pending_dependencies / items**
+**data / lists / items**
+
+OtcStableCoinOrderListItem
 
 类型 | 约束  
 ---|---  
-string |   
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+id | integer | Optional |  | 订单ID  
+trade_no | string | Optional |  | 交易流水号  
+pay_coin | string | Optional |  | 支付币种  
+pay_icon | string | Optional |  | 支付币种图标  
+pay_amount | string | Optional |  | 支付金额  
+get_coin | string | Optional |  | 获得币种  
+get_icon | string | Optional |  | 获得币种图标  
+get_amount | string | Optional |  | 获得金额  
+rate | string | Optional |  | 汇率  
+rate_reci | string | Optional |  | 汇率倒数  
+status | string | Optional |  | PROCESSING 进行中/ DONE 完成 / FAILED失败  
+create_timest | integer | Optional |  | 创建时间戳  
+create_time | string | Optional |  | 创建时间  
       
     
     {
-      "has_pending": true,
-      "count": 1,
-      "pending_count": 1,
-      "deadline_at": "2027-01-31T00:00:00Z",
-      "update_url": "https://example.invalid/otc/bank"
+      "code": 0,
+      "message": "string",
+      "data": {
+        "total": 0,
+        "page_size": 0,
+        "page_number": 0,
+        "total_page": 0,
+        "lists": [
+          {}
+        ]
+      }
     }
     
     
@@ -11063,6 +9528,405 @@ icon | string | Required |  |
     
     
 
+##  OtcStableCoinOrderCreateResponse
+
+OtcStableCoinOrderCreateResponse
+
+类型 | 约束  
+---|---  
+object | required: ["code","message","timestamp"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+code | integer | Required |  | 业务码，0 成功  
+message | string | Required |  | 提示信息  
+timestamp | integer | Required |  | 服务端秒级时间戳  
+data | OtcStableCoinOrderCreateData | Optional | required: ["order_id"] | 稳定币订单创建结果  
+  
+**data**
+
+OtcStableCoinOrderCreateData
+
+稳定币订单创建结果
+
+类型 | 约束  
+---|---  
+OtcStableCoinOrderCreateData | required: ["order_id"]  
+      
+    
+    {
+      "code": 0,
+      "message": "string",
+      "timestamp": 0,
+      "data": {
+        "order_id": 0,
+        "merchant_order_id": "string"
+      }
+    }
+    
+    
+
+##  OtcBankIdRequest
+
+类型 | 约束  
+---|---  
+object | required: ["bank_id"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+bank_id | string | Required |  | 银行卡 ID  
+      
+    
+    {
+      "bank_id": "string"
+    }
+    
+    
+
+##  OtcBankDetailData
+
+OtcBankDetailData
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+bank_id | string | Optional | pattern: "^[1-9][0-9]*$" | 银行卡 ID，十进制字符串  
+current_bank_id | string | Optional | pattern: "^[1-9][0-9]*$" | 当前有效卡 ID；旧卡成功替换后指向当前卡  
+bank_account_name | string | Optional |  | 银行户名，明文 UTF-8  
+bank_name | string | Optional |  | 银行名称  
+bank_country | string | Optional |  | 银行所在国家或地区编号  
+bank_country_name | string | Optional |  | 银行所在国家或地区名称  
+bank_address | string | Optional |  | 银行地址  
+iban | string | Optional |  | 脱敏账号或 IBAN；未修改时重提应省略，修改时提交完整账号  
+iban_masked | string | Optional |  | 脱敏账号，与 iban 展示一致  
+swift | string | Optional |  | 银行 SWIFT/BIC  
+remittance_line_number | string|null | Optional | nullable: true | Routing Number，可为空  
+agent_bank_name | string|null | Optional | nullable: true | 中间行名称，可为空  
+agent_bank_swift | string|null | Optional | nullable: true | 中间行 SWIFT，可为空  
+status | integer | Optional | enum: [1,2,3,90,99,100] | 1=通过；2=待审；3=编辑中；90=无效；99=拒绝或成功替换的旧记录；100=已删除  
+is_default | integer | Optional | enum: [0,1] | 0=非默认；1=默认  
+is_same_name_account | integer | Optional | enum: [0,1] | 0=非同名；1=同名，由服务端计算  
+is_corporate | integer | Optional | enum: [0,1] | 0=个人卡；1=企业卡  
+compliance_status | string | Optional | enum: ["pending","pass","reject"] | 合规审核：pending=待审；pass=通过；reject=拒绝  
+channel_status | string | Optional | enum: ["pending","pass","reject"] | 渠道审核：pending=待审；pass=通过；reject=拒绝  
+channel_pending_reason | string|null | Optional | enum: ["to_authenticate","reviewing"]  
+nullable: true | to_authenticate=待认证；reviewing=渠道审核中；null=无适用细分  
+supplement_status | string | Optional | enum: ["none","to_submit","reviewing","reject","pass"] | none=无需补提；to_submit=待提交；reviewing=补提审核中；reject=补提拒绝；pass=补提通过  
+review_version | integer(int64) | Optional | minimum: 0 | 重提使用当前拒绝申请的最新版本，不能自行递增  
+submission_version | integer | Optional | minimum: 0 | 服务端提交轮次  
+allowed_actions | array | Optional |  | 服务端当前允许动作：delete=删除；view=详情；supplement=补提；resubmit=拒绝重提；set_default=设默认；bind_new=重新新增  
+binding_reason | string | Optional | maxLength: 500 | 非同名绑卡原因，最多 500 字符；无历史值为空  
+withdrawal_relationship | string | Optional | maxLength: 500 | 出金关系说明，最多 500 字符；无历史值为空  
+bank_materials | OtcBankMaterialViews | Optional | additionalProperties: false | 分类文件集合。提交时每类最多 5 份，每份 1-10485760 字节；JPEG、PNG、PDF。省略分类保留授权材料，[] 清空该类，非空数组完整替换；必填分类清空且无有效替代会拒绝。回显有文件不等于允许跨卡复用。  
+quota | OtcBankQuota | Optional |  | 默认个人累计 10、同时 5；企业累计 40、同时 20，实际以上限配置为准。合法存量补提沿原逻辑组，不新增累计占用。  
+original_bank_id | string|null | Optional | nullable: true  
+pattern: "^[1-9][0-9]*$" | 银行卡 ID，十进制字符串  
+active_supplement_bank_id | string|null | Optional | nullable: true  
+pattern: "^[1-9][0-9]*$" | 银行卡 ID，十进制字符串  
+replaced_by_bank_id | string|null | Optional | nullable: true  
+pattern: "^[1-9][0-9]*$" | 银行卡 ID，十进制字符串  
+compliance_memo | string|null | Optional | nullable: true | 合规审核备注  
+channel_memo | string|null | Optional | nullable: true | 渠道审核备注  
+reject_reason | string|null | Optional | nullable: true | 当前拒绝原因  
+supplement_reject_reason | string|null | Optional | nullable: true | 补提拒绝原因  
+approved_at | string(date-time)|null | Optional | nullable: true | 本次通过时间，UTC 时间  
+first_approved_at | string(date-time)|null | Optional | nullable: true | 首次通过时间，UTC 时间  
+cooling_off_expire_at | string(date-time)|null | Optional | nullable: true | 冷静期截止；同名新卡通常 24 小时、非同名 48 小时，以服务端策略为准，UTC 时间  
+deadline_at | string(date-time)|null | Optional | nullable: true | 已生效补提活动截止时间；未配置为 null，UTC 时间  
+cooling_off_remaining_seconds | integer | Optional | minimum: 0 | 剩余冷静期秒数  
+can_order | boolean | Optional |  | 是否满足银行卡生命周期下单条件；仍须其他交易准入  
+can_delete | boolean | Optional |  | 当前是否允许删除  
+activation_pending | boolean | Optional |  | 是否双通过但仍待额度激活  
+supplement_overdue | boolean | Optional |  | 是否补提逾期  
+activation_block_reason | string|null | Optional | nullable: true | BANK_LIMIT_ACTIVE_REACHED=同时名额不足；无阻断为 null  
+trade_block_reason | string|null | Optional | nullable: true | BANK_COOLING_OFF=冷静期；BANK_SUPPLEMENT_EXPIRED=补提逾期；无阻断为 null  
+supplement_source | string | Optional | enum: ["none","legacy_rollout","missing_statement"] | none=无；legacy_rollout=存量迁移；missing_statement=缺流水  
+lifecycle_reject_reason | string|null | Optional | enum: ["supplement_expired"]  
+nullable: true | supplement_expired=补提逾期拒绝；其余为 null  
+error_key | string | Optional |  | 业务错误标识  
+message_key | string | Optional |  | 多语言文案键  
+message_params | OtcBankMessageParams | Optional |  |   
+limit | integer | Optional |  | 实际限制数量  
+add_bank_permission | OtcBankAddPermission | Optional |  |   
+errors | object | Optional |  | 字段路径到错误说明，例如 bank_materials.bank_statement.0.key  
+pending_dependencies | array | Optional |  | 尚未就绪依赖  
+  
+**allowed_actions**
+
+服务端当前允许动作：delete=删除；view=详情；supplement=补提；resubmit=拒绝重提；set_default=设默认；bind_new=重新新增
+
+类型 | 约束  
+---|---  
+array |   
+  
+**allowed_actions / items**
+
+类型 | 约束  
+---|---  
+string |   
+  
+**枚举值列表**
+
+值  
+---  
+"delete"  
+"view"  
+"supplement"  
+"resubmit"  
+"set_default"  
+"bind_new"  
+  
+**bank_materials**
+
+OtcBankMaterialViews
+
+分类文件集合。提交时每类最多 5 份，每份 1-10485760 字节；JPEG、PNG、PDF。省略分类保留授权材料，[] 清空该类，非空数组完整替换；必填分类清空且无有效替代会拒绝。回显有文件不等于允许跨卡复用。
+
+类型 | 约束  
+---|---  
+OtcBankMaterialViews | additionalProperties: false  
+  
+**quota**
+
+OtcBankQuota
+
+默认个人累计 10、同时 5；企业累计 40、同时 20，实际以上限配置为准。合法存量补提沿原逻辑组，不新增累计占用。
+
+类型 | 约束  
+---|---  
+OtcBankQuota |   
+  
+**message_params**
+
+OtcBankMessageParams
+
+类型 | 约束  
+---|---  
+OtcBankMessageParams |   
+  
+**add_bank_permission**
+
+OtcBankAddPermission
+
+类型 | 约束  
+---|---  
+OtcBankAddPermission |   
+  
+**errors**
+
+字段路径到错误说明，例如 bank_materials.bank_statement.0.key
+
+类型 | 约束  
+---|---  
+object |   
+  
+**errors / additionalProperties**
+
+类型 | 约束  
+---|---  
+string |   
+  
+**pending_dependencies**
+
+尚未就绪依赖
+
+类型 | 约束  
+---|---  
+array |   
+  
+**pending_dependencies / items**
+
+类型 | 约束  
+---|---  
+string |   
+      
+    
+    {
+      "bank_id": "1001",
+      "current_bank_id": "1001",
+      "bank_account_name": "string",
+      "bank_name": "string",
+      "bank_country": "string",
+      "bank_country_name": "string",
+      "bank_address": "string",
+      "iban": "string",
+      "iban_masked": "string",
+      "swift": "string",
+      "remittance_line_number": "string",
+      "agent_bank_name": "string",
+      "agent_bank_swift": "string",
+      "status": 1,
+      "is_default": 0,
+      "is_same_name_account": 0,
+      "is_corporate": 0,
+      "compliance_status": "pending",
+      "channel_status": "pending",
+      "channel_pending_reason": "to_authenticate",
+      "supplement_status": "none",
+      "review_version": 0,
+      "submission_version": 0,
+      "allowed_actions": [
+        "delete"
+      ],
+      "binding_reason": "string",
+      "withdrawal_relationship": "string",
+      "bank_materials": {
+        "proof_account_opening": [
+          {}
+        ],
+        "bank_statement": [
+          {}
+        ],
+        "address_proof": [
+          {}
+        ],
+        "certificate": [
+          {}
+        ],
+        "hk_incorporation_certificate": [
+          {}
+        ],
+        "share_holders": [
+          {}
+        ],
+        "hk_annual_return": [
+          {}
+        ],
+        "passport": [
+          {}
+        ],
+        "share_holding_structure": [
+          {}
+        ],
+        "additional": [
+          {}
+        ]
+      },
+      "quota": {
+        "owner_uid": "string",
+        "total_limit": 0,
+        "total_occupied_count": 0,
+        "active_limit": 0,
+        "active_count": 0,
+        "total_remaining": 0,
+        "active_remaining": 0
+      },
+      "original_bank_id": "1001",
+      "active_supplement_bank_id": "1001",
+      "replaced_by_bank_id": "1001",
+      "compliance_memo": "string",
+      "channel_memo": "string",
+      "reject_reason": "string",
+      "supplement_reject_reason": "string",
+      "approved_at": "2026-12-30T03:21:05Z",
+      "first_approved_at": "2026-12-30T03:21:05Z",
+      "cooling_off_expire_at": "2026-12-30T03:21:05Z",
+      "deadline_at": "2026-12-30T03:21:05Z",
+      "cooling_off_remaining_seconds": 0,
+      "can_order": true,
+      "can_delete": true,
+      "activation_pending": true,
+      "supplement_overdue": true,
+      "activation_block_reason": "string",
+      "trade_block_reason": "string",
+      "supplement_source": "none",
+      "lifecycle_reject_reason": "supplement_expired",
+      "error_key": "string",
+      "message_key": "string",
+      "message_params": {
+        "limit": 1
+      },
+      "limit": 0,
+      "add_bank_permission": {
+        "can_add_bank": true,
+        "block_reason": "BANK_LIMIT_TOTAL_REACHED",
+        "message_key": "string",
+        "message_params": {
+          "limit": 1
+        }
+      },
+      "errors": {
+        "property1": "string",
+        "property2": "string"
+      },
+      "pending_dependencies": [
+        "string"
+      ]
+    }
+    
+    
+
+##  OtcUploadPreUploadRequest
+
+文件预上传请求体
+
+类型 | 约束  
+---|---  
+object | required: ["content_type"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+content_type | string | Required | enum: ["aW1hZ2UvcG5n","aW1hZ2UvanBlZw==","aW1hZ2UvanBn","YXBwbGljYXRpb24vcGRm"] | 文件 MIME 类型的 **base64** ，必填。仅支持 image/png、image/jpeg、image/jpg、application/pdf。  
+scene | string | Optional | enum: ["general","bank","assessment","credit"]  
+default: "general" | general=付款凭证（默认），bank=银行卡材料，assessment=专业认证，credit=提额申请。  
+      
+    
+    {
+      "content_type": "aW1hZ2UvcG5n",
+      "scene": "bank"
+    }
+    
+    
+
+##  OtcBankAddPermission
+
+OtcBankAddPermission
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+can_add_bank | boolean | Optional |  | 是否可新增；不代表材料或其他准入已通过  
+block_reason | string|null | Optional | enum: ["BANK_LIMIT_TOTAL_REACHED","BANK_LIMIT_ACTIVE_REACHED"]  
+nullable: true | BANK_LIMIT_TOTAL_REACHED=累计满；BANK_LIMIT_ACTIVE_REACHED=同时满；null=无额度阻断  
+message_key | string|null | Optional | nullable: true | account_bank_limit=累计限制翻译键；account_bank_concurrent=同时限制翻译键；无阻断为 null  
+message_params | OtcBankMessageParams | Optional |  |   
+  
+**message_params**
+
+OtcBankMessageParams
+
+类型 | 约束  
+---|---  
+OtcBankMessageParams |   
+      
+    
+    {
+      "can_add_bank": true,
+      "block_reason": "BANK_LIMIT_TOTAL_REACHED",
+      "message_key": "string",
+      "message_params": {
+        "limit": 1
+      }
+    }
+    
+    
+
 ##  OtcBankCreateMultipartRequest
 
 创建银行卡的表单请求。合规流程将 bank_materials 作为 JSON 对象字符串放在单个表单字段中。旧流程如需提交开户证明，选择 documentation_file 直传，或同时提交预上传凭据 documentation_file_key 和 file_type。API 新绑豁免地址证明和活体。
@@ -11117,253 +9981,6 @@ agreement_accepted | boolean | Optional |  | 仅需确认且用户明确同意�
       "withdrawal_relationship": "string",
       "agreement_version": "string",
       "agreement_accepted": true
-    }
-    
-    
-
-##  OtcMarkOrderPaidRequest
-
-法币订单设置已付款（入金确认）请求体。须包含用户付款回执（与 §3.2 一致）。 **`payment_receipt_file_key` 必填**；订单主键在此路径为 `order_id`。经 Pay 网关访问时若使用 `client_order_id`，以网关转写字段为准。
-
-类型 | 约束  
----|---  
-object | required: ["order_id","payment_receipt_file_key"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-order_id | string | Required |  | 订单 ID  
-client_order_id | string | Optional |  | 客户端订单号（部分网关/Inner Pay 路径使用，可选）  
-payment_receipt_file_key | string | Required |  | 用户付款回执：**必填** 。推荐先 `POST /otc/upload/pre_upload`（`scene=general`）直传临时桶，再传返回的 **base64 file_key 原值** （不要解码）；服务端搬迁至正式桶后落库。仍兼容旧链路直传正式桶的 base64 key。单文件；jpg/jpeg/png/pdf；≤10MB。  
-payment_receipt | string | Optional |  | 与 `payment_receipt_file_key` 兼容的别名（视网关对外字段名）  
-      
-    
-    {
-      "order_id": "203",
-      "client_order_id": "",
-      "payment_receipt_file_key": "b3RjX3RlbXAvMTIzNDU2Nzg5MC9nZW5lcmFsLzIwMjYwODMxMjEwMDEyMzQ1Njc4LnBuZw==",
-      "payment_receipt": ""
-    }
-    
-    
-
-##  OtcBankMaterialReuse
-
-OtcBankMaterialReuse
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-available | boolean | Optional |  | 同一用户、主体和公司户名下，已批准且符合当前要求的资料可复用。渠道仍需审核。  
-source_bank_id | string|null | Optional | nullable: true  
-pattern: "^[1-9][0-9]*$" | 复用来源卡 ID；无来源为 null  
-      
-    
-    {
-      "available": true,
-      "source_bank_id": "1001"
-    }
-    
-    
-
-##  OtcBankReadiness
-
-OtcBankReadiness
-
-类型 | 约束  
----|---  
-object |   
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-kyc | boolean | Optional |  | 新增 KYC 依赖的就绪占位；false 不表示 API 用户必须做地址证明或活体  
-material_rules | boolean | Optional |  | 材料规则上下文是否已就绪；最终提交仍会重新校验配置  
-      
-    
-    {
-      "kyc": true,
-      "material_rules": true
-    }
-    
-    
-
-##  OtcUploadPreUploadData
-
-预上传凭证与 S3 直传参数
-
-类型 | 约束  
----|---  
-object | required: ["file_key","url","fields","expires_in"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-file_key | string | Required |  | Base64 文件路径。付款凭证原样提交，bank_materials 和 relationship_proof 的 key 需解码一次。  
-url | string | Required |  | S3 直传地址  
-fields | OtcUploadPreUploadPolicyFields | Required | required: ["key","Content-Type","X-Amz-Credential","X-Amz-Algorithm","X-Amz-Date","Policy","X-Amz-Signature"] | S3 POST Policy 签名字段，直传时作为 form-data 原样发送  
-expires_in | integer | Required |  | Policy 有效期（秒），当前为 5400（90 分钟）；与 `fields.Policy` 内 `expiration` 对齐，过期后须重新调用本接口  
-      
-    
-    {
-      "file_key": "string",
-      "url": "string",
-      "fields": {
-        "key": "string",
-        "Content-Type": "string",
-        "X-Amz-Credential": "string",
-        "X-Amz-Algorithm": "string",
-        "X-Amz-Date": "string",
-        "Policy": "string",
-        "X-Amz-Signature": "string"
-      },
-      "expires_in": 0
-    }
-    
-    
-
-##  OtcStableCoinOrderDetail
-
-OtcStableCoinOrderDetail
-
-线上稳定币订单详情，金额和汇率保留内部 10^8 精度
-
-类型 | 约束  
----|---  
-object | required: ["id","trade_no","pay_coin","get_coin","pay_amount","get_amount","rate","status","create_time","order_type","order_type_text"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-id | integer(int64) | Required |  | 订单ID  
-uid | integer(int64) | Optional |  | 用户ID  
-trade_no | string | Required |  | 交易流水号  
-source | string | Optional |  | 订单来源  
-pay_coin | string | Required |  | 支付币种  
-get_coin | string | Required |  | 获得币种  
-pay_amount | string | Required |  | 支付数量的内部精度字符串，实际值乘以 10^8  
-get_amount | string | Required |  | 获得数量的内部精度字符串，实际值乘以 10^8  
-actual_get_amount | string|null | Optional | nullable: true | 实际发放数量的内部精度字符串，实际值乘以 10^8，未发放时可为空  
-rate | string | Required |  | 汇率的内部精度字符串，实际值乘以 10^8，方向为 pay_amount / get_amount  
-status | string | Required | enum: ["PROCESSING","DONE","FAILED"] | PROCESSING 进行中 / DONE 完成 / FAILED 失败  
-transfer_status | string|null | Optional | nullable: true | 划转状态，保留原始值，例如 DONE 或 TRANSFER_REFUND  
-client_order_id | string|null | Optional | nullable: true | 中台换币订单ID  
-paid_time | string|null | Optional | nullable: true | 用户付款时间，格式 YYYY-MM-DD HH:mm:ss，未付款时可为空  
-create_time | string | Required |  | 创建时间，格式 YYYY-MM-DD HH:mm:ss  
-update_time | string|null | Optional | nullable: true | 更新时间，格式 YYYY-MM-DD HH:mm:ss  
-order_type | string | Required | enum: ["1"] | 订单类型，线上订单固定返回字符串 1  
-order_type_text | string | Required | enum: ["Online"] | 订单类型文案，线上订单固定返回 Online  
-merchant_order_id | string | Optional |  | 线上订单已绑定的商户订单号。按任一单号查询均返回，未绑定时省略。  
-      
-    
-    {
-      "id": 0,
-      "uid": 0,
-      "trade_no": "string",
-      "source": "string",
-      "pay_coin": "string",
-      "get_coin": "string",
-      "pay_amount": "string",
-      "get_amount": "string",
-      "actual_get_amount": "string",
-      "rate": "string",
-      "status": "PROCESSING",
-      "transfer_status": "string",
-      "client_order_id": "string",
-      "paid_time": "string",
-      "create_time": "string",
-      "update_time": "string",
-      "order_type": "1",
-      "order_type_text": "Online",
-      "merchant_order_id": "string"
-    }
-    
-    
-
-##  OtcQuoteRequest
-
-法币和稳定币询价请求体
-
-类型 | 约束  
----|---  
-object | required: ["side","pay_coin","get_coin"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-side | string | Required |  | PAY：输入支付数量（pay_amount 必传）；GET：输入获得数量（get_amount 必传）  
-pay_coin | string | Required |  | 支付币种，支持币种从 OTC web 询价页查询  
-get_coin | string | Required |  | 获得币种，支持币种从 OTC web 询价页查询  
-pay_amount | string | Optional |  | 用户支付币种数量  
-get_amount | string | Optional |  | 用户兑换币种数量  
-create_quote_token | string | Optional |  | 创建询价token 0:询价预览 1:创建询价token 用于下单  
-promotion_code | string | Optional |  | 优惠码  
-      
-    
-    {
-      "side": "PAY",
-      "pay_coin": "USDT",
-      "get_coin": "USD",
-      "pay_amount": "30000",
-      "get_amount": "30000",
-      "create_quote_token": "0",
-      "promotion_code": ""
-    }
-    
-    
-
-##  OtcBankPersonalSupplementMultipartRequest
-
-普通补件保留下述旧文件字段或 relationship_proof；合规补提按动态清单选择材料，不要求提交旧分类。bank_materials 为 JSON 对象字符串，可省略或传 {} 沿用原材料；文件直传按分类名或分类名[] 命名，每类总数最多 5。
-
-类型 | 约束  
----|---  
-object | required: ["bank_id"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-bank_id | string | Required |  |   
-id_document_front | string | Optional |  | 身份证明正面文件内容（multipart 文件字段，二进制/Base64）  
-id_document_back | string | Optional |  | 身份证明背面文件内容（multipart 文件字段，二进制/Base64）  
-address_proof | string | Optional |  | 地址证明文件内容（multipart 文件字段，二进制/Base64）  
-relationship_proof | string | Optional |  | 可选，relationship_proof 的 JSON 字符串  
-supplement_type | string | Optional | enum: ["material_supplement","compliance_supplement"] | material_supplement=普通补件；compliance_supplement=存量卡合规补提。省略时默认普通补件，但原卡服务端补提标记为 1 或 2 时自动进入合规补提。  
-request_id | string | Optional | minLength: 1  
-maxLength: 64 | 建议显式提供 1~64 字符幂等键；省略时仅生成本次动作标识，不保证跨请求重放。  
-material_schema_version | integer | Optional | enum: [2] | 2=分类材料协议  
-binding_reason | string | Optional | maxLength: 500 | 绑卡原因；企业非同名卡固定必填，其他场景按材料规则。UTF-8 字符串，最多 500 字符；必填时省略、空串或纯空白返回 71100100/data.errors.binding_reason。  
-withdrawal_relationship | string | Optional | maxLength: 500 | 出金关系说明；企业非同名卡固定必填，其他场景按材料规则。UTF-8 字符串，最多 500 字符；必填时省略、空串或纯空白返回 71100100/data.errors.withdrawal_relationship。  
-agreement_version | string | Optional | maxLength: 64 | 仅 requires_confirmation=true 时传 agreement.version  
-agreement_accepted | boolean | Optional |  | 仅需确认且用户明确同意后传 true，否则省略  
-bank_materials | string | Optional |  | 合规分类材料的 JSON 对象字符串；分类、文件引用与空数组含义同 OtcBankMaterials。  
-      
-    
-    {
-      "bank_id": "string",
-      "id_document_front": "string",
-      "id_document_back": "string",
-      "address_proof": "string",
-      "relationship_proof": "string",
-      "supplement_type": "material_supplement",
-      "request_id": "string",
-      "material_schema_version": 2,
-      "binding_reason": "string",
-      "withdrawal_relationship": "string",
-      "agreement_version": "string",
-      "agreement_accepted": true,
-      "bank_materials": "{\"bank_statement\":[]}"
     }
     
     
@@ -11629,10 +10246,10 @@ string |
         "channel_memo": "string",
         "reject_reason": "string",
         "supplement_reject_reason": "string",
-        "approved_at": "2026-12-29T10:17:28Z",
-        "first_approved_at": "2026-12-29T10:17:28Z",
-        "cooling_off_expire_at": "2026-12-29T10:17:28Z",
-        "deadline_at": "2026-12-29T10:17:28Z",
+        "approved_at": "2026-12-30T03:21:05Z",
+        "first_approved_at": "2026-12-30T03:21:05Z",
+        "cooling_off_expire_at": "2026-12-30T03:21:05Z",
+        "deadline_at": "2026-12-30T03:21:05Z",
         "cooling_off_remaining_seconds": 0,
         "can_order": true,
         "can_delete": true,
@@ -11666,9 +10283,125 @@ string |
     
     
 
-##  OtcBankDetailData
+##  OtcUploadPreUploadData
 
-OtcBankDetailData
+预上传凭证与 S3 直传参数
+
+类型 | 约束  
+---|---  
+object | required: ["file_key","url","fields","expires_in"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+file_key | string | Required |  | Base64 文件路径。付款凭证原样提交，bank_materials 和 relationship_proof 的 key 需解码一次。  
+url | string | Required |  | S3 直传地址  
+fields | OtcUploadPreUploadPolicyFields | Required | required: ["key","Content-Type","X-Amz-Credential","X-Amz-Algorithm","X-Amz-Date","Policy","X-Amz-Signature"] | S3 POST Policy 签名字段，直传时作为 form-data 原样发送  
+expires_in | integer | Required |  | Policy 有效期（秒），当前为 5400（90 分钟）；与 `fields.Policy` 内 `expiration` 对齐，过期后须重新调用本接口  
+      
+    
+    {
+      "file_key": "string",
+      "url": "string",
+      "fields": {
+        "key": "string",
+        "Content-Type": "string",
+        "X-Amz-Credential": "string",
+        "X-Amz-Algorithm": "string",
+        "X-Amz-Date": "string",
+        "Policy": "string",
+        "X-Amz-Signature": "string"
+      },
+      "expires_in": 0
+    }
+    
+    
+
+##  OtcBankLegacyComplianceSupplementRequest
+
+OtcBankLegacyComplianceSupplementRequest
+
+仅补资料，银行基础信息只读；必须省略户名、IBAN 和其他银行字段。
+
+类型 | 约束  
+---|---  
+object | required: ["bank_id"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+request_id | string | Optional | minLength: 1  
+maxLength: 64 | 建议显式提供 1~64 字符幂等键；省略时仅生成本次动作标识，不保证跨请求重放。  
+material_schema_version | integer | Optional | enum: [2] | 2=分类材料协议  
+bank_materials | OtcBankMaterials | Optional | additionalProperties: false | 分类文件集合。提交时每类最多 5 份，每份 1-10485760 字节；JPEG、PNG、PDF。省略分类保留授权材料，[] 清空该类，非空数组完整替换；必填分类清空且无有效替代会拒绝。回显有文件不等于允许跨卡复用。  
+binding_reason | string | Optional | maxLength: 500 | 绑卡原因；企业非同名卡固定必填，其他场景按材料规则。UTF-8 字符串，最多 500 字符；必填时省略、空串或纯空白返回 71100100/data.errors.binding_reason。  
+withdrawal_relationship | string | Optional | maxLength: 500 | 出金关系说明；企业非同名卡固定必填，其他场景按材料规则。UTF-8 字符串，最多 500 字符；必填时省略、空串或纯空白返回 71100100/data.errors.withdrawal_relationship。  
+agreement_version | string | Optional | maxLength: 64 | 仅 requires_confirmation=true 时传 agreement.version  
+agreement_accepted | boolean | Optional |  | 仅需确认且用户明确同意后传 true，否则省略  
+bank_id | integer(int64) | Required | minimum: 1 | 当前原卡 ID；不是被拒绝子申请 ID。multipart 表单使用十进制字符串。  
+supplement_type | string | Optional | enum: ["material_supplement","compliance_supplement"] | material_supplement=普通补件；compliance_supplement=存量卡合规补提。省略时默认普通补件，但原卡服务端补提标记为 1 或 2 时自动进入合规补提。  
+  
+**bank_materials**
+
+OtcBankMaterials
+
+分类文件集合。提交时每类最多 5 份，每份 1-10485760 字节；JPEG、PNG、PDF。省略分类保留授权材料，[] 清空该类，非空数组完整替换；必填分类清空且无有效替代会拒绝。回显有文件不等于允许跨卡复用。
+
+类型 | 约束  
+---|---  
+OtcBankMaterials | additionalProperties: false  
+      
+    
+    {
+      "request_id": "string",
+      "material_schema_version": 2,
+      "bank_materials": {
+        "proof_account_opening": [
+          {}
+        ],
+        "bank_statement": [
+          {}
+        ],
+        "address_proof": [
+          {}
+        ],
+        "certificate": [
+          {}
+        ],
+        "hk_incorporation_certificate": [
+          {}
+        ],
+        "share_holders": [
+          {}
+        ],
+        "hk_annual_return": [
+          {}
+        ],
+        "passport": [
+          {}
+        ],
+        "share_holding_structure": [
+          {}
+        ],
+        "additional": [
+          {}
+        ]
+      },
+      "binding_reason": "string",
+      "withdrawal_relationship": "string",
+      "agreement_version": "string",
+      "agreement_accepted": true,
+      "bank_id": 1001,
+      "supplement_type": "material_supplement"
+    }
+    
+    
+
+##  OtcBankAgreement
+
+OtcBankAgreement
 
 类型 | 约束  
 ---|---  
@@ -11678,7 +10411,68 @@ object |
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-bank_id | string | Optional | pattern: "^[1-9][0-9]*$" | 银行卡 ID，十进制字符串  
+version | string|null | Optional | nullable: true | 无适用协议时为 null。corporate-declaration-placeholder-v1 缺少文案时，绑卡和补提均可省略协议字段。  
+title | string | Optional |  | 当前语言的协议标题；未配置或翻译不完整时为空  
+content | array | Optional |  | 协议正文段落，按顺序展示；空数组不能当成已展示协议  
+requires_confirmation | boolean|null | Optional | nullable: true | true 表示须明确同意当前协议。false 表示当前不可确认，请检查 pending_dependencies 区分可省略协议字段的占位协议和未就绪的正式协议。null 表示无适用协议。  
+pending_dependencies | array | Optional |  | 占位协议缺文案时为 []。包含 BANK_AGREEMENT_CONTENT_PENDING 时，正式协议尚未就绪，提交会返回 10010502。  
+  
+**content**
+
+协议正文段落，按顺序展示；空数组不能当成已展示协议
+
+类型 | 约束  
+---|---  
+array |   
+  
+**content / items**
+
+类型 | 约束  
+---|---  
+string |   
+  
+**pending_dependencies**
+
+占位协议缺文案时为 []。包含 BANK_AGREEMENT_CONTENT_PENDING 时，正式协议尚未就绪，提交会返回 10010502。
+
+类型 | 约束  
+---|---  
+array |   
+  
+**pending_dependencies / items**
+
+类型 | 约束  
+---|---  
+string |   
+      
+    
+    {
+      "version": "string",
+      "title": "string",
+      "content": [
+        "string"
+      ],
+      "requires_confirmation": true,
+      "pending_dependencies": [
+        "string"
+      ]
+    }
+    
+    
+
+##  OtcBankComplianceDetail
+
+OtcBankComplianceDetail
+
+类型 | 约束  
+---|---  
+object | required: ["bank_id","status"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+bank_id | string | Required | pattern: "^[1-9][0-9]*$" | 银行卡 ID，十进制字符串  
 current_bank_id | string | Optional | pattern: "^[1-9][0-9]*$" | 当前有效卡 ID；旧卡成功替换后指向当前卡  
 bank_account_name | string | Optional |  | 银行户名，明文 UTF-8  
 bank_name | string | Optional |  | 银行名称  
@@ -11691,7 +10485,7 @@ swift | string | Optional |  | 银行 SWIFT/BIC
 remittance_line_number | string|null | Optional | nullable: true | Routing Number，可为空  
 agent_bank_name | string|null | Optional | nullable: true | 中间行名称，可为空  
 agent_bank_swift | string|null | Optional | nullable: true | 中间行 SWIFT，可为空  
-status | integer | Optional | enum: [1,2,3,90,99,100] | 1=通过；2=待审；3=编辑中；90=无效；99=拒绝或成功替换的旧记录；100=已删除  
+status | integer | Required | enum: [1,2,3,90,99,100] | 1=通过；2=待审；3=编辑中；90=无效；99=拒绝或成功替换的旧记录；100=已删除  
 is_default | integer | Optional | enum: [0,1] | 0=非默认；1=默认  
 is_same_name_account | integer | Optional | enum: [0,1] | 0=非同名；1=同名，由服务端计算  
 is_corporate | integer | Optional | enum: [0,1] | 0=个人卡；1=企业卡  
@@ -11731,13 +10525,6 @@ trade_block_reason | string|null | Optional | nullable: true | BANK_COOLING_OFF=
 supplement_source | string | Optional | enum: ["none","legacy_rollout","missing_statement"] | none=无；legacy_rollout=存量迁移；missing_statement=缺流水  
 lifecycle_reject_reason | string|null | Optional | enum: ["supplement_expired"]  
 nullable: true | supplement_expired=补提逾期拒绝；其余为 null  
-error_key | string | Optional |  | 业务错误标识  
-message_key | string | Optional |  | 多语言文案键  
-message_params | OtcBankMessageParams | Optional |  |   
-limit | integer | Optional |  | 实际限制数量  
-add_bank_permission | OtcBankAddPermission | Optional |  |   
-errors | object | Optional |  | 字段路径到错误说明，例如 bank_materials.bank_statement.0.key  
-pending_dependencies | array | Optional |  | 尚未就绪依赖  
   
 **allowed_actions**
 
@@ -11783,50 +10570,6 @@ OtcBankQuota
 类型 | 约束  
 ---|---  
 OtcBankQuota |   
-  
-**message_params**
-
-OtcBankMessageParams
-
-类型 | 约束  
----|---  
-OtcBankMessageParams |   
-  
-**add_bank_permission**
-
-OtcBankAddPermission
-
-类型 | 约束  
----|---  
-OtcBankAddPermission |   
-  
-**errors**
-
-字段路径到错误说明，例如 bank_materials.bank_statement.0.key
-
-类型 | 约束  
----|---  
-object |   
-  
-**errors / additionalProperties**
-
-类型 | 约束  
----|---  
-string |   
-  
-**pending_dependencies**
-
-尚未就绪依赖
-
-类型 | 约束  
----|---  
-array |   
-  
-**pending_dependencies / items**
-
-类型 | 约束  
----|---  
-string |   
       
     
     {
@@ -11906,10 +10649,10 @@ string |
       "channel_memo": "string",
       "reject_reason": "string",
       "supplement_reject_reason": "string",
-      "approved_at": "2026-12-29T10:17:28Z",
-      "first_approved_at": "2026-12-29T10:17:28Z",
-      "cooling_off_expire_at": "2026-12-29T10:17:28Z",
-      "deadline_at": "2026-12-29T10:17:28Z",
+      "approved_at": "2026-12-30T03:21:05Z",
+      "first_approved_at": "2026-12-30T03:21:05Z",
+      "cooling_off_expire_at": "2026-12-30T03:21:05Z",
+      "deadline_at": "2026-12-30T03:21:05Z",
       "cooling_off_remaining_seconds": 0,
       "can_order": true,
       "can_delete": true,
@@ -11918,7 +10661,123 @@ string |
       "activation_block_reason": "string",
       "trade_block_reason": "string",
       "supplement_source": "none",
-      "lifecycle_reject_reason": "supplement_expired",
+      "lifecycle_reject_reason": "supplement_expired"
+    }
+    
+    
+
+##  OtcBankMutationData
+
+OtcBankMutationData
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+bank_id | string | Optional | pattern: "^[1-9][0-9]*$" | 银行卡 ID，十进制字符串  
+original_bank_id | string|null | Optional | nullable: true  
+pattern: "^[1-9][0-9]*$" | 银行卡 ID，十进制字符串  
+current_bank_id | string | Optional | pattern: "^[1-9][0-9]*$" | 银行卡 ID，十进制字符串  
+previous_bank_id | string | Optional | pattern: "^[1-9][0-9]*$" | 普通拒绝重提被替换的旧记录 ID  
+status | integer | Optional | enum: [1,2,3,90,99,100] | 1=通过；2=待审；3=编辑中；90=无效；99=拒绝或成功替换的旧记录；100=已删除  
+submission_version | integer | Optional | minimum: 0 | 服务端提交轮次  
+supplement_status | string | Optional | enum: ["none","to_submit","reviewing","reject","pass"] | none=无需补提；to_submit=待提交；reviewing=补提审核中；reject=补提拒绝；pass=补提通过  
+quota | OtcBankQuota | Optional |  | 默认个人累计 10、同时 5；企业累计 40、同时 20，实际以上限配置为准。合法存量补提沿原逻辑组，不新增累计占用。  
+activation_pending | boolean | Optional |  | 是否双通过但仍待额度激活  
+activation_block_reason | string|null | Optional | nullable: true | BANK_LIMIT_ACTIVE_REACHED=同时名额不足；无阻断为 null  
+default_bank_id | string|null | Optional | nullable: true  
+pattern: "^[1-9][0-9]*$" | 操作后的默认卡 ID；无默认为 null  
+has_default_bank | boolean | Optional |  | 操作后是否存在默认卡  
+delete_target | string | Optional | enum: ["current_bank","application","replaced_alias"] | current_bank=当前卡；application=补提申请；replaced_alias=已替换旧卡  
+error_key | string | Optional |  | 业务错误标识  
+message_key | string | Optional |  | 多语言文案键  
+message_params | OtcBankMessageParams | Optional |  |   
+limit | integer | Optional |  | 实际限制数量  
+add_bank_permission | OtcBankAddPermission | Optional |  |   
+errors | object | Optional |  | 字段路径到错误说明，例如 bank_materials.bank_statement.0.key  
+pending_dependencies | array | Optional |  | 尚未就绪依赖  
+  
+**quota**
+
+OtcBankQuota
+
+默认个人累计 10、同时 5；企业累计 40、同时 20，实际以上限配置为准。合法存量补提沿原逻辑组，不新增累计占用。
+
+类型 | 约束  
+---|---  
+OtcBankQuota |   
+  
+**message_params**
+
+OtcBankMessageParams
+
+类型 | 约束  
+---|---  
+OtcBankMessageParams |   
+  
+**add_bank_permission**
+
+OtcBankAddPermission
+
+类型 | 约束  
+---|---  
+OtcBankAddPermission |   
+  
+**errors**
+
+字段路径到错误说明，例如 bank_materials.bank_statement.0.key
+
+类型 | 约束  
+---|---  
+object |   
+  
+**errors / additionalProperties**
+
+类型 | 约束  
+---|---  
+string |   
+  
+**pending_dependencies**
+
+尚未就绪依赖
+
+类型 | 约束  
+---|---  
+array |   
+  
+**pending_dependencies / items**
+
+类型 | 约束  
+---|---  
+string |   
+      
+    
+    {
+      "bank_id": "1001",
+      "original_bank_id": "1001",
+      "current_bank_id": "1001",
+      "previous_bank_id": "1001",
+      "status": 1,
+      "submission_version": 0,
+      "supplement_status": "none",
+      "quota": {
+        "owner_uid": "string",
+        "total_limit": 0,
+        "total_occupied_count": 0,
+        "active_limit": 0,
+        "active_count": 0,
+        "total_remaining": 0,
+        "active_remaining": 0
+      },
+      "activation_pending": true,
+      "activation_block_reason": "string",
+      "default_bank_id": "1001",
+      "has_default_bank": true,
+      "delete_target": "current_bank",
       "error_key": "string",
       "message_key": "string",
       "message_params": {
@@ -11940,6 +10799,904 @@ string |
       "pending_dependencies": [
         "string"
       ]
+    }
+    
+    
+
+##  OtcUploadPreUploadPolicyFields
+
+S3 POST Policy 签名字段，直传时作为 form-data 原样发送
+
+类型 | 约束  
+---|---  
+object | required: ["key","Content-Type","X-Amz-Credential","X-Amz-Algorithm","X-Amz-Date","Policy","X-Amz-Signature"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+key | string | Required |  | 临时 object 明文路径，与 base64_decode(file_key) 一致  
+Content-Type | string | Required |  | 须与预上传请求的 content_type 解码后一致  
+X-Amz-Credential | string | Required |  | AWS 临时凭证与作用域，直传时原样提交  
+X-Amz-Algorithm | string | Required |  | AWS 签名算法，直传时原样提交  
+X-Amz-Date | string | Required |  | AWS 签名时间，直传时原样提交  
+Policy | string | Required |  | base64 编码的 S3 POST Policy，直传时原样提交  
+X-Amz-Signature | string | Required |  | S3 POST Policy 签名，直传时原样提交  
+      
+    
+    {
+      "key": "string",
+      "Content-Type": "string",
+      "X-Amz-Credential": "string",
+      "X-Amz-Algorithm": "string",
+      "X-Amz-Date": "string",
+      "Policy": "string",
+      "X-Amz-Signature": "string"
+    }
+    
+    
+
+##  OtcBankMaterialReuse
+
+OtcBankMaterialReuse
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+available | boolean | Optional |  | 同一用户、主体和公司户名下，已批准且符合当前要求的资料可复用。渠道仍需审核。  
+source_bank_id | string|null | Optional | nullable: true  
+pattern: "^[1-9][0-9]*$" | 复用来源卡 ID；无来源为 null  
+      
+    
+    {
+      "available": true,
+      "source_bank_id": "1001"
+    }
+    
+    
+
+##  OtcBankReadiness
+
+OtcBankReadiness
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+kyc | boolean | Optional |  | 新增 KYC 依赖的就绪占位；false 不表示 API 用户必须做地址证明或活体  
+material_rules | boolean | Optional |  | 材料规则上下文是否已就绪；最终提交仍会重新校验配置  
+      
+    
+    {
+      "kyc": true,
+      "material_rules": true
+    }
+    
+    
+
+##  OtcStableCoinOrderCreateData
+
+OtcStableCoinOrderCreateData
+
+稳定币订单创建结果
+
+类型 | 约束  
+---|---  
+object | required: ["order_id"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+order_id | integer(int64) | Required |  | 平台订单 ID  
+merchant_order_id | string | Optional |  | 下单时传入的商户订单号，未传时不返回  
+      
+    
+    {
+      "order_id": 0,
+      "merchant_order_id": "string"
+    }
+    
+    
+
+##  OtcBankSupplementRequest
+
+OtcBankSupplementRequest
+
+仅补资料，银行基础信息只读；必须省略户名、IBAN 和其他银行字段。
+
+类型 | 约束  
+---|---  
+object | required: ["original_bank_id","request_id"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+original_bank_id | string | Required | pattern: "^[1-9][0-9]*$" | 当前原卡 ID，不是被拒绝子申请 ID  
+request_id | string | Required | minLength: 1  
+maxLength: 64 | 动作幂等键；同键同载荷重放，不同载荷冲突  
+material_schema_version | integer | Optional | enum: [2] | 2=分类材料协议  
+bank_materials | OtcBankMaterials | Optional | additionalProperties: false | 分类文件集合。提交时每类最多 5 份，每份 1-10485760 字节；JPEG、PNG、PDF。省略分类保留授权材料，[] 清空该类，非空数组完整替换；必填分类清空且无有效替代会拒绝。回显有文件不等于允许跨卡复用。  
+binding_reason | string | Optional | maxLength: 500 | 绑卡原因；企业非同名卡固定必填，其他场景按材料规则。UTF-8 字符串，最多 500 字符；必填时省略、空串或纯空白返回 71100100/data.errors.binding_reason。  
+withdrawal_relationship | string | Optional | maxLength: 500 | 出金关系说明；企业非同名卡固定必填，其他场景按材料规则。UTF-8 字符串，最多 500 字符；必填时省略、空串或纯空白返回 71100100/data.errors.withdrawal_relationship。  
+agreement_version | string | Optional | maxLength: 64 | 仅 requires_confirmation=true 时传 agreement.version  
+agreement_accepted | boolean | Optional |  | 仅需确认且用户明确同意后传 true，否则省略  
+  
+**bank_materials**
+
+OtcBankMaterials
+
+分类文件集合。提交时每类最多 5 份，每份 1-10485760 字节；JPEG、PNG、PDF。省略分类保留授权材料，[] 清空该类，非空数组完整替换；必填分类清空且无有效替代会拒绝。回显有文件不等于允许跨卡复用。
+
+类型 | 约束  
+---|---  
+OtcBankMaterials | additionalProperties: false  
+      
+    
+    {
+      "original_bank_id": "1001",
+      "request_id": "string",
+      "material_schema_version": 2,
+      "bank_materials": {
+        "proof_account_opening": [
+          {}
+        ],
+        "bank_statement": [
+          {}
+        ],
+        "address_proof": [
+          {}
+        ],
+        "certificate": [
+          {}
+        ],
+        "hk_incorporation_certificate": [
+          {}
+        ],
+        "share_holders": [
+          {}
+        ],
+        "hk_annual_return": [
+          {}
+        ],
+        "passport": [
+          {}
+        ],
+        "share_holding_structure": [
+          {}
+        ],
+        "additional": [
+          {}
+        ]
+      },
+      "binding_reason": "string",
+      "withdrawal_relationship": "string",
+      "agreement_version": "string",
+      "agreement_accepted": true
+    }
+    
+    
+
+##  OtcBankCreateRequest
+
+OtcBankCreateRequest
+
+按 requirements 提供材料。仍校验 KYC、限制国和额度，无需传 liveness_verification_id。
+
+类型 | 约束  
+---|---  
+object | required: ["bank_account_name","bank_name","bank_country","bank_address","iban","swift"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+bank_account_name | string | Required |  | 银行户名，明文 UTF-8  
+bank_name | string | Required |  | 银行名称  
+bank_country | string | Required |  | 银行所在国家或地区编号  
+bank_address | string | Required |  | 银行地址  
+iban | string | Required | minLength: 8  
+pattern: "^[^*•]{8,}$" | 完整账号或 IBAN，至少 8 字符；不接受脱敏值  
+swift | string | Required |  | 银行 SWIFT/BIC  
+remittance_line_number | string|null | Optional | nullable: true | Routing Number，可为空  
+agent_bank_name | string|null | Optional | nullable: true | 中间行名称，可为空  
+agent_bank_swift | string|null | Optional | nullable: true | 中间行 SWIFT，可为空  
+request_id | string | Optional | minLength: 1  
+maxLength: 64 | 动作幂等键；同键同载荷重放，不同载荷冲突  
+material_schema_version | integer | Optional | enum: [2] | 2=分类材料协议  
+bank_materials | OtcBankMaterials | Optional | additionalProperties: false | 分类文件集合。提交时每类最多 5 份，每份 1-10485760 字节；JPEG、PNG、PDF。省略分类保留授权材料，[] 清空该类，非空数组完整替换；必填分类清空且无有效替代会拒绝。回显有文件不等于允许跨卡复用。  
+binding_reason | string | Optional | maxLength: 500 | 绑卡原因；企业非同名卡固定必填，其他场景按材料规则。UTF-8 字符串，最多 500 字符；必填时省略、空串或纯空白返回 71100100/data.errors.binding_reason。  
+withdrawal_relationship | string | Optional | maxLength: 500 | 出金关系说明；企业非同名卡固定必填，其他场景按材料规则。UTF-8 字符串，最多 500 字符；必填时省略、空串或纯空白返回 71100100/data.errors.withdrawal_relationship。  
+agreement_version | string | Optional | maxLength: 64 | 仅 requires_confirmation=true 时传 agreement.version  
+agreement_accepted | boolean | Optional |  | 仅需确认且用户明确同意后传 true，否则省略  
+  
+**bank_materials**
+
+OtcBankMaterials
+
+分类文件集合。提交时每类最多 5 份，每份 1-10485760 字节；JPEG、PNG、PDF。省略分类保留授权材料，[] 清空该类，非空数组完整替换；必填分类清空且无有效替代会拒绝。回显有文件不等于允许跨卡复用。
+
+类型 | 约束  
+---|---  
+OtcBankMaterials | additionalProperties: false  
+      
+    
+    {
+      "bank_account_name": "string",
+      "bank_name": "string",
+      "bank_country": "string",
+      "bank_address": "string",
+      "iban": "stringst",
+      "swift": "string",
+      "remittance_line_number": "string",
+      "agent_bank_name": "string",
+      "agent_bank_swift": "string",
+      "request_id": "string",
+      "material_schema_version": 2,
+      "bank_materials": {
+        "proof_account_opening": [
+          {}
+        ],
+        "bank_statement": [
+          {}
+        ],
+        "address_proof": [
+          {}
+        ],
+        "certificate": [
+          {}
+        ],
+        "hk_incorporation_certificate": [
+          {}
+        ],
+        "share_holders": [
+          {}
+        ],
+        "hk_annual_return": [
+          {}
+        ],
+        "passport": [
+          {}
+        ],
+        "share_holding_structure": [
+          {}
+        ],
+        "additional": [
+          {}
+        ]
+      },
+      "binding_reason": "string",
+      "withdrawal_relationship": "string",
+      "agreement_version": "string",
+      "agreement_accepted": true
+    }
+    
+    
+
+##  OtcMarkOrderPaidRequest
+
+法币订单设置已付款（入金确认）请求体。须包含用户付款回执（与 §3.2 一致）。 **`payment_receipt_file_key` 必填**；订单主键在此路径为 `order_id`。经 Pay 网关访问时若使用 `client_order_id`，以网关转写字段为准。
+
+类型 | 约束  
+---|---  
+object | required: ["order_id","payment_receipt_file_key"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+order_id | string | Required |  | 订单 ID  
+client_order_id | string | Optional |  | 客户端订单号（部分网关/Inner Pay 路径使用，可选）  
+payment_receipt_file_key | string | Required |  | 用户付款回执：**必填** 。推荐先 `POST /otc/upload/pre_upload`（`scene=general`）直传临时桶，再传返回的 **base64 file_key 原值** （不要解码）；服务端搬迁至正式桶后落库。仍兼容旧链路直传正式桶的 base64 key。单文件；jpg/jpeg/png/pdf；≤10MB。  
+payment_receipt | string | Optional |  | 与 `payment_receipt_file_key` 兼容的别名（视网关对外字段名）  
+      
+    
+    {
+      "order_id": "203",
+      "client_order_id": "",
+      "payment_receipt_file_key": "b3RjX3RlbXAvMTIzNDU2Nzg5MC9nZW5lcmFsLzIwMjYwODMxMjEwMDEyMzQ1Njc4LnBuZw==",
+      "payment_receipt": ""
+    }
+    
+    
+
+##  OtcBankSupplementChecklistResponse
+
+OtcBankSupplementChecklistResponse
+
+类型 | 约束  
+---|---  
+object | required: ["code","message","data"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+code | integer | Required |  |   
+message | string | Required |  |   
+data | object | Required | required: ["user_type","items"] |   
+timestamp | integer | Optional |  |   
+  
+**data**
+
+类型 | 约束  
+---|---  
+object | required: ["user_type","items"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+user_type | string | Required | enum: ["personal","enterprise"] | personal=个人；enterprise=企业  
+items | array | Required |  |   
+quota | OtcBankQuota | Optional |  | 默认个人累计 10、同时 5；企业累计 40、同时 20，实际以上限配置为准。合法存量补提沿原逻辑组，不新增累计占用。  
+is_same_name_account | integer|null | Optional | enum: [0,1]  
+nullable: true | 0=非同名；1=同名；null=尚无户名上下文  
+material_rule_version | string|null | Optional | nullable: true | 当前材料规则版本；占位版本不代表最终可提交  
+skip_material_page | boolean | Optional |  | 是否可跳过材料填写。企业非同名卡即使复用材料，仍需填写两项说明，此值为 false。  
+material_reuse | OtcBankMaterialReuse | Optional |  |   
+agreement | OtcBankAgreement | Optional |  |   
+readiness | OtcBankReadiness | Optional |  |   
+pending_dependencies | array | Optional |  | 未就绪依赖；items=[] 不代表无需材料  
+kyc_pending_items | array | Optional |  | 新增 KYC 依赖占位，不改变 API 新绑的地址证明及活体豁免  
+bank | OtcBankComplianceDetail | Optional | required: ["bank_id","status"] |   
+error_key | string | Optional |  | 业务错误标识  
+message_key | string | Optional |  | 多语言文案键  
+message_params | OtcBankMessageParams | Optional |  |   
+limit | integer | Optional |  | 实际限制数量  
+add_bank_permission | OtcBankAddPermission | Optional |  |   
+errors | object | Optional |  | 字段路径到错误说明，例如 bank_materials.bank_statement.0.key  
+current_bank_id | string | Optional | pattern: "^[1-9][0-9]*$" | 银行卡 ID，十进制字符串  
+supplement_type | string | Optional | enum: ["material_supplement","compliance_supplement"] | material_supplement=普通补件；compliance_supplement=存量卡合规补提。省略时默认普通补件，但原卡服务端补提标记为 1 或 2 时自动进入合规补提。  
+  
+**data / items**
+
+类型 | 约束  
+---|---  
+array |   
+  
+**data / items / items**
+
+待补充资料项
+
+类型 | 约束  
+---|---  
+OtcBankSupplementChecklistItem |   
+  
+**data / quota**
+
+OtcBankQuota
+
+默认个人累计 10、同时 5；企业累计 40、同时 20，实际以上限配置为准。合法存量补提沿原逻辑组，不新增累计占用。
+
+类型 | 约束  
+---|---  
+OtcBankQuota |   
+  
+**data / material_reuse**
+
+OtcBankMaterialReuse
+
+类型 | 约束  
+---|---  
+OtcBankMaterialReuse |   
+  
+**data / agreement**
+
+OtcBankAgreement
+
+类型 | 约束  
+---|---  
+OtcBankAgreement |   
+  
+**data / readiness**
+
+OtcBankReadiness
+
+类型 | 约束  
+---|---  
+OtcBankReadiness |   
+  
+**data / pending_dependencies**
+
+未就绪依赖；items=[] 不代表无需材料
+
+类型 | 约束  
+---|---  
+array |   
+  
+**data / pending_dependencies / items**
+
+类型 | 约束  
+---|---  
+string |   
+  
+**data / kyc_pending_items**
+
+新增 KYC 依赖占位，不改变 API 新绑的地址证明及活体豁免
+
+类型 | 约束  
+---|---  
+array |   
+  
+**data / kyc_pending_items / items**
+
+类型 | 约束  
+---|---  
+string |   
+  
+**data / bank**
+
+OtcBankComplianceDetail
+
+类型 | 约束  
+---|---  
+OtcBankComplianceDetail | required: ["bank_id","status"]  
+  
+**data / message_params**
+
+OtcBankMessageParams
+
+类型 | 约束  
+---|---  
+OtcBankMessageParams |   
+  
+**data / add_bank_permission**
+
+OtcBankAddPermission
+
+类型 | 约束  
+---|---  
+OtcBankAddPermission |   
+  
+**data / errors**
+
+字段路径到错误说明，例如 bank_materials.bank_statement.0.key
+
+类型 | 约束  
+---|---  
+object |   
+  
+**data / errors / additionalProperties**
+
+类型 | 约束  
+---|---  
+string |   
+      
+    
+    {
+      "code": 0,
+      "message": "string",
+      "data": {
+        "user_type": "personal",
+        "items": [
+          {}
+        ],
+        "quota": {
+          "owner_uid": "string",
+          "total_limit": 0,
+          "total_occupied_count": 0,
+          "active_limit": 0,
+          "active_count": 0,
+          "total_remaining": 0,
+          "active_remaining": 0
+        },
+        "is_same_name_account": 0,
+        "material_rule_version": "string",
+        "skip_material_page": true,
+        "material_reuse": {
+          "available": true,
+          "source_bank_id": "1001"
+        },
+        "agreement": {
+          "version": "string",
+          "title": "string",
+          "content": [],
+          "requires_confirmation": true,
+          "pending_dependencies": []
+        },
+        "readiness": {
+          "kyc": true,
+          "material_rules": true
+        },
+        "pending_dependencies": [
+          "string"
+        ],
+        "kyc_pending_items": [
+          "string"
+        ],
+        "bank": {
+          "bank_id": "1001",
+          "current_bank_id": "1001",
+          "bank_account_name": "string",
+          "bank_name": "string",
+          "bank_country": "string",
+          "bank_country_name": "string",
+          "bank_address": "string",
+          "iban": "string",
+          "iban_masked": "string",
+          "swift": "string",
+          "remittance_line_number": "string",
+          "agent_bank_name": "string",
+          "agent_bank_swift": "string",
+          "status": 1,
+          "is_default": 0,
+          "is_same_name_account": 0,
+          "is_corporate": 0,
+          "compliance_status": "pending",
+          "channel_status": "pending",
+          "channel_pending_reason": "to_authenticate",
+          "supplement_status": "none",
+          "review_version": 0,
+          "submission_version": 0,
+          "allowed_actions": [],
+          "binding_reason": "string",
+          "withdrawal_relationship": "string",
+          "bank_materials": {},
+          "quota": {},
+          "original_bank_id": "1001",
+          "active_supplement_bank_id": "1001",
+          "replaced_by_bank_id": "1001",
+          "compliance_memo": "string",
+          "channel_memo": "string",
+          "reject_reason": "string",
+          "supplement_reject_reason": "string",
+          "approved_at": "2026-12-30T03:21:05Z",
+          "first_approved_at": "2026-12-30T03:21:05Z",
+          "cooling_off_expire_at": "2026-12-30T03:21:05Z",
+          "deadline_at": "2026-12-30T03:21:05Z",
+          "cooling_off_remaining_seconds": 0,
+          "can_order": true,
+          "can_delete": true,
+          "activation_pending": true,
+          "supplement_overdue": true,
+          "activation_block_reason": "string",
+          "trade_block_reason": "string",
+          "supplement_source": "none",
+          "lifecycle_reject_reason": "supplement_expired"
+        },
+        "error_key": "string",
+        "message_key": "string",
+        "message_params": {
+          "limit": 1
+        },
+        "limit": 0,
+        "add_bank_permission": {
+          "can_add_bank": true,
+          "block_reason": "BANK_LIMIT_TOTAL_REACHED",
+          "message_key": "string",
+          "message_params": {}
+        },
+        "errors": {
+          "property1": "string",
+          "property2": "string"
+        },
+        "current_bank_id": "1001",
+        "supplement_type": "material_supplement"
+      },
+      "timestamp": 0
+    }
+    
+    
+
+##  OtcBankMaterials
+
+OtcBankMaterials
+
+分类文件集合。提交时每类最多 5 份，每份 1-10485760 字节；JPEG、PNG、PDF。省略分类保留授权材料，[] 清空该类，非空数组完整替换；必填分类清空且无有效替代会拒绝。回显有文件不等于允许跨卡复用。
+
+类型 | 约束  
+---|---  
+object | additionalProperties: false  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+proof_account_opening | array | Optional | maxItems: 5 | 银行开户证明或包含户名和账号的银行卡照片  
+bank_statement | array | Optional | maxItems: 5 | 近三个月银行流水；独立于开户证明  
+address_proof | array | Optional | maxItems: 5 | 地址证明兼容分类；API 新增银行卡豁免地址证明校验，不要求提交此分类  
+certificate | array | Optional | maxItems: 5 | 企业经营活动或注册证明，不是银行开户证明  
+hk_incorporation_certificate | array | Optional | maxItems: 5 | 香港公司注册证书 CI；按适用材料规则要求  
+share_holders | array | Optional | maxItems: 5 | 董事和股东信息证明  
+hk_annual_return | array | Optional | maxItems: 5 | 香港公司年报 NAR1 或法团成立表 NNC1；按公司情况适用  
+passport | array | Optional | maxItems: 5 | 董事和股东身份证明，建议护照  
+share_holding_structure | array | Optional | maxItems: 5 | 股权结构图，需董事签字、公章及适用的最终受益人信息  
+additional | array | Optional | maxItems: 5 | 其他补充材料；历史 funds_statement 归入此类，不等同银行流水  
+  
+**proof_account_opening**
+
+银行开户证明或包含户名和账号的银行卡照片
+
+类型 | 约束  
+---|---  
+array | maxItems: 5  
+  
+**proof_account_opening / items**
+
+OtcBankMaterialFile
+
+类型 | 约束  
+---|---  
+OtcBankMaterialFile | required: ["key","file_type"]  
+  
+**bank_statement**
+
+近三个月银行流水；独立于开户证明
+
+类型 | 约束  
+---|---  
+array | maxItems: 5  
+  
+**bank_statement / items**
+
+OtcBankMaterialFile
+
+类型 | 约束  
+---|---  
+OtcBankMaterialFile | required: ["key","file_type"]  
+  
+**address_proof**
+
+地址证明兼容分类；API 新增银行卡豁免地址证明校验，不要求提交此分类
+
+类型 | 约束  
+---|---  
+array | maxItems: 5  
+  
+**address_proof / items**
+
+OtcBankMaterialFile
+
+类型 | 约束  
+---|---  
+OtcBankMaterialFile | required: ["key","file_type"]  
+  
+**certificate**
+
+企业经营活动或注册证明，不是银行开户证明
+
+类型 | 约束  
+---|---  
+array | maxItems: 5  
+  
+**certificate / items**
+
+OtcBankMaterialFile
+
+类型 | 约束  
+---|---  
+OtcBankMaterialFile | required: ["key","file_type"]  
+  
+**hk_incorporation_certificate**
+
+香港公司注册证书 CI；按适用材料规则要求
+
+类型 | 约束  
+---|---  
+array | maxItems: 5  
+  
+**hk_incorporation_certificate / items**
+
+OtcBankMaterialFile
+
+类型 | 约束  
+---|---  
+OtcBankMaterialFile | required: ["key","file_type"]  
+  
+**share_holders**
+
+董事和股东信息证明
+
+类型 | 约束  
+---|---  
+array | maxItems: 5  
+  
+**share_holders / items**
+
+OtcBankMaterialFile
+
+类型 | 约束  
+---|---  
+OtcBankMaterialFile | required: ["key","file_type"]  
+  
+**hk_annual_return**
+
+香港公司年报 NAR1 或法团成立表 NNC1；按公司情况适用
+
+类型 | 约束  
+---|---  
+array | maxItems: 5  
+  
+**hk_annual_return / items**
+
+OtcBankMaterialFile
+
+类型 | 约束  
+---|---  
+OtcBankMaterialFile | required: ["key","file_type"]  
+  
+**passport**
+
+董事和股东身份证明，建议护照
+
+类型 | 约束  
+---|---  
+array | maxItems: 5  
+  
+**passport / items**
+
+OtcBankMaterialFile
+
+类型 | 约束  
+---|---  
+OtcBankMaterialFile | required: ["key","file_type"]  
+  
+**share_holding_structure**
+
+股权结构图，需董事签字、公章及适用的最终受益人信息
+
+类型 | 约束  
+---|---  
+array | maxItems: 5  
+  
+**share_holding_structure / items**
+
+OtcBankMaterialFile
+
+类型 | 约束  
+---|---  
+OtcBankMaterialFile | required: ["key","file_type"]  
+  
+**additional**
+
+其他补充材料；历史 funds_statement 归入此类，不等同银行流水
+
+类型 | 约束  
+---|---  
+array | maxItems: 5  
+  
+**additional / items**
+
+OtcBankMaterialFile
+
+类型 | 约束  
+---|---  
+OtcBankMaterialFile | required: ["key","file_type"]  
+      
+    
+    {
+      "proof_account_opening": [
+        {
+          "key": "otc_temp/88000001/bank/example-opening.pdf",
+          "file_type": "image/jpeg"
+        }
+      ],
+      "bank_statement": [
+        {
+          "key": "otc_temp/88000001/bank/example-opening.pdf",
+          "file_type": "image/jpeg"
+        }
+      ],
+      "address_proof": [
+        {
+          "key": "otc_temp/88000001/bank/example-opening.pdf",
+          "file_type": "image/jpeg"
+        }
+      ],
+      "certificate": [
+        {
+          "key": "otc_temp/88000001/bank/example-opening.pdf",
+          "file_type": "image/jpeg"
+        }
+      ],
+      "hk_incorporation_certificate": [
+        {
+          "key": "otc_temp/88000001/bank/example-opening.pdf",
+          "file_type": "image/jpeg"
+        }
+      ],
+      "share_holders": [
+        {
+          "key": "otc_temp/88000001/bank/example-opening.pdf",
+          "file_type": "image/jpeg"
+        }
+      ],
+      "hk_annual_return": [
+        {
+          "key": "otc_temp/88000001/bank/example-opening.pdf",
+          "file_type": "image/jpeg"
+        }
+      ],
+      "passport": [
+        {
+          "key": "otc_temp/88000001/bank/example-opening.pdf",
+          "file_type": "image/jpeg"
+        }
+      ],
+      "share_holding_structure": [
+        {
+          "key": "otc_temp/88000001/bank/example-opening.pdf",
+          "file_type": "image/jpeg"
+        }
+      ],
+      "additional": [
+        {
+          "key": "otc_temp/88000001/bank/example-opening.pdf",
+          "file_type": "image/jpeg"
+        }
+      ]
+    }
+    
+    
+
+##  OtcBankSupplementSummaryResponse
+
+OtcBankSupplementSummaryResponse
+
+类型 | 约束  
+---|---  
+object | required: ["code","message","data"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+code | integer | Required |  | 0=业务成功；非 0=业务失败，须先判断 code  
+message | string | Required |  | 当前语言提示  
+data | OtcBankSupplementSummaryData | Required |  |   
+timestamp | integer | Optional |  | 兼容接口可返回的时间戳；新增查询不保证返回  
+  
+**data**
+
+OtcBankSupplementSummaryData
+
+类型 | 约束  
+---|---  
+OtcBankSupplementSummaryData |   
+      
+    
+    {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "has_pending": true,
+        "count": 1,
+        "pending_count": 1,
+        "deadline_at": "2027-01-31T00:00:00Z",
+        "update_url": "https://example.invalid/otc/bank"
+      }
+    }
+    
+    
+
+##  OtcBankMessageParams
+
+OtcBankMessageParams
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+limit | integer | Optional | minimum: 1 | 本次限制的实际数量  
+      
+    
+    {
+      "limit": 1
     }
     
     
@@ -12225,58 +11982,153 @@ OtcBankMaterialViewFile |
     
     
 
-##  OtcBankMaterialFile
+##  OtcBankSupplementSummaryData
 
-OtcBankMaterialFile
+OtcBankSupplementSummaryData
 
 类型 | 约束  
 ---|---  
-object | required: ["key","file_type"]  
+object |   
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-key | string | Required | minLength: 1 | 受控文件引用；预上传 file_key 解码一次得到明文路径，不传预览 URL  
-file_type | string | Required | enum: ["image/jpeg","image/png","application/pdf"] | 当前文件的明文 MIME 类型。按该材料分类返回的 allowed_file_types 选择，如 image/jpeg、image/png 或 application/pdf。  
+has_pending | boolean | Optional |  | 是否存在当前需用户处理的补提  
+count | integer | Optional | minimum: 0 | 待用户处理数量  
+pending_count | integer | Optional | minimum: 0 | 兼容的待处理数量，与 count 同源  
+deadline_at | string(date-time)|null | Optional | nullable: true | 已生效补提活动截止时间；未配置为 null，UTC 时间  
+update_url | string|null | Optional | nullable: true | 银行账户管理或补提入口；未配置可为空  
+error_key | string | Optional |  | 业务错误标识  
+message_key | string | Optional |  | 多语言文案键  
+message_params | OtcBankMessageParams | Optional |  |   
+limit | integer | Optional |  | 实际限制数量  
+quota | OtcBankQuota | Optional |  | 默认个人累计 10、同时 5；企业累计 40、同时 20，实际以上限配置为准。合法存量补提沿原逻辑组，不新增累计占用。  
+add_bank_permission | OtcBankAddPermission | Optional |  |   
+errors | object | Optional |  | 字段路径到错误说明，例如 bank_materials.bank_statement.0.key  
+pending_dependencies | array | Optional |  | 尚未就绪依赖  
+current_bank_id | string | Optional | pattern: "^[1-9][0-9]*$" | 银行卡 ID，十进制字符串  
+  
+**message_params**
+
+OtcBankMessageParams
+
+类型 | 约束  
+---|---  
+OtcBankMessageParams |   
+  
+**quota**
+
+OtcBankQuota
+
+默认个人累计 10、同时 5；企业累计 40、同时 20，实际以上限配置为准。合法存量补提沿原逻辑组，不新增累计占用。
+
+类型 | 约束  
+---|---  
+OtcBankQuota |   
+  
+**add_bank_permission**
+
+OtcBankAddPermission
+
+类型 | 约束  
+---|---  
+OtcBankAddPermission |   
+  
+**errors**
+
+字段路径到错误说明，例如 bank_materials.bank_statement.0.key
+
+类型 | 约束  
+---|---  
+object |   
+  
+**errors / additionalProperties**
+
+类型 | 约束  
+---|---  
+string |   
+  
+**pending_dependencies**
+
+尚未就绪依赖
+
+类型 | 约束  
+---|---  
+array |   
+  
+**pending_dependencies / items**
+
+类型 | 约束  
+---|---  
+string |   
       
     
     {
-      "key": "otc_temp/88000001/bank/example-opening.pdf",
-      "file_type": "image/jpeg"
+      "has_pending": true,
+      "count": 1,
+      "pending_count": 1,
+      "deadline_at": "2027-01-31T00:00:00Z",
+      "update_url": "https://example.invalid/otc/bank"
     }
     
     
 
-##  OtcUploadPreUploadPolicyFields
+##  OtcStableCoinOrderDetail
 
-S3 POST Policy 签名字段，直传时作为 form-data 原样发送
+OtcStableCoinOrderDetail
+
+线上稳定币订单详情，金额和汇率保留内部 10^8 精度
 
 类型 | 约束  
 ---|---  
-object | required: ["key","Content-Type","X-Amz-Credential","X-Amz-Algorithm","X-Amz-Date","Policy","X-Amz-Signature"]  
+object | required: ["id","trade_no","pay_coin","get_coin","pay_amount","get_amount","rate","status","create_time","order_type","order_type_text"]  
   
 **属性**
 
 名称 | 类型 | 必填 | 约束 | 描述  
 ---|---|---|---|---  
-key | string | Required |  | 临时 object 明文路径，与 base64_decode(file_key) 一致  
-Content-Type | string | Required |  | 须与预上传请求的 content_type 解码后一致  
-X-Amz-Credential | string | Required |  | AWS 临时凭证与作用域，直传时原样提交  
-X-Amz-Algorithm | string | Required |  | AWS 签名算法，直传时原样提交  
-X-Amz-Date | string | Required |  | AWS 签名时间，直传时原样提交  
-Policy | string | Required |  | base64 编码的 S3 POST Policy，直传时原样提交  
-X-Amz-Signature | string | Required |  | S3 POST Policy 签名，直传时原样提交  
+id | integer(int64) | Required |  | 订单ID  
+uid | integer(int64) | Optional |  | 用户ID  
+trade_no | string | Required |  | 交易流水号  
+source | string | Optional |  | 订单来源  
+pay_coin | string | Required |  | 支付币种  
+get_coin | string | Required |  | 获得币种  
+pay_amount | string | Required |  | 支付数量的内部精度字符串，实际值乘以 10^8  
+get_amount | string | Required |  | 获得数量的内部精度字符串，实际值乘以 10^8  
+actual_get_amount | string|null | Optional | nullable: true | 实际发放数量的内部精度字符串，实际值乘以 10^8，未发放时可为空  
+rate | string | Required |  | 汇率的内部精度字符串，实际值乘以 10^8，方向为 pay_amount / get_amount  
+status | string | Required | enum: ["PROCESSING","DONE","FAILED"] | PROCESSING 进行中 / DONE 完成 / FAILED 失败  
+transfer_status | string|null | Optional | nullable: true | 划转状态，保留原始值，例如 DONE 或 TRANSFER_REFUND  
+client_order_id | string|null | Optional | nullable: true | 中台换币订单ID  
+paid_time | string|null | Optional | nullable: true | 用户付款时间，格式 YYYY-MM-DD HH:mm:ss，未付款时可为空  
+create_time | string | Required |  | 创建时间，格式 YYYY-MM-DD HH:mm:ss  
+update_time | string|null | Optional | nullable: true | 更新时间，格式 YYYY-MM-DD HH:mm:ss  
+order_type | string | Required | enum: ["1"] | 订单类型，线上订单固定返回字符串 1  
+order_type_text | string | Required | enum: ["Online"] | 订单类型文案，线上订单固定返回 Online  
+merchant_order_id | string | Optional |  | 线上订单已绑定的商户订单号。按任一单号查询均返回，未绑定时省略。  
       
     
     {
-      "key": "string",
-      "Content-Type": "string",
-      "X-Amz-Credential": "string",
-      "X-Amz-Algorithm": "string",
-      "X-Amz-Date": "string",
-      "Policy": "string",
-      "X-Amz-Signature": "string"
+      "id": 0,
+      "uid": 0,
+      "trade_no": "string",
+      "source": "string",
+      "pay_coin": "string",
+      "get_coin": "string",
+      "pay_amount": "string",
+      "get_amount": "string",
+      "actual_get_amount": "string",
+      "rate": "string",
+      "status": "PROCESSING",
+      "transfer_status": "string",
+      "client_order_id": "string",
+      "paid_time": "string",
+      "create_time": "string",
+      "update_time": "string",
+      "order_type": "1",
+      "order_type_text": "Online",
+      "merchant_order_id": "string"
     }
     
     
@@ -12367,4 +12219,152 @@ OtcBankMaterialViewFile |
         }
       ],
       "reuse_reason": "string"
+    }
+    
+    
+
+##  OtcBankMaterialViewFile
+
+OtcBankMaterialViewFile
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+key | string | Optional |  | 文件受控引用；只可在服务端授权范围内用于提交  
+file_type | string | Optional | enum: ["image/jpeg","image/png","application/pdf",""] | 文件 MIME；空字符串表示历史类型未知，不可直接提交  
+name | string | Optional |  | 材料分类名称  
+file_name | string | Optional |  | 展示文件名，历史文件可由对象名兜底  
+url | string | Optional |  | 临时预览或下载 URL；不可作为提交 key，空值时不可预览  
+      
+    
+    {
+      "key": "string",
+      "file_type": "image/jpeg",
+      "name": "string",
+      "file_name": "string",
+      "url": "string"
+    }
+    
+    
+
+##  OtcBankSupplementChecklistItem
+
+待补充资料项
+
+类型 | 约束  
+---|---  
+object |   
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+description | string | Optional |  | 提交补件描述  
+code | string | Optional | enum: ["proof_account_opening","bank_statement","address_proof","certificate","hk_incorporation_certificate","share_holders","hk_annual_return","passport","share_holding_structure","additional","id_document_front","id_document_back","funds_statement"] | 清单分类：proof_account_opening=银行开户证明；bank_statement=近三个月银行流水；address_proof=地址证明；certificate=企业经营或注册证明；hk_incorporation_certificate=香港注册证书 CI；share_holders=董事及股东证明；hk_annual_return=香港年报 NAR1 或成立表 NNC1；passport=董事及股东身份证明；share_holding_structure=股权结构图；additional=附加材料；id_document_front=旧身份证明正面；id_document_back=旧身份证明背面；funds_statement=旧资金证明。后三项普通补件分类不得自动映射为合规分类。  
+required | boolean | Optional |  | true=本次必填；false=选填；字段省略=适用条件未确定，不能按 false 推断  
+scope | string | Optional | enum: ["bank","company","account"] | bank=当前银行卡；company=公司；account=账户身份  
+min_files | integer|null | Optional | nullable: true  
+minimum: 0 | 最少文件数量；条件未定为 null  
+max_files | integer | Optional | enum: [5] | 每类最多 5 份  
+min_file_bytes | integer | Optional | enum: [1] | 单文件至少 1 字节  
+max_file_bytes | integer | Optional | enum: [10485760] | 单文件最多 10485760 字节，即 10MB  
+allowed_file_types | array | Optional |  | 当前材料分类允许的文件 MIME 类型。提交该分类材料时，file_type 使用这里返回的明文值。  
+reuse_status | string | Optional | enum: ["available","unavailable","pending"] | available=可沿用；unavailable=不可沿用；pending=复用证据待定  
+reusable_files | array | Optional |  |   
+reuse_reason | string | Optional |  | 材料沿用或不可复用原因，供展示参考  
+zh | string | Optional |  | 普通补件资料项的中文名称  
+en | string | Optional |  | 普通补件资料项的英文名称  
+  
+**allowed_file_types**
+
+当前材料分类允许的文件 MIME 类型。提交该分类材料时，file_type 使用这里返回的明文值。
+
+类型 | 约束  
+---|---  
+array |   
+  
+**allowed_file_types / items**
+
+文件 MIME 类型，例如 application/pdf。
+
+类型 | 约束  
+---|---  
+string |   
+  
+**枚举值列表**
+
+值  
+---  
+"image/jpeg"  
+"image/png"  
+"application/pdf"  
+  
+**reusable_files**
+
+类型 | 约束  
+---|---  
+array |   
+  
+**reusable_files / items**
+
+OtcBankMaterialViewFile
+
+类型 | 约束  
+---|---  
+OtcBankMaterialViewFile |   
+      
+    
+    {
+      "description": "string",
+      "code": "proof_account_opening",
+      "required": true,
+      "scope": "bank",
+      "min_files": 0,
+      "max_files": 5,
+      "min_file_bytes": 1,
+      "max_file_bytes": 10485760,
+      "allowed_file_types": [
+        "image/jpeg"
+      ],
+      "reuse_status": "available",
+      "reusable_files": [
+        {
+          "key": "string",
+          "file_type": "image/jpeg",
+          "name": "string",
+          "file_name": "string",
+          "url": "string"
+        }
+      ],
+      "reuse_reason": "string",
+      "zh": "string",
+      "en": "string"
+    }
+    
+    
+
+##  OtcBankMaterialFile
+
+OtcBankMaterialFile
+
+类型 | 约束  
+---|---  
+object | required: ["key","file_type"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+key | string | Required | minLength: 1 | 受控文件引用；预上传 file_key 解码一次得到明文路径，不传预览 URL  
+file_type | string | Required | enum: ["image/jpeg","image/png","application/pdf"] | 当前文件的明文 MIME 类型。按该材料分类返回的 allowed_file_types 选择，如 image/jpeg、image/png 或 application/pdf。  
+      
+    
+    {
+      "key": "otc_temp/88000001/bank/example-opening.pdf",
+      "file_type": "image/jpeg"
     }

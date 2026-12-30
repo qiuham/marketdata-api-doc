@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/rate-limits
 api_type: Guide
-updated_at: 2026-12-29 19:06:51.201756
+updated_at: 2026-12-30 19:05:32.517909
 ---
 
 # Rate Limits

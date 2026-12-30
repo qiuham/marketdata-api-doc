@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/w3w-prediction/websocket-streams/orderbook
 api_type: WebSocket
-updated_at: 2026-12-29 18:38:27.445367
+updated_at: 2026-12-30 18:36:58.343865
 ---
 
 # Prediction Market — Orderbook WebSocket Streams (Overview)

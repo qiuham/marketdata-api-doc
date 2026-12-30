@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/broker/exchange-broker/account-info
 api_type: REST
-updated_at: 2026-12-29 18:56:59.898341
+updated_at: 2026-12-30 18:55:40.170028
 ---
 
 # Get Account Info

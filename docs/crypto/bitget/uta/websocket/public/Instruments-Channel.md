@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/websocket/public/Instruments-Channel
 api_type: WebSocket
-updated_at: 2026-12-29 19:08:19.674300
+updated_at: 2026-12-30 19:07:00.262808
 ---
 
 # Instruments Channel

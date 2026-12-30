@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/spot-margin-uta/flexible-available-inventory
 api_type: REST
-updated_at: 2026-12-29 18:58:46.567629
+updated_at: 2026-12-30 18:57:29.318889
 ---
 
 # Get Flexible Available Inventory

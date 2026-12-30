@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/bybit-card/point/tier
 api_type: REST
-updated_at: 2026-12-29 18:57:06.320193
+updated_at: 2026-12-30 18:55:47.030490
 ---
 
 # Query Tier Info

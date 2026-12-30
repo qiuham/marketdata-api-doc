@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/quickstart
 api_type: Starbase
-updated_at: 2026-12-29 19:06:52.895701
+updated_at: 2026-12-30 19:05:34.352179
 ---
 
 # Starbase Connectivity Quickstart

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-signal-bot-trading-get-signal-bot-order-details
 anchor_id: order-book-trading-signal-bot-trading-get-signal-bot-order-details
 api_type: API
-updated_at: 2026-12-29 19:05:44.218046
+updated_at: 2026-12-30 19:04:23.700334
 ---
 
 # GET / Signal bot order details

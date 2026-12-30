@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/rfq/trade/public-trades
 api_type: Trading
-updated_at: 2026-12-29 18:58:35.884446
+updated_at: 2026-12-30 18:57:18.410463
 ---
 
 # Get Public Trades

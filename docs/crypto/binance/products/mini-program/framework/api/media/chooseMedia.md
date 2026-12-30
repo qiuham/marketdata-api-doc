@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/media/chooseMedia
 api_type: Guide
-updated_at: 2026-12-29 18:48:14.226479
+updated_at: 2026-12-30 18:46:59.385761
 ---
 
 # bn.chooseMedia

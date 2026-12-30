@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/earn-classic-savings
 api_type: REST
-updated_at: 2026-12-29 19:08:55.446699
+updated_at: 2026-12-30 19:07:36.271261
 ---
 
 # Classic Simple Earn

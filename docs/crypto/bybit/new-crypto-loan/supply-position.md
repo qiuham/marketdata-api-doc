@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/new-crypto-loan/supply-position
 api_type: REST
-updated_at: 2026-12-29 18:58:12.881952
+updated_at: 2026-12-30 18:56:55.141361
 ---
 
 # Get Supply Position

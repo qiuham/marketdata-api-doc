@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-precheck-account-mode-switch
 anchor_id: trading-account-rest-api-precheck-account-mode-switch
 api_type: REST
-updated_at: 2026-12-29 19:05:40.010482
+updated_at: 2026-12-30 19:04:19.469690
 ---
 
 # Precheck account mode switch

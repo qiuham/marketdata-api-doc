@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/webhook-common
 api_type: Guide
-updated_at: 2026-12-29 18:36:18.280047
+updated_at: 2026-12-30 18:34:57.361081
 ---
 
 # Webhook Common Rules

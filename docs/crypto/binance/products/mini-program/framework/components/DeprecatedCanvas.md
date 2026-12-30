@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/components/DeprecatedCanvas
 api_type: Guide
-updated_at: 2026-12-29 18:45:56.973174
+updated_at: 2026-12-30 18:44:40.268982
 ---
 
 # DeprecatedCanvas

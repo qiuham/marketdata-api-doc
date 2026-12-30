@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/trading
 api_type: REST
-updated_at: 2026-12-29 19:09:00.746227
+updated_at: 2026-12-30 19:07:41.932113
 ---
 
 # Trading
@@ -138,7 +138,7 @@ This endpoint allows the order placement across spot, margin, or futures markets
 
 Note: If the following errors occur when placing an order, please use `clientOid` to query the order details to confirm the final result of the operation.
 
-  > { "code": "40010", "msg": "Request timed out", "requestTime": 1666268894074, "data": null } <br/> { "code": "40725", "msg": "service return an error", "requestTime": 1666268894071, "data": null } <br/> { "code": "45001", "msg": "Unknown error", "requestTime": 1666268894071, "data": null }
+  > { "code": "40010", "msg": "Request timed out", "requestTime": 1666268894074, "data": null } <br/> { "code": "40725", "msg": "service return an error", "requestTime": 1666268894071, "data": null } <br/> { "code": "45001", "msg": "Unknown error", "requestTime": 1666268894071, "data": null }<br/><br/>[Stock options](/docs/catalog/stock-option): Use `category=STOCK-OPTION` to buy to open or sell to close. Limit orders support both actions. Market orders can only close and require a bid. Only `timeInForce=gtd` is supported.
 
 Operation ID: `utaTradeOrderPlaceOrder`
 
@@ -146,13 +146,13 @@ Operation ID: `utaTradeOrderPlaceOrder`
 
 | 字段 | 类型 | 必填 | 说明 |
 |---|---|---|---|
-| category | string | 是 | Product type <br/>`SPOT` Spot trading <br/>`MARGIN` Margin trading <br/>`USDT-FUTURES` USDT futures <br/>`COIN-FUTURES` Coin-M futures <br/>`USDC-FUTURES` USDC futures |
+| category | string | 是 | Product type <br/>`SPOT` Spot trading <br/>`MARGIN` Margin trading <br/>`USDT-FUTURES` USDT futures <br/>`COIN-FUTURES` Coin-M futures <br/>`USDC-FUTURES` USDC futures<br/>`STOCK-OPTION` Stock options |
 | symbol | string | 是 | Symbol name <br/>e.g.,`BTCUSDT` |
-| qty | string | 是 | Order quantity <br/>`Spot/Margin`<br/>For market buy orders,the unit is **quote coin**<br/>For limit and market sell orders, the unit is **base coin**<br/>`USDT/USDC-Futures` <br/>The unit is **base coin** <br/>`COIN-Futures` <br/>The unit is **quote coin** |
-| price | string |  | Order price <br/>This field is required when the order type is a `limit` order .<br/>This field is not applicable  when the order type is a `market` order. |
-| side | string | 是 | Order side<br/>`buy`/`sell` |
-| orderType | string | 是 | Order type<br/>`limit`/`market` |
-| timeInForce | string |  | Time in force<br/>`ioc` Immediate or cancel. It must be executed immediately, with any unfilled portion canceled. <br/>`fok` Fill or kill. It must be fully executed immediately, or it is canceled entirely. <br/>`gtc` Good 'til canceled. It remains active until it is either filled or manually canceled.<br/>`post_only` Post only. It will only be added to the order book as a maker.<br/>`rpi` Retail Price Improvement order. A non-displayed limit order that provides price improvement for retail order flow. Only available for accounts with RPI market maker permissions.<br/> When orderType is `limit`, it defaults to `gtc`; <br/>when orderType is `market`, the system will execute it as `ioc`<br/>For Reality (rtoken) trading pairs, this field does not take effect; the order validity period is controlled separately by `rTokenTimeInForce` |
+| qty | string | 是 | Order quantity <br/>`Spot/Margin`<br/>For market buy orders,the unit is **quote coin**<br/>For limit and market sell orders, the unit is **base coin**<br/>`USDT/USDC-Futures` <br/>The unit is **base coin** <br/>`COIN-Futures` <br/>The unit is **quote coin**<br/>Stock options: whole contracts, minimum `1`. |
+| price | string |  | Order price <br/>This field is required when the order type is a `limit` order .<br/>This field is not applicable  when the order type is a `market` order.<br/>Option limit prices are in USD and must be multiples of the applicable tick size. Market orders ignore this parameter. |
+| side | string | 是 | Order side<br/>`buy`/`sell`<br/>Options: `buy` to open, `sell` to close. |
+| orderType | string | 是 | Order type<br/>`limit`/`market`<br/>Option market orders are sell-only. |
+| timeInForce | string |  | Time in force<br/>`ioc` Immediate or cancel. It must be executed immediately, with any unfilled portion canceled. <br/>`fok` Fill or kill. It must be fully executed immediately, or it is canceled entirely. <br/>`gtc` Good 'til canceled. It remains active until it is either filled or manually canceled.<br/>`post_only` Post only. It will only be added to the order book as a maker.<br/>`rpi` Retail Price Improvement order. A non-displayed limit order that provides price improvement for retail order flow. Only available for accounts with RPI market maker permissions.<br/> When orderType is `limit`, it defaults to `gtc`; <br/>when orderType is `market`, the system will execute it as `ioc`<br/>For Reality (rtoken) trading pairs, this field does not take effect; the order validity period is controlled separately by `rTokenTimeInForce`<br/>For `STOCK-OPTION`, only `gtd` (good for the day) is accepted. If omitted, it defaults to `gtd` for both order types. |
 | posSide | string |  | Position side<br/>`long`/`short`<br/>This field is required in hedge-mode position.<br/>Available only for futures |
 | clientOid | string |  | Client order ID |
 | reduceOnly | string |  | Reduce-only identifier<br/>`yes`/`no`, default `no`; <br/>`yes` indicates that your position may only be reduced in size upon the activation of this order |
@@ -263,7 +263,7 @@ Operation ID: `utaTradeOrderModifyOrder`
 
 This endpoint allows you to cancel a single unfilled or partially filled order across spot, margin, and futures markets.
 - Rate limit: 10/sec/UID
-- Permission: UTA trade (read & write)
+- Permission: UTA trade (read & write)<br/><br/>[Stock options](/docs/catalog/stock-option): Use `category=STOCK-OPTION` for a `live` or `partially_filled` option order. Only unused funds for the unfilled portion return to the UTA.
 
 Operation ID: `utaTradeOrderCancelOrder`
 
@@ -273,7 +273,7 @@ Operation ID: `utaTradeOrderCancelOrder`
 |---|---|---|---|
 | orderId | string |  | Order ID<br/>Either `clientOid` or `orderId` must be provided. If both are present or do not match, `orderId` will take priority |
 | clientOid | string |  | Client order ID<br/>Either `clientOid` or `orderId` must be provided. If both are present or do not match, `orderId` will take priority |
-| category | string |  | Product type <br/>`SPOT` Spot trading <br/>`MARGIN` Margin trading <br/>`USDT-FUTURES` USDT futures <br/>`COIN-FUTURES` Coin-M futures <br/>`USDC-FUTURES` USDC futures |
+| category | string |  | Product type <br/>`SPOT` Spot trading <br/>`MARGIN` Margin trading <br/>`USDT-FUTURES` USDT futures <br/>`COIN-FUTURES` Coin-M futures <br/>`USDC-FUTURES` USDC futures<br/>`STOCK-OPTION` Stock options |
 
 ### 响应 200：Successful response
 
@@ -712,7 +712,7 @@ Query unfilled or partially filled orders. To query closed orders, please use th
     - **Futures**: 400 orders across all USDT, Coin-M, and USDC futures trading pairs.
     - **Spot**: 400 orders across all spot and margin trading pairs.
 - Rate limit: 20/sec/UID
-- Permission: UTA trade (read)
+- Permission: UTA trade (read)<br/><br/>[Stock options](/docs/catalog/stock-option): Use `category=STOCK-OPTION` for open option orders. Results include options if you omit `category`. Do not filter options by `symbol`.
 
 Operation ID: `utaTradeOrderGetOrderPending`
 
@@ -720,8 +720,8 @@ Operation ID: `utaTradeOrderGetOrderPending`
 
 | 名称 | 位置 | 类型 | 必填 | 说明 |
 |---|---|---|---|---|
-| category | query | string |  | Product type<br/>`SPOT` Spot trading<br/>`MARGIN` Margin trading<br/>`USDT-FUTURES` USDT futures<br/>`COIN-FUTURES` Coin-M futures<br/>`USDC-FUTURES` USDC futures |
-| symbol | query | string |  | Symbol name<br/>e.g.,`BTCUSDT` |
+| category | query | string |  | Product type<br/>`SPOT` Spot trading<br/>`MARGIN` Margin trading<br/>`USDT-FUTURES` USDT futures<br/>`COIN-FUTURES` Coin-M futures<br/>`USDC-FUTURES` USDC futures<br/>`STOCK-OPTION` Stock options |
+| symbol | query | string |  | Symbol name<br/>e.g.,`BTCUSDT`<br/>Not supported for `STOCK-OPTION`. |
 | startTime | query | string |  | Start timestamp<br/>A Unix timestamp in milliseconds e.g.,`1597026383085` |
 | endTime | query | string |  | End timestamp<br/>A Unix timestamp in milliseconds e.g.,`1597026383085` |
 | limit | query | string |  | Limit per page<br/>Default:`100`. Maximum:`100` |
@@ -738,7 +738,7 @@ Operation ID: `utaTradeOrderGetOrderPending`
 | data.list | object[] |  | Order list |
 | data.list[].orderId | string |  | Order ID |
 | data.list[].clientOid | string |  | Client order ID |
-| data.list[].category | string |  | Business Line<br/>`SPOT`: Spot trading<br/>`MARGIN`: Margin trading<br/>`USDT-FUTURES`: USDT futures<br/>`COIN-FUTURES`: Coin-M futures <br/>`USDC-FUTURES`: USDC futures |
+| data.list[].category | string |  | Business Line<br/>`SPOT`: Spot trading<br/>`MARGIN`: Margin trading<br/>`USDT-FUTURES`: USDT futures<br/>`COIN-FUTURES`: Coin-M futures <br/>`USDC-FUTURES`: USDC futures<br/>`STOCK-OPTION` Stock options |
 | data.list[].symbol | string |  | Symbol name<br/>e.g.,`BTCUSDT` |
 | data.list[].price | string |  | Order price |
 | data.list[].qty | string |  | Order quantity<br/>_The unit is base coin_ |
@@ -749,7 +749,7 @@ Operation ID: `utaTradeOrderGetOrderPending`
 | data.list[].avgPrice | string |  | Average price |
 | data.list[].orderStatus | string |  | Order status<br/>`live` Order created. <br/>`new` Order matching. <br/>`partially_filled` Partially filled |
 | data.list[].side | string |  | Order side<br/>`buy`/`sell` |
-| data.list[].timeInForce | string |  | Time in force<br/>`ioc` Immediate or cancel. It must be executed immediately, with any unfilled portion canceled. <br/>`fok` Fill or kill. It must be fully executed immediately, or it is canceled entirely. <br/>`gtc` Good 'til canceled. It remains active until it is either filled or manually canceled.<br/>`post_only` Post only. It will only be added to the order book as a maker.<br/>`rpi` Retail Price Improvement order |
+| data.list[].timeInForce | string |  | Time in force<br/>`ioc` Immediate or cancel. It must be executed immediately, with any unfilled portion canceled. <br/>`fok` Fill or kill. It must be fully executed immediately, or it is canceled entirely. <br/>`gtc` Good 'til canceled. It remains active until it is either filled or manually canceled.<br/>`post_only` Post only. It will only be added to the order book as a maker.<br/>`rpi` Retail Price Improvement order<br/>`gtd` Good for the day. Only for stock options. |
 | data.list[].posSide | string |  | Position side<br/>`long`/`short` |
 | data.list[].holdMode | string |  | Holding mode<br/>`one_way_mode`/`hedge_mode` |
 | data.list[].delegateType | string |  | Delegate type<br/>`normal`: Limit Order<br/>`stop_profit_chase`: Take Profit Chase Order<br/>`stop_loss_chase`: Stop Loss Chase Order<br/>`trader_delegate`: Lead Trader Order<br/>`trader_stop_profit`: Lead Trader Take Profit<br/>`trader_stop_loss`: Lead Trader Stop Loss<br/>`follower_delegate`: Follower Order<br/>`reduce_offset_delegate`: Reduce-Only Offset Order<br/>`market`: Market Order<br/>`market_risk`: Market Order (Risk Handling)<br/>`plan_limit`: Limit Conditional Order<br/>`plan_market`: Market Conditional Order<br/>`back_contract`: Reverse Position<br/>`trader_back_contract`: Lead Trader Reverse Position<br/>`strategy_grid_positive`: Strategy - Long Grid<br/>`strategy_grid_reverse`: Strategy - Short Grid<br/>`strategy_unlimited`: Unlimited Strategy<br/>`stop_profit_limit`: Take Profit Limit<br/>`stop_loss_limit`: Stop Loss Limit<br/>`move_stop_limit`: Trailing Stop Limit<br/>`move_stop_market`: Trailing Stop Market<br/>`position_stop_profit_limit`: Position Take Profit Limit<br/>`position_stop_profit_market`: Position Take Profit Market<br/>`position_stop_loss_limit`: Position Stop Loss Limit<br/>`position_stop_loss_market`: Position Stop Loss Market<br/>`tracking_plan_limit`: Trailing Limit Order<br/>`tracking_plan_market`: Trailing Market Order<br/>`delivery_close_long`: Long Delivery Close<br/>`delivery_close_short`: Short Delivery Close<br/>`liquidation`: Liquidation<br/>`strategy_dca_positive`: DCA Strategy - Long<br/>`strategy_dca_reverse`: DCA Strategy - Short<br/>`spot_trace_trader_buy`: Spot Lead Trader Buy<br/>`spot_trace_follower_buy`: Spot Follower Buy<br/>`spot_trace_trader_sell`: Spot Lead Trader Sell<br/>`spot_trace_follower_sell`: Spot Follower Sell<br/>`strategy_oco_limit`: Strategy - OCO Limit Order<br/>`strategy_oco_trigger`: Strategy - OCO Trigger Order<br/>`modify_limit_order`: Modify Limit Order<br/>`strategy_regular_buy`: Strategy - Auto-Invest Buy<br/>`strategy_grid_middle`: Strategy - Neutral Grid<br/>`strategy_cta_positive`: CTA Strategy - Long<br/>`strategy_cta_reverse`: CTA Strategy - Short<br/>`strategy_tpsl_limit`: Spot TP/SL Limit Order<br/>`strategy_tpsl_market`: Spot TP/SL Market Order<br/>`strategy_contract_ai`: Futures AI Investment Strategy<br/>`strategy_trace_market`: Trailing Stop Market Order<br/>`strategy_trace_limit`: Trailing Stop Limit Order<br/>`strategy_portfolio_buy`: Strategy - Smart Portfolio Buy<br/>`strategy_portfolio_sell`: Strategy - Smart Portfolio Sell<br/>`strategy_tradingview`: TradingView Signal Strategy<br/>`sigan_trace`: Signal Follower<br/>`mmr_stop_loss_market`: MMR Stop Loss Market<br/>`bbo_opponent1`: BBO - Opponent Best Price 1<br/>`bbo_opponent5`: BBO - Opponent Best Price 5<br/>`bbo_companion1`: BBO - Companion Best Price 1<br/>`bbo_companion5`: BBO - Companion Best Price 5<br/>`bbo_opponent1_profit`: BBO - Opponent 1 Take Profit<br/>`bbo_opponent5_profit`: BBO - Opponent 5 Take Profit<br/>`bbo_companion1_profit`: BBO - Companion 1 Take Profit<br/>`bbo_companion5_profit`: BBO - Companion 5 Take Profit<br/>`bbo_opponent1_loss`: BBO - Opponent 1 Stop Loss<br/>`bbo_opponent5_loss`: BBO - Opponent 5 Stop Loss<br/>`bbo_companion1_loss`: BBO - Companion 1 Stop Loss<br/>`bbo_companion5_loss`: BBO - Companion 5 Stop Loss<br/>`spot_bbo_opponent1_tpsl`: Spot BBO - Opponent 1 TP/SL<br/>`spot_bbo_opponent5_tpsl`: Spot BBO - Opponent 5 TP/SL<br/>`spot_bbo_companion1_tpsl`: Spot BBO - Companion 1 TP/SL<br/>`spot_bbo_companion5_tpsl`: Spot BBO - Companion 5 TP/SL<br/>`dummy_bbo_profit`: BBO - Take Profit<br/>`dummy_bbo_loss`: BBO - Stop Loss<br/>`strategy_pre_tpsl_limit`: Spot Preset TP/SL Limit Order<br/>`strategy_pre_tpsl_market`: Spot Preset TP/SL Market Order<br/>`future_signal_delegate`: Futures Copy Trading Limit Order<br/>`grant_market`: Voucher Opening Order<br/>`tg_signal_limit`: TG Signal Limit Order<br/>`tg_signal_tp_market`: TG Signal Take Profit Market<br/>`tg_signal_sl_market`: TG Signal Stop Loss Market<br/>`strategy_preset_tpsl_limit`: Spot Preset Trigger TP/SL Limit Order<br/>`strategy_preset_tpsl_market`: Spot Preset Trigger TP/SL Market Order<br/>`trader_iceberg_limit`: Iceberg Order<br/>`trader_time_share_market`: TWAP Market Order<br/>`strategy_arbitrage_positive`: Funding Rate Arbitrage Strategy - Long<br/>`strategy_arbitrage_reverse`: Funding Rate Arbitrage Strategy - Short<br/>`liquidation_take_over_long`: Liquidation Takeover Long<br/>`liquidation_take_over_short`: Liquidation Takeover Short<br/>`convert_hedging`: Convert Hedging<br/>`off_close`: Delisting Close |
@@ -768,6 +768,14 @@ Operation ID: `utaTradeOrderGetOrderPending`
 | data.list[].feeDetail[].feeCoin | string |  | Fee coin |
 | data.list[].feeDetail[].fee | string |  | Total fee |
 | data.list[].channelCode | string |  | Channel identifier<br/>Used for broker users to reconcile commission rebates |
+| data.list[].stockSymbol | string |  | Underlying stock ticker. Empty for other categories. |
+| data.list[].optionSymbol | string |  | Option underlying, not the full contract symbol. Empty for other categories. |
+| data.list[].optionType | string |  | `call` for a call option or `put` for a put option. Empty for other categories. |
+| data.list[].strikePrice | string |  | Strike price in USD. Empty for other categories. |
+| data.list[].expirationDate | string |  | Expiration date as a Unix timestamp in milliseconds. Empty for other categories. |
+| data.list[].multiplier | string |  | Contract multiplier at order placement. Later changes do not affect this order. Empty for other categories. |
+| data.list[].spotSymbol | string |  | Spot pair for the underlying stock. Empty for other categories. |
+| data.list[].usdToUsdtRate | string |  | USD to USDT settlement rate at order placement. Multiply the USD amount by this rate to get USDT. Empty for other categories. |
 | data.list[].createdTime | string |  | Order created timestamp<br/>A Unix millisecond timestamp |
 | data.list[].updatedTime | string |  | Order update timestamp<br/>A Unix millisecond timestamp |
 | data.cursor | string |  | Cursor for the next page (the smallest orderId in current page; pass it to query older orders) |
@@ -815,6 +823,14 @@ Operation ID: `utaTradeOrderGetOrderPending`
           }
         ],
         "channelCode": "",
+        "stockSymbol": "",
+        "optionSymbol": "",
+        "optionType": "",
+        "strikePrice": "",
+        "expirationDate": "",
+        "multiplier": "",
+        "spotSymbol": "",
+        "usdToUsdtRate": "",
         "createdTime": "1730186725663",
         "updatedTime": "1730186725691"
       }
@@ -834,7 +850,7 @@ Operation ID: `utaTradeOrderGetOrderPending`
 
 - **Query Range Constraint**<br/> Each individual query can only cover any 30 days within the 90-day window.
 - Rate limit: 20/sec/UID
-- Permission: UTA trade (read)
+- Permission: UTA trade (read)<br/><br/>[Stock options](/docs/catalog/stock-option): For `category=STOCK-OPTION`, a contract symbol returns orders for all options on the same underlying. Day orders that expire unfilled are `cancelled`.
 
 Operation ID: `utaTradeOrderGetOrderHistory`
 
@@ -842,8 +858,8 @@ Operation ID: `utaTradeOrderGetOrderHistory`
 
 | 名称 | 位置 | 类型 | 必填 | 说明 |
 |---|---|---|---|---|
-| category | query | string | 是 | Product type <br/>`SPOT` Spot trading <br/>`MARGIN` Margin trading <br/>`USDT-FUTURES` USDT futures <br/>`COIN-FUTURES` Coin-M futures <br/>`USDC-FUTURES` USDC futures |
-| symbol | query | string |  | Symbol name <br/>e.g.,`BTCUSDT` |
+| category | query | string | 是 | Product type <br/>`SPOT` Spot trading <br/>`MARGIN` Margin trading <br/>`USDT-FUTURES` USDT futures <br/>`COIN-FUTURES` Coin-M futures <br/>`USDC-FUTURES` USDC futures<br/>`STOCK-OPTION` Stock options |
+| symbol | query | string |  | Symbol name <br/>e.g.,`BTCUSDT`<br/>An option contract symbol selects all contracts on the same underlying stock. |
 | startTime | query | string |  | Start timestamp <br/>A Unix timestamp in milliseconds e.g.,`1597026383085`<br/>The access window is 90 days |
 | endTime | query | string |  | End timestamp <br/>A Unix timestamp in milliseconds e.g.,`1597026383185`<br/>The time range between `startTime` and `endTime` must not exceed 30 days |
 | limit | query | string |  | Limit per page <br/>Default:`100`. Maximum:`100` |
@@ -860,7 +876,7 @@ Operation ID: `utaTradeOrderGetOrderHistory`
 | data.list | object[] |  | Order list |
 | data.list[].orderId | string |  | Order ID |
 | data.list[].clientOid | string |  | Client order id |
-| data.list[].category | string |  | Product Type <br/>`SPOT` Spot trading <br/>`MARGIN` Margin trading <br/>`USDT-FUTURES` USDT futures <br/>`COIN-FUTURES` Coin-M futures <br/>`USDC-FUTURES` USDC futures |
+| data.list[].category | string |  | Product Type <br/>`SPOT` Spot trading <br/>`MARGIN` Margin trading <br/>`USDT-FUTURES` USDT futures <br/>`COIN-FUTURES` Coin-M futures <br/>`USDC-FUTURES` USDC futures<br/>`STOCK-OPTION` Stock options |
 | data.list[].symbol | string |  | Symbol name <br/>e.g.,`BTCUSDT` |
 | data.list[].price | string |  | Order price |
 | data.list[].qty | string |  | Order quantity <br/>_The unit is base coin_ |
@@ -871,7 +887,7 @@ Operation ID: `utaTradeOrderGetOrderHistory`
 | data.list[].avgPrice | string |  | Average price |
 | data.list[].orderStatus | string |  | Order status<br/>`live` Order created. <br/>`new` Order matching. <br/>`partially_filled` Partially filled<br/>`filled` Fully filled<br/>`cancelled` Cancelled |
 | data.list[].side | string |  | Order side<br/>`buy`/`sell` |
-| data.list[].timeInForce | string |  | Time in force<br/>`ioc` Immediate or cancel. It must be executed immediately, with any unfilled portion canceled. <br/>`fok` Fill or kill. It must be fully executed immediately, or it is canceled entirely. <br/>`gtc` Good 'til canceled. It remains active until it is either filled or manually canceled.<br/>`post_only` Post only. It will only be added to the order book as a maker.<br/>`rpi` Retail Price Improvement order |
+| data.list[].timeInForce | string |  | Time in force<br/>`ioc` Immediate or cancel. It must be executed immediately, with any unfilled portion canceled. <br/>`fok` Fill or kill. It must be fully executed immediately, or it is canceled entirely. <br/>`gtc` Good 'til canceled. It remains active until it is either filled or manually canceled.<br/>`post_only` Post only. It will only be added to the order book as a maker.<br/>`rpi` Retail Price Improvement order<br/>`gtd` Good for the day. Only for stock options. |
 | data.list[].posSide | string |  | Position side<br/>`long`/`short` |
 | data.list[].holdMode | string |  | Holding mode<br/>`one_way_mode`/`hedge_mode` |
 | data.list[].delegateType | string |  | Delegate type<br/>`normal`: Limit Order<br/>`stop_profit_chase`: Take Profit Chase Order<br/>`stop_loss_chase`: Stop Loss Chase Order<br/>`trader_delegate`: Lead Trader Order<br/>`trader_stop_profit`: Lead Trader Take Profit<br/>`trader_stop_loss`: Lead Trader Stop Loss<br/>`follower_delegate`: Follower Order<br/>`reduce_offset_delegate`: Reduce-Only Offset Order<br/>`market`: Market Order<br/>`market_risk`: Market Order (Risk Handling)<br/>`plan_limit`: Limit Conditional Order<br/>`plan_market`: Market Conditional Order<br/>`back_contract`: Reverse Position<br/>`trader_back_contract`: Lead Trader Reverse Position<br/>`strategy_grid_positive`: Strategy - Long Grid<br/>`strategy_grid_reverse`: Strategy - Short Grid<br/>`strategy_unlimited`: Unlimited Strategy<br/>`stop_profit_limit`: Take Profit Limit<br/>`stop_loss_limit`: Stop Loss Limit<br/>`move_stop_limit`: Trailing Stop Limit<br/>`move_stop_market`: Trailing Stop Market<br/>`position_stop_profit_limit`: Position Take Profit Limit<br/>`position_stop_profit_market`: Position Take Profit Market<br/>`position_stop_loss_limit`: Position Stop Loss Limit<br/>`position_stop_loss_market`: Position Stop Loss Market<br/>`tracking_plan_limit`: Trailing Limit Order<br/>`tracking_plan_market`: Trailing Market Order<br/>`delivery_close_long`: Long Delivery Close<br/>`delivery_close_short`: Short Delivery Close<br/>`liquidation`: Liquidation<br/>`strategy_dca_positive`: DCA Strategy - Long<br/>`strategy_dca_reverse`: DCA Strategy - Short<br/>`spot_trace_trader_buy`: Spot Lead Trader Buy<br/>`spot_trace_follower_buy`: Spot Follower Buy<br/>`spot_trace_trader_sell`: Spot Lead Trader Sell<br/>`spot_trace_follower_sell`: Spot Follower Sell<br/>`strategy_oco_limit`: Strategy - OCO Limit Order<br/>`strategy_oco_trigger`: Strategy - OCO Trigger Order<br/>`modify_limit_order`: Modify Limit Order<br/>`strategy_regular_buy`: Strategy - Auto-Invest Buy<br/>`strategy_grid_middle`: Strategy - Neutral Grid<br/>`strategy_cta_positive`: CTA Strategy - Long<br/>`strategy_cta_reverse`: CTA Strategy - Short<br/>`strategy_tpsl_limit`: Spot TP/SL Limit Order<br/>`strategy_tpsl_market`: Spot TP/SL Market Order<br/>`strategy_contract_ai`: Futures AI Investment Strategy<br/>`strategy_trace_market`: Trailing Stop Market Order<br/>`strategy_trace_limit`: Trailing Stop Limit Order<br/>`strategy_portfolio_buy`: Strategy - Smart Portfolio Buy<br/>`strategy_portfolio_sell`: Strategy - Smart Portfolio Sell<br/>`strategy_tradingview`: TradingView Signal Strategy<br/>`sigan_trace`: Signal Follower<br/>`mmr_stop_loss_market`: MMR Stop Loss Market<br/>`bbo_opponent1`: BBO - Opponent Best Price 1<br/>`bbo_opponent5`: BBO - Opponent Best Price 5<br/>`bbo_companion1`: BBO - Companion Best Price 1<br/>`bbo_companion5`: BBO - Companion Best Price 5<br/>`bbo_opponent1_profit`: BBO - Opponent 1 Take Profit<br/>`bbo_opponent5_profit`: BBO - Opponent 5 Take Profit<br/>`bbo_companion1_profit`: BBO - Companion 1 Take Profit<br/>`bbo_companion5_profit`: BBO - Companion 5 Take Profit<br/>`bbo_opponent1_loss`: BBO - Opponent 1 Stop Loss<br/>`bbo_opponent5_loss`: BBO - Opponent 5 Stop Loss<br/>`bbo_companion1_loss`: BBO - Companion 1 Stop Loss<br/>`bbo_companion5_loss`: BBO - Companion 5 Stop Loss<br/>`spot_bbo_opponent1_tpsl`: Spot BBO - Opponent 1 TP/SL<br/>`spot_bbo_opponent5_tpsl`: Spot BBO - Opponent 5 TP/SL<br/>`spot_bbo_companion1_tpsl`: Spot BBO - Companion 1 TP/SL<br/>`spot_bbo_companion5_tpsl`: Spot BBO - Companion 5 TP/SL<br/>`dummy_bbo_profit`: BBO - Take Profit<br/>`dummy_bbo_loss`: BBO - Stop Loss<br/>`strategy_pre_tpsl_limit`: Spot Preset TP/SL Limit Order<br/>`strategy_pre_tpsl_market`: Spot Preset TP/SL Market Order<br/>`future_signal_delegate`: Futures Copy Trading Limit Order<br/>`grant_market`: Voucher Opening Order<br/>`tg_signal_limit`: TG Signal Limit Order<br/>`tg_signal_tp_market`: TG Signal Take Profit Market<br/>`tg_signal_sl_market`: TG Signal Stop Loss Market<br/>`strategy_preset_tpsl_limit`: Spot Preset Trigger TP/SL Limit Order<br/>`strategy_preset_tpsl_market`: Spot Preset Trigger TP/SL Market Order<br/>`trader_iceberg_limit`: Iceberg Order<br/>`trader_time_share_market`: TWAP Market Order<br/>`strategy_arbitrage_positive`: Funding Rate Arbitrage Strategy - Long<br/>`strategy_arbitrage_reverse`: Funding Rate Arbitrage Strategy - Short<br/>`liquidation_take_over_long`: Liquidation Takeover Long<br/>`liquidation_take_over_short`: Liquidation Takeover Short<br/>`convert_hedging`: Convert Hedging<br/>`off_close`: Delisting Close |
@@ -892,6 +908,14 @@ Operation ID: `utaTradeOrderGetOrderHistory`
 | data.list[].tpLimitPrice | string |  | Take-Profit Limit Order Execution Price |
 | data.list[].slLimitPrice | string |  | Stop-Loss Limit Order Execution Price |
 | data.list[].channelCode | string |  | Channel identifier<br/>Used for broker users to reconcile commission rebates |
+| data.list[].stockSymbol | string |  | Underlying stock ticker. Empty for other categories. |
+| data.list[].optionSymbol | string |  | Option underlying, not the full contract symbol. Empty for other categories. |
+| data.list[].optionType | string |  | `call` for a call option or `put` for a put option. Empty for other categories. |
+| data.list[].strikePrice | string |  | Strike price in USD. Empty for other categories. |
+| data.list[].expirationDate | string |  | Expiration date as a Unix timestamp in milliseconds. Empty for other categories. |
+| data.list[].multiplier | string |  | Contract multiplier at order placement. Later changes do not affect this order. Empty for other categories. |
+| data.list[].spotSymbol | string |  | Spot pair for the underlying stock. Empty for other categories. |
+| data.list[].usdToUsdtRate | string |  | USD to USDT settlement rate at order placement. Multiply the USD amount by this rate to get USDT. Empty for other categories. |
 | data.list[].createdTime | string |  | Created timestamp<br/>A Unix millisecond timestamp. e.g.,`1736388000` |
 | data.list[].updatedTime | string |  | Updated timestamp<br/>A Unix millisecond timestamp. e.g.,`1736388000` |
 | data.cursor | string |  | Cursor |
@@ -941,6 +965,14 @@ Operation ID: `utaTradeOrderGetOrderHistory`
         "cancelReason": "normal_cancel",
         "execType": "liquidation",
         "channelCode": "",
+        "stockSymbol": "",
+        "optionSymbol": "",
+        "optionType": "",
+        "strikePrice": "",
+        "expirationDate": "",
+        "multiplier": "",
+        "spotSymbol": "",
+        "usdToUsdtRate": "",
         "createdTime": "1730181468493",
         "updatedTime": "1730181468493"
       }
@@ -958,7 +990,7 @@ Query historical fills within the last 90 days.
 
 **Query Range Constraint**<br/> Each individual query can only cover a maximum of 30 days within the 90-day window.
 - Rate limit: 20/sec/UID
-- Permission: UTA trade (read)
+- Permission: UTA trade (read)<br/><br/>[Stock options](/docs/catalog/stock-option): For `category=STOCK-OPTION`, `execQty` is in contracts. `execValue` in USD equals `execPrice` × multiplier × `execQty`. Platform and third-party fees are charged in USDT.
 
 Operation ID: `utaTradeOrderGetOrderFills`
 
@@ -966,13 +998,14 @@ Operation ID: `utaTradeOrderGetOrderFills`
 
 | 名称 | 位置 | 类型 | 必填 | 说明 |
 |---|---|---|---|---|
-| category | query | string |  | Product type <br/>`SPOT` Spot trading <br/>`MARGIN` Margin trading <br/>`USDT-FUTURES` USDT futures <br/>`COIN-FUTURES` Coin-M futures <br/>`USDC-FUTURES` USDC futures |
+| category | query | string |  | Product type <br/>`SPOT` Spot trading <br/>`MARGIN` Margin trading <br/>`USDT-FUTURES` USDT futures <br/>`COIN-FUTURES` Coin-M futures <br/>`USDC-FUTURES` USDC futures<br/>`STOCK-OPTION` Stock options |
 | orderId | query | string |  | Order ID |
 | execVenue | query | string |  | Execution venue<br/>`internal_market` Internal fill<br/>`lit_market` Lit market fill<br/>Only applicable to Reality (rToken) fills. When filtering by this parameter, records with an empty `execVenue` are not returned |
 | startTime | query | string |  | Start timestamp <br/>A Unix timestamp in milliseconds e.g.,`1597026383085`<br/>The access window is 90 days. |
 | endTime | query | string |  | End timestamp <br/>A Unix timestamp in milliseconds e.g.,`1597026383185`<br/>The time range between `startTime` and `endTime` must not exceed 30 days. |
 | limit | query | string |  | Limit per page <br/>Default:`100`. Maximum:`100` |
 | cursor | query | string |  | Cursor <br/>Pagination is implemented by omitting the cursor in the first query and applying the cursor from the previous query for subsequent pages |
+| precisionFlag | query | string |  | Whether to apply precision formatting<br/>`yes` Yes<br/>`no` No<br/>The precision of `execValue` may vary depending on whether `orderId` is passed; set this parameter to `yes` to ensure consistent precision |
 
 ### 响应 200：Successful response
 
@@ -987,7 +1020,7 @@ Operation ID: `utaTradeOrderGetOrderFills`
 | data.list[].execLinkId | string |  | Execution correlation ID |
 | data.list[].orderId | string |  | Order ID |
 | data.list[].clientOid | string |  | Client order ID |
-| data.list[].category | string |  | Product type <br/>`SPOT` Spot trading <br/>`MARGIN` Margin trading <br/>`USDT-FUTURES` USDT futures <br/>`COIN-FUTURES` Coin-M futures <br/>`USDC-FUTURES` USDC futures |
+| data.list[].category | string |  | Product type <br/>`SPOT` Spot trading <br/>`MARGIN` Margin trading <br/>`USDT-FUTURES` USDT futures <br/>`COIN-FUTURES` Coin-M futures <br/>`USDC-FUTURES` USDC futures<br/>`STOCK-OPTION` Stock options |
 | data.list[].symbol | string |  | Symbol name |
 | data.list[].orderType | string |  | Order type <br/>`limit`/`market` |
 | data.list[].execPrice | string |  | Fill price |
@@ -1434,7 +1467,7 @@ Query real-time position data by symbol, side, or category.
 
 - Rate limit: 20/sec/UID
 
-- Permission: UTA trade (read)
+- Permission: UTA trade (read)<br/><br/>[Stock options](/docs/catalog/stock-option): Use `category=STOCK-OPTION` for long option positions. Quantities are in contracts. `markPrice` is an empty string for options. An empty list indicates no positions.
 
 Operation ID: `utaTradePositionGetPosition`
 
@@ -1442,9 +1475,9 @@ Operation ID: `utaTradePositionGetPosition`
 
 | 名称 | 位置 | 类型 | 必填 | 说明 |
 |---|---|---|---|---|
-| category | query | string | 是 | Product type <br><br> `USDT-FUTURES` USDT futures <br><br> `COIN-FUTURES` Coin-M futures <br><br> `USDC-FUTURES` USDC futures |
+| category | query | string | 是 | Product type <br><br> `USDT-FUTURES` USDT futures <br><br> `COIN-FUTURES` Coin-M futures <br><br> `USDC-FUTURES` USDC futures<br/>`STOCK-OPTION` Stock options |
 | symbol | query | string |  | Symbol name<br><br>e.g.`BTCUSDT`<br><br>If no symbol is provided, all positions in the corresponding category will be returned. |
-| posSide | query | string |  | Position side <br><br>`long`/`short`<br><br> If this field is provided, only the position in the corresponding side will be returned. |
+| posSide | query | string |  | Position side <br><br>`long`/`short`<br><br> If this field is provided, only the position in the corresponding side will be returned.<br/>For options, only `long` is supported. |
 
 ### 响应 200：Successful response
 
@@ -1455,7 +1488,7 @@ Operation ID: `utaTradePositionGetPosition`
 | requestTime | integer |  |  |
 | data | object |  |  |
 | data.list | string[] |  | Position list |
-| data.>category | string |  | Product Type <br><br>`USDT-FUTURES` USDT futures <br><br> `COIN-FUTURES` Coin-M futures <br><br> `USDC-FUTURES` USDC futures |
+| data.>category | string |  | Product Type <br><br>`USDT-FUTURES` USDT futures <br><br> `COIN-FUTURES` Coin-M futures <br><br> `USDC-FUTURES` USDC futures<br/>`STOCK-OPTION` Stock options |
 | data.>symbol | string |  | Symbol name |
 | data.>marginCoin | string |  | Margin coin |
 | data.>posSide | string |  | Position side <br><br>`long`/`short` |
@@ -1473,12 +1506,21 @@ Operation ID: `utaTradePositionGetPosition`
 | data.>liquidationPrice | string |  | Estimated liquidation price<br><br>Less than or equal to 0 means liquidation will not occur |
 | data.>mmr | string |  | Maintenance margin rate |
 | data.>profitRate | string |  | Profit rate |
-| data.>markPrice | string |  | Mark price |
+| data.>markPrice | string |  | Mark price<br/>Empty string for options. |
 | data.>breakEvenPrice | string |  | Break-even price |
 | data.>totalFunding | string |  | Total funding<br><br>The accumulated fund fee during the position's duration. If the value is zero, it indicates no fees have been charged |
 | data.>openFeeTotal | string |  | Fees deducted on position opening <br><br>Opening fees deducted during the position's lifetime |
 | data.>closeFeeTotal | string |  | Fees deducted on position closing <br><br>Closing fees deducted during the position's lifetime |
 | data.>cashDividend | string |  | Cash dividend<br><br>The unit is USDT |
+| data.>optionSymbol | string |  | Option underlying, not the full contract symbol. Empty for other categories. |
+| data.>optionType | string |  | `call` for a call option or `put` for a put option. Empty for other categories. |
+| data.>strikePrice | string |  | Strike price in USD. Empty for other categories. |
+| data.>expirationDate | string |  | Expiration date as a Unix timestamp in milliseconds. Empty for other categories. |
+| data.>isExpiration | string |  | Whether the contract has expired: `yes` or `no`. Empty for other categories. |
+| data.>midPrice | string |  | Midpoint of the best bid and ask in USD. Empty for other categories. |
+| data.>multiplier | string |  | Contract multiplier. Empty for other categories. |
+| data.>marketValue | string |  | Position market value in USD. Empty for other categories. |
+| data.>dneState | string |  | `yes` if a Do Not Exercise instruction is in effect, otherwise `no`. Empty for other categories. |
 | data.>createdTime | string |  | Created timestamp<br><br> A Unix millisecond timestamp |
 | data.>updatedTime | string |  | Updated timestamp<br><br> A Unix millisecond timestamp |
 
@@ -1514,6 +1556,15 @@ Operation ID: `utaTradePositionGetPosition`
         "openFeeTotal": "-2842.86603479",
         "closeFeeTotal": "0",
         "cashDividend": "0",
+        "optionSymbol": "",
+        "optionType": "",
+        "strikePrice": "",
+        "expirationDate": "",
+        "isExpiration": "",
+        "midPrice": "",
+        "multiplier": "",
+        "marketValue": "",
+        "dneState": "",
         "createdTime": "1736378720620",
         "updatedTime": "1753102803148"
       }
@@ -2918,7 +2969,7 @@ Operation ID: `utaGridValidate`
 
 注意：操作订单时出现以下错误，请用`clientOid`查询订单详情，以确认操作的最终结果
 
- > { "code": "40010", "msg": "Request timed out", "requestTime": 1666268894074, "data": null } <br/> { "code": "40725", "msg": "service return an error", "requestTime": 1666268894071, "data": null } <br/> { "code": "45001", "msg": "Unknown error", "requestTime": 1666268894071, "data": null }
+ > { "code": "40010", "msg": "Request timed out", "requestTime": 1666268894074, "data": null } <br/> { "code": "40725", "msg": "service return an error", "requestTime": 1666268894071, "data": null } <br/> { "code": "45001", "msg": "Unknown error", "requestTime": 1666268894071, "data": null }<br/><br/>[股票期权](/zh-CN/docs/catalog/stock-option)：传入 `category=STOCK-OPTION`，仅支持买入开仓和卖出平仓。限价单可开仓或平仓，市价单仅可平仓且须有买盘报价。有效期仅支持 `timeInForce=gtd`。
 
 Operation ID: `utaTradeOrderPlaceOrder`
 
@@ -2926,13 +2977,13 @@ Operation ID: `utaTradeOrderPlaceOrder`
 
 | 字段 | 类型 | 必填 | 说明 |
 |---|---|---|---|
-| category | string | 是 | 产品类型<br/>`SPOT` 现货交易<br/>`MARGIN` 杠杆交易<br/>`USDT-FUTURES` USDT合约<br/>`COIN-FUTURES` 币本位合约<br/>`USDC-FUTURES` USDC合约 |
+| category | string | 是 | 产品类型<br/>`SPOT` 现货交易<br/>`MARGIN` 杠杆交易<br/>`USDT-FUTURES` USDT合约<br/>`COIN-FUTURES` 币本位合约<br/>`USDC-FUTURES` USDC合约<br/>`STOCK-OPTION` 股票期权 |
 | symbol | string | 是 | 交易对名称<br/>例如：`BTCUSDT` |
-| qty | string | 是 | 下单数量<br/>现货/杠杆：<br/>市价买单，单位为 **quote coin**<br/>限价及市价卖单，单位为 **base coin**  <br/>USDT/USDC合约： <br/>单位为 **base coin**  <br/>币本位合约： <br/>单位为 **quote coin** |
-| price | string |  | 下单价格<br/>订单类型为限价单`limit`时，该字段必填<br/>订单类型为市价单`market`时，该字段失效 |
-| side | string | 是 | 下单方向<br/>`buy`: 买<br/>`sell`: 卖 |
-| orderType | string | 是 | 订单类型<br/>`limit`: 限价单<br/>`market`: 市价单 |
-| timeInForce | string |  | 订单执行策略<br/>`ioc`: 无法立即成交的部分就撤销<br/>`fok`: 无法全部立即成交就撤销<br/>`gtc`: 普通订单, 订单会一直有效，直到被成交或者取消<br/>`post_only`: 只做maker<br/>`rpi`: 零售价格优化订单，为零售订单流提供价格优化的非显示限价单。仅限拥有RPI做市商权限的账户使用。<br/>订单类型为限价单`limit`时，默认值为`gtc`；<br/>订单类型为市价单`market`时，系统会按照`ioc`执行<br/>Reality（rtoken）交易对下单时该字段不生效，订单有效期由 `rTokenTimeInForce` 单独控制 |
+| qty | string | 是 | 下单数量<br/>现货/杠杆：<br/>市价买单，单位为 **quote coin**<br/>限价及市价卖单，单位为 **base coin**  <br/>USDT/USDC合约： <br/>单位为 **base coin**  <br/>币本位合约： <br/>单位为 **quote coin**<br/>股票期权：按张委托，须为正整数，最小为 `1`。 |
+| price | string |  | 下单价格<br/>订单类型为限价单`limit`时，该字段必填<br/>订单类型为市价单`market`时，该字段失效<br/>期权限价单以 USD 报价，须为对应价格步长的整数倍。市价单忽略此参数。 |
+| side | string | 是 | 下单方向<br/>`buy`: 买<br/>`sell`: 卖<br/>股票期权：`buy` 买入开仓，`sell` 卖出平仓。 |
+| orderType | string | 是 | 订单类型<br/>`limit`: 限价单<br/>`market`: 市价单<br/>股票期权市价单仅支持卖出平仓。 |
+| timeInForce | string |  | 订单执行策略<br/>`ioc`: 无法立即成交的部分就撤销<br/>`fok`: 无法全部立即成交就撤销<br/>`gtc`: 普通订单, 订单会一直有效，直到被成交或者取消<br/>`post_only`: 只做maker<br/>`rpi`: 零售价格优化订单，为零售订单流提供价格优化的非显示限价单。仅限拥有RPI做市商权限的账户使用。<br/>订单类型为限价单`limit`时，默认值为`gtc`；<br/>订单类型为市价单`market`时，系统会按照`ioc`执行<br/>Reality（rtoken）交易对下单时该字段不生效，订单有效期由 `rTokenTimeInForce` 单独控制<br/>股票期权（`STOCK-OPTION`）仅支持 `gtd`（当日有效）。限价单和市价单均默认为 `gtd`。 |
 | posSide | string |  | 仓位方向 <br/>双向持仓模式下必填，单向持仓时不要填，否则会报错<br/>`long`: 多头<br/>`short`: 空头   <br/>只适用于合约交易 |
 | clientOid | string |  | 自定义订单ID, `^[0-9A-Za-z_:#\\-+\\s]{1,32}$` |
 | reduceOnly | string |  | 是否只减仓:`yes`,`no`，默认`no`;<br/>`yes`表示确保委托的执行只以平仓为目的，减少仓位<br/>仅适用于**单向持仓**模式下 |
@@ -3043,7 +3094,7 @@ Operation ID: `utaTradeOrderModifyOrder`
 
 该接口支持取消单独的现货、合约、杠杆的未成交以及部分成交订单
 - 限频规则: 10次/秒/UID
-- 需要统一账户交易读写权限
+- 需要统一账户交易读写权限<br/><br/>[股票期权](/zh-CN/docs/catalog/stock-option)：传入 `category=STOCK-OPTION` 可撤销 `live` 或 `partially_filled` 的期权订单。撤单后仅将未成交部分对应的未使用资金划回统一账户。
 
 Operation ID: `utaTradeOrderCancelOrder`
 
@@ -3053,7 +3104,7 @@ Operation ID: `utaTradeOrderCancelOrder`
 |---|---|---|---|
 | orderId | string |  | 订单号<br/>clientOid和orderId二者必填其一<br/>如用户同时传入orderId及clientOid,则orderId优先级更高 |
 | clientOid | string |  | 自定义订单号d<br/>clientOid和orderId二者必填其一<br/>如用户同时传入orderId及clientOid,则orderId优先级更高 |
-| category | string |  | 产品类型<br/>`SPOT` 现货交易<br/>`MARGIN` 杠杆交易<br/>`USDT-FUTURES` USDT合约<br/>`COIN-FUTURES` 币本位合约<br/>`USDC-FUTURES` USDC合约 |
+| category | string |  | 产品类型<br/>`SPOT` 现货交易<br/>`MARGIN` 杠杆交易<br/>`USDT-FUTURES` USDT合约<br/>`COIN-FUTURES` 币本位合约<br/>`USDC-FUTURES` USDC合约<br/>`STOCK-OPTION` 股票期权 |
 
 ### 响应 200：Successful response
 
@@ -3535,7 +3586,7 @@ Operation ID: `utaTradeOrderGetOrderDetails`
     - **合约:** USDT合约/币本位合约/USDC合约所有交易对加起来一共最多支持400个订单
     - **现货:** 现货/杠杆所有交易对最多支持400订单
 - 限频规则: 20次/秒/UID
-- 需要统一账户交易只读/读写权限
+- 需要统一账户交易只读/读写权限<br/><br/>[股票期权](/zh-CN/docs/catalog/stock-option)：传入 `category=STOCK-OPTION` 查询期权当前委托。不传 `category` 时结果也包含期权订单。期权不支持按 `symbol` 筛选。
 
 Operation ID: `utaTradeOrderGetOrderPending`
 
@@ -3543,8 +3594,8 @@ Operation ID: `utaTradeOrderGetOrderPending`
 
 | 名称 | 位置 | 类型 | 必填 | 说明 |
 |---|---|---|---|---|
-| category | query | string |  | 产品类型<br/>`SPOT` 现货交易<br/>`MARGIN` 杠杆交易<br/>`USDT-FUTURES` U本位合约<br/>`COIN-FUTURES` 币本位合约<br/>`USDC-FUTURES` USDC合约 |
-| symbol | query | string |  | 交易对名称<br/>例如：`BTCUSDT` |
+| category | query | string |  | 产品类型<br/>`SPOT` 现货交易<br/>`MARGIN` 杠杆交易<br/>`USDT-FUTURES` U本位合约<br/>`COIN-FUTURES` 币本位合约<br/>`USDC-FUTURES` USDC合约<br/>`STOCK-OPTION` 股票期权 |
+| symbol | query | string |  | 交易对名称<br/>例如：`BTCUSDT`<br/>股票期权不支持按此参数查询。 |
 | startTime | query | string |  | 开始时间戳 <br/>Unix时间戳的毫秒数格式，如 1597026383085 |
 | endTime | query | string |  | 结束时间戳 <br/>Unix时间戳的毫秒数格式，如 1597026383085 |
 | limit | query | string |  | 每页条目数<br/>最大`100`，默认`100` |
@@ -3561,7 +3612,7 @@ Operation ID: `utaTradeOrderGetOrderPending`
 | data.list | string[] |  | 订单列表 |
 | data.>orderId | string |  | 订单ID |
 | data.>clientOid | string |  | 自定义订单ID |
-| data.>category | string |  | 产品类型<br/>`SPOT` 现货交易<br/>`MARGIN` 杠杆交易<br/>`USDT-FUTURES` U本位合约<br/>`COIN-FUTURES` 币本位合约<br/>`USDC-FUTURES` USDC合约 |
+| data.>category | string |  | 产品类型<br/>`SPOT` 现货交易<br/>`MARGIN` 杠杆交易<br/>`USDT-FUTURES` U本位合约<br/>`COIN-FUTURES` 币本位合约<br/>`USDC-FUTURES` USDC合约<br/>`STOCK-OPTION` 股票期权 |
 | data.>symbol | string |  | 交易对名称 <br/>例如：`BTCUSDT` |
 | data.>price | string |  | 委托价格 |
 | data.>qty | string |  | 委托数量 <br/>_单位为base coin_ |
@@ -3572,7 +3623,7 @@ Operation ID: `utaTradeOrderGetOrderPending`
 | data.>avgPrice | string |  | 成交均价 |
 | data.>orderStatus | string |  | 订单状态<br/>`live`: 订单已创建<br/>`new`: 订单已进入撮合<br/>`partially_filled`: 部分成交 |
 | data.>side | string |  | 订单方向<br/>`buy`: 买<br/>`sell`: 卖 |
-| data.>timeInForce | string |  | 订单有效期<br/>`ioc`: 无法立即成交的部分就撤销<br/>`fok`: 无法全部立即成交就撤<br/>`gtc`: 普通订单, 订单会一直有效，直到被成交或者取消<br/>`post_only`: 只做maker<br/>`rpi`: 零售价格优化订单 |
+| data.>timeInForce | string |  | 订单有效期<br/>`ioc`: 无法立即成交的部分就撤销<br/>`fok`: 无法全部立即成交就撤<br/>`gtc`: 普通订单, 订单会一直有效，直到被成交或者取消<br/>`post_only`: 只做maker<br/>`rpi`: 零售价格优化订单<br/>`gtd` 当日有效，仅适用于股票期权。 |
 | data.>posSide | string |  | 交易方向<br/>`long`: 开<br/>`short`: 平 |
 | data.>holdMode | string |  | 持仓模式<br/>`one_way_mode`: 单向持仓<br/>`hedge_mode`: 双向持仓 |
 | data.>delegateType | string |  | 委托类型<br/>`normal`: 限价普通<br/>`stop_profit_chase`: 止盈追价委托<br/>`stop_loss_chase`: 止损追价委托<br/>`trader_delegate`: 带单委托<br/>`trader_stop_profit`: 带单止盈<br/>`trader_stop_loss`: 带单止损<br/>`follower_delegate`: 跟单委托<br/>`reduce_offset_delegate`: 减仓扎差委托<br/>`market`: 最优价普通<br/>`market_risk`: 最优价风险处理<br/>`plan_limit`: 限价计划委托<br/>`plan_market`: 最优价计划委托<br/>`back_contract`: 反手<br/>`trader_back_contract`: 带单反手<br/>`strategy_grid_positive`: 策略-正向网格<br/>`strategy_grid_reverse`: 策略-反向网格<br/>`strategy_unlimited`: 无限策略<br/>`stop_profit_limit`: 限价止盈<br/>`stop_loss_limit`: 限价止损<br/>`move_stop_limit`: 限价移动止盈止损<br/>`move_stop_market`: 最优价移动止盈止损<br/>`position_stop_profit_limit`: 限价仓位止盈<br/>`position_stop_profit_market`: 最优价仓位止盈<br/>`position_stop_loss_limit`: 限价仓位止损<br/>`position_stop_loss_market`: 最优价仓位止损<br/>`tracking_plan_limit`: 限价追踪委托<br/>`tracking_plan_market`: 最优价追踪委托<br/>`delivery_close_long`: 多头交割<br/>`delivery_close_short`: 空头交割<br/>`liquidation`: 爆仓清算<br/>`strategy_dca_positive`: DCA策略-正向<br/>`strategy_dca_reverse`: DCA策略-反向<br/>`spot_trace_trader_buy`: 现货带单买<br/>`spot_trace_follower_buy`: 现货跟单买<br/>`spot_trace_trader_sell`: 现货带单卖<br/>`spot_trace_follower_sell`: 现货跟单卖<br/>`strategy_oco_limit`: 策略-OCO限价单<br/>`strategy_oco_trigger`: 策略-OCO触发单<br/>`modify_limit_order`: 限价修改<br/>`strategy_regular_buy`: 策略-定投策略买<br/>`strategy_grid_middle`: 策略-中性网格<br/>`strategy_cta_positive`: CTA策略-正向<br/>`strategy_cta_reverse`: CTA策略-反向<br/>`strategy_tpsl_limit`: 现货止盈止损限价单<br/>`strategy_tpsl_market`: 现货止盈止损市价单<br/>`strategy_contract_ai`: 合约AI智投<br/>`strategy_trace_market`: 追踪委托市价单<br/>`strategy_trace_limit`: 追踪委托限价单<br/>`strategy_portfolio_buy`: 策略-囤币宝买<br/>`strategy_portfolio_sell`: 策略-囤币宝卖<br/>`strategy_tradingview`: TRADINGVIEW信号接入策略<br/>`sigan_trace`: 信号跟单<br/>`mmr_stop_loss_market`: 最优价MMR止损<br/>`bbo_opponent1`: BBO-对手价1<br/>`bbo_opponent5`: BBO-对手价5<br/>`bbo_companion1`: BBO-同向价1<br/>`bbo_companion5`: BBO-同向价5<br/>`bbo_opponent1_profit`: BBO-对手价1止盈<br/>`bbo_opponent5_profit`: BBO-对手价5止盈<br/>`bbo_companion1_profit`: BBO-同向价1止盈<br/>`bbo_companion5_profit`: BBO-同向价5止盈<br/>`bbo_opponent1_loss`: BBO-对手价1止损<br/>`bbo_opponent5_loss`: BBO-对手价5止损<br/>`bbo_companion1_loss`: BBO-同向价1止损<br/>`bbo_companion5_loss`: BBO-同向价5止损<br/>`spot_bbo_opponent1_tpsl`: BBO-对手价1止盈止损<br/>`spot_bbo_opponent5_tpsl`: BBO-对手价5止盈止损<br/>`spot_bbo_companion1_tpsl`: BBO-同向价1止盈止损<br/>`spot_bbo_companion5_tpsl`: BBO-同向价5止盈止损<br/>`dummy_bbo_profit`: BBO-止盈<br/>`dummy_bbo_loss`: BBO-止损<br/>`strategy_pre_tpsl_limit`: 现货预设止盈止损限价单<br/>`strategy_pre_tpsl_market`: 现货预设止盈止损市价单<br/>`future_signal_delegate`: 合约喊单跟单限价单<br/>`grant_market`: 体验券开仓<br/>`tg_signal_limit`: TG信号单<br/>`tg_signal_tp_market`: TG信号单止盈<br/>`tg_signal_sl_market`: TG信号单止损<br/>`strategy_preset_tpsl_limit`: 现货预设计划委托止盈止损限价单<br/>`strategy_preset_tpsl_market`: 现货预设计划委托止盈止损市价单<br/>`trader_iceberg_limit`: 冰山委托<br/>`trader_time_share_market`: 分时委托<br/>`strategy_arbitrage_positive`: 资金费套利策略正向<br/>`strategy_arbitrage_reverse`: 资金费套利策略反向<br/>`liquidation_take_over_long`: 爆仓接管多仓<br/>`liquidation_take_over_short`: 爆仓接管空仓<br/>`convert_hedging`: 闪兑操盘<br/>`off_close`: 下架平仓 |
@@ -3591,6 +3642,14 @@ Operation ID: `utaTradeOrderGetOrderPending`
 | data.>> feeCoin | string |  | 手续费币种 |
 | data.>> fee | string |  | 总计手续费 |
 | data.>channelCode | string |  | 渠道标识<br/>用于经纪商用户返佣核对 |
+| data.>stockSymbol | string |  | 正股代码。其他业务线返回空字符串。 |
+| data.>optionSymbol | string |  | 期权标的代码，不是完整的期权合约代码。其他业务线返回空字符串。 |
+| data.>optionType | string |  | 期权类型：`call` 看涨，`put` 看跌。其他业务线返回空字符串。 |
+| data.>strikePrice | string |  | 行权价，单位为 USD。其他业务线返回空字符串。 |
+| data.>expirationDate | string |  | 到期日，Unix 毫秒时间戳。其他业务线返回空字符串。 |
+| data.>multiplier | string |  | 下单时的合约乘数，后续调整不影响该订单。其他业务线返回空字符串。 |
+| data.>spotSymbol | string |  | 正股对应的现货交易对。其他业务线返回空字符串。 |
+| data.>usdToUsdtRate | string |  | 下单时的 USD 兑 USDT 结算汇率。USD 金额乘以该汇率即为 USDT 金额。其他业务线返回空字符串。 |
 | data.>createdTime | string |  | 订单创建时间<br/>Unix毫秒时间戳，例如1690196141868 |
 | data.>updatedTime | string |  | 订单更新时间<br/>Unix毫秒时间戳，例如1690196141868 |
 | data.cursor | string |  | 翻页游标（取当前页最小 orderId，传入查询更早的订单） |
@@ -3638,6 +3697,14 @@ Operation ID: `utaTradeOrderGetOrderPending`
           }
         ],
         "channelCode": "",
+        "stockSymbol": "",
+        "optionSymbol": "",
+        "optionType": "",
+        "strikePrice": "",
+        "expirationDate": "",
+        "multiplier": "",
+        "spotSymbol": "",
+        "usdToUsdtRate": "",
         "createdTime": "1730186725663",
         "updatedTime": "1730186725691"
       }
@@ -3659,7 +3726,7 @@ Operation ID: `utaTradeOrderGetOrderPending`
 
   每次查询只支持查询90天内的任意30天数据
 - 限频规则: 20次/秒/UID
-- 需要统一账户交易只读/读写权限
+- 需要统一账户交易只读/读写权限<br/><br/>[股票期权](/zh-CN/docs/catalog/stock-option)：传入 `category=STOCK-OPTION` 时，按合约代码查询会返回同一正股下所有期权合约的订单。当日有效订单到期未成交时返回 `cancelled`。
 
 Operation ID: `utaTradeOrderGetOrderHistory`
 
@@ -3667,8 +3734,8 @@ Operation ID: `utaTradeOrderGetOrderHistory`
 
 | 名称 | 位置 | 类型 | 必填 | 说明 |
 |---|---|---|---|---|
-| category | query | string | 是 | 产品类型<br/>`SPOT` 现货交易<br/>`MARGIN` 杠杆交易<br/>`USDT-FUTURES` USDT合约<br/>`COIN-FUTURES` 币本位合约<br/>`USDC-FUTURES` USDC合约 |
-| symbol | query | string |  | 交易对名称<br/>例如：`BTCUSDT` |
+| category | query | string | 是 | 产品类型<br/>`SPOT` 现货交易<br/>`MARGIN` 杠杆交易<br/>`USDT-FUTURES` USDT合约<br/>`COIN-FUTURES` 币本位合约<br/>`USDC-FUTURES` USDC合约<br/>`STOCK-OPTION` 股票期权 |
+| symbol | query | string |  | 交易对名称<br/>例如：`BTCUSDT`<br/>传期权合约代码时，查询对应正股下所有期权合约的订单。 |
 | startTime | query | string |  | 开始时间戳 <br/>Unix时间戳的毫秒数格式，如 1597026383085<br/>最大查询范围90天 |
 | endTime | query | string |  | 结束时间戳 <br/>Unix时间戳的毫秒数格式，如 1597026383085<br/>`startTime`和`endTime`间隔不超过30天 |
 | limit | query | string |  | 每页条目数<br/>最大`100`，默认`100` |
@@ -3685,7 +3752,7 @@ Operation ID: `utaTradeOrderGetOrderHistory`
 | data.list | object[] |  | 订单列表 |
 | data.list[].orderId | string |  | 订单ID |
 | data.list[].clientOid | string |  | 自定义订单ID |
-| data.list[].category | string |  | 产品类型<br/>`SPOT` 现货交易<br/>`MARGIN` 杠杆交易<br/>`USDT-FUTURES` U本位合约<br/>`COIN-FUTURES` 币本位合约<br/>`USDC-FUTURES` USDC合约 |
+| data.list[].category | string |  | 产品类型<br/>`SPOT` 现货交易<br/>`MARGIN` 杠杆交易<br/>`USDT-FUTURES` U本位合约<br/>`COIN-FUTURES` 币本位合约<br/>`USDC-FUTURES` USDC合约<br/>`STOCK-OPTION` 股票期权 |
 | data.list[].symbol | string |  | 交易对名称<br/>例如：`BTCUSDT` |
 | data.list[].price | string |  | 委托价格 |
 | data.list[].qty | string |  | 委托数量 <br/>_单位为base coin_ |
@@ -3696,7 +3763,7 @@ Operation ID: `utaTradeOrderGetOrderHistory`
 | data.list[].avgPrice | string |  | 成交均价 |
 | data.list[].orderStatus | string |  | 订单状态<br/>`live`: 订单已创建<br/>`new`: 订单已进入撮合<br/>`partially_filled`: 部分成交<br/>`filled`: 全部成交<br/>`cancelled`: 已撤销 |
 | data.list[].side | string |  | 开单方向<br/>`buy`: 买<br/>`sell`: 卖 |
-| data.list[].timeInForce | string |  | 订单有效期<br/>`ioc`: 无法立即成交的部分就撤销<br/>`fok`: 无法全部立即成交就撤<br/>`gtc`: 普通订单, 订单会一直有效，直到被成交或者取消<br/>`post_only`: 只做maker<br/>`rpi`: 零售价格优化订单 |
+| data.list[].timeInForce | string |  | 订单有效期<br/>`ioc`: 无法立即成交的部分就撤销<br/>`fok`: 无法全部立即成交就撤<br/>`gtc`: 普通订单, 订单会一直有效，直到被成交或者取消<br/>`post_only`: 只做maker<br/>`rpi`: 零售价格优化订单<br/>`gtd` 当日有效，仅适用于股票期权。 |
 | data.list[].posSide | string |  | 仓位方向<br/>`long`: 双向持仓多头<br/>`short`: 双向持仓空头 |
 | data.list[].holdMode | string |  | 持仓模式<br/>`one_way_mode`: 单向持仓<br/>`hedge_mode`: 双向持仓 |
 | data.list[].delegateType | string |  | 委托类型<br/>`normal`: 限价普通<br/>`stop_profit_chase`: 止盈追价委托<br/>`stop_loss_chase`: 止损追价委托<br/>`trader_delegate`: 带单委托<br/>`trader_stop_profit`: 带单止盈<br/>`trader_stop_loss`: 带单止损<br/>`follower_delegate`: 跟单委托<br/>`reduce_offset_delegate`: 减仓扎差委托<br/>`market`: 最优价普通<br/>`market_risk`: 最优价风险处理<br/>`plan_limit`: 限价计划委托<br/>`plan_market`: 最优价计划委托<br/>`back_contract`: 反手<br/>`trader_back_contract`: 带单反手<br/>`strategy_grid_positive`: 策略-正向网格<br/>`strategy_grid_reverse`: 策略-反向网格<br/>`strategy_unlimited`: 无限策略<br/>`stop_profit_limit`: 限价止盈<br/>`stop_loss_limit`: 限价止损<br/>`move_stop_limit`: 限价移动止盈止损<br/>`move_stop_market`: 最优价移动止盈止损<br/>`position_stop_profit_limit`: 限价仓位止盈<br/>`position_stop_profit_market`: 最优价仓位止盈<br/>`position_stop_loss_limit`: 限价仓位止损<br/>`position_stop_loss_market`: 最优价仓位止损<br/>`tracking_plan_limit`: 限价追踪委托<br/>`tracking_plan_market`: 最优价追踪委托<br/>`delivery_close_long`: 多头交割<br/>`delivery_close_short`: 空头交割<br/>`liquidation`: 爆仓清算<br/>`strategy_dca_positive`: DCA策略-正向<br/>`strategy_dca_reverse`: DCA策略-反向<br/>`spot_trace_trader_buy`: 现货带单买<br/>`spot_trace_follower_buy`: 现货跟单买<br/>`spot_trace_trader_sell`: 现货带单卖<br/>`spot_trace_follower_sell`: 现货跟单卖<br/>`strategy_oco_limit`: 策略-OCO限价单<br/>`strategy_oco_trigger`: 策略-OCO触发单<br/>`modify_limit_order`: 限价修改<br/>`strategy_regular_buy`: 策略-定投策略买<br/>`strategy_grid_middle`: 策略-中性网格<br/>`strategy_cta_positive`: CTA策略-正向<br/>`strategy_cta_reverse`: CTA策略-反向<br/>`strategy_tpsl_limit`: 现货止盈止损限价单<br/>`strategy_tpsl_market`: 现货止盈止损市价单<br/>`strategy_contract_ai`: 合约AI智投<br/>`strategy_trace_market`: 追踪委托市价单<br/>`strategy_trace_limit`: 追踪委托限价单<br/>`strategy_portfolio_buy`: 策略-囤币宝买<br/>`strategy_portfolio_sell`: 策略-囤币宝卖<br/>`strategy_tradingview`: TRADINGVIEW信号接入策略<br/>`sigan_trace`: 信号跟单<br/>`mmr_stop_loss_market`: 最优价MMR止损<br/>`bbo_opponent1`: BBO-对手价1<br/>`bbo_opponent5`: BBO-对手价5<br/>`bbo_companion1`: BBO-同向价1<br/>`bbo_companion5`: BBO-同向价5<br/>`bbo_opponent1_profit`: BBO-对手价1止盈<br/>`bbo_opponent5_profit`: BBO-对手价5止盈<br/>`bbo_companion1_profit`: BBO-同向价1止盈<br/>`bbo_companion5_profit`: BBO-同向价5止盈<br/>`bbo_opponent1_loss`: BBO-对手价1止损<br/>`bbo_opponent5_loss`: BBO-对手价5止损<br/>`bbo_companion1_loss`: BBO-同向价1止损<br/>`bbo_companion5_loss`: BBO-同向价5止损<br/>`spot_bbo_opponent1_tpsl`: BBO-对手价1止盈止损<br/>`spot_bbo_opponent5_tpsl`: BBO-对手价5止盈止损<br/>`spot_bbo_companion1_tpsl`: BBO-同向价1止盈止损<br/>`spot_bbo_companion5_tpsl`: BBO-同向价5止盈止损<br/>`dummy_bbo_profit`: BBO-止盈<br/>`dummy_bbo_loss`: BBO-止损<br/>`strategy_pre_tpsl_limit`: 现货预设止盈止损限价单<br/>`strategy_pre_tpsl_market`: 现货预设止盈止损市价单<br/>`future_signal_delegate`: 合约喊单跟单限价单<br/>`grant_market`: 体验券开仓<br/>`tg_signal_limit`: TG信号单<br/>`tg_signal_tp_market`: TG信号单止盈<br/>`tg_signal_sl_market`: TG信号单止损<br/>`strategy_preset_tpsl_limit`: 现货预设计划委托止盈止损限价单<br/>`strategy_preset_tpsl_market`: 现货预设计划委托止盈止损市价单<br/>`trader_iceberg_limit`: 冰山委托<br/>`trader_time_share_market`: 分时委托<br/>`strategy_arbitrage_positive`: 资金费套利策略正向<br/>`strategy_arbitrage_reverse`: 资金费套利策略反向<br/>`liquidation_take_over_long`: 爆仓接管多仓<br/>`liquidation_take_over_short`: 爆仓接管空仓<br/>`convert_hedging`: 闪兑操盘<br/>`off_close`: 下架平仓 |
@@ -3717,6 +3784,14 @@ Operation ID: `utaTradeOrderGetOrderHistory`
 | data.list[].tpLimitPrice | string |  | 止盈限价单执行价格 |
 | data.list[].slLimitPrice | string |  | 止损限价单执行价格 |
 | data.list[].channelCode | string |  | 渠道标识<br/>用于经纪商用户返佣核对 |
+| data.list[].stockSymbol | string |  | 正股代码。其他业务线返回空字符串。 |
+| data.list[].optionSymbol | string |  | 期权标的代码，不是完整的期权合约代码。其他业务线返回空字符串。 |
+| data.list[].optionType | string |  | 期权类型：`call` 看涨，`put` 看跌。其他业务线返回空字符串。 |
+| data.list[].strikePrice | string |  | 行权价，单位为 USD。其他业务线返回空字符串。 |
+| data.list[].expirationDate | string |  | 到期日，Unix 毫秒时间戳。其他业务线返回空字符串。 |
+| data.list[].multiplier | string |  | 下单时的合约乘数，后续调整不影响该订单。其他业务线返回空字符串。 |
+| data.list[].spotSymbol | string |  | 正股对应的现货交易对。其他业务线返回空字符串。 |
+| data.list[].usdToUsdtRate | string |  | 下单时的 USD 兑 USDT 结算汇率。USD 金额乘以该汇率即为 USDT 金额。其他业务线返回空字符串。 |
 | data.list[].createdTime | string |  | 创建时间<br/>Unix毫秒时间戳 |
 | data.list[].updatedTime | string |  | 更新时间<br/>Unix毫秒时间戳 |
 | data.cursor | string |  | 分页游标 |
@@ -3766,6 +3841,14 @@ Operation ID: `utaTradeOrderGetOrderHistory`
         "cancelReason": "normal_cancel",
         "execType": "liquidation",
         "channelCode": "",
+        "stockSymbol": "",
+        "optionSymbol": "",
+        "optionType": "",
+        "strikePrice": "",
+        "expirationDate": "",
+        "multiplier": "",
+        "spotSymbol": "",
+        "usdToUsdtRate": "",
         "createdTime": "1730181468493",
         "updatedTime": "1730181468493"
       }
@@ -3785,7 +3868,7 @@ Operation ID: `utaTradeOrderGetOrderHistory`
 
   每次查询只支持查询90天内的30天数据
 - 限频规则: 20次/秒/UID
-- 需要统一账户交易只读/读写权限
+- 需要统一账户交易只读/读写权限<br/><br/>[股票期权](/zh-CN/docs/catalog/stock-option)：传入 `category=STOCK-OPTION` 查询期权成交。`execQty` 单位为张，`execValue`（USD）= `execPrice` × 乘数 × `execQty`。平台手续费与代收费合并以 USDT 扣除。
 
 Operation ID: `utaTradeOrderGetOrderFills`
 
@@ -3793,13 +3876,14 @@ Operation ID: `utaTradeOrderGetOrderFills`
 
 | 名称 | 位置 | 类型 | 必填 | 说明 |
 |---|---|---|---|---|
-| category | query | string |  | 产品类型<br/>`SPOT` 现货交易<br/>`MARGIN` 杠杆交易<br/>`USDT-FUTURES` USDT合约<br/>`COIN-FUTURES` 币本位合约<br/>`USDC-FUTURES` USDC合约 |
+| category | query | string |  | 产品类型<br/>`SPOT` 现货交易<br/>`MARGIN` 杠杆交易<br/>`USDT-FUTURES` USDT合约<br/>`COIN-FUTURES` 币本位合约<br/>`USDC-FUTURES` USDC合约<br/>`STOCK-OPTION` 股票期权 |
 | orderId | query | string |  | 订单ID |
 | execVenue | query | string |  | 成交发生地<br/>`internal_market` 内部成交<br/>`lit_market` 公开市场成交<br/>仅适用于 Reality（rToken）交易对的成交；按该参数筛选时不返回 `execVenue` 为空的记录 |
 | startTime | query | string |  | 开始时间戳 <br/>Unix时间戳的毫秒数格式，如 1597026383085<br/>最大查询范围90天 |
 | endTime | query | string |  | 结束时间戳 <br/>Unix时间戳的毫秒数格式，如 1597026383085<br/>`startTime`和`endTime`间隔不超过30天 |
 | limit | query | string |  | 查询条数<br/>最大`100`，默认`100` |
 | cursor | query | string |  | 分页游标<br/>用于翻页，首次查询不传，查询第二页及后面的数据时，取上一次查询返回cursor |
+| precisionFlag | query | string |  | 是否进行精度处理<br/>`yes` 是<br/>`no` 否<br/>传 `orderId` 和不传的情况下，`execValue` 精度会发生变化，可以设置此字段为 `yes` 保证精度统一 |
 
 ### 响应 200：Successful response
 
@@ -3814,7 +3898,7 @@ Operation ID: `utaTradeOrderGetOrderFills`
 | data.list[].execLinkId | string |  | 成交关联ID |
 | data.list[].orderId | string |  | 订单ID |
 | data.list[].clientOid | string |  | 自定义订单ID |
-| data.list[].category | string |  | 产品类型<br/>`SPOT` 现货交易<br/>`MARGIN` 杠杆交易<br/>`USDT-FUTURES` U本位合约<br/>`COIN-FUTURES` 币本位合约<br/>`USDC-FUTURES` USDC合约 |
+| data.list[].category | string |  | 产品类型<br/>`SPOT` 现货交易<br/>`MARGIN` 杠杆交易<br/>`USDT-FUTURES` U本位合约<br/>`COIN-FUTURES` 币本位合约<br/>`USDC-FUTURES` USDC合约<br/>`STOCK-OPTION` 股票期权 |
 | data.list[].symbol | string |  | 交易对名称 |
 | data.list[].orderType | string |  | 订单类型 <br/>`limit` 限价单 <br/>`market` 市价单 |
 | data.list[].execPrice | string |  | 成交价格 |
@@ -4257,7 +4341,7 @@ Operation ID: `utaTradePositionGetMovePositionHistory`
 
 - 限频规则: 20次/秒/UID
 
-- 需要统一账户管理只读/读写权限
+- 需要统一账户管理只读/读写权限<br/><br/>[股票期权](/zh-CN/docs/catalog/stock-option)：传入 `category=STOCK-OPTION` 查询期权多头持仓。数量单位为张，`markPrice` 返回空字符串。无持仓时列表为空。
 
 Operation ID: `utaTradePositionGetPosition`
 
@@ -4265,9 +4349,9 @@ Operation ID: `utaTradePositionGetPosition`
 
 | 名称 | 位置 | 类型 | 必填 | 说明 |
 |---|---|---|---|---|
-| category | query | string | 是 | 产品类型<br><br>`USDT-FUTURES` USDT合约<br><br>`COIN-FUTURES` 币本位合约<br><br>`USDC-FUTURES` USDC合约 |
+| category | query | string | 是 | 产品类型<br><br>`USDT-FUTURES` USDT合约<br><br>`COIN-FUTURES` 币本位合约<br><br>`USDC-FUTURES` USDC合约<br/>`STOCK-OPTION` 股票期权 |
 | symbol | query | string |  | 交易币对<br><br>例如:`BTCUSDT`<br><br>如果不传symbol，那么将返回对应产品类型的所有仓位 |
-| posSide | query | string |  | 仓位方向 <br><br>`long`: 多仓<br><br>`short`: 空仓<br><br>如果传入此参数，那么仅返回对应仓位方向的仓位信息 |
+| posSide | query | string |  | 仓位方向 <br><br>`long`: 多仓<br><br>`short`: 空仓<br><br>如果传入此参数，那么仅返回对应仓位方向的仓位信息<br/>期权仅支持 `long`。 |
 
 ### 响应 200：Successful response
 
@@ -4278,7 +4362,7 @@ Operation ID: `utaTradePositionGetPosition`
 | requestTime | integer |  |  |
 | data | object |  |  |
 | data.list | string[] |  | 列表 |
-| data.>category | string |  | 产品类型 <br><br>`USDT-FUTURES` USDT合约<br><br>`COIN-FUTURES` 币本位合约<br><br>`USDC-FUTURES` USDC合约 |
+| data.>category | string |  | 产品类型 <br><br>`USDT-FUTURES` USDT合约<br><br>`COIN-FUTURES` 币本位合约<br><br>`USDC-FUTURES` USDC合约<br/>`STOCK-OPTION` 股票期权 |
 | data.>symbol | string |  | 币对名称 |
 | data.>marginCoin | string |  | 保证金币种 |
 | data.>posSide | string |  | 持仓方向 持仓方向<br><br>`long`: 多仓<br><br>`short`:空仓 |
@@ -4296,12 +4380,21 @@ Operation ID: `utaTradePositionGetPosition`
 | data.>liquidationPrice | string |  | 预估强平价<br><br>小于等于0，代表永不爆仓 |
 | data.>mmr | string |  | 维持保证金率 |
 | data.>profitRate | string |  | 收益率 |
-| data.>markPrice | string |  | 标记价格 |
+| data.>markPrice | string |  | 标记价格<br/>股票期权返回空字符串。 |
 | data.>breakEvenPrice | string |  | 仓位盈亏平衡价 |
 | data.>totalFunding | string |  | 资金总费用，仓位存续期间，资金费用的累加值,初始值为空，表示还没收取过资金费 |
 | data.>openFeeTotal | string |  | 开仓已扣除手续费<br><br>仓位存续期间扣除的开仓交易手续费 |
 | data.>closeFeeTotal | string |  | 平仓已扣手续费<br><br>仓位存续期间扣除的平仓交易手续费 |
 | data.>cashDividend | string |  | 现金派息<br><br>单位为USDT |
+| data.>optionSymbol | string |  | 期权标的代码，不是完整的期权合约代码。其他业务线返回空字符串。 |
+| data.>optionType | string |  | 期权类型：`call` 看涨，`put` 看跌。其他业务线返回空字符串。 |
+| data.>strikePrice | string |  | 行权价，单位为 USD。其他业务线返回空字符串。 |
+| data.>expirationDate | string |  | 到期日，Unix 毫秒时间戳。其他业务线返回空字符串。 |
+| data.>isExpiration | string |  | 是否已到期：`yes` 是，`no` 否。其他业务线返回空字符串。 |
+| data.>midPrice | string |  | 盘口中间价（USD）。其他业务线返回空字符串。 |
+| data.>multiplier | string |  | 合约乘数。其他业务线返回空字符串。 |
+| data.>marketValue | string |  | 持仓市值（USD）。其他业务线返回空字符串。 |
+| data.>dneState | string |  | 放弃行权申请状态：`yes` 已申请，`no` 未申请。其他业务线返回空字符串。 |
 | data.>createdTime | string |  | 仓位创建时间 时间戳 毫秒 |
 | data.>updatedTime | string |  | 最近更新时间 时间戳 毫秒 |
 
@@ -4337,6 +4430,15 @@ Operation ID: `utaTradePositionGetPosition`
         "openFeeTotal": "-2842.86603479",
         "closeFeeTotal": "0",
         "cashDividend": "0",
+        "optionSymbol": "",
+        "optionType": "",
+        "strikePrice": "",
+        "expirationDate": "",
+        "isExpiration": "",
+        "midPrice": "",
+        "multiplier": "",
+        "marketValue": "",
+        "dneState": "",
         "createdTime": "1736378720620",
         "updatedTime": "1753102803148"
       }

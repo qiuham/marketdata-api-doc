@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#block-trading-rest-api-set-quote-products
 anchor_id: block-trading-rest-api-set-quote-products
 api_type: REST
-updated_at: 2026-12-29 19:05:46.082824
+updated_at: 2026-12-30 19:04:25.661648
 ---
 
 # Set Quote products

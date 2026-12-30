@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/agentic-wallet/use-cases/minimal-tutorial
 api_type: Guide
-updated_at: 2026-12-29 18:44:22.130327
+updated_at: 2026-12-30 18:43:11.802136
 ---
 
 # Minimal Tutorial

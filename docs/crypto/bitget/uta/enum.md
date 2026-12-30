@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/enum
 api_type: Guide
-updated_at: 2026-12-29 19:08:00.254482
+updated_at: 2026-12-30 19:06:40.419001
 ---
 
 # Enumeration
@@ -13,6 +13,7 @@ updated_at: 2026-12-29 19:08:00.254482
 - `USDT-FUTURES` USDT Futures
 - `COIN-FUTURES` Coin-M Futures
 - `USDC-FUTURES` USDC Futures
+- `STOCK-OPTION` [Stock options](/docs/catalog/stock-option)
 
 
 ## side
@@ -31,6 +32,7 @@ updated_at: 2026-12-29 19:08:00.254482
 
 
 ## timeInForce
+- `gtd` Good for the day. The only supported value and the default for `STOCK-OPTION` orders. Not available for other categories.
 - `gtc` Good 'til canceled. _It remains active until it is either filled or manually canceled._
 - `post_only` Post only. _It will only be added to the order book as a maker._
 - `fok` Fill or Kill. _It must be fully executed immediately, or it is canceled entirely._
@@ -581,6 +583,7 @@ updated_at: 2026-12-29 19:08:00.254482
 - `USDT-FUTURES`  U本位合约
 - `COIN-FUTURES`  币本位合约
 - `USDC-FUTURES`  USDC合约
+- `STOCK-OPTION`  [股票期权](/zh-CN/docs/catalog/stock-option)
 
 ## side
 
@@ -599,6 +602,7 @@ updated_at: 2026-12-29 19:08:00.254482
 
 ## timeInForce
 
+- `gtd` 当日有效。仅适用于 `STOCK-OPTION`，也是该业务线唯一支持的值和默认值。
 - `gtc` Good 'til canceled. _普通订单, 订单将持续有效直到完全成交或被交易者手动取消。_
 - `post_only` Post only. _订单不会立刻在市场成交，保证用户始终为 Maker。如果委托会立即与已有委托成交，那么该委托会被取消。_
 - `fok` Fill or Kill. _订单必须立即以委托价或更优的价格成交，否则将被完全取消。不允许部分成交。_

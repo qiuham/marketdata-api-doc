@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-isolated-margin-trading-settings
 anchor_id: trading-account-rest-api-isolated-margin-trading-settings
 api_type: REST
-updated_at: 2026-12-29 19:05:39.794946
+updated_at: 2026-12-30 19:04:19.252663
 ---
 
 # Isolated margin trading settings

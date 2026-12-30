@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/earn/easy-onchain/product-info
 api_type: REST
-updated_at: 2026-12-29 18:57:33.559571
+updated_at: 2026-12-30 18:56:15.548416
 ---
 
 # Get Product Info

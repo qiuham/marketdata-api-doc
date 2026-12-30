@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/market-data/markpriceoptionsindex_name
 api_type: WebSocket
-updated_at: 2026-12-29 19:06:51.811299
+updated_at: 2026-12-30 19:05:33.355189
 ---
 
 # markprice.options.(index_name)

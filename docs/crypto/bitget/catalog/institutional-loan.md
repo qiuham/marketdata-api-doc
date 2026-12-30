@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/institutional-loan
 api_type: REST
-updated_at: 2026-12-29 19:08:56.467191
+updated_at: 2026-12-30 19:07:37.369394
 ---
 
 # Institutional Loan
@@ -20,6 +20,8 @@ Institutional lending (risk unit) APIs — bind UIDs, risk units, LTV, products,
 - `POST /api/v3/ins-loan/bind-uid` — Bind/Unbind UID to Risk Unit
 - `GET /api/v3/ins-loan/ensure-coins-convert` — Get Margin Coin Info
 - `GET /api/v3/ins-loan/ltv-convert` — Get LTV
+- `GET /api/v3/ins-loan/ratio-config` — Get Real-Time Coin Ratios
+- `GET /api/v3/ins-loan/default-ratio-config` — Get Coin Ratio Configuration
 - `GET /api/v3/ins-loan/loan-order` — Get Loan Orders
 - `GET /api/v3/ins-loan/product-infos` — Get Product Info
 - `GET /api/v3/ins-loan/repaid-history` — Get Repayment Orders
@@ -32,27 +34,7 @@ Institutional lending (risk unit) APIs — bind UIDs, risk units, LTV, products,
 
 `POST /api/v3/ins-loan/bind-uid`
 
-Rate limit: 3/sec/UID
-
-Binding:
-
-- The uid and riskUnitId belong to the same main account.
-
-- The uid is not bound to any other risk unit.
-
-Unbinding:
-
-- The API key used for the call must belong to the main account or the lending-exclusive sub-account UID within the risk unit.
-
-- The uid is within the risk unit and is not equal to riskUnitId.
-
-- The uid has a zero balance, or the riskUnitId has not_paid_off or in_progress loan orders.
-
-The account mode must be set to Multi-Asset Margin Mode; Stablecoin Margin Mode is not supported.
-
-- Rate limit: 3/sec/UID
-
-- Permission: UTA mgt. (read)
+Rate limit: 3/sec/UID<br/>Permission: UTA management (read or read/write)<br/><br/>Bind or unbind a sub-account UID. A risk unit supports up to 50 sub-accounts. Its designated lending sub-account cannot be unbound.<br/><br/>If you specify `riskUnitId`, call from the main account. Both `uid` and `riskUnitId` must identify its sub-accounts. Otherwise, call from the designated lending sub-account.<br/><br/>**Binding:** The sub-account must not belong to another risk unit. Before binding any sub-account, including a custody sub-account, the system switches it to multi-asset margin mode, enables automatic repayment, and selects all coins as collateral, in that order. Settings already in effect are skipped. If any change fails, binding fails.<br/><br/>**Unbinding:** The sub-account must belong to this risk unit and either have zero assets or belong to a risk unit with no outstanding or in-progress loan orders.
 
 Operation ID: `institutionalLoanBindUid`
 
@@ -173,19 +155,7 @@ Operation ID: `institutionalLoanGetMarginCoinInfo`
 
 `GET /api/v3/ins-loan/ltv-convert`
 
-Rate limit: 3/sec/UID
-
-Get LTV
-
-1. If the riskUnitId parameter is not passed in, the account calling the interface must be an institutional exclusive lending unit account.
-
-2. If this parameter has been provided, the UID carried in the parameter must belong to an institutional lending exclusive unit account, and the account calling the API must be the primary account.
-
-3. Update frequency: 1s
-
-- Rate limit: 3/sec/UID
-
-- Permission: UTA mgt. (read)
+Rate limit: 3/sec/UID<br/>Permission: UTA management (read or read/write)<br/>Update frequency: Once per second<br/><br/>Query the loan-to-value ratio (LTV) and maintenance margin of a risk unit. Omit `riskUnitId` when calling from the designated lending sub-account. When calling from the main account, set `riskUnitId` to the UID of the designated lending sub-account.
 
 Operation ID: `institutionalLoanGetLTV`
 
@@ -203,10 +173,11 @@ Operation ID: `institutionalLoanGetLTV`
 | msg | string |  |  |
 | requestTime | integer |  |  |
 | data | object |  |  |
-| data.ltv | string |  | Risk rate, 0.6667 |
+| data.ltv | string |  | Loan-to-value ratio. For HFT: (outstanding principal + interest) ÷ (total risk unit asset value − total maintenance margin). |
 | data.subAccountUids | string[] |  | Sub-accounts user ID in Risk Unit |
 | data.usdtBalance | string |  | Total assets (margin coins converted to USDT) |
 | data.unpaidUsdtAmount | string |  | Total debt (converted to USDT) |
+| data.mm | string |  | Maintenance margin in USDT. For HFT, the minimum margin needed to maintain the risk unit’s current positions, for example `23425.34`. For Hedge, returns `0`. |
 | data.unpaidInfo | object[] |  | Debt details |
 | data.unpaidInfo[].coin | string |  | Coin |
 | data.unpaidInfo[].unpaidQty | string |  | Unpaid principle |
@@ -230,8 +201,9 @@ Operation ID: `institutionalLoanGetLTV`
       "xxxxxxxxxx",
       "xxxxxxxxxx"
     ],
-    "unpaidUsdtAmount": "1.12",
     "usdtBalance": "1223",
+    "unpaidUsdtAmount": "1.12",
+    "mm": "0",
     "unpaidInfo": [
       {
         "coin": "USDT",
@@ -249,6 +221,200 @@ Operation ID: `institutionalLoanGetLTV`
     ],
     "delta": "0.375",
     "leverageRatio": "1.38"
+  }
+}
+```
+
+## Get Real-Time Coin Ratios
+
+`GET /api/v3/ins-loan/ratio-config`
+
+Get the current Coin Ratio and concentration for each coin held by the risk unit. For mapped coins, only the primary coin is returned. Data may lag by a few seconds.<br/><br/>If you omit `riskUnitId`, call from the designated institutional lending account. If you specify `riskUnitId`, call from the main account and supply the UID of the designated lending account.<br/><br/>No data is returned for HFT risk units or risk units without a current institutional loan.
+
+Operation ID: `institutionalLoanGetRealTimeCoinRatios`
+
+### 参数
+
+| 名称 | 位置 | 类型 | 必填 | 说明 |
+|---|---|---|---|---|
+| riskUnitId | query | string |  | Risk unit ID (the UID of its designated institutional lending account). Required when calling from the main account. Omit when calling from the designated lending account. |
+
+### 响应 200：Successful response
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| code | string |  |  |
+| msg | string |  |  |
+| requestTime | integer (int64) |  |  |
+| data | object[] |  |  |
+| data[].coin | string |  | Coin symbol. |
+| data[].coinRatio | string |  | Current Coin Ratio for this coin. |
+| data[].concentration | string |  | Current concentration as a decimal. For example, `0.545` means 54.5%. |
+| data[].rwaStatus | string |  | Current trading session for a real-world asset (RWA). Omitted for non-RWA coins. |
+| data[].coinDeltaValue | string |  | Net position value multiplied by the Coin Ratio. |
+
+```json
+{
+  "code": "00000",
+  "msg": "success",
+  "requestTime": 1700000000000.0,
+  "data": [
+    {
+      "coin": "NVDA",
+      "coinRatio": "4.0",
+      "concentration": "0.545",
+      "rwaStatus": "closed",
+      "coinDeltaValue": "1200"
+    },
+    {
+      "coin": "BTC",
+      "coinRatio": "1.0",
+      "concentration": "0.320",
+      "coinDeltaValue": "5600"
+    }
+  ]
+}
+```
+
+## Get Coin Ratio Configuration
+
+`GET /api/v3/ins-loan/default-ratio-config`
+
+Get the default configuration and all enabled Coin Ratio configurations in one request. No parameters are required. Find the coin in `configList[].coinList` and use the settings for that group. If no group contains the coin, use `default`.
+
+Operation ID: `institutionalLoanGetCoinRatioConfiguration`
+
+### 响应 200：Successful response
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| code | string |  |  |
+| msg | string |  |  |
+| requestTime | integer (int64) |  |  |
+| data | object |  |  |
+| data.default | object |  | Fallback for coins without a specific configuration. |
+| data.default.ratingCoefficient | string |  | Coefficient based on the collateral rating of the coin. |
+| data.default.concentrationTiers | object[] |  | Concentration ranges and their weights. |
+| data.default.concentrationTiers[].from | string |  | Lower bound of the concentration tier. |
+| data.default.concentrationTiers[].to | string |  | Upper bound of the concentration tier. |
+| data.default.concentrationTiers[].weight | string |  | Weight for this tier. |
+| data.default.rwaWeights | object |  | Session weights apply only to RWA coins. Pre-market, regular, and after-hours sessions share the same trading-day weight. Overnight and non-trading days use separate weights. |
+| data.default.rwaWeights.preMarket | string |  | Pre-market weight. |
+| data.default.rwaWeights.inTrading | string |  | Regular trading hours weight. |
+| data.default.rwaWeights.postMarket | string |  | After-hours weight. |
+| data.default.rwaWeights.overnight | string |  | Overnight trading weight. |
+| data.default.rwaWeights.closed | string |  | Weight when the market is closed. |
+| data.configList | object[] |  | Enabled configurations grouped by coin list. |
+| data.configList[].coinList | string[] |  | Coins that share this configuration. |
+| data.configList[].ratingCoefficient | string |  | Coefficient based on the collateral rating of the coin. |
+| data.configList[].concentrationTiers | object[] |  | Concentration ranges and their weights. |
+| data.configList[].concentrationTiers[].from | string |  | Lower bound of the concentration tier. |
+| data.configList[].concentrationTiers[].to | string |  | Upper bound of the concentration tier. |
+| data.configList[].concentrationTiers[].weight | string |  | Weight for this tier. |
+| data.configList[].rwaWeights | object |  | Session weights apply only to RWA coins. Pre-market, regular, and after-hours sessions share the same trading-day weight. Overnight and non-trading days use separate weights. |
+| data.configList[].rwaWeights.preMarket | string |  | Pre-market weight. |
+| data.configList[].rwaWeights.inTrading | string |  | Regular trading hours weight. |
+| data.configList[].rwaWeights.postMarket | string |  | After-hours weight. |
+| data.configList[].rwaWeights.overnight | string |  | Overnight trading weight. |
+| data.configList[].rwaWeights.closed | string |  | Weight when the market is closed. |
+
+```json
+{
+  "code": "00000",
+  "msg": "success",
+  "requestTime": 1700000000000.0,
+  "data": {
+    "default": {
+      "ratingCoefficient": "1.0",
+      "concentrationTiers": [
+        {
+          "from": "0",
+          "to": "0.20",
+          "weight": "1.0"
+        },
+        {
+          "from": "0.20",
+          "to": "0.50",
+          "weight": "1.5"
+        },
+        {
+          "from": "0.50",
+          "to": "1.00",
+          "weight": "2.0"
+        }
+      ],
+      "rwaWeights": {
+        "preMarket": "1.0",
+        "inTrading": "1.0",
+        "postMarket": "1.0",
+        "overnight": "1.5",
+        "closed": "2.0"
+      }
+    },
+    "configList": [
+      {
+        "coinList": [
+          "NVDA",
+          "BTC"
+        ],
+        "ratingCoefficient": "2.0",
+        "concentrationTiers": [
+          {
+            "from": "0",
+            "to": "0.20",
+            "weight": "1.0"
+          },
+          {
+            "from": "0.20",
+            "to": "0.50",
+            "weight": "1.5"
+          },
+          {
+            "from": "0.50",
+            "to": "1.00",
+            "weight": "2.0"
+          }
+        ],
+        "rwaWeights": {
+          "preMarket": "1.0",
+          "inTrading": "1.0",
+          "postMarket": "1.0",
+          "overnight": "1.5",
+          "closed": "2.0"
+        }
+      },
+      {
+        "coinList": [
+          "ETH",
+          "SOL"
+        ],
+        "ratingCoefficient": "1.5",
+        "concentrationTiers": [
+          {
+            "from": "0",
+            "to": "0.20",
+            "weight": "1.0"
+          },
+          {
+            "from": "0.20",
+            "to": "0.50",
+            "weight": "1.5"
+          },
+          {
+            "from": "0.50",
+            "to": "1.00",
+            "weight": "2.0"
+          }
+        ],
+        "rwaWeights": {
+          "preMarket": "1.0",
+          "inTrading": "1.0",
+          "postMarket": "1.0",
+          "overnight": "1.5",
+          "closed": "2.0"
+        }
+      }
+    ]
   }
 }
 ```
@@ -615,13 +781,7 @@ Operation ID: `institutionalLoanGetTradeSymbols`
 
 `GET /api/v3/ins-loan/transfered`
 
-Rate limit: 3/sec/UID
-
-Get Amount Transferable Out of the Risk Unit
-
-- Rate limit: 3/sec/UID
-
-- Permission: UTA mgt. (read)
+Rate limit: 3/sec/UID<br/>Permission: UTA management (read or read/write)<br/><br/>Get the amount that can be transferred out of a risk unit.
 
 Operation ID: `institutionalLoanGetTransferredQuantity`
 
@@ -641,7 +801,7 @@ Operation ID: `institutionalLoanGetTransferredQuantity`
 | requestTime | integer |  |  |
 | data | object |  |  |
 | data.coin | string |  | Coin name |
-| data.transfered | string |  | Transferred quantity |
+| data.transfered | string |  | Quantity available to transfer out of the risk unit. |
 | data.userId | string |  | User Id |
 
 ```json
@@ -723,6 +883,8 @@ Operation ID: `institutionalLoanGetMaxTransferable`
 - `POST /api/v3/ins-loan/bind-uid` — 绑定/解绑UID
 - `GET /api/v3/ins-loan/ensure-coins-convert` — 查询保证金币种信息
 - `GET /api/v3/ins-loan/ltv-convert` — 查询风险率
+- `GET /api/v3/ins-loan/ratio-config` — 查询实时 Coin Ratio
+- `GET /api/v3/ins-loan/default-ratio-config` — 查询 Coin Ratio 配置
 - `GET /api/v3/ins-loan/loan-order` — 查询借贷订单信息
 - `GET /api/v3/ins-loan/product-infos` — 查询产品信息
 - `GET /api/v3/ins-loan/repaid-history` — 查询还款订单信息
@@ -735,45 +897,7 @@ Operation ID: `institutionalLoanGetMaxTransferable`
 
 `POST /api/v3/ins-loan/bind-uid`
 
-限频规则: 3次/秒/UID
-
-对于机构借贷产品，您可以自行绑定新的子账户UID到风险单元内或者解绑某个UID
-
-注意：
-
-- 风险单元的主UID，即借贷专属子账户不支持解绑
-
-- 每个风险单元 50个子账户数量限制
-
-1. riskUnitId 校验
-
-- 必须是借贷专属子账户
-
-- 必须和调用接口的API key 账户有母子关系
-
-2. uid 校验：
-
-- 若riskUnitId填写：
-
-  - 绑定：uid 和riskUnitId 都为调用接口的API key的账户的子账户；uid 未绑定到其他风险单元
-
-  - 解绑：uid 和riskUnitId 都为调用接口的API key的账户的子账户；uid 在 riskUnitId 风险单元内；uid 资产为零 或 riskUnitId 无未结清或在途的借贷订单
-
-- 若riskUnitId不填写：
-
-  - 绑定：调用接口的API key的账户为借贷专属子账户；uid 未绑定到其他风险单元
-
-  - 解绑：调用接口的API key的账户为借贷专属子账户；uid 在 riskUnitId 风险单元内；uid 资产为零 或 riskUnitId 无未结清或在途的借贷订单
-
-3. 绑定到风险单元的子账户UID 打标签：机构借贷子账户，风险单元 50个子账户数量限制，50个后端可配置
-
-4. 从风险单元解绑的子账户UID的机构借贷子账户标签删除，和风险单元的关联关系删除
-
-5. 账户模式必须为多币种保证金模式，不支持稳定币保证金模式
-
-- 限频规则: 3次/秒/UID
-
-- 需要统一账户管理只读/读写权限
+限频规则: 3次/秒/UID<br/>权限：统一账户管理只读或读写权限<br/><br/>将子账户 UID 绑定至风险单元或解除绑定。每个风险单元最多支持 50 个子账户，借贷专属子账户不可解绑。<br/><br/>传入 `riskUnitId` 时，须由母账户调用，`uid` 和 `riskUnitId` 均须为该母账户下的子账户 UID。不传时，须由借贷专属子账户调用。<br/><br/>**绑定**：子账户不能已绑定至其他风险单元。绑定前，系统依次将待绑定子账户（含资金托管子账户）切换为多币种保证金模式、开启自动还币、将全部币种设为抵押品。已符合要求的设置会跳过，任一项切换失败则绑定失败。<br/><br/>**解绑**：子账户须属于该风险单元，且满足以下任一条件：子账户资产为零，或该风险单元没有未结清或在途的借贷订单。
 
 Operation ID: `institutionalLoanBindUid`
 
@@ -894,19 +1018,7 @@ Operation ID: `institutionalLoanGetMarginCoinInfo`
 
 `GET /api/v3/ins-loan/ltv-convert`
 
-限频规则: 3次/秒/UID
-
-查询风险率
-
-1. 若未传入 riskUnitId 参数，则调用接口的账号须为机构借贷专属单元账号。
-
-2. 若已传入该参数，则参数中所携带的 UID 必须属于机构借贷专属单元账号，且调用接口的账号须为主账户。
-
-3. 更新频率：1s
-
-- 限频规则: 3次/秒/UID
-
-- 需要统一账户管理只读/读写权限
+限频规则: 3次/秒/UID<br/>权限：统一账户管理只读或读写权限<br/>更新频率：每秒一次<br/><br/>查询风险单元的风险率（LTV）及维持保证金。不传 `riskUnitId` 时须由借贷专属子账户调用；传入时须由母账户调用，参数值为借贷专属子账户 UID。
 
 Operation ID: `institutionalLoanGetLTV`
 
@@ -924,10 +1036,11 @@ Operation ID: `institutionalLoanGetLTV`
 | msg | string |  |  |
 | requestTime | integer |  |  |
 | data | object |  |  |
-| data.ltv | string |  | 风险率, 0.6667 |
+| data.ltv | string |  | 风险率。HFT 风险率 =（未还本金 + 利息）÷（风险单元资产总值 − 总维持保证金）。 |
 | data.subAccountUids | string[] |  | 绑定机构借贷产品的风险单元的子账号UID，包括借贷专属子账户 |
 | data.usdtBalance | string |  | 总资产(保证金币种资产折算为USDT资产)，小数点后8位，截位取值 |
 | data.unpaidUsdtAmount | string |  | 总负债 (USDT) |
+| data.mm | string |  | 维持保证金（USDT）。HFT 风险单元返回维持当前仓位所需的最低保证金，例如 `23425.34`；Hedge 风险单元返回 `0`。 |
 | data.unpaidInfo | object[] |  | 负债明细 |
 | data.unpaidInfo[].coin | string |  | 币种 |
 | data.unpaidInfo[].unpaidQty | string |  | 未还本金，小数点后8位，截位取值 |
@@ -951,8 +1064,9 @@ Operation ID: `institutionalLoanGetLTV`
       "xxxxxxxxxx",
       "xxxxxxxxxx"
     ],
-    "unpaidUsdtAmount": "1.12",
     "usdtBalance": "1223",
+    "unpaidUsdtAmount": "1.12",
+    "mm": "0",
     "unpaidInfo": [
       {
         "coin": "USDT",
@@ -970,6 +1084,200 @@ Operation ID: `institutionalLoanGetLTV`
     ],
     "delta": "0.375",
     "leverageRatio": "1.38"
+  }
+}
+```
+
+## 查询实时 Coin Ratio
+
+`GET /api/v3/ins-loan/ratio-config`
+
+查询风险单元持有的各币种的实时 Coin Ratio 和集中度。存在币种映射关系时，仅返回主币种的明细。数据可能有数秒延迟。<br/><br/>不传 `riskUnitId` 时，须由机构借贷配资放贷账户调用。传入 `riskUnitId` 时，须由母账户调用，参数值为配资放贷账户的 UID。<br/><br/>若风险单元类型为 HFT，或该风险单元当前没有机构借贷，则不返回数据。
+
+Operation ID: `institutionalLoanGetRealTimeCoinRatios`
+
+### 参数
+
+| 名称 | 位置 | 类型 | 必填 | 说明 |
+|---|---|---|---|---|
+| riskUnitId | query | string |  | 风险单元 ID，即该风险单元的机构借贷配资放贷账户 UID。母账户调用时必填，配资放贷账户查询自身时不传。 |
+
+### 响应 200：Successful response
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| code | string |  |  |
+| msg | string |  |  |
+| requestTime | integer (int64) |  |  |
+| data | object[] |  |  |
+| data[].coin | string |  | 币种名称。 |
+| data[].coinRatio | string |  | 该币种当前的 Coin Ratio。 |
+| data[].concentration | string |  | 当前集中度，以小数表示。例如 `0.545` 表示 54.5%。 |
+| data[].rwaStatus | string |  | 当前 RWA 交易时段状态。仅 RWA 币种返回此字段，非 RWA 币种不返回。 |
+| data[].coinDeltaValue | string |  | 净头寸价值 × Coin Ratio。 |
+
+```json
+{
+  "code": "00000",
+  "msg": "success",
+  "requestTime": 1700000000000.0,
+  "data": [
+    {
+      "coin": "NVDA",
+      "coinRatio": "4.0",
+      "concentration": "0.545",
+      "rwaStatus": "closed",
+      "coinDeltaValue": "1200"
+    },
+    {
+      "coin": "BTC",
+      "coinRatio": "1.0",
+      "concentration": "0.320",
+      "coinDeltaValue": "5600"
+    }
+  ]
+}
+```
+
+## 查询 Coin Ratio 配置
+
+`GET /api/v3/ins-loan/default-ratio-config`
+
+一次返回默认配置和所有已启用的 Coin Ratio 配置，无需传入参数。在 `configList[].coinList` 中查找目标币种，使用该组的配置。若没有匹配的币种，则使用 `default`。
+
+Operation ID: `institutionalLoanGetCoinRatioConfiguration`
+
+### 响应 200：Successful response
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| code | string |  |  |
+| msg | string |  |  |
+| requestTime | integer (int64) |  |  |
+| data | object |  |  |
+| data.default | object |  | 没有单独配置的币种使用此默认配置。 |
+| data.default.ratingCoefficient | string |  | 根据币种抵押品等级确定的评级系数。 |
+| data.default.concentrationTiers | object[] |  | 集中度档位及对应权重。 |
+| data.default.concentrationTiers[].from | string |  | 集中度档位下限。 |
+| data.default.concentrationTiers[].to | string |  | 集中度档位上限。 |
+| data.default.concentrationTiers[].weight | string |  | 该档位的集中度权重。 |
+| data.default.rwaWeights | object |  | 仅适用于 RWA 币种。盘前、盘中、盘后使用相同的交易日非夜盘权重，夜盘和休市分别使用交易日夜盘权重和非交易日权重。 |
+| data.default.rwaWeights.preMarket | string |  | 盘前权重。 |
+| data.default.rwaWeights.inTrading | string |  | 盘中权重。 |
+| data.default.rwaWeights.postMarket | string |  | 盘后权重。 |
+| data.default.rwaWeights.overnight | string |  | 夜盘权重。 |
+| data.default.rwaWeights.closed | string |  | 休市权重。 |
+| data.configList | object[] |  | 已启用的币种配置组。 |
+| data.configList[].coinList | string[] |  | 共用该组配置的所有币种。 |
+| data.configList[].ratingCoefficient | string |  | 根据币种抵押品等级确定的评级系数。 |
+| data.configList[].concentrationTiers | object[] |  | 集中度档位及对应权重。 |
+| data.configList[].concentrationTiers[].from | string |  | 集中度档位下限。 |
+| data.configList[].concentrationTiers[].to | string |  | 集中度档位上限。 |
+| data.configList[].concentrationTiers[].weight | string |  | 该档位的集中度权重。 |
+| data.configList[].rwaWeights | object |  | 仅适用于 RWA 币种。盘前、盘中、盘后使用相同的交易日非夜盘权重，夜盘和休市分别使用交易日夜盘权重和非交易日权重。 |
+| data.configList[].rwaWeights.preMarket | string |  | 盘前权重。 |
+| data.configList[].rwaWeights.inTrading | string |  | 盘中权重。 |
+| data.configList[].rwaWeights.postMarket | string |  | 盘后权重。 |
+| data.configList[].rwaWeights.overnight | string |  | 夜盘权重。 |
+| data.configList[].rwaWeights.closed | string |  | 休市权重。 |
+
+```json
+{
+  "code": "00000",
+  "msg": "success",
+  "requestTime": 1700000000000.0,
+  "data": {
+    "default": {
+      "ratingCoefficient": "1.0",
+      "concentrationTiers": [
+        {
+          "from": "0",
+          "to": "0.20",
+          "weight": "1.0"
+        },
+        {
+          "from": "0.20",
+          "to": "0.50",
+          "weight": "1.5"
+        },
+        {
+          "from": "0.50",
+          "to": "1.00",
+          "weight": "2.0"
+        }
+      ],
+      "rwaWeights": {
+        "preMarket": "1.0",
+        "inTrading": "1.0",
+        "postMarket": "1.0",
+        "overnight": "1.5",
+        "closed": "2.0"
+      }
+    },
+    "configList": [
+      {
+        "coinList": [
+          "NVDA",
+          "BTC"
+        ],
+        "ratingCoefficient": "2.0",
+        "concentrationTiers": [
+          {
+            "from": "0",
+            "to": "0.20",
+            "weight": "1.0"
+          },
+          {
+            "from": "0.20",
+            "to": "0.50",
+            "weight": "1.5"
+          },
+          {
+            "from": "0.50",
+            "to": "1.00",
+            "weight": "2.0"
+          }
+        ],
+        "rwaWeights": {
+          "preMarket": "1.0",
+          "inTrading": "1.0",
+          "postMarket": "1.0",
+          "overnight": "1.5",
+          "closed": "2.0"
+        }
+      },
+      {
+        "coinList": [
+          "ETH",
+          "SOL"
+        ],
+        "ratingCoefficient": "1.5",
+        "concentrationTiers": [
+          {
+            "from": "0",
+            "to": "0.20",
+            "weight": "1.0"
+          },
+          {
+            "from": "0.20",
+            "to": "0.50",
+            "weight": "1.5"
+          },
+          {
+            "from": "0.50",
+            "to": "1.00",
+            "weight": "2.0"
+          }
+        ],
+        "rwaWeights": {
+          "preMarket": "1.0",
+          "inTrading": "1.0",
+          "postMarket": "1.0",
+          "overnight": "1.5",
+          "closed": "2.0"
+        }
+      }
+    ]
   }
 }
 ```
@@ -1336,13 +1644,7 @@ Operation ID: `institutionalLoanGetTradeSymbols`
 
 `GET /api/v3/ins-loan/transfered`
 
-限频规则: 3次/秒/UID
-
-查询可划转出风险单元外的金额
-
-- 限频规则: 3次/秒/UID
-
-- 需要统一账户管理只读/读写权限
+限频规则: 3次/秒/UID<br/>权限：统一账户管理只读或读写权限<br/><br/>查询可划转出风险单元的资产数量。
 
 Operation ID: `institutionalLoanGetTransferredQuantity`
 
@@ -1362,7 +1664,7 @@ Operation ID: `institutionalLoanGetTransferredQuantity`
 | requestTime | integer |  |  |
 | data | object |  |  |
 | data.coin | string |  | 币种名称 |
-| data.transfered | string |  | 可划出资产数量 |
+| data.transfered | string |  | 可划出风险单元的资产数量。 |
 | data.userId | string |  | 用户ID |
 
 ```json

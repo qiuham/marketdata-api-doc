@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/staking/Introduction
 api_type: Guide
-updated_at: 2026-12-29 18:31:36.086333
+updated_at: 2026-12-30 18:30:05.041135
 ---
 
 # Introduction

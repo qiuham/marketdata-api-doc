@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#financial-product-dual-investment
 anchor_id: financial-product-dual-investment
 api_type: API
-updated_at: 2026-12-29 19:05:51.391880
+updated_at: 2026-12-30 19:04:31.183016
 ---
 
 # Dual investment

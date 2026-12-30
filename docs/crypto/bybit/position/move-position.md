@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/position/move-position
 api_type: Position
-updated_at: 2026-12-29 18:58:25.532168
+updated_at: 2026-12-30 18:57:07.986051
 ---
 
 # Move Position

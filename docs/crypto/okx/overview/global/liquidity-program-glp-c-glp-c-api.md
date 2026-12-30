@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#overview-global-liquidity-program-glp-c-glp-c-api
 anchor_id: overview-global-liquidity-program-glp-c-glp-c-api
 api_type: API
-updated_at: 2026-12-29 19:05:52.259302
+updated_at: 2026-12-30 19:04:32.098952
 ---
 
 # GLP-C API

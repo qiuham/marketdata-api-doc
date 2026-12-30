@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-market-data-get-tickers
 anchor_id: order-book-trading-market-data-get-tickers
 api_type: API
-updated_at: 2026-12-29 19:05:45.225969
+updated_at: 2026-12-30 19:04:24.764744
 ---
 
 # GET / Tickers

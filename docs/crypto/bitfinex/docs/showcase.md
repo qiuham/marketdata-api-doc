@@ -10,30 +10,62 @@ provider_name: Bitfinex
 product: api
 product_id: bitfinex
 source_url: 'https://docs.bitfinex.com/docs/showcase'
-updated_at: 2026-12-29
+updated_at: 2026-12-30
 ---
 
 # Showcase
 
-<div id="cards-list"> 
+<div id="cards-list" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 24px;">
 
-<div class="card"> <div class="card-image" style="background-image: url('http://blog.bitfinex.com/wp-content/uploads/2016/12/mobile-app.jpg')"> </div> <div class="card-link"> <a href="https://www.bitfinex.com/app" target="_blank">Bitfinex Mobile app</a> </div> </div>
+    <div class="card" style="border: 1px solid #ccc; border-radius: 8px; overflow: hidden;">
+        <div class="card-image" style="height: 120px; background-image: url('https://blog.bitfinex.com/wp-content/uploads/2016/12/mobile-app.jpg'); background-size: contain; background-position: center; background-repeat: no-repeat;">
+        </div>
+        <div class="card-link" style="padding: 12px; text-align: center;">
+            <a href="https://www.bitfinex.com/app" target="_blank" rel="noopener noreferrer">Bitfinex Mobile app</a>
+        </div>
+    </div>
 
-<div class="card"> <div class="card-image" style="background-image: url('https://i.imgur.com/w7ZNVcL.jpg')"> </div> <div class="card-link"> <a href="https://www.quantconnect.com/brokerages/bitfinex" target="_blank"> QuantConnect</a> </div> </div>
+    <div class="card" style="border: 1px solid #ccc; border-radius: 8px; overflow: hidden;">
+        <div class="card-image" style="height: 120px; background-image: url('https://i.imgur.com/w7ZNVcL.jpg'); background-size: contain; background-position: center; background-repeat: no-repeat;">
+        </div>
+        <div class="card-link" style="padding: 12px; text-align: center;">
+            <a href="https://www.quantconnect.com/brokerages/bitfinex" target="_blank" rel="noopener noreferrer">QuantConnect</a>
+        </div>
+    </div>
 
-<div class="card"> <div class="card-image" style="background: azure; font-size: 6rem; text-align: center;"> php </div> <div class="card-link"> <a href="https://github.com/mariodian/bitfinex-auto-lend" target="_blank">Bitfinex Autolend Bot</a> </div> </div>
+    <div class="card" style="border: 1px solid #ccc; border-radius: 8px; overflow: hidden;">
+        <div class="card-image" style="height: 120px; background: azure; color: #333; font-size: 3rem; display: flex; align-items: center; justify-content: center;">
+            php
+        </div>
+        <div class="card-link" style="padding: 12px; text-align: center;">
+            <a href="https://github.com/mariodian/bitfinex-auto-lend" target="_blank" rel="noopener noreferrer">Bitfinex Autolend Bot</a>
+        </div>
+    </div>
 
-<div class="card"> <div class="card-image" style="background-image: url('https://cdn-std.dprcdn.net/files/acc_572093/D88Zeo')"> </div> <div class="card-link"> <a href="https://cryptolend.net/" target="_blank"> CryptoLend </a> </div> </div>
+    <div class="card" style="border: 1px solid #ccc; border-radius: 8px; overflow: hidden;">
+        <div class="card-image" style="height: 120px; background-image: url('https://cdn-std.dprcdn.net/files/acc_572093/A83wbt'); background-size: contain; background-position: center; background-repeat: no-repeat;">
+        </div>
+        <div class="card-link" style="padding: 12px; text-align: center;">
+            <a href="https://coinlend.org/" target="_blank" rel="noopener noreferrer">CoinLend</a>
+        </div>
+    </div>
 
-<div class="card"> <div class="card-image" style="background-image: url('https://cdn-std.dprcdn.net/files/acc_572093/A83wbt')"> </div> <div class="card-link"> <a href="https://coinlend.org/" target="_blank"> CoinLend </a> </div> </div>
+    <div class="card" style="border: 1px solid #ccc; border-radius: 8px; overflow: hidden;">
+        <div class="card-image" style="height: 120px; background-image: url('https://i.imgur.com/KWAMEB1.png'); background-size: contain; background-position: center; background-repeat: no-repeat;">
+        </div>
+        <div class="card-link" style="padding: 12px; text-align: center;">
+            <a href="https://www.lendary.net/" target="_blank" rel="noopener noreferrer">Lendary</a>
+        </div>
+    </div>
 
-<div class="card"> <div class="card-image" style="background-image: url('https://i.imgur.com/ubHKhXy.png')"> </div> <div class="card-link"> <a href="https://bfxmargin.com/" target="_blank"> BFX Margin </a> </div> </div>
+    <div class="card" style="border: 1px solid #ccc; border-radius: 8px; overflow: hidden;">
+        <div class="card-image" style="height: 120px; background-image: url('https://i.imgur.com/JcNdq5D.png'); background-size: contain; background-position: center; background-repeat: no-repeat;">
+        </div>
+        <div class="card-link" style="padding: 12px; text-align: center;">
+            <a href="https://github.com/bitfinexcom/bfx-api-excel-demo" target="_blank" rel="noopener noreferrer">BFX Excel Demo</a>
+        </div>
+    </div>
 
-<div class="card"> <div class="card-image" style="background-image: url('https://i.imgur.com/KWAMEB1.png')"> </div> <div class="card-link"> <a href="https://www.lendary.net/" target="_blank"> Lendary </a> </div> </div>
-
-<div class="card"> <div class="card-image" style="background-image: url('https://i.imgur.com/JcNdq5D.png')"> </div> <div class="card-link"> <a href="https://github.com/bitfinexcom/bfx-api-excel-demo" target="_blank"> BFX Excel Demo </a> </div> </div>
-
-<div class="card"> <div class="card-image" style="background: grey; font-size: 6rem; text-align: center;"> ... </div> <div class="card-link"> <a href="https://cs.bitfinex.com/" target="_blank">Submit your showcase!</a> </div> </div>
 </div>
 
 <strong>Want to add your app here? Contact us at <a href="https://cs.bitfinex.com/"><https://cs.bitfinex.com/></a> to submit your showcase!</strong>

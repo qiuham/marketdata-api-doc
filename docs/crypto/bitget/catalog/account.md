@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/account
 api_type: REST
-updated_at: 2026-12-29 19:08:29.040239
+updated_at: 2026-12-30 19:07:09.532870
 ---
 
 # Account
@@ -2319,7 +2319,7 @@ Operation ID: `riskPositionGetEligibleDiscountRate`
 
 Rate limit: 10/sec/UID
 
-This API is used for the main account to create a sub-account. It only supports creating unified account virtual sub-accounts and does not support creating regular sub-accounts.
+This API is used for the main account to create a sub-account. It supports creating classic virtual sub-accounts (`accountMode=classic`) and unified account virtual sub-accounts (`accountMode=unified`); other types of sub-accounts such as regular sub-accounts are not supported.
 
 Unified account management read and write permissions are required
 
@@ -3644,7 +3644,7 @@ Operation ID: `depositWithdrawalSubMasterTransfer`
 | 字段 | 类型 | 必填 | 说明 |
 |---|---|---|---|
 | fromType | string | 是 | Transferring account type<br><br>`spot` Funding account<br><br>`uta` Unified Account |
-| toType | string | 是 | Receiving account type<br><br>`spot` Funding account<br><br>`p2p` OTC account<br><br>`uta` Unified Account |
+| toType | string | 是 | Receiving account type<br><br>`spot` Funding account<br><br>`uta` Unified Account |
 | amount | string | 是 | Amount to transfer in |
 | coin | string | 是 | Transfer coin, e.g. BTC |
 | clientOid | string |  | Client order ID. Cannot exceed 64 characters |
@@ -6278,7 +6278,7 @@ Operation ID: `riskPositionGetEligibleDiscountRate`
 
 限频规则: 10次/秒/UID
 
-该接口用于母账户创建子账户，仅支持创建统一账户虚拟子账户，不支持创建普通子账户。
+该接口用于母账户创建子账户，支持创建经典账户虚拟子账户（`accountMode=classic`）与统一账户虚拟子账户（`accountMode=unified`），不支持普通子账户等其他类型子账户。
 
 需要统一账户管理读写权限
 
@@ -7603,7 +7603,7 @@ Operation ID: `depositWithdrawalSubMasterTransfer`
 | 字段 | 类型 | 必填 | 说明 |
 |---|---|---|---|
 | fromType | string | 是 | 转出账户类型<br><br>`spot` 资金账户<br><br>`uta` 统一账户 |
-| toType | string | 是 | 转入账户类型<br><br>`spot` 资金账户<br><br>`p2p` OTC账户<br><br>`uta` 统一账户 |
+| toType | string | 是 | 转入账户类型<br><br>`spot` 资金账户<br><br>`uta` 统一账户 |
 | amount | string | 是 | 划入数量 |
 | coin | string | 是 | 划转币种，如: BTC |
 | clientOid | string |  | 划转自定义订单ID，不能超过64个字符 |

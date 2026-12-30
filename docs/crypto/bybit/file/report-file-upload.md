@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/file/report-file-upload
 api_type: REST
-updated_at: 2026-12-29 18:57:16.740013
+updated_at: 2026-12-30 18:55:57.964422
 ---
 
 # Report File Upload

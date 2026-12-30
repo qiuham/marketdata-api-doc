@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/futures/ws/zh_CN
 api_type: WebSocket
-updated_at: 2026-12-29 19:05:07.142669
+updated_at: 2026-12-30 19:03:45.117662
 ---
 
 # Gate Futures WebSocket v4.0.0
@@ -3278,380 +3278,6 @@ WARNING
     }
     
 
-##  Rpi 最佳买卖价
-
-`futures.rpi_bbo`
-
-推送 RPI 订单簿的买一价、卖一价和对应数量。本频道是公开频道。
-
-报价可能与 `futures.book_ticker` 不同。
-
-**更新速度:** JSON 和 PB 通常为 `10ms`，SBE 通常为 `200µs`。距上次推送已满一个周期时，新报价立即推送。
-
-**丢弃策略:** 同一合约只保留最新一条待推送的报价，丢弃中间更新。更新 ID `u` 小于或等于该合约已收到的最大更新 ID 时，丢弃该条报价。没有新报价时不重复推送，`u` 可能不连续。
-
-SBE 复用 `bbo` 模板（templateId=`1`），帧里的 `channel` 为 `futures.rpi_bbo`。SBE 仅推送双边报价。
-
-PB v1 使用 `WsEnvelope` 的 `rpi_bbo` 字段（编号 `108`），消息类型为 `BookTicker`。单边报价时，缺失一侧的价格和数量尾数不发送。
-
-###  Rpi 最佳买卖价订阅
-
-**订阅 Rpi 最佳买卖价**
-
-####  请求参数
-
-  * channel
-
-`futures.rpi_bbo`
-
-  * event
-
-`subscribe`
-
-  * params
-
-请求参数名称 | 类型 | 必选 | 描述  
----|---|---|---  
-`payload` | `Array[String]` | 是 | 合约名称列表  
-  
-代码示例
-    
-    
-    import time
-    import json
-    
-    # pip install websocket_client
-    from websocket import create_connection
-    
-    ws = create_connection("wss://fx-ws.gateio.ws/v4/ws/usdt")
-    ws.send(json.dumps({
-        "time": int(time.time()),
-        "id": 1001,
-        "channel": "futures.rpi_bbo",
-        "event": "subscribe",
-        "payload": ["BTC_USDT", "ETH_USDT"]
-    }))
-    print(ws.recv())
-    
-
-代码示例
-    
-    
-    import time
-    import json
-    
-    # pip install websocket_client
-    from websocket import create_connection
-    
-    ws = create_connection("wss://fx-ws.gateio.ws/v4/ws/usdt", header={"timeUnit": "microsecond", "X-Gate-Size-Decimal": "1"})
-    ws.send(json.dumps({
-        "time": int(time.time()),
-        "id": 1001,
-        "channel": "futures.rpi_bbo",
-        "event": "subscribe",
-        "payload": ["BTC_USDT", "ETH_USDT"]
-    }))
-    print(ws.recv())
-    
-
-代码示例
-    
-    
-    package main
-    
-    import (
-    	"encoding/json"
-    	"fmt"
-    	"log"
-    	"time"
-    
-    	"github.com/gorilla/websocket"
-    )
-    
-    func main() {
-    	url := "wss://fx-ws.gateio.ws/v4/ws/usdt"
-    	conn, _, err := websocket.DefaultDialer.Dial(url, nil)
-    	if err != nil {
-    		log.Fatal("dial error:", err)
-    	}
-    	defer conn.Close()
-    
-    	subscribe := map[string]interface{}{
-    		"time":    time.Now().Unix(),
-    		"id":      1001,
-    		"channel": "futures.rpi_bbo",
-    		"event":   "subscribe",
-    		"payload": []string{"BTC_USDT", "ETH_USDT"},
-    	}
-    
-    	msg, err := json.Marshal(subscribe)
-    	if err != nil {
-    		log.Fatal("json marshal error:", err)
-    	}
-    
-    	err = conn.WriteMessage(websocket.TextMessage, msg)
-    	if err != nil {
-    		log.Fatal("write message error:", err)
-    	}
-    
-    	_, message, err := conn.ReadMessage()
-    	if err != nil {
-    		log.Fatal("read message error:", err)
-    	}
-    	fmt.Println(string(message))
-    }
-    
-
-代码示例
-    
-    
-    package main
-    
-    import (
-    	"encoding/json"
-    	"fmt"
-    	"log"
-    	"net/http"
-    	"time"
-    
-    	"github.com/gorilla/websocket"
-    )
-    
-    func main() {
-    	url := "wss://fx-ws.gateio.ws/v4/ws/usdt"
-    	conn, _, err := websocket.DefaultDialer.Dial(url, http.Header{"timeUnit": []string{"microsecond"}, "X-Gate-Size-Decimal": []string{"1"}})
-    	if err != nil {
-    		log.Fatal("dial error:", err)
-    	}
-    	defer conn.Close()
-    
-    	subscribe := map[string]interface{}{
-    		"time":    time.Now().Unix(),
-    		"id":      1001,
-    		"channel": "futures.rpi_bbo",
-    		"event":   "subscribe",
-    		"payload": []string{"BTC_USDT", "ETH_USDT"},
-    	}
-    
-    	msg, err := json.Marshal(subscribe)
-    	if err != nil {
-    		log.Fatal("json marshal error:", err)
-    	}
-    
-    	err = conn.WriteMessage(websocket.TextMessage, msg)
-    	if err != nil {
-    		log.Fatal("write message error:", err)
-    	}
-    
-    	_, message, err := conn.ReadMessage()
-    	if err != nil {
-    		log.Fatal("read message error:", err)
-    	}
-    	fmt.Println(string(message))
-    }
-    
-
-上面的命令返回 JSON 结构如下:
-    
-    
-    {
-      "time": 1780000000,
-      "time_ms": 1780000000050,
-      "id": 1001,
-      "channel": "futures.rpi_bbo",
-      "event": "subscribe",
-      "payload": ["BTC_USDT", "ETH_USDT"],
-      "result": {
-        "status": "success"
-      }
-    }
-    
-
-###  Rpi 最佳买卖价的推送
-
-**Rpi 最佳买卖价的推送**
-
-####  推送参数
-
-  * channel
-
-`futures.rpi_bbo`
-
-  * event
-
-`update`
-
-  * params
-
-推送参数名称 | 类型 | 描述  
----|---|---  
-`result` | object | RPI 订单簿最佳买卖价  
-»`t` | Integer | 最佳买卖价行情生成的时间戳（以毫秒为单位）  
-»`t_us` | Integer | 同 `t` 字段，微秒精度  
-»`u` | Integer | 深度更新 ID  
-»`s` | String | 合约名称  
-»`b` | String | 最佳买方的价格  
-»`B` | String/Integer | 最佳买方的数量  
-»`a` | String | 最佳卖方的价格  
-»`A` | String/Integer | 最佳卖方的数量  
-  
-数量单位为张。默认情况下，`B` 和 `A` 为整数，小数部分会被截去。要保留小数，请在握手时设置 `X-Gate-Size-Decimal: 1`，此时数量为十进制字符串。
-
-只有单边报价时，缺失一侧的价格为 `""`。默认模式省略该侧数量字段，开启小数模式后该字段为 `""`。
-    
-    
-    {
-      "time": 1780000000,
-      "time_ms": 1780000000126,
-      "channel": "futures.rpi_bbo",
-      "event": "update",
-      "result": {
-        "t": 1780000000123,
-        "u": 48733182,
-        "s": "BTC_USDT",
-        "b": "96500.10",
-        "B": 17,
-        "a": "96500.20",
-        "A": 23
-      }
-    }
-    
-
-请求 Header `timeUnit: microsecond` 开启后，在原有字段之外追加微秒字段。
-
-`futures.rpi_bbo`
-    
-    
-    from websocket import create_connection
-    
-    ws = create_connection("wss://fx-ws.gateio.ws/v4/ws/usdt", header={"timeUnit": "microsecond", "X-Gate-Size-Decimal": "1"})
-    
-    
-    
-    {
-      "time": 1780000000,
-      "time_ms": 1780000000126,
-      "time_us": 1780000000126789,
-      "channel": "futures.rpi_bbo",
-      "event": "update",
-      "result": {
-        "t": 1780000000123,
-        "t_us": 1780000000123456,
-        "u": 48733182,
-        "s": "BTC_USDT",
-        "b": "96500.10",
-        "B": "17.25",
-        "a": "96500.20",
-        "A": "23.875"
-      }
-    }
-    
-
-请求 Header `timeUnit: microsecond` 开启后，在原有字段之外追加微秒字段。
-
-`futures.rpi_bbo`
-    
-    
-    conn, _, err := websocket.DefaultDialer.Dial(
-    	"wss://fx-ws.gateio.ws/v4/ws/usdt",
-    	http.Header{"timeUnit": []string{"microsecond"}, "X-Gate-Size-Decimal": []string{"1"}},
-    )
-    
-    
-    
-    {
-      "time": 1780000000,
-      "time_ms": 1780000000126,
-      "time_us": 1780000000126789,
-      "channel": "futures.rpi_bbo",
-      "event": "update",
-      "result": {
-        "t": 1780000000123,
-        "t_us": 1780000000123456,
-        "u": 48733182,
-        "s": "BTC_USDT",
-        "b": "96500.10",
-        "B": "17.25",
-        "a": "96500.20",
-        "A": "23.875"
-      }
-    }
-    
-
-###  Rpi 最佳买卖价的取消订阅
-
-**取消订阅指定合约的 Rpi 最佳买卖价**
-
-####  请求参数
-
-  * channel
-
-`futures.rpi_bbo`
-
-  * event
-
-`unsubscribe`
-
-  * params
-
-在原连接上发送请求，`payload` 为要取消订阅的合约名称列表。
-
-代码示例
-    
-    
-    ws.send(json.dumps({
-        "time": int(time.time()),
-        "id": 1002,
-        "channel": "futures.rpi_bbo",
-        "event": "unsubscribe",
-        "payload": ["BTC_USDT"]
-    }))
-    print(ws.recv())
-    
-
-代码示例
-    
-    
-    ws.send(json.dumps({
-        "time": int(time.time()),
-        "id": 1002,
-        "channel": "futures.rpi_bbo",
-        "event": "unsubscribe",
-        "payload": ["BTC_USDT"]
-    }))
-    print(ws.recv())
-    
-
-代码示例
-    
-    
-    err = conn.WriteJSON(map[string]interface{}{
-    	"time":    time.Now().Unix(),
-    	"id":      1002,
-    	"channel": "futures.rpi_bbo",
-    	"event":   "unsubscribe",
-    	"payload": []string{"BTC_USDT"},
-    })
-    if err != nil {
-    	log.Fatal("write message error:", err)
-    }
-    
-
-代码示例
-    
-    
-    err = conn.WriteJSON(map[string]interface{}{
-    	"time":    time.Now().Unix(),
-    	"id":      1002,
-    	"channel": "futures.rpi_bbo",
-    	"event":   "unsubscribe",
-    	"payload": []string{"BTC_USDT"},
-    })
-    if err != nil {
-    	log.Fatal("write message error:", err)
-    }
-    
-
 ##  合约深度更新推送订阅
 
 **订阅深度更新推送**
@@ -5481,6 +5107,380 @@ SBE 复用 `obu` 模板（templateId=`3`），帧里的 `channel` 为 `futures.r
     	fmt.Println(string(message))
     }
     
+    
+
+#  Rpi 最佳买卖价
+
+`futures.rpi_bbo`
+
+推送 RPI 订单簿的买一价、卖一价和对应数量。本频道是公开频道。
+
+报价可能与 `futures.book_ticker` 不同。
+
+**更新速度:** JSON 和 PB 通常为 `10ms`，SBE 通常为 `200µs`。距上次推送已满一个周期时，新报价立即推送。
+
+**丢弃策略:** 同一合约只保留最新一条待推送的报价，丢弃中间更新。更新 ID `u` 小于或等于该合约已收到的最大更新 ID 时，丢弃该条报价。没有新报价时不重复推送，`u` 可能不连续。
+
+SBE 复用 `bbo` 模板（templateId=`1`），帧里的 `channel` 为 `futures.rpi_bbo`。SBE 仅推送双边报价。
+
+PB v1 使用 `WsEnvelope` 的 `rpi_bbo` 字段（编号 `108`），消息类型为 `BookTicker`。单边报价时，缺失一侧的价格和数量尾数不发送。
+
+##  Rpi 最佳买卖价订阅
+
+**订阅 Rpi 最佳买卖价**
+
+###  请求参数
+
+  * channel
+
+`futures.rpi_bbo`
+
+  * event
+
+`subscribe`
+
+  * params
+
+请求参数名称 | 类型 | 必选 | 描述  
+---|---|---|---  
+`payload` | `Array[String]` | 是 | 合约名称列表  
+  
+代码示例
+    
+    
+    import time
+    import json
+    
+    # pip install websocket_client
+    from websocket import create_connection
+    
+    ws = create_connection("wss://fx-ws.gateio.ws/v4/ws/usdt")
+    ws.send(json.dumps({
+        "time": int(time.time()),
+        "id": 1001,
+        "channel": "futures.rpi_bbo",
+        "event": "subscribe",
+        "payload": ["BTC_USDT", "ETH_USDT"]
+    }))
+    print(ws.recv())
+    
+
+代码示例
+    
+    
+    import time
+    import json
+    
+    # pip install websocket_client
+    from websocket import create_connection
+    
+    ws = create_connection("wss://fx-ws.gateio.ws/v4/ws/usdt", header={"timeUnit": "microsecond", "X-Gate-Size-Decimal": "1"})
+    ws.send(json.dumps({
+        "time": int(time.time()),
+        "id": 1001,
+        "channel": "futures.rpi_bbo",
+        "event": "subscribe",
+        "payload": ["BTC_USDT", "ETH_USDT"]
+    }))
+    print(ws.recv())
+    
+
+代码示例
+    
+    
+    package main
+    
+    import (
+    	"encoding/json"
+    	"fmt"
+    	"log"
+    	"time"
+    
+    	"github.com/gorilla/websocket"
+    )
+    
+    func main() {
+    	url := "wss://fx-ws.gateio.ws/v4/ws/usdt"
+    	conn, _, err := websocket.DefaultDialer.Dial(url, nil)
+    	if err != nil {
+    		log.Fatal("dial error:", err)
+    	}
+    	defer conn.Close()
+    
+    	subscribe := map[string]interface{}{
+    		"time":    time.Now().Unix(),
+    		"id":      1001,
+    		"channel": "futures.rpi_bbo",
+    		"event":   "subscribe",
+    		"payload": []string{"BTC_USDT", "ETH_USDT"},
+    	}
+    
+    	msg, err := json.Marshal(subscribe)
+    	if err != nil {
+    		log.Fatal("json marshal error:", err)
+    	}
+    
+    	err = conn.WriteMessage(websocket.TextMessage, msg)
+    	if err != nil {
+    		log.Fatal("write message error:", err)
+    	}
+    
+    	_, message, err := conn.ReadMessage()
+    	if err != nil {
+    		log.Fatal("read message error:", err)
+    	}
+    	fmt.Println(string(message))
+    }
+    
+
+代码示例
+    
+    
+    package main
+    
+    import (
+    	"encoding/json"
+    	"fmt"
+    	"log"
+    	"net/http"
+    	"time"
+    
+    	"github.com/gorilla/websocket"
+    )
+    
+    func main() {
+    	url := "wss://fx-ws.gateio.ws/v4/ws/usdt"
+    	conn, _, err := websocket.DefaultDialer.Dial(url, http.Header{"timeUnit": []string{"microsecond"}, "X-Gate-Size-Decimal": []string{"1"}})
+    	if err != nil {
+    		log.Fatal("dial error:", err)
+    	}
+    	defer conn.Close()
+    
+    	subscribe := map[string]interface{}{
+    		"time":    time.Now().Unix(),
+    		"id":      1001,
+    		"channel": "futures.rpi_bbo",
+    		"event":   "subscribe",
+    		"payload": []string{"BTC_USDT", "ETH_USDT"},
+    	}
+    
+    	msg, err := json.Marshal(subscribe)
+    	if err != nil {
+    		log.Fatal("json marshal error:", err)
+    	}
+    
+    	err = conn.WriteMessage(websocket.TextMessage, msg)
+    	if err != nil {
+    		log.Fatal("write message error:", err)
+    	}
+    
+    	_, message, err := conn.ReadMessage()
+    	if err != nil {
+    		log.Fatal("read message error:", err)
+    	}
+    	fmt.Println(string(message))
+    }
+    
+
+上面的命令返回 JSON 结构如下:
+    
+    
+    {
+      "time": 1780000000,
+      "time_ms": 1780000000050,
+      "id": 1001,
+      "channel": "futures.rpi_bbo",
+      "event": "subscribe",
+      "payload": ["BTC_USDT", "ETH_USDT"],
+      "result": {
+        "status": "success"
+      }
+    }
+    
+
+##  Rpi 最佳买卖价的推送
+
+**Rpi 最佳买卖价的推送**
+
+###  推送参数
+
+  * channel
+
+`futures.rpi_bbo`
+
+  * event
+
+`update`
+
+  * params
+
+推送参数名称 | 类型 | 描述  
+---|---|---  
+`result` | object | RPI 订单簿最佳买卖价  
+»`t` | Integer | 最佳买卖价行情生成的时间戳（以毫秒为单位）  
+»`t_us` | Integer | 同 `t` 字段，微秒精度  
+»`u` | Integer | 深度更新 ID  
+»`s` | String | 合约名称  
+»`b` | String | 最佳买方的价格  
+»`B` | String/Integer | 最佳买方的数量  
+»`a` | String | 最佳卖方的价格  
+»`A` | String/Integer | 最佳卖方的数量  
+  
+数量单位为张。默认情况下，`B` 和 `A` 为整数，小数部分会被截去。要保留小数，请在握手时设置 `X-Gate-Size-Decimal: 1`，此时数量为十进制字符串。
+
+只有单边报价时，缺失一侧的价格为 `""`。默认模式省略该侧数量字段，开启小数模式后该字段为 `""`。
+    
+    
+    {
+      "time": 1780000000,
+      "time_ms": 1780000000126,
+      "channel": "futures.rpi_bbo",
+      "event": "update",
+      "result": {
+        "t": 1780000000123,
+        "u": 48733182,
+        "s": "BTC_USDT",
+        "b": "96500.10",
+        "B": 17,
+        "a": "96500.20",
+        "A": 23
+      }
+    }
+    
+
+请求 Header `timeUnit: microsecond` 开启后，在原有字段之外追加微秒字段。
+
+`futures.rpi_bbo`
+    
+    
+    from websocket import create_connection
+    
+    ws = create_connection("wss://fx-ws.gateio.ws/v4/ws/usdt", header={"timeUnit": "microsecond", "X-Gate-Size-Decimal": "1"})
+    
+    
+    
+    {
+      "time": 1780000000,
+      "time_ms": 1780000000126,
+      "time_us": 1780000000126789,
+      "channel": "futures.rpi_bbo",
+      "event": "update",
+      "result": {
+        "t": 1780000000123,
+        "t_us": 1780000000123456,
+        "u": 48733182,
+        "s": "BTC_USDT",
+        "b": "96500.10",
+        "B": "17.25",
+        "a": "96500.20",
+        "A": "23.875"
+      }
+    }
+    
+
+请求 Header `timeUnit: microsecond` 开启后，在原有字段之外追加微秒字段。
+
+`futures.rpi_bbo`
+    
+    
+    conn, _, err := websocket.DefaultDialer.Dial(
+    	"wss://fx-ws.gateio.ws/v4/ws/usdt",
+    	http.Header{"timeUnit": []string{"microsecond"}, "X-Gate-Size-Decimal": []string{"1"}},
+    )
+    
+    
+    
+    {
+      "time": 1780000000,
+      "time_ms": 1780000000126,
+      "time_us": 1780000000126789,
+      "channel": "futures.rpi_bbo",
+      "event": "update",
+      "result": {
+        "t": 1780000000123,
+        "t_us": 1780000000123456,
+        "u": 48733182,
+        "s": "BTC_USDT",
+        "b": "96500.10",
+        "B": "17.25",
+        "a": "96500.20",
+        "A": "23.875"
+      }
+    }
+    
+
+##  Rpi 最佳买卖价的取消订阅
+
+**取消订阅指定合约的 Rpi 最佳买卖价**
+
+###  请求参数
+
+  * channel
+
+`futures.rpi_bbo`
+
+  * event
+
+`unsubscribe`
+
+  * params
+
+在原连接上发送请求，`payload` 为要取消订阅的合约名称列表。
+
+代码示例
+    
+    
+    ws.send(json.dumps({
+        "time": int(time.time()),
+        "id": 1002,
+        "channel": "futures.rpi_bbo",
+        "event": "unsubscribe",
+        "payload": ["BTC_USDT"]
+    }))
+    print(ws.recv())
+    
+
+代码示例
+    
+    
+    ws.send(json.dumps({
+        "time": int(time.time()),
+        "id": 1002,
+        "channel": "futures.rpi_bbo",
+        "event": "unsubscribe",
+        "payload": ["BTC_USDT"]
+    }))
+    print(ws.recv())
+    
+
+代码示例
+    
+    
+    err = conn.WriteJSON(map[string]interface{}{
+    	"time":    time.Now().Unix(),
+    	"id":      1002,
+    	"channel": "futures.rpi_bbo",
+    	"event":   "unsubscribe",
+    	"payload": []string{"BTC_USDT"},
+    })
+    if err != nil {
+    	log.Fatal("write message error:", err)
+    }
+    
+
+代码示例
+    
+    
+    err = conn.WriteJSON(map[string]interface{}{
+    	"time":    time.Now().Unix(),
+    	"id":      1002,
+    	"channel": "futures.rpi_bbo",
+    	"event":   "unsubscribe",
+    	"payload": []string{"BTC_USDT"},
+    })
+    if err != nil {
+    	log.Fatal("write message error:", err)
+    }
     
 
 #  K 线频道
@@ -18197,4 +18197,4 @@ OMS 3.0 连接在请求 Header `timeUnit: microsecond` 开启后，在原有字�
     }
     
 
-Last Updated: 12/29/2026, 9:33:08 AM
+Last Updated: 12/29/2026, 11:23:05 AM

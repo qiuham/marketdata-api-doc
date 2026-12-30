@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#financial-product-sol-staking-post-purchase
 anchor_id: financial-product-sol-staking-post-purchase
 api_type: API
-updated_at: 2026-12-29 19:05:50.887297
+updated_at: 2026-12-30 19:04:30.571118
 ---
 
 # POST / Purchase

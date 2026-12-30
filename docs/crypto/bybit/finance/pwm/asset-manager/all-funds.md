@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/pwm/asset-manager/all-funds
 api_type: REST
-updated_at: 2026-12-29 18:57:36.923216
+updated_at: 2026-12-30 18:56:19.045132
 ---
 
 # Get All Funds

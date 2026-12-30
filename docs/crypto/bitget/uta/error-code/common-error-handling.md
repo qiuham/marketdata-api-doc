@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/error-code/common-error-handling
 api_type: Error Code
-updated_at: 2026-12-29 19:08:00.767886
+updated_at: 2026-12-30 19:06:41.019979
 ---
 
 # Common Error Handling

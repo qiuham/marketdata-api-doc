@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/market/adl-alert
 api_type: Market Data
-updated_at: 2026-12-29 18:57:52.431214
+updated_at: 2026-12-30 18:56:34.859592
 ---
 
 # Get ADL Alert

@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/cfd-trade
 api_type: REST
-updated_at: 2026-12-29 19:08:32.174134
+updated_at: 2026-12-30 19:07:12.457678
 ---
 
 # CFD Trade
@@ -94,9 +94,9 @@ Operation ID: `cfdTradeModifyOrder`
 | 字段 | 类型 | 必填 | 说明 |
 |---|---|---|---|
 | orderId | string | 是 | Order ID |
-| price | string |  | Order price<br/>Required when `orderType=limit` |
-| takeProfit | string |  | Take-profit price |
-| stopLoss | string |  | Stop-loss price |
+| price | string |  | Order price<br/>Required when `orderType=limit`<br/>If not passed, the existing order price will be cleared |
+| takeProfit | string |  | Take-profit price<br/>If not passed, the existing take-profit price will be cleared |
+| stopLoss | string |  | Stop-loss price<br/>If not passed, the existing stop-loss price will be cleared |
 
 ```json
 {
@@ -564,9 +564,9 @@ Operation ID: `cfdTradeModifyOrder`
 | 字段 | 类型 | 必填 | 说明 |
 |---|---|---|---|
 | orderId | string | 是 | 订单 ID |
-| price | string |  | 委托价格<br/>`orderType=limit` 时必填 |
-| takeProfit | string |  | 止盈价格 |
-| stopLoss | string |  | 止损价格 |
+| price | string |  | 委托价格<br/>`orderType=limit` 时必填<br/>不传则清空原有委托价格 |
+| takeProfit | string |  | 止盈价格<br/>不传则清空原有止盈价格 |
+| stopLoss | string |  | 止损价格<br/>不传则清空原有止损价格 |
 
 ```json
 {

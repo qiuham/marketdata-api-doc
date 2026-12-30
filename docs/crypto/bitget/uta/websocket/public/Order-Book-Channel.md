@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/websocket/public/Order-Book-Channel
 api_type: WebSocket
-updated_at: 2026-12-29 19:08:23.088463
+updated_at: 2026-12-30 19:07:03.673708
 ---
 
 # Depth Channel
@@ -36,9 +36,10 @@ Futures
 
 The serial number of the previous push `pseq` :
 - Under normal circumstances, the serial numbers pushed by the depth channel are incremental, meaning that the `seq` value received in a push sequence is always greater than the `pseq`.
-- In cases such as system releases or service restarts, the serial numbers may be reset. At this time, users will most likely receive a push message with `pseq=0`. After the reset, all subsequent messages will continue to be ordered normally.
-- The seq of the previous update incremental message must be equal to the pseq of the following update incremental message.
-- The seq of update incremental messages should be increasing, except during symbol maintenance.
+- The `pseq` of a `snapshot` message is always `0` (true for the snapshot on first subscription, reconnection and system upgrade), which is expected and should not be treated as packet loss.
+- When services restart (e.g. system upgrade), the serial numbers may be reset and `seq` may roll back or jump. If a new `snapshot` is received, rebuild your local data based on it; if no `snapshot` is received, you can keep merging the increments without re-subscribing, as long as the `pseq` of an `update` message is contiguous with the `seq` of the previous message.
+- The seq of the previous update incremental message must be equal to the pseq of the following update incremental message; if they do not match, packets have been lost and you need to re-subscribe to obtain a `snapshot`.
+- The seq of update incremental messages should be increasing, except during symbol maintenance or after a serial number reset.
 - After receiving a snapshot (full snapshot), the `pseq` of the first update incremental message received after it is always equal to the `seq` of the snapshot, i.e. `first_update.pseq == snapshot.seq`.
 
 <div className="api-aligning">
@@ -190,9 +191,10 @@ The serial number of the previous push `pseq` :
 
 上次推送序列号 `pseq` :
 - 正常情况下，深度频道推送的序列号是增长的，即在一个推送序列里接收到的`seq`值总是大于`pseq`。
-- 在系统发布等服务重启的情况下，序列号可能会被重置。此时用户大概率会收到一个 `pseq=0`的推送消息。重置后，所有后续消息将继续按正常顺序排序。
-- update增量消息前一条的seq一定等于后一条的pseq
-- update增量消息的seq在除币对维护的情况是递增的
+- `snapshot` 消息的 `pseq` 固定为 `0`（首次订阅、重连以及系统升级后的快照均如此），属正常现象，不应据此判断丢包。
+- 当服务重启（如系统升级）时，序列号可能被重置，`seq` 会出现回退或跳变。若收到了新的 `snapshot`，请以该 `snapshot` 为准重建本地数据；若没有收到 `snapshot`，只要 `update` 的 `pseq` 能与上一条消息的 `seq` 衔接，就可直接继续合并增量，无需重新订阅。
+- update增量消息前一条的seq一定等于后一条的pseq；若接不上则说明发生了丢包，需重新订阅获取 `snapshot`
+- update增量消息的seq在除币对维护、序列号重置的情况外是递增的
 - 接收snapshot全量快照后的第一条update增量数据，其`pseq`一定等于snapshot的`seq`，即 `first_update.pseq == snapshot.seq`
 
 <div className="api-aligning">

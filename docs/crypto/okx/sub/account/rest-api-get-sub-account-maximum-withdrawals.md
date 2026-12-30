@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#sub-account-rest-api-get-sub-account-maximum-withdrawals
 anchor_id: sub-account-rest-api-get-sub-account-maximum-withdrawals
 api_type: REST
-updated_at: 2026-12-29 19:05:50.321083
+updated_at: 2026-12-30 19:04:30.031541
 ---
 
 # Get sub-account maximum withdrawals

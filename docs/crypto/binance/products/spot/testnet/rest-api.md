@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/testnet/rest-api
 api_type: Guide
-updated_at: 2026-12-29 18:38:37.696331
+updated_at: 2026-12-30 18:37:09.101089
 ---
 
 # Public Rest API for Binance SPOT Testnet

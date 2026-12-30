@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/market/iv
 api_type: Market Data
-updated_at: 2026-12-29 18:57:56.652878
+updated_at: 2026-12-30 18:56:39.017550
 ---
 
 # Get Historical Volatility

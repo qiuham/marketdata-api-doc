@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/session-management/private-get_cancel_on_disconnect
 api_type: JSON-RPC
-updated_at: 2026-12-29 19:06:55.290280
+updated_at: 2026-12-30 19:05:36.731682
 ---
 
 # private/get_cancel_on_disconnect

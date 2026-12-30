@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/isolated-margin
 api_type: REST
-updated_at: 2026-12-29 19:03:28.223886
+updated_at: 2026-12-30 19:02:09.147709
 ---
 
 # Isolated-Margin
@@ -1982,37 +1982,6 @@ Code samples
 
 #  Schemas
 
-##  UniLoan
-
-Borrowing
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-currency | string | Optional | readOnly: true | Currency  
-currency_pair | string | Optional | readOnly: true | Currency pair  
-amount | string | Optional | readOnly: true | Amount to Repay  
-type | string | Optional | readOnly: true | Loan type: platform borrowing - platform, margin borrowing - margin  
-create_time | integer(int64) | Optional | readOnly: true | Created time  
-update_time | integer(int64) | Optional | readOnly: true | Last Update Time  
-      
-    
-    {
-      "currency": "string",
-      "currency_pair": "string",
-      "amount": "string",
-      "type": "string",
-      "create_time": 0,
-      "update_time": 0
-    }
-    
-    
-
 ##  FundingAccount
 
 Type | Constraints  
@@ -2065,6 +2034,92 @@ amount | string | Optional |  | Max transferable amount
     
     
 
+##  UniLoanInterestRecord
+
+Interest Deduction Record
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+currency | string | Optional | readOnly: true | Currency name  
+currency_pair | string | Optional | readOnly: true | Currency pair  
+actual_rate | string | Optional | readOnly: true | Actual Rate  
+interest | string | Optional | readOnly: true | Interest  
+status | integer | Optional | readOnly: true | Status: 0 - fail, 1 - success  
+type | string | Optional | readOnly: true | Loan Type margin: margin borrowing  
+create_time | integer(int64) | Optional | readOnly: true | Created time  
+      
+    
+    {
+      "currency": "string",
+      "currency_pair": "string",
+      "actual_rate": "string",
+      "interest": "string",
+      "status": 0,
+      "type": "string",
+      "create_time": 0
+    }
+    
+    
+
+##  EstimateRate
+
+Estimate current hourly lending rates, returned by currency
+
+Type | Constraints  
+---|---  
+object |   
+  
+**additionalProperties**
+
+Type | Constraints  
+---|---  
+string |   
+      
+    
+    {
+      "property1": "string",
+      "property2": "string"
+    }
+    
+    
+
+##  UniLoan
+
+Borrowing
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+currency | string | Optional | readOnly: true | Currency  
+currency_pair | string | Optional | readOnly: true | Currency pair  
+amount | string | Optional | readOnly: true | Amount to Repay  
+type | string | Optional | readOnly: true | Loan type: platform borrowing - platform, margin borrowing - margin  
+create_time | integer(int64) | Optional | readOnly: true | Created time  
+update_time | integer(int64) | Optional | readOnly: true | Last Update Time  
+      
+    
+    {
+      "currency": "string",
+      "currency_pair": "string",
+      "amount": "string",
+      "type": "string",
+      "create_time": 0,
+      "update_time": 0
+    }
+    
+    
+
 ##  MarginMarketLeverage
 
 Market leverage settings
@@ -2084,6 +2139,35 @@ leverage | string | Required |  | Leverage multiplier
     {
       "currency_pair": "string",
       "leverage": "string"
+    }
+    
+    
+
+##  CreateUniLoan
+
+Borrow or repay
+
+Type | Constraints  
+---|---  
+object | required: ["currency_pair","currency","amount","type"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+currency | string | Required |  | Currency  
+type | string | Required | enum: ["borrow","repay"] | Loan Type margin: margin borrowing  
+amount | string | Required |  | Borrow or repayment amount  
+repaid_all | boolean | Optional |  | Full repayment. For repayment operations only. When `true`, overrides `amount` and repays the full amount  
+currency_pair | string | Required |  | Currency pair  
+      
+    
+    {
+      "currency": "string",
+      "type": "borrow",
+      "amount": "string",
+      "repaid_all": true,
+      "currency_pair": "string"
     }
     
     
@@ -2121,53 +2205,6 @@ type | string | Optional |  | Account book type. Please refer to [account book t
     
     
 
-##  EstimateRate
-
-Estimate current hourly lending rates, returned by currency
-
-Type | Constraints  
----|---  
-object |   
-  
-**additionalProperties**
-
-Type | Constraints  
----|---  
-string |   
-      
-    
-    {
-      "property1": "string",
-      "property2": "string"
-    }
-    
-    
-
-##  MaxUniBorrowable
-
-MaxUniBorrowable
-
-Type | Constraints  
----|---  
-object | required: ["currency","borrowable"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-currency | string | Required | readOnly: true | Currency  
-currency_pair | string | Optional | readOnly: true | Currency pair  
-borrowable | string | Required | readOnly: true | Maximum borrowable  
-      
-    
-    {
-      "currency": "string",
-      "currency_pair": "string",
-      "borrowable": "string"
-    }
-    
-    
-
 ##  MarginLeverageTier
 
 Market gradient information
@@ -2189,68 +2226,6 @@ leverage | string | Optional |  | the maximum permissible leverage given to the 
       "upper_limit": "string",
       "mmr": "string",
       "leverage": "string"
-    }
-    
-    
-
-##  CreateUniLoan
-
-Borrow or repay
-
-Type | Constraints  
----|---  
-object | required: ["currency_pair","currency","amount","type"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-currency | string | Required |  | Currency  
-type | string | Required | enum: ["borrow","repay"] | Loan Type margin: margin borrowing  
-amount | string | Required |  | Borrow or repayment amount  
-repaid_all | boolean | Optional |  | Full repayment. For repayment operations only. When `true`, overrides `amount` and repays the full amount  
-currency_pair | string | Required |  | Currency pair  
-      
-    
-    {
-      "currency": "string",
-      "type": "borrow",
-      "amount": "string",
-      "repaid_all": true,
-      "currency_pair": "string"
-    }
-    
-    
-
-##  UniLoanInterestRecord
-
-Interest Deduction Record
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-currency | string | Optional | readOnly: true | Currency name  
-currency_pair | string | Optional | readOnly: true | Currency pair  
-actual_rate | string | Optional | readOnly: true | Actual Rate  
-interest | string | Optional | readOnly: true | Interest  
-status | integer | Optional | readOnly: true | Status: 0 - fail, 1 - success  
-type | string | Optional | readOnly: true | Loan Type margin: margin borrowing  
-create_time | integer(int64) | Optional | readOnly: true | Created time  
-      
-    
-    {
-      "currency": "string",
-      "currency_pair": "string",
-      "actual_rate": "string",
-      "interest": "string",
-      "status": 0,
-      "type": "string",
-      "create_time": 0
     }
     
     
@@ -2320,35 +2295,6 @@ interest | string | Optional |  | Unpaid interest
     
     
 
-##  UniLoanRecord
-
-Borrowing Records
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-type | string | Optional | readOnly: true | Type: `borrow` \- borrow, `repay` \- repay  
-currency_pair | string | Optional | readOnly: true | Currency pair  
-currency | string | Optional | readOnly: true | Currency  
-amount | string | Optional | readOnly: true | Borrow or repayment amount  
-create_time | integer(int64) | Optional | readOnly: true | Created time  
-      
-    
-    {
-      "type": "string",
-      "currency_pair": "string",
-      "currency": "string",
-      "amount": "string",
-      "create_time": 0
-    }
-    
-    
-
 ##  UniCurrencyPair
 
 Currency pair of the loan
@@ -2379,4 +2325,58 @@ delisted_time | number(int64) | Optional |  | Delisting Time
       "leverage": "string",
       "status": "string",
       "delisted_time": 0
+    }
+    
+    
+
+##  UniLoanRecord
+
+Borrowing Records
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+type | string | Optional | readOnly: true | Type: `borrow` \- borrow, `repay` \- repay  
+currency_pair | string | Optional | readOnly: true | Currency pair  
+currency | string | Optional | readOnly: true | Currency  
+amount | string | Optional | readOnly: true | Borrow or repayment amount  
+create_time | integer(int64) | Optional | readOnly: true | Created time  
+      
+    
+    {
+      "type": "string",
+      "currency_pair": "string",
+      "currency": "string",
+      "amount": "string",
+      "create_time": 0
+    }
+    
+    
+
+##  MaxUniBorrowable
+
+MaxUniBorrowable
+
+Type | Constraints  
+---|---  
+object | required: ["currency","borrowable"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+currency | string | Required | readOnly: true | Currency  
+currency_pair | string | Optional | readOnly: true | Currency pair  
+borrowable | string | Required | readOnly: true | Maximum borrowable  
+      
+    
+    {
+      "currency": "string",
+      "currency_pair": "string",
+      "borrowable": "string"
     }

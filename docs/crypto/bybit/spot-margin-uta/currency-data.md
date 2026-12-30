@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/spot-margin-uta/currency-data
 api_type: REST
-updated_at: 2026-12-29 18:58:44.504673
+updated_at: 2026-12-30 18:57:27.399513
 ---
 
 # Get Currency Data

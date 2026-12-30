@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/fiat-convert/query-coin-list
 api_type: REST
-updated_at: 2026-12-29 18:56:43.975941
+updated_at: 2026-12-30 18:55:23.934942
 ---
 
 # Get Trading Pair List

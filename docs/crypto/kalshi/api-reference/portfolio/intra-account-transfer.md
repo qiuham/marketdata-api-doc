@@ -10,12 +10,12 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/portfolio/intra-account-transfer'
-updated_at: 2026-12-29
+updated_at: 2026-12-30
 ---
 
 # Intra Account Transfer
 
-> Transfers your funds between exchange shards, or between your Predictions and Perps accounts. Transfers between the Predictions and Perps accounts are not available to FCM members or self-clearing members.
+> Transfers your funds between exchange shards, or between your Predictions and Perps accounts. Eligible self-clearing members can transfer whole cents between Predictions shard 0 and their USD futures settlement balance. Use the primary account on both sides and specify the amount in centicents, in multiples of 100.
 
 Subaccount-restricted API keys can only transfer between `event_contract` exchange indices, with `source_subaccount` and `destination_subaccount` both set to the key's subaccount.
 
@@ -36,7 +36,7 @@ Naming a numbered subaccount requires the Advanced API tier or above; on the Bas
 openapi: 3.0.0
 info:
   title: Kalshi Trade API Manual Endpoints
-  version: 3.42.0
+  version: 3.43.0
   description: >-
     Manually defined OpenAPI spec for endpoints being migrated to spec-first
     approach
@@ -93,9 +93,10 @@ paths:
       summary: Intra Account Transfer
       description: >
         Transfers your funds between exchange shards, or between your
-        Predictions and Perps accounts. Transfers between the Predictions and
-        Perps accounts are not available to FCM members or self-clearing
-        members.
+        Predictions and Perps accounts. Eligible self-clearing members can
+        transfer whole cents between Predictions shard 0 and their USD futures
+        settlement balance. Use the primary account on both sides and specify
+        the amount in centicents, in multiples of 100.
 
 
         Subaccount-restricted API keys can only transfer between

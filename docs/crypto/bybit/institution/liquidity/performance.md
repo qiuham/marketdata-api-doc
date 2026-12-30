@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/institution/liquidity/performance
 api_type: REST
-updated_at: 2026-12-29 18:57:52.318720
+updated_at: 2026-12-30 18:56:34.763869
 ---
 
 # Get Hourly Liquidity Performance

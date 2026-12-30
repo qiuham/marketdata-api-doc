@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/fiat-convert/confirm-quote
 api_type: REST
-updated_at: 2026-12-29 18:56:43.922683
+updated_at: 2026-12-30 18:55:23.880175
 ---
 
 # Confirm a Quote

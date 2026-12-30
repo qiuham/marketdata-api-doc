@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/perps_openapi.yaml'
-updated_at: 2026-12-29
+updated_at: 2026-12-30
 ---
 
 # perps_openapi.yaml
@@ -198,6 +198,7 @@ paths:
           kalshiAccessSignature: []
           kalshiAccessTimestamp: []
       parameters:
+        - $ref: '#/components/parameters/MarginAccountInstrument'
         - name: subtrader_id
           in: query
           required: false
@@ -241,6 +242,8 @@ paths:
       operationId: UpdateFCMSubtraderRiskControls
       summary: Update FCM Subtrader Risk Controls
       description: Sets the initial margin cap for an FCM member's subtrader on the margined exchange.
+      parameters:
+        - $ref: '#/components/parameters/MarginAccountInstrument'
       tags:
         - fcm
       security:
@@ -281,6 +284,7 @@ paths:
           kalshiAccessSignature: []
           kalshiAccessTimestamp: []
       parameters:
+        - $ref: '#/components/parameters/MarginAccountInstrument'
         - name: subtrader_id
           in: query
           required: true
@@ -442,6 +446,8 @@ paths:
         above the current Kalshi-set limit is rejected with a 400 naming that ceiling — a larger
         value would never govern. Lowering the limit cancels resting orders until the account is
         back within it, exactly like an administrative lowering.
+      parameters:
+        - $ref: '#/components/parameters/MarginAccountInstrument'
       tags:
         - fcm
       security:
@@ -477,6 +483,8 @@ paths:
         margined exchange. Any limit Kalshi administration has set on the account remains in
         force; clearing the member-set value never cancels resting orders, since it can only
         raise the effective limit.
+      parameters:
+        - $ref: '#/components/parameters/MarginAccountInstrument'
       tags:
         - fcm
       security:
@@ -511,6 +519,8 @@ paths:
           <Note>
           **Rate limit:** 200 tokens per request. See `GET /trade-api/v2/account/endpoint_costs` for current non-default endpoint costs.
           </Note>
+      parameters:
+        - $ref: '#/components/parameters/MarginAccountInstrument'
       tags:
         - fcm
       security:
@@ -545,6 +555,8 @@ paths:
         cancels no order. A cap of zero refuses all new risk. A 500 or a timeout does not say
         whether the cap was set, and Kalshi does not resend the request: read the cap back, and send
         it again only if you still want to replace the value it returns.
+      parameters:
+        - $ref: '#/components/parameters/MarginAccountInstrument'
       tags:
         - fcm
       security:
@@ -586,6 +598,8 @@ paths:
         Orders are then checked as if the account had no cap, and no order is cancelled. A 500 or a
         timeout does not say whether the cap was cleared: read the cap back before sending the
         request again, since a second delete also clears a cap set in between.
+      parameters:
+        - $ref: '#/components/parameters/MarginAccountInstrument'
       tags:
         - fcm
       security:
@@ -1390,6 +1404,8 @@ paths:
         account-level limit covers the whole omnibus account: exposure across all client accounts
         is aggregated against it.
         The per-market limit map omits finalized markets and includes temporarily inactive markets with a limit.
+      parameters:
+        - $ref: '#/components/parameters/MarginAccountInstrument'
       tags:
         - risk
       security:
@@ -1431,6 +1447,13 @@ paths:
           kalshiAccessTimestamp: []
         - kalshiOauthAccessToken: []
       parameters:
+        - name: instrument_type
+          in: query
+          required: false
+          description: Instrument for cash, positions, and margin. Defaults to futures.
+          schema:
+            $ref: '#/components/schemas/InstrumentType'
+          x-go-type-skip-optional-pointer: true
         - name: compute_available_balance
           in: query
           required: false
@@ -1723,7 +1746,7 @@ paths:
     post:
       operationId: IntraExchangeInstanceTransfer
       summary: Intra Account Transfer
-      description: "Endpoint for transferring funds between your Predictions and Perps accounts. It is not available to FCM members or self-clearing members. Transfers out of the margin balance are refused with HTTP 403 and error code `permission_denied` (details: `margin withdrawals are temporarily disabled during settlement and funding`) from shortly before each scheduled settlement or funding run until that run has been processed, and around a cash corporate action: from shortly before its scheduled execution time, including while it is still awaiting approval, until it has been processed and the obligations it creates are no longer outstanding. The details text is the same in each case. Retry with a backoff until the transfer is accepted."
+      description: "Endpoint for transferring funds between your Predictions and Perps accounts. Eligible self-clearing members can transfer whole cents between Predictions shard 0 and their USD futures settlement balance. Use the primary account on both sides and specify the amount in centicents, in multiples of 100. Transfers out of the margin balance are refused with HTTP 403 and error code `permission_denied` (details: `margin withdrawals are temporarily disabled during settlement and funding`) from shortly before each scheduled settlement or funding run until that run has been processed, and around a cash corporate action: from shortly before its scheduled execution time, including while it is still awaiting approval, until it has been processed and the obligations it creates are no longer outstanding. The details text is the same in each case. Retry with a backoff until the transfer is accepted."
       tags:
         - portfolio
       security:
@@ -1759,6 +1782,8 @@ paths:
       operationId: CreateMarginSubaccount
       summary: Create Subaccount
       description: 'Creates a new subaccount for the authenticated user in the margin exchange. This endpoint is available on the Advanced API tier and above; on the Basic tier it returns 403 with code `subaccount_creation_requires_advanced_api_usage_level`. The demo environment does not enforce the tier requirement. Subaccounts are numbered sequentially starting from 1. Maximum 63 numbered subaccounts per user (64 including the primary account).'
+      parameters:
+        - $ref: '#/components/parameters/MarginAccountInstrument'
       tags:
         - portfolio
       security:
@@ -5191,6 +5216,14 @@ components:
       description: Identifier of a specific exit trigger, as returned by the list endpoint.
       schema:
         type: string
+    MarginAccountInstrument:
+      name: instrument_type
+      in: query
+      required: false
+      description: Select the futures account (default) or the swaps account.
+      schema:
+        $ref: '#/components/schemas/InstrumentType'
+      x-go-type-skip-optional-pointer: true
     InstrumentTypeQuery:
       name: instrument_type
       in: query

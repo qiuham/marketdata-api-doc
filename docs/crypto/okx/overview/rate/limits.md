@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#overview-rate-limits
 anchor_id: overview-rate-limits
 api_type: API
-updated_at: 2026-12-29 19:05:38.305970
+updated_at: 2026-12-30 19:04:17.684033
 ---
 
 # Rate Limits

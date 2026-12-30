@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/crossexprediction
 api_type: Trading
-updated_at: 2026-12-29 19:03:17.317789
+updated_at: 2026-12-30 19:02:00.101936
 ---
 
 # CrossExPrediction
@@ -1562,119 +1562,6 @@ create_time | integer(int64) | Optional |  | Creation time in milliseconds
     
     
 
-##  CrossexOrderActionResponse
-
-CrossexOrderActionResponse
-
-Type | Constraints  
----|---  
-object | required: ["order_id","text"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-order_id | string | Required |  | Order ID  
-text | string | Required |  | User-defined Order ID  
-      
-    
-    {
-      "order_id": "string",
-      "text": "string"
-    }
-    
-    
-
-##  CrossexPredictionTransaction
-
-CrossexPredictionTransaction
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-user_id | integer(int64) | Optional |  | User ID  
-transaction_id | integer(int64) | Optional |  | Trade ID  
-order_id | integer(int64) | Optional |  | Order ID  
-text | string | Optional |  | User-defined Order ID  
-exchange_type | string | Optional |  | Exchange  
-symbol | string | Optional |  | Market symbol  
-outcome | string | Optional |  | Outcome  
-side | string | Optional |  | Buy/Sell Direction  
-qty | string | Optional |  | Number of shares filled  
-price | string | Optional |  | Fill Price  
-fee_coin | string | Optional |  | Fee currency  
-fee | string | Optional |  | Fee  
-fee_rate | string | Optional |  | Fee Rate  
-match_role | string | Optional |  | Liquidity role (MAKER or TAKER)  
-rpnl | string | Optional |  | Realized PnL  
-create_time | integer(int64) | Optional |  | Trade time in milliseconds  
-      
-    
-    {
-      "user_id": 0,
-      "transaction_id": 0,
-      "order_id": 0,
-      "text": "string",
-      "exchange_type": "string",
-      "symbol": "string",
-      "outcome": "string",
-      "side": "string",
-      "qty": "string",
-      "price": "string",
-      "fee_coin": "string",
-      "fee": "string",
-      "fee_rate": "string",
-      "match_role": "string",
-      "rpnl": "string",
-      "create_time": 0
-    }
-    
-    
-
-##  CrossexPredictionOrderRequest
-
-CrossexPredictionOrderRequest
-
-Type | Constraints  
----|---  
-object | required: ["symbol","outcome","side","time_in_force"]  
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-symbol | string | Required |  | Market symbol returned by the prediction market trading rules endpoint.  
-outcome | string | Required | enum: ["YES","NO"] | Outcome. YES and NO correspond to yes_outcome and no_outcome in the trading rules, respectively.  
-side | string | Required | enum: ["BUY","SELL"] | Order side. BUY to buy or SELL to sell.  
-type | string | Optional | enum: ["LIMIT","MARKET"]  
-default: "LIMIT" | Order type. LIMIT for a limit order or MARKET for a market order.  
-time_in_force | string | Required | enum: ["GTC","POC","IOC","FOK"] | Limit orders support GTC (good till canceled) and POC (post only). Market orders support IOC (immediate or cancel) and FOK (fill or kill).  
-qty | string | Optional |  | Number of shares. Required for limit orders and market sells. Must be greater than 0, at most 1,000,000, and comply with min_size and lot_size. Ignored for market buys.  
-quote_qty | string | Optional |  | USDC amount required for market buys. Must not exceed 1,000,000 and must remain positive after truncation to one decimal place.  
-price | string | Optional |  | Limit price per share. Required for limit orders. Must be greater than 0, less than 1, and a multiple of tick_size. Ignored for market orders.  
-text | string | Optional | maxLength: 64  
-pattern: "^[a-zA-Z0-9_-]*$" | Client order ID. Use only ASCII letters, digits, underscores, and hyphens. Leave blank to use the system order ID.  
-      
-    
-    {
-      "symbol": "string",
-      "outcome": "YES",
-      "side": "BUY",
-      "type": "LIMIT",
-      "time_in_force": "GTC",
-      "qty": "string",
-      "quote_qty": "string",
-      "price": "string",
-      "text": "string"
-    }
-    
-    
-
 ##  CrossexPredictionOrder
 
 CrossexPredictionOrder
@@ -1742,6 +1629,54 @@ update_time | integer(int64) | Optional |  | Last update time in milliseconds
     
     
 
+##  CrossexFundAccount
+
+CrossexFundAccount
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+user_id | integer(int64) | Optional |  | User ID  
+assets | array | Optional |  |   
+create_time | integer(int64) | Optional |  | Creation time in milliseconds  
+update_time | integer(int64) | Optional |  | Last update time in milliseconds  
+  
+**assets**
+
+Type | Constraints  
+---|---  
+array |   
+  
+**assets / items**
+
+CrossexFundAsset
+
+Type | Constraints  
+---|---  
+CrossexFundAsset |   
+      
+    
+    {
+      "user_id": 0,
+      "assets": [
+        {
+          "user_id": 0,
+          "coin": "string",
+          "available_balance": "string",
+          "balance": "string"
+        }
+      ],
+      "create_time": 0,
+      "update_time": 0
+    }
+    
+    
+
 ##  CrossexPredictionPositionHistory
 
 CrossexPredictionPositionHistory
@@ -1787,54 +1722,6 @@ closed_value | string | Optional |  | Value of shares closed in this transaction
       "create_time": 0,
       "update_time": 0,
       "closed_value": "string"
-    }
-    
-    
-
-##  CrossexFundAccount
-
-CrossexFundAccount
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-user_id | integer(int64) | Optional |  | User ID  
-assets | array | Optional |  |   
-create_time | integer(int64) | Optional |  | Creation time in milliseconds  
-update_time | integer(int64) | Optional |  | Last update time in milliseconds  
-  
-**assets**
-
-Type | Constraints  
----|---  
-array |   
-  
-**assets / items**
-
-CrossexFundAsset
-
-Type | Constraints  
----|---  
-CrossexFundAsset |   
-      
-    
-    {
-      "user_id": 0,
-      "assets": [
-        {
-          "user_id": 0,
-          "coin": "string",
-          "available_balance": "string",
-          "balance": "string"
-        }
-      ],
-      "create_time": 0,
-      "update_time": 0
     }
     
     
@@ -1980,4 +1867,117 @@ update_time | integer(int64) | Optional |  | Last update time in milliseconds
       "closed_value": "string",
       "create_time": 0,
       "update_time": 0
+    }
+    
+    
+
+##  CrossexOrderActionResponse
+
+CrossexOrderActionResponse
+
+Type | Constraints  
+---|---  
+object | required: ["order_id","text"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+order_id | string | Required |  | Order ID  
+text | string | Required |  | User-defined Order ID  
+      
+    
+    {
+      "order_id": "string",
+      "text": "string"
+    }
+    
+    
+
+##  CrossexPredictionOrderRequest
+
+CrossexPredictionOrderRequest
+
+Type | Constraints  
+---|---  
+object | required: ["symbol","outcome","side","time_in_force"]  
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+symbol | string | Required |  | Market symbol returned by the prediction market trading rules endpoint.  
+outcome | string | Required | enum: ["YES","NO"] | Outcome. YES and NO correspond to yes_outcome and no_outcome in the trading rules, respectively.  
+side | string | Required | enum: ["BUY","SELL"] | Order side. BUY to buy or SELL to sell.  
+type | string | Optional | enum: ["LIMIT","MARKET"]  
+default: "LIMIT" | Order type. LIMIT for a limit order or MARKET for a market order.  
+time_in_force | string | Required | enum: ["GTC","POC","IOC","FOK"] | Limit orders support GTC (good till canceled) and POC (post only). Market orders support IOC (immediate or cancel) and FOK (fill or kill).  
+qty | string | Optional |  | Number of shares. Required for limit orders and market sells. Must be greater than 0, at most 1,000,000, and comply with min_size and lot_size. Ignored for market buys.  
+quote_qty | string | Optional |  | USDC amount required for market buys. Must not exceed 1,000,000 and must remain positive after truncation to one decimal place.  
+price | string | Optional |  | Limit price per share. Required for limit orders. Must be greater than 0, less than 1, and a multiple of tick_size. Ignored for market orders.  
+text | string | Optional | maxLength: 64  
+pattern: "^[a-zA-Z0-9_-]*$" | Client order ID. Use only ASCII letters, digits, underscores, and hyphens. Leave blank to use the system order ID.  
+      
+    
+    {
+      "symbol": "string",
+      "outcome": "YES",
+      "side": "BUY",
+      "type": "LIMIT",
+      "time_in_force": "GTC",
+      "qty": "string",
+      "quote_qty": "string",
+      "price": "string",
+      "text": "string"
+    }
+    
+    
+
+##  CrossexPredictionTransaction
+
+CrossexPredictionTransaction
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+user_id | integer(int64) | Optional |  | User ID  
+transaction_id | integer(int64) | Optional |  | Trade ID  
+order_id | integer(int64) | Optional |  | Order ID  
+text | string | Optional |  | User-defined Order ID  
+exchange_type | string | Optional |  | Exchange  
+symbol | string | Optional |  | Market symbol  
+outcome | string | Optional |  | Outcome  
+side | string | Optional |  | Buy/Sell Direction  
+qty | string | Optional |  | Number of shares filled  
+price | string | Optional |  | Fill Price  
+fee_coin | string | Optional |  | Fee currency  
+fee | string | Optional |  | Fee  
+fee_rate | string | Optional |  | Fee Rate  
+match_role | string | Optional |  | Liquidity role (MAKER or TAKER)  
+rpnl | string | Optional |  | Realized PnL  
+create_time | integer(int64) | Optional |  | Trade time in milliseconds  
+      
+    
+    {
+      "user_id": 0,
+      "transaction_id": 0,
+      "order_id": 0,
+      "text": "string",
+      "exchange_type": "string",
+      "symbol": "string",
+      "outcome": "string",
+      "side": "string",
+      "qty": "string",
+      "price": "string",
+      "fee_coin": "string",
+      "fee": "string",
+      "fee_rate": "string",
+      "match_role": "string",
+      "rpnl": "string",
+      "create_time": 0
     }

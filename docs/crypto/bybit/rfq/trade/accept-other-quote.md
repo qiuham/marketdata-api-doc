@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/rfq/trade/accept-other-quote
 api_type: Trading
-updated_at: 2026-12-29 18:58:32.520886
+updated_at: 2026-12-30 18:57:14.937338
 ---
 
 # Accept non-LP Quote

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/earn/easy-onchain/coupons
 api_type: REST
-updated_at: 2026-12-29 18:57:31.799820
+updated_at: 2026-12-30 18:56:13.707281
 ---
 
 # Get Coupon List

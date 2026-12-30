@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/error-code/restapi
 api_type: Error Code
-updated_at: 2026-12-29 19:08:01.414702
+updated_at: 2026-12-30 19:06:41.488157
 ---
 
 # REST API Error Code
@@ -10,6 +10,9 @@ updated_at: 2026-12-29 19:08:01.414702
 | Error Code | Description                                                                                                                                                 |
 |------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | [429](./common-error-handling#err-429)        | Too Many Requests                                                                                                                                           |
+| 12026      | Network error. Your quotation request has failed. Please try again later.                                                                                   |
+| 13020      | Account reconciliation verification failed                                                                                                                  |
+| 22068      | The account does not support union margin                                                                                                                   |
 | 25000      | System error, please try again later                                                                                                                        |
 | 25001      | Operation timed out                                                                                                                                         |
 | 25002      | Unsupported operation                                                                                                                                       |
@@ -34,9 +37,13 @@ updated_at: 2026-12-29 19:08:01.414702
 | [25110](./common-error-handling#err-25110)      | This coin is not supported for deposits into the unified account                                                                                            |
 | 25113      | There are cancellation orders in progress.                                                                                                                  |
 | 25114      | There are modification orders in progress.                                                                                                                  |
+| 25115      | The data is not exist{0}                                                                                                                                    |
 | 25116      | Exceeded the currency lending account limit                                                                                                                 |
+| 25128      | Migration not allowed for non-whitelisted users                                                                                                             |
 | [25150](./common-error-handling#err-25150)      | The leverage for this contract cannot exceed {0}x. Please adjust your leverage.                                        |
 | [25153](./common-error-handling#err-25153)      | Due to risk control restrictions, your current maximum position size has exceeded the limit. Please cancel orders and reduce positions, then try again later. |
+| 25154      | Due to risk control restrictions, your current maximum position size has exceeded the parent-child account limit. Please cancel orders and reduce positions, then try again later. |
+| 25156      | In one-way position mode, the order type must also be the one-way position type.                                                                            |
 | 25200      | {0} validation error                                                                                                                                        |
 | 25201      | Currency does not exist                                                                                                                                     |
 | 25202      | Insufficient balance                                                                                                                                        |
@@ -147,7 +154,12 @@ updated_at: 2026-12-29 19:08:01.414702
 | 25655      | {0} trading price cannot be lower than the bankruptcy price of {1} {2}                                                                                      |
 | 25657      | Manual borrowing requires switching to manual repayment mode                                                                                                |
 | 25659 | Switching the repayment mode is not supported while there are active fixed-term crypto-borrowing orders |
+| 25661      | The number of sub-accounts bound to the ins-loan risk unit has exceeded the limit.                                                                          |
+| 25812      | Investment amount is less than the minimum required {0}                                                                                                     |
+| 41121      | Abnormal trading detected. Limit order functionality has been restricted.                                                                                   |
+| 41122      | The trade price of {0} cannot exceed the current price, {1}%.                                                                                               |
 | 41124      | For a short position, the stop-loss price must be higher than the current price {0}.                                                                        |
+| 41125      | Account Delta limit exceeded. Orders that increase exposure in the over-limit direction are temporarily not supported.                                      |
 | 40001      | ACCESS_KEY cannot be empty                                                                                                                                  |
 | 40002      | SECRET_KEY cannot be empty                                                                                                                                  |
 | 40003      | Signature cannot be empty                                                                                                                                   |
@@ -157,12 +169,20 @@ updated_at: 2026-12-29 19:08:01.414702
 | 40017      | Parameter verification failed {0}                                                                                                                           |
 | [40034](./common-error-handling#err-40034)      | Parameter {0} does not exist                                                                                                                                |
 | 40042      | The account is an ins loan sub-account and is subject to business restrictions. For more details, please contact customer service.                          |
+| 40082      | Account type {0} is not allowed to call this API.                                                                                                           |
+| 40084      | You are in Classic Account mode, and the Unified Account API is not supported at this time                                                                  |
+| 40091      | This function is only available to whitelisted users.                                                                                                       |
 | 40092      | This service is currently unavailable due to applicable regulatory requirements or account eligibility conditions. If you have any questions, please contact customer support for assistance. Thank you for your understanding. |
+| 40117      | Account rate limit exceeded                                                                                                                                 |
+| 40123      | The user's current service has been frozen. If you have any questions, please contact customer support.                                                     |
+| 40203      | Account operations are prohibited.                                                                                                                          |
 | 40304      | clientOid or clientOrderId length cannot greater than 50                                                                                                    |
 | 40500      | Order requests for the symbol are too frequent. Please try again later.
 | [40725](./common-error-handling#err-40725)      | service return an error                                                                                                                                     |
+| 40731      | This product does not support copy trading                                                                                                                  |
 | 40938      | Your account can only withdraw to addresses in the address book.                                                                                            |
 | 43117      | Exceeded Max. transferable quantity                                                                                                                         |
+| 43150      | Your withdrawal and trading functions are temporarily disabled and will be restored in {0} hours and {1} minutes.                                           |
 | 49310      | The current account is not a custody user |
 | 49311      | The current account has no permission to call this API |
 | 49312      | No permission to query this custody channel |
@@ -193,7 +213,9 @@ updated_at: 2026-12-29 19:08:01.414702
 | 95014      | The sub-account has contract orders and cannot be added                                                                                                     |
 | 95016      | Exceeds Ins loan max leverage                                                                                                                               |
 | 95017      | Leverage exceeds the maximum allowed. Please decrease the leverage and try again                                                                            |
+| 25625      | Only ins-loan account cant request                                                                                                                          |
 | 25626      | This account mode cannot be added to the risk unit.                                                                                                         |
+| 25627      | The user does not currently have off-exchange trading privileges.                                                                                           |
 | 25628      | This is the demo sub-account and cannot be added to the risk unit.                                                                                          |
 | 25117      | This account does not support placing RPI orders for this symbol.                                                                                           |
 | 25118      | The RPI order’s price exceeds the allowed price limit range for RPI orders.                                                                                 |
@@ -245,6 +267,9 @@ updated_at: 2026-12-29 19:08:01.414702
 | 40017 | 参数校验失败 {0}                                          |
 | [40034](./common-error-handling#err-40034) | 参数 {0} 不存在                                          |
 | [40725](./common-error-handling#err-40725) | 返回无映射信息                                             |
+| 12026 | 网络异常，您的报价失败，请您稍后重试！                                   |
+| 13020 | 对账校验不通过                                              |
+| 22068 | 账户不支持联合保证金                                           |
 | 25000 | 系统异常,请稍后重试                                          |
 | 25001 | 操作超时                                                |
 | 25002 | 不支持的操作                                              |
@@ -270,8 +295,13 @@ updated_at: 2026-12-29 19:08:01.414702
 | 25108 | 该合约处于初始化状态                                          |
 | 25113 | 存在在途的取消订单                                           |
 | 25114 | 存在在途的改单                                             |
+| 25115 | 数据不存在{0}                                             |
 | 25116 | 超出币种个人借贷限额                                          |
+| 25128 | 移仓非白名单用户禁止操作                                         |
+| [25150](./common-error-handling#err-25150) | 您在该合约上的杠杆不能超过{0}x，请调整杠杆                              |
 | [25153](./common-error-handling#err-25153) | 因风控限制，您当前最大可开仓超限，请撤单和减仓操作，稍后重试                      |
+| 25154 | 因风控限制，您当前最大可开仓超过母子账号限制, 请撤单和减仓操作，稍后重试                 |
+| 25156 | 单边持仓时委托类型也必须是单边持仓类型.                                 |
 | 25200 | 参数校验异常{0}                                           |
 | 25201 | 币种不存在                                               |
 | 25202 | 余额不足                                                |
@@ -380,16 +410,29 @@ updated_at: 2026-12-29 19:08:01.414702
 | 25655 | {0}交易价格不能低于爆仓价格{1}                                  |
 | 25657 | 手动借币需要切换至手动还币模式                                       |
 | 25659 | 当前存在进行中的定期借币订单，不支持切换还款模式 |
+| 25661 | 机构借贷绑定风险单元子账号超过限制                                    |
+| 25812 | 投入金额小于最小限制 {0}                                       |
+| 41121 | 异常交易，限价功能已限制                                         |
+| 41122 | {0}交易价格不能高于当前价格{1}%                                  |
 | 41124 | 空头仓位止损价格请大于当前价格{0}                                                                |
+| 41125 | 账户 Delta 已超限，暂不支持增加超限方向敞口的订单                         |
 | 25620 | 没有访问权限                                              |
 | [25110](./common-error-handling#err-25110) | 该币种不支持转入统一账户                                        |
 | 25622 | 机构借贷子账户抵押品设置必须为全部币种模式                               |
 | 40042 | 账户为机构子账户，业务受限，详情请联系客服                               |
+| 40082 | 不允许{0}账户类型调用此API                                     |
+| 40084 | 您处于经典账户模式，暂不支持调用统一账户接口                               |
+| 40091 | 此功能只限于白名单用户                                          |
 | 40092 | 由于相关监管规定或账户资格条件要求，该服务目前不可用。如有任何问题，请联系客服获取帮助。感谢您的理解。 |
+| 40117 | 超出单账户限频上限                                            |
+| 40123 | 对方当前业务已冻结，如有疑问请联系客服                                  |
+| 40203 | 账号禁止操作                                               |
 | 40304 | clientOid 或 clientOrderId 的长度不能大于 50 个字符                 |
 | 40500 | 当前交易对下单请求过于集中，请稍后重试
+| 40731 | 该产品不支持跟单交易                                           |
 | 40938 | 您的账户只能提现到地址簿地址                                      |
 | 43117 | 超过最大可转出数量                                           |
+| 43150 | 您的出金、交易功能暂时被禁用，{0}小时{1}分钟后恢复                         |
 | 49310 | 当前账户不是资金托管用户 |
 | 49311 | 当前账户无权限调用该接口 |
 | 49312 | 无权限查询该资金托管渠道 |
@@ -420,7 +463,9 @@ updated_at: 2026-12-29 19:08:01.414702
 | 95013 | 子账户合约挂单交易对 {0} 杠杆 {1} 超过机构借贷最大开仓杠杆 {2}              |
 | 95016 | 超过机构借贷最大可设置杠杆倍数                                     |
 | 95017 | 超过最大杠杆倍数,请调小杠杆再交易                                   |
+| 25625 | 非机构借贷用户                                              |
 | 25626 | 当前账户模式不支持添加至风险单元,请调小杠杆再交易                           |
+| 25627 | 用户暂无场外交易权限                                           |
 | 25628 | 模拟子账户，不支持添加至风险单元                                    |
 | 25117 | 该账号不支持委托该币对的RPI订单                                   |
 | 25118 | RPI订单委托价超出RPI订单限价范围                                 |

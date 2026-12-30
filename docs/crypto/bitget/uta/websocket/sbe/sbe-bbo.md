@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/websocket/sbe/sbe-bbo
 api_type: SBE
-updated_at: 2026-12-29 19:08:26.720529
+updated_at: 2026-12-30 19:07:07.244013
 ---
 
 # SBE BBO Integration Guide

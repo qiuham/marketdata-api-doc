@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/deposit/sub-deposit-addr
 api_type: REST
-updated_at: 2026-12-29 18:56:42.340565
+updated_at: 2026-12-30 18:55:22.215623
 ---
 
 # Get Sub Deposit Address

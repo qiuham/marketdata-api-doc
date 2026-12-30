@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/websocket/public/Position-Tier-Channel
 api_type: WebSocket
-updated_at: 2026-12-29 19:08:23.352379
+updated_at: 2026-12-30 19:07:03.754265
 ---
 
 # Position Tier Channel

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/user-data-streams
 api_type: WebSocket
-updated_at: 2026-12-29 18:38:08.430724
+updated_at: 2026-12-30 18:33:40.523056
 ---
 
 # User Data Streams
@@ -301,6 +301,42 @@ represents the leverage.
 <SchemaEmbed
   spec="derivatives-trading-coin-futures-ws-streams"
   schema="gridUpdate"
+/>
+
+---
+
+## Event: Algo Order Update
+
+### Description
+
+When new algo order created, order status changed will push such event. Event type is `ALGO_UPDATE`.
+
+**Algo Status**
+
+- `NEW`: The conditional order was successfully placed but has not yet been triggered.
+- `CANCELED`: The conditional order has been canceled.
+- `TRIGGERING`: The order has met the triggering condition and has been forwarded to the matching
+  engine.
+- `TRIGGERED`: The order has been successfully placed into the matching engine.
+- `FINISHED`: The triggered conditional order has been filled or canceled in the matching engine.
+- `REJECTED`: The conditional order has been denied by the matching engine, such as in scenarios of
+  margin check failures.
+- `EXPIRED`: The conditional order has been canceled by the system. An example would be when a user
+  places a GTE_GTC Time-In-Force conditional order but then closes all positions on that symbol,
+  resulting in system-led cancellation.
+
+### Event Name
+
+`ALGO_UPDATE`
+
+### Payload
+
+> **Schema:**
+> [`algoUpdate`](/catalog/core-trading-derivatives-trading-coin-m-futures/api/ws-streams/~schemas#algoupdate)
+
+<SchemaEmbed
+  spec="derivatives-trading-coin-futures-ws-streams"
+  schema="algoUpdate"
 />
 
 ---
@@ -611,6 +647,38 @@ When the `listenKey` used for the user data stream turns expired, this event wil
 <SchemaEmbed
   spec="derivatives-trading-coin-futures-ws-streams"
   schema="gridUpdate"
+/>
+
+---
+
+## 条件订单交易更新推送
+
+### 事件描述
+
+当有新订单创建、订单有新成交或者新的状态变化时会推送此类事件，事件类型统一为 `ALGO_UPDATE`
+
+**本次事件的具体执行类型**
+
+- NEW：该状态表示条件订单已提交，但尚未触发。
+- CANCELED：该状态表示条件订单已被取消。
+- TRIGGERING：该状态表示条件订单已满足触发条件，且已被转发至撮合引擎。
+- TRIGGERED：该状态表示条件订单已成功触发并成功进入撮合引擎。
+- FINISHED：该状态表示触发的条件订单已在撮合引擎中被成交或取消。
+- REJECTED：该状态表示条件订单被撮合引擎拒绝，例如保证金检查失败等情况。
+- EXPIRED：该状态表示条件订单被系统取消。例如，用户下了一个GTE_GTC时效条件订单，但随后关闭了该标的的所有持仓，系统因此取消了该条件订单。
+
+### 事件类型
+
+`ALGO_UPDATE`
+
+### Payload
+
+> **Schema:**
+> [`algoUpdate`](/catalog/core-trading-derivatives-trading-coin-m-futures/api/ws-streams/~schemas#algoupdate)
+
+<SchemaEmbed
+  spec="derivatives-trading-coin-futures-ws-streams"
+  schema="algoUpdate"
 />
 
 ---

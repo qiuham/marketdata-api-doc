@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/routing/exitMiniProgram
 api_type: Guide
-updated_at: 2026-12-29 18:46:55.237355
+updated_at: 2026-12-30 18:45:41.721623
 ---
 
 # bn.exitMiniProgram

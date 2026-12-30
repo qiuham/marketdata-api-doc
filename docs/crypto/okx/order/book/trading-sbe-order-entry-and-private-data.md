@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-sbe-order-entry-and-private-data
 anchor_id: order-book-trading-sbe-order-entry-and-private-data
 api_type: API
-updated_at: 2026-12-29 19:05:45.560289
+updated_at: 2026-12-30 19:04:25.128016
 ---
 
 # Order entry and private data

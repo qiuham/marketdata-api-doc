@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/zh_CN/withdrawal
 api_type: Account
-updated_at: 2026-12-29 19:04:46.561056
+updated_at: 2026-12-30 19:03:25.827853
 ---
 
 # Withdrawal
@@ -499,6 +499,29 @@ WARNING
 
 #  模型
 
+##  UidPushWithdrawal
+
+类型 | 约束  
+---|---  
+object | required: ["receive_uid","currency","amount"]  
+  
+**属性**
+
+名称 | 类型 | 必填 | 约束 | 描述  
+---|---|---|---|---  
+receive_uid | integer(int64) | Required |  | 接收方uid  
+currency | string | Required |  | 币种名称  
+amount | string | Required |  | 转账数量  
+      
+    
+    {
+      "receive_uid": 0,
+      "currency": "string",
+      "amount": "string"
+    }
+    
+    
+
 ##  LedgerRecord
 
 类型 | 约束  
@@ -554,29 +577,6 @@ chain | string | Required |  | 提现的链名称
       "asset_class": "string",
       "status": "string",
       "chain": "string"
-    }
-    
-    
-
-##  UidPushWithdrawal
-
-类型 | 约束  
----|---  
-object | required: ["receive_uid","currency","amount"]  
-  
-**属性**
-
-名称 | 类型 | 必填 | 约束 | 描述  
----|---|---|---|---  
-receive_uid | integer(int64) | Required |  | 接收方uid  
-currency | string | Required |  | 币种名称  
-amount | string | Required |  | 转账数量  
-      
-    
-    {
-      "receive_uid": 0,
-      "currency": "string",
-      "amount": "string"
     }
     
     

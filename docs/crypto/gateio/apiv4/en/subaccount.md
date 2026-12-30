@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/subaccount
 api_type: Account
-updated_at: 2026-12-29 19:03:47.473635
+updated_at: 2026-12-30 19:02:30.195382
 ---
 
 # SubAccount
@@ -1619,6 +1619,33 @@ create_time | integer(int64) | Optional | readOnly: true | Created time
     
     
 
+##  SubUserMode
+
+Type | Constraints  
+---|---  
+object |   
+  
+**Properties**
+
+Name | Type | Required | Constraints | Description  
+---|---|---|---|---  
+user_id | integer(int64) | Optional |  | User ID  
+is_unified | boolean | Optional |  | Whether it is a unified account  
+mode | string | Optional |  | Unified account mode:  
+\- `classic`: Classic account mode  
+\- `multi_currency`: Cross-currency margin mode  
+\- `portfolio`: Portfolio margin mode  
+\- `single_currency`: Single-currency margin mode  
+      
+    
+    {
+      "user_id": 0,
+      "is_unified": true,
+      "mode": "string"
+    }
+    
+    
+
 ##  SubAccountKey
 
 Type | Constraints  
@@ -1705,31 +1732,4 @@ string |
       "created_at": 0,
       "updated_at": 0,
       "last_access": 0
-    }
-    
-    
-
-##  SubUserMode
-
-Type | Constraints  
----|---  
-object |   
-  
-**Properties**
-
-Name | Type | Required | Constraints | Description  
----|---|---|---|---  
-user_id | integer(int64) | Optional |  | User ID  
-is_unified | boolean | Optional |  | Whether it is a unified account  
-mode | string | Optional |  | Unified account mode:  
-\- `classic`: Classic account mode  
-\- `multi_currency`: Cross-currency margin mode  
-\- `portfolio`: Portfolio margin mode  
-\- `single_currency`: Single-currency margin mode  
-      
-    
-    {
-      "user_id": 0,
-      "is_unified": true,
-      "mode": "string"
     }

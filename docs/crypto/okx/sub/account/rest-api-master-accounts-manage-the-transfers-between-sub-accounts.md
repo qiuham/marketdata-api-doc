@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#sub-account-rest-api-master-accounts-manage-the-transfers-between-sub-accounts
 anchor_id: sub-account-rest-api-master-accounts-manage-the-transfers-between-sub-accounts
 api_type: REST
-updated_at: 2026-12-29 19:05:50.356526
+updated_at: 2026-12-30 19:04:30.067139
 ---
 
 # Master accounts manage the transfers between sub-accounts

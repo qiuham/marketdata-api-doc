@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/affiliate
 api_type: REST
-updated_at: 2026-12-29 19:08:29.681464
+updated_at: 2026-12-30 19:07:10.318317
 ---
 
 # Affiliate
@@ -115,7 +115,7 @@ Operation ID: `affiliateGetCustomerAsset`
 | requestTime | integer |  |  |
 | data | object[] |  |  |
 | data[].uid | string |  | UID |
-| data[].balance | string |  | Account Balance |
+| data[].balance | string |  | Account balance, including assets in Spot, Futures, Margin, Earn, and Funding accounts, as well as unrealized profit and loss (PnL). |
 | data[].uTime | string |  | Account Last update Time |
 | data[].remark | string |  | When the user has too many sub-accounts, it prompts that there are too many sub-accounts and the account balance cannot be queried |
 
@@ -758,7 +758,7 @@ Operation ID: `affiliateGetCustomerAsset`
 | requestTime | integer |  |  |
 | data | object[] |  |  |
 | data[].uid | string |  | 用户ID |
-| data[].balance | string |  | 账户余额 |
+| data[].balance | string |  | 账户余额，包含现货、合约、杠杆、理财及资金账户资产，并计入未实现盈亏。 |
 | data[].uTime | string |  | 账户上次余额更新时间 |
 | data[].remark | string |  | 当用户的子账户过多时，提示子账户过多，无法查询到账户余额 |
 

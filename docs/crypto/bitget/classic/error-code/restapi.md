@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/classic/error-code/restapi
 api_type: Error Code
-updated_at: 2026-12-29 19:07:19.539018
+updated_at: 2026-12-30 19:06:00.732858
 ---
 
 # REST API Error Code
@@ -235,6 +235,7 @@ updated_at: 2026-12-29 19:07:19.539018
 | 40407         | The query direction is not the direction entrusted by the plan                                                                                                                                                                                                                                                                                                                   |
 | 40408         | Range error                                                                                                                                                                                                                                                                                                                                                                      |
 | 40409         | wrong format                                                                                                                                                                                                                                                                                                                                                                     |
+| 40502         | Please upgrade to access the V3 API.                                                                                                                                                                                                                                                                                                                                             |
 | 40704         | Can only check the data of the last three months                                                                                                                                                                                                                                                                                                                                 |
 | 40705         | The start and end time cannot exceed 90 days                                                                                                                                                                                                                                                                                                                                     |
 | 40706         | Wrong order price                                                                                                                                                                                                                                                                                                                                                                |
@@ -1077,6 +1078,7 @@ updated_at: 2026-12-29 19:07:19.539018
 | 40407  | 查询方向不是计划委托的方向                                                                                         |
 | 40408  | 范围错误                                                                                                  |
 | 40409  | 格式错误                                                                                                  |
+| 40502  | 请升级V3接口访问                                                                                             |
 | 40704  | 只能查最近三个月的数据                                                                                           |
 | 40705  | 起止时间不能超过90天                                                                                           |
 | 40707  | 开始时间大于结束时间                                                                                            |

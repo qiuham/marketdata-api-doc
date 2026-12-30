@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-market-data-get-rpi-order-book
 anchor_id: order-book-trading-market-data-get-rpi-order-book
 api_type: API
-updated_at: 2026-12-29 19:05:45.261741
+updated_at: 2026-12-30 19:04:24.804206
 ---
 
 # GET / RPI order book

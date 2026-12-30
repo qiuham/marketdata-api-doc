@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/routing/navigateToDeepLink
 api_type: Guide
-updated_at: 2026-12-29 18:46:49.424980
+updated_at: 2026-12-30 18:45:35.688453
 ---
 
 # bn.navigateToDeepLink

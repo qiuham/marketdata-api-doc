@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#funding-account-rest-api-get-deposit-history
 anchor_id: funding-account-rest-api-get-deposit-history
 api_type: REST
-updated_at: 2026-12-29 19:05:49.638229
+updated_at: 2026-12-30 19:04:29.325126
 ---
 
 # Get deposit history
