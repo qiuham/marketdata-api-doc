@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/basics/getEnterOptionsSync
 api_type: Guide
-updated_at: 2026-12-30 18:49:38.034982
+updated_at: 2026-12-31 18:49:14.525290
 ---
 
 # bn.getEnterOptionsSync

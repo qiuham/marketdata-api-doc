@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/market-data-collection-best-practices
 api_type: Guide
-updated_at: 2026-12-30 19:05:32.643263
+updated_at: 2026-12-31 19:06:15.726696
 ---
 
 # Market Data Collection

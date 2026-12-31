@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/stock-option
 api_type: REST
-updated_at: 2026-12-30 19:07:39.826085
+updated_at: 2026-12-31 19:08:28.640242
 ---
 
 # Stock Options

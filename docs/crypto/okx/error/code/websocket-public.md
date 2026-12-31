@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#error-code-websocket-public
 anchor_id: error-code-websocket-public
 api_type: WebSocket
-updated_at: 2026-12-30 19:04:32.075979
+updated_at: 2026-12-31 19:04:41.606363
 ---
 
 # Public

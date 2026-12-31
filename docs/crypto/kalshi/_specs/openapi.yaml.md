@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/openapi.yaml'
-updated_at: 2026-12-30
+updated_at: 2026-12-31
 ---
 
 # openapi.yaml
@@ -9165,10 +9165,10 @@ components:
         period_reward:
           type: integer
           format: int64
-          description: Total reward for the period in centi-cents
+          description: Total reward pool for the whole period in centi-cents. A liquidity program that starts at or after January 1, 2027, 12:00 AM ET splits it into equal daily pools, one for each 24 hours from `start_date`. What a day pays out depends on scores and on excluded snapshots
         paid_out:
           type: boolean
-          description: Whether the incentive has been paid out
+          description: Whether all payments for the incentive have been submitted
         discount_factor_bps:
           type: integer
           format: int32

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/interface/setNavigationBarColor
 api_type: Guide
-updated_at: 2026-12-30 18:47:47.744985
+updated_at: 2026-12-31 18:47:20.412850
 ---
 
 # bn.setNavigationBarColor

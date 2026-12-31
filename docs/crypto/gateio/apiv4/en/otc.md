@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/en/otc
 api_type: REST
-updated_at: 2026-12-30 19:02:19.923972
+updated_at: 2026-12-31 19:02:27.445400
 ---
 
 # OTC

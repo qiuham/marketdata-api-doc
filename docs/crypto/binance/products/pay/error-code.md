@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/pay/error-code
 api_type: Guide
-updated_at: 2026-12-30 18:31:13.423417
+updated_at: 2026-12-31 18:30:12.138453
 ---
 
 # Error Codes

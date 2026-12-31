@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/margin-ws/websockets/order-group-updates'
-updated_at: 2026-12-30
+updated_at: 2026-12-31
 ---
 
 # Order Group Updates
@@ -150,7 +150,7 @@ operations:
             type:
               type: string
               const: order_group_updates
-              x-parser-schema-id: <anonymous-schema-144>
+              x-parser-schema-id: <anonymous-schema-149>
             sid:
               type: integer
               description: >-
@@ -191,11 +191,11 @@ operations:
                     - reset
                     - deleted
                     - limit_updated
-                  x-parser-schema-id: <anonymous-schema-146>
+                  x-parser-schema-id: <anonymous-schema-151>
                 order_group_id:
                   type: string
                   description: Order group identifier
-                  x-parser-schema-id: <anonymous-schema-147>
+                  x-parser-schema-id: <anonymous-schema-152>
                 contracts_limit_fp:
                   type: string
                   description: >-
@@ -204,15 +204,15 @@ operations:
                   x-rust-type: common::types::Amount
                   x-rust-serialize-with: >-
                     ws::dto::serde_money::serialize_option_amount_fixed_point_count
-                  x-parser-schema-id: <anonymous-schema-148>
+                  x-parser-schema-id: <anonymous-schema-153>
                 ts_ms:
                   type: integer
                   format: int64
                   description: >-
                     Matching engine timestamp at which the event was processed,
                     as Unix epoch milliseconds.
-                  x-parser-schema-id: <anonymous-schema-149>
-              x-parser-schema-id: <anonymous-schema-145>
+                  x-parser-schema-id: <anonymous-schema-154>
+              x-parser-schema-id: <anonymous-schema-150>
             sending_ts_ms:
               type: integer
               format: int64

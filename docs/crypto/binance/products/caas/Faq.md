@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/caas/Faq
 api_type: Guide
-updated_at: 2026-12-30 18:34:29.573833
+updated_at: 2026-12-31 18:33:41.388783
 ---
 
 # FAQ

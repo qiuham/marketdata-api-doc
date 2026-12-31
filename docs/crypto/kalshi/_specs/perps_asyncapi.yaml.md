@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/perps_asyncapi.yaml'
-updated_at: 2026-12-30
+updated_at: 2026-12-31
 ---
 
 # perps_asyncapi.yaml
@@ -210,8 +210,8 @@ channels:
         `orderbook_delta` per changed price level per window. A window starts with its first held change; processing and transport can delay delivery. Updates to your own orders
         within any subaccount restriction and snapshots bypass the interval. A snapshot replaces any unsent held changes for its market, and `seq` stays contiguous.
         Omit it or set it to `0` for real-time updates, the default
-      - levels whose held changes cancel out are skipped. `ts_ms` is the timestamp of the latest change included in each delta;
-        it can decrease between deltas and is not a completeness watermark. Follow the subscription's `seq` for delivery order
+      - levels whose held changes cancel out are skipped. `ts` and `ts_ms` give the time of the latest change included in each delta.
+        These timestamps can decrease between deltas. Follow the subscription's `seq` for delivery order
       - changes to other participants' orders, including liquidity your trades consume, remain held. Between flushes,
         public levels can lag your own orders and the book can appear locked or crossed. A flush has separate delta messages and no end-of-flush message
       - apply every delta in `seq` order within its subscription. Recover a gap with `get_snapshot` for all subscribed markets,
@@ -388,16 +388,8 @@ channels:
     address: exchange_status
     title: Exchange Status
     description: |
-      Sent when trading is paused or resumed exchange-wide, or when the exchange status changes.
-      Trading messages carry `trading_active`. Exchange status messages carry `exchange_active`.
-      Both flags mean the same as in `GET /trade-api/v2/margin/exchange/status`,
-      and trading is open exchange-wide only while both are true. A message can repeat the current
-      value. Per-market halts and trading-hours closes are sent on `market_lifecycle_v2`, not on this
-      channel; a market is open only while both channels show it open.
-
-      There is no snapshot: after subscribing, read `GET /trade-api/v2/margin/exchange/status` for
-      the current values, and do both again after every reconnect. A message received after
-      subscribing supersedes that response for the flag it carries.
+      Track `trading_active` and `exchange_active` by `instrument_type`. Both must be true for trading
+      to be open. See `market_lifecycle_v2` for per-market halts and trading hours.
     messages:
       exchangeStatus:
         $ref: '#/components/messages/exchangeStatus'
@@ -980,13 +972,14 @@ components:
         $ref: '#/components/schemas/marginExchangeStatusPayload'
       examples:
         - name: tradingPaused
-          summary: Trading paused exchange-wide
+          summary: Trading paused for futures
           payload:
             type: exchange_status
             sending_ts_ms: 1733047200123
             sid: 3
             seq: 1
             msg:
+              instrument_type: future
               trading_active: false
               ts_ms: 1733047200000
 
@@ -1030,6 +1023,10 @@ components:
     bookSide:
       type: string
       enum: ["bid", "ask"]
+
+    instrumentType:
+      type: string
+      enum: ["future", "swap"]
 
     selfTradePreventionType:
       type: string
@@ -1398,6 +1395,12 @@ components:
               description: Margin order update reason. Present only when the delta comes from the authenticated user's order and a reason applies.
             client_order_id:
               type: string
+            ts:
+              type: string
+              x-rust-type: common::types::Timestamp
+              x-rust-serialize-with: crate::wire::serialize_optional_order_time
+              description: Order book update time (RFC3339, microsecond precision).
+              format: date-time
             ts_ms:
               type: integer
               format: int64
@@ -1570,7 +1573,7 @@ components:
           $ref: '#/components/schemas/subscriptionId'
         msg:
           type: object
-          required: ["market_ticker", "price", "bid", "ask", "bid_size_fp", "ask_size_fp", "last_trade_size_fp", "volume", "volume_notional_value_dollars", "volume_24h", "volume_24h_notional_value_dollars", "open_interest", "open_interest_notional_value_dollars", "ts_ms"]
+          required: ["market_ticker", "price", "bid", "ask", "bid_size_fp", "ask_size_fp", "last_trade_size_fp", "volume", "volume_notional_value_dollars", "volume_24h", "volume_24h_notional_value_dollars", "open_interest", "open_interest_notional_value_dollars", "ts_ms", "time"]
           properties:
             market_ticker:
               $ref: '#/components/schemas/marketTicker'
@@ -1646,6 +1649,10 @@ components:
               type: integer
               format: int64
               description: Unix timestamp in milliseconds.
+            time:
+              type: string
+              description: Market summary time (RFC3339, microsecond precision).
+              format: date-time
         sending_ts_ms:
           $ref: '#/components/schemas/sendingTimestampMs'
 
@@ -1829,7 +1836,7 @@ components:
           $ref: '#/components/schemas/subscriptionId'
         msg:
           type: object
-          required: ["order_id", "user_id", "client_order_id", "ticker", "side", "price", "fill_count", "remaining_count", "created_ts_ms", "order_source"]
+          required: ["order_id", "user_id", "client_order_id", "ticker", "side", "price", "fill_count", "remaining_count", "created_time", "created_ts_ms", "order_source"]
           properties:
             order_id:
               type: string
@@ -1860,6 +1867,24 @@ components:
             order_group_id:
               type: string
               description: Order group identifier, if the order belongs to an order group
+            created_time:
+              type: [string, "null"]
+              x-rust-type: common::types::Timestamp
+              x-rust-serialize-with: crate::wire::serialize_optional_order_time
+              description: Order creation time (RFC3339, microsecond precision).
+              format: date-time
+            last_update_time:
+              type: string
+              x-rust-type: common::types::Timestamp
+              x-rust-serialize-with: crate::wire::serialize_optional_order_time
+              description: Last update time (RFC3339, microsecond precision).
+              format: date-time
+            expiration_time:
+              type: string
+              x-rust-type: common::types::Timestamp
+              x-rust-serialize-with: crate::wire::serialize_optional_order_time
+              description: Order expiration time (RFC3339, microsecond precision).
+              format: date-time
             expiration_ts_ms:
               type: integer
               format: int64
@@ -1938,14 +1963,16 @@ components:
           $ref: '#/components/schemas/sequenceNumber'
         msg:
           type: object
-          required: ["ts_ms"]
+          required: ["instrument_type", "ts_ms"]
           properties:
+            instrument_type:
+              $ref: '#/components/schemas/instrumentType'
             exchange_active:
               type: boolean
-              description: False while the exchange is paused and accepts no state changes. Present on exchange status messages.
+              description: False while the exchange for this instrument type is paused. Present on exchange status messages.
             trading_active:
               type: boolean
-              description: False while trading is paused exchange-wide; trading is open only while both this and `exchange_active` are true. Present on trading messages.
+              description: False while trading is paused for this instrument type. Present on trading messages.
             ts_ms:
               type: integer
               format: int64

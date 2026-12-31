@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#financial-product-flexible-loan-post-repay
 anchor_id: financial-product-flexible-loan-post-repay
 api_type: API
-updated_at: 2026-12-30 19:04:31.091804
+updated_at: 2026-12-31 19:04:40.666426
 ---
 
 # POST / Repay

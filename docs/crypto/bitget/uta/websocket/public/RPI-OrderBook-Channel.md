@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/websocket/public/RPI-OrderBook-Channel
 api_type: WebSocket
-updated_at: 2026-12-30 19:07:04.764498
+updated_at: 2026-12-31 19:07:53.825015
 ---
 
 # RPI Depth Channel

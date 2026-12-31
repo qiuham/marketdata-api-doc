@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/alpha/prediction/pay-token-list
 api_type: REST
-updated_at: 2026-12-30 18:55:06.593635
+updated_at: 2026-12-31 18:54:52.598654
 ---
 
 # Get Payment Token List

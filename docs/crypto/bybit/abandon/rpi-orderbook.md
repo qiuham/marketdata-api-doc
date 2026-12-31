@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/abandon/rpi-orderbook
 api_type: REST
-updated_at: 2026-12-30 18:54:51.110463
+updated_at: 2026-12-31 18:54:36.019474
 ---
 
 # Get RPI Orderbook

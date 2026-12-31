@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/rfq/websocket/private/quote
 api_type: WebSocket
-updated_at: 2026-12-30 18:57:20.640853
+updated_at: 2026-12-31 18:57:16.260989
 ---
 
 # Quote

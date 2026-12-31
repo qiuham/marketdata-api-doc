@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/changelogs/fix
 api_type: Changelog
-updated_at: 2026-12-30 19:05:32.911059
+updated_at: 2026-12-31 19:06:16.580160
 ---
 
 # FIX API Changelog

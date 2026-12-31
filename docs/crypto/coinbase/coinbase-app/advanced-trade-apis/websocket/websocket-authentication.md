@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/websocket/websocket-authentication
 api_type: WebSocket
-updated_at: 2026-12-30 19:01:09.500403
+updated_at: 2026-12-31 19:01:23.833267
 ---
 
 # Advanced Trade WebSocket Authentication
@@ -746,7 +746,109 @@ This will generate a `main.js` file.
     
     
     token = build_jwt()
-    puts token
+    putsWebSocket
+    
+    # Advanced Trade WebSocket Authentication
+    
+    Authenticate to the Advanced Trade [WebSocket](/coinbase-app/advanced-trade-apis/websocket/websocket-endpoints) with a JWT from a [CDP API key](/coinbase-app/authentication-authorization/api-key-authentication). Public channels do not need one.
+    
+    
+    ## Sending Messages with API Keys
+    
+    
+    
+    
+    ### Making Requests
+    
+    
+    Use the code samples below to generate/export a JSON Web Token (JWT) and make an authenticated request.
+    
+    
+    WebSocket JWTs (vs those for REST API) are not built with a request method or request path.
+    
+    
+    
+    
+    ### Generating a JWT
+    
+    
+    Regardless of which code snippet you use, follow these steps:
+    
+    
+    
+    
+        1. Replace key name and key secret with your key name and private key. key secret is a multi-line key and newlines must be preserved to properly parse the key. Do this on one line with \n escaped newlines, or with a multi-line string.
+    
+    
+        2. Run the generation script that prints the command export JWT=....
+    
+    
+        3. Run the generated command to save your JWT.
+    
+    
+    
+    
+    
+    Your JWT expires after 2 minutes, after which all requests are unauthenticated.
+    
+    
+    
+    
+    ### Code samples
+    
+    
+    The easiest way to generate a JWT is to use the built-in functions in our Python SDK as described below.
+    Otherwise, use the code samples below to generate/export a JWT and make an authenticated request.
+    
+      
+        *  Python SDK
+      
+        *  Python
+      
+        *  Go
+      
+        *  JavaScript
+      
+        *  PHP
+      
+        *  Java
+      
+        *  C++
+      
+        *  TypeScript
+      
+        *  C#
+      
+        *  Ruby
+    
+    
+    
+    
+    
+    
+        1. 
+         Install the SDK.
+         
+         
+         pip3 install coinbase-advanced-py
+         
+
+  2. In the console, run: `python main.py` (or whatever your file name is).
+  3. Set the JWT to that output, or export the JWT to the environment with `export JWT=$(python main.py)`.
+
+    
+    
+    from coinbase import jwt_generator
+    
+    api_key = "organizations/{org_id}/apiKeys/{key_id}"
+    api_secret = "-----BEGIN EC PRIVATE KEY-----\nYOUR PRIVATE KEY\n-----END EC PRIVATE KEY-----\n"
+    
+    def main():
+        jwt_token = jwt_generator.build_ws_jwt(api_key, api_secret)
+        print(f"export JWT={jwt_token}")
+    
+    if __name__ == "__main__":
+     token
     
 
 ## Sending Messages without API Keys

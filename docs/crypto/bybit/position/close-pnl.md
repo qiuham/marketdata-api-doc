@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/position/close-pnl
 api_type: Position
-updated_at: 2026-12-30 18:57:06.065662
+updated_at: 2026-12-31 18:57:00.740362
 ---
 
 # Get Closed PnL

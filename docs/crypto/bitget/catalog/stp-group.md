@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/stp-group
 api_type: REST
-updated_at: 2026-12-30 19:07:40.767212
+updated_at: 2026-12-31 19:08:29.710330
 ---
 
 # STP Group

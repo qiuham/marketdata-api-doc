@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/unsolicited-events
 api_type: Starbase
-updated_at: 2026-12-30 19:05:34.589777
+updated_at: 2026-12-31 19:06:20.011999
 ---
 
 # Starbase Unsolicited Events

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#spread-trading-comprehensive-api-workflow-obtaining-available-spreads
 anchor_id: spread-trading-comprehensive-api-workflow-obtaining-available-spreads
 api_type: API
-updated_at: 2026-12-30 19:04:26.327083
+updated_at: 2026-12-31 19:04:35.958218
 ---
 
 # Obtaining Available Spreads

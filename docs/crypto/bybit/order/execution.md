@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/order/execution
 api_type: Trading
-updated_at: 2026-12-30 18:56:58.902655
+updated_at: 2026-12-31 18:56:52.967397
 ---
 
 # Get Trade History
@@ -62,6 +62,7 @@ list| array| Object
 > [orderType](/docs/v5/enum#ordertype)| string| Order type. `Market`,`Limit`  
 > [stopOrderType](/docs/v5/enum#stopordertype)| string| Stop order type. If the order is not stop order, it either returns `UNKNOWN` or `""`  
 > execFee| string| Executed trading fee. You can get spot fee currency instruction [here](/docs/v5/enum#spot-fee-currency-instruction)  
+> optionTaxMarkupFee| string| Tax markup fee for this option execution as a decimal string, e.g., `"0.12345678"`. Returned only for `category=option` when a tax markup fee is recorded. A recorded zero amount is returned as `"0"`.  
 > execFeeV2| string| Spot leg transaction fee, only works for execType=`FutureSpread`  
 > execId| string| Execution ID  
 > execPrice| string| Execution price  
@@ -261,6 +262,7 @@ list| array| Object
 > [orderType](/docs/zh-TW/v5/enum#ordertype)| string| 訂單類型. 市價單：`Market`,限價單：`Limit`  
 > [stopOrderType](/docs/zh-TW/v5/enum#stopordertype)| string| 条件单的订单类型。如果该订单不是条件单，则可能返回`""`或者`UNKNOWN`.  
 > execFee| string| 交易手續費. 您可以從[這裡](/docs/zh-TW/v5/enum#%E7%8F%BE%E8%B2%A8%E4%BA%A4%E6%98%93%E6%89%8B%E7%BA%8C%E8%B2%BB%E5%B9%A3%E7%A8%AE%E8%AA%AA%E6%98%8E)了解現貨手續費幣種信息  
+> optionTaxMarkupFee| string| 期權成交的稅費加價金額，以十進位字串表示，例如 `"0.12345678"`。僅在 `category=option` 且有稅費加價紀錄時返回。若記錄的金額為零，則返回 `"0"`。  
 > execFeeV2| string| 價差交易下現貨單腿的交易手續費  
 > execId| string| 成交Id  
 > execPrice| string| 成交價格  

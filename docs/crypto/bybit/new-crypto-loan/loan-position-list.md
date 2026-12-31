@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/new-crypto-loan/loan-position-list
 api_type: REST
-updated_at: 2026-12-30 18:56:54.917483
+updated_at: 2026-12-31 18:56:48.877276
 ---
 
 # Get Normal Loan Position List

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/trading/private-get_order_history_by_currency
 api_type: JSON-RPC
-updated_at: 2026-12-30 19:05:37.300938
+updated_at: 2026-12-31 19:06:25.674269
 ---
 
 # private/get_order_history_by_currency

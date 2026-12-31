@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/futures/set-intraday-margin-settings
 api_type: REST
-updated_at: 2026-12-30 19:01:07.480275
+updated_at: 2026-12-31 19:01:19.845159
 ---
 
 # Set Intraday Margin Setting
@@ -198,6 +198,49 @@ Available options:
 
 #### Response
 
-A successful response.
+A successful response.US Derivatives
+
+# Set Intraday Margin Setting
+
+Set the futures intraday margin setting
+
+POST
+
+/
+
+api
+
+/
+
+v3
+
+/
+
+brokerage
+
+/
+
+cfm
+
+/
+
+intraday
+
+/
+
+margin_setting
+
+Set Intraday Margin Setting
+    
+    
+    curl --request POST \
+      --url https://api.coinbase.com/api/v3/brokerage/cfm/intraday/margin_setting \
+      --header 'Authorization: Bearer <token>' \
+      --header 'Content-Type: application/json' \
+      --data '
+    {
+      "setting": "INTRADAY_MARGIN_SETTING_UNSPECIFIED"
+    }
+    '
 
 The response is of type `SetIntradayMarginSettingResponse · object`.

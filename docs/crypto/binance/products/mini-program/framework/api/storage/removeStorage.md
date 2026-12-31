@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/storage/removeStorage
 api_type: Guide
-updated_at: 2026-12-30 18:45:14.860206
+updated_at: 2026-12-31 18:44:42.334890
 ---
 
 # bn.removeStorage

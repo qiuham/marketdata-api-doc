@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/order/open-order
 api_type: Trading
-updated_at: 2026-12-30 18:56:58.977809
+updated_at: 2026-12-31 18:56:53.032328
 ---
 
 # Get Open & Closed Orders
@@ -119,7 +119,7 @@ list| array| Object
 > takeProfit| string| Take profit price  
 > stopLoss| string| Stop loss price  
 > tpslMode| string| TP/SL mode, `Full`: entire position for TP/SL. `Partial`: partial position tp/sl. Spot does not have this field, and Option returns always ""  
-> ocoTriggerBy| string| The trigger type of Spot OCO order.`OcoTriggerByUnknown`, `OcoTriggerByTp`, `OcoTriggerByBySl`  
+> ocoTriggerBy| string| The trigger type of Spot OCO order.`OcoTriggerByUnknown`, `OcoTriggerByTp`, `OcoTriggerBySl`  
 > tpLimitPrice| string| The limit order price when take profit price is triggered  
 > slLimitPrice| string| The limit order price when stop loss price is triggered  
 > [tpTriggerBy](/docs/v5/enum#triggerby)| string| The price type to trigger take profit  

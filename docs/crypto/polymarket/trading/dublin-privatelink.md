@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/trading/dublin-privatelink'
-updated_at: 2026-12-30
+updated_at: 2026-12-31
 ---
 
 # Dublin PrivateLink
@@ -29,8 +29,9 @@ region you select during setup.
 > (KYC) is required for Dublin PrivateLink access. We aim to allowlist your AWS
 > account within 48 hours of receiving your request.
 >
-> We plan to introduce volume-based eligibility in January 2027, with a threshold
-> designed to be within reach for most Dublin users.
+> Starting **January 14, 2027**, Dublin access requires Tier 0 eligibility.
+> See [Rate Limits and Volume Tiers](https://docs.polymarket.com/trading/volume-tiers.md) for the
+> thresholds and grace period.
 
 ## Latency From Dublin
 

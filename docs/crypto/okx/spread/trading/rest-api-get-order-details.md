@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#spread-trading-rest-api-get-order-details
 anchor_id: spread-trading-rest-api-get-order-details
 api_type: REST
-updated_at: 2026-12-30 19:04:26.544503
+updated_at: 2026-12-31 19:04:36.172120
 ---
 
 # Get order details

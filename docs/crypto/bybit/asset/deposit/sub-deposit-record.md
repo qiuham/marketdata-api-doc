@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/deposit/sub-deposit-record
 api_type: REST
-updated_at: 2026-12-30 18:55:22.287580
+updated_at: 2026-12-31 18:55:09.915864
 ---
 
 # Get Sub Deposit Records (on-chain)

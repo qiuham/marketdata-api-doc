@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#block-trading-websocket-public-channel
 anchor_id: block-trading-websocket-public-channel
 api_type: WebSocket
-updated_at: 2026-12-30 19:04:26.036263
+updated_at: 2026-12-31 19:04:35.671331
 ---
 
 # WebSocket Public Channel

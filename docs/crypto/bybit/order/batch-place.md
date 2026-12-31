@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/order/batch-place
 api_type: Trading
-updated_at: 2026-12-30 18:56:57.032404
+updated_at: 2026-12-31 18:56:51.001981
 ---
 
 # Batch Place Order
@@ -22,6 +22,7 @@ info
   * **Perpetual, Futures, Spot rate limit instruction** , please check [here](/docs/v5/rate-limit#instructions-for-batch-endpoints)
   * **Risk control limit notice:**  
 Bybit will monitor on your API requests. When the total number of orders of a single user (aggregated the number of orders across main account and subaccounts) within a day (UTC 0 - UTC 24) exceeds a certain upper limit, the platform will reserve the right to remind, warn, and impose necessary restrictions. Customers who use API default to acceptance of these terms and have the obligation to cooperate with adjustments.
+  * **Symbol whitelist:** This endpoint does not currently support the Spot and Derivatives symbol whitelists set on your API key. To use a symbol whitelist, place orders through [Place Order](/docs/v5/order/create-order).
 
 
 
@@ -429,6 +430,8 @@ The acknowledgement of an place order request indicates that the request was suc
 
   * **風控限制提示:**  
 Bybit 將針對您的 API 請求進行統計監控，當單日 (UTC 0点 - UTC 24点) 單帳號（母帳號和子帳號整體運算）訂單總数超過一定上限，平台將保留提醒、警告，以及進行必要性限制的權利。 使用API的客戶預設接受本條款並負有配合調整的義務。
+
+  * **交易對白名單:** 本接口目前不支持 API key 上設置的現貨及合約交易對白名單。如需使用白名單, 請通過[創建委託單](/docs/zh-TW/v5/order/create-order)接口下單。
 
 
 

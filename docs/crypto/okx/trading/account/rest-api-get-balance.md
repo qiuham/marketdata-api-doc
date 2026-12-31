@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-get-balance
 anchor_id: trading-account-rest-api-get-balance
 api_type: REST
-updated_at: 2026-12-30 19:04:18.919902
+updated_at: 2026-12-31 19:04:28.628393
 ---
 
 # Get balance

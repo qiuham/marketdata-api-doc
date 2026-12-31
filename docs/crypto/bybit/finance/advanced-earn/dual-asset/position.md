@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/dual-asset/position
 api_type: REST
-updated_at: 2026-12-30 18:56:03.206704
+updated_at: 2026-12-31 18:55:53.548183
 ---
 
 # Get Position Info

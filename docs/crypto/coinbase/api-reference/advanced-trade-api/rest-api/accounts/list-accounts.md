@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/accounts/list-accounts
 api_type: Account
-updated_at: 2026-12-30 19:01:06.968064
+updated_at: 2026-12-31 19:01:18.680840
 ---
 
 # List Accounts

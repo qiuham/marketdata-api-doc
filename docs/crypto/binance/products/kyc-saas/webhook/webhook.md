@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/kyc-saas/webhook/webhook
 api_type: Guide
-updated_at: 2026-12-30 18:39:54.359965
+updated_at: 2026-12-31 18:39:18.508655
 ---
 
 # Webhook

@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/classic/uta-api-upgrade-guide
 api_type: Guide
-updated_at: 2026-12-30 19:06:07.314480
+updated_at: 2026-12-31 19:06:56.668921
 ---
 
 # Upgrade to Unified Trading Account

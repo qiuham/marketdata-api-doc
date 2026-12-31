@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/supporting/public-get_time
 api_type: JSON-RPC
-updated_at: 2026-12-30 19:05:36.894852
+updated_at: 2026-12-31 19:06:24.887598
 ---
 
 # public/get_time

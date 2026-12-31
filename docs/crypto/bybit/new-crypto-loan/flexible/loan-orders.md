@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/new-crypto-loan/flexible/loan-orders
 api_type: REST
-updated_at: 2026-12-30 18:56:51.619334
+updated_at: 2026-12-31 18:56:45.343382
 ---
 
 # Get Borrowing History

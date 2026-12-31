@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/oms/integration-guide
 api_type: Guide
-updated_at: 2026-12-30 18:31:32.585019
+updated_at: 2026-12-31 18:30:33.269727
 ---
 
 # OMS Toolkit — Integration Guideline

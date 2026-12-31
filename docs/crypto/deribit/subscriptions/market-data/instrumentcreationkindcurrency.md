@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/subscriptions/market-data/instrumentcreationkindcurrency
 api_type: WebSocket
-updated_at: 2026-12-30 19:05:33.230492
+updated_at: 2026-12-31 19:06:17.285427
 ---
 
 # instrument.creation.(kind).(currency)

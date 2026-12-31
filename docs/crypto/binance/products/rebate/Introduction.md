@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/rebate/Introduction
 api_type: Guide
-updated_at: 2026-12-30 18:30:35.045293
+updated_at: 2026-12-31 18:29:33.838469
 ---
 
 # Introduction

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/transfer/inter-transfer-list
 api_type: REST
-updated_at: 2026-12-30 18:55:27.489644
+updated_at: 2026-12-31 18:55:15.951828
 ---
 
 # Get Internal Transfer Records

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/spot/filters
 api_type: Guide
-updated_at: 2026-12-30 18:30:47.289549
+updated_at: 2026-12-31 18:29:45.909770
 ---
 
 # Filters

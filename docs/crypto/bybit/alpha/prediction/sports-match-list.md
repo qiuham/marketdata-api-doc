@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/alpha/prediction/sports-match-list
 api_type: REST
-updated_at: 2026-12-30 18:55:10.048573
+updated_at: 2026-12-31 18:54:56.350677
 ---
 
 # Get Sports Match List

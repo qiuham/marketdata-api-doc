@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/binance-pay-merchant/api-order-create
 api_type: Guide
-updated_at: 2026-12-30 18:35:52.251932
+updated_at: 2026-12-31 18:35:11.159191
 ---
 
 # Create Order (Deprecated)

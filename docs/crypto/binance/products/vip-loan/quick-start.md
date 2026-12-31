@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/vip-loan/quick-start
 api_type: Guide
-updated_at: 2026-12-30 18:29:31.830771
+updated_at: 2026-12-31 18:28:26.504134
 ---
 
 # Quick Start

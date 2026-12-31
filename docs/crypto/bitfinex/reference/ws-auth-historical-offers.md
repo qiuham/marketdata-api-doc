@@ -10,7 +10,7 @@ provider_name: Bitfinex
 product: api
 product_id: bitfinex
 source_url: 'https://docs.bitfinex.com/reference/ws-auth-historical-offers'
-updated_at: 2026-12-30
+updated_at: 2026-12-31
 ---
 
 # Historical Offers (deprecated)

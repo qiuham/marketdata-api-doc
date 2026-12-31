@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/interface/updatePageUrl
 api_type: Guide
-updated_at: 2026-12-30 18:47:18.663323
+updated_at: 2026-12-31 18:46:51.031666
 ---
 
 # bn.updatePageUrl

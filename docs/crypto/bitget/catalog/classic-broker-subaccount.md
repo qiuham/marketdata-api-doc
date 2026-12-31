@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/classic-broker-subaccount
 api_type: REST
-updated_at: 2026-12-30 19:07:14.411846
+updated_at: 2026-12-31 19:08:04.155332
 ---
 
 # Classic Broker Subaccount API

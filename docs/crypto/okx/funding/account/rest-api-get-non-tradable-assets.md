@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#funding-account-rest-api-get-non-tradable-assets
 anchor_id: funding-account-rest-api-get-non-tradable-assets
 api_type: REST
-updated_at: 2026-12-30 19:04:29.218174
+updated_at: 2026-12-31 19:04:38.801406
 ---
 
 # Get non-tradable assets

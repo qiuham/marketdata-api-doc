@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/websocket/trade/guideline
 api_type: Trading
-updated_at: 2026-12-30 18:57:51.341054
+updated_at: 2026-12-31 18:57:48.764106
 ---
 
 # Websocket Trade Guideline
@@ -239,6 +239,7 @@ info
 
   * The account rate limit is shared between websocket and http batch orders
   * The acknowledgement of batch create/amend/cancel order requests indicates that the request was sucessfully accepted. The request is asynchronous so please use the websocket to confirm the order status.
+  * `order.create-batch` does not currently support the Spot and Derivatives symbol whitelists set on your API key. To use a symbol whitelist, use `order.create`.
 
 
 
@@ -692,6 +693,7 @@ ack僅表示請求被成功接受. 請使用websocket-order推送來確認訂單
   * **期貨和現貨** 的批量接口頻率規則: 請從[這裡](/docs/zh-TW/v5/rate-limit#%E4%B8%8D%E5%90%8Cvip%E7%AD%89%E7%B4%9A%E7%9A%84%E6%8E%A5%E5%8F%A3%E9%99%90%E9%A0%BB%E8%A6%8F%E5%89%87)查閱其API限頻說明
   * ack僅表示請求被成功接受. 請使用websocket-order推送來確認訂單狀態
   * websocket和http批量下單共享帳戶頻率
+  * `order.create-batch` 目前不支持 API key 上設置的現貨及合約交易對白名單。如需使用白名單, 請使用 `order.create`。
 
 
 

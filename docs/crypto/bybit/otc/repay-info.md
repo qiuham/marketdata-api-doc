@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/otc/repay-info
 api_type: REST
-updated_at: 2026-12-30 18:57:04.247843
+updated_at: 2026-12-31 18:56:58.768871
 ---
 
 # Get Repayment Orders

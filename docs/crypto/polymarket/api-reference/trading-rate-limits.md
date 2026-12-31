@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/api-reference/trading-rate-limits'
-updated_at: 2026-12-30
+updated_at: 2026-12-31
 ---
 
 # CLOB Trading Rate Limits
@@ -85,6 +85,12 @@ enough tokens for the next request. Other tiers floor the post-cancel balance at
 zero regardless of debit size.
 
 ## Volume Tiers
+
+> [!NOTE]
+>
+> On **January 14, 2027**, new [rate limits and volume
+> tiers](https://docs.polymarket.com/trading/volume-tiers.md) take effect on Polymarket International. Until
+> then, the tiers below apply.
 
 Buckets are scoped to the signer address. Tier eligibility follows the
 cumulative trading volume of the maker wallet, even when it differs from the

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/websocket/private/strategy
 api_type: WebSocket
-updated_at: 2026-12-30 18:57:47.201360
+updated_at: 2026-12-31 18:57:44.223208
 ---
 
 # Strategy

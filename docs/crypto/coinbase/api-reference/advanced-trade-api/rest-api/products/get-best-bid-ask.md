@@ -2,7 +2,7 @@
 exchange: coinbase
 source_url: https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/products/get-best-bid-ask
 api_type: Market Data
-updated_at: 2026-12-30 19:01:08.457139
+updated_at: 2026-12-31 19:01:21.432305
 ---
 
 # Get Best Bid/Ask

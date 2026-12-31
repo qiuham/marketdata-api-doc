@@ -10,7 +10,7 @@ provider_name: Bitfinex
 product: api
 product_id: bitfinex
 source_url: 'https://docs.bitfinex.com/docs/flag-values'
-updated_at: 2026-12-30
+updated_at: 2026-12-31
 ---
 
 # Flag Values

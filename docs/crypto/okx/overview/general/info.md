@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#overview-general-info
 anchor_id: overview-general-info
 api_type: API
-updated_at: 2026-12-30 19:04:17.645747
+updated_at: 2026-12-31 19:04:27.365376
 ---
 
 # General Info

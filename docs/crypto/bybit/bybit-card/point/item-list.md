@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/bybit-card/point/item-list
 api_type: REST
-updated_at: 2026-12-30 18:55:45.433719
+updated_at: 2026-12-31 18:55:34.872596
 ---
 
 # Query Mall Item List

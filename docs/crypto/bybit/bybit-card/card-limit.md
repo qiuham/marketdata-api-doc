@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/bybit-card/card-limit
 api_type: REST
-updated_at: 2026-12-30 18:55:43.698627
+updated_at: 2026-12-31 18:55:33.056797
 ---
 
 # Query Card Limits

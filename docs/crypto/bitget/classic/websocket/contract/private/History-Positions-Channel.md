@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/classic/websocket/contract/private/History-Positions-Channel
 api_type: WebSocket
-updated_at: 2026-12-30 19:06:10.698527
+updated_at: 2026-12-31 19:06:59.899501
 ---
 
 # History Position Channel

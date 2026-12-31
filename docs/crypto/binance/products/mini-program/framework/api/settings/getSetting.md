@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/settings/getSetting
 api_type: Guide
-updated_at: 2026-12-30 18:45:27.544998
+updated_at: 2026-12-31 18:44:55.260275
 ---
 
 # bn.getSetting

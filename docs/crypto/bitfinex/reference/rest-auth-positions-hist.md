@@ -10,7 +10,7 @@ provider_name: Bitfinex
 product: api
 product_id: bitfinex
 source_url: 'https://docs.bitfinex.com/reference/rest-auth-positions-hist'
-updated_at: 2026-12-30
+updated_at: 2026-12-31
 ---
 
 # Positions History

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/liquidity-mining/liquidation-records
 api_type: REST
-updated_at: 2026-12-30 18:56:05.029536
+updated_at: 2026-12-31 18:55:55.441884
 ---
 
 # Get Liquidation Records

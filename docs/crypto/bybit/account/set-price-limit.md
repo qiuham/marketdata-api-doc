@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/account/set-price-limit
 api_type: Account
-updated_at: 2026-12-30 18:54:58.012238
+updated_at: 2026-12-31 18:54:43.389068
 ---
 
 # Set Price Limit Behaviour

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/discount-buy/order
 api_type: REST
-updated_at: 2026-12-30 18:55:58.080085
+updated_at: 2026-12-31 18:55:48.007946
 ---
 
 # Get Order Info

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-get-account-configuration
 anchor_id: trading-account-rest-api-get-account-configuration
 api_type: REST
-updated_at: 2026-12-30 19:04:19.081721
+updated_at: 2026-12-31 19:04:28.789109
 ---
 
 # Get account configuration

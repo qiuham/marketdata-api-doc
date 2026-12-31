@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data-rest-api-get-series
 anchor_id: public-data-rest-api-get-series
 api_type: REST
-updated_at: 2026-12-30 19:04:27.588760
+updated_at: 2026-12-31 19:04:37.187266
 ---
 
 # Get series

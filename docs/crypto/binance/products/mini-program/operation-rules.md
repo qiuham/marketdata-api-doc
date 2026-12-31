@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/operation-rules
 api_type: Guide
-updated_at: 2026-12-30 18:31:39.713944
+updated_at: 2026-12-31 18:30:40.957028
 ---
 
 # Mini Program Platform Operation Rules

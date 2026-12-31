@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-statistics-rest-api-get-taker-volume
 anchor_id: trading-statistics-rest-api-get-taker-volume
 api_type: REST
-updated_at: 2026-12-30 19:04:28.571062
+updated_at: 2026-12-31 19:04:38.159694
 ---
 
 # Get taker volume

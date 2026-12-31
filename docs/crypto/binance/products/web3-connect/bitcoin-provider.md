@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/web3-connect/bitcoin-provider
 api_type: Guide
-updated_at: 2026-12-30 18:29:17.141190
+updated_at: 2026-12-31 18:28:10.835031
 ---
 
 # Bitcoin Provider

@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#order-book-trading-grid-trading-get-grid-ai-parameter-public
 anchor_id: order-book-trading-grid-trading-get-grid-ai-parameter-public
 api_type: API
-updated_at: 2026-12-30 19:04:23.099204
+updated_at: 2026-12-31 19:04:32.824664
 ---
 
 # GET / Grid AI parameter (public)

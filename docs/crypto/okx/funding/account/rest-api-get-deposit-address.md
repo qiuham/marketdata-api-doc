@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#funding-account-rest-api-get-deposit-address
 anchor_id: funding-account-rest-api-get-deposit-address
 api_type: REST
-updated_at: 2026-12-30 19:04:29.309366
+updated_at: 2026-12-31 19:04:38.888507
 ---
 
 # Get deposit address

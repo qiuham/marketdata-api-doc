@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/perps_openapi.yaml'
-updated_at: 2026-12-30
+updated_at: 2026-12-31
 ---
 
 # perps_openapi.yaml

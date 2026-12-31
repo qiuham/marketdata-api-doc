@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#overview-rate-limits-trading-related-apis
 anchor_id: overview-rate-limits-trading-related-apis
 api_type: API
-updated_at: 2026-12-30 19:04:17.691981
+updated_at: 2026-12-31 19:04:27.409637
 ---
 
 # Trading-related APIs

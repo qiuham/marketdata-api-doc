@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/agentic-wallet/use-cases/automated-strategies
 api_type: Guide
-updated_at: 2026-12-30 18:43:13.165249
+updated_at: 2026-12-31 18:42:40.772008
 ---
 
 # Automated Trading Strategies
