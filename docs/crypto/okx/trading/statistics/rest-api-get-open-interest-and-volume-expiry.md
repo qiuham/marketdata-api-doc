@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-statistics-rest-api-get-open-interest-and-volume-expiry
 anchor_id: trading-statistics-rest-api-get-open-interest-and-volume-expiry
 api_type: REST
-updated_at: 2026-12-31 19:04:38.266582
+updated_at: 2027-01-01 19:01:45.069244
 ---
 
 # Get open interest and volume (expiry)

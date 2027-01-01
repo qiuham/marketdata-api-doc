@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/management/webview-template-feature
 api_type: Guide
-updated_at: 2026-12-31 18:38:14.863570
+updated_at: 2027-01-01 18:37:56.501720
 ---
 
 # Webview Template Feature

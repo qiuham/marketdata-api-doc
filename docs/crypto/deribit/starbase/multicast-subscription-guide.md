@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/starbase/multicast-subscription-guide
 api_type: Starbase
-updated_at: 2026-12-31 19:06:20.701248
+updated_at: 2027-01-01 19:02:54.511261
 ---
 
 # Multicast Subscription Guide

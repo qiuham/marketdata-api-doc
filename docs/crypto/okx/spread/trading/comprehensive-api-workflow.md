@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#spread-trading-comprehensive-api-workflow
 anchor_id: spread-trading-comprehensive-api-workflow
 api_type: API
-updated_at: 2026-12-31 19:04:35.951304
+updated_at: 2027-01-01 19:01:43.447742
 ---
 
 # Comprehensive API Workflow

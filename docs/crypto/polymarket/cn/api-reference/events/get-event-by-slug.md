@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/cn/api-reference/events/get-event-by-slug'
-updated_at: 2026-12-31
+updated_at: 2027-01-01
 ---
 
 # 按 Slug 获取事件

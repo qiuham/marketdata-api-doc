@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#funding-account-websocket-withdrawal-info-channel
 anchor_id: funding-account-websocket-withdrawal-info-channel
 api_type: WebSocket
-updated_at: 2026-12-31 19:04:39.317449
+updated_at: 2027-01-01 19:01:45.798506
 ---
 
 # Withdrawal info channel

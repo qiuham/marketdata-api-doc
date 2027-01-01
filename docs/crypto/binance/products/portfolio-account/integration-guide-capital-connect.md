@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/portfolio-account/integration-guide-capital-connect
 api_type: Guide
-updated_at: 2026-12-31 18:29:57.771255
+updated_at: 2027-01-01 18:29:45.206635
 ---
 
 # Integration Guide — Capital Connect Listing

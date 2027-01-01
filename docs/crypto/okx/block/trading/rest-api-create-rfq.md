@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#block-trading-rest-api-create-rfq
 anchor_id: block-trading-rest-api-create-rfq
 api_type: REST
-updated_at: 2026-12-31 19:04:35.224261
+updated_at: 2027-01-01 19:01:42.938217
 ---
 
 # Create RFQ

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/finance/spot-x/launchpool/launchpool-activity-log
 api_type: REST
-updated_at: 2026-12-31 18:56:21.972431
+updated_at: 2027-01-01 18:55:01.860305
 ---
 
 # Get Launchpool User Activity Log

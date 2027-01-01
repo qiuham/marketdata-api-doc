@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/copy-trading/change-log
 api_type: Changelog
-updated_at: 2026-12-31 18:33:05.295389
+updated_at: 2027-01-01 18:32:55.557523
 ---
 
 # Change Log

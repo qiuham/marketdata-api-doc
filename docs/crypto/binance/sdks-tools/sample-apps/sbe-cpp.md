@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/sdks-tools/sample-apps/sbe-cpp
 api_type: SBE
-updated_at: 2026-12-31 18:27:27.121534
+updated_at: 2027-01-01 18:27:20.068685
 ---
 
 # SBE Sample App (C++)

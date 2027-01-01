@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/block-rfq/private-get_block_rfq_account_quote_limits
 api_type: JSON-RPC
-updated_at: 2026-12-31 19:06:22.692530
+updated_at: 2027-01-01 19:02:55.523880
 ---
 
 # private/get_block_rfq_account_quote_limits

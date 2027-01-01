@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/market/mark-kline
 api_type: Market Data
-updated_at: 2026-12-31 18:56:33.718028
+updated_at: 2027-01-01 18:55:10.393860
 ---
 
 # Get Mark Price Kline

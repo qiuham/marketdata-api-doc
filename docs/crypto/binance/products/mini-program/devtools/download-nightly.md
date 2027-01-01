@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/devtools/download-nightly
 api_type: Guide
-updated_at: 2026-12-31 18:39:14.189559
+updated_at: 2027-01-01 18:38:54.018433
 ---
 
 # Download Nightly Version

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/abandon/tpsl-mode
 api_type: REST
-updated_at: 2026-12-31 18:54:36.131521
+updated_at: 2027-01-01 18:53:46.272841
 ---
 
 # Set TP/SL Mode

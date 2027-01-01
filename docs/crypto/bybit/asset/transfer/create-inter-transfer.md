@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/transfer/create-inter-transfer
 api_type: REST
-updated_at: 2026-12-31 18:55:15.901833
+updated_at: 2027-01-01 18:54:14.186464
 ---
 
 # Create Internal Transfer

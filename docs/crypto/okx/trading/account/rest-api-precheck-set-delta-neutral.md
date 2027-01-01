@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-account-rest-api-precheck-set-delta-neutral
 anchor_id: trading-account-rest-api-precheck-set-delta-neutral
 api_type: REST
-updated_at: 2026-12-31 19:04:29.327415
+updated_at: 2027-01-01 19:01:38.819408
 ---
 
 # Precheck set delta neutral

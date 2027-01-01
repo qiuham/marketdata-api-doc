@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/account/repay
 api_type: Account
-updated_at: 2026-12-31 18:54:41.559140
+updated_at: 2027-01-01 18:53:50.054975
 ---
 
 # Manual Repay

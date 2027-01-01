@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/rate-limit/rules-for-vips
 api_type: REST
-updated_at: 2026-12-31 18:57:08.418078
+updated_at: 2027-01-01 18:55:36.432505
 ---
 
 # API Rate Limit Rules for VIPs

@@ -10,107 +10,111 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/trading/volume-tiers'
-updated_at: 2026-12-31
+updated_at: 2027-01-01
 ---
 
 # Rate Limits and Volume Tiers
 
-> Find your CLOB order and cancel limits and check whether your tier qualifies for AWS PrivateLink.
+> Check your CLOB order and cancel limits by trading volume and see who qualifies for PrivateLink.
 
-Polymarket International will use your 30-day weighted volume (wV) to set your
-tier. Your tier determines how many orders you can place or cancel per second
-and whether you qualify for AWS PrivateLink.
+On Polymarket International, your trading volume over the past 30 days
+determines how quickly you can place and cancel orders on the CLOB.
 
 > [!WARNING]
 >
-> These tiers take effect on **January 14, 2027**. Until then, the [current
-> limits](https://docs.polymarket.com/api-reference/trading-rate-limits.md#volume-tiers) apply.
+> These limits take effect on **January 22, 2027**. Until then, the [current
+> trading limits](https://docs.polymarket.com/api-reference/trading-rate-limits.md#volume-tiers) apply.
 
 ## Find Your Tier
 
-Polymarket updates your tier daily. You move up when your rolling 30-day wV
-reaches a tier's entry threshold. Once you earn a tier, your volume can fall
-below the entry threshold. You move down at the daily update if your wV falls
-below the threshold to keep it.
+Tiers update daily. You earn a tier at the **Volume to Earn** threshold and
+keep it while your qualifying volume meets the **Volume to Keep** threshold.
 
-| Tier | wV to Earn | wV to Keep | PrivateLink Region |
-| - | -: | -: | - |
-| Public | — | — | None |
-| 0 | \$80,000 | \$72,000 | Dublin |
-| 1 | \$250,000 | \$200,000 | London |
-| 2 | \$1M | \$800,000 | London |
-| 3 | \$4M | \$3.2M | London |
-| 4 | \$10M | \$8M | London |
+| Tier | Volume to Earn | Volume to Keep | Orders/s | Order Burst | Cancel Tokens/s |
+| - | -: | -: | -: | -: | -: |
+| Public | — | — | 40 | 120 | 80 |
+| 1 | \$80,000 | \$72,000 | 80 | 240 | 160 |
+| 2 | \$120,000 | \$108,000 | 150 | 450 | 300 |
+| 3 | \$250,000 | \$200,000 | 200 | 600 | 400 |
+| 4 | \$500,000 | \$400,000 | 300 | 900 | 600 |
+| 5 | \$1M | \$800,000 | 400 | 1,200 | 800 |
+| 6 | \$4M | \$3.2M | 800 | 2,400 | 1,600 |
+| 7 | \$10M | \$8M | 1,600 | 4,800 | 3,200 |
 
-For example, if you're on the Public tier, you earn Tier 0 at \$80,000 in wV.
-If your wV later drops to \$75,000, you keep Tier 0. If it drops below
-\$72,000, Public limits apply at the next daily update.
+Order burst is how many orders you can send at once from a full bucket.
+Cancellations use a [separate bucket](https://docs.polymarket.com/api-reference/trading-rate-limits.md#how-rate-limits-work).
+Your order rate may drop at launch. [Compare your current limits](https://docs.polymarket.com/api-reference/trading-rate-limits.md#check-your-tier).
 
-## Calculate Your Weighted Volume
+### How Volume Counts
 
-For each eligible fill, multiply the dollars traded by one minus the fill price.
-Use the price in dollars per share. Add the results for the last 30 days.
+Each fill counts in dollars (shares × fill price). Maker and taker fills count equally.
 
-```text theme={null}
-Trade size = shares filled × fill price
-Weighted volume = trade size × (1 − fill price) × bonus multiplier
-```
+* Fee-paying markets count at 100%. Fee-free and promotional markets count at 25%, with no cap.
+* Linked wallets pool their volume and share one set of limits. Self-trades and trades between linked wallets do not count.
 
-The multiplier is 1 unless Polymarket applies a market bonus. For example,
-without a bonus, a \$100,000 fill at 50¢ earns \$50,000 in wV. The same
-dollar amount filled at 95¢ earns \$5,000.
+### Tier Reviews
 
-* Maker and taker fills on fee-paying markets count equally. Fills on fee-free
-  or promotional markets contribute zero.
-* Self-trades and trades between your linked accounts contribute zero.
-* Linked accounts pool their eligible volume, earn one tier, and share its
-  order and cancel allowances.
-
-## Trading Limits by Tier
-
-Orders and cancellations use separate token buckets. The per-second rates
-show how many tokens each bucket regains per second. The order burst is the
-number of tokens a full order bucket holds. Each order uses one token, so a
-batch of 10 orders consumes 10 tokens.
-
-| Tier | Order Tokens/s | Order Burst (Orders) | Cancel Tokens/s |
-| - | -: | -: | -: |
-| Public | 40 | 120 | 80 |
-| 0 | 80 | 240 | 160 |
-| 1 | 200 | 600 | 400 |
-| 2 | 400 | 1,200 | 800 |
-| 3 | 800 | 2,400 | 1,600 |
-| 4 | 1,600 | 4,800 | 3,200 |
-
-You can [check your assigned tier](https://docs.polymarket.com/api-reference/trading-rate-limits.md#check-your-tier).
-See [CLOB Trading Rate Limits](https://docs.polymarket.com/api-reference/trading-rate-limits.md#how-rate-limits-work)
-for cancellation costs, batch behavior, and how to retry a rate-limited request.
+Market makers active on fee-free markets and traders with proof of equivalent
+volume on another exchange can [apply for a grant](https://docs.google.com/forms/d/e/1FAIpQLSc9GdBZrZH_mqivaJ9zQSpL2rpE-2ni_P9wScJRAW7QX9iwww/viewform?usp=publish-editor)
+for a higher tier or London PrivateLink access.
+Grants normally last 30 days. Market makers quoting thin fee-paying markets
+can also [request an individual tier review](https://docs.polymarket.com/api-reference/trading-rate-limits.md#get-help).
 
 ## Get PrivateLink Access
 
-PrivateLink connects your AWS VPC to Polymarket's production trading API and
-WebSocket feeds. When you qualify, Polymarket will email you if you have an
-email address on file. Have the 12-digit AWS account ID that will own the
-endpoint ready.
+The same rate limits apply on PrivateLink and the public internet.
 
-* **Dublin (Tier 0).** You can [request Dublin access and set up your VPC endpoint](https://docs.polymarket.com/trading/dublin-privatelink.md#request-access)
-  without identity verification.
-* **London (Tiers 1–4).** If you trade for your own account, use the
-  [London co-location form](https://docs.polymarket.com/api-reference/geoblock.md#server-infrastructure-and-co-location)
-  to start identity or business verification. Complete verification before
-  requesting the connection.
+* **Dublin.** One filled API order in the past 30 days qualifies you to [request access](https://docs.polymarket.com/trading/dublin-privatelink.md#request-access). There is no minimum volume, identity check, or Polymarket access fee.
+* **London.** If you trade for your own account, [submit a co-location request](https://docs.polymarket.com/api-reference/geoblock.md#server-infrastructure-and-co-location). If you've already submitted one, we'll contact you directly. London requires identity or business verification. You also need Tier 3 (\$250,000) and one filled API order in the past 30 days, or an approved [grant](https://docs.google.com/forms/d/e/1FAIpQLSc9GdBZrZH_mqivaJ9zQSpL2rpE-2ni_P9wScJRAW7QX9iwww/viewform?usp=publish-editor).
 
-### If Your Volume Drops
+London's proximity to the matching engine gives fast takers an advantage on
+markets without a taker delay. Polymarket will review the entry threshold
+30 days after launch.
 
-Polymarket checks PrivateLink eligibility daily at **00:00 UTC**. If your wV
-falls below the threshold to keep your region's access, you have **48 hours**
-to qualify again. The grace period applies to the private connection. Your
-trading limits still follow your tier at each daily update.
+### Existing Connections
 
-If you still fall short at the end of the grace period, you lose access to that
-region. If you lose London eligibility but still qualify for Tier 0, you can
-request Dublin access. You can request access to your previous region again
-once you qualify.
+Existing Dublin users keep access. Existing London users have 14 days from
+launch (**February 5, 2027** on the current schedule) to qualify. You need
+current verification and either \$200,000 in 30-day volume or an approved
+grant. If your volume falls short at the deadline or later and you have no
+grant, you get 14 days' notice before a move to Dublin.
+
+After 60 days without an API order, Polymarket emails you. You have seven
+days to resume trading and keep your connection.
+
+### Common concerns
+
+**If I have multiple accounts, does my volume combine for PrivateLink?**\
+Yes. Volume across your linked wallets is combined, and it counts toward your
+tier and the \$250,000 London requirement. Trades between your own linked
+wallets don't count.
+
+**Will sharing one limit hurt my linked wallets?**\
+For almost everyone, no. In a week of December data, active linked groups
+would have lost less than 0.01% of their orders by sharing one limit. Linked
+wallets already share a limit today. Combining their volume also helps you
+reach a higher tier than each wallet would alone.
+
+**Why not give each wallet its own limit?**\
+It would let accounts get more capacity by splitting activity across wallets,
+without trading more. Limits should grow with trading volume, not the number
+of wallets.
+
+**Will my limits go down?**\
+Some will, so check the tier table. Based on the same week, fewer than 0.5%
+of active API accounts would hit the new limits more often than they do today.
+
+**Why does London need \$250k in volume?**\
+London is our fastest connection. Opening it to everyone now would make it
+easier for fast takers to pick off resting quotes on markets without a taker
+delay. We'll review the requirement after 30 days, and plan to lower it once
+cancel priority and automated setup are live.
+
+**What if I don't meet the London requirement?**\
+You can use Dublin with no KYC or volume requirement, as long as you've had
+one filled API order in the last 30 days. You can also [apply for a London grant](https://docs.google.com/forms/d/e/1FAIpQLSc9GdBZrZH_mqivaJ9zQSpL2rpE-2ni_P9wScJRAW7QX9iwww/viewform?usp=publish-editor)
+with equivalent volume on another exchange, or as a market maker on
+fee-free markets. London always requires KYC.
 
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/alpha/prediction/position-history
 api_type: REST
-updated_at: 2026-12-31 18:54:54.275142
+updated_at: 2027-01-01 18:53:59.310363
 ---
 
 # Get Position History

@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/stock-option-trading-guide
 api_type: Guide
-updated_at: 2026-12-31 19:07:39.455080
+updated_at: 2027-01-01 19:04:13.010160
 ---
 
 # Stock Options Trading Guide

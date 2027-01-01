@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/keyboard/onKeyboardHeightChange
 api_type: Guide
-updated_at: 2026-12-31 18:46:45.050925
+updated_at: 2027-01-01 18:46:14.138020
 ---
 
 # bn.onKeyboardHeightChange

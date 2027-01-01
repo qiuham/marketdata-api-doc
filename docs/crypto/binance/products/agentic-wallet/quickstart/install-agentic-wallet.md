@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/agentic-wallet/quickstart/install-agentic-wallet
 api_type: Guide
-updated_at: 2026-12-31 18:42:42.206020
+updated_at: 2027-01-01 18:42:20.637992
 ---
 
 # Install Agentic Wallet

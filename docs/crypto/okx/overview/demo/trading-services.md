@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#overview-demo-trading-services
 anchor_id: overview-demo-trading-services
 api_type: API
-updated_at: 2026-12-31 19:04:27.354635
+updated_at: 2027-01-01 19:01:37.467008
 ---
 
 # Demo Trading Services

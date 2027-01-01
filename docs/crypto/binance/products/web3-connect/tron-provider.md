@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/web3-connect/tron-provider
 api_type: Guide
-updated_at: 2026-12-31 18:27:57.716989
+updated_at: 2027-01-01 18:27:39.987076
 ---
 
 # Tron Provider

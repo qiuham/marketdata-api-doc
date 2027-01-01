@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/migrate/data-api-v1-to-v2'
-updated_at: 2026-12-31
+updated_at: 2027-01-01
 ---
 
 # Migrate from Data API v1 to v2

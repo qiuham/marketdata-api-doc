@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/openservice/get-open-data
 api_type: Guide
-updated_at: 2026-12-31 18:38:03.412643
+updated_at: 2027-01-01 18:37:45.553589
 ---
 
 # GetUserOpenId

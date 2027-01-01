@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/faq
 api_type: Guide
-updated_at: 2026-12-31 18:38:37.087995
+updated_at: 2027-01-01 18:38:18.447778
 ---
 
 # FAQ

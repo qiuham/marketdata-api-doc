@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/api-reference/get-trading-competition-account'
-updated_at: 2026-12-31
+updated_at: 2027-01-01
 ---
 
 # Get Trading Competition Account

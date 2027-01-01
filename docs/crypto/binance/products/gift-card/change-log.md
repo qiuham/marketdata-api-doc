@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/gift-card/change-log
 api_type: Changelog
-updated_at: 2026-12-31 18:31:42.862890
+updated_at: 2027-01-01 18:31:25.783932
 ---
 
 # Change Log

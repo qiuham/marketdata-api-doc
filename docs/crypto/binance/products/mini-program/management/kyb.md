@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/management/kyb
 api_type: Guide
-updated_at: 2026-12-31 18:38:20.827419
+updated_at: 2027-01-01 18:38:02.583243
 ---
 
 # How to complete the kyb process

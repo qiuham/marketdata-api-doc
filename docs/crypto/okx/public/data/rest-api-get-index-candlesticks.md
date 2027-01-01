@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#public-data-rest-api-get-index-candlesticks
 anchor_id: public-data-rest-api-get-index-candlesticks
 api_type: REST
-updated_at: 2026-12-31 19:04:37.474974
+updated_at: 2027-01-01 19:01:44.513995
 ---
 
 # Get index candlesticks

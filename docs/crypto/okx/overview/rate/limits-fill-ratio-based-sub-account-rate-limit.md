@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#overview-rate-limits-fill-ratio-based-sub-account-rate-limit
 anchor_id: overview-rate-limits-fill-ratio-based-sub-account-rate-limit
 api_type: API
-updated_at: 2026-12-31 19:04:27.427703
+updated_at: 2027-01-01 19:01:37.522557
 ---
 
 # Fill ratio based sub-account rate limit

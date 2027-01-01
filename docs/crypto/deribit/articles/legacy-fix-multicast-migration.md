@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/articles/legacy-fix-multicast-migration
 api_type: Guide
-updated_at: 2026-12-31 19:06:16.498083
+updated_at: 2027-01-01 19:02:52.245849
 ---
 
 # Legacy FIX and Multicast Migration Guide

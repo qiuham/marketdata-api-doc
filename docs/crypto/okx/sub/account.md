@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#sub-account
 anchor_id: sub-account
 api_type: API
-updated_at: 2026-12-31 19:04:39.398134
+updated_at: 2027-01-01 19:01:45.851395
 ---
 
 # Sub-account

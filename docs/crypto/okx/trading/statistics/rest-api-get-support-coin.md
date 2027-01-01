@@ -3,7 +3,7 @@ exchange: okx
 source_url: https://www.okx.com/docs-v5/en/#trading-statistics-rest-api-get-support-coin
 anchor_id: trading-statistics-rest-api-get-support-coin
 api_type: REST
-updated_at: 2026-12-31 19:04:38.136728
+updated_at: 2027-01-01 19:01:44.971953
 ---
 
 # Get support coin

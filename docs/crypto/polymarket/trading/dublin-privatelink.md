@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/trading/dublin-privatelink'
-updated_at: 2026-12-31
+updated_at: 2027-01-01
 ---
 
 # Dublin PrivateLink
@@ -24,14 +24,10 @@ region you select during setup.
 
 > [!NOTE]
 >
-> During the beta preview, any eligible Polymarket user with an AWS VPC in Dublin
-> can request access with no minimum trading volume. No identity verification
-> (KYC) is required for Dublin PrivateLink access. We aim to allowlist your AWS
-> account within 48 hours of receiving your request.
->
-> Starting **January 14, 2027**, Dublin access requires Tier 0 eligibility.
-> See [Rate Limits and Volume Tiers](https://docs.polymarket.com/trading/volume-tiers.md) for the
-> thresholds and grace period.
+> Dublin has no minimum trading volume or identity verification requirement.
+> Under the [upcoming PrivateLink
+> rules](https://docs.polymarket.com/trading/volume-tiers.md#get-privatelink-access), new applicants need one
+> filled API order in the past 30 days.
 
 ## Latency From Dublin
 
@@ -48,8 +44,8 @@ Actual latency varies.
 [Request Dublin PrivateLink access](https://docs.google.com/forms/d/e/1FAIpQLSf_o1DVa6UC24OyPp23Hli_tIM6A67BsCkB8Jp9zYBSdYC9jA/viewform) with your firm name,
 the email address associated with your Polymarket.com account, and the 12-digit
 AWS account ID that will own the endpoint. We use that email to look up your
-wallet address. Wait for confirmation that your AWS account has been
-allowlisted before creating the endpoint.
+wallet address. We aim to approve requests within two business days. Wait for
+your approval email before creating the endpoint.
 
 ## Set Up Your Connection
 

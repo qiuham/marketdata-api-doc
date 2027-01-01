@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/classic-contract-trade
 api_type: REST
-updated_at: 2026-12-31 19:08:09.335435
+updated_at: 2027-01-01 19:04:41.021840
 ---
 
 # Classic Contract Trade API

@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/api-reference/account-history/get-account-log'
-updated_at: 2026-12-31
+updated_at: 2027-01-01
 ---
 
 # Get account log

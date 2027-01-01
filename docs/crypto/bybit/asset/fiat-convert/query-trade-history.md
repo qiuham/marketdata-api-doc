@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/asset/fiat-convert/query-trade-history
 api_type: REST
-updated_at: 2026-12-31 18:55:12.044340
+updated_at: 2027-01-01 18:54:11.468752
 ---
 
 # Get Convert History

@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/market-data/public-get_basket_index_composition
 api_type: JSON-RPC
-updated_at: 2026-12-31 19:06:23.622275
+updated_at: 2027-01-01 19:02:56.006253
 ---
 
 # public/get_basket_index_composition

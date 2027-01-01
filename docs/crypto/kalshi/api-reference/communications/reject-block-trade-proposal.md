@@ -10,7 +10,7 @@ provider_name: Kalshi
 product: api
 product_id: kalshi
 source_url: 'https://docs.kalshi.com/api-reference/communications/reject-block-trade-proposal'
-updated_at: 2026-12-31
+updated_at: 2027-01-01
 ---
 
 # Reject Block Trade Proposal

@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://data-api.polymarket.com/v2/openapi.json'
-updated_at: 2026-12-31
+updated_at: 2027-01-01
 ---
 
 # openapi.json

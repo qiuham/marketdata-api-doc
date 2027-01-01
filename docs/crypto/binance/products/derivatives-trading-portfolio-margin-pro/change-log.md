@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/derivatives-trading-portfolio-margin-pro/change-log
 api_type: Changelog
-updated_at: 2026-12-31 18:32:13.618606
+updated_at: 2027-01-01 18:31:59.673270
 ---
 
 # Change Log
@@ -66,7 +66,6 @@ COIN-M Futures
   - `algoOrder.cancel` (Cancel Algo Order)
 - New User Data Stream events:
   - `ALGO_UPDATE` (Algo Order Update)
-  - `CONDITIONAL_ORDER_TRIGGER_REJECT` (Conditional Order Trigger Reject)
 
 ---
 
@@ -4248,7 +4247,6 @@ U 本位合约
   - `algoOrder.cancel`（条件单撤单）
 - 新增用户数据流事件：
   - `ALGO_UPDATE`（条件单更新）
-  - `CONDITIONAL_ORDER_TRIGGER_REJECT`（条件单触发被拒绝）
 
 ---
 

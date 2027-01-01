@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/devtools/toolbar
 api_type: Guide
-updated_at: 2026-12-31 18:38:50.975103
+updated_at: 2027-01-01 18:38:31.235721
 ---
 
 # Toolbar

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/portfolio-account/introduction
 api_type: Guide
-updated_at: 2026-12-31 18:29:53.155688
+updated_at: 2027-01-01 18:29:40.479918
 ---
 
 # Introduction

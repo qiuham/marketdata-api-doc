@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/uta/error-code/restapi
 api_type: Error Code
-updated_at: 2026-12-31 19:07:31.033959
+updated_at: 2027-01-01 19:04:04.864705
 ---
 
 # REST API Error Code

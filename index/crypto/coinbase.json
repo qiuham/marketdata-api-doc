@@ -10,7 +10,7 @@
   "status": "active",
   "docs_dir": "docs/crypto/coinbase",
   "total": 79,
-  "updated_at": "2026-12-31 19:01:23.963377",
+  "updated_at": "2027-01-01 18:58:41.370024",
   "documents_by_type": {
     "Account": [
       {
@@ -23,7 +23,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/accounts/get-account",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:18.697438"
+        "updated_at": "2027-01-01 18:58:38.828603"
       },
       {
         "id": "list-accounts",
@@ -35,7 +35,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/accounts/list-accounts",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:18.680840"
+        "updated_at": "2027-01-01 18:58:38.815862"
       },
       {
         "id": "allocate-portfolio",
@@ -47,7 +47,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/perpetuals/allocate-portfolio",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:20.717361"
+        "updated_at": "2027-01-01 18:58:39.853812"
       },
       {
         "id": "get-perpetuals-portfolio-summary",
@@ -59,7 +59,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/perpetuals/get-perpetuals-portfolio-summary",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:20.766158"
+        "updated_at": "2027-01-01 18:58:39.866412"
       },
       {
         "id": "get-portfolio-balances",
@@ -71,7 +71,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/perpetuals/get-portfolio-balances",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:20.931863"
+        "updated_at": "2027-01-01 18:58:39.966516"
       },
       {
         "id": "create-portfolio",
@@ -83,7 +83,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/portfolios/create-portfolio",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:21.063705"
+        "updated_at": "2027-01-01 18:58:40.007516"
       },
       {
         "id": "delete-portfolio",
@@ -95,7 +95,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/portfolios/delete-portfolio",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:21.151625"
+        "updated_at": "2027-01-01 18:58:40.035542"
       },
       {
         "id": "edit-portfolio",
@@ -107,7 +107,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/portfolios/edit-portfolio",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:21.201291"
+        "updated_at": "2027-01-01 18:58:40.097209"
       },
       {
         "id": "get-portfolio-breakdown",
@@ -119,7 +119,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/portfolios/get-portfolio-breakdown",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:21.302762"
+        "updated_at": "2027-01-01 18:58:40.118344"
       },
       {
         "id": "list-portfolios",
@@ -131,7 +131,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/portfolios/list-portfolios",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:21.323716"
+        "updated_at": "2027-01-01 18:58:40.142984"
       },
       {
         "id": "move-portfolios-funds",
@@ -143,7 +143,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/portfolios/move-portfolios-funds",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:21.350628"
+        "updated_at": "2027-01-01 18:58:40.165989"
       }
     ],
     "Trading": [
@@ -169,7 +169,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/convert/create-convert-quote",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:18.833292"
+        "updated_at": "2027-01-01 18:58:38.936806"
       },
       {
         "id": "get-convert-trade",
@@ -181,7 +181,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/convert/get-convert-trade",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:19.150956"
+        "updated_at": "2027-01-01 18:58:39.118669"
       },
       {
         "id": "cancel-order",
@@ -193,7 +193,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/orders/cancel-order",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:19.997981"
+        "updated_at": "2027-01-01 18:58:39.490253"
       },
       {
         "id": "close-position",
@@ -205,7 +205,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/orders/close-position",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:20.120531"
+        "updated_at": "2027-01-01 18:58:39.528846"
       },
       {
         "id": "create-order",
@@ -217,7 +217,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/orders/create-order",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:20.255868"
+        "updated_at": "2027-01-01 18:58:39.576233"
       },
       {
         "id": "edit-order-preview",
@@ -229,7 +229,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/orders/edit-order-preview",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:20.100591"
+        "updated_at": "2027-01-01 18:58:39.677476"
       },
       {
         "id": "edit-order",
@@ -241,7 +241,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/orders/edit-order",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:20.199735"
+        "updated_at": "2027-01-01 18:58:39.617464"
       },
       {
         "id": "get-order",
@@ -253,7 +253,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/orders/get-order",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:20.385862"
+        "updated_at": "2027-01-01 18:58:39.633277"
       },
       {
         "id": "list-fills",
@@ -265,7 +265,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/orders/list-fills",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:20.445124"
+        "updated_at": "2027-01-01 18:58:39.695460"
       },
       {
         "id": "list-orders",
@@ -277,7 +277,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/orders/list-orders",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:20.492893"
+        "updated_at": "2027-01-01 18:58:39.739040"
       },
       {
         "id": "preview-orders",
@@ -289,7 +289,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/orders/preview-orders",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:20.602747"
+        "updated_at": "2027-01-01 18:58:39.815806"
       },
       {
         "id": "api-reference",
@@ -313,7 +313,7 @@
         "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/postman-files",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:23.240596"
+        "updated_at": "2027-01-01 18:58:41.026947"
       },
       {
         "id": "rest-api",
@@ -325,7 +325,7 @@
         "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/rest-api",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:23.355528"
+        "updated_at": "2027-01-01 18:58:41.054418"
       },
       {
         "id": "rest-scopes",
@@ -337,7 +337,7 @@
         "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/rest-scopes",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:23.454151"
+        "updated_at": "2027-01-01 18:58:41.094154"
       },
       {
         "id": "sandbox",
@@ -349,7 +349,7 @@
         "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/sandbox",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:23.469458"
+        "updated_at": "2027-01-01 18:58:41.103925"
       }
     ],
     "REST": [
@@ -363,7 +363,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/data-api/get-api-key-permissions",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:19.010068"
+        "updated_at": "2027-01-01 18:58:39.044395"
       },
       {
         "id": "get-transaction-summary",
@@ -375,7 +375,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/fees/get-transaction-summary",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:19.195269"
+        "updated_at": "2027-01-01 18:58:39.067216"
       },
       {
         "id": "cancel-pending-futures-sweep",
@@ -387,7 +387,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/futures/cancel-pending-futures-sweep",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:19.164495"
+        "updated_at": "2027-01-01 18:58:39.127965"
       },
       {
         "id": "get-current-margin-window",
@@ -399,7 +399,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/futures/get-current-margin-window",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:19.305957"
+        "updated_at": "2027-01-01 18:58:39.184638"
       },
       {
         "id": "get-futures-balance-summary",
@@ -411,7 +411,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/futures/get-futures-balance-summary",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:19.454844"
+        "updated_at": "2027-01-01 18:58:39.222144"
       },
       {
         "id": "get-futures-position",
@@ -423,7 +423,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/futures/get-futures-position",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:19.481784"
+        "updated_at": "2027-01-01 18:58:39.257166"
       },
       {
         "id": "get-intraday-margin-setting",
@@ -435,7 +435,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/futures/get-intraday-margin-setting",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:19.467302"
+        "updated_at": "2027-01-01 18:58:39.266737"
       },
       {
         "id": "list-futures-positions",
@@ -447,7 +447,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/futures/list-futures-positions",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:19.633985"
+        "updated_at": "2027-01-01 18:58:39.297193"
       },
       {
         "id": "list-futures-sweeps",
@@ -459,7 +459,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/futures/list-futures-sweeps",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:19.796229"
+        "updated_at": "2027-01-01 18:58:39.353830"
       },
       {
         "id": "schedule-futures-sweep",
@@ -471,7 +471,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/futures/schedule-futures-sweep",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:19.729136"
+        "updated_at": "2027-01-01 18:58:39.383876"
       },
       {
         "id": "set-intraday-margin-settings",
@@ -483,7 +483,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/futures/set-intraday-margin-settings",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:19.845159"
+        "updated_at": "2027-01-01 18:58:39.394528"
       },
       {
         "id": "introduction",
@@ -495,7 +495,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/introduction",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-30 19:01:07.532089"
+        "updated_at": "2027-01-01 18:58:39.412771"
       },
       {
         "id": "get-payment-method",
@@ -507,7 +507,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/payment-methods/get-payment-method",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:20.617926"
+        "updated_at": "2027-01-01 18:58:39.766661"
       },
       {
         "id": "list-payment-methods",
@@ -519,7 +519,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/payment-methods/list-payment-methods",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:20.697083"
+        "updated_at": "2027-01-01 18:58:39.842025"
       },
       {
         "id": "get-perpetuals-position",
@@ -531,7 +531,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/perpetuals/get-perpetuals-position",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:20.878607"
+        "updated_at": "2027-01-01 18:58:39.924252"
       },
       {
         "id": "list-perpetuals-positions",
@@ -543,7 +543,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/perpetuals/list-perpetuals-positions",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:21.048250"
+        "updated_at": "2027-01-01 18:58:39.995150"
       },
       {
         "id": "opt-in-or-out",
@@ -555,7 +555,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/perpetuals/opt-in-or-out",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:20.992516"
+        "updated_at": "2027-01-01 18:58:39.982547"
       },
       {
         "id": "get-server-time",
@@ -567,7 +567,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/public/get-server-time",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-30 19:01:08.783946"
+        "updated_at": "2027-01-01 18:58:40.466487"
       },
       {
         "id": "sdk",
@@ -579,7 +579,7 @@
         "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/sdk",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:23.539164"
+        "updated_at": "2027-01-01 18:58:41.126352"
       }
     ],
     "Market Data": [
@@ -593,7 +593,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/products/get-best-bid-ask",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:21.432305"
+        "updated_at": "2027-01-01 18:58:40.165527"
       },
       {
         "id": "get-market-trades",
@@ -605,7 +605,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/products/get-market-trades",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:21.484891"
+        "updated_at": "2027-01-01 18:58:40.226017"
       },
       {
         "id": "get-product-book",
@@ -617,7 +617,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/products/get-product-book",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-30 19:01:08.598275"
+        "updated_at": "2027-01-01 18:58:40.329742"
       },
       {
         "id": "get-product-candles",
@@ -641,7 +641,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/products/get-product",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:21.673879"
+        "updated_at": "2027-01-01 18:58:40.268952"
       },
       {
         "id": "list-products",
@@ -653,7 +653,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/products/list-products",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:21.763291"
+        "updated_at": "2027-01-01 18:58:40.313274"
       },
       {
         "id": "get-public-market-trades",
@@ -665,7 +665,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/public/get-public-market-trades",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:21.780219"
+        "updated_at": "2027-01-01 18:58:40.365378"
       },
       {
         "id": "get-public-product-book",
@@ -677,7 +677,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/public/get-public-product-book",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:22.008335"
+        "updated_at": "2027-01-01 18:58:40.491626"
       },
       {
         "id": "get-public-product-candles",
@@ -689,7 +689,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/public/get-public-product-candles",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:21.948704"
+        "updated_at": "2027-01-01 18:58:40.453275"
       },
       {
         "id": "get-public-product",
@@ -701,7 +701,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/public/get-public-product",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:22.132557"
+        "updated_at": "2027-01-01 18:58:40.542530"
       },
       {
         "id": "list-public-products",
@@ -713,7 +713,7 @@
         "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/public/list-public-products",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:22.133261"
+        "updated_at": "2027-01-01 18:58:40.536712"
       }
     ],
     "Guide": [
@@ -727,7 +727,7 @@
         "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/faq",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:22.259316"
+        "updated_at": "2027-01-01 18:58:40.583684"
       },
       {
         "id": "deribit-partners",
@@ -739,7 +739,7 @@
         "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/derivatives/deribit-partners",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:22.400941"
+        "updated_at": "2027-01-01 18:58:40.594897"
       },
       {
         "id": "intx-partners",
@@ -751,7 +751,7 @@
         "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/derivatives/intx-partners",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:22.383704"
+        "updated_at": "2027-01-01 18:58:40.645265"
       },
       {
         "id": "isolated-positions",
@@ -763,7 +763,7 @@
         "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/derivatives/isolated-positions",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:22.489001"
+        "updated_at": "2027-01-01 18:58:40.681963"
       },
       {
         "id": "margin",
@@ -775,7 +775,7 @@
         "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/derivatives/margin",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:22.514925"
+        "updated_at": "2027-01-01 18:58:40.700989"
       },
       {
         "id": "overview",
@@ -787,7 +787,7 @@
         "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/derivatives/overview",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:22.571300"
+        "updated_at": "2027-01-01 18:58:40.747817"
       },
       {
         "id": "technical",
@@ -799,7 +799,7 @@
         "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/derivatives/technical",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:22.718132"
+        "updated_at": "2027-01-01 18:58:40.747320"
       },
       {
         "id": "futures",
@@ -811,7 +811,7 @@
         "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/futures",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:22.728972"
+        "updated_at": "2027-01-01 18:58:40.793464"
       },
       {
         "id": "oauth-access",
@@ -823,7 +823,7 @@
         "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/oauth-access",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:22.798279"
+        "updated_at": "2027-01-01 18:58:40.823107"
       },
       {
         "id": "orders",
@@ -835,7 +835,7 @@
         "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/orders",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:22.873718"
+        "updated_at": "2027-01-01 18:58:40.834456"
       },
       {
         "id": "perpetual",
@@ -847,7 +847,7 @@
         "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/perpetual",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:22.838936"
+        "updated_at": "2027-01-01 18:58:40.884154"
       },
       {
         "id": "portfolios",
@@ -859,7 +859,7 @@
         "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/portfolios",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:23.001968"
+        "updated_at": "2027-01-01 18:58:40.859552"
       },
       {
         "id": "sdk-rest-api",
@@ -871,7 +871,7 @@
         "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/sdk-rest-api",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:22.982259"
+        "updated_at": "2027-01-01 18:58:40.919998"
       },
       {
         "id": "overview",
@@ -883,7 +883,7 @@
         "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/overview",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:23.146107"
+        "updated_at": "2027-01-01 18:58:40.974261"
       }
     ],
     "WebSocket": [
@@ -897,7 +897,7 @@
         "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/sdk-websocket",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:23.123212"
+        "updated_at": "2027-01-01 18:58:40.964801"
       },
       {
         "id": "websocket",
@@ -909,7 +909,7 @@
         "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/websocket",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:23.453406"
+        "updated_at": "2027-01-01 18:58:40.997985"
       },
       {
         "id": "websocket-authentication",
@@ -921,7 +921,7 @@
         "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/websocket/websocket-authentication",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:23.833267"
+        "updated_at": "2027-01-01 18:58:41.229656"
       },
       {
         "id": "websocket-channels",
@@ -945,7 +945,7 @@
         "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/websocket/websocket-endpoints",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:23.745828"
+        "updated_at": "2027-01-01 18:58:41.285344"
       },
       {
         "id": "websocket-overview",
@@ -957,7 +957,7 @@
         "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/websocket/websocket-overview",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-30 19:01:09.555888"
+        "updated_at": "2027-01-01 18:58:41.285859"
       },
       {
         "id": "websocket-rate-limits",
@@ -969,7 +969,7 @@
         "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/websocket/websocket-rate-limits",
         "doc_category": "",
         "version": "",
-        "updated_at": "2026-12-31 19:01:23.963377"
+        "updated_at": "2027-01-01 18:58:41.370024"
       }
     ]
   },
@@ -984,7 +984,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/perpetuals/allocate-portfolio",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:20.717361"
+      "updated_at": "2027-01-01 18:58:39.853812"
     },
     {
       "id": "create-portfolio",
@@ -996,7 +996,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/portfolios/create-portfolio",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:21.063705"
+      "updated_at": "2027-01-01 18:58:40.007516"
     },
     {
       "id": "delete-portfolio",
@@ -1008,7 +1008,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/portfolios/delete-portfolio",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:21.151625"
+      "updated_at": "2027-01-01 18:58:40.035542"
     },
     {
       "id": "edit-portfolio",
@@ -1020,7 +1020,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/portfolios/edit-portfolio",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:21.201291"
+      "updated_at": "2027-01-01 18:58:40.097209"
     },
     {
       "id": "get-account",
@@ -1032,7 +1032,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/accounts/get-account",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:18.697438"
+      "updated_at": "2027-01-01 18:58:38.828603"
     },
     {
       "id": "get-perpetuals-portfolio-summary",
@@ -1044,7 +1044,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/perpetuals/get-perpetuals-portfolio-summary",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:20.766158"
+      "updated_at": "2027-01-01 18:58:39.866412"
     },
     {
       "id": "get-portfolio-breakdown",
@@ -1056,7 +1056,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/portfolios/get-portfolio-breakdown",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:21.302762"
+      "updated_at": "2027-01-01 18:58:40.118344"
     },
     {
       "id": "get-portfolio-balances",
@@ -1068,7 +1068,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/perpetuals/get-portfolio-balances",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:20.931863"
+      "updated_at": "2027-01-01 18:58:39.966516"
     },
     {
       "id": "list-accounts",
@@ -1080,7 +1080,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/accounts/list-accounts",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:18.680840"
+      "updated_at": "2027-01-01 18:58:38.815862"
     },
     {
       "id": "list-portfolios",
@@ -1092,7 +1092,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/portfolios/list-portfolios",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:21.323716"
+      "updated_at": "2027-01-01 18:58:40.142984"
     },
     {
       "id": "move-portfolios-funds",
@@ -1104,7 +1104,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/portfolios/move-portfolios-funds",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:21.350628"
+      "updated_at": "2027-01-01 18:58:40.165989"
     },
     {
       "id": "orders",
@@ -1116,7 +1116,7 @@
       "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/orders",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:22.873718"
+      "updated_at": "2027-01-01 18:58:40.834456"
     },
     {
       "id": "faq",
@@ -1128,7 +1128,7 @@
       "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/faq",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:22.259316"
+      "updated_at": "2027-01-01 18:58:40.583684"
     },
     {
       "id": "perpetual",
@@ -1140,7 +1140,7 @@
       "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/perpetual",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:22.838936"
+      "updated_at": "2027-01-01 18:58:40.884154"
     },
     {
       "id": "portfolios",
@@ -1152,7 +1152,7 @@
       "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/portfolios",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:23.001968"
+      "updated_at": "2027-01-01 18:58:40.859552"
     },
     {
       "id": "futures",
@@ -1164,7 +1164,7 @@
       "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/futures",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:22.728972"
+      "updated_at": "2027-01-01 18:58:40.793464"
     },
     {
       "id": "deribit-partners",
@@ -1176,7 +1176,7 @@
       "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/derivatives/deribit-partners",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:22.400941"
+      "updated_at": "2027-01-01 18:58:40.594897"
     },
     {
       "id": "overview",
@@ -1188,7 +1188,7 @@
       "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/derivatives/overview",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:22.571300"
+      "updated_at": "2027-01-01 18:58:40.747817"
     },
     {
       "id": "intx-partners",
@@ -1200,7 +1200,7 @@
       "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/derivatives/intx-partners",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:22.383704"
+      "updated_at": "2027-01-01 18:58:40.645265"
     },
     {
       "id": "isolated-positions",
@@ -1212,7 +1212,7 @@
       "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/derivatives/isolated-positions",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:22.489001"
+      "updated_at": "2027-01-01 18:58:40.681963"
     },
     {
       "id": "sdk-rest-api",
@@ -1224,7 +1224,7 @@
       "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/sdk-rest-api",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:22.982259"
+      "updated_at": "2027-01-01 18:58:40.919998"
     },
     {
       "id": "oauth-access",
@@ -1236,7 +1236,7 @@
       "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/oauth-access",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:22.798279"
+      "updated_at": "2027-01-01 18:58:40.823107"
     },
     {
       "id": "margin",
@@ -1248,7 +1248,7 @@
       "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/derivatives/margin",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:22.514925"
+      "updated_at": "2027-01-01 18:58:40.700989"
     },
     {
       "id": "technical",
@@ -1260,7 +1260,7 @@
       "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/derivatives/technical",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:22.718132"
+      "updated_at": "2027-01-01 18:58:40.747320"
     },
     {
       "id": "overview",
@@ -1272,7 +1272,7 @@
       "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/overview",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:23.146107"
+      "updated_at": "2027-01-01 18:58:40.974261"
     },
     {
       "id": "get-best-bid-ask",
@@ -1284,7 +1284,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/products/get-best-bid-ask",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:21.432305"
+      "updated_at": "2027-01-01 18:58:40.165527"
     },
     {
       "id": "get-market-trades",
@@ -1296,7 +1296,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/products/get-market-trades",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:21.484891"
+      "updated_at": "2027-01-01 18:58:40.226017"
     },
     {
       "id": "get-product",
@@ -1308,7 +1308,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/products/get-product",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:21.673879"
+      "updated_at": "2027-01-01 18:58:40.268952"
     },
     {
       "id": "get-product-book",
@@ -1320,7 +1320,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/products/get-product-book",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-30 19:01:08.598275"
+      "updated_at": "2027-01-01 18:58:40.329742"
     },
     {
       "id": "get-product-candles",
@@ -1344,7 +1344,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/public/get-public-market-trades",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:21.780219"
+      "updated_at": "2027-01-01 18:58:40.365378"
     },
     {
       "id": "get-public-product",
@@ -1356,7 +1356,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/public/get-public-product",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:22.132557"
+      "updated_at": "2027-01-01 18:58:40.542530"
     },
     {
       "id": "get-public-product-book",
@@ -1368,7 +1368,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/public/get-public-product-book",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:22.008335"
+      "updated_at": "2027-01-01 18:58:40.491626"
     },
     {
       "id": "get-public-product-candles",
@@ -1380,7 +1380,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/public/get-public-product-candles",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:21.948704"
+      "updated_at": "2027-01-01 18:58:40.453275"
     },
     {
       "id": "list-products",
@@ -1392,7 +1392,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/products/list-products",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:21.763291"
+      "updated_at": "2027-01-01 18:58:40.313274"
     },
     {
       "id": "list-public-products",
@@ -1404,7 +1404,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/public/list-public-products",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:22.133261"
+      "updated_at": "2027-01-01 18:58:40.536712"
     },
     {
       "id": "cancel-pending-futures-sweep",
@@ -1416,7 +1416,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/futures/cancel-pending-futures-sweep",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:19.164495"
+      "updated_at": "2027-01-01 18:58:39.127965"
     },
     {
       "id": "introduction",
@@ -1428,7 +1428,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/introduction",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-30 19:01:07.532089"
+      "updated_at": "2027-01-01 18:58:39.412771"
     },
     {
       "id": "get-api-key-permissions",
@@ -1440,7 +1440,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/data-api/get-api-key-permissions",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:19.010068"
+      "updated_at": "2027-01-01 18:58:39.044395"
     },
     {
       "id": "get-current-margin-window",
@@ -1452,7 +1452,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/futures/get-current-margin-window",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:19.305957"
+      "updated_at": "2027-01-01 18:58:39.184638"
     },
     {
       "id": "get-intraday-margin-setting",
@@ -1464,7 +1464,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/futures/get-intraday-margin-setting",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:19.467302"
+      "updated_at": "2027-01-01 18:58:39.266737"
     },
     {
       "id": "get-payment-method",
@@ -1476,7 +1476,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/payment-methods/get-payment-method",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:20.617926"
+      "updated_at": "2027-01-01 18:58:39.766661"
     },
     {
       "id": "get-perpetuals-position",
@@ -1488,7 +1488,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/perpetuals/get-perpetuals-position",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:20.878607"
+      "updated_at": "2027-01-01 18:58:39.924252"
     },
     {
       "id": "get-server-time",
@@ -1500,7 +1500,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/public/get-server-time",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-30 19:01:08.783946"
+      "updated_at": "2027-01-01 18:58:40.466487"
     },
     {
       "id": "get-transaction-summary",
@@ -1512,7 +1512,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/fees/get-transaction-summary",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:19.195269"
+      "updated_at": "2027-01-01 18:58:39.067216"
     },
     {
       "id": "get-futures-balance-summary",
@@ -1524,7 +1524,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/futures/get-futures-balance-summary",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:19.454844"
+      "updated_at": "2027-01-01 18:58:39.222144"
     },
     {
       "id": "get-futures-position",
@@ -1536,7 +1536,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/futures/get-futures-position",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:19.481784"
+      "updated_at": "2027-01-01 18:58:39.257166"
     },
     {
       "id": "list-payment-methods",
@@ -1548,7 +1548,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/payment-methods/list-payment-methods",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:20.697083"
+      "updated_at": "2027-01-01 18:58:39.842025"
     },
     {
       "id": "list-perpetuals-positions",
@@ -1560,7 +1560,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/perpetuals/list-perpetuals-positions",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:21.048250"
+      "updated_at": "2027-01-01 18:58:39.995150"
     },
     {
       "id": "list-futures-positions",
@@ -1572,7 +1572,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/futures/list-futures-positions",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:19.633985"
+      "updated_at": "2027-01-01 18:58:39.297193"
     },
     {
       "id": "list-futures-sweeps",
@@ -1584,7 +1584,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/futures/list-futures-sweeps",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:19.796229"
+      "updated_at": "2027-01-01 18:58:39.353830"
     },
     {
       "id": "opt-in-or-out",
@@ -1596,7 +1596,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/perpetuals/opt-in-or-out",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:20.992516"
+      "updated_at": "2027-01-01 18:58:39.982547"
     },
     {
       "id": "sdk",
@@ -1608,7 +1608,7 @@
       "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/sdk",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:23.539164"
+      "updated_at": "2027-01-01 18:58:41.126352"
     },
     {
       "id": "schedule-futures-sweep",
@@ -1620,7 +1620,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/futures/schedule-futures-sweep",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:19.729136"
+      "updated_at": "2027-01-01 18:58:39.383876"
     },
     {
       "id": "set-intraday-margin-settings",
@@ -1632,7 +1632,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/futures/set-intraday-margin-settings",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:19.845159"
+      "updated_at": "2027-01-01 18:58:39.394528"
     },
     {
       "id": "sandbox",
@@ -1644,7 +1644,7 @@
       "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/sandbox",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:23.469458"
+      "updated_at": "2027-01-01 18:58:41.103925"
     },
     {
       "id": "postman-files",
@@ -1656,7 +1656,7 @@
       "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/postman-files",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:23.240596"
+      "updated_at": "2027-01-01 18:58:41.026947"
     },
     {
       "id": "rest-api",
@@ -1668,7 +1668,7 @@
       "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/rest-api",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:23.355528"
+      "updated_at": "2027-01-01 18:58:41.054418"
     },
     {
       "id": "rest-scopes",
@@ -1680,7 +1680,7 @@
       "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/rest-scopes",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:23.454151"
+      "updated_at": "2027-01-01 18:58:41.094154"
     },
     {
       "id": "cancel-order",
@@ -1692,7 +1692,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/orders/cancel-order",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:19.997981"
+      "updated_at": "2027-01-01 18:58:39.490253"
     },
     {
       "id": "close-position",
@@ -1704,7 +1704,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/orders/close-position",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:20.120531"
+      "updated_at": "2027-01-01 18:58:39.528846"
     },
     {
       "id": "api-reference",
@@ -1740,7 +1740,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/convert/create-convert-quote",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:18.833292"
+      "updated_at": "2027-01-01 18:58:38.936806"
     },
     {
       "id": "create-order",
@@ -1752,7 +1752,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/orders/create-order",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:20.255868"
+      "updated_at": "2027-01-01 18:58:39.576233"
     },
     {
       "id": "edit-order",
@@ -1764,7 +1764,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/orders/edit-order",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:20.199735"
+      "updated_at": "2027-01-01 18:58:39.617464"
     },
     {
       "id": "edit-order-preview",
@@ -1776,7 +1776,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/orders/edit-order-preview",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:20.100591"
+      "updated_at": "2027-01-01 18:58:39.677476"
     },
     {
       "id": "get-convert-trade",
@@ -1788,7 +1788,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/convert/get-convert-trade",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:19.150956"
+      "updated_at": "2027-01-01 18:58:39.118669"
     },
     {
       "id": "get-order",
@@ -1800,7 +1800,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/orders/get-order",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:20.385862"
+      "updated_at": "2027-01-01 18:58:39.633277"
     },
     {
       "id": "list-fills",
@@ -1812,7 +1812,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/orders/list-fills",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:20.445124"
+      "updated_at": "2027-01-01 18:58:39.695460"
     },
     {
       "id": "list-orders",
@@ -1824,7 +1824,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/orders/list-orders",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:20.492893"
+      "updated_at": "2027-01-01 18:58:39.739040"
     },
     {
       "id": "preview-orders",
@@ -1836,7 +1836,7 @@
       "source_url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/orders/preview-orders",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:20.602747"
+      "updated_at": "2027-01-01 18:58:39.815806"
     },
     {
       "id": "websocket-authentication",
@@ -1848,7 +1848,7 @@
       "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/websocket/websocket-authentication",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:23.833267"
+      "updated_at": "2027-01-01 18:58:41.229656"
     },
     {
       "id": "websocket-channels",
@@ -1872,7 +1872,7 @@
       "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/websocket/websocket-endpoints",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:23.745828"
+      "updated_at": "2027-01-01 18:58:41.285344"
     },
     {
       "id": "websocket-overview",
@@ -1884,7 +1884,7 @@
       "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/websocket/websocket-overview",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-30 19:01:09.555888"
+      "updated_at": "2027-01-01 18:58:41.285859"
     },
     {
       "id": "websocket-rate-limits",
@@ -1896,7 +1896,7 @@
       "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/websocket/websocket-rate-limits",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:23.963377"
+      "updated_at": "2027-01-01 18:58:41.370024"
     },
     {
       "id": "websocket",
@@ -1908,7 +1908,7 @@
       "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/websocket",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:23.453406"
+      "updated_at": "2027-01-01 18:58:40.997985"
     },
     {
       "id": "sdk-websocket",
@@ -1920,7 +1920,7 @@
       "source_url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/sdk-websocket",
       "doc_category": "",
       "version": "",
-      "updated_at": "2026-12-31 19:01:23.123212"
+      "updated_at": "2027-01-01 18:58:40.964801"
     }
   ]
 }

@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/device/setKeepScreenOn
 api_type: Guide
-updated_at: 2026-12-31 18:48:01.456731
+updated_at: 2027-01-01 18:47:28.563392
 ---
 
 # bn.setKeepScreenOn

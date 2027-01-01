@@ -2,7 +2,7 @@
 exchange: deribit
 source_url: https://docs.deribit.com/api-reference/account-management/private-change_scope_in_api_key
 api_type: JSON-RPC
-updated_at: 2026-12-31 19:06:21.134669
+updated_at: 2027-01-01 19:02:54.680821
 ---
 
 # private/change_scope_in_api_key

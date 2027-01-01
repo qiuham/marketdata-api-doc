@@ -2,7 +2,7 @@
 exchange: bitget
 source_url: https://www.bitget.com/docs/catalog/classic-broker-apikey
 api_type: REST
-updated_at: 2026-12-31 19:08:03.109593
+updated_at: 2027-01-01 19:04:36.408581
 ---
 
 # Classic Broker API Key API

@@ -10,7 +10,7 @@ provider_name: Kraken
 product: api
 product_id: kraken
 source_url: 'https://docs.kraken.com/exchange/guides/websockets/l3-checksum-v2'
-updated_at: 2026-12-31
+updated_at: 2027-01-01
 ---
 
 # L3 checksum (WebSocket v2)

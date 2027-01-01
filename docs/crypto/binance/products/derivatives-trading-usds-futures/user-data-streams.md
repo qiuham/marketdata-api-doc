@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/user-data-streams
 api_type: WebSocket
-updated_at: 2026-12-31 18:31:56.471407
+updated_at: 2027-01-01 18:31:41.048660
 ---
 
 # User Data Streams
@@ -276,11 +276,16 @@ However, it only pushes TRADE Execution Type, and fewer data fields.
 
 ---
 
-## Event: Conditional Order Trigger Reject
+## Event: Conditional Order Trigger Reject (Deprecated)
 
 ### Description
 
 `CONDITIONAL_ORDER_TRIGGER_REJECT` update when a triggered TP/SL order got rejected.
+
+**Notice:**
+
+- This event has been deprecated since December 15, 2025. Rejection reasons for conditional orders
+  are provided within the `ALGO_UPDATE` event.
 
 ### Event Name
 
@@ -687,11 +692,15 @@ When the `listenKey` used for the user data stream turns expired, this event wil
 
 ---
 
-## 条件订单(TP/SL)触发后拒绝更新推送
+## 条件订单(TP/SL)触发后拒绝更新推送 (Deprecated)
 
 ### 事件描述
 
 `CONDITIONAL_ORDER_TRIGGER_REJECT` 在止盈止损单触发后被拒绝时推送
+
+**注意：**
+
+- 该事件自2025年12月15日起已废止，条件订单的拒绝原因已通过 `ALGO_UPDATE` 事件提供。
 
 ### 事件类型
 

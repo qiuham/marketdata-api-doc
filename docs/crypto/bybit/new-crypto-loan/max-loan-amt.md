@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/new-crypto-loan/max-loan-amt
 api_type: REST
-updated_at: 2026-12-31 18:56:48.975332
+updated_at: 2027-01-01 18:55:22.223700
 ---
 
 # Obtain Max Loan Amount

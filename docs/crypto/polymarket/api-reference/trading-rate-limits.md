@@ -10,7 +10,7 @@ provider_name: Polymarket
 product: api
 product_id: polymarket
 source_url: 'https://docs.polymarket.com/api-reference/trading-rate-limits'
-updated_at: 2026-12-31
+updated_at: 2027-01-01
 ---
 
 # CLOB Trading Rate Limits
@@ -88,7 +88,7 @@ zero regardless of debit size.
 
 > [!NOTE]
 >
-> On **January 14, 2027**, new [rate limits and volume
+> On **January 22, 2027**, new [rate limits and volume
 > tiers](https://docs.polymarket.com/trading/volume-tiers.md) take effect on Polymarket International. Until
 > then, the tiers below apply.
 

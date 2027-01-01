@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/network/request
 api_type: Guide
-updated_at: 2026-12-31 18:45:52.123466
+updated_at: 2027-01-01 18:45:22.963511
 ---
 
 # bn.request

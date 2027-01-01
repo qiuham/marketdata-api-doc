@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/pre-upgrade/order-list
 api_type: REST
-updated_at: 2026-12-31 18:57:04.780987
+updated_at: 2027-01-01 18:55:33.786153
 ---
 
 # Get Pre-upgrade Order History

@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/apiv4/ws/en
 api_type: WebSocket
-updated_at: 2026-12-31 19:02:45.707986
+updated_at: 2027-01-01 19:00:01.322425
 ---
 
 # Spot WebSocket v4.0.0

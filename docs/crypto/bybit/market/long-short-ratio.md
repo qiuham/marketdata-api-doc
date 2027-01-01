@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/market/long-short-ratio
 api_type: Market Data
-updated_at: 2026-12-31 18:56:33.657145
+updated_at: 2027-01-01 18:55:10.345949
 ---
 
 # Get Long Short Ratio

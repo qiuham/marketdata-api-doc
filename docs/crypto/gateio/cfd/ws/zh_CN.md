@@ -2,7 +2,7 @@
 exchange: gateio
 source_url: https://www.gate.com/docs/developers/cfd/ws/zh_CN
 api_type: WebSocket
-updated_at: 2026-12-31 19:03:34.548380
+updated_at: 2027-01-01 19:00:50.587212
 ---
 
 # Gate TradFi WebSocket v1.0.0

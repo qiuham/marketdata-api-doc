@@ -2,7 +2,7 @@
 exchange: bybit
 source_url: https://bybit-exchange.github.io/docs/v5/websocket/trade/guideline
 api_type: Trading
-updated_at: 2026-12-31 18:57:48.764106
+updated_at: 2027-01-01 18:56:06.113625
 ---
 
 # Websocket Trade Guideline

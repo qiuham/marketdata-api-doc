@@ -2,7 +2,7 @@
 exchange: binance
 source_url: https://developers.binance.com/en/docs/products/mini-program/framework/api/basics/getSystemInfoSync
 api_type: Guide
-updated_at: 2026-12-31 18:49:06.781290
+updated_at: 2027-01-01 18:48:30.118535
 ---
 
 # bn.getSystemInfoSync
